@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury Reporting Rates of Exchange (FX) API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract official US Department of the Treasury foreign exchange rates across 170+ countries and currencies directly from the zero-auth US Treasury Fiscal Data Reporting Rates of Exchange v1 API with typed exchange rates and fiscal periods. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-rates-of-exchange.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury Reporting Rates of Exchange (FX) API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract official US Department of the Treasury foreign exchange rates across 170+ countries and currencies directly from the zero-auth US Treasury Fiscal Data Reporting Rates of Exchange v1 API with typed exchange rates and fiscal periods. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-rates-of-exchange.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury Reporting Rates of Exchange (FX) API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract official US Department of the Treasury foreign exchange rates across 170+ countries and currencies directly from the zero-auth US Treasury Fiscal Data Reporting Rates of Exchange v1 API with typed exchange rates and fiscal periods. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury Reporting Rates of Exchange (FX) API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract official US Department of the Treasury foreign exchange rates across 170+ countries and currencies directly from the zero-auth US Treasury Fiscal Data Reporting Rates of Exchange v1 API with typed exchange rates and fiscal periods.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-rates-of-exchange.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-rates-of-exchange"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury Reporting Rates of Exchange (FX) API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury Reporting Rates of Exchange (FX) API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-rates-of-exchange straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">126 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-rates-of-exchange</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury Reporting Rates of Exchange (FX) API</h1>
+      <p class="hero-subtitle">Extract official US Department of the Treasury foreign exchange rates across 170+ countries and currencies directly from the zero-auth US Treasury Fiscal Data Reporting Rates of Exchange v1 API with typed exchange rates and fiscal periods.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-rates-of-exchange" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-rates-of-exchange</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Configurable Historical Lookback — Queries official Treasury Fiscal Data records server-side via lookbackDays (1 to 3,650 days) sorted newest-first.</li><li>Case-Insensitive Country &amp; Currency Filtering — Filter cleanly by country (e.g., Mexico, Canada, Euro Zone) or currency substring (e.g., Euro, Yen, Peso, Dollar).</li><li>Typed Numeric &amp; Fiscal Period Output — Normalizes native JSON exchangeRate floats, fiscalYear, fiscalQuarter, calendarYear, and deterministic recordId keys.</li><li>Rate-Limit Resilient Pagination — Handles mid-period rate amendments cleanly with bounded exponential backoff and page-loop protection.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-rates-of-exchange</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordDate</th><th>country</th><th>currency</th><th>exchangeRate</th><th>fiscalYear</th><th>fiscalQuarter</th><th>calendarYear</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Afghanistan">Afghanistan</td><td class="cell-truncate" title="Afghani">Afghani</td><td class="cell-truncate" title="65.15">65.15</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Albania">Albania</td><td class="cell-truncate" title="Lek">Lek</td><td class="cell-truncate" title="80.75">80.75</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Algeria">Algeria</td><td class="cell-truncate" title="Dinar">Dinar</td><td class="cell-truncate" title="133.126">133.126</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Angola">Angola</td><td class="cell-truncate" title="Kwanza">Kwanza</td><td class="cell-truncate" title="913.0">913.0</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Antigua &amp; Barbuda">Antigua &amp; Barbuda</td><td class="cell-truncate" title="East Caribbean Dollar">East Caribbean Dollar</td><td class="cell-truncate" title="2.7">2.7</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Argentina">Argentina</td><td class="cell-truncate" title="Peso">Peso</td><td class="cell-truncate" title="1545.0">1545.0</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Armenia">Armenia</td><td class="cell-truncate" title="Dram">Dram</td><td class="cell-truncate" title="360.0">360.0</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Australia">Australia</td><td class="cell-truncate" title="Dollar">Dollar</td><td class="cell-truncate" title="1.435">1.435</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Azerbaijan">Azerbaijan</td><td class="cell-truncate" title="Manat">Manat</td><td class="cell-truncate" title="1.7">1.7</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Bahamas">Bahamas</td><td class="cell-truncate" title="Dollar">Dollar</td><td class="cell-truncate" title="1.0">1.0</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Bahrain">Bahrain</td><td class="cell-truncate" title="Dinar">Dinar</td><td class="cell-truncate" title="0.377">0.377</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+<tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Bangladesh">Bangladesh</td><td class="cell-truncate" title="Taka">Taka</td><td class="cell-truncate" title="124.0">124.0</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026">2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:1:Afghanistan-Afghani&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Afghanistan&quot;,
+    &quot;currency&quot;: &quot;Afghani&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Afghanistan-Afghani&quot;,
+    &quot;exchangeRate&quot;: 65.15,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:2:Albania-Lek&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Albania&quot;,
+    &quot;currency&quot;: &quot;Lek&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Albania-Lek&quot;,
+    &quot;exchangeRate&quot;: 80.75,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:3:Algeria-Dinar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Algeria&quot;,
+    &quot;currency&quot;: &quot;Dinar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Algeria-Dinar&quot;,
+    &quot;exchangeRate&quot;: 133.126,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:4:Angola-Kwanza&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Angola&quot;,
+    &quot;currency&quot;: &quot;Kwanza&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Angola-Kwanza&quot;,
+    &quot;exchangeRate&quot;: 913.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:5:Antigua &amp; Barbuda-East Caribbean Dollar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Antigua &amp; Barbuda&quot;,
+    &quot;currency&quot;: &quot;East Caribbean Dollar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Antigua &amp; Barbuda-East Caribbean Dollar&quot;,
+    &quot;exchangeRate&quot;: 2.7,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:6:Argentina-Peso&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Argentina&quot;,
+    &quot;currency&quot;: &quot;Peso&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Argentina-Peso&quot;,
+    &quot;exchangeRate&quot;: 1545.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:7:Armenia-Dram&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Armenia&quot;,
+    &quot;currency&quot;: &quot;Dram&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Armenia-Dram&quot;,
+    &quot;exchangeRate&quot;: 360.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:8:Australia-Dollar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Australia&quot;,
+    &quot;currency&quot;: &quot;Dollar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Australia-Dollar&quot;,
+    &quot;exchangeRate&quot;: 1.435,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:9:Azerbaijan-Manat&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Azerbaijan&quot;,
+    &quot;currency&quot;: &quot;Manat&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Azerbaijan-Manat&quot;,
+    &quot;exchangeRate&quot;: 1.7,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:10:Bahamas-Dollar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Bahamas&quot;,
+    &quot;currency&quot;: &quot;Dollar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Bahamas-Dollar&quot;,
+    &quot;exchangeRate&quot;: 1.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:11:Bahrain-Dinar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Bahrain&quot;,
+    &quot;currency&quot;: &quot;Dinar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Bahrain-Dinar&quot;,
+    &quot;exchangeRate&quot;: 0.377,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:12:Bangladesh-Taka&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Bangladesh&quot;,
+    &quot;currency&quot;: &quot;Taka&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Bangladesh-Taka&quot;,
+    &quot;exchangeRate&quot;: 124.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:13:Barbados-Dollar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Barbados&quot;,
+    &quot;currency&quot;: &quot;Dollar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Barbados-Dollar&quot;,
+    &quot;exchangeRate&quot;: 2.02,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:14:Belarus-New Ruble&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Belarus&quot;,
+    &quot;currency&quot;: &quot;New Ruble&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Belarus-New Ruble&quot;,
+    &quot;exchangeRate&quot;: 3.029,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:15:Belize-Dollar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Belize&quot;,
+    &quot;currency&quot;: &quot;Dollar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Belize-Dollar&quot;,
+    &quot;exchangeRate&quot;: 2.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:16:Benin-Cfa Franc&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Benin&quot;,
+    &quot;currency&quot;: &quot;Cfa Franc&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Benin-Cfa Franc&quot;,
+    &quot;exchangeRate&quot;: 573.75,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:17:Bermuda-Dollar&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Bermuda&quot;,
+    &quot;currency&quot;: &quot;Dollar&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Bermuda-Dollar&quot;,
+    &quot;exchangeRate&quot;: 1.0,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:18:Bolivia-Boliviano&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Bolivia&quot;,
+    &quot;currency&quot;: &quot;Boliviano&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Bolivia-Boliviano&quot;,
+    &quot;exchangeRate&quot;: 11.96,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:19:Bosnia-Marka&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Bosnia&quot;,
+    &quot;currency&quot;: &quot;Marka&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Bosnia-Marka&quot;,
+    &quot;exchangeRate&quot;: 1.722,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-30:20:Botswana-Pula&quot;,
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-09-30&quot;,
+    &quot;country&quot;: &quot;Botswana&quot;,
+    &quot;currency&quot;: &quot;Pula&quot;,
+    &quot;countryCurrencyDesc&quot;: &quot;Botswana-Pula&quot;,
+    &quot;exchangeRate&quot;: 13.889,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;fiscalQuarter&quot;: 4,
+    &quot;calendarYear&quot;: 2026,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:21:49.689424+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-rates-of-exchange</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-rates-of-exchange/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;lookbackDays&quot;: 365, &quot;country&quot;: &quot;&quot;, &quot;currency&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;lookbackDays&quot;: 365,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;currency&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-rates-of-exchange&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;lookbackDays&quot;: 365,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;currency&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-rates-of-exchange&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-rates-of-exchange/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;lookbackDays&quot;: 365,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;currency&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-rates-of-exchange&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-rates-of-exchange/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;lookbackDays&quot;: 365,
+      &quot;country&quot;: &quot;&quot;,
+      &quot;currency&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-rates-of-exchange&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-rates-of-exchange</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">lookbackDays</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="365">365</td><td>Number of calendar days prior to today (UTC) to include via record_date:gte filter (1 to 3,650 days).</td></tr>
+<tr><td class="cell-mono">country</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive country substring filter (e.g., &#x27;Mexico&#x27;, &#x27;Canada&#x27;, &#x27;Japan&#x27;, &#x27;Euro Zone&#x27;). Leave empty to include all countries.</td></tr>
+<tr><td class="cell-mono">currency</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive currency substring filter (e.g., &#x27;Euro&#x27;, &#x27;Yen&#x27;, &#x27;Peso&#x27;, &#x27;Dollar&#x27;). Leave empty to include all currencies.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized US Treasury FX rate records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury Reporting Rates of Exchange (FX) API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury Reporting Rates of Exchange (FX) API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-rates-of-exchange straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury Reporting Rates of Exchange (FX) API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-rates-of-exchange" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 126 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="frankfurter-ecb-fx-rates.html">Frankfurter ECB Foreign Exchange Rates &amp; Analytics API</a></h3>
+    <p>Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="frankfurter-ecb-fx-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-tga-liquidity.html">US Treasury TGA Daily Liquidity &amp; Deposits API</a></h3>
+    <p>Extract daily US Treasury General Account (TGA) opening and closing cash balances, total deposits, and withdrawals in millions of USD directly from the official US Treasury Fiscal Data Daily Treasury Statement (DTS) API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-tga-liquidity.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-tga-liquidity" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-debt-auctions.html">US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API</a></h3>
+    <p>Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-debt-auctions.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-debt-auctions" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 126 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "2026-09-30:1:Afghanistan-Afghani",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Afghanistan",
+    "currency": "Afghani",
+    "countryCurrencyDesc": "Afghanistan-Afghani",
+    "exchangeRate": 65.15,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:2:Albania-Lek",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Albania",
+    "currency": "Lek",
+    "countryCurrencyDesc": "Albania-Lek",
+    "exchangeRate": 80.75,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:3:Algeria-Dinar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Algeria",
+    "currency": "Dinar",
+    "countryCurrencyDesc": "Algeria-Dinar",
+    "exchangeRate": 133.126,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:4:Angola-Kwanza",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Angola",
+    "currency": "Kwanza",
+    "countryCurrencyDesc": "Angola-Kwanza",
+    "exchangeRate": 913.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:5:Antigua & Barbuda-East Caribbean Dollar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Antigua & Barbuda",
+    "currency": "East Caribbean Dollar",
+    "countryCurrencyDesc": "Antigua & Barbuda-East Caribbean Dollar",
+    "exchangeRate": 2.7,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:6:Argentina-Peso",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Argentina",
+    "currency": "Peso",
+    "countryCurrencyDesc": "Argentina-Peso",
+    "exchangeRate": 1545.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:7:Armenia-Dram",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Armenia",
+    "currency": "Dram",
+    "countryCurrencyDesc": "Armenia-Dram",
+    "exchangeRate": 360.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:8:Australia-Dollar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Australia",
+    "currency": "Dollar",
+    "countryCurrencyDesc": "Australia-Dollar",
+    "exchangeRate": 1.435,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:9:Azerbaijan-Manat",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Azerbaijan",
+    "currency": "Manat",
+    "countryCurrencyDesc": "Azerbaijan-Manat",
+    "exchangeRate": 1.7,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:10:Bahamas-Dollar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Bahamas",
+    "currency": "Dollar",
+    "countryCurrencyDesc": "Bahamas-Dollar",
+    "exchangeRate": 1.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:11:Bahrain-Dinar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Bahrain",
+    "currency": "Dinar",
+    "countryCurrencyDesc": "Bahrain-Dinar",
+    "exchangeRate": 0.377,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:12:Bangladesh-Taka",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Bangladesh",
+    "currency": "Taka",
+    "countryCurrencyDesc": "Bangladesh-Taka",
+    "exchangeRate": 124.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:13:Barbados-Dollar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Barbados",
+    "currency": "Dollar",
+    "countryCurrencyDesc": "Barbados-Dollar",
+    "exchangeRate": 2.02,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:14:Belarus-New Ruble",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Belarus",
+    "currency": "New Ruble",
+    "countryCurrencyDesc": "Belarus-New Ruble",
+    "exchangeRate": 3.029,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:15:Belize-Dollar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Belize",
+    "currency": "Dollar",
+    "countryCurrencyDesc": "Belize-Dollar",
+    "exchangeRate": 2.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:16:Benin-Cfa Franc",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Benin",
+    "currency": "Cfa Franc",
+    "countryCurrencyDesc": "Benin-Cfa Franc",
+    "exchangeRate": 573.75,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:17:Bermuda-Dollar",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Bermuda",
+    "currency": "Dollar",
+    "countryCurrencyDesc": "Bermuda-Dollar",
+    "exchangeRate": 1.0,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:18:Bolivia-Boliviano",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Bolivia",
+    "currency": "Boliviano",
+    "countryCurrencyDesc": "Bolivia-Boliviano",
+    "exchangeRate": 11.96,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:19:Bosnia-Marka",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Bosnia",
+    "currency": "Marka",
+    "countryCurrencyDesc": "Bosnia-Marka",
+    "exchangeRate": 1.722,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  },
+  {
+    "recordId": "2026-09-30:20:Botswana-Pula",
+    "recordDate": "2026-09-30",
+    "effectiveDate": "2026-09-30",
+    "country": "Botswana",
+    "currency": "Pula",
+    "countryCurrencyDesc": "Botswana-Pula",
+    "exchangeRate": 13.889,
+    "fiscalYear": 2026,
+    "fiscalQuarter": 4,
+    "calendarYear": 2026,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
+    "scrapedAt": "2026-12-17T18:21:49.689424+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-rates-of-exchange-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 120 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 126 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -6365,6 +6365,289 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_tender_offers_mna',
+    slug: 'sec-tender-offers-mna',
+    title: 'SEC EDGAR M&A Tender Offers & Going-Private API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Extract live US M&A tender offers (Schedule TO-T), issuer buyback tenders (Schedule TO-I), and going-private filings (Schedule 13E-3) from the official SEC EDGAR EFTS API and Archives HTML cover pages, including target tickers, co-filing counterparties, and offer prices ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC EDGAR M&A tender offer and going-private form category to query (automatically includes initial filings and '/A' amendments).",
+          enum: ['ALL_TENDER_MNA', 'THIRD_PARTY_TO_T', 'ISSUER_BUYBACK_TO_I', 'GOING_PRIVATE_13E3'],
+          default: 'ALL_TENDER_MNA',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR EFTS full-text search query (e.g., company name, acquirer, ticker, or deal keyword like 'merger' or 'cash'). Leave empty for all recent filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window mapped to SEC EFTS custom UTC date bounds (startdt to enddt).',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, fetches the primary filing HTML document from SEC EDGAR Archives (with multi-CIK 404 fallback) to extract summaryExcerpt, documentCharLength, and conservative detectedOfferPriceText.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of unique accession records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_drug_labels',
+    slug: 'openfda-drug-labels',
+    title: 'OpenFDA Drug Labels, Boxed Warnings & SPL API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract US FDA Structured Product Labeling (SPL) drug labels, black box warnings, indications, dosage, routes, manufacturers, and RxCUI codes via the official openFDA Drug Labeling API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            "Sort FDA drug label records by SPL effective date descending ('EFFECTIVE_TIME_DESC') or openFDA default relevance order ('DEFAULT').",
+          enum: ['EFFECTIVE_TIME_DESC', 'DEFAULT'],
+          default: 'EFFECTIVE_TIME_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional drug keyword or phrase matching openfda.brand_name, openfda.generic_name, openfda.manufacturer_name, and indications_and_usage (e.g., \'ozempic\', \'metformin\', \'Pfizer\') or explicit openFDA Lucene syntax when a field colon is present (e.g., \'openfda.brand_name:"LIPITOR" AND openfda.route:"ORAL"\').',
+          default: '',
+        },
+        boxedWarningOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, filters only FDA drug labels that contain an official Black Box Warning (_exists_:boxed_warning).',
+          default: false,
+        },
+        route: {
+          type: 'string',
+          description:
+            "Optional FDA route of administration filter (e.g., 'ORAL', 'INTRAVENOUS', 'SUBCUTANEOUS', 'TOPICAL'). Leave empty for all routes.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA drug label records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_rates_of_exchange',
+    slug: 'treasury-rates-of-exchange',
+    title: 'US Treasury Reporting Rates of Exchange (FX) API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract official US Treasury foreign exchange rates across 170+ countries and currencies via the Fiscal Data Reporting Rates of Exchange v1 API. Filter by lookback window, country, or currency with normalized ISO dates, numeric FX rates, and fiscal metadata ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        lookbackDays: {
+          type: 'integer',
+          description:
+            'Number of calendar days prior to today (UTC) to include via record_date:gte filter (1 to 3,650 days).',
+          minimum: 1,
+          maximum: 3650,
+          default: 365,
+        },
+        country: {
+          type: 'string',
+          description:
+            "Optional case-insensitive country substring filter (e.g., 'Mexico', 'Canada', 'Japan', 'Euro Zone'). Leave empty to include all countries.",
+          default: '',
+        },
+        currency: {
+          type: 'string',
+          description:
+            "Optional case-insensitive currency substring filter (e.g., 'Euro', 'Yen', 'Peso', 'Dollar'). Leave empty to include all currencies.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized US Treasury FX rate records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'noaa_coops_marine_tides',
+    slug: 'noaa-coops-marine-tides',
+    title: 'NOAA CO-OPS Marine Tides & Water Levels API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US coastal & Great Lakes tide gauge water levels (MLLW), quality flags, observation timestamps, tidal regimes, and station metadata from the official US NOAA CO-OPS Tides & Currents API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        includeLatestWaterLevel: {
+          type: 'boolean',
+          description:
+            "When enabled, queries the NOAA CO-OPS DataGetter API concurrently for each station's latest metric MLLW water level, standard deviation (sigma), quality flag, and UTC timestamp.",
+          default: true,
+        },
+        state: {
+          type: 'string',
+          description:
+            "Optional 2-letter ASCII US state or territory code (e.g., 'NY', 'FL', 'CA', 'TX', 'HI'). Leave blank for all stations.",
+          default: '',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against station name, station ID, or state/region (e.g., 'Honolulu', '8518750', 'Portland', 'Bermuda').",
+          default: '',
+        },
+        greatLakesOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, retains only Great Lakes water-level stations (greatlakes=true). Disable to include all coastal and Great Lakes stations.',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized NOAA CO-OPS station records to extract and push to the dataset (1 to 300).',
+          minimum: 1,
+          maximum: 300,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_ncsr_fund_reports',
+    slug: 'sec-ncsr-fund-reports',
+    title: 'SEC Form N-CSR & N-CSRS Fund Shareholder Reports API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form N-CSR annual and N-CSRS semi-annual mutual fund & ETF shareholder reports with CIK, trust name, ticker, Investment Company Act file number (811-), filing dates, and HTML cover-page summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form N-CSR subset to query: 'ALL_NCSR' (N-CSR, N-CSRS, N-CSR/A, N-CSRS/A), 'ANNUAL_NCSR' (N-CSR & N-CSR/A annual reports), or 'SEMIANNUAL_NCSRS' (N-CSRS & N-CSRS/A semi-annual reports).",
+          enum: ['ALL_NCSR', 'ANNUAL_NCSR', 'SEMIANNUAL_NCSRS'],
+          default: 'ALL_NCSR',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query (e.g., 'Vanguard', 'Fidelity', 'BlackRock', 'ETF', trust name, or ticker). Leave empty for all recent N-CSR/N-CSRS fund filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form N-CSR/N-CSRS filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams the leading cover HTML of each primary N-CSR/N-CSRS filing from SEC Archives to extract a clean summaryExcerpt (up to 450 characters) without downloading massive multi-megabyte full report bodies.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form N-CSR/N-CSRS fund report records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openlibrary_books_catalog',
+    slug: 'openlibrary-books-catalog',
+    title: 'Open Library Books Catalog & Metadata API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract structured book works, authors, edition counts, publication years, languages, ebook availability, fulltext flags, cover images, and Open Library URLs via the official Internet Archive Open Library Search REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Book title, author, subject, ISBN, or Open Library search expression (defaults to 'artificial intelligence' when omitted or empty).",
+          default: 'artificial intelligence',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Sort order for Open Library Search results: 'RELEVANCE' (default relevance ranking), 'EDITIONS_DESC' (most cataloged editions first), 'NEWEST' (newest publications first), or 'OLDEST' (oldest publications first).",
+          enum: ['RELEVANCE', 'EDITIONS_DESC', 'NEWEST', 'OLDEST'],
+          default: 'RELEVANCE',
+        },
+        language: {
+          type: 'string',
+          description:
+            "Optional ISO-639-2 3-letter language code filter (e.g., 'eng', 'fre', 'ger', 'spa'). Leave empty ('') to return works in any language.",
+          default: '',
+        },
+        minEditions: {
+          type: 'integer',
+          description:
+            'Optional client-side filter to keep only works with at least this many cataloged editions (0 to 100,000; set 0 to include all works).',
+          minimum: 0,
+          maximum: 100000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Open Library book records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -6409,7 +6692,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 120 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 126 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -6488,7 +6771,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 122 MCP tool definitions (2 helper meta-tools + 120 Apify Actor tools).
+ * Returns all 128 MCP tool definitions (2 helper meta-tools + 126 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

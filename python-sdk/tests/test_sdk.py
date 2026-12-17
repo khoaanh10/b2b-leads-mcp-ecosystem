@@ -158,6 +158,12 @@ EXPECTED_SLUGS = {
     "nhtsa-safety-complaints",
     "uniprot-biotech-proteins",
     "sec-rw-withdrawn-offerings",
+    "sec-tender-offers-mna",
+    "openfda-drug-labels",
+    "treasury-rates-of-exchange",
+    "noaa-coops-marine-tides",
+    "sec-ncsr-fund-reports",
+    "openlibrary-books-catalog",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -256,20 +262,26 @@ HARD_PROTOCOL_PRICES = {
     "nhtsa-safety-complaints": 0.002,
     "uniprot-biotech-proteins": 0.002,
     "sec-rw-withdrawn-offerings": 0.003,
+    "sec-tender-offers-mna": 0.0035,
+    "openfda-drug-labels": 0.002,
+    "treasury-rates-of-exchange": 0.002,
+    "noaa-coops-marine-tides": 0.002,
+    "sec-ncsr-fund-reports": 0.003,
+    "openlibrary-books-catalog": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 120 Actors)
+# 1. Catalog & Client Method Coverage (All 126 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_120_actors() -> None:
-    assert len(ACTORS) == 120
+def test_catalog_contains_all_126_actors() -> None:
+    assert len(ACTORS) == 126
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 120
-    assert len(EXPECTED_SLUGS) == 120
-    assert len(HARD_PROTOCOL_PRICES) == 95
+    assert len({a.method_name for a in ACTORS}) == 126
+    assert len(EXPECTED_SLUGS) == 126
+    assert len(HARD_PROTOCOL_PRICES) == 101
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -280,7 +292,7 @@ def test_catalog_contains_all_120_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_120_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_126_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -318,9 +330,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 28
-    assert len(list_actors(category="Healthcare")) == 20
-    assert len(list_actors(category="Government")) == 29
+    assert len(list_actors(category="Financial")) == 31
+    assert len(list_actors(category="Healthcare")) == 21
+    assert len(list_actors(category="Government")) == 31
     assert len(list_actors(category="B2B Enrichment")) == 9
     assert len(list_actors(category="Web & Crypto")) == 11
     assert len(list_actors(category="Creator")) == 8
@@ -397,7 +409,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_95_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_101_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1023,8 +1035,49 @@ def test_sync_client_all_95_hard_protocol_methods_mock_transport() -> None:
             include_html_summary=True,
             max_records=10,
         )
+        client.scrape_sec_tender_offers_mna(
+            form_filter="THIRD_PARTY_TO_T",
+            search_query="AYTU",
+            date_range="90d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_openfda_drug_labels(
+            sort_by="EFFECTIVE_TIME_DESC",
+            search_query="Vueway",
+            boxed_warning_only=True,
+            route="INTRAVENOUS",
+            max_records=10,
+        )
+        client.fetch_treasury_rates_of_exchange(
+            lookback_days=365,
+            country="Australia",
+            currency="Dollar",
+            max_records=10,
+        )
+        client.fetch_noaa_coops_marine_tides(
+            include_latest_water_level=True,
+            state="HI",
+            search_query="Honolulu",
+            great_lakes_only=False,
+            max_records=10,
+        )
+        client.scrape_sec_ncsr_fund_reports(
+            form_filter="ANNUAL_NCSR",
+            search_query="GreenFi",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_openlibrary_books_catalog(
+            search_query="artificial intelligence",
+            sort_by="EDITIONS_DESC",
+            language="eng",
+            min_editions=5,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 95
+    assert len(requests_log) == 101
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1882,6 +1935,65 @@ def test_sync_client_all_95_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-tender-offers-mna",
+            {
+                "formFilter": "THIRD_PARTY_TO_T",
+                "searchQuery": "AYTU",
+                "dateRange": "90d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-drug-labels",
+            {
+                "sortBy": "EFFECTIVE_TIME_DESC",
+                "searchQuery": "Vueway",
+                "boxedWarningOnly": True,
+                "route": "INTRAVENOUS",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-rates-of-exchange",
+            {
+                "lookbackDays": 365,
+                "country": "Australia",
+                "currency": "Dollar",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "noaa-coops-marine-tides",
+            {
+                "includeLatestWaterLevel": True,
+                "state": "HI",
+                "searchQuery": "Honolulu",
+                "greatLakesOnly": False,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-ncsr-fund-reports",
+            {
+                "formFilter": "ANNUAL_NCSR",
+                "searchQuery": "GreenFi",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openlibrary-books-catalog",
+            {
+                "searchQuery": "artificial intelligence",
+                "sortBy": "EDITIONS_DESC",
+                "language": "eng",
+                "minEditions": 5,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2510,9 +2622,50 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_html_summary=False,
                 max_records=5,
             )
+            await client.scrape_sec_tender_offers_mna(
+                form_filter="GOING_PRIVATE_13E3",
+                search_query="IHS",
+                date_range="30d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_openfda_drug_labels(
+                sort_by="DEFAULT",
+                search_query="AGGRASTAT",
+                boxed_warning_only=False,
+                route="ORAL",
+                max_records=5,
+            )
+            await client.fetch_treasury_rates_of_exchange(
+                lookback_days=180,
+                country="Japan",
+                currency="Yen",
+                max_records=5,
+            )
+            await client.fetch_noaa_coops_marine_tides(
+                include_latest_water_level=False,
+                state="NY",
+                search_query="8518750",
+                great_lakes_only=True,
+                max_records=5,
+            )
+            await client.scrape_sec_ncsr_fund_reports(
+                form_filter="SEMIANNUAL_NCSRS",
+                search_query="Vanguard",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_openlibrary_books_catalog(
+                search_query="machine learning",
+                sort_by="NEWEST",
+                language="ger",
+                min_editions=1,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 86
+    assert len(captured) == 92
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -3188,6 +3341,65 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-tender-offers-mna",
+            {
+                "formFilter": "GOING_PRIVATE_13E3",
+                "searchQuery": "IHS",
+                "dateRange": "30d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-drug-labels",
+            {
+                "sortBy": "DEFAULT",
+                "searchQuery": "AGGRASTAT",
+                "boxedWarningOnly": False,
+                "route": "ORAL",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-rates-of-exchange",
+            {
+                "lookbackDays": 180,
+                "country": "Japan",
+                "currency": "Yen",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "noaa-coops-marine-tides",
+            {
+                "includeLatestWaterLevel": False,
+                "state": "NY",
+                "searchQuery": "8518750",
+                "greatLakesOnly": True,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-ncsr-fund-reports",
+            {
+                "formFilter": "SEMIANNUAL_NCSRS",
+                "searchQuery": "Vanguard",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openlibrary-books-catalog",
+            {
+                "searchQuery": "machine learning",
+                "sortBy": "NEWEST",
+                "language": "ger",
+                "minEditions": 1,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3248,7 +3460,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 120
+    assert len(openai_tools) == 126
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -3257,7 +3469,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 120
+    assert len(anthropic_tools) == 126
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -3380,13 +3592,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"primaryAccession": "A0A0C5B5G6", "uniProtkbId": "MOTSC_HUMAN", "geneNames": ["MT-RNR1"], "taxonId": 9606}])
         if "sec-rw-withdrawn-offerings" in str(request.url):
             return httpx.Response(200, json=[{"accessionNumber": "0000919574-26-008472", "formType": "RW", "companyName": "SVRN, Inc.", "ticker": "SVRN", "mentionsRule477": True}])
+        if "sec-tender-offers-mna" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001104659-26-137980", "formType": "SC TO-T/A", "subjectCompany": "AYTU BIOPHARMA, INC", "ticker": "AYTU", "detectedOfferPriceText": "$2.70 per Share"}])
+        if "openfda-drug-labels" in str(request.url):
+            return httpx.Response(200, json=[{"labelId": "e443003e-fff7-4fc3-927d-f929570fc37b", "brandNames": ["Vueway"], "genericNames": ["GADOPICLENOL"], "hasBoxedWarning": True}])
+        if "treasury-rates-of-exchange" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-09-30:8:Australia-Dollar", "country": "Australia", "currency": "Dollar", "exchangeRate": 1.435}])
+        if "noaa-coops-marine-tides" in str(request.url):
+            return httpx.Response(200, json=[{"stationId": "1612340", "stationName": "Honolulu", "state": "HI", "latestWaterLevelM": 0.41}])
+        if "sec-ncsr-fund-reports" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001716951-26-000069", "formType": "N-CSR", "fundTrustName": "OFS Credit Company, Inc.", "ticker": "OCCI"}])
+        if "openlibrary-books-catalog" in str(request.url):
+            return httpx.Response(200, json=[{"workKey": "/works/OL2896994W", "title": "Artificial Intelligence", "editionCount": 39, "hasFulltext": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 120
-        assert len(build_langchain_tools(client)) == 120
-        assert len(build_crewai_tools(client)) == 120
+        assert len(agent_tools) == 126
+        assert len(build_langchain_tools(client)) == 126
+        assert len(build_crewai_tools(client)) == 126
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -3430,8 +3654,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 120
-        assert len(registered_map) == 120
+        assert len(names) == 126
+        assert len(registered_map) == 126
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -3548,6 +3772,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_uniprot({"organismId": 9606})[0]["primaryAccession"] == "A0A0C5B5G6"
         _, mcp_rw = registered_map["scrape_sec_rw_withdrawn_offerings"]
         assert mcp_rw({"formFilter": "ALL_RW_AW"})[0]["mentionsRule477"] is True
+        _, mcp_tender = registered_map["scrape_sec_tender_offers_mna"]
+        assert mcp_tender({"formFilter": "ALL_TENDER_MNA"})[0]["detectedOfferPriceText"] == "$2.70 per Share"
+        _, mcp_labels = registered_map["search_openfda_drug_labels"]
+        assert mcp_labels({"boxedWarningOnly": True})[0]["hasBoxedWarning"] is True
+        _, mcp_fx = registered_map["fetch_treasury_rates_of_exchange"]
+        assert mcp_fx({"country": "Australia"})[0]["exchangeRate"] == 1.435
+        _, mcp_tides = registered_map["fetch_noaa_coops_marine_tides"]
+        assert mcp_tides({"state": "HI"})[0]["stationName"] == "Honolulu"
+        _, mcp_ncsr = registered_map["scrape_sec_ncsr_fund_reports"]
+        assert mcp_ncsr({"formFilter": "ALL_NCSR"})[0]["ticker"] == "OCCI"
+        _, mcp_openlib = registered_map["search_openlibrary_books_catalog"]
+        assert mcp_openlib({"searchQuery": "artificial intelligence"})[0]["editionCount"] == 39
 
 
 # ---------------------------------------------------------------------------
@@ -3638,12 +3874,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "nhtsa-safety-complaints" in out
     assert "uniprot-biotech-proteins" in out
     assert "sec-rw-withdrawn-offerings" in out
+    assert "sec-tender-offers-mna" in out
+    assert "openfda-drug-labels" in out
+    assert "treasury-rates-of-exchange" in out
+    assert "noaa-coops-marine-tides" in out
+    assert "sec-ncsr-fund-reports" in out
+    assert "openlibrary-books-catalog" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 120
+    assert len(catalog_json) == 126
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -3912,6 +4154,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     rw_cost_json = json.loads(capsys.readouterr().out)
     assert rw_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-tender-offers-mna", "--items", "1000", "--json"])
+    assert rc == 0
+    tender_cost_json = json.loads(capsys.readouterr().out)
+    assert tender_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "openfda-drug-labels", "--items", "1000", "--json"])
+    assert rc == 0
+    drug_labels_cost_json = json.loads(capsys.readouterr().out)
+    assert drug_labels_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-rates-of-exchange", "--items", "1000", "--json"])
+    assert rc == 0
+    fx_rates_cost_json = json.loads(capsys.readouterr().out)
+    assert fx_rates_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "noaa-coops-marine-tides", "--items", "1000", "--json"])
+    assert rc == 0
+    tides_cost_json = json.loads(capsys.readouterr().out)
+    assert tides_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-ncsr-fund-reports", "--items", "1000", "--json"])
+    assert rc == 0
+    ncsr_cost_json = json.loads(capsys.readouterr().out)
+    assert ncsr_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openlibrary-books-catalog", "--items", "1000", "--json"])
+    assert rc == 0
+    openlib_cost_json = json.loads(capsys.readouterr().out)
+    assert openlib_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

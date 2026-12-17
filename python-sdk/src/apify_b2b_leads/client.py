@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 120 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 126 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 120 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 126 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 120 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 126 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 120 Typed Convenience Methods ---
+    # --- 126 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3181,9 +3181,145 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_tender_offers_mna(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-tender-offers-mna`` for SEC EDGAR Schedule TO-T, TO-I & 13E-3 M&A tender offers and going-private filings."""
+        return self.run_actor(
+            "sec-tender-offers-mna",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_drug_labels(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        boxed_warning_only: bool | None = None,
+        route: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-drug-labels`` for US FDA openFDA SPL drug labels, Black Box Warnings & indications."""
+        return self.run_actor(
+            "openfda-drug-labels",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                boxed_warning_only=boxed_warning_only,
+                route=route,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_rates_of_exchange(
+        self,
+        *,
+        lookback_days: int | None = None,
+        country: str | None = None,
+        currency: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-rates-of-exchange`` for US Treasury Reporting Rates of Exchange (FX) conversion records."""
+        return self.run_actor(
+            "treasury-rates-of-exchange",
+            _clean_camel_kwargs(
+                extra_input,
+                lookback_days=lookback_days,
+                country=country,
+                currency=currency,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_noaa_coops_marine_tides(
+        self,
+        *,
+        include_latest_water_level: bool | None = None,
+        state: str | None = None,
+        search_query: str | None = None,
+        great_lakes_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``noaa-coops-marine-tides`` for US NOAA CO-OPS tide stations and real-time MLLW water level observations."""
+        return self.run_actor(
+            "noaa-coops-marine-tides",
+            _clean_camel_kwargs(
+                extra_input,
+                include_latest_water_level=include_latest_water_level,
+                state=state,
+                search_query=search_query,
+                great_lakes_only=great_lakes_only,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_ncsr_fund_reports(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-ncsr-fund-reports`` for SEC EDGAR Form N-CSR & N-CSRS mutual fund and ETF shareholder reports."""
+        return self.run_actor(
+            "sec-ncsr-fund-reports",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openlibrary_books_catalog(
+        self,
+        *,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        language: str | None = None,
+        min_editions: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openlibrary-books-catalog`` for Internet Archive Open Library book works, authors, editions & fulltext metadata."""
+        return self.run_actor(
+            "openlibrary-books-catalog",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                sort_by=sort_by,
+                language=language,
+                min_editions=min_editions,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 120 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 126 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3276,7 +3412,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 120 Async Typed Convenience Methods ---
+    # --- 126 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -6133,6 +6269,142 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 date_range=date_range,
                 include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_tender_offers_mna(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-tender-offers-mna`` for SEC EDGAR Schedule TO-T, TO-I & 13E-3 M&A tender offers and going-private filings."""
+        return await self.run_actor(
+            "sec-tender-offers-mna",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_drug_labels(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        boxed_warning_only: bool | None = None,
+        route: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-drug-labels`` for US FDA openFDA SPL drug labels, Black Box Warnings & indications."""
+        return await self.run_actor(
+            "openfda-drug-labels",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                boxed_warning_only=boxed_warning_only,
+                route=route,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_rates_of_exchange(
+        self,
+        *,
+        lookback_days: int | None = None,
+        country: str | None = None,
+        currency: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-rates-of-exchange`` for US Treasury Reporting Rates of Exchange (FX) conversion records."""
+        return await self.run_actor(
+            "treasury-rates-of-exchange",
+            _clean_camel_kwargs(
+                extra_input,
+                lookback_days=lookback_days,
+                country=country,
+                currency=currency,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_noaa_coops_marine_tides(
+        self,
+        *,
+        include_latest_water_level: bool | None = None,
+        state: str | None = None,
+        search_query: str | None = None,
+        great_lakes_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``noaa-coops-marine-tides`` for US NOAA CO-OPS tide stations and real-time MLLW water level observations."""
+        return await self.run_actor(
+            "noaa-coops-marine-tides",
+            _clean_camel_kwargs(
+                extra_input,
+                include_latest_water_level=include_latest_water_level,
+                state=state,
+                search_query=search_query,
+                great_lakes_only=great_lakes_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_ncsr_fund_reports(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-ncsr-fund-reports`` for SEC EDGAR Form N-CSR & N-CSRS mutual fund and ETF shareholder reports."""
+        return await self.run_actor(
+            "sec-ncsr-fund-reports",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openlibrary_books_catalog(
+        self,
+        *,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        language: str | None = None,
+        min_editions: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openlibrary-books-catalog`` for Internet Archive Open Library book works, authors, editions & fulltext metadata."""
+        return await self.run_actor(
+            "openlibrary-books-catalog",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                sort_by=sort_by,
+                language=language,
+                min_editions=min_editions,
                 max_records=max_records,
             ),
         )

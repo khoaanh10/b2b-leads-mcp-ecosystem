@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **120 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **126 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **120 typed convenience methods:** Full autocomplete for every Actor.
+- **126 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 120 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 126 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 120 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 126 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 120 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 126 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 120 Actors in One Line)
+#### FastMCP Server (All 126 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 120 Actors with Pay-Per-Event pricing
+# List all 126 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 120 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 126 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -269,6 +269,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 118 | [`nhtsa-safety-complaints`](https://apify.com/murmuring_booth/nhtsa-safety-complaints) | `$0.0020` | `search_nhtsa_safety_complaints` | Official US DOT NHTSA Complaints By Vehicle REST API for automotive defect reports with ODI numbers, crash/fire flags, injury & death counts, affected components, VIN prefixes & incident narratives |
 | 119 | [`uniprot-biotech-proteins`](https://apify.com/murmuring_booth/uniprot-biotech-proteins) | `$0.0020` | `search_uniprot_biotech_proteins` | Official EMBL-EBI / SIB UniProtKB REST Search API for reviewed Swiss-Prot & TrEMBL proteins with gene names, functional summaries, disease associations, DrugBank, ChEMBL & PDB target cross-references |
 | 120 | [`sec-rw-withdrawn-offerings`](https://apify.com/murmuring_booth/sec-rw-withdrawn-offerings) | `$0.0030` | `scrape_sec_rw_withdrawn_offerings` | Live US SEC EDGAR Form RW, RW WD, AW & AW WD withdrawn offering filings via EFTS search and Archives parsing with CIK, ticker, SIC, Rule 477 flags & withdrawal letter summary excerpts |
+| 121 | [`sec-tender-offers-mna`](https://apify.com/murmuring_booth/sec-tender-offers-mna) | `$0.0035` | `scrape_sec_tender_offers_mna` | Live US SEC EDGAR Schedule TO-T third-party M&A tender offers, Schedule TO-I issuer buybacks & Schedule 13E-3 going-private filings via EFTS search and Archives HTML parsing with tickers, SIC codes, offer prices & cover summary excerpts |
+| 122 | [`openfda-drug-labels`](https://apify.com/murmuring_booth/openfda-drug-labels) | `$0.0020` | `search_openfda_drug_labels` | Official US FDA openFDA Drug Labeling (SPL) REST API with brand/generic names, manufacturers, administration routes, RxCUI codes, Black Box Warnings, indications, warnings & dosage excerpts |
+| 123 | [`treasury-rates-of-exchange`](https://apify.com/murmuring_booth/treasury-rates-of-exchange) | `$0.0020` | `fetch_treasury_rates_of_exchange` | Official US Treasury Fiscal Data Reporting Rates of Exchange v1 REST API with country/currency FX conversion rates, effective dates, fiscal quarters & calendar years |
+| 124 | [`noaa-coops-marine-tides`](https://apify.com/murmuring_booth/noaa-coops-marine-tides) | `$0.0020` | `fetch_noaa_coops_marine_tides` | Official US NOAA CO-OPS coastal and Great Lakes tide stations and real-time MLLW water level observations with coordinates, tide types, sigma values, quality flags & UTC timestamps |
+| 125 | [`sec-ncsr-fund-reports`](https://apify.com/murmuring_booth/sec-ncsr-fund-reports) | `$0.0030` | `scrape_sec_ncsr_fund_reports` | Live US SEC EDGAR Form N-CSR (annual) & N-CSRS (semi-annual) certified mutual fund and ETF shareholder reports via EFTS search and Archives HTML parsing with CIKs, file numbers, period endings & cover excerpts |
+| 126 | [`openlibrary-books-catalog`](https://apify.com/murmuring_booth/openlibrary-books-catalog) | `$0.0020` | `search_openlibrary_books_catalog` | Official Internet Archive Open Library Search API for book works, authors, first publish years, edition counts, ISO 639-2 languages, ebook access flags, cover URLs & fulltext availability |
 
 ---
 

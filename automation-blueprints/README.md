@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 120 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 126 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 59 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 52 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 62 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 55 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (59 Ready-to-Import Blueprints)
+## 1. n8n Workflows (62 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -82,10 +82,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 57 | [`57-openfda-device-food-recall-safety.json`](./n8n/57-openfda-device-food-recall-safety.json) | `openfda-device-recalls`, `openfda-food-adverse-events` | Daily parallel US FDA openFDA medical device recalls + CAERS food, dietary supplement & cosmetic adverse events safety monitor to Sheets & Slack |
 | 58 | [`58-sec-form15-rw-corporate-exits.json`](./n8n/58-sec-form15-rw-corporate-exits.json) | `sec-form-15-deregistrations`, `sec-rw-withdrawn-offerings` | Daily parallel SEC Form 15 deregistrations (excluding ABS trusts) + Form RW/AW withdrawn IPOs & offerings corporate exits feed to Sheets & Slack |
 | 59 | [`59-nhtsa-defects-uniprot-pharma.json`](./n8n/59-nhtsa-defects-uniprot-pharma.json) | `nhtsa-safety-complaints`, `uniprot-biotech-proteins` | Daily parallel US DOT NHTSA automotive safety complaints & crash/fire flags + EMBL-EBI UniProtKB reviewed biotech protein targets intelligence to Sheets & Slack |
+| 60 | [`60-sec-tender-offers-fx-arbitrage.json`](./n8n/60-sec-tender-offers-fx-arbitrage.json) | `sec-tender-offers-mna`, `treasury-rates-of-exchange` | Daily parallel SEC EDGAR Schedule TO-T/TO-I/13E-3 M&A tender offers + US Treasury Reporting Rates of Exchange FX desk synced to Sheets & Slack |
+| 61 | [`61-openfda-labels-ncsr-pharma-fund.json`](./n8n/61-openfda-labels-ncsr-pharma-fund.json) | `openfda-drug-labels`, `sec-ncsr-fund-reports` | Daily parallel US FDA openFDA SPL drug labels & Black Box Warnings + SEC Form N-CSR/N-CSRS mutual fund & ETF shareholder reports synced to Sheets & Slack |
+| 62 | [`62-noaa-tides-maritime-logistics.json`](./n8n/62-noaa-tides-maritime-logistics.json) | `noaa-coops-marine-tides` | Hourly NOAA CO-OPS coastal & Great Lakes tide gauge water-level monitor with high-surge and low-draft maritime port risk alerts to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (52 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (55 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -141,6 +144,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 50 | [`50-openfda-caers-device-compliance.json`](./make/50-openfda-caers-device-compliance.json) | `openfda-food-adverse-events`, `openfda-device-recalls` | CAERS HTTP -> Device Recall HTTP -> Iterator -> Router (Compliance Sheet + Death/Hospitalization/Life Threatening Slack Alert) |
 | 51 | [`51-sec-rw-withdrawn-deal-slack.json`](./make/51-sec-rw-withdrawn-deal-slack.json) | `sec-rw-withdrawn-offerings` | HTTP -> Iterator -> Router (SEC RW/AW Withdrawn Offerings Sheet + Rule 477 / Form RW Slack Alert) |
 | 52 | [`52-nhtsa-automotive-safety-alerts.json`](./make/52-nhtsa-automotive-safety-alerts.json) | `nhtsa-safety-complaints` | HTTP -> Iterator -> Router (NHTSA Complaints Sheet + Crash/Fire/Injury/Death Slack Alert) |
+| 53 | [`53-sec-mna-tender-slack-alerts.json`](./make/53-sec-mna-tender-slack-alerts.json) | `sec-tender-offers-mna` | HTTP -> Iterator -> Router (SEC M&A Tenders Sheet + Third-Party TO-T / Going-Private 13E-3 / Offer Price Slack Alert) |
+| 54 | [`54-openfda-boxed-warning-monitor.json`](./make/54-openfda-boxed-warning-monitor.json) | `openfda-drug-labels` | HTTP -> Iterator -> Router (OpenFDA SPL Labels Sheet + Official FDA Black Box Warning Slack Alert) |
+| 55 | [`55-noaa-coops-port-risk-webhook.json`](./make/55-noaa-coops-port-risk-webhook.json) | `noaa-coops-marine-tides` | HTTP -> Iterator -> Router (NOAA Port Tides Sheet + High Surge / Low Draft Webhook POST + Port Risk Slack Alert) |
 
 ---
 
@@ -162,9 +168,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (95 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (101 APIs)
 
-All 95 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 101 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -265,8 +271,14 @@ All 95 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 93 | `nhtsa-safety-complaints` | `$2.00` | `{"make": "TESLA", "model": "MODEL 3", "modelYear": 2023, "componentFilter": "", "crashOnly": false, "fireOnly": false, "minInjuries": 0, "maxRecords": 20}` | [Docs](../docs/tools/nhtsa-safety-complaints.html) · [Store](https://apify.com/murmuring_booth/nhtsa-safety-complaints) |
 | 94 | `uniprot-biotech-proteins` | `$2.00` | `{"organismId": 9606, "searchQuery": "", "reviewedOnly": true, "minAnnotationScore": 0, "maxRecords": 20}` | [Docs](../docs/tools/uniprot-biotech-proteins.html) · [Store](https://apify.com/murmuring_booth/uniprot-biotech-proteins) |
 | 95 | `sec-rw-withdrawn-offerings` | `$3.00` | `{"formFilter": "ALL_RW_AW", "searchQuery": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-rw-withdrawn-offerings.html) · [Store](https://apify.com/murmuring_booth/sec-rw-withdrawn-offerings) |
+| 96 | `sec-tender-offers-mna` | `$3.50` | `{"formFilter": "ALL_TENDER_MNA", "searchQuery": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-tender-offers-mna.html) · [Store](https://apify.com/murmuring_booth/sec-tender-offers-mna) |
+| 97 | `openfda-drug-labels` | `$2.00` | `{"sortBy": "EFFECTIVE_TIME_DESC", "searchQuery": "", "boxedWarningOnly": false, "route": "", "maxRecords": 20}` | [Docs](../docs/tools/openfda-drug-labels.html) · [Store](https://apify.com/murmuring_booth/openfda-drug-labels) |
+| 98 | `treasury-rates-of-exchange` | `$2.00` | `{"lookbackDays": 365, "country": "", "currency": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-rates-of-exchange.html) · [Store](https://apify.com/murmuring_booth/treasury-rates-of-exchange) |
+| 99 | `noaa-coops-marine-tides` | `$2.00` | `{"includeLatestWaterLevel": true, "state": "", "searchQuery": "", "greatLakesOnly": false, "maxRecords": 20}` | [Docs](../docs/tools/noaa-coops-marine-tides.html) · [Store](https://apify.com/murmuring_booth/noaa-coops-marine-tides) |
+| 100 | `sec-ncsr-fund-reports` | `$3.00` | `{"formFilter": "ALL_NCSR", "searchQuery": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-ncsr-fund-reports.html) · [Store](https://apify.com/murmuring_booth/sec-ncsr-fund-reports) |
+| 101 | `openlibrary-books-catalog` | `$2.00` | `{"searchQuery": "artificial intelligence", "sortBy": "RELEVANCE", "language": "", "minEditions": 0, "maxRecords": 20}` | [Docs](../docs/tools/openlibrary-books-catalog.html) · [Store](https://apify.com/murmuring_booth/openlibrary-books-catalog) |
 
 ---
 
-## Explore All 120 Commercial Actors
+## Explore All 126 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
