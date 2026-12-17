@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 64 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 67 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -3401,6 +3401,182 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_13d_activist_holdings',
+    slug: 'sec-13d-activist-holdings',
+    title: 'SEC 13D & 13G Activist Ownership XML Filings',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 transaction purpose ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Filter by SEC beneficial ownership schedule: 'ALL_OWNERSHIP' (13D, 13D/A, 13G, 13G/A), 'SCHEDULE_13D' (activist 13D & 13D/A), 'SCHEDULE_13G' (passive 13G & 13G/A), or 'ACTIVIST_INITIAL_ONLY' (initial Schedule 13D filings only).",
+          enum: ['ALL_OWNERSHIP', 'SCHEDULE_13D', 'SCHEDULE_13G', 'ACTIVIST_INITIAL_ONLY'],
+          default: 'ALL_OWNERSHIP',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., activist fund name, issuer name, ticker, or keyword like 'board', 'merger', 'Icahn', 'Elliott'). Leave blank to stream all recent filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) mapped to custom SEC EFTS startdt/enddt dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        stateFilter: {
+          type: 'string',
+          description:
+            "Optional 2-letter SEC business state or country code (e.g., 'CA', 'NY', 'TX', 'DE', 'NV') matched against filing biz_states.",
+          default: '',
+        },
+        minPercentOwnership: {
+          type: 'number',
+          description:
+            'Minimum reported percentOfClass threshold (0 to 100; e.g., 5 for >=5% stakes or 10 for >=10% stakes). Requires structured XML details; set to 0 to include all filings.',
+          minimum: 0,
+          maximum: 100,
+          default: 0,
+        },
+        parseXmlDetails: {
+          type: 'boolean',
+          description:
+            "When enabled, fetches and parses each filing's structured EDGAR XML document to extract CUSIP, reportingPersons, aggregateShares, percentOfClass, eventDate, and Item 4 transactionPurpose.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC Schedule 13D/13G stake records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'crates_io_rust_ecosystem',
+    slug: 'crates-io-rust-ecosystem',
+    title: 'Crates.io Rust Packages & Maintainer Leads',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live Rust crates, download metrics, version history, repository/docs URLs, and GitHub maintainer/team ownership directly from the official Crates.io Registry API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Keyword or crate name query passed to Crates.io search (e.g., 'ai', 'serde', 'tokio', 'mcp'). Leave empty to browse all crates by the selected sort order.",
+          default: 'ai',
+        },
+        sortBy: {
+          type: 'string',
+          description: 'Crates.io sort order for search results.',
+          enum: ['recent-downloads', 'downloads', 'recent-updates', 'new', 'relevance'],
+          default: 'recent-downloads',
+        },
+        minDownloads: {
+          type: 'integer',
+          description:
+            'Minimum total all-time downloads required to include a crate in the dataset (0 to 10,000,000,000).',
+          minimum: 0,
+          maximum: 10000000000,
+          default: 1000,
+        },
+        excludeYanked: {
+          type: 'boolean',
+          description: 'When enabled, excludes crates whose latest state is yanked.',
+          default: true,
+        },
+        includeOwners: {
+          type: 'boolean',
+          description:
+            'When enabled, fetches /api/v1/crates/{crate_id}/owners sequentially at <=1 req/sec to enrich ownerLogins, ownerNames, ownerGithubUrls, and ownerTeams.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Crates.io records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'ror_research_org_graph',
+    slug: 'ror-research-org-graph',
+    title: 'ROR Research Organization & Lab Entity Graph',
+    category: 'B2B Enrichment & Security',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract structured R&D organizations, universities, biotech companies, labs, and funders from the official ROR v2 API with parent/child relationship graphs, geolocation, domains, FundRef, ISNI, and Wikidata IDs ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        orgType: {
+          type: 'string',
+          description:
+            "ROR v2 organization category filter ('ALL' disables type filtering; default 'company' targets commercial R&D entities).",
+          enum: [
+            'ALL',
+            'company',
+            'education',
+            'healthcare',
+            'funder',
+            'government',
+            'facility',
+            'nonprofit',
+            'archive',
+            'other',
+          ],
+          default: 'company',
+        },
+        countryCode: {
+          type: 'string',
+          description:
+            "Optional 2-letter ISO country code filtering headquarters location (e.g., 'US', 'DE', 'GB', 'JP'). Leave empty to query all countries.",
+          default: 'US',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional ROR v2 keyword search string (e.g., 'biotech', 'stanford', 'oncology'). Leave empty to browse by organization type and country.",
+          default: '',
+        },
+        statusFilter: {
+          type: 'string',
+          description:
+            "Filter organizations by ROR lifecycle status ('active', 'inactive', 'withdrawn', or 'ALL').",
+          enum: ['active', 'inactive', 'withdrawn', 'ALL'],
+          default: 'active',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized ROR organization records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -3445,7 +3621,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 64 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 67 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -3524,7 +3700,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 66 MCP tool definitions (2 helper meta-tools + 64 Apify Actor tools).
+ * Returns all 69 MCP tool definitions (2 helper meta-tools + 67 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

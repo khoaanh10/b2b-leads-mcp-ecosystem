@@ -102,6 +102,9 @@ EXPECTED_SLUGS = {
     "npm-registry-maintainer-leads",
     "sec-10k-10q-filings",
     "pubchem-pharma-compounds",
+    "sec-13d-activist-holdings",
+    "crates-io-rust-ecosystem",
+    "ror-research-org-graph",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -144,20 +147,23 @@ HARD_PROTOCOL_PRICES = {
     "npm-registry-maintainer-leads": 0.002,
     "sec-10k-10q-filings": 0.002,
     "pubchem-pharma-compounds": 0.002,
+    "sec-13d-activist-holdings": 0.003,
+    "crates-io-rust-ecosystem": 0.002,
+    "ror-research-org-graph": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 64 Actors)
+# 1. Catalog & Client Method Coverage (All 67 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_64_actors() -> None:
-    assert len(ACTORS) == 64
+def test_catalog_contains_all_67_actors() -> None:
+    assert len(ACTORS) == 67
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 64
-    assert len(EXPECTED_SLUGS) == 64
-    assert len(HARD_PROTOCOL_PRICES) == 39
+    assert len({a.method_name for a in ACTORS}) == 67
+    assert len(EXPECTED_SLUGS) == 67
+    assert len(HARD_PROTOCOL_PRICES) == 42
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -168,7 +174,7 @@ def test_catalog_contains_all_64_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_64_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_67_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -206,9 +212,10 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 5
-    assert len(list_actors(category="Financial")) == 9
+    assert len(list_actors(category="Financial")) == 10
     assert len(list_actors(category="Healthcare")) == 12
-    assert len(list_actors(category="Government")) == 15
+    assert len(list_actors(category="Government")) == 16
+    assert len(list_actors(category="B2B Enrichment")) == 6
     assert len(list_actors(category="Web & Crypto")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
@@ -282,7 +289,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_39_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_42_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -498,8 +505,32 @@ def test_sync_client_all_39_hard_protocol_methods_mock_transport() -> None:
             formula_query="",
             max_records=10,
         )
+        client.scrape_sec_13d_activist_holdings(
+            form_filter="SCHEDULE_13D",
+            search_query="Icahn",
+            date_range="90d",
+            state_filter="NY",
+            min_percent_ownership=5.0,
+            parse_xml_details=True,
+            max_records=10,
+        )
+        client.scrape_crates_io_rust(
+            search_query="tokio",
+            sort_by="downloads",
+            min_downloads=10000,
+            exclude_yanked=True,
+            include_owners=True,
+            max_records=10,
+        )
+        client.search_ror_organizations(
+            org_type="company",
+            country_code="US",
+            search_query="biotech",
+            status_filter="active",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 39
+    assert len(requests_log) == 42
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -779,6 +810,39 @@ def test_sync_client_all_39_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-13d-activist-holdings",
+            {
+                "formFilter": "SCHEDULE_13D",
+                "searchQuery": "Icahn",
+                "dateRange": "90d",
+                "stateFilter": "NY",
+                "minPercentOwnership": 5.0,
+                "parseXmlDetails": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "crates-io-rust-ecosystem",
+            {
+                "searchQuery": "tokio",
+                "sortBy": "downloads",
+                "minDownloads": 10000,
+                "excludeYanked": True,
+                "includeOwners": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "ror-research-org-graph",
+            {
+                "orgType": "company",
+                "countryCode": "US",
+                "searchQuery": "biotech",
+                "statusFilter": "active",
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1001,9 +1065,31 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 formula_query="C9H8O4",
                 max_records=5,
             )
+            await client.scrape_sec_13d_activist_holdings(
+                form_filter="ACTIVIST_INITIAL_ONLY",
+                date_range="30d",
+                min_percent_ownership=5.0,
+                parse_xml_details=False,
+                max_records=5,
+            )
+            await client.scrape_crates_io_rust(
+                search_query="serde",
+                sort_by="recent-downloads",
+                min_downloads=1000,
+                exclude_yanked=False,
+                include_owners=False,
+                max_records=5,
+            )
+            await client.search_ror_organizations(
+                org_type="education",
+                country_code="GB",
+                search_query="oxford",
+                status_filter="ALL",
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 30
+    assert len(captured) == 33
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1105,6 +1191,37 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-13d-activist-holdings",
+            {
+                "formFilter": "ACTIVIST_INITIAL_ONLY",
+                "dateRange": "30d",
+                "minPercentOwnership": 5.0,
+                "parseXmlDetails": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "crates-io-rust-ecosystem",
+            {
+                "searchQuery": "serde",
+                "sortBy": "recent-downloads",
+                "minDownloads": 1000,
+                "excludeYanked": False,
+                "includeOwners": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "ror-research-org-graph",
+            {
+                "orgType": "education",
+                "countryCode": "GB",
+                "searchQuery": "oxford",
+                "statusFilter": "ALL",
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1165,7 +1282,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 64
+    assert len(openai_tools) == 67
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1174,7 +1291,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 64
+    assert len(anthropic_tools) == 67
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1189,13 +1306,15 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"ticker": "NVDA", "concept": "Revenues"}])
         if "gleif-corporate-lei-graph" in str(request.url):
             return httpx.Response(200, json=[{"lei": "894500EDC64T52PGFL08", "legalName": "STRIPE"}])
+        if "sec-13d-activist-holdings" in str(request.url):
+            return httpx.Response(200, json=[{"ticker": "RAKR", "isActivist13D": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 64
-        assert len(build_langchain_tools(client)) == 64
-        assert len(build_crewai_tools(client)) == 64
+        assert len(agent_tools) == 67
+        assert len(build_langchain_tools(client)) == 67
+        assert len(build_crewai_tools(client)) == 67
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1239,8 +1358,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 64
-        assert len(registered_map) == 64
+        assert len(names) == 67
+        assert len(registered_map) == 67
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1249,6 +1368,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_xbrl({"tickers": ["NVDA"]})[0]["concept"] == "Revenues"
         _, mcp_gleif = registered_map["fetch_gleif_lei_records"]
         assert mcp_gleif({"entityName": "Stripe"})[0]["legalName"] == "STRIPE"
+        _, mcp_13d = registered_map["scrape_sec_13d_activist_holdings"]
+        assert mcp_13d({"formFilter": "SCHEDULE_13D"})[0]["isActivist13D"] is True
 
 
 # ---------------------------------------------------------------------------
@@ -1283,12 +1404,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "npm-registry-maintainer-leads" in out
     assert "sec-10k-10q-filings" in out
     assert "pubchem-pharma-compounds" in out
+    assert "sec-13d-activist-holdings" in out
+    assert "crates-io-rust-ecosystem" in out
+    assert "ror-research-org-graph" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 64
+    assert len(catalog_json) == 67
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -1317,6 +1441,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     nih_cost_json = json.loads(capsys.readouterr().out)
     assert nih_cost_json["estimated_cost_usd"] == pytest.approx(2.5)
+
+    rc = cli_main(["cost", "sec-13d-activist-holdings", "--items", "1000", "--json"])
+    assert rc == 0
+    sec_13d_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_13d_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

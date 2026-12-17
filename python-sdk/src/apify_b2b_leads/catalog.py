@@ -1,4 +1,4 @@
-"""Catalog of all 64 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 67 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -2550,6 +2550,161 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 500,
                     "description": "Maximum number of normalized PubChem compound records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-13d-activist-holdings",
+        method_name="scrape_sec_13d_activist_holdings",
+        title="SEC 13D & 13G Activist Ownership XML Filings",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live SEC EDGAR Schedule 13D, 13D/A, 13G & 13G/A beneficial ownership XML filings with CUSIPs, reporting persons, shares, ownership % & Item 4 purpose.",
+        default_input={
+            "formFilter": "ALL_OWNERSHIP",
+            "dateRange": "30d",
+            "minPercentOwnership": 0,
+            "parseXmlDetails": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_OWNERSHIP", "SCHEDULE_13D", "SCHEDULE_13G", "ACTIVIST_INITIAL_ONLY"],
+                    "description": "Filter by SEC beneficial ownership schedule: 'ALL_OWNERSHIP' (13D, 13D/A, 13G, 13G/A), 'SCHEDULE_13D' (activist 13D & 13D/A), 'SCHEDULE_13G' (passive 13G & 13G/A), or 'ACTIVIST_INITIAL_ONLY' (initial Schedule 13D filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., activist fund name, issuer name, ticker, or keyword like 'board', 'merger', 'Icahn', 'Elliott'). Leave blank to stream all recent filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) mapped to custom SEC EFTS startdt/enddt dates.",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional 2-letter SEC business state or country code (e.g., 'CA', 'NY', 'TX', 'DE', 'NV') matched against filing biz_states.",
+                },
+                "minPercentOwnership": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Minimum reported percentOfClass threshold (0 to 100; e.g., 5 for >=5% stakes or 10 for >=10% stakes). Requires structured XML details; set to 0 to include all filings.",
+                },
+                "parseXmlDetails": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches and parses each filing's structured EDGAR XML document to extract CUSIP, reportingPersons, aggregateShares, percentOfClass, eventDate, and Item 4 transactionPurpose.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Schedule 13D/13G stake records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="crates-io-rust-ecosystem",
+        method_name="scrape_crates_io_rust",
+        title="Crates.io Rust Packages & Maintainer Leads",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official Crates.io Registry API Rust packages with download trends, version metadata, repository/docs URLs & GitHub maintainer/team ownership.",
+        default_input={
+            "searchQuery": "ai",
+            "sortBy": "recent-downloads",
+            "minDownloads": 1000,
+            "excludeYanked": True,
+            "includeOwners": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Keyword or crate name query passed to Crates.io search (e.g., 'ai', 'serde', 'tokio', 'mcp'). Leave empty to browse all crates by the selected sort order.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["recent-downloads", "downloads", "recent-updates", "new", "relevance"],
+                    "description": "Crates.io sort order for search results.",
+                },
+                "minDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "description": "Minimum total all-time downloads required to include a crate in the dataset (0 to 10,000,000,000).",
+                },
+                "excludeYanked": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes crates whose latest state is yanked.",
+                },
+                "includeOwners": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches /api/v1/crates/{crate_id}/owners sequentially at <=1 req/sec to enrich ownerLogins, ownerNames, ownerGithubUrls, and ownerTeams.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized Crates.io records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="ror-research-org-graph",
+        method_name="search_ror_organizations",
+        title="ROR Research Organization & Lab Entity Graph",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.002,
+        description="Official Research Organization Registry (ROR) v2 API R&D companies, universities, labs & funders with parent/child entity graphs, domains, FundRef, ISNI & Wikidata IDs.",
+        default_input={
+            "orgType": "company",
+            "countryCode": "US",
+            "statusFilter": "active",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "orgType": {
+                    "type": "string",
+                    "enum": [
+                        "ALL",
+                        "company",
+                        "education",
+                        "healthcare",
+                        "funder",
+                        "government",
+                        "facility",
+                        "nonprofit",
+                        "archive",
+                        "other",
+                    ],
+                    "description": "ROR v2 organization category filter ('ALL' disables type filtering; default 'company' targets commercial R&D entities).",
+                },
+                "countryCode": {
+                    "type": "string",
+                    "description": "Optional 2-letter ISO country code filtering headquarters location (e.g., 'US', 'DE', 'GB', 'JP'). Leave empty to query all countries.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional ROR v2 keyword search string (e.g., 'biotech', 'stanford', 'oncology'). Leave empty to browse by organization type and country.",
+                },
+                "statusFilter": {
+                    "type": "string",
+                    "enum": ["active", "inactive", "withdrawn", "ALL"],
+                    "description": "Filter organizations by ROR lifecycle status ('active', 'inactive', 'withdrawn', or 'ALL').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized ROR organization records to extract and push to the dataset (1 to 2,000).",
                 },
             }
         ),

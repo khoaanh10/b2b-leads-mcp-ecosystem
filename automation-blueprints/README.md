@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 64 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 67 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 27 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 20 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 29 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 22 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (27 Ready-to-Import Blueprints)
+## 1. n8n Workflows (29 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -50,10 +50,12 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 25 | [`25-openfda-faers-drugs-safety-monitor.json`](./n8n/25-openfda-faers-drugs-safety-monitor.json) | `openfda-drugs-approvals-nda`, `openfda-faers-drug-events` | Daily pharmacovigilance & pharma BD pipeline unifying FDA Drugs@FDA NDA approvals with serious FAERS adverse event reports |
 | 26 | [`26-npm-maintainer-leads-devrel-outreach.json`](./n8n/26-npm-maintainer-leads-devrel-outreach.json) | `npm-registry-maintainer-leads` | Weekly npm Registry Search v1 scan extracting verified non-noreply maintainer emails, downloads & GitHub repos for DevRel outreach |
 | 27 | [`27-sec-10k-earnings-pubchem-rd-monitor.json`](./n8n/27-sec-10k-earnings-pubchem-rd-monitor.json) | `sec-10k-10q-filings`, `pubchem-pharma-compounds` | Daily earnings & pharma R&D monitor uniting SEC EDGAR 10-K/10-Q/20-F filings with NIH PubChem compound descriptors |
+| 28 | [`28-sec-13d-activist-stake-radar.json`](./n8n/28-sec-13d-activist-stake-radar.json) | `sec-13d-activist-holdings` | Daily SEC EDGAR Schedule 13D/13G activist ownership radar (>=5% stakes, CUSIP & Item 4 purpose) routed to Sheets & Slack |
+| 29 | [`29-crates-io-ror-enterprise-enrichment.json`](./n8n/29-crates-io-ror-enterprise-enrichment.json) | `crates-io-rust-ecosystem`, `ror-research-org-graph` | Weekly Rust Crates.io maintainer leads & Research Organization Registry (ROR) v2 enterprise entity-graph enrichment |
 
 ---
 
-## 2. Make.com Blueprints (20 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (22 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -77,6 +79,8 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 18 | [`18-osv-supply-chain-vuln-alerts.json`](./make/18-osv-supply-chain-vuln-alerts.json) | `osv-supply-chain-vuln-intel` | HTTP -> Iterator -> Router (Sheet Log + CRITICAL/HIGH Slack Alert) |
 | 19 | [`19-sec-10k-ai-risk-filing-alerts.json`](./make/19-sec-10k-ai-risk-filing-alerts.json) | `sec-10k-10q-filings` | HTTP -> Iterator -> Router (SEC AI Risk Filings Sheet + Slack Alert) |
 | 20 | [`20-npm-maintainer-lead-enrichment.json`](./make/20-npm-maintainer-lead-enrichment.json) | `npm-registry-maintainer-leads` | HTTP -> Iterator -> Router (npm Maintainer Sheet + >=10k DL Slack Alert) |
+| 21 | [`21-sec-13d-hedge-fund-stake-alerts.json`](./make/21-sec-13d-hedge-fund-stake-alerts.json) | `sec-13d-activist-holdings` | HTTP -> Iterator -> Router (SEC 13D/13G Sheet + >=5% Stake Slack Alert) |
+| 22 | [`22-crates-io-rust-maintainer-crm.json`](./make/22-crates-io-rust-maintainer-crm.json) | `crates-io-rust-ecosystem` | HTTP -> Iterator -> Router (Crates.io Maintainer CRM Sheet + >=100k Recent DL Slack Alert) |
 
 ---
 
@@ -98,9 +102,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (39 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (42 APIs)
 
-All 39 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 42 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -145,8 +149,11 @@ All 39 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 37 | `npm-registry-maintainer-leads` | `$2.00` | `{"searchQuery": "mcp", "minMonthlyDownloads": 1000, "requireEmail": true, "maxRecords": 20}` | [Docs](../docs/tools/npm-registry-maintainer-leads.html) · [Store](https://apify.com/murmuring_booth/npm-registry-maintainer-leads) |
 | 38 | `sec-10k-10q-filings` | `$2.00` | `{"formFilter": "ALL_PERIODIC", "dateRange": "30d", "maxRecords": 20}` | [Docs](../docs/tools/sec-10k-10q-filings.html) · [Store](https://apify.com/murmuring_booth/sec-10k-10q-filings) |
 | 39 | `pubchem-pharma-compounds` | `$2.00` | `{"compoundNames": ["semaglutide", "atorvastatin", "aspirin", "caffeine"], "maxRecords": 20}` | [Docs](../docs/tools/pubchem-pharma-compounds.html) · [Store](https://apify.com/murmuring_booth/pubchem-pharma-compounds) |
+| 40 | `sec-13d-activist-holdings` | `$3.00` | `{"formFilter": "ALL_OWNERSHIP", "dateRange": "30d", "minPercentOwnership": 5, "maxRecords": 20}` | [Docs](../docs/tools/sec-13d-activist-holdings.html) · [Store](https://apify.com/murmuring_booth/sec-13d-activist-holdings) |
+| 41 | `crates-io-rust-ecosystem` | `$2.00` | `{"searchQuery": "ai", "sortBy": "recent-downloads", "minDownloads": 1000, "maxRecords": 20}` | [Docs](../docs/tools/crates-io-rust-ecosystem.html) · [Store](https://apify.com/murmuring_booth/crates-io-rust-ecosystem) |
+| 42 | `ror-research-org-graph` | `$2.00` | `{"orgType": "company", "countryCode": "US", "statusFilter": "active", "maxRecords": 20}` | [Docs](../docs/tools/ror-research-org-graph.html) · [Store](https://apify.com/murmuring_booth/ror-research-org-graph) |
 
 ---
 
-## Explore All 64 Commercial Actors
+## Explore All 67 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

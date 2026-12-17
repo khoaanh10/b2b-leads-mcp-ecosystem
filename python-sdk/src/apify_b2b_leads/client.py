@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 64 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 67 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 64 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 67 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 64 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 67 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 64 Typed Convenience Methods ---
+    # --- 67 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -1857,9 +1857,84 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_13d_activist_holdings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        state_filter: str | None = None,
+        min_percent_ownership: float | None = None,
+        parse_xml_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-13d-activist-holdings`` for SEC EDGAR Schedule 13D & 13G activist ownership XML filings."""
+        return self.run_actor(
+            "sec-13d-activist-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                state_filter=state_filter,
+                min_percent_ownership=min_percent_ownership,
+                parse_xml_details=parse_xml_details,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_crates_io_rust(
+        self,
+        *,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        min_downloads: int | None = None,
+        exclude_yanked: bool | None = None,
+        include_owners: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``crates-io-rust-ecosystem`` for Crates.io Rust packages, download metrics & GitHub maintainer leads."""
+        return self.run_actor(
+            "crates-io-rust-ecosystem",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                sort_by=sort_by,
+                min_downloads=min_downloads,
+                exclude_yanked=exclude_yanked,
+                include_owners=include_owners,
+                max_records=max_records,
+            ),
+        )
+
+    def search_ror_organizations(
+        self,
+        *,
+        org_type: str | None = None,
+        country_code: str | None = None,
+        search_query: str | None = None,
+        status_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``ror-research-org-graph`` for ROR v2 research organizations, parent graphs & FundRef/ISNI/Wikidata IDs."""
+        return self.run_actor(
+            "ror-research-org-graph",
+            _clean_camel_kwargs(
+                extra_input,
+                org_type=org_type,
+                country_code=country_code,
+                search_query=search_query,
+                status_filter=status_filter,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 64 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 67 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -1952,7 +2027,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 64 Async Typed Convenience Methods ---
+    # --- 67 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -3485,6 +3560,81 @@ class AsyncB2BLeadsClient(_BaseClient):
                 extra_input,
                 compound_names=compound_names,
                 formula_query=formula_query,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_13d_activist_holdings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        state_filter: str | None = None,
+        min_percent_ownership: float | None = None,
+        parse_xml_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-13d-activist-holdings`` for SEC EDGAR Schedule 13D & 13G activist ownership XML filings."""
+        return await self.run_actor(
+            "sec-13d-activist-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                state_filter=state_filter,
+                min_percent_ownership=min_percent_ownership,
+                parse_xml_details=parse_xml_details,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_crates_io_rust(
+        self,
+        *,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        min_downloads: int | None = None,
+        exclude_yanked: bool | None = None,
+        include_owners: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``crates-io-rust-ecosystem`` for Crates.io Rust packages, download metrics & GitHub maintainer leads."""
+        return await self.run_actor(
+            "crates-io-rust-ecosystem",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                sort_by=sort_by,
+                min_downloads=min_downloads,
+                exclude_yanked=exclude_yanked,
+                include_owners=include_owners,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_ror_organizations(
+        self,
+        *,
+        org_type: str | None = None,
+        country_code: str | None = None,
+        search_query: str | None = None,
+        status_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``ror-research-org-graph`` for ROR v2 research organizations, parent graphs & FundRef/ISNI/Wikidata IDs."""
+        return await self.run_actor(
+            "ror-research-org-graph",
+            _clean_camel_kwargs(
+                extra_input,
+                org_type=org_type,
+                country_code=country_code,
+                search_query=search_query,
+                status_filter=status_filter,
                 max_records=max_records,
             ),
         )

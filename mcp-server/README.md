@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 64 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 67 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **64 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **67 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **66 Ready-to-Use MCP Tools**: All **64 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **69 Ready-to-Use MCP Tools**: All **67 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 64 B2B lead Actors & pricing
+# List all 67 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 64 Actors synchronously
+// Run any of the 67 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 64 Included Apify Actors & Pay-Per-Event Pricing
+## All 67 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -213,6 +213,9 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 62 | `npm_registry_maintainer_leads` | Developer & Research | \$2.00 | npm Registry Search API package downloads, maintainer emails & GitHub repository links | [Open Actor](https://apify.com/murmuring_booth/npm-registry-maintainer-leads) |
 | 63 | `sec_10k_10q_filings` | Financial & SEC Filings | \$2.00 | SEC EDGAR 10-K, 10-Q & 20-F annual/quarterly public earnings filings EFTS API | [Open Actor](https://apify.com/murmuring_booth/sec-10k-10q-filings) |
 | 64 | `pubchem_pharma_compounds` | Compliance & GovTech | \$2.00 | NIH PubChem PUG-REST pharmaceutical compound SMILES, InChIKey & molecular properties API | [Open Actor](https://apify.com/murmuring_booth/pubchem-pharma-compounds) |
+| 65 | `sec_13d_activist_holdings` | Financial & SEC Filings | \$3.00 | SEC EDGAR Schedule 13D/13G activist ownership stakes, CUSIP, shares, % & Item 4 purpose XML API | [Open Actor](https://apify.com/murmuring_booth/sec-13d-activist-holdings) |
+| 66 | `crates_io_rust_ecosystem` | Developer & Research | \$2.00 | Crates.io Rust packages, download metrics, versions, repos & GitHub maintainer/team leads API | [Open Actor](https://apify.com/murmuring_booth/crates-io-rust-ecosystem) |
+| 67 | `ror_research_org_graph` | B2B Enrichment & Security | \$2.00 | ROR v2 research organizations, labs & biotech companies with parent/child graphs, domains & IDs | [Open Actor](https://apify.com/murmuring_booth/ror-research-org-graph) |
 
 ---
 
