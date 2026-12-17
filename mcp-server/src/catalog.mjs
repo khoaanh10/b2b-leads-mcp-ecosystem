@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 180 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 186 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -9440,6 +9440,308 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_424b3_merger_prospectuses',
+    slug: 'sec-424b3-merger-prospectuses',
+    title: 'SEC 424B3 Merger, Resale & Note Prospectuses API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 424B3 merger proxy prospectuses, selling-stockholder resale registrations, and note pricing supplements with CIK, multi-ticker symbols, co-filing entities, cover summaries, and category classification via SEC EDGAR EFTS ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) for SEC Form 424B3 filing dates, mapped cleanly to SEC EFTS custom startdt and enddt.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS 'q' parameter (e.g., 'selling stockholders', 'merger', 'resale', 'warrants', 'convertible'). Leave empty to retrieve all Form 424B3 prospectuses.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives HTML document to extract summaryExcerpt (up to 450 chars) and classify prospectusCategory from cover wording.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 424B3 prospectus records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_6k_foreign_current_reports',
+    slug: 'sec-6k-foreign-current-reports',
+    title: 'SEC Form 6-K Foreign Issuer Current Reports API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live SEC Form 6-K and 6-K/A foreign private issuer current reports via official SEC EDGAR EFTS and Archives HTML, with CIK, tickers, co-filers, period of report, cover-page excerpts, and financial results flags ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Form 6-K scope to extract: 'ALL_6K' (6-K & 6-K/A), 'INITIAL_6K' (initial Form 6-K reports only), or 'AMENDED_6KA' (Form 6-K/A amendments only).",
+          enum: ['ALL_6K', 'INITIAL_6K', 'AMENDED_6KA'],
+          default: 'ALL_6K',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query ('q' parameter), such as 'earnings', 'dividend', 'guidance', 'acquisition', or a ticker/company name. Leave empty for all recent Form 6-K filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.',
+          enum: ['1d', '7d', '30d', '90d'],
+          default: '7d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and mentionsFinancialResults.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 6-K records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_20f_foreign_annual_reports',
+    slug: 'sec-20f-foreign-annual-reports',
+    title: 'SEC Form 20-F Foreign Annual Reports API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 20-F and 20-F/A foreign private issuer annual reports via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, SIC, locations, period of report, file numbers, accounting standard (IFRS / US GAAP), and cover-page excerpts ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Form 20-F scope to extract: 'ALL_20F' (20-F & 20-F/A), 'INITIAL_20F' (initial Form 20-F filings only), or 'AMENDED_20FA' (amended Form 20-F/A filings only).",
+          enum: ['ALL_20F', 'INITIAL_20F', 'AMENDED_20FA'],
+          default: 'ALL_20F',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query ('q' parameter), such as 'IFRS', 'semiconductor', 'ADR', 'biotechnology', or a company/ticker name. Leave empty to retrieve all recent Form 20-F filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.',
+          enum: ['30d', '90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and accountingStandard ('IFRS', 'US_GAAP', or null).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 20-F records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_posam_effective_amendments',
+    slug: 'sec-posam-effective-amendments',
+    title: 'SEC Form POS AM Post-Effective Amendments API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form POS AM post-effective registration amendments via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, file numbers, underlying S-1/S-3/F-1/S-4 form hints, and cover-page summary excerpts ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.',
+          enum: ['30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query ('q' parameter), such as 'selling stockholders', 'warrants', 'deregister', 'Form S-1', or a company/ticker name. Leave empty for all recent Form POS AM filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and underlyingFormHint (FORM_S1, FORM_S3, FORM_F1, FORM_S4, or null).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form POS AM records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_424b4_final_prospectuses',
+    slug: 'sec-424b4-final-prospectuses',
+    title: 'SEC 424B4 Final IPO & Offering Prospectuses API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) for SEC Form 424B4 filing dates, mapped cleanly to SEC EFTS custom startdt and enddt.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS 'q' parameter (e.g., 'initial public offering', 'underwriters', 'common stock', 'Nasdaq'). Leave empty to retrieve all Form 424B4 prospectuses.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives HTML document to extract summaryExcerpt (up to 450 chars) and detect isIpoProspectus from cover wording.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 424B4 prospectus records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_fwp_deal_prospectuses',
+    slug: 'sec-fwp-deal-prospectuses',
+    title: 'SEC Form FWP Deal Prospectuses & Term Sheets API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form FWP free writing prospectuses, bond pricing term sheets, bank structured note marketing filings, and equity deal summaries with CIK, tickers, co-filing entities, dealCategory classification, and cover excerpts via SEC EDGAR EFTS ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            "Lookback window relative to today (UTC) for SEC Form FWP filing dates, mapped cleanly to SEC EFTS custom startdt and enddt ('1d', '7d', '30d', or '90d').",
+          enum: ['1d', '7d', '30d', '90d'],
+          default: '7d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS 'q' parameter (e.g., 'pricing term sheet', 'senior notes', 'autocallable', 'Goldman'). Leave empty to retrieve all Form FWP filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives Form FWP HTML document to extract summaryExcerpt (up to 450 chars) and classify dealCategory conservatively from cover text.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form FWP deal prospectus records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -9484,7 +9786,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 180 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 186 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -9563,7 +9865,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 182 MCP tool definitions (2 helper meta-tools + 180 Apify Actor tools).
+ * Returns all 188 MCP tool definitions (2 helper meta-tools + 186 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

@@ -218,6 +218,12 @@ EXPECTED_SLUGS = {
     "sec-10ka-restatements",
     "openfda-device-udi",
     "treasury-interest-expense",
+    "sec-424b3-merger-prospectuses",
+    "sec-6k-foreign-current-reports",
+    "sec-20f-foreign-annual-reports",
+    "sec-posam-effective-amendments",
+    "sec-424b4-final-prospectuses",
+    "sec-fwp-deal-prospectuses",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -376,20 +382,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-10ka-restatements": 0.003,
     "openfda-device-udi": 0.002,
     "treasury-interest-expense": 0.002,
+    "sec-424b3-merger-prospectuses": 0.003,
+    "sec-6k-foreign-current-reports": 0.003,
+    "sec-20f-foreign-annual-reports": 0.003,
+    "sec-posam-effective-amendments": 0.003,
+    "sec-424b4-final-prospectuses": 0.003,
+    "sec-fwp-deal-prospectuses": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 180 Actors)
+# 1. Catalog & Client Method Coverage (All 186 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_180_actors() -> None:
-    assert len(ACTORS) == 180
+def test_catalog_contains_all_186_actors() -> None:
+    assert len(ACTORS) == 186
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 180
-    assert len(EXPECTED_SLUGS) == 180
-    assert len(HARD_PROTOCOL_PRICES) == 155
+    assert len({a.method_name for a in ACTORS}) == 186
+    assert len(EXPECTED_SLUGS) == 186
+    assert len(HARD_PROTOCOL_PRICES) == 161
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -400,7 +412,7 @@ def test_catalog_contains_all_180_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_180_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_186_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -438,7 +450,7 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 62
+    assert len(list_actors(category="Financial")) == 68
     assert len(list_actors(category="Healthcare")) == 24
     assert len(list_actors(category="Government")) == 41
     assert len(list_actors(category="B2B Enrichment")) == 12
@@ -517,7 +529,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_155_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_161_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1587,8 +1599,52 @@ def test_sync_client_all_155_hard_protocol_methods_mock_transport() -> None:
             sort_by="DATE_DESC",
             max_records=10,
         )
+        client.scrape_sec_424b3_merger_prospectuses(
+            date_range="30d",
+            search_query="selling stockholders",
+            company_filter="GLOH",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_6k_foreign_current_reports(
+            form_filter="ALL_6K",
+            search_query="earnings",
+            company_filter="HSBC",
+            date_range="7d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_20f_foreign_annual_reports(
+            form_filter="ALL_20F",
+            search_query="IFRS",
+            company_filter="ARQQ",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_posam_effective_amendments(
+            date_range="90d",
+            search_query="Form S-3",
+            company_filter="AYTU",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_424b4_final_prospectuses(
+            date_range="30d",
+            search_query="initial public offering",
+            company_filter="LIS",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_fwp_deal_prospectuses(
+            date_range="7d",
+            search_query="Citigroup",
+            company_filter="CITIGROUP",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 155
+    assert len(requests_log) == 161
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3070,6 +3126,68 @@ def test_sync_client_all_155_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-424b3-merger-prospectuses",
+            {
+                "dateRange": "30d",
+                "searchQuery": "selling stockholders",
+                "companyFilter": "GLOH",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-6k-foreign-current-reports",
+            {
+                "formFilter": "ALL_6K",
+                "searchQuery": "earnings",
+                "companyFilter": "HSBC",
+                "dateRange": "7d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-20f-foreign-annual-reports",
+            {
+                "formFilter": "ALL_20F",
+                "searchQuery": "IFRS",
+                "companyFilter": "ARQQ",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-posam-effective-amendments",
+            {
+                "dateRange": "90d",
+                "searchQuery": "Form S-3",
+                "companyFilter": "AYTU",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-424b4-final-prospectuses",
+            {
+                "dateRange": "30d",
+                "searchQuery": "initial public offering",
+                "companyFilter": "LIS",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-fwp-deal-prospectuses",
+            {
+                "dateRange": "7d",
+                "searchQuery": "Citigroup",
+                "companyFilter": "CITIGROUP",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4142,9 +4260,53 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 sort_by="EXPENSE_DESC",
                 max_records=5,
             )
+            await client.scrape_sec_424b3_merger_prospectuses(
+                date_range="90d",
+                search_query="merger",
+                company_filter="SCNLF",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_6k_foreign_current_reports(
+                form_filter="INITIAL_6K",
+                search_query="dividend",
+                company_filter="RACE",
+                date_range="30d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_20f_foreign_annual_reports(
+                form_filter="AMENDED_20FA",
+                search_query="ADR",
+                company_filter="MHUAF",
+                date_range="3y",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_posam_effective_amendments(
+                date_range="1y",
+                search_query="warrants",
+                company_filter="AYTU",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_424b4_final_prospectuses(
+                date_range="90d",
+                search_query="Nasdaq",
+                company_filter="NXL",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_fwp_deal_prospectuses(
+                date_range="30d",
+                search_query="senior notes",
+                company_filter="JPM",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 146
+    assert len(captured) == 152
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -5444,6 +5606,68 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-424b3-merger-prospectuses",
+            {
+                "dateRange": "90d",
+                "searchQuery": "merger",
+                "companyFilter": "SCNLF",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-6k-foreign-current-reports",
+            {
+                "formFilter": "INITIAL_6K",
+                "searchQuery": "dividend",
+                "companyFilter": "RACE",
+                "dateRange": "30d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-20f-foreign-annual-reports",
+            {
+                "formFilter": "AMENDED_20FA",
+                "searchQuery": "ADR",
+                "companyFilter": "MHUAF",
+                "dateRange": "3y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-posam-effective-amendments",
+            {
+                "dateRange": "1y",
+                "searchQuery": "warrants",
+                "companyFilter": "AYTU",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-424b4-final-prospectuses",
+            {
+                "dateRange": "90d",
+                "searchQuery": "Nasdaq",
+                "companyFilter": "NXL",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-fwp-deal-prospectuses",
+            {
+                "dateRange": "30d",
+                "searchQuery": "senior notes",
+                "companyFilter": "JPM",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -5504,7 +5728,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 180
+    assert len(openai_tools) == 186
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -5513,7 +5737,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 180
+    assert len(anthropic_tools) == 186
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -5756,13 +5980,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"recordKey": "3daaecad-5d00-448d-bd24-36083b19fd73", "brandName": "VBR-11 Device", "mriSafety": "MR Conditional", "isRx": True}])
         if "treasury-interest-expense" in str(request.url):
             return httpx.Response(200, json=[{"recordId": "2026-11-30:1:Treasury Notes", "expenseTypeDesc": "Treasury Notes", "monthExpenseBillionsUsd": 45.006, "fiscalPeriod": "FY2027 Q1"}])
+        if "sec-424b3-merger-prospectuses" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001683168-26-009610", "formType": "424B3", "companyName": "Glow Holdings, Inc.", "primaryTicker": "GLOH", "prospectusCategory": "PROSPECTUS_SUPPLEMENT"}])
+        if "sec-6k-foreign-current-reports" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001654954-26-010630", "formType": "6-K", "companyName": "HSBC HOLDINGS PLC", "primaryTicker": "HSBC", "mentionsFinancialResults": True}])
+        if "sec-20f-foreign-annual-reports" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001104659-26-138101", "formType": "20-F", "companyName": "Arqit Quantum Inc.", "primaryTicker": "ARQQ", "accountingStandard": "IFRS"}])
+        if "sec-posam-effective-amendments" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001104659-26-138252", "formType": "POS AM", "companyName": "AYTU BIOPHARMA, INC", "primaryTicker": "AYTU", "underlyingFormHint": "FORM_S3"}])
+        if "sec-424b4-final-prospectuses" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001829126-26-013539", "formType": "424B4", "companyName": "Nexalin Technology, Inc.", "primaryTicker": "NXL", "isIpoProspectus": True}])
+        if "sec-fwp-deal-prospectuses" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001918704-26-039501", "formType": "FWP", "companyName": "CITIGROUP INC", "primaryTicker": "C", "dealCategory": "STRUCTURED_NOTE"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 180
-        assert len(build_langchain_tools(client)) == 180
-        assert len(build_crewai_tools(client)) == 180
+        assert len(agent_tools) == 186
+        assert len(build_langchain_tools(client)) == 186
+        assert len(build_crewai_tools(client)) == 186
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -5806,8 +6042,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 180
-        assert len(registered_map) == 180
+        assert len(names) == 186
+        assert len(registered_map) == 186
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -6044,6 +6280,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_udi({"mriSafetyFilter": "MR_CONDITIONAL"})[0]["mriSafety"] == "MR Conditional"
         _, mcp_int = registered_map["fetch_treasury_interest_expense"]
         assert mcp_int({"expenseGroupFilter": "ALL"})[0]["monthExpenseBillionsUsd"] == pytest.approx(45.006)
+        _, mcp_424b3 = registered_map["scrape_sec_424b3_merger_prospectuses"]
+        assert mcp_424b3({"dateRange": "30d"})[0]["prospectusCategory"] == "PROSPECTUS_SUPPLEMENT"
+        _, mcp_6k = registered_map["scrape_sec_6k_foreign_current_reports"]
+        assert mcp_6k({"formFilter": "ALL_6K"})[0]["mentionsFinancialResults"] is True
+        _, mcp_20f = registered_map["scrape_sec_20f_foreign_annual_reports"]
+        assert mcp_20f({"formFilter": "ALL_20F"})[0]["accountingStandard"] == "IFRS"
+        _, mcp_posam = registered_map["scrape_sec_posam_effective_amendments"]
+        assert mcp_posam({"dateRange": "90d"})[0]["underlyingFormHint"] == "FORM_S3"
+        _, mcp_424b4 = registered_map["scrape_sec_424b4_final_prospectuses"]
+        assert mcp_424b4({"dateRange": "30d"})[0]["isIpoProspectus"] is True
+        _, mcp_fwp = registered_map["scrape_sec_fwp_deal_prospectuses"]
+        assert mcp_fwp({"dateRange": "7d"})[0]["dealCategory"] == "STRUCTURED_NOTE"
 
 
 # ---------------------------------------------------------------------------
@@ -6194,12 +6442,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-10ka-restatements" in out
     assert "openfda-device-udi" in out
     assert "treasury-interest-expense" in out
+    assert "sec-424b3-merger-prospectuses" in out
+    assert "sec-6k-foreign-current-reports" in out
+    assert "sec-20f-foreign-annual-reports" in out
+    assert "sec-posam-effective-amendments" in out
+    assert "sec-424b4-final-prospectuses" in out
+    assert "sec-fwp-deal-prospectuses" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 180
+    assert len(catalog_json) == 186
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -6768,6 +7022,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     int_cost_json = json.loads(capsys.readouterr().out)
     assert int_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-424b3-merger-prospectuses", "--items", "1000", "--json"])
+    assert rc == 0
+    b3_cost_json = json.loads(capsys.readouterr().out)
+    assert b3_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-6k-foreign-current-reports", "--items", "1000", "--json"])
+    assert rc == 0
+    k6_cost_json = json.loads(capsys.readouterr().out)
+    assert k6_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-20f-foreign-annual-reports", "--items", "1000", "--json"])
+    assert rc == 0
+    f20_cost_json = json.loads(capsys.readouterr().out)
+    assert f20_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-posam-effective-amendments", "--items", "1000", "--json"])
+    assert rc == 0
+    posam_cost_json = json.loads(capsys.readouterr().out)
+    assert posam_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-424b4-final-prospectuses", "--items", "1000", "--json"])
+    assert rc == 0
+    b4_cost_json = json.loads(capsys.readouterr().out)
+    assert b4_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-fwp-deal-prospectuses", "--items", "1000", "--json"])
+    assert rc == 0
+    fwp_cost_json = json.loads(capsys.readouterr().out)
+    assert fwp_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

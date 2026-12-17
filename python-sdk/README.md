@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **180 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **186 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **180 typed convenience methods:** Full autocomplete for every Actor.
+- **186 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 180 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 186 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 180 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 186 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 180 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 186 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 180 Actors in One Line)
+#### FastMCP Server (All 186 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 180 Actors with Pay-Per-Event pricing
+# List all 186 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 180 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 186 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -329,6 +329,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 178 | [`sec-10ka-restatements`](https://apify.com/murmuring_booth/sec-10ka-restatements) | `$0.0030` | `scrape_sec_10ka_restatements` | Live US SEC EDGAR Form 10-K/A annual report amendments and financial restatements via EFTS search and Archives HTML parsing with CIK, tickers, period of report, explanatory notes & restatement/material weakness flags |
 | 179 | [`openfda-device-udi`](https://apify.com/murmuring_booth/openfda-device-udi) | `$0.0020` | `search_openfda_device_udi` | Official US FDA openFDA Device UDI (GUDID) REST API across 5M+ medical devices with brand/manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC flags, product codes & GMDN terms |
 | 180 | [`treasury-interest-expense`](https://apify.com/murmuring_booth/treasury-interest-expense) | `$0.0020` | `fetch_treasury_interest_expense` | Official US Treasury Fiscal Data REST API v2 for monthly and fiscal year-to-date (FYTD) interest expense on public debt (Notes, Bonds, Bills, TIPS, FRNs, Savings Bonds, SLGS & Govt Account Series) with USD billions normalization |
+| 181 | [`sec-424b3-merger-prospectuses`](https://apify.com/murmuring_booth/sec-424b3-merger-prospectuses) | `$0.0030` | `scrape_sec_424b3_merger_prospectuses` | Live US SEC EDGAR Form 424B3 merger proxy prospectuses, selling-stockholder resale registrations, and note pricing supplements via EFTS search and Archives HTML parsing with CIK, multi-ticker symbols, co-filing entities, cover summaries & category classification |
+| 182 | [`sec-6k-foreign-current-reports`](https://apify.com/murmuring_booth/sec-6k-foreign-current-reports) | `$0.0030` | `scrape_sec_6k_foreign_current_reports` | Live US SEC EDGAR Form 6-K and 6-K/A foreign private issuer current reports via EFTS search and Archives HTML parsing with CIK, tickers, co-filers, period of report, cover-page excerpts & financial results flags |
+| 183 | [`sec-20f-foreign-annual-reports`](https://apify.com/murmuring_booth/sec-20f-foreign-annual-reports) | `$0.0030` | `scrape_sec_20f_foreign_annual_reports` | Live US SEC EDGAR Form 20-F and 20-F/A foreign private issuer annual reports via EFTS search and Archives HTML parsing with CIK, tickers, co-filers, SIC, locations, period of report, file numbers, accounting standard (IFRS / US GAAP) & cover excerpts |
+| 184 | [`sec-posam-effective-amendments`](https://apify.com/murmuring_booth/sec-posam-effective-amendments) | `$0.0030` | `scrape_sec_posam_effective_amendments` | Live US SEC EDGAR Form POS AM post-effective registration amendments via EFTS search and Archives HTML parsing with CIK, tickers, co-filers, file numbers, underlying S-1/S-3/F-1/S-4 form hints & cover-page summary excerpts |
+| 185 | [`sec-424b4-final-prospectuses`](https://apify.com/murmuring_booth/sec-424b4-final-prospectuses) | `$0.0030` | `scrape_sec_424b4_final_prospectuses` | Live US SEC EDGAR Form 424B4 final IPO and priced offering prospectuses via EFTS search and Archives HTML parsing with CIK, multi-ticker symbols, co-filing entities, cover-page excerpts & IPO prospectus classification |
+| 186 | [`sec-fwp-deal-prospectuses`](https://apify.com/murmuring_booth/sec-fwp-deal-prospectuses) | `$0.0030` | `scrape_sec_fwp_deal_prospectuses` | Live US SEC EDGAR Form FWP free writing prospectuses, bond pricing term sheets, bank structured note marketing filings, and equity deal summaries via EFTS search and Archives HTML parsing with CIK, tickers, co-filing entities, dealCategory & cover excerpts |
 
 ---
 

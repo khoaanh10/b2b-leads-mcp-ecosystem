@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 180 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 186 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **180 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **186 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **182 Ready-to-Use MCP Tools**: All **180 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **188 Ready-to-Use MCP Tools**: All **186 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 180 B2B lead Actors & pricing
+# List all 186 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 180 Actors synchronously
+// Run any of the 186 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 180 Included Apify Actors & Pay-Per-Event Pricing
+## All 186 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -329,6 +329,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 178 | `sec_10ka_restatements` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 10-K/A annual report amendments, financial restatements & material weakness flags API | [Open Actor](https://apify.com/murmuring_booth/sec-10ka-restatements) |
 | 179 | `openfda_device_udi` | Compliance & GovTech | \$2.00 | US FDA openFDA GUDID medical device UDI records (5M+ devices), MRI safety & GMDN terms API | [Open Actor](https://apify.com/murmuring_booth/openfda-device-udi) |
 | 180 | `treasury_interest_expense` | Financial & SEC Filings | \$2.00 | US Treasury monthly & FYTD interest expense on public debt (Notes, Bonds, Bills, TIPS & Govt Account) API | [Open Actor](https://apify.com/murmuring_booth/treasury-interest-expense) |
+| 181 | `sec_424b3_merger_prospectuses` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 424B3 merger proxy prospectuses, selling-stockholder resale & note pricing supplements API | [Open Actor](https://apify.com/murmuring_booth/sec-424b3-merger-prospectuses) |
+| 182 | `sec_6k_foreign_current_reports` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 6-K & 6-K/A foreign private issuer current reports, earnings releases & material disclosures API | [Open Actor](https://apify.com/murmuring_booth/sec-6k-foreign-current-reports) |
+| 183 | `sec_20f_foreign_annual_reports` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 20-F & 20-F/A foreign private issuer annual reports, IFRS/US GAAP detection & cover excerpts API | [Open Actor](https://apify.com/murmuring_booth/sec-20f-foreign-annual-reports) |
+| 184 | `sec_posam_effective_amendments` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form POS AM post-effective registration amendments, S-1/S-3/F-1/S-4 form hints & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-posam-effective-amendments) |
+| 185 | `sec_424b4_final_prospectuses` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 424B4 final IPO & priced offering prospectuses, IPO flags & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-424b4-final-prospectuses) |
+| 186 | `sec_fwp_deal_prospectuses` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form FWP free writing prospectuses, bond term sheets, structured note deals & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-fwp-deal-prospectuses) |
 
 ---
 

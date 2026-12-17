@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC 424B4 Final IPO &amp; Offering Prospectuses API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-424b4-final-prospectuses.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC 424B4 Final IPO &amp; Offering Prospectuses API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-424b4-final-prospectuses.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC 424B4 Final IPO &amp; Offering Prospectuses API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC 424B4 Final IPO & Offering Prospectuses API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-424b4-final-prospectuses.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-424b4-final-prospectuses"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC 424B4 Final IPO & Offering Prospectuses API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC 424B4 Final IPO & Offering Prospectuses API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-424b4-final-prospectuses straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">186 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-424b4-final-prospectuses</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC 424B4 Final IPO &amp; Offering Prospectuses API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-424b4-final-prospectuses" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-424b4-final-prospectuses</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR Form 424B4 Search — Queries 10,000+ final IPO and priced equity offering prospectuses across 7d, 30d, 90d, or 1y UTC lookback windows via official SEC EDGAR EFTS with optional full-text searchQuery.</li><li>Accession Deduplication &amp; Multi-Ticker Extraction — Deduplicates multi-document EFTS hits by accessionNumber, ranking primary .htm prospectuses ahead of exhibits and parsing primaryTicker, full tickers array, coFilingEntities, CIK, SIC, and fileNumber.</li><li>Company, Co-Filer &amp; Ticker Filtering — Supports case-insensitive companyFilter substring matching across EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.</li><li>Streamed Cover Summaries &amp; IPO Detection — Streams up to 1.5 MB of each primary SEC Archives HTML document (&lt;= 5 req/sec) to extract 450-character cover summaryExcerpt snippets and detect isIpoProspectus.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-424b4-final-prospectuses</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>primaryTicker</th><th>companyName</th><th>isIpoProspectus</th><th>bizLocation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001527352">0001527352</td><td class="cell-truncate" title="NXL">NXL</td><td class="cell-truncate" title="Nexalin Technology, Inc.">Nexalin Technology, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Houston, TX">Houston, TX</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001973276">0001973276</td><td class="cell-truncate" title="LIS">LIS</td><td class="cell-truncate" title="LIS Technologies Inc">LIS Technologies Inc</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="New York, NY">New York, NY</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001554818">0001554818</td><td class="cell-truncate" title="AUUD">AUUD</td><td class="cell-truncate" title="AUDDIA INC.">AUDDIA INC.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Boulder, CO">Boulder, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0002160422">0002160422</td><td class="cell-truncate" title="KACQ">KACQ</td><td class="cell-truncate" title="Kartoon Studios Acquisition Corp">Kartoon Studios Acquisition Corp</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Beverly Hills, CA">Beverly Hills, CA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001614744">0001614744</td><td class="cell-truncate" title="PPBT">PPBT</td><td class="cell-truncate" title="PURPLE BIOTECH LTD.">PURPLE BIOTECH LTD.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Rehovot, L3">Rehovot, L3</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0002065636">0002065636</td><td class="cell-truncate" title="MWH">MWH</td><td class="cell-truncate" title="SOLV Energy, Inc.">SOLV Energy, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="San Diego, CA">San Diego, CA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0002093536">0002093536</td><td class="cell-truncate" title="ARXS">ARXS</td><td class="cell-truncate" title="Arxis, Inc.">Arxis, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Bloomfield, CT">Bloomfield, CT</td></tr>
+<tr><td class="cell-truncate" title="2026-12-08">2026-12-08</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001888014">0001888014</td><td class="cell-truncate" title="AKAN">AKAN</td><td class="cell-truncate" title="AKANDA CORP.">AKANDA CORP.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="New Romney, X0">New Romney, X0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-07">2026-12-07</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001756064">0001756064</td><td class="cell-truncate" title="OBAI">OBAI</td><td class="cell-truncate" title="Our Bond, Inc.">Our Bond, Inc.</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Boston, MA">Boston, MA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-07">2026-12-07</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001756064">0001756064</td><td class="cell-truncate" title="OBAI">OBAI</td><td class="cell-truncate" title="Our Bond, Inc.">Our Bond, Inc.</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Boston, MA">Boston, MA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-07">2026-12-07</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0000832489">0000832489</td><td class="cell-truncate" title="GOVX">GOVX</td><td class="cell-truncate" title="GeoVax Labs, Inc.">GeoVax Labs, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Smyrna, GA">Smyrna, GA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="424B4">424B4</td><td class="cell-truncate" title="0001832487">0001832487</td><td class="cell-truncate" title="GUER">GUER</td><td class="cell-truncate" title="Guerrilla RF, Inc.">Guerrilla RF, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Greensboro, NC">Greensboro, NC</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001829126-26-013539&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001527352&quot;,
+    &quot;companyName&quot;: &quot;Nexalin Technology, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;NXL&quot;,
+    &quot;tickers&quot;: [
+      &quot;NXL&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3845&quot;,
+    &quot;bizLocation&quot;: &quot;Houston, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-300480&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;PROSPECTUS Filed pursuant to 424(b)(4) File No. 333-300480 NEXALIN TECHNOLOGY, INC. Up to 300,000 Shares of Common Stock Common Warrants to Purchase Up to 2,317,880 Shares of Common Stock Up to 2,317,880 Shares of Common Stock Issuable Upon Exercise of the Common Warrants Pre-Funded Warrants to Purchase Up to 2,017,880 Shares of Common Stock Up to 2,017,880 Shares of Common Stock Issuable Upon Exercise of the Pre-Funded Warrants We are...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1527352/000182912626013539/nexalintech_424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-057152&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001973276&quot;,
+    &quot;companyName&quot;: &quot;LIS Technologies Inc&quot;,
+    &quot;primaryTicker&quot;: &quot;LIS&quot;,
+    &quot;tickers&quot;: [
+      &quot;LIS&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2810&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-299634&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;PROSPECTUS Filed pursuant to Rule 424(b)(4) Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc., a Nevada corporation, on a firm commitment basis. Prior to this offering, there has been no public market for our common stock. The initial public offering price of our common stock is $6.00 per share. Our common...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009591&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001554818&quot;,
+    &quot;companyName&quot;: &quot;AUDDIA INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;AUUD&quot;,
+    &quot;tickers&quot;: [
+      &quot;AUUD&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Boulder, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-300318&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration No. 333- 300318 AUDDIA INC. 1,112,900 Shares of Common Stock 625,000 Pre-Funded Warrants to Purchase Shares of Common Stock 625,000 Shares of Common Stock underlying Pre-Funded Warrants We are offering 1,112,900 shares of our common stock, par value $0.001 per share (“common stock”), or pre-funded warrant to purchase shares of common stock (“Pre-Funded Warrants”) in lieu thereof. This prospectus...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1554818/000168316826009591/auddia_424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137940&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002160422&quot;,
+    &quot;companyName&quot;: &quot;Kartoon Studios Acquisition Corp&quot;,
+    &quot;primaryTicker&quot;: &quot;KACQ&quot;,
+    &quot;tickers&quot;: [
+      &quot;KACQ&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6770&quot;,
+    &quot;bizLocation&quot;: &quot;Beverly Hills, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-299838&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(4) Registration No. 333-299838 PROSPECTUS $115,000,000 Kartoon Studios Acquisition Corp 11,500,000 Units Kartoon Studios Acquisition Corp is a blank check company incorporated as a Cayman Islands exempted company and formed for the purpose of effecting a merger, amalgamation, share exchange, asset acquisition, share purchase, reorganization or similar business combination with one or more businesses, or...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-127856&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001614744&quot;,
+    &quot;companyName&quot;: &quot;PURPLE BIOTECH LTD.&quot;,
+    &quot;primaryTicker&quot;: &quot;PPBT&quot;,
+    &quot;tickers&quot;: [
+      &quot;PPBT&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Rehovot, L3&quot;,
+    &quot;bizState&quot;: &quot;L3&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;333-300361&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration No. 333-300361 PROSPECTUS 85,000 American Depositary Shares representing 170,000,000 Ordinary Shares 4,248,334 Pre-Funded Warrants to Purchase up to 4,248,334 American Depositary Shares 4,333,334 Series C Warrants to Purchase up to 4,333,334 American Depositary Shares (or Pre-Funded Warrants in lieu thereof) 4,333,334 Series D Warrants to Purchase up to 4,333,334 American Depositary Shares (or...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1614744/000121390026127856/ea0314890-424b4_purple.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-492198&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002065636&quot;,
+    &quot;companyName&quot;: &quot;SOLV Energy, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;MWH&quot;,
+    &quot;tickers&quot;: [
+      &quot;MWH&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;1600&quot;,
+    &quot;bizLocation&quot;: &quot;San Diego, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;333-300449&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to 424(b)(4) Registration Statement No. 333-3004349 PROSPECTUS 10,000,000 Shares SOLV Energy, Inc. Class A Common Stock This prospectus relates to the sale of (i) 5,238,629 shares of Class A common stock of SOLV Energy, Inc. (the “Company”) by ASP Endeavor Investco LP, ASP SOLV Aggregator LP and ASP VIII Alternative Investments Solstice, L.P. (collectively, the “selling stockholders”) and (ii) 4,761,371 shares of Class A...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2065636/000119312526492198/d170170d424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-492185&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002093536&quot;,
+    &quot;companyName&quot;: &quot;Arxis, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;ARXS&quot;,
+    &quot;tickers&quot;: [
+      &quot;ARXS&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3728&quot;,
+    &quot;bizLocation&quot;: &quot;Bloomfield, CT&quot;,
+    &quot;bizState&quot;: &quot;CT&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;333-300447&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration Nos. 333-300447 and 333-300491 PROSPECTUS 17,110,011 Shares Class A Common Stock The selling stockholders identified in this prospectus (the “selling stockholders”) are selling 17,110,011 shares of Arxis Class A common stock, par value $0.01 (“Class A common stock”) of Arxis, Inc. (“Arxis”, “we,” or the “Company”). We are not selling any Class A common stock and will not receive any proceeds from...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2093536/000119312526492185/dec_2026_secondary_424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-127410&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001888014&quot;,
+    &quot;companyName&quot;: &quot;AKANDA CORP.&quot;,
+    &quot;primaryTicker&quot;: &quot;AKAN&quot;,
+    &quot;tickers&quot;: [
+      &quot;AKAN&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;4899&quot;,
+    &quot;bizLocation&quot;: &quot;New Romney, X0&quot;,
+    &quot;bizState&quot;: &quot;X0&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-08&quot;,
+    &quot;fileNumber&quot;: &quot;333-299253&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration No. 333-299253 PROSPECTUS 12,000 Series A Convertible Voting Preferred Shares Up to 6,888,634 Common Shares Issuable Upon Conversion of the Series A Convertible Voting Preferred Shares Akanda Corp. We are offering (a) 12,000 of our Series A Convertible Voting Preferred Shares, no par value, each with a stated value of $1,000 per share (the “ Series A Preferred Shares ”), at a public offering...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1888014/000121390026127410/ea0314639-424b4_akanda.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-055572&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001756064&quot;,
+    &quot;companyName&quot;: &quot;Our Bond, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;OBAI&quot;,
+    &quot;tickers&quot;: [
+      &quot;OBAI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;4899&quot;,
+    &quot;bizLocation&quot;: &quot;Boston, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-07&quot;,
+    &quot;fileNumber&quot;: &quot;333-300355&quot;,
+    &quot;isIpoProspectus&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(4) Registration No. 333-300355 PROSPECTUS Dated December 4, 2026 Our Bond, Inc. Up to 4,375,193 Shares of Common Stock to be Sold by Selling Stockholders This prospectus relates to the registration of the resale of up to 4,375,193 shares of common stock, par value $0.0001 per share (the “ Common Stock ”) of Our Bond, Inc. (“ Bond ,” “ we ,” “ us ,” “ our ” or the “ Company ”) by our stockholders identified in...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1756064/000149315226055572/form424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-055569&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001756064&quot;,
+    &quot;companyName&quot;: &quot;Our Bond, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;OBAI&quot;,
+    &quot;tickers&quot;: [
+      &quot;OBAI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;4899&quot;,
+    &quot;bizLocation&quot;: &quot;Boston, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-07&quot;,
+    &quot;fileNumber&quot;: &quot;333-300304&quot;,
+    &quot;isIpoProspectus&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(4) Registration No. 333-300304 PROSPECTUS Dated December 1, 2026 Our Bond, Inc. Up to 3,000,000 Shares of Common Stock to be Sold by Selling Stockholders This prospectus relates to the registration of the resale of up to 3,000,000 shares of common stock, par value $0.0001 per share (the “ Common Stock ”) of Our Bond, Inc. (“ Bond ,” “ we ,” “ us ,” “ our ” or the “ Company ”) by our stockholders identified in...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1756064/000149315226055569/form424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001185185-26-005817&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0000832489&quot;,
+    &quot;companyName&quot;: &quot;GeoVax Labs, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;GOVX&quot;,
+    &quot;tickers&quot;: [
+      &quot;GOVX&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Smyrna, GA&quot;,
+    &quot;bizState&quot;: &quot;GA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-07&quot;,
+    &quot;fileNumber&quot;: &quot;333-299807&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration Nos. 333-299807 and 333-300445 PROSPECTUS GEOVAX LABS, INC. 287,552 Shares of Common Stock 1,448,653 Pre-Funded Warrants to Purchase up to 1,448,653 Shares of Common Stock 1,448,653 Shares of Common Stock Underlying the Pre-Funded Warrants We are offering 287,552 shares (the “Shares”) of common stock, par value $0.001 per share (the “Common Stock”), of GeoVax Labs, Inc. (“GeoVax,” “us,” “we” or...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/832489/000118518526005817/govx424b4120726.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-038931&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001832487&quot;,
+    &quot;companyName&quot;: &quot;Guerrilla RF, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;GUER&quot;,
+    &quot;tickers&quot;: [
+      &quot;GUER&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3674&quot;,
+    &quot;bizLocation&quot;: &quot;Greensboro, NC&quot;,
+    &quot;bizState&quot;: &quot;NC&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-04&quot;,
+    &quot;fileNumber&quot;: &quot;333-300348&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;PROSPECTUS Filed Pursuant to Rule 424(b)(4) Registration No. 333-300348 2,500,000 Shares of Common Stock This prospectus relates to the sale by Guerrilla RF, Inc. (the “Company”) of 2,500,000 shares of common stock, par value $0.0001 per share, of the Company (the “Common Stock”). Our Common Stock is currently listed on The Nasdaq Capital Market operated by The Nasdaq Stock Market LLC (“Nasdaq”) under the symbol “GUER.” The public offering...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1832487/000143774926038931/guer20261203_424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-134497&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002133939&quot;,
+    &quot;companyName&quot;: &quot;Football Manager SPAC Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;FBLL&quot;,
+    &quot;tickers&quot;: [
+      &quot;FBLL&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6770&quot;,
+    &quot;bizLocation&quot;: &quot;Milan&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-04&quot;,
+    &quot;fileNumber&quot;: &quot;333-298836&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;PROSPECTUS Filed Pursuant to Rule 424(b)(4) Registration No.: 333-298836 $80,000,000 Football Manager SPAC Inc. 8,000,000 Units Football Manager SPAC Inc. is a newly incorporated blank check company incorporated as a Cayman Islands exempted company and formed for the purpose of effecting a merger, amalgamation, share exchange, asset acquisition, share purchase, reorganization or similar business combination with one or more businesses, which...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2133939/000110465926134497/tmb-20261130x424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-077078&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001787117&quot;,
+    &quot;companyName&quot;: &quot;Reformation Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;REF&quot;,
+    &quot;tickers&quot;: [
+      &quot;REF&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2330&quot;,
+    &quot;bizLocation&quot;: &quot;Vernon, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-03&quot;,
+    &quot;fileNumber&quot;: &quot;333-300328&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration No. 333-300328 PROSPECTUS 7,200,000 Shares Reformation Inc. Common Stock This is a public offering of shares of common stock of Reformation Inc. An entity (the “selling stockholder”) affiliated with Permira Advisers LLC (“Permira”) is offering an aggregate of 7,200,000 shares of our common stock. We will not receive any proceeds from the sale of common stock by the selling stockholder. Our common...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1787117/000162828026077078/reformationinc-424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-486942&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001671584&quot;,
+    &quot;companyName&quot;: &quot;Aptevo Therapeutics Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;APVO&quot;,
+    &quot;tickers&quot;: [
+      &quot;APVO&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Seattle, WA&quot;,
+    &quot;bizState&quot;: &quot;WA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-03&quot;,
+    &quot;fileNumber&quot;: &quot;333-300184&quot;,
+    &quot;isIpoProspectus&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(3) Registration No. 333-300184 PROSPECTUS Up to 13,888,890 Shares of Common Stock Issuable Upon the Exercise of Inducement Warrants This prospectus relates to the resale from time to time by certain selling stockholders named herein (the “Selling Stockholders”) of up to 13,888,890 shares of Common Stock, par value $0.001 per share (“Common Stock”), of Aptevo Therapeutics Inc. (the “Company,” “us” or “we”),...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1671584/000119312526486942/apvo-2026-_november_424b.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-485715&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001850351&quot;,
+    &quot;companyName&quot;: &quot;Liftoff Mobile, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;LFTO&quot;,
+    &quot;tickers&quot;: [
+      &quot;LFTO&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Palo Alto, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-03&quot;,
+    &quot;fileNumber&quot;: &quot;333-300321&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;PROSPECTUS Filed Pursuant to 424(b)(4) Registration No. 333-300321 7,000,000 Shares Liftoff Mobile, Inc. Common Stock $23.50 per share The selling stockholder named in this prospectus is offering 7,000,000 shares of our common stock. Our shares of common stock are listed on the Nasdaq Global Select Market (“Nasdaq”) under the trading symbol “LFTO.” We have agreed to repurchase an aggregate of $20 million of shares of our common stock...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1850351/000119312526485715/iron_ii_-_424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-485374&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002137779&quot;,
+    &quot;companyName&quot;: &quot;Research Alliance Corp V&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6770&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fileNumber&quot;: &quot;333-299912&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to 424(b)(4) Registration No. 333-299912 PROSPECTUS $62,000,000 Research Alliance Corporation V 6,200,000 Ordinary Shares Research Alliance Corporation V is a newly organized blank check company incorporated as a Cayman Islands exempted company and incorporated for the purpose of effecting a merger, share exchange, asset acquisition, share purchase, reorganization or similar business combination with one or more businesses or...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2137779/000119312526485374/d154414d424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-124757&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002046370&quot;,
+    &quot;companyName&quot;: &quot;Uptrend Holdings Ltd&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;1540&quot;,
+    &quot;bizLocation&quot;: &quot;New Territories&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-11-30&quot;,
+    &quot;fileNumber&quot;: &quot;333-287408&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;PROSPECTUS Filed Pursuant to Rule 424(b)(4) Registration No. 333 -287408 2,500,000 Ordinary Shares Uptrend Holdings Limited This is the initial public offering of the ordinary shares (“IPO”), par value US$0.0001 per share (“Ordinary Shares” or “Shares”), of Uptrend Holdings Limited (“UPT”), an exempted company with limited liability incorporated under the laws of the Cayman Islands, whose subsidiaries are established in Hong Kong and the...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2046370/000121390026124757/ea0221953-30.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-130740&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0001859836&quot;,
+    &quot;companyName&quot;: &quot;Yesway, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;YSWY&quot;,
+    &quot;tickers&quot;: [
+      &quot;YSWY&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;5411&quot;,
+    &quot;bizLocation&quot;: &quot;Beverly, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-23&quot;,
+    &quot;fileNumber&quot;: &quot;333-300117&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(4) Registration No. 333-300117 5,000,000 Shares Yesway, Inc. Class A Common Stock The selling stockholders named in this prospectus (the “selling stockholders”) are offering 5,000,000 shares of our Class A common stock. We will not receive any proceeds from the sale of shares being sold by the selling stockholders. Our Class A common stock is listed on the Nasdaq Global Select Market (“Nasdaq”) under the symbol...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1859836/000110465926130740/tm2629448-10_424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-053458&quot;,
+    &quot;formType&quot;: &quot;424B4&quot;,
+    &quot;rootForm&quot;: &quot;424B4&quot;,
+    &quot;cik&quot;: &quot;0002023796&quot;,
+    &quot;companyName&quot;: &quot;Fitness Champs Holdings Ltd&quot;,
+    &quot;primaryTicker&quot;: &quot;FCHL&quot;,
+    &quot;tickers&quot;: [
+      &quot;FCHL&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7990&quot;,
+    &quot;bizLocation&quot;: &quot;Singapore, U0&quot;,
+    &quot;bizState&quot;: &quot;U0&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-20&quot;,
+    &quot;fileNumber&quot;: &quot;333-299806&quot;,
+    &quot;isIpoProspectus&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(4) Registration No. 333-299806 Fitness Champs Holdings Limited Up to 28,000,000 Units, each consisting of one Class A Ordinary Share, or, in lieu thereof, a Pre-Funded Warrant, and one Warrant to purchase one Class A Ordinary Share Up to 28,000,000 Class A Ordinary Shares included in the Units Up to 28,000,000 Pre-Funded Warrants Up to 28,000,000 Warrants to Purchase Class A Ordinary Shares Up to 28,000,000...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2023796/000149315226053458/form424b4.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:28:04.751120+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-424b4-final-prospectuses</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-424b4-final-prospectuses/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;dateRange&quot;: &quot;30d&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;companyFilter&quot;: &quot;&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;includeHtmlSummary&quot;: True,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-424b4-final-prospectuses&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-424b4-final-prospectuses&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-424b4-final-prospectuses/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-424b4-final-prospectuses&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-424b4-final-prospectuses/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dateRange&quot;: &quot;30d&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;companyFilter&quot;: &quot;&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-424b4-final-prospectuses&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-424b4-final-prospectuses</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30d">30d</td><td>Lookback window relative to today (UTC) for SEC Form 424B4 filing dates, mapped cleanly to SEC EFTS custom startdt and enddt.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC EDGAR full-text query passed via EFTS &#x27;q&#x27; parameter (e.g., &#x27;initial public offering&#x27;, &#x27;underwriters&#x27;, &#x27;common stock&#x27;, &#x27;Nasdaq&#x27;). Leave empty to retrieve all Form 424B4 prospectuses.</td></tr>
+<tr><td class="cell-mono">companyFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, streams up to 1.5 MB of each primary SEC Archives HTML document to extract summaryExcerpt (up to 450 chars) and detect isIpoProspectus from cover wording.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of deduplicated SEC Form 424B4 prospectus records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC 424B4 Final IPO &amp; Offering Prospectuses API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC 424B4 Final IPO &amp; Offering Prospectuses API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-424b4-final-prospectuses straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC 424B4 Final IPO &amp; Offering Prospectuses API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-424b4-final-prospectuses" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 186 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-s1-ipo-filings.html">SEC EDGAR S-1 / F-1 IPO Registration Filings API</a></h3>
+    <p>Extract live US SEC EDGAR IPO registration statements and final prospectuses (S-1, S-1/A, F-1, F-1/A, 424B4) directly from the official SEC EDGAR EFTS API with CIK, ticker, SIC codes, business/incorporation states, and direct EDGAR filing URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-s1-ipo-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-s1-ipo-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-f1-foreign-ipo.html">SEC Form F-1 Foreign IPO &amp; F-3 Shelf Filings API</a></h3>
+    <p>Extract live US SEC Form F-1 &amp; F-1/A foreign private issuer IPOs, Form F-3 &amp; F-3/A shelves, and Form F-10 MJDS filings with CIK, ticker, country/state codes, cover-page offering sizes, and ADR/ADS detection from official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-f1-foreign-ipo.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-f1-foreign-ipo" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-424b5-equity-offerings.html">SEC 424B5 Equity Offerings &amp; Prospectus Supplements API</a></h3>
+    <p>Extract live US SEC Form 424B5, 424B3, and 424B4 prospectus supplements and equity offerings with CIK, multi-ticker symbols, SIC, offer prices, pre-funded warrant and ATM flags, and cover-page summaries via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-424b5-equity-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-424b5-equity-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 186 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001829126-26-013539",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001527352",
+    "companyName": "Nexalin Technology, Inc.",
+    "primaryTicker": "NXL",
+    "tickers": [
+      "NXL"
+    ],
+    "coFilingEntities": [],
+    "sic": "3845",
+    "bizLocation": "Houston, TX",
+    "bizState": "TX",
+    "fileDate": "2026-12-17",
+    "fileNumber": "333-300480",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "PROSPECTUS Filed pursuant to 424(b)(4) File No. 333-300480 NEXALIN TECHNOLOGY, INC. Up to 300,000 Shares of Common Stock Common Warrants to Purchase Up to 2,317,880 Shares of Common Stock Up to 2,317,880 Shares of Common Stock Issuable Upon Exercise of the Common Warrants Pre-Funded Warrants to Purchase Up to 2,017,880 Shares of Common Stock Up to 2,017,880 Shares of Common Stock Issuable Upon Exercise of the Pre-Funded Warrants We are...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1527352/000182912626013539/nexalintech_424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-057152",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001973276",
+    "companyName": "LIS Technologies Inc",
+    "primaryTicker": "LIS",
+    "tickers": [
+      "LIS"
+    ],
+    "coFilingEntities": [],
+    "sic": "2810",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-12-17",
+    "fileNumber": "333-299634",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "PROSPECTUS Filed pursuant to Rule 424(b)(4) Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc., a Nevada corporation, on a firm commitment basis. Prior to this offering, there has been no public market for our common stock. The initial public offering price of our common stock is $6.00 per share. Our common...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-009591",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001554818",
+    "companyName": "AUDDIA INC.",
+    "primaryTicker": "AUUD",
+    "tickers": [
+      "AUUD"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Boulder, CO",
+    "bizState": "CO",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-300318",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration No. 333- 300318 AUDDIA INC. 1,112,900 Shares of Common Stock 625,000 Pre-Funded Warrants to Purchase Shares of Common Stock 625,000 Shares of Common Stock underlying Pre-Funded Warrants We are offering 1,112,900 shares of our common stock, par value $0.001 per share (“common stock”), or pre-funded warrant to purchase shares of common stock (“Pre-Funded Warrants”) in lieu thereof. This prospectus...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009591/auddia_424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137940",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002160422",
+    "companyName": "Kartoon Studios Acquisition Corp",
+    "primaryTicker": "KACQ",
+    "tickers": [
+      "KACQ"
+    ],
+    "coFilingEntities": [],
+    "sic": "6770",
+    "bizLocation": "Beverly Hills, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-299838",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(4) Registration No. 333-299838 PROSPECTUS $115,000,000 Kartoon Studios Acquisition Corp 11,500,000 Units Kartoon Studios Acquisition Corp is a blank check company incorporated as a Cayman Islands exempted company and formed for the purpose of effecting a merger, amalgamation, share exchange, asset acquisition, share purchase, reorganization or similar business combination with one or more businesses, or...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-127856",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001614744",
+    "companyName": "PURPLE BIOTECH LTD.",
+    "primaryTicker": "PPBT",
+    "tickers": [
+      "PPBT"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Rehovot, L3",
+    "bizState": "L3",
+    "fileDate": "2026-12-09",
+    "fileNumber": "333-300361",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration No. 333-300361 PROSPECTUS 85,000 American Depositary Shares representing 170,000,000 Ordinary Shares 4,248,334 Pre-Funded Warrants to Purchase up to 4,248,334 American Depositary Shares 4,333,334 Series C Warrants to Purchase up to 4,333,334 American Depositary Shares (or Pre-Funded Warrants in lieu thereof) 4,333,334 Series D Warrants to Purchase up to 4,333,334 American Depositary Shares (or...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1614744/000121390026127856/ea0314890-424b4_purple.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-492198",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002065636",
+    "companyName": "SOLV Energy, Inc.",
+    "primaryTicker": "MWH",
+    "tickers": [
+      "MWH"
+    ],
+    "coFilingEntities": [],
+    "sic": "1600",
+    "bizLocation": "San Diego, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-09",
+    "fileNumber": "333-300449",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed pursuant to 424(b)(4) Registration Statement No. 333-3004349 PROSPECTUS 10,000,000 Shares SOLV Energy, Inc. Class A Common Stock This prospectus relates to the sale of (i) 5,238,629 shares of Class A common stock of SOLV Energy, Inc. (the “Company”) by ASP Endeavor Investco LP, ASP SOLV Aggregator LP and ASP VIII Alternative Investments Solstice, L.P. (collectively, the “selling stockholders”) and (ii) 4,761,371 shares of Class A...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2065636/000119312526492198/d170170d424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-492185",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002093536",
+    "companyName": "Arxis, Inc.",
+    "primaryTicker": "ARXS",
+    "tickers": [
+      "ARXS"
+    ],
+    "coFilingEntities": [],
+    "sic": "3728",
+    "bizLocation": "Bloomfield, CT",
+    "bizState": "CT",
+    "fileDate": "2026-12-09",
+    "fileNumber": "333-300447",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration Nos. 333-300447 and 333-300491 PROSPECTUS 17,110,011 Shares Class A Common Stock The selling stockholders identified in this prospectus (the “selling stockholders”) are selling 17,110,011 shares of Arxis Class A common stock, par value $0.01 (“Class A common stock”) of Arxis, Inc. (“Arxis”, “we,” or the “Company”). We are not selling any Class A common stock and will not receive any proceeds from...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526492185/dec_2026_secondary_424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-127410",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001888014",
+    "companyName": "AKANDA CORP.",
+    "primaryTicker": "AKAN",
+    "tickers": [
+      "AKAN"
+    ],
+    "coFilingEntities": [],
+    "sic": "4899",
+    "bizLocation": "New Romney, X0",
+    "bizState": "X0",
+    "fileDate": "2026-12-08",
+    "fileNumber": "333-299253",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration No. 333-299253 PROSPECTUS 12,000 Series A Convertible Voting Preferred Shares Up to 6,888,634 Common Shares Issuable Upon Conversion of the Series A Convertible Voting Preferred Shares Akanda Corp. We are offering (a) 12,000 of our Series A Convertible Voting Preferred Shares, no par value, each with a stated value of $1,000 per share (the “ Series A Preferred Shares ”), at a public offering...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1888014/000121390026127410/ea0314639-424b4_akanda.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-055572",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001756064",
+    "companyName": "Our Bond, Inc.",
+    "primaryTicker": "OBAI",
+    "tickers": [
+      "OBAI"
+    ],
+    "coFilingEntities": [],
+    "sic": "4899",
+    "bizLocation": "Boston, MA",
+    "bizState": "MA",
+    "fileDate": "2026-12-07",
+    "fileNumber": "333-300355",
+    "isIpoProspectus": false,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(4) Registration No. 333-300355 PROSPECTUS Dated December 4, 2026 Our Bond, Inc. Up to 4,375,193 Shares of Common Stock to be Sold by Selling Stockholders This prospectus relates to the registration of the resale of up to 4,375,193 shares of common stock, par value $0.0001 per share (the “ Common Stock ”) of Our Bond, Inc. (“ Bond ,” “ we ,” “ us ,” “ our ” or the “ Company ”) by our stockholders identified in...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226055572/form424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-055569",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001756064",
+    "companyName": "Our Bond, Inc.",
+    "primaryTicker": "OBAI",
+    "tickers": [
+      "OBAI"
+    ],
+    "coFilingEntities": [],
+    "sic": "4899",
+    "bizLocation": "Boston, MA",
+    "bizState": "MA",
+    "fileDate": "2026-12-07",
+    "fileNumber": "333-300304",
+    "isIpoProspectus": false,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(4) Registration No. 333-300304 PROSPECTUS Dated December 1, 2026 Our Bond, Inc. Up to 3,000,000 Shares of Common Stock to be Sold by Selling Stockholders This prospectus relates to the registration of the resale of up to 3,000,000 shares of common stock, par value $0.0001 per share (the “ Common Stock ”) of Our Bond, Inc. (“ Bond ,” “ we ,” “ us ,” “ our ” or the “ Company ”) by our stockholders identified in...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226055569/form424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001185185-26-005817",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0000832489",
+    "companyName": "GeoVax Labs, Inc.",
+    "primaryTicker": "GOVX",
+    "tickers": [
+      "GOVX"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Smyrna, GA",
+    "bizState": "GA",
+    "fileDate": "2026-12-07",
+    "fileNumber": "333-299807",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration Nos. 333-299807 and 333-300445 PROSPECTUS GEOVAX LABS, INC. 287,552 Shares of Common Stock 1,448,653 Pre-Funded Warrants to Purchase up to 1,448,653 Shares of Common Stock 1,448,653 Shares of Common Stock Underlying the Pre-Funded Warrants We are offering 287,552 shares (the “Shares”) of common stock, par value $0.001 per share (the “Common Stock”), of GeoVax Labs, Inc. (“GeoVax,” “us,” “we” or...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/832489/000118518526005817/govx424b4120726.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-038931",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001832487",
+    "companyName": "Guerrilla RF, Inc.",
+    "primaryTicker": "GUER",
+    "tickers": [
+      "GUER"
+    ],
+    "coFilingEntities": [],
+    "sic": "3674",
+    "bizLocation": "Greensboro, NC",
+    "bizState": "NC",
+    "fileDate": "2026-12-04",
+    "fileNumber": "333-300348",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "PROSPECTUS Filed Pursuant to Rule 424(b)(4) Registration No. 333-300348 2,500,000 Shares of Common Stock This prospectus relates to the sale by Guerrilla RF, Inc. (the “Company”) of 2,500,000 shares of common stock, par value $0.0001 per share, of the Company (the “Common Stock”). Our Common Stock is currently listed on The Nasdaq Capital Market operated by The Nasdaq Stock Market LLC (“Nasdaq”) under the symbol “GUER.” The public offering...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926038931/guer20261203_424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-134497",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002133939",
+    "companyName": "Football Manager SPAC Inc.",
+    "primaryTicker": "FBLL",
+    "tickers": [
+      "FBLL"
+    ],
+    "coFilingEntities": [],
+    "sic": "6770",
+    "bizLocation": "Milan",
+    "bizState": null,
+    "fileDate": "2026-12-04",
+    "fileNumber": "333-298836",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "PROSPECTUS Filed Pursuant to Rule 424(b)(4) Registration No.: 333-298836 $80,000,000 Football Manager SPAC Inc. 8,000,000 Units Football Manager SPAC Inc. is a newly incorporated blank check company incorporated as a Cayman Islands exempted company and formed for the purpose of effecting a merger, amalgamation, share exchange, asset acquisition, share purchase, reorganization or similar business combination with one or more businesses, which...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133939/000110465926134497/tmb-20261130x424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-077078",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001787117",
+    "companyName": "Reformation Inc.",
+    "primaryTicker": "REF",
+    "tickers": [
+      "REF"
+    ],
+    "coFilingEntities": [],
+    "sic": "2330",
+    "bizLocation": "Vernon, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-03",
+    "fileNumber": "333-300328",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration No. 333-300328 PROSPECTUS 7,200,000 Shares Reformation Inc. Common Stock This is a public offering of shares of common stock of Reformation Inc. An entity (the “selling stockholder”) affiliated with Permira Advisers LLC (“Permira”) is offering an aggregate of 7,200,000 shares of our common stock. We will not receive any proceeds from the sale of common stock by the selling stockholder. Our common...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1787117/000162828026077078/reformationinc-424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-486942",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001671584",
+    "companyName": "Aptevo Therapeutics Inc.",
+    "primaryTicker": "APVO",
+    "tickers": [
+      "APVO"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Seattle, WA",
+    "bizState": "WA",
+    "fileDate": "2026-12-03",
+    "fileNumber": "333-300184",
+    "isIpoProspectus": false,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(3) Registration No. 333-300184 PROSPECTUS Up to 13,888,890 Shares of Common Stock Issuable Upon the Exercise of Inducement Warrants This prospectus relates to the resale from time to time by certain selling stockholders named herein (the “Selling Stockholders”) of up to 13,888,890 shares of Common Stock, par value $0.001 per share (“Common Stock”), of Aptevo Therapeutics Inc. (the “Company,” “us” or “we”),...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1671584/000119312526486942/apvo-2026-_november_424b.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-485715",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001850351",
+    "companyName": "Liftoff Mobile, Inc.",
+    "primaryTicker": "LFTO",
+    "tickers": [
+      "LFTO"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Palo Alto, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-03",
+    "fileNumber": "333-300321",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "PROSPECTUS Filed Pursuant to 424(b)(4) Registration No. 333-300321 7,000,000 Shares Liftoff Mobile, Inc. Common Stock $23.50 per share The selling stockholder named in this prospectus is offering 7,000,000 shares of our common stock. Our shares of common stock are listed on the Nasdaq Global Select Market (“Nasdaq”) under the trading symbol “LFTO.” We have agreed to repurchase an aggregate of $20 million of shares of our common stock...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1850351/000119312526485715/iron_ii_-_424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-485374",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002137779",
+    "companyName": "Research Alliance Corp V",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "6770",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-12-02",
+    "fileNumber": "333-299912",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed pursuant to 424(b)(4) Registration No. 333-299912 PROSPECTUS $62,000,000 Research Alliance Corporation V 6,200,000 Ordinary Shares Research Alliance Corporation V is a newly organized blank check company incorporated as a Cayman Islands exempted company and incorporated for the purpose of effecting a merger, share exchange, asset acquisition, share purchase, reorganization or similar business combination with one or more businesses or...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526485374/d154414d424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-124757",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002046370",
+    "companyName": "Uptrend Holdings Ltd",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "1540",
+    "bizLocation": "New Territories",
+    "bizState": null,
+    "fileDate": "2026-11-30",
+    "fileNumber": "333-287408",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "PROSPECTUS Filed Pursuant to Rule 424(b)(4) Registration No. 333 -287408 2,500,000 Ordinary Shares Uptrend Holdings Limited This is the initial public offering of the ordinary shares (“IPO”), par value US$0.0001 per share (“Ordinary Shares” or “Shares”), of Uptrend Holdings Limited (“UPT”), an exempted company with limited liability incorporated under the laws of the Cayman Islands, whose subsidiaries are established in Hong Kong and the...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2046370/000121390026124757/ea0221953-30.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-130740",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0001859836",
+    "companyName": "Yesway, Inc.",
+    "primaryTicker": "YSWY",
+    "tickers": [
+      "YSWY"
+    ],
+    "coFilingEntities": [],
+    "sic": "5411",
+    "bizLocation": "Beverly, MA",
+    "bizState": "MA",
+    "fileDate": "2026-11-23",
+    "fileNumber": "333-300117",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(4) Registration No. 333-300117 5,000,000 Shares Yesway, Inc. Class A Common Stock The selling stockholders named in this prospectus (the “selling stockholders”) are offering 5,000,000 shares of our Class A common stock. We will not receive any proceeds from the sale of shares being sold by the selling stockholders. Our Class A common stock is listed on the Nasdaq Global Select Market (“Nasdaq”) under the symbol...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1859836/000110465926130740/tm2629448-10_424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-053458",
+    "formType": "424B4",
+    "rootForm": "424B4",
+    "cik": "0002023796",
+    "companyName": "Fitness Champs Holdings Ltd",
+    "primaryTicker": "FCHL",
+    "tickers": [
+      "FCHL"
+    ],
+    "coFilingEntities": [],
+    "sic": "7990",
+    "bizLocation": "Singapore, U0",
+    "bizState": "U0",
+    "fileDate": "2026-11-20",
+    "fileNumber": "333-299806",
+    "isIpoProspectus": true,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(4) Registration No. 333-299806 Fitness Champs Holdings Limited Up to 28,000,000 Units, each consisting of one Class A Ordinary Share, or, in lieu thereof, a Pre-Funded Warrant, and one Warrant to purchase one Class A Ordinary Share Up to 28,000,000 Class A Ordinary Shares included in the Units Up to 28,000,000 Pre-Funded Warrants Up to 28,000,000 Warrants to Purchase Class A Ordinary Shares Up to 28,000,000...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2023796/000149315226053458/form424b4.htm",
+    "scrapedAt": "2026-12-17T19:28:04.751120+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-424b4-final-prospectuses-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>
