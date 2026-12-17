@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipping Claude Desktop, Cursor &amp; AI Agents with 25 Live B2B Intelligence MCP Tools | Murmuring Booth</title>
+  <meta name="description" content="Technical architecture guide for connecting Claude Desktop, Cursor, Windsurf, and OpenAI/Anthropic agents to 25 live Pay-Per-Event B2B intelligence MCP tools including SEC Form D filings and Y Combinator founder signals.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/12-mcp-ai-agent-b2b-sales-research.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Equipping Claude Desktop, Cursor &amp; AI Agents with 25 Live B2B Intelligence MCP Tools">
+  <meta property="og:description" content="Turn Claude Desktop and Cursor into autonomous B2B sales research analysts querying live SEC EDGAR Form D filings, YC founder profiles, and 23 other Apify Actors via MCP.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/12-mcp-ai-agent-b2b-sales-research.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Equipping Claude Desktop, Cursor &amp; AI Agents with 25 Live B2B Intelligence MCP Tools">
+  <meta name="twitter:description" content="Zero-dependency MCP server setup, cURL, Python SDK agent tool-calling, and n8n workflow blueprints for live B2B intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Equipping Claude Desktop, Cursor & AI Agents with 25 Live B2B Intelligence MCP Tools",
+  "description": "End-to-end engineering playbook for connecting Claude Desktop, Cursor, Windsurf, and custom Python AI agents to 25 live Pay-Per-Event B2B intelligence Apify Actors via the Model Context Protocol (MCP).",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "articleSection": "AI Agents & MCP",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/12-mcp-ai-agent-b2b-sales-research.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Model Context Protocol (MCP) and why use it for B2B sales research?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model Context Protocol (MCP) is an open JSON-RPC 2.0 standard supported natively by Claude Desktop, Cursor, Windsurf, and agent runtimes. Instead of copying CSVs between Crunchbase, SEC EDGAR, and Y Combinator, MCP lets your AI agent invoke live Pay-Per-Event Apify Actors directly, cross-join datasets in memory, and draft account briefs grounded in verified filings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I prevent an AI agent from accidentally spending too much on Apify runs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The @murmuring-booth/b2b-leads-mcp server exposes a built-in estimate_b2b_lead_cost meta-tool so agents calculate exact USD cost before running an Actor. You can also cap maxFilings or maxCompanies in prompts and set a hard monthly spending limit inside your Apify Console."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why chain sec-form-d-startup-leads with yc-startup-founder-leads in an AI agent workflow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SEC Form D filings ($2.50/1k) legally expose stealth and newly funded startups weeks before TechCrunch or Crunchbase—complete with exact USD capital sold and executive officer names. Chaining that with yc-startup-founder-leads ($2.00/1k) and domain-contact-tech-leads ($1.50/1k) gives the agent founder LinkedIn/X profiles, open hiring roles, salary bands, and live tech stacks in one session."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need Python or Docker to run the 25-tool B2B MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both @murmuring-booth/b2b-leads-mcp and @apify/actors-mcp-server run with a single npx command on Node.js 20+ with zero external runtime dependencies and sub-100ms cold start. You can generate a ready-to-paste config file in seconds using our interactive MCP Config Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the exact same 25 B2B tools inside OpenAI Function Calling, LangChain, or CrewAI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Install the official apify-b2b-leads Python SDK (pip install apify-b2b-leads) and call get_openai_tools() or dispatch_tool_call() to expose any subset of the 25 Actors to OpenAI Agents, Anthropic Claude, LangChain, CrewAI, or FastMCP servers."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>MCP AI Agents for B2B Sales Research</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">AI Agents &amp; MCP</span>
+        <span class="badge badge-green">25 Live MCP Tools</span>
+        <span class="badge badge-cyan">SEC Form D + YC Founders</span>
+        <span class="badge">~12 min read</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Equipping Claude Desktop, Cursor &amp; AI Agents with 25 Live B2B Intelligence MCP Tools</h1>
+      <p class="hero-subtitle">
+        Stop letting AI sales agents hallucinate funding rounds from stale web search snippets. Wire Claude Desktop, Cursor, and Python agents directly into 25 live Pay-Per-Event B2B intelligence Actors via MCP — starting with real-time SEC EDGAR Form D filings and Y Combinator founder signals.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value text-emerald">25 Tools</div>
+          <div class="stat-label">Live B2B Actors + 2 cost meta-tools</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-cyan">&lt;100ms</div>
+          <div class="stat-label">MCP stdio server cold-start (Node 20+)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$2.50</div>
+          <div class="stat-label">Per 1,000 SEC Form D filings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-amber">$2.00</div>
+          <div class="stat-label">Per 1,000 enriched YC startups</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container container-narrow prose">
+
+      <h2>1. Executive Problem Statement: Why Web-Search AI Agents Fail Outbound Research</h2>
+      <p>
+        Teams deploying AI SDRs and research copilots inside Claude Desktop, Cursor, or custom LangChain/CrewAI pipelines quickly discover a painful truth: <strong>generic web search is terrible for structured B2B prospecting</strong>. When you ask a stock LLM to "find 20 B2B software startups that raised $2M+ this month and list their CEOs," it hits three failure modes:
+      </p>
+      <ul>
+        <li><strong>Hallucinated or Stale Rounds:</strong> Search engines index press releases weeks after a round closes — or worse, resurface 2023 Series A announcements as if they happened last week.</li>
+        <li><strong>Unstructured HTML Scraping Failures:</strong> Asking an LLM browser tool to crawl SEC EDGAR XML filings, Y Combinator company directories, Greenhouse ATS boards, or ClinicalTrials.gov burns thousands of tokens on navigation menus and fails on pagination.</li>
+        <li><strong>Zero Cost Control or Schema Guarantees:</strong> Without typed JSON schemas, downstream CRM pushes break constantly when field names drift between runs.</li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Live MCP Toolbelt Solution:</strong> By connecting Claude Desktop, Cursor, or your Python agent runtime to <code>@murmuring-booth/b2b-leads-mcp</code> (or <code>@apify/actors-mcp-server</code>), your agent gains 25 deterministic, zero-browser B2B intelligence tools — including <a href="../tools/sec-form-d-startup-leads.html"><code>murmuring_booth/sec-form-d-startup-leads</code></a> ($2.50/1k) and <a href="../tools/yc-startup-founder-leads.html"><code>murmuring_booth/yc-startup-founder-leads</code></a> ($2.00/1k) — plus a built-in <code>estimate_b2b_lead_cost</code> guard rail. Need a custom config? Build one visually in our <a href="../mcp-config-generator.html">Interactive MCP Config Generator</a>.
+      </div>
+
+      <h2>2. End-to-End Architecture Diagram</h2>
+      <p>
+        When a founder, AE, or VC associate types a single natural-language prompt in Claude Desktop or Cursor, the MCP client orchestrates multi-step live extraction across official regulatory and startup APIs in under 15 seconds.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI AGENT HOST: Claude Desktop / Cursor / Windsurf / Python OpenAI Agent    │
+│  Prompt: "Find B2B software startups that filed SEC Form D for $2M+ in the  │
+│  last 14 days, cross-check YC F24/W25 hiring startups, &amp; draft 5 briefs."   │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │ JSON-RPC 2.0 over stdio (MCP)
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  MCP SERVER: npx -y @murmuring-booth/b2b-leads-mcp                          │
+│  • list_b2b_lead_tools()     → Discovers schemas for all 25 Actors          │
+│  • estimate_b2b_lead_cost()  → Pre-calculates exact USD spend before run    │
+└──────────────────┬───────────────────────────────────┬──────────────────────┘
+                   │                                   │
+                   ▼ ($2.50 / 1,000)                   ▼ ($2.00 / 1,000)
+┌─────────────────────────────────────────┐ ┌─────────────────────────────────────────┐
+│ TOOL #1: sec-form-d-startup-leads       │ │ TOOL #2: yc-startup-founder-leads       │
+│ Official SEC EDGAR Form D / D-A XML     │ │ Official YC Directory + Detail Enricher │
+│ • exact totalAmountSold &amp; offering USD  │ │ • batchCode (W25/F24), teamSize         │
+│ • executiveOfficers[] (CEO, Directors)  │ │ • founders[] (LinkedIn, X, Bio)         │
+│ • HQ address, CIK, SEC filing URL       │ │ • openRoles[] (Salary &amp; Equity bands)   │
+└──────────────────┬──────────────────────┘ └──────────────────┬──────────────────────┘
+                   │                                           │
+                   └─────────────────────┬─────────────────────┘
+                                         ▼ (Optional Tool #3: $1.50/1k)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  TOOL #3: domain-contact-tech-leads (Emails, Socials &amp; 35+ Tech Stack)      │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AGENT OUTPUT: Verified Markdown Account Briefs / CSV / HubSpot API Push    │
+│  Every claim grounded in CIK accession numbers, USD raised &amp; live job URLs  │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+      <h2>3. Step-by-Step Implementation (Copy-Paste Production Code)</h2>
+
+      <h3>Step 3A: 1-Click MCP Setup for Claude Desktop &amp; Cursor</h3>
+      <p>
+        Add the block below to <code>claude_desktop_config.json</code> (Claude Desktop) or <code>.cursor/mcp.json</code> (Cursor). Want to select a custom subset of the 25 Actors? Use our <a href="../mcp-config-generator.html">MCP Config Generator</a> to download a tailored JSON file.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">JSON — Claude Desktop / Cursor MCP Server Configuration</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-mcp">Copy MCP JSON</button>
+        </div>
+        <pre><code id="code-mcp">{
+  "mcpServers": {
+    "b2b-leads": {
+      "command": "npx",
+      "args": ["-y", "@murmuring-booth/b2b-leads-mcp"],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}</code></pre>
+      </div>
+
+      <h3>Step 3B: Direct Apify REST API (cURL) — SEC Form D Funded Startups</h3>
+      <p>
+        Under the hood, every MCP tool call executes the synchronous Apify REST API. Here is the exact cURL request to pull software startups that have sold at least <strong>$1,000,000</strong> in equity over the past 30 days directly from SEC EDGAR Form D XML filings.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">cURL — Extract $1M+ Funded Software Startups from SEC EDGAR Form D</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-curl">Copy cURL</button>
+        </div>
+        <pre><code id="code-curl">curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&amp;format=json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchQuery": "software",
+    "daysBack": 30,
+    "minAmountSoldUsd": 1000000,
+    "includeAmendments": true,
+    "maxFilings": 25
+  }'</code></pre>
+      </div>
+
+      <h3>Step 3C: Python AI Agent Integration (`apify-b2b-leads` SDK + OpenAI / Claude Tools)</h3>
+      <p>
+        Building an autonomous SDR or VC sourcing agent in Python? Install <code>pip install apify-b2b-leads</code> and pass the typed tool definitions straight into OpenAI Function Calling or Anthropic Claude, or run deterministic parallel enrichment via <code>B2BLeadsClient</code>.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">Python 3.11+ — Equipping an OpenAI/Anthropic Agent with Live B2B Tools</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-python">Copy Python</button>
+        </div>
+        <pre><code id="code-python">import json
+import os
+import httpx
+from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
+
+# 1. Generate strict JSON-schema tool specs for your AI Agent
+agent_tools = get_openai_tools([
+    "sec-form-d-startup-leads",
+    "yc-startup-founder-leads",
+    "domain-contact-tech-leads",
+])
+
+# 2. Or execute a deterministic multi-source funding + YC hiring sweep directly
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE = "https://api.apify.com/v2/acts"
+
+
+def run_actor(slug: str, payload: dict) -&gt; list[dict]:
+    resp = httpx.post(
+        f"{BASE}/murmuring_booth~{slug}/run-sync-get-dataset-items",
+        params={"token": APIFY_TOKEN, "format": "json"},
+        json=payload,
+        timeout=120.0,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
+if __name__ == "__main__":
+    # Freshly funded startups from official SEC Form D filings ($2.50/1k)
+    sec_leads = run_actor(
+        "sec-form-d-startup-leads",
+        {
+            "searchQuery": "software",
+            "daysBack": 30,
+            "minAmountSoldUsd": 1_000_000,
+            "maxFilings": 20,
+        },
+    )
+
+    # Actively hiring YC F24 &amp; W25 B2B/AI startups with founder LinkedIns ($2.00/1k)
+    yc_leads = run_actor(
+        "yc-startup-founder-leads",
+        {
+            "batches": ["W25", "F24"],
+            "industryFilter": "AI",
+            "hiringOnly": True,
+            "enrichFounders": True,
+            "maxCompanies": 20,
+        },
+    )
+
+    print(f"Loaded {len(agent_tools)} MCP/OpenAI tool schemas")
+    print(f"Pulled {len(sec_leads)} SEC Form D filings &amp; {len(yc_leads)} hiring YC startups")
+    print("Top SEC Filing:", json.dumps(sec_leads[0], indent=2))</code></pre>
+      </div>
+
+      <h3>Step 3D: n8n Automated Daily Funding-to-Slack Agent (JSON Node)</h3>
+      <p>
+        Drop this HTTP Request node into an n8n workflow triggered every weekday at 8:00 AM, feed its JSON output into an n8n <strong>AI Agent / LLM Chain</strong> node, and post hyper-personalized outbound openers to your sales team's Slack channel.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">n8n HTTP Request Node — Daily SEC Form D $1M+ Funding Monitor</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-n8n">Copy n8n JSON</button>
+        </div>
+        <pre><code id="code-n8n">{
+  "nodes": [
+    {
+      "name": "SEC Form D Daily $1M+ Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 260],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "format", "value": "json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchQuery\": \"software\",\n  \"daysBack\": 7,\n  \"minAmountSoldUsd\": 1000000,\n  \"includeAmendments\": true,\n  \"maxFilings\": 30\n}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    }
+  ]
+}</code></pre>
+      </div>
+
+      <h2>4. Real Output Schema &amp; Verified Sample Records</h2>
+      <p>
+        Below are real, verified records returned by <a href="../tools/sec-form-d-startup-leads.html"><code>murmuring_booth/sec-form-d-startup-leads</code></a> and <a href="../tools/yc-startup-founder-leads.html"><code>murmuring_booth/yc-startup-founder-leads</code></a>. When an AI agent reads these structured fields, it never has to guess who the CEO is, how much capital actually closed, or what engineering roles are open.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">JSON — Verified SEC Form D Filing (Acclaim Software, Inc.)</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-sample-1">Copy JSON</button>
+        </div>
+        <pre><code id="code-sample-1">{
+  "cik": "0002165715",
+  "accessionNumber": "0002165715-26-000001",
+  "filingDate": "2026-12-16",
+  "formType": "D",
+  "companyName": "Acclaim Software, Inc.",
+  "entityType": "Corporation",
+  "jurisdictionOfInc": "DELAWARE",
+  "industryGroupType": "Other Technology",
+  "totalOfferingAmount": 7834992,
+  "totalAmountSold": 7384985,
+  "totalRemaining": 450007,
+  "streetAddress": "11801 DOMAIN BLVD., 3RD FLOOR",
+  "city": "AUSTIN",
+  "stateOrCountry": "TX",
+  "zipCode": "78758",
+  "issuerPhoneNumber": "6622225246",
+  "executiveOfficers": [
+    {
+      "firstName": "Jared",
+      "lastName": "King",
+      "title": "Chief Executive Officer",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "firstName": "Matthew",
+      "lastName": "Teumer",
+      "title": "Executive Officer, Director",
+      "city": "Austin",
+      "state": "TX"
+    }
+  ],
+  "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/xslFormDX01/primary_doc.xml"
+}</code></pre>
+      </div>
+
+      <div class="code-block-wrap mt-2">
+        <div class="code-toolbar">
+          <span class="mono">JSON — Verified Y Combinator Startup &amp; Hiring Signal (Variant, F24)</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-sample-2">Copy JSON</button>
+        </div>
+        <pre><code id="code-sample-2">{
+  "ycId": 29577,
+  "name": "Variant",
+  "batch": "Fall 2024",
+  "batchCode": "F24",
+  "status": "Active",
+  "oneLiner": "Creative intelligence",
+  "website": "https://variant.com",
+  "industries": ["B2B", "Engineering, Product and Design"],
+  "tags": ["Developer Tools", "Design Tools", "AI"],
+  "teamSize": 5,
+  "location": "San Francisco, CA, USA",
+  "isHiring": true,
+  "openJobsCount": 4,
+  "openRoles": [
+    {
+      "title": "Founding Frontend Engineer (Staff)",
+      "role": "Engineering",
+      "salaryRange": "$180K - $235K",
+      "equityRange": "0.10% - 1.25%",
+      "skills": ["CSS", "HTML", "JavaScript", "React", "TypeScript"]
+    },
+    {
+      "title": "Founding Agentic Backend Engineer (Senior / Staff)",
+      "role": "Engineering",
+      "salaryRange": "$180K - $235K",
+      "equityRange": "0.10% - 1.25%"
+    }
+  ]
+}</code></pre>
+      </div>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown</h2>
+      <p>
+        Compare the annual cost of giving a 5-person GTM, RevOps, or VC research team live startup funding, hiring, and enrichment intelligence via traditional SaaS seats versus a shared MCP + Pay-Per-Event Apify token.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Intelligence Stack</th>
+              <th>Billing Model</th>
+              <th>Cost / 1,000 Records</th>
+              <th>Monthly Cost (2k Form D + 2k YC + 5k Enrich)</th>
+              <th>Native Claude / Cursor MCP?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PitchBook / CB Insights</strong></td>
+              <td>Annual Seat License</td>
+              <td class="cell-mono text-amber">~$300 – $600</td>
+              <td class="cell-mono text-amber">$1,800 – $3,500/mo</td>
+              <td>No native MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Crunchbase Pro + Apollo + BuiltWith</strong></td>
+              <td>3 Stacked Subscriptions</td>
+              <td class="cell-mono">$75 – $120</td>
+              <td class="cell-mono">$650 – $1,100/mo</td>
+              <td>Manual CSV / fragmented APIs</td>
+            </tr>
+            <tr>
+              <td><strong>Murmuring Booth 25-Tool MCP Stack</strong><br><span class="text-muted">Form D ($2.50) + YC ($2.00) + Domain Tech ($1.50)</span></td>
+              <td>Pay-Per-Event (No Seat)</td>
+              <td class="cell-mono text-emerald">$1.50 – $2.50 / 1k</td>
+              <td class="cell-mono text-emerald">$16.50/mo total</td>
+              <td>1-click stdio MCP + Python SDK</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-2">
+        Estimate your team's exact savings across all 25 Actors with our <a href="../roi-calculator.html">B2B Data ROI Calculator</a>.
+      </p>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is the Model Context Protocol (MCP) and why use it for B2B sales research?</summary>
+          <p>Model Context Protocol (MCP) is an open JSON-RPC 2.0 standard supported natively by Claude Desktop, Cursor, Windsurf, and agent runtimes. Instead of copying CSVs between Crunchbase, SEC EDGAR, and Y Combinator, MCP lets your AI agent invoke live Pay-Per-Event Apify Actors directly, cross-join datasets in memory, and draft account briefs grounded in verified filings.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I prevent an AI agent from accidentally spending too much on Apify runs?</summary>
+          <p>The <code>@murmuring-booth/b2b-leads-mcp</code> server exposes a built-in <code>estimate_b2b_lead_cost</code> meta-tool so agents calculate exact USD cost before running an Actor. You can also cap <code>maxFilings</code> or <code>maxCompanies</code> in prompts and set a hard monthly spending limit inside your Apify Console.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why chain sec-form-d-startup-leads with yc-startup-founder-leads in an AI agent workflow?</summary>
+          <p><a href="../tools/sec-form-d-startup-leads.html">SEC Form D filings</a> ($2.50/1k) legally expose stealth and newly funded startups weeks before TechCrunch or Crunchbase — complete with exact USD capital sold and executive officer names. Chaining that with <a href="../tools/yc-startup-founder-leads.html"><code>yc-startup-founder-leads</code></a> ($2.00/1k) and <a href="../tools/domain-contact-tech-leads.html"><code>domain-contact-tech-leads</code></a> ($1.50/1k) gives the agent founder LinkedIn/X profiles, open hiring roles, salary bands, and live tech stacks in one session.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need Python or Docker to run the 25-tool B2B MCP server?</summary>
+          <p>No. Both <code>@murmuring-booth/b2b-leads-mcp</code> and <code>@apify/actors-mcp-server</code> run with a single <code>npx</code> command on Node.js 20+ with zero external runtime dependencies and sub-100ms cold start. You can generate a ready-to-paste config file in seconds using our interactive <a href="../mcp-config-generator.html">MCP Config Generator</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use the exact same 25 B2B tools inside OpenAI Function Calling, LangChain, or CrewAI?</summary>
+          <p>Yes. Install the official <code>apify-b2b-leads</code> Python SDK (<code>pip install apify-b2b-leads</code>) and call <code>get_openai_tools()</code> or <code>dispatch_tool_call()</code> to expose any subset of the 25 Actors to OpenAI Agents, Anthropic Claude, LangChain, CrewAI, or FastMCP servers.</p>
+        </details>
+      </div>
+
+      <div class="cta-banner mt-3">
+        <div>
+          <h3>Connect All 25 B2B Intelligence Tools to Claude &amp; Cursor in 30 Seconds</h3>
+          <p>Generate your customized <code>claude_desktop_config.json</code> or test live SEC Form D startup filings directly on Apify Store.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="../mcp-config-generator.html">Open MCP Config Generator &rarr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Run Form D Actor ($2.50/1k)</a>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card">
+          <span class="badge badge-cyan mb-1">Primary Funding Actor</span>
+          <h3><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups &amp; Executive Leads</a></h3>
+          <p class="text-muted">Pull daily EDGAR Form D &amp; D/A filings with exact capital raised, executive officer rosters, and HQ addresses ($2.50/1k).</p>
+          <a class="btn btn-ghost btn-sm" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Open on Apify &rarr;</a>
+        </div>
+        <div class="card">
+          <span class="badge badge-accent mb-1">Secondary Startup Actor</span>
+          <h3><a href="../tools/yc-startup-founder-leads.html">Y Combinator Startups, Founders &amp; Hiring Signals</a></h3>
+          <p class="text-muted">Filter YC batches by industry and hiring status with enriched founder LinkedIn/X URLs and open role salary bands ($2.00/1k).</p>
+          <a class="btn btn-ghost btn-sm" href="https://apify.com/murmuring_booth/yc-startup-founder-leads" target="_blank" rel="noopener">Open on Apify &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Stack</a></li>
+          <li><a href="../tools/clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    if (!target) return;
+    navigator.clipboard.writeText(target.textContent).then(function () {
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

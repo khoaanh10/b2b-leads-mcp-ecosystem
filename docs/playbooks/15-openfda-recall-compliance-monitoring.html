@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated FDA Drug, Medical Device &amp; Food Recall Monitoring for Legal &amp; Supply Chain Teams — Murmuring Booth</title>
+  <meta name="description" content="Automate FDA Class I/II/III drug, medical device, and food recall monitoring and cross-reference clinical trial sponsors at $2.20 per 1,000 enforcement records via Apify API, Python, n8n, and Clay.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/15-openfda-recall-compliance-monitoring.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated FDA Drug, Medical Device &amp; Food Recall Monitoring for Legal &amp; Supply Chain Teams">
+  <meta property="og:description" content="Replace $25,000/yr regulatory alert feeds with automated OpenFDA enforcement monitoring and ClinicalTrials.gov sponsor enrichment — copy-pasteable cURL, Python, and n8n workflows.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/15-openfda-recall-compliance-monitoring.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automated FDA Drug, Medical Device &amp; Food Recall Monitoring for Legal &amp; Supply Chain Teams">
+  <meta name="twitter:description" content="Monitor FDA drug, device &amp; food recalls at $2.20/1,000 records and cross-reference active ClinicalTrials.gov sponsors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Automated FDA Drug, Medical Device & Food Recall Monitoring for Legal & Supply Chain Teams",
+        "description": "Technical compliance and intelligence playbook for mass-tort law firms, pharma supply chain teams, and healthcare QA operators to automate FDA drug, medical device, and food recall tracking using Apify Pay-Per-Event Actors.",
+        "author": {
+          "@type": "Organization",
+          "name": "Murmuring Booth",
+          "url": "https://apify.com/murmuring_booth"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Murmuring Booth",
+          "url": "https://murmuring-booth.github.io/b2b-data-portal/"
+        },
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "articleSection": "Compliance & Legal",
+        "mainEntityOfPage": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/15-openfda-recall-compliance-monitoring.html",
+        "keywords": [
+          "OpenFDA recall monitoring",
+          "FDA Class I recall API",
+          "medical device recall automation",
+          "pharma supply chain compliance",
+          "mass tort litigation intelligence",
+          "ClinicalTrials.gov sponsor API",
+          "n8n regulatory alerting"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What FDA recall categories and severity classes does murmuring_booth/openfda-recalls-intel cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Actor unifies three separate official OpenFDA Enforcement endpoints — drug, device, and food — into a single normalized JSON schema. You can filter by classificationFilter (Class I, Class II, Class III), statusFilter (Ongoing, Completed, Terminated), and free-text searchTerm such as NDC codes, active ingredients, or recalling firm names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why not just poll the raw api.fda.gov endpoints manually?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenFDA enforces strict Lucene query syntax across three separate endpoints with inconsistent field nesting (for example, openfda.brand_name arrays vs missing objects), 1,000-record pagination caps, and anonymous IP rate limits. murmuring_booth/openfda-recalls-intel handles query escaping, multi-category merging, pagination, and flat JSON normalization so Clay, n8n, Slack, and legal CRMs can ingest records directly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do legal and pharma compliance teams combine OpenFDA recalls with ClinicalTrials.gov data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When a pharmaceutical or medical device manufacturer triggers a Class I or Class II recall, cross-referencing the recallingFirm against murmuring_booth/clinical-trials-sponsor-leads reveals whether that manufacturer is simultaneously running active Phase 2/3 trials, which clinical sites and Principal Investigators are exposed, and direct sponsor contact emails."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast can Slack, PagerDuty, or legal case-management alerts fire after an FDA enforcement report drops?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By scheduling an n8n workflow or cron job to poll murmuring_booth/openfda-recalls-intel daily (or hourly on Wednesdays when FDA publishes weekly Enforcement Reports) and deduplicating on recallNumber + eventId, teams receive structured Slack or email alerts within minutes of OpenFDA publication."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does automated FDA recall monitoring cost compared to legacy compliance platforms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enterprise regulatory intelligence suites like Cortellis, Redica Systems, or LexisNexis Regulatory Compliance typically cost $15,000 to $50,000+ per year. murmuring_booth/openfda-recalls-intel charges $0.0022 per enforcement record ($2.20 per 1,000 recalls) and murmuring_booth/clinical-trials-sponsor-leads charges $0.0025 per study ($2.50 per 1,000 studies) with zero annual seat contracts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero / Playbook Header -->
+  <section class="hero" style="padding: 3.5rem 0 2.25rem;">
+    <div class="container-narrow">
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1rem;">
+        <span class="badge badge-accent">Playbook #15</span>
+        <span class="badge badge-cyan">Compliance &amp; Legal</span>
+        <span class="badge badge-green">$2.20 / 1,000 Recalls</span>
+      </div>
+      <h1 style="font-size: clamp(1.9rem, 3.8vw, 2.85rem); margin-bottom: 1rem;">
+        Automated FDA Drug, Medical Device &amp; Food Recall Monitoring for Legal &amp; Supply Chain Teams
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem; max-width: 72ch;">
+        How healthcare QA teams, pharmaceutical supply chain operators, QA consultants, and product-liability law firms replace $25,000/yr regulatory alerting terminals with deterministic OpenFDA enforcement pipelines and ClinicalTrials.gov sponsor cross-referencing.
+      </p>
+      <div class="hero-actions" style="margin-bottom: 1.5rem;">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run OpenFDA Recalls Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/openfda-recalls-intel.html">Inspect Actor Schema &amp; Live Data</a>
+        <a class="btn btn-ghost" href="../tools/clinical-trials-sponsor-leads.html">Pair with ClinicalTrials.gov</a>
+      </div>
+      <div class="kpi-grid" style="display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:0.85rem;">
+        <div class="stat-card">
+          <div class="stat-value text-emerald">$2.20</div>
+          <div class="stat-label">Per 1,000 FDA recalls</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-cyan">3</div>
+          <div class="stat-label">Drug, Device &amp; Food feeds</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Class I–III</div>
+          <div class="stat-label">Severity &amp; status filters</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">17</div>
+          <div class="stat-label">Normalized compliance fields</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Technical Article -->
+  <section class="section-sm">
+    <div class="container-narrow prose">
+
+      <h2>1. Executive Problem Statement: Why Manual FDA Checks &amp; Legacy Suites Break Down</h2>
+      <p>
+        Every week, the U.S. Food and Drug Administration publishes hundreds of drug, medical device, and food enforcement recalls spanning Class I (reasonable probability of serious adverse health consequences or death), Class II (temporary or medically reversible harm), and Class III violations. For three distinct B2B teams, catching those recalls within hours — not weeks — is mission-critical:
+      </p>
+      <ul>
+        <li><strong>Hospital Pharmacy &amp; Supply Chain QA Teams:</strong> Need immediate lot/NDC matching against ERP inventory to quarantine recalled drugs (e.g., contaminated or discolored tablets) and implantable devices before patient harm or Joint Commission audit failures.</li>
+        <li><strong>Product-Liability &amp; Mass-Tort Law Firms:</strong> Need early detection of Class I/II nationwide recalls with large <code>productQuantity</code> volumes to evaluate litigation viability before competing firms saturate intake channels.</li>
+        <li><strong>Regulatory Consulting, QMS &amp; GMP Remediation Vendors:</strong> A firm experiencing an <code>Ongoing</code> FDA recall has an immediate, budget-backed need for CAPA remediation, FDA 483 consulting, eQMS software, and third-party lab testing — a high-urgency B2B trigger that Apollo and Crunchbase will never surface.</li>
+      </ul>
+      <p>
+        Traditional enterprise compliance terminals (Cortellis, Redica Systems, LexisNexis Regulatory Compliance) charge <strong>$15,000–$50,000/yr</strong> for seat-locked dashboards that still require manual CSV exports. Meanwhile, building your own raw OpenFDA integration means maintaining Lucene query escaping across three inconsistent endpoints, handling missing nested <code>openfda</code> keys, and wiring up pagination and deduplication yourself.
+      </p>
+
+      <div class="callout callout-emerald">
+        <strong>The API-First Compliance Stack:</strong> <a href="../tools/openfda-recalls-intel.html"><code>murmuring_booth/openfda-recalls-intel</code></a> unifies Drug, Medical Device, and Food enforcement feeds into one flat, webhook-ready JSON schema at <strong>$2.20 per 1,000 records</strong>. Pair it with <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a> ($2.50/1,000 trials) to immediately see if a recalling manufacturer also sponsors active Phase 2/3 clinical trials and pull central study contacts.
+      </div>
+
+      <h2>2. End-to-End Architecture: Recall Triage &amp; Clinical Sponsor Cross-Reference</h2>
+      <p>
+        This automated workflow polls OpenFDA daily (and every 2 hours on FDA Enforcement Report release days), deduplicates by <code>recallNumber</code>, scores severity and distribution scope, enriches recalling firms against ClinicalTrials.gov, and dispatches structured alerts to Slack, ERP webhooks, or your CRM.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  1. SCHEDULED TRIGGER (n8n Cron / GitHub Actions / Compliance Worker)       │
+│     Categories: ["drug", "device", "food"]                                  │
+│     Filters: statusFilter="Ongoing", classificationFilter="Class I" / "II"  │
+└───────────────────┬─────────────────────────────────────┬───────────────────┘
+                    │                                     │
+                    ▼                                     ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────────┐
+│  PRIMARY ACTOR ($2.20 / 1k recalls)   │ │  SECONDARY ACTOR ($2.50 / 1k)     │
+│  murmuring_booth/                     │ │  murmuring_booth/                 │
+│  openfda-recalls-intel                │ │  clinical-trials-sponsor-leads    │
+│  • Unified Drug, Device &amp; Food API    │ │  • Query by sponsor =             │
+│  • recallNumber, eventId, status      │ │    recallingFirm                  │
+│  • classification, recallingFirm      │ │  • Active Phase 1–4 pipeline      │
+│  • productQuantity, reasonForRecall   │ │  • centralContacts[] &amp; PI sites   │
+└───────────────────┬───────────────────┘ └─────────────────┬─────────────────┘
+                    │                                       │
+                    └──────────────────┬────────────────────┘
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  2. TRIAGE &amp; DEDUPLICATION ENGINE (Python / n8n / Postgres)                 │
+│     • Deduplicate on (recallNumber, eventId) against state table            │
+│     • Regex extract NDC / Lot / Model numbers from productDescription       │
+│     • Score Risk: Class I (+50), Nationwide (+25), Mandatory (+25)          │
+└───────────────────┬─────────────────────────────────────┬───────────────────┘
+                    │                                     │
+                    ▼                                     ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────────┐
+│  3A. SUPPLY CHAIN / LEGAL ALERTS      │ │  3B. QA / GMP VENDOR OUTBOUND     │
+│  • Slack #fda-recall-alerts webhook   │ │  • Push recallingFirm to Clay     │
+│  • ERP SKU / NDC quarantine ticket    │ │  • Enrich VP Quality / Reg Affairs│
+│  • Litigation dossier with eventId    │ │  • Trigger CAPA remediation offer │
+└───────────────────────────────────────┘ └───────────────────────────────────┘</code></pre>
+
+      <h2>3. Step-by-Step Implementation (cURL, Python &amp; n8n / Clay)</h2>
+      <p>
+        Below are copy-pasteable implementations for calling <a href="../tools/openfda-recalls-intel.html"><code>murmuring_booth/openfda-recalls-intel</code></a> via Apify's synchronous dataset endpoint, cross-referencing recalling firms against <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a>, and deploying an automated n8n monitor.
+      </p>
+
+      <div class="tabs-container" data-tabs>
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="curl">1. Apify REST cURL</button>
+            <button class="tab-btn" type="button" data-tab="python">2. Python (httpx)</button>
+            <button class="tab-btn" type="button" data-tab="n8n">3. n8n Alert Workflow JSON</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy-active>Copy Active Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-toolbar">
+            <span>Pull latest Ongoing Class I &amp; II Drug + Device recalls synchronously</span>
+            <span class="mono">POST /run-sync-get-dataset-items</span>
+          </div>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "categories": ["drug", "device", "food"],
+    "statusFilter": "Ongoing",
+    "classificationFilter": "Class II",
+    "searchTerm": "",
+    "maxRecords": 50
+  }'</code></pre>
+        </div>
+
+        <div class="tab-panel" data-panel="python">
+          <div class="code-toolbar">
+            <span>Python 3.10+ FDA recall triage + ClinicalTrials.gov sponsor cross-check</span>
+            <span class="mono">fda_recall_monitor.py</span>
+          </div>
+<pre><code>import os
+import re
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+NDC_PATTERN = re.compile(r"\bNDC\s*([0-9]{4,5}-[0-9]{3,4}-[0-9]{1,2})\b", re.IGNORECASE)
+
+def run_actor(slug: str, payload: dict) -&gt; list[dict]:
+    url = f"{BASE_URL}/{slug}/run-sync-get-dataset-items"
+    with httpx.Client(timeout=180.0) as client:
+        r = client.post(url, params={"token": APIFY_TOKEN}, json=payload)
+        r.raise_for_status()
+        return r.json()
+
+# Step 1: Fetch ongoing drug &amp; device recalls ($2.20 / 1,000 records)
+recalls = run_actor(
+    "murmuring_booth~openfda-recalls-intel",
+    {
+        "categories": ["drug", "device"],
+        "statusFilter": "Ongoing",
+        "classificationFilter": "",
+        "maxRecords": 40,
+    },
+)
+
+high_priority = []
+for r in recalls:
+    severity = r.get("classification", "")
+    dist = (r.get("distributionPattern") or "").lower()
+    is_nationwide = "nationwide" in dist
+    ndcs = NDC_PATTERN.findall(r.get("productDescription") or "")
+
+    if severity in ("Class I", "Class II") and is_nationwide:
+        high_priority.append({
+            "recallNumber": r["recallNumber"],
+            "category": r["category"],
+            "classification": severity,
+            "firm": r["recallingFirm"],
+            "ndcCodes": ndcs,
+            "quantity": r.get("productQuantity"),
+            "reason": r.get("reasonForRecall"),
+        })
+
+# Step 2: Cross-reference top recalling firm against active ClinicalTrials.gov studies
+for alert in high_priority[:5]:
+    sponsor_query = alert["firm"].split(",")[0].replace("Inc.", "").strip()
+    trials = run_actor(
+        "murmuring_booth~clinical-trials-sponsor-leads",
+        {
+            "searchTerm": "",
+            "sponsor": sponsor_query,
+            "statuses": ["RECRUITING", "NOT_YET_RECRUITING"],
+            "industrySponsorsOnly": True,
+            "maxStudies": 5,
+        },
+    )
+    alert["activeClinicalTrials"] = len(trials)
+    print(
+        f"[{alert['classification']}] {alert['recallNumber']} | {alert['firm']} "
+        f"| NDCs={alert['ndcCodes']} | Active Trials={len(trials)}"
+    )</code></pre>
+        </div>
+
+        <div class="tab-panel" data-panel="n8n">
+          <div class="code-toolbar">
+            <span>n8n HTTP Request Node for Daily OpenFDA Compliance Alerting</span>
+            <span class="mono">n8n-openfda-monitor.json</span>
+          </div>
+<pre><code>{
+  "name": "Poll OpenFDA Recalls Intel (Apify)",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+      "parameters": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\n  \"categories\": [\"drug\", \"device\", \"food\"],\n  \"statusFilter\": \"Ongoing\",\n  \"classificationFilter\": \"Class I\",\n  \"searchTerm\": \"\",\n  \"maxRecords\": 50\n}",
+    "options": {
+      "timeout": 120000
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Deploying Slack &amp; Clay.com Triage in 3 Steps</h3>
+      <ol>
+        <li>Connect the n8n HTTP Request node above to a <strong>Remove Duplicates</strong> node keyed on <code>recallNumber</code> (persisted across executions).</li>
+        <li>Route <code>classification === "Class I"</code> directly to a PagerDuty or Slack <code>#fda-critical-recalls</code> channel displaying <code>recallingFirm</code>, <code>productQuantity</code>, <code>distributionPattern</code>, and <code>reasonForRecall</code>.</li>
+        <li>For QA consulting or legal intake teams, forward each new <code>recallingFirm</code> into a Clay table that enriches corporate domains via <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a> and checks active clinical pipelines via <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a>.</li>
+      </ol>
+
+      <h2>4. Real Output Schema &amp; Verified Sample Records</h2>
+      <p>
+        Every record returned by <a href="../tools/openfda-recalls-intel.html"><code>murmuring_booth/openfda-recalls-intel</code></a> is flattened and normalized across drug, device, and food enforcement endpoints. Below is a real, verified drug recall record from our live dataset alongside a verified ClinicalTrials.gov sponsor record:
+      </p>
+
+      <div class="code-toolbar">
+        <span>Verified live OpenFDA drug enforcement record (<code>openfda-recalls-intel</code>)</span>
+        <span class="mono">verified_sample_output.json</span>
+      </div>
+<pre><code>{
+  "category": "drug",
+  "recallNumber": "D-0197-2027",
+  "eventId": "100241",
+  "status": "Ongoing",
+  "classification": "Class II",
+  "recallingFirm": "Evaric Pharmaceuticals Inc.",
+  "city": "Hauppauge",
+  "state": "NY",
+  "country": "United States",
+  "productDescription": "Pantoprazole Sodium Delayed Release Tablets, USP, 40 mg, 1000-count bottle, Rx only, Manufactured for: XL Care Pharmaceuticals, Inc. Manufactured by: Evaric Pharmaceuticals Inc., Hauppauge, NY 11788, NDC 72865-230-10",
+  "reasonForRecall": "Discoloration: Four market complaints received concerning unusual tablet appearance, including light-yellow tablets with lighter-colored spots and discoloration.",
+  "productQuantity": "7,212 1000-count bottles",
+  "distributionPattern": "Nationwide in the USA",
+  "voluntaryMandated": "Voluntary: Firm initiated",
+  "reportDate": "20261209",
+  "recallInitiationDate": "20261027",
+  "openfdaBrandNames": ["PANTOPRAZOLE SODIUM"],
+  "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+}</code></pre>
+
+      <div class="code-toolbar mt-2">
+        <span>Verified live ClinicalTrials.gov sponsor record (<code>clinical-trials-sponsor-leads</code>)</span>
+        <span class="mono">verified_sample_output.json</span>
+      </div>
+<pre><code>{
+  "nctId": "NCT06667700",
+  "briefTitle": "A Clinical Study of Molnupiravir to Prevent Severe Illness From COVID-19 in People Who Are High Risk (MK-4482-023)",
+  "overallStatus": "RECRUITING",
+  "studyType": "INTERVENTIONAL",
+  "phases": ["PHASE3"],
+  "leadSponsorName": "Merck Sharp &amp; Dohme LLC",
+  "leadSponsorClass": "INDUSTRY",
+  "enrollmentCount": 3082,
+  "startDate": "2024-12-02",
+  "completionDate": "2031-01-26",
+  "centralContacts": [
+    {
+      "name": "Toll Free Number",
+      "role": "CONTACT",
+      "phone": "1-888-577-8839",
+      "email": "Trialsites@msd.com"
+    }
+  ],
+  "locationsCount": 230
+}</code></pre>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown vs. Legacy Compliance Suites</h2>
+      <p>
+        Regulatory intelligence has historically been gated behind $20,000+ enterprise terminals even though the underlying FDA enforcement reports and ClinicalTrials.gov registries are public government datasets. Apify Pay-Per-Event reduces compliance data acquisition by more than 99%.
+      </p>
+
+      <div class="table-wrap" style="margin: 1.25rem 0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform / Solution</th>
+              <th>Pricing Model</th>
+              <th>Cost per 1,000 Records</th>
+              <th>Automation &amp; Enrichment Readiness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Murmuring Booth — OpenFDA Recalls Intel</strong></td>
+              <td>Apify Pay-Per-Event ($0.0022/recall)</td>
+              <td class="cell-mono text-emerald"><strong>$2.20</strong></td>
+              <td>Unified Drug/Device/Food JSON; native REST, Python, n8n &amp; Clay webhooks</td>
+            </tr>
+            <tr>
+              <td><strong>Murmuring Booth — ClinicalTrials.gov Leads</strong></td>
+              <td>Apify Pay-Per-Event ($0.0025/study)</td>
+              <td class="cell-mono text-emerald"><strong>$2.50</strong></td>
+              <td>Active Phase 1–4 sponsors, PI contacts, site locations &amp; enrollment counts</td>
+            </tr>
+            <tr>
+              <td><strong>Redica Systems / Cortellis Regulatory</strong></td>
+              <td>$15,000–$50,000/yr enterprise</td>
+              <td class="cell-mono text-amber">$500.00+</td>
+              <td>Seat-locked web UI; extra API add-on fees for automated ERP/Slack sync</td>
+            </tr>
+            <tr>
+              <td><strong>Custom In-House OpenFDA Scraper</strong></td>
+              <td>15–30 eng hours + maintenance</td>
+              <td class="cell-mono text-amber">$2,500+ setup</td>
+              <td>Must maintain Lucene query escaping, schema drift &amp; retry logic across 3 APIs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Annual operating cost example:</strong> Polling 100 new FDA enforcement records every week across drug, device, and food categories (5,200 records/year) costs <strong>$11.44 per year</strong> — plus $2.50 per 1,000 ClinicalTrials.gov sponsor enrichments. Calculate your team's full savings in our <a href="../roi-calculator.html">B2B ROI Calculator</a>.
+      </p>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What FDA recall categories and severity classes does murmuring_booth/openfda-recalls-intel cover?</summary>
+          <p>The Actor unifies three separate official OpenFDA Enforcement endpoints — <code>drug</code>, <code>device</code>, and <code>food</code> — into a single normalized JSON schema. You can filter by <code>classificationFilter</code> (Class I, Class II, Class III), <code>statusFilter</code> (Ongoing, Completed, Terminated), and free-text <code>searchTerm</code> such as NDC codes, active ingredients, or recalling firm names.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why not just poll the raw api.fda.gov endpoints manually?</summary>
+          <p>OpenFDA enforces strict Lucene query syntax across three separate endpoints with inconsistent field nesting (for example, <code>openfda.brand_name</code> arrays vs missing objects), 1,000-record pagination caps, and anonymous IP rate limits. <code>murmuring_booth/openfda-recalls-intel</code> handles query escaping, multi-category merging, pagination, and flat JSON normalization so Clay, n8n, Slack, and legal CRMs can ingest records directly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do legal and pharma compliance teams combine OpenFDA recalls with ClinicalTrials.gov data?</summary>
+          <p>When a pharmaceutical or medical device manufacturer triggers a Class I or Class II recall, cross-referencing the <code>recallingFirm</code> against <code>murmuring_booth/clinical-trials-sponsor-leads</code> reveals whether that manufacturer is simultaneously running active Phase 2/3 trials, which clinical sites and Principal Investigators are exposed, and direct sponsor contact emails.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How fast can Slack, PagerDuty, or legal case-management alerts fire after an FDA enforcement report drops?</summary>
+          <p>By scheduling an n8n workflow or cron job to poll <code>murmuring_booth/openfda-recalls-intel</code> daily (or hourly on Wednesdays when FDA publishes weekly Enforcement Reports) and deduplicating on <code>recallNumber</code> + <code>eventId</code>, teams receive structured Slack or email alerts within minutes of OpenFDA publication.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does automated FDA recall monitoring cost compared to legacy compliance platforms?</summary>
+          <p>Enterprise regulatory intelligence suites like Cortellis, Redica Systems, or LexisNexis Regulatory Compliance typically cost $15,000 to $50,000+ per year. <code>murmuring_booth/openfda-recalls-intel</code> charges $0.0022 per enforcement record ($2.20 per 1,000 recalls) and <code>murmuring_booth/clinical-trials-sponsor-leads</code> charges $0.0025 per study ($2.50 per 1,000 studies) with zero annual seat contracts.</p>
+        </details>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="cta-banner mt-3">
+        <div>
+          <span class="badge badge-accent mb-1">Production-Ready Apify Actors</span>
+          <h3>Automate FDA Recall &amp; Clinical Trial Monitoring Today</h3>
+          <p>Run <code>murmuring_booth/openfda-recalls-intel</code> at $2.20/1,000 recalls and cross-reference sponsors with <code>clinical-trials-sponsor-leads</code>.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run OpenFDA Actor &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/openfda-recalls-intel.html">View Tool Docs</a>
+          <a class="btn btn-ghost" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">ClinicalTrials Actor &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand mb-1" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted" style="font-size:0.88rem; max-width:300px; margin-top:0.65rem;">
+          25 zero-browser, Pay-Per-Event B2B lead generation and market intelligence APIs on Apify Store.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/openfda-recalls-intel.html">OpenFDA Recalls Intelligence</a></li>
+          <li><a href="../tools/clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors</a></li>
+          <li><a href="../tools/devtools-maintainer-leads.html">DevTools &amp; OSS Maintainers</a></li>
+          <li><a href="../tools/youtube-video-intel-api.html">YouTube Video &amp; Sponsor Intel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = Array.from(container.querySelectorAll('[data-tab]'));
+    var panels = Array.from(container.querySelectorAll('[data-panel]'));
+    var copyBtn = container.querySelector('[data-copy-active]');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var activePanel = container.querySelector('.tab-panel.active pre code');
+        if (!activePanel) return;
+        navigator.clipboard.writeText(activePanel.textContent).then(function () {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

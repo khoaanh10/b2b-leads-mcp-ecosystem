@@ -1,0 +1,192 @@
+# @murmuring-booth/b2b-leads-mcp
+
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 25 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **25 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+
+---
+
+## Why Use `@murmuring-booth/b2b-leads-mcp`?
+
+- **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
+- **27 Ready-to-Use MCP Tools**: All **25 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$2.50 per 1,000 items** — no monthly platform subscriptions required.
+- **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
+
+---
+
+## Prerequisites
+
+1. **Node.js 20+**
+2. An **Apify API Token** (`APIFY_TOKEN`) — grab a free token (includes \$5/mo free platform credit) at [console.apify.com/account/integrations](https://console.apify.com/account/integrations).
+
+---
+
+## 1-Click MCP Client Setup
+
+### Claude Desktop
+
+Add to your `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "b2b-leads": {
+      "command": "npx",
+      "args": ["-y", "@murmuring-booth/b2b-leads-mcp"],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+```
+
+### Cursor
+
+Add to `.cursor/mcp.json` in your project or global `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "b2b-leads": {
+      "command": "npx",
+      "args": ["-y", "@murmuring-booth/b2b-leads-mcp"],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+```
+
+### Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "b2b-leads": {
+      "command": "npx",
+      "args": ["-y", "@murmuring-booth/b2b-leads-mcp"],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+```
+
+### Google Antigravity
+
+Add to your Antigravity MCP configuration (`mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "b2b-leads": {
+      "command": "npx",
+      "args": ["-y", "@murmuring-booth/b2b-leads-mcp", "--mcp"],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+```
+
+---
+
+## CLI Usage
+
+```bash
+# List all 25 B2B lead Actors & pricing
+npx -y @murmuring-booth/b2b-leads-mcp list
+
+# Inspect input schema & Apify Store URL for any Actor
+npx -y @murmuring-booth/b2b-leads-mcp info sec_form_d_startup_leads
+
+# Estimate USD cost before running
+npx -y @murmuring-booth/b2b-leads-mcp estimate shopify_leads_catalog 5000
+
+# Run an Actor directly and get clean JSON output
+APIFY_TOKEN=apify_api_xxx npx -y @murmuring-booth/b2b-leads-mcp run domain_whois_dns_security --json '{"domains":["stripe.com","linear.app"]}'
+```
+
+---
+
+## Node.js SDK Usage
+
+```js
+import { ApifyB2BClient, estimateCost } from '@murmuring-booth/b2b-leads-mcp';
+
+const client = new ApifyB2BClient({
+  token: process.env.APIFY_TOKEN,
+});
+
+// Check cost before running
+console.log(estimateCost('sec_form_d_startup_leads', 1000));
+// => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
+
+// Run any of the 25 Actors synchronously
+const result = await client.runActor('sec_form_d_startup_leads', {
+  searchQuery: 'AI',
+  daysBack: 30,
+  minAmountSoldUsd: 500000,
+  maxFilings: 25,
+});
+
+console.log(`Extracted ${result.itemCount} funded startups (~$${result.estimatedCostUsd})`);
+console.log(result.items);
+```
+
+---
+
+## All 25 Included Apify Actors & Pay-Per-Event Pricing
+
+Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
+
+| # | MCP Tool Name | Category | Price / 1,000 Items | Description | Apify Store |
+|---|---|---|---:|---|---|
+| 1 | `unified_ats_jobs_scraper` | Hiring & Jobs | \$1.50 | Greenhouse, Lever & Ashby career boards jobs, salaries & remote flags | [Open Actor](https://apify.com/murmuring_booth/unified-ats-jobs-scraper) |
+| 2 | `shopify_leads_catalog` | Ecommerce & Catalogs | \$1.80 | Shopify SKU catalog + verified store emails, socials & marketing stack | [Open Actor](https://apify.com/murmuring_booth/shopify-leads-catalog) |
+| 3 | `appstore_aso_reviews` | App Store & Mobile | \$1.00 | Apple App Store ASO metadata & multi-country customer reviews + churn flags | [Open Actor](https://apify.com/murmuring_booth/appstore-aso-reviews) |
+| 4 | `google_play_reviews_intel` | App Store & Mobile | \$1.00 | Google Play app metrics, developer contacts & paginated reviews | [Open Actor](https://apify.com/murmuring_booth/google-play-reviews-intel) |
+| 5 | `substack_creator_leads` | Creators & Media | \$2.00 | Substack newsletter discovery, creator socials, emails & recent posts | [Open Actor](https://apify.com/murmuring_booth/substack-creator-leads) |
+| 6 | `sec_form_d_startup_leads` | Startups & Funding | \$2.50 | Official SEC EDGAR Form D funded US startups, capital raised, phone & execs | [Open Actor](https://apify.com/murmuring_booth/sec-form-d-startup-leads) |
+| 7 | `yc_startup_founder_leads` | Startups & Funding | \$2.00 | Y Combinator startups by batch with founder LinkedIn/X & hiring signals | [Open Actor](https://apify.com/murmuring_booth/yc-startup-founder-leads) |
+| 8 | `domain_contact_tech_leads` | B2B Enrichment & Security | \$1.50 | B2B domain email, phone, social links & 35+ SaaS/CMS/payment tech stack | [Open Actor](https://apify.com/murmuring_booth/domain-contact-tech-leads) |
+| 9 | `chrome_webstore_intel` | App Store & Mobile | \$1.50 | Chrome Web Store extension stats, publisher emails & staleness deal-sourcing flags | [Open Actor](https://apify.com/murmuring_booth/chrome-webstore-intel) |
+| 10 | `clinical_trials_sponsor_leads` | Compliance & GovTech | \$2.50 | ClinicalTrials.gov v2 recruiting pharma/biotech sponsors & PI contacts | [Open Actor](https://apify.com/murmuring_booth/clinical-trials-sponsor-leads) |
+| 11 | `podcast_host_email_leads` | Creators & Media | \$2.00 | Apple Podcasts + RSS XML direct host `<itunes:email>` & active show filter | [Open Actor](https://apify.com/murmuring_booth/podcast-host-email-leads) |
+| 12 | `woocommerce_leads_catalog` | Ecommerce & Catalogs | \$1.80 | WooCommerce Store API catalog + emails, socials & WP plugin stack | [Open Actor](https://apify.com/murmuring_booth/woocommerce-leads-catalog) |
+| 13 | `google_news_pr_monitor` | Creators & Media | \$1.00 | Multi-country Google News RSS PR, brand & competitor monitoring | [Open Actor](https://apify.com/murmuring_booth/google-news-pr-monitor) |
+| 14 | `remote_jobs_mega_feed` | Hiring & Jobs | \$1.20 | Unified remote jobs aggregator (Remotive, Arbeitnow, Jobicy, Himalayas) | [Open Actor](https://apify.com/murmuring_booth/remote-jobs-mega-feed) |
+| 15 | `domain_whois_dns_security` | B2B Enrichment & Security | \$1.50 | ICANN RDAP + Google DoH MX/SPF/DMARC email security risk audit (MSP leads) | [Open Actor](https://apify.com/murmuring_booth/domain-whois-dns-security) |
+| 16 | `hn_hiring_launch_leads` | Startups & Funding | \$1.80 | Hacker News Who-Is-Hiring founder emails & Show HN startup launches | [Open Actor](https://apify.com/murmuring_booth/hn-hiring-launch-leads) |
+| 17 | `us_federal_contract_leads` | Compliance & GovTech | \$2.50 | Official USAspending.gov US Federal Government contract winners & awards | [Open Actor](https://apify.com/murmuring_booth/us-federal-contract-leads) |
+| 18 | `youtube_video_intel_api` | Creators & Media | \$1.20 | YouTube video metadata, caption languages, sponsor links & creator emails | [Open Actor](https://apify.com/murmuring_booth/youtube-video-intel-api) |
+| 19 | `openfda_recalls_intel` | Compliance & GovTech | \$2.20 | Official OpenFDA drug, medical device & food recalls compliance feed | [Open Actor](https://apify.com/murmuring_booth/openfda-recalls-intel) |
+| 20 | `devtools_maintainer_leads` | Developer & Research | \$2.00 | npm, PyPI & Docker Hub open-source package maintainer emails & repos | [Open Actor](https://apify.com/murmuring_booth/devtools-maintainer-leads) |
+| 21 | `arxiv_openalex_researchers` | Developer & Research | \$2.00 | OpenAlex & ArXiv AI/Biotech papers, authors, ORCID & R&D institutions | [Open Actor](https://apify.com/murmuring_booth/arxiv-openalex-researchers) |
+| 22 | `dexscreener_token_intel` | Web3 & Social | \$1.50 | DexScreener new crypto tokens, liquidity, volume & Website/X/Telegram/Discord links | [Open Actor](https://apify.com/murmuring_booth/dexscreener-token-intel) |
+| 23 | `mastodon_fediverse_leads` | Web3 & Social | \$1.20 | Mastodon hashtag monitor & creator verified `rel=me` websites | [Open Actor](https://apify.com/murmuring_booth/mastodon-fediverse-leads) |
+| 24 | `sitemap_jsonld_extractor` | Ecommerce & Catalogs | \$1.40 | Universal `robots.txt`/`sitemap.xml` & Schema.org JSON-LD product/article extractor | [Open Actor](https://apify.com/murmuring_booth/sitemap-jsonld-extractor) |
+| 25 | `devto_author_sponsor_leads` | Developer & Research | \$1.50 | Dev.to top technical writers with GitHub, Twitter/X & website links | [Open Actor](https://apify.com/murmuring_booth/devto-author-sponsor-leads) |
+
+---
+
+## Development & Verification
+
+```bash
+# Syntax check all modules
+npm run build
+
+# Run full unit & MCP protocol test suite (zero dependencies)
+npm test
+```
+
+## License
+
+MIT © [murmuring_booth](https://apify.com/murmuring_booth)

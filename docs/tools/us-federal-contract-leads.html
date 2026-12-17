@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Federal Contract Awards &amp; GovCon Vendor Leads API — $2.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations fro. Transparent $2.50/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/us-federal-contract-leads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Federal Contract Awards &amp; GovCon Vendor Leads API — $2.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations fro. Transparent $2.50/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/us-federal-contract-leads.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Federal Contract Awards &amp; GovCon Vendor Leads API — $2.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations fro. Transparent $2.50/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Federal Contract Awards & GovCon Vendor Leads API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations from the official USAspending.gov v2 API for B2B GovCon prospecting.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/us-federal-contract-leads.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.50",
+    "priceCurrency": "USD",
+    "description": "$2.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/us-federal-contract-leads"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Federal Contract Awards & GovCon Vendor Leads API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.50 per 1,000 results ($0.0025 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Federal Contract Awards & GovCon Vendor Leads API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/us-federal-contract-leads straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>us-federal-contract-leads</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+        <span class="badge badge-green">$2.50 / 1,000 results ($0.0025 / item)</span>
+        <span class="badge badge-cyan">25 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Federal Contract Awards &amp; GovCon Vendor Leads API</h1>
+      <p class="hero-subtitle">Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations from the official USAspending.gov v2 API for B2B GovCon prospecting.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (25)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">9</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/us-federal-contract-leads</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official Government Data (Zero Scraping Fragility): Queries the authoritative api.usaspending.gov v2 endpoint directly over pure async HTTP—no headless browsers, no brittle HTML selectors, and sub-second page latency.</li><li>Actionable GovCon Vendor Leads: Every record includes the prime contractor&#x27;s legal name, Unique Entity Identifier (UEI), contract value in USD, NAICS/PSC classifications, agency hierarchy, period of performance (startDate / endDate), and direct usaspending.gov/award/... link.</li><li>High-Signal B2B Filtering: Filter by domain keywords (software, cybersecurity, cloud, AI, logistics), date window, minimum dollar threshold, top-tier awarding agency, and US state of performance.</li><li>Pipeline-Ready Output: Clean camelCase JSON ready for instant ingestion into Clay, n8n, Make, Zapier, HubSpot, Salesforce, BigQuery, or AI MCP agents.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/us-federal-contract-leads</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (25 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 25)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (25 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>awardId</th><th>internalId</th><th>recipientName</th><th>recipientUei</th><th>awardAmountUsd</th><th>awardType</th><th>awardingAgency</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="GSFC0198106DNAS526555">GSFC0198106DNAS526555</td><td class="cell-truncate" title="CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-">CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-</td><td class="cell-truncate" title="ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC.">ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC.</td><td class="cell-truncate" title="W1NBN156CYF9">W1NBN156CYF9</td><td class="cell-truncate" title="2562407420.0">2562407420.0</td><td class="cell-truncate" title="DEFINITIVE CONTRACT">DEFINITIVE CONTRACT</td><td class="cell-truncate" title="National Aeronautics and Space Administration">National Aeronautics and Space Administration</td></tr>
+<tr><td class="cell-truncate" title="36C10B22F0089">36C10B22F0089</td><td class="cell-truncate" title="CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732">CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732</td><td class="cell-truncate" title="DELL FEDERAL SYSTEMS L.P">DELL FEDERAL SYSTEMS L.P</td><td class="cell-truncate" title="N1C5QLNPJLS4">N1C5QLNPJLS4</td><td class="cell-truncate" title="1590136261.87">1590136261.87</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="Department of Veterans Affairs">Department of Veterans Affairs</td></tr>
+<tr><td class="cell-truncate" title="80GSFC19C0063">80GSFC19C0063</td><td class="cell-truncate" title="CONT_AWD_80GSFC19C0063_8000_-NONE-_-NONE-">CONT_AWD_80GSFC19C0063_8000_-NONE-_-NONE-</td><td class="cell-truncate" title="PERATON INC.">PERATON INC.</td><td class="cell-truncate" title="ZBPQEJVECCT4">ZBPQEJVECCT4</td><td class="cell-truncate" title="1554731211.1">1554731211.1</td><td class="cell-truncate" title="DEFINITIVE CONTRACT">DEFINITIVE CONTRACT</td><td class="cell-truncate" title="National Aeronautics and Space Administration">National Aeronautics and Space Administration</td></tr>
+<tr><td class="cell-truncate" title="36C10B18N0003">36C10B18N0003</td><td class="cell-truncate" title="CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600">CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600</td><td class="cell-truncate" title="ORACLE HEALTH GOVERNMENT SERVICES, INC.">ORACLE HEALTH GOVERNMENT SERVICES, INC.</td><td class="cell-truncate" title="DT2KS3HH5FP5">DT2KS3HH5FP5</td><td class="cell-truncate" title="1511268663.21">1511268663.21</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="Department of Veterans Affairs">Department of Veterans Affairs</td></tr>
+<tr><td class="cell-truncate" title="47QFSA20F0057">47QFSA20F0057</td><td class="cell-truncate" title="CONT_AWD_47QFSA20F0057_4732_GS00Q14OADU428_4732">CONT_AWD_47QFSA20F0057_4732_GS00Q14OADU428_4732</td><td class="cell-truncate" title="SCIENCE APPLICATIONS INTERNATIONAL CORPORATION">SCIENCE APPLICATIONS INTERNATIONAL CORPORATION</td><td class="cell-truncate" title="MMLKPW9JLX64">MMLKPW9JLX64</td><td class="cell-truncate" title="1426694597.2">1426694597.2</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="General Services Administration">General Services Administration</td></tr>
+<tr><td class="cell-truncate" title="36C10B25F0093">36C10B25F0093</td><td class="cell-truncate" title="CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732">CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732</td><td class="cell-truncate" title="DELL FEDERAL SYSTEMS L.P">DELL FEDERAL SYSTEMS L.P</td><td class="cell-truncate" title="N1C5QLNPJLS4">N1C5QLNPJLS4</td><td class="cell-truncate" title="1129630945.35">1129630945.35</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="Department of Veterans Affairs">Department of Veterans Affairs</td></tr>
+<tr><td class="cell-truncate" title="DOCYA132316CN0017">DOCYA132316CN0017</td><td class="cell-truncate" title="CONT_AWD_DOCYA132316CN0017_1323_-NONE-_-NONE-">CONT_AWD_DOCYA132316CN0017_1323_-NONE-_-NONE-</td><td class="cell-truncate" title="MAXIMUS FEDERAL SERVICES, INC.">MAXIMUS FEDERAL SERVICES, INC.</td><td class="cell-truncate" title="TREKW6J3QSF5">TREKW6J3QSF5</td><td class="cell-truncate" title="911041760.54">911041760.54</td><td class="cell-truncate" title="DEFINITIVE CONTRACT">DEFINITIVE CONTRACT</td><td class="cell-truncate" title="Department of Commerce">Department of Commerce</td></tr>
+<tr><td class="cell-truncate" title="NNN10AA08T">NNN10AA08T</td><td class="cell-truncate" title="CONT_AWD_NNN10AA08T_8000_NNN06AA01C_8000">CONT_AWD_NNN10AA08T_8000_NNN06AA01C_8000</td><td class="cell-truncate" title="THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC">THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC</td><td class="cell-truncate" title="C1HBCJ9RMBV3">C1HBCJ9RMBV3</td><td class="cell-truncate" title="894500235.0">894500235.0</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="National Aeronautics and Space Administration">National Aeronautics and Space Administration</td></tr>
+<tr><td class="cell-truncate" title="36C10B19N10070015">36C10B19N10070015</td><td class="cell-truncate" title="CONT_AWD_36C10B19N10070015_3600_VA11816D1007_3600">CONT_AWD_36C10B19N10070015_3600_VA11816D1007_3600</td><td class="cell-truncate" title="BOOZ ALLEN HAMILTON INC">BOOZ ALLEN HAMILTON INC</td><td class="cell-truncate" title="KHK6E1JW9C15">KHK6E1JW9C15</td><td class="cell-truncate" title="809754946.8">809754946.8</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="Department of Veterans Affairs">Department of Veterans Affairs</td></tr>
+<tr><td class="cell-truncate" title="693KA826F00088">693KA826F00088</td><td class="cell-truncate" title="CONT_AWD_693KA826F00088_6920_693KA826D00002_6920">CONT_AWD_693KA826F00088_6920_693KA826D00002_6920</td><td class="cell-truncate" title="ROHDE &amp; SCHWARZ USA, INC.">ROHDE &amp; SCHWARZ USA, INC.</td><td class="cell-truncate" title="F4FLM3NP2N46">F4FLM3NP2N46</td><td class="cell-truncate" title="773481529.32">773481529.32</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="Department of Transportation">Department of Transportation</td></tr>
+<tr><td class="cell-truncate" title="47QFCA25F0009">47QFCA25F0009</td><td class="cell-truncate" title="CONT_AWD_47QFCA25F0009_4732_47QFCA22D0337_4732">CONT_AWD_47QFCA25F0009_4732_47QFCA22D0337_4732</td><td class="cell-truncate" title="SCIENCE APPLICATIONS INTERNATIONAL CORPORATION">SCIENCE APPLICATIONS INTERNATIONAL CORPORATION</td><td class="cell-truncate" title="MMLKPW9JLX64">MMLKPW9JLX64</td><td class="cell-truncate" title="750636711.91">750636711.91</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="General Services Administration">General Services Administration</td></tr>
+<tr><td class="cell-truncate" title="W9128Z26FA001">W9128Z26FA001</td><td class="cell-truncate" title="CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700">CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700</td><td class="cell-truncate" title="PALANTIR USG INC">PALANTIR USG INC</td><td class="cell-truncate" title="HNN4F9JZWDY8">HNN4F9JZWDY8</td><td class="cell-truncate" title="742957252.86">742957252.86</td><td class="cell-truncate" title="DELIVERY ORDER">DELIVERY ORDER</td><td class="cell-truncate" title="Department of Defense">Department of Defense</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;awardId&quot;: &quot;GSFC0198106DNAS526555&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-&quot;,
+    &quot;recipientName&quot;: &quot;ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC.&quot;,
+    &quot;recipientUei&quot;: &quot;W1NBN156CYF9&quot;,
+    &quot;awardAmountUsd&quot;: 2562407420.0,
+    &quot;awardType&quot;: &quot;DEFINITIVE CONTRACT&quot;,
+    &quot;awardingAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;awardingSubAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;fundingAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;startDate&quot;: &quot;1987-09-15&quot;,
+    &quot;endDate&quot;: &quot;2027-11-26&quot;,
+    &quot;naicsCode&quot;: &quot;333314&quot;,
+    &quot;naicsDescription&quot;: &quot;OPTICAL INSTRUMENT AND LENS MANUFACTURING&quot;,
+    &quot;pscCode&quot;: &quot;AR21&quot;,
+    &quot;pscDescription&quot;: &quot;R&amp;D- SPACE: SCIENCE/APPLICATIONS (BASIC RESEARCH)&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;MD&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;THE PRIMARY ACTIVITIES COVERED BY THIS EFFORT INCLUDE THE FINAL SERVICING MISSION AND SUBSEQUENT OPERATIONS THROUGH END-OF-MISSION. THESE ACTIVITIES INCLUDE: A. SCIENCE PROGRAM IMPLEMENTATION INCLUDING: MISSION PLANNING SUPPORT, SCIENCE PROGRAM DEFINITION SUPPORT, MANAGEMENT OF THE PROPOSAL SELECTION, TIME ALLOCATION, AND GRANT AWARD COMMITTEE PROCESSES, AND SCIENCE COMMUNITY OUTREACH. B. ROUTINE SCIENCE OPERATIONS INCLUDING: PROPOSAL GENERATION AND RECEIPT, OBSERVATION PLANNING AND SCHEDULING, UPDATING INSTRUMENT HANDBOOKS, OBSERVING AND USER SUPPORT, DATA PROCESSING AND PRODUCT GENERATION, ARCHIVAL AND DATA DISTRIBUTION SERVICES, CALIBRATION ASSISTANCE AND DATA ANALYSIS, ANOMALY INVESTIGATION SUPPORT, USER GRANT ADMINISTRATION, OBSERVER ASSISTANCE AND ENGINEERING OPERATIONS SUPPORT. C. GROUND SYSTEM SUSTAINING ENGINEERING INCLUDING: SCIENCE OPERATION SYSTEM MAINTENANCE, INFRASTRUCTURE ADMINISTRATION AND SUPPORT, AND DOCUMENTATION MAINTENANCE D. SERVICING MISSION SUPPORT INCLUDING: PREPARATION AND EXECUTION OF THE OBSERVATORY VERIFICATION PROGRAM, INSTRUMENT DEVELOPMENT SUPPORT, AND OPTICAL ALIGNMENT TESTING SUPPORT E. GENERATION OF PERFORMANCE, SCIENCE RETURN, AND OTHER PERTINENT INFORMATIONAL REPORTS TO THE HSTP F. ASTRONOMICAL COMMUNITY AND GENERAL PUBLIC/EDUCATIONAL OUTREACH G. SPECIAL PROJECTS INCLUDING ORIGINS FORUM AND INDEPENDENT RESEARCH THIS CONTRACT INCLUDES AN ADDITIONAL TWO-YEAR PERIOD AFTER THE END OF HST&#x27;S SCIENCE-MISSION.  THIS EXTRA TIME FOLLOWING THE CESSATION OF SCIENTIFIC OBSERVATIONS IS FOR TWO YEARS OF FOLLOW-ON ARCHIVAL RESEARCH. DURING THE FINAL TWO YEARS OF THE CONTRACT, ARCHIVAL OPERATIONS AND MAINTENANCE, AN ARCHIVAL RESEARCH PROPOSAL SELECTION PROCESS AND ASSOCIATED GRANT ADMINISTRATION, AND A PUBLIC OUTREACH PROGRAM WILL CONTINUE. DATA ANALYSIS SOFTWARE WILL ALSO BE MAINTAINED BUT AT A LOWER LEVEL OF SUPPORT SUCH THAT ONLY MODEST ENHANCEMENTS MAY STILL BE MADE.  CONTINUING SUPPORT WILL ALSO INCLUDE THE COORDINATION OF DATA ANALYSIS SOFTWARE THAT IS PRODUCED BY THE ASTRONOMICAL COMMUNITY.  ORIG PSC AR20&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;36C10B22F0089&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732&quot;,
+    &quot;recipientName&quot;: &quot;DELL FEDERAL SYSTEMS L.P&quot;,
+    &quot;recipientUei&quot;: &quot;N1C5QLNPJLS4&quot;,
+    &quot;awardAmountUsd&quot;: 1590136261.87,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;startDate&quot;: &quot;2022-04-01&quot;,
+    &quot;endDate&quot;: &quot;2026-03-31&quot;,
+    &quot;naicsCode&quot;: &quot;511210&quot;,
+    &quot;naicsDescription&quot;: &quot;SOFTWARE PUBLISHERS&quot;,
+    &quot;pscCode&quot;: &quot;DA01&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SUPPORT SERVICES (LABOR)&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;TX&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;VA MICROSOFT ENTERPRISE LICENSE AGREEMENT.&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;80GSFC19C0063&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_80GSFC19C0063_8000_-NONE-_-NONE-&quot;,
+    &quot;recipientName&quot;: &quot;PERATON INC.&quot;,
+    &quot;recipientUei&quot;: &quot;ZBPQEJVECCT4&quot;,
+    &quot;awardAmountUsd&quot;: 1554731211.1,
+    &quot;awardType&quot;: &quot;DEFINITIVE CONTRACT&quot;,
+    &quot;awardingAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;awardingSubAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;fundingAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;startDate&quot;: &quot;2019-10-01&quot;,
+    &quot;endDate&quot;: &quot;2027-09-30&quot;,
+    &quot;naicsCode&quot;: &quot;517919&quot;,
+    &quot;naicsDescription&quot;: &quot;ALL OTHER TELECOMMUNICATIONS&quot;,
+    &quot;pscCode&quot;: &quot;D318&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;VA&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;THE EXPLORATION AND SPACE COMMUNICATIONS PROJECTS DIVISION (ESC) IS A NATIONAL RESOURCE LOCATED AT GODDARD SPACE FLIGHT CENTER (GSFC) WHICH ENABLES SCIENTIFIC DISCOVERY AND SPACE EXPLORATION BY PROVIDING INNOVATIVE AND MISSION-EFFECTIVE SPACE COMMUNICATIONS AND NAVIGATION SOLUTIONS TO A LARGE COMMUNITY OF DIVERSE CUSTOMERS.  ESC MANAGES OPERATIONAL GEOSTATIONARY COMMUNICATIONS RELAY SATELLITES AND GROUND SYSTEMS FOR THE SPACE COMMUNICATIONS AND NAVIGATION (SCAN) PROGRAM AT NASA HEADQUARTERS.  TODAY, SCAN NETWORK SYSTEMS CONSIST OF THE SPACE NETWORK (SN), THE NEAR EARTH NETWORK (NEN), AND THE DEEP SPACE NETWORK (DSN).  THE DAY-TO-DAY MANAGEMENT OF THESE THREE NETWORKS IS CURRENTLY NOT FULLY CONSISTENT. IT IS THE INTENTION OF THE GOVERNMENT TO UNIFY THE SN AND NEN WHERE PRACTICABLE UNDER THIS CONTRACT USING INTEGRATED, COMMON MANAGEMENT PRACTICES AND NETWORK SOLUTIONS.&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_80GSFC19C0063_8000_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;36C10B18N0003&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600&quot;,
+    &quot;recipientName&quot;: &quot;ORACLE HEALTH GOVERNMENT SERVICES, INC.&quot;,
+    &quot;recipientUei&quot;: &quot;DT2KS3HH5FP5&quot;,
+    &quot;awardAmountUsd&quot;: 1511268663.21,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;startDate&quot;: &quot;2018-05-17&quot;,
+    &quot;endDate&quot;: &quot;2027-08-16&quot;,
+    &quot;naicsCode&quot;: &quot;541512&quot;,
+    &quot;naicsDescription&quot;: &quot;COMPUTER SYSTEMS DESIGN SERVICES&quot;,
+    &quot;pscCode&quot;: &quot;D318&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;KS&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;IGF::OT::IGF TASK ORDER 36C10B18N0003 UNDER IDIQ CONTRACT 36C10B18D5000 FOR OPERATIONAL MANAGEMENT SERVICES, TO INCLUDE HOSTING, FOR THE EHRM APPLICATIONS, APPLICATION SERVICES, AND ALL SUPPORTING EHRM DATA.&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;47QFSA20F0057&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_47QFSA20F0057_4732_GS00Q14OADU428_4732&quot;,
+    &quot;recipientName&quot;: &quot;SCIENCE APPLICATIONS INTERNATIONAL CORPORATION&quot;,
+    &quot;recipientUei&quot;: &quot;MMLKPW9JLX64&quot;,
+    &quot;awardAmountUsd&quot;: 1426694597.2,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;General Services Administration&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Federal Acquisition Service&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;startDate&quot;: &quot;2020-05-05&quot;,
+    &quot;endDate&quot;: &quot;2025-11-04&quot;,
+    &quot;naicsCode&quot;: &quot;541712&quot;,
+    &quot;naicsDescription&quot;: &quot;RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT BIOTECHNOLOGY)&quot;,
+    &quot;pscCode&quot;: &quot;AD24&quot;,
+    &quot;pscDescription&quot;: &quot;R&amp;D- DEFENSE OTHER: SERVICES (ENGINEERING DEVELOPMENT)&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;AL&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;SOFTWARE LIFE CYCLE DEVELOPMENT&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_47QFSA20F0057_4732_GS00Q14OADU428_4732&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;36C10B25F0093&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732&quot;,
+    &quot;recipientName&quot;: &quot;DELL FEDERAL SYSTEMS L.P&quot;,
+    &quot;recipientUei&quot;: &quot;N1C5QLNPJLS4&quot;,
+    &quot;awardAmountUsd&quot;: 1129630945.35,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;startDate&quot;: &quot;2025-04-01&quot;,
+    &quot;endDate&quot;: &quot;2027-03-31&quot;,
+    &quot;naicsCode&quot;: &quot;511210&quot;,
+    &quot;naicsDescription&quot;: &quot;SOFTWARE PUBLISHERS&quot;,
+    &quot;pscCode&quot;: &quot;DA10&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SOFTWARE AS A SERVICE&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;TX&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;MICROSOFT ENTERPRISE AGREEMENT&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;DOCYA132316CN0017&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_DOCYA132316CN0017_1323_-NONE-_-NONE-&quot;,
+    &quot;recipientName&quot;: &quot;MAXIMUS FEDERAL SERVICES, INC.&quot;,
+    &quot;recipientUei&quot;: &quot;TREKW6J3QSF5&quot;,
+    &quot;awardAmountUsd&quot;: 911041760.54,
+    &quot;awardType&quot;: &quot;DEFINITIVE CONTRACT&quot;,
+    &quot;awardingAgency&quot;: &quot;Department of Commerce&quot;,
+    &quot;awardingSubAgency&quot;: &quot;U.S. Census Bureau&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Commerce&quot;,
+    &quot;startDate&quot;: &quot;2016-07-11&quot;,
+    &quot;endDate&quot;: &quot;2021-06-14&quot;,
+    &quot;naicsCode&quot;: &quot;519190&quot;,
+    &quot;naicsDescription&quot;: &quot;ALL OTHER INFORMATION SERVICES&quot;,
+    &quot;pscCode&quot;: &quot;D318&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;MD&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;IGF::OT::IGF   2020 CENSUS QUESTIONNAIRE ASSISTANCE (2020 CQA)&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DOCYA132316CN0017_1323_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;NNN10AA08T&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_NNN10AA08T_8000_NNN06AA01C_8000&quot;,
+    &quot;recipientName&quot;: &quot;THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC&quot;,
+    &quot;recipientUei&quot;: &quot;C1HBCJ9RMBV3&quot;,
+    &quot;awardAmountUsd&quot;: 894500235.0,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;awardingSubAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;fundingAgency&quot;: &quot;National Aeronautics and Space Administration&quot;,
+    &quot;startDate&quot;: &quot;2010-05-17&quot;,
+    &quot;endDate&quot;: &quot;2026-03-31&quot;,
+    &quot;naicsCode&quot;: &quot;541710&quot;,
+    &quot;naicsDescription&quot;: &quot;RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES&quot;,
+    &quot;pscCode&quot;: &quot;AR21&quot;,
+    &quot;pscDescription&quot;: &quot;R&amp;D- SPACE: SCIENCE/APPLICATIONS (BASIC RESEARCH)&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;MD&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;SOLAR PROBE PLUS (SPP) PHASE A ACTIVITIES  THE CONTRACTOR SHALL PERFORM THE WORK THAT IS DESIGNATED IN TASK ORDERS ISSUED BY THE CONTRACTING OFFICER.     THE OVERALL SCOPE OF WORK TO BE PERFORMED WILL SUPPORT ALL OF NASA&#x27;S MISSION DIRECTORATES. THESE EFFORTS CAN BE CHARACTERIZED AS AEROSPACE RESEARCH, DEVELOPMENT, AND ENGINEERING SUPPORT (ARDES). THE GENERAL NATURE OF THE TASKS TO BE DEVELOPED WILL BE TO CONDUCT SUPPORTING RESEARCH AND ADVANCED TECHNOLOGY DEVELOPMENT DESIGNED TO MAKE CONTRIBUTIONS TO SPACE SCIENCE AND SPACE EXPLORATION AND ASSIST NASA IN THE FORMULATION AND EXECUTION OF ITS PROGRAMS BY PROVIDING NASA WITH TECHNICAL ADVICE, STUDIES, AND REPORTS OF INVESTIGATIONS. EFFORTS UNDERTAKEN BY THE CONTRACTOR, IN THE PERFORMANCE OF THE ASSIGNED TASKS, WHICH INCLUDE TECHNOLOGY TRANSFER, PARTNERING AND COMMERCIALIZATION ACTIVITIES, SHALL SEEK TO ENHANCE THE VALUE AND CONTRIBUTION OF TECHNOLOGY TO THE NATION S TECHNOLOGICAL COMPETITIVENESS, PROSPERITY, QUALITY OF LIFE, AND OTHER NATIONAL PRIORITIES.   INDIVIDUAL TASK ORDERS WILL FALL WITHIN ONE OF TWO BROAD CATEGORIES:  1)  ESSENTIAL RESEARCH CAPABILITY OF SPACE SYSTEMS ENGINEERING, AND RELATED WORK IN THE SUPPORTING ESSENTIAL RESEARCH CAPABILITIES OF SYSTEMS TEST AND EVALUATION, INFORMATION TECHNOLOGY, AND SIMULATION, MODELING AND OPERATIONS ANALYSIS.  TASK ORDERS WITHIN THE CATEGORY OF ESSENTIAL RESEARCH CAPABILITIES ARE INTENDED TO PRESERVE THE NATION S CAPABILITIES TO PERFORM ROBOTIC SPACE MISSIONS OVER THE FULL MISSION LIFE CYCLE FROM CONCEPT FORMULATION THROUGH MISSION OPERATIONS AND DATA ANALYSIS. NASA IS CONTRACTING FOR SUPPORT IN SEVERAL KEY RESEARCH, ENGINEERING AND DEVELOPMENT COMPETENCIES THAT ARE FUNDAMENTAL TO THE PERFORMANCE OF THESE MISSIONS.   2) OTHER AEROSPACE RESEARCH, DEVELOPMENT, AND ENGINEERING SUPPORT.  TASK ORDERS WITHIN THE CATEGORY OF OTHER AEROSPACE RESEARCH, DEVELOPMENT AND ENGINEERING SUPPORT ARE INTENDED TO INCLUDE A BROAD BASE OF SCIENTIFIC AND TECHNICAL CAPABILITIES RELEVANT TO NASA PROGRAM RESPONSIBILITIES AND ASSIGNMENTS.   REGARDLESS OF CATEGORY, TASK ORDERS MAY BE ISSUED RELATED TO AUTONOMOUS DEEP-SPACE AND EARTH-ORBITING SPACECRAFT OR MAJOR SUBSYSTEMS, EXPERIMENTS, INSTRUMENTS OR OTHER DEVICES THAT MAY BE CARRIED AS PAYLOADS ON THE SPACE SHUTTLE OR ON OTHER SPACECRAFT. TASK ASSIGNMENTS WILL EXPLICITLY DESCRIBE A BROAD RANGE OF HARDWARE, SOFTWARE, SYSTEMS ENGINEERING, SCIENTIFIC ANALYSIS, AND MANAGEMENT EFFORTS INCLUDING PROGRAM AND PROJECT MANAGEMENT AND ADMINISTRATION.&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_NNN10AA08T_8000_NNN06AA01C_8000&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;36C10B19N10070015&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_36C10B19N10070015_3600_VA11816D1007_3600&quot;,
+    &quot;recipientName&quot;: &quot;BOOZ ALLEN HAMILTON INC&quot;,
+    &quot;recipientUei&quot;: &quot;KHK6E1JW9C15&quot;,
+    &quot;awardAmountUsd&quot;: 809754946.8,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Veterans Affairs&quot;,
+    &quot;startDate&quot;: &quot;2019-05-17&quot;,
+    &quot;endDate&quot;: &quot;2025-01-22&quot;,
+    &quot;naicsCode&quot;: &quot;541512&quot;,
+    &quot;naicsDescription&quot;: &quot;COMPUTER SYSTEMS DESIGN SERVICES&quot;,
+    &quot;pscCode&quot;: &quot;D318&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;NJ&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;IGF::OT::IGF  INFORMATION TECHNOLOGY OPERATIONS AND SERVICES TRANSFORMATION SUPPORT SERVICES&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_36C10B19N10070015_3600_VA11816D1007_3600&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  },
+  {
+    &quot;awardId&quot;: &quot;693KA826F00088&quot;,
+    &quot;internalId&quot;: &quot;CONT_AWD_693KA826F00088_6920_693KA826D00002_6920&quot;,
+    &quot;recipientName&quot;: &quot;ROHDE &amp; SCHWARZ USA, INC.&quot;,
+    &quot;recipientUei&quot;: &quot;F4FLM3NP2N46&quot;,
+    &quot;awardAmountUsd&quot;: 773481529.32,
+    &quot;awardType&quot;: &quot;DELIVERY ORDER&quot;,
+    &quot;awardingAgency&quot;: &quot;Department of Transportation&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Federal Aviation Administration&quot;,
+    &quot;fundingAgency&quot;: &quot;Department of Transportation&quot;,
+    &quot;startDate&quot;: &quot;2026-03-19&quot;,
+    &quot;endDate&quot;: &quot;2028-02-28&quot;,
+    &quot;naicsCode&quot;: &quot;334210&quot;,
+    &quot;naicsDescription&quot;: &quot;TELEPHONE APPARATUS MANUFACTURING&quot;,
+    &quot;pscCode&quot;: &quot;7G21&quot;,
+    &quot;pscDescription&quot;: &quot;IT AND TELECOM - NETWORK: DIGITAL NETWORK PRODUCTS (HARDWARE AND PERPETUAL LICENSE SOFTWARE)&quot;,
+    &quot;placeOfPerformanceState&quot;: &quot;MD&quot;,
+    &quot;placeOfPerformanceCountry&quot;: &quot;USA&quot;,
+    &quot;description&quot;: &quot;DELIVERY ORDER FOR SUPPLIES AND SERVICES FOR VOICE COMMUNICATION SYSTEMS (VCS&#x27;). THIS DELIVERY ORDER DEFINITIZES LETTER CONTRACT 693KA8-25-C-00010 IN ACCORDANCE WITH THE TERMS AND CONDITIONS OF IDIQ CONTRACT 693KA8-26-D-00002.&quot;,
+    &quot;awardUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_693KA826F00088_6920_693KA826D00002_6920&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:48.450302+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 25 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 25 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;software&quot;], &quot;startDate&quot;: &quot;2026-01-01&quot;, &quot;endDate&quot;: &quot;&quot;, &quot;minAwardAmountUsd&quot;: 50000, &quot;maxAwards&quot;: 25, &quot;awardingAgency&quot;: &quot;&quot;, &quot;placeOfPerformanceState&quot;: &quot;&quot;, &quot;sortBy&quot;: &quot;Award Amount&quot;, &quot;sortOrder&quot;: &quot;desc&quot;}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;keywords&quot;: [
+    &quot;software&quot;
+  ],
+  &quot;startDate&quot;: &quot;2026-01-01&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;minAwardAmountUsd&quot;: 50000,
+  &quot;maxAwards&quot;: 25,
+  &quot;awardingAgency&quot;: &quot;&quot;,
+  &quot;placeOfPerformanceState&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;Award Amount&quot;,
+  &quot;sortOrder&quot;: &quot;desc&quot;
+}
+
+run = client.actor(&quot;murmuring_booth/us-federal-contract-leads&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;software&quot;
+  ],
+  &quot;startDate&quot;: &quot;2026-01-01&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;minAwardAmountUsd&quot;: 50000,
+  &quot;maxAwards&quot;: 25,
+  &quot;awardingAgency&quot;: &quot;&quot;,
+  &quot;placeOfPerformanceState&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;Award Amount&quot;,
+  &quot;sortOrder&quot;: &quot;desc&quot;
+};
+
+const run = await client.actor(&#x27;murmuring_booth/us-federal-contract-leads&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;keywords&quot;: [
+    &quot;software&quot;
+  ],
+  &quot;startDate&quot;: &quot;2026-01-01&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;minAwardAmountUsd&quot;: 50000,
+  &quot;maxAwards&quot;: 25,
+  &quot;awardingAgency&quot;: &quot;&quot;,
+  &quot;placeOfPerformanceState&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;Award Amount&quot;,
+  &quot;sortOrder&quot;: &quot;desc&quot;
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run us-federal-contract-leads&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;keywords&quot;: [
+        &quot;software&quot;
+      ],
+      &quot;startDate&quot;: &quot;2026-01-01&quot;,
+      &quot;endDate&quot;: &quot;&quot;,
+      &quot;minAwardAmountUsd&quot;: 50000,
+      &quot;maxAwards&quot;: 25,
+      &quot;awardingAgency&quot;: &quot;&quot;,
+      &quot;placeOfPerformanceState&quot;: &quot;&quot;,
+      &quot;sortBy&quot;: &quot;Award Amount&quot;,
+      &quot;sortOrder&quot;: &quot;desc&quot;
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/us-federal-contract-leads&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>us-federal-contract-leads</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">keywords</td><td class="cell-mono">array</td><td><span class="badge badge-rose">Required</span></td><td class="cell-mono cell-truncate" title="[&quot;software&quot;]">[&quot;software&quot;]</td><td>Keywords to match against federal contract award descriptions and metadata (e.g., [&#x27;software&#x27;, &#x27;cybersecurity&#x27;, &#x27;cloud&#x27;]).</td></tr>
+<tr><td class="cell-mono">startDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="2026-01-01">2026-01-01</td><td>Start of the award action/period-of-performance date window in YYYY-MM-DD format.</td></tr>
+<tr><td class="cell-mono">endDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>End of the date window in YYYY-MM-DD format. Leave blank to automatically default to today (UTC).</td></tr>
+<tr><td class="cell-mono">minAwardAmountUsd</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="50000">50000</td><td>Filter for contract awards with a total obligated amount greater than or equal to this USD threshold.</td></tr>
+<tr><td class="cell-mono">maxAwards</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="25">25</td><td>Maximum number of US federal contract award records to retrieve and push to the dataset.</td></tr>
+<tr><td class="cell-mono">awardingAgency</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional top-tier federal agency name filter (e.g., &#x27;Department of Defense&#x27;, &#x27;Department of Veterans Affairs&#x27;, &#x27;National Aeronautics and Space Administration&#x27;).</td></tr>
+<tr><td class="cell-mono">placeOfPerformanceState</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional 2-letter US state code filter for primary place of performance (e.g., &#x27;VA&#x27;, &#x27;MD&#x27;, &#x27;CA&#x27;, &#x27;TX&#x27;).</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="Award Amount">Award Amount</td><td>USAspending.gov field used to sort returned contract awards.</td></tr>
+<tr><td class="cell-mono">sortOrder</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="desc">desc</td><td>Sort direction for contract award results.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per US federal contract award &amp; GovCon vendor lead record extracted from USAspending.gov.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Federal Contract Awards &amp; GovCon Vendor Leads API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.50 per 1,000 results ($0.0025 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Federal Contract Awards &amp; GovCon Vendor Leads API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/us-federal-contract-leads straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Federal Contract Awards &amp; GovCon Vendor Leads API</h3>
+          <p>Run on Apify Store for $2.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads</a></h3>
+    <p>Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator (PI) emails/phones, and recruiting site details from the official ClinicalTrials.gov v2 REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="clinical-trials-sponsor-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="openfda-recalls-intel.html">OpenFDA Drug, Device &amp; Food Recalls Intelligence API</a></h3>
+    <p>Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-recalls-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="devtools-maintainer-leads.html">DevTools &amp; OSS Maintainer Leads (npm, PyPI, Docker Hub)</a></h3>
+    <p>Extract verified open-source maintainer emails, publisher handles, GitHub repos, and popularity metrics across npm, PyPI, and Docker Hub public JSON APIs for DevTools GTM and developer outreach.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="devtools-maintainer-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/devtools-maintainer-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "awardId": "GSFC0198106DNAS526555",
+    "internalId": "CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-",
+    "recipientName": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC.",
+    "recipientUei": "W1NBN156CYF9",
+    "awardAmountUsd": 2562407420.0,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "National Aeronautics and Space Administration",
+    "awardingSubAgency": "National Aeronautics and Space Administration",
+    "fundingAgency": "National Aeronautics and Space Administration",
+    "startDate": "1987-09-15",
+    "endDate": "2027-11-26",
+    "naicsCode": "333314",
+    "naicsDescription": "OPTICAL INSTRUMENT AND LENS MANUFACTURING",
+    "pscCode": "AR21",
+    "pscDescription": "R&D- SPACE: SCIENCE/APPLICATIONS (BASIC RESEARCH)",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "THE PRIMARY ACTIVITIES COVERED BY THIS EFFORT INCLUDE THE FINAL SERVICING MISSION AND SUBSEQUENT OPERATIONS THROUGH END-OF-MISSION. THESE ACTIVITIES INCLUDE: A. SCIENCE PROGRAM IMPLEMENTATION INCLUDING: MISSION PLANNING SUPPORT, SCIENCE PROGRAM DEFINITION SUPPORT, MANAGEMENT OF THE PROPOSAL SELECTION, TIME ALLOCATION, AND GRANT AWARD COMMITTEE PROCESSES, AND SCIENCE COMMUNITY OUTREACH. B. ROUTINE SCIENCE OPERATIONS INCLUDING: PROPOSAL GENERATION AND RECEIPT, OBSERVATION PLANNING AND SCHEDULING, UPDATING INSTRUMENT HANDBOOKS, OBSERVING AND USER SUPPORT, DATA PROCESSING AND PRODUCT GENERATION, ARCHIVAL AND DATA DISTRIBUTION SERVICES, CALIBRATION ASSISTANCE AND DATA ANALYSIS, ANOMALY INVESTIGATION SUPPORT, USER GRANT ADMINISTRATION, OBSERVER ASSISTANCE AND ENGINEERING OPERATIONS SUPPORT. C. GROUND SYSTEM SUSTAINING ENGINEERING INCLUDING: SCIENCE OPERATION SYSTEM MAINTENANCE, INFRASTRUCTURE ADMINISTRATION AND SUPPORT, AND DOCUMENTATION MAINTENANCE D. SERVICING MISSION SUPPORT INCLUDING: PREPARATION AND EXECUTION OF THE OBSERVATORY VERIFICATION PROGRAM, INSTRUMENT DEVELOPMENT SUPPORT, AND OPTICAL ALIGNMENT TESTING SUPPORT E. GENERATION OF PERFORMANCE, SCIENCE RETURN, AND OTHER PERTINENT INFORMATIONAL REPORTS TO THE HSTP F. ASTRONOMICAL COMMUNITY AND GENERAL PUBLIC/EDUCATIONAL OUTREACH G. SPECIAL PROJECTS INCLUDING ORIGINS FORUM AND INDEPENDENT RESEARCH THIS CONTRACT INCLUDES AN ADDITIONAL TWO-YEAR PERIOD AFTER THE END OF HST'S SCIENCE-MISSION.  THIS EXTRA TIME FOLLOWING THE CESSATION OF SCIENTIFIC OBSERVATIONS IS FOR TWO YEARS OF FOLLOW-ON ARCHIVAL RESEARCH. DURING THE FINAL TWO YEARS OF THE CONTRACT, ARCHIVAL OPERATIONS AND MAINTENANCE, AN ARCHIVAL RESEARCH PROPOSAL SELECTION PROCESS AND ASSOCIATED GRANT ADMINISTRATION, AND A PUBLIC OUTREACH PROGRAM WILL CONTINUE. DATA ANALYSIS SOFTWARE WILL ALSO BE MAINTAINED BUT AT A LOWER LEVEL OF SUPPORT SUCH THAT ONLY MODEST ENHANCEMENTS MAY STILL BE MADE.  CONTINUING SUPPORT WILL ALSO INCLUDE THE COORDINATION OF DATA ANALYSIS SOFTWARE THAT IS PRODUCED BY THE ASTRONOMICAL COMMUNITY.  ORIG PSC AR20",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "36C10B22F0089",
+    "internalId": "CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732",
+    "recipientName": "DELL FEDERAL SYSTEMS L.P",
+    "recipientUei": "N1C5QLNPJLS4",
+    "awardAmountUsd": 1590136261.87,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Veterans Affairs",
+    "awardingSubAgency": "Department of Veterans Affairs",
+    "fundingAgency": "Department of Veterans Affairs",
+    "startDate": "2022-04-01",
+    "endDate": "2026-03-31",
+    "naicsCode": "511210",
+    "naicsDescription": "SOFTWARE PUBLISHERS",
+    "pscCode": "DA01",
+    "pscDescription": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SUPPORT SERVICES (LABOR)",
+    "placeOfPerformanceState": "TX",
+    "placeOfPerformanceCountry": "USA",
+    "description": "VA MICROSOFT ENTERPRISE LICENSE AGREEMENT.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "80GSFC19C0063",
+    "internalId": "CONT_AWD_80GSFC19C0063_8000_-NONE-_-NONE-",
+    "recipientName": "PERATON INC.",
+    "recipientUei": "ZBPQEJVECCT4",
+    "awardAmountUsd": 1554731211.1,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "National Aeronautics and Space Administration",
+    "awardingSubAgency": "National Aeronautics and Space Administration",
+    "fundingAgency": "National Aeronautics and Space Administration",
+    "startDate": "2019-10-01",
+    "endDate": "2027-09-30",
+    "naicsCode": "517919",
+    "naicsDescription": "ALL OTHER TELECOMMUNICATIONS",
+    "pscCode": "D318",
+    "pscDescription": "IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES",
+    "placeOfPerformanceState": "VA",
+    "placeOfPerformanceCountry": "USA",
+    "description": "THE EXPLORATION AND SPACE COMMUNICATIONS PROJECTS DIVISION (ESC) IS A NATIONAL RESOURCE LOCATED AT GODDARD SPACE FLIGHT CENTER (GSFC) WHICH ENABLES SCIENTIFIC DISCOVERY AND SPACE EXPLORATION BY PROVIDING INNOVATIVE AND MISSION-EFFECTIVE SPACE COMMUNICATIONS AND NAVIGATION SOLUTIONS TO A LARGE COMMUNITY OF DIVERSE CUSTOMERS.  ESC MANAGES OPERATIONAL GEOSTATIONARY COMMUNICATIONS RELAY SATELLITES AND GROUND SYSTEMS FOR THE SPACE COMMUNICATIONS AND NAVIGATION (SCAN) PROGRAM AT NASA HEADQUARTERS.  TODAY, SCAN NETWORK SYSTEMS CONSIST OF THE SPACE NETWORK (SN), THE NEAR EARTH NETWORK (NEN), AND THE DEEP SPACE NETWORK (DSN).  THE DAY-TO-DAY MANAGEMENT OF THESE THREE NETWORKS IS CURRENTLY NOT FULLY CONSISTENT. IT IS THE INTENTION OF THE GOVERNMENT TO UNIFY THE SN AND NEN WHERE PRACTICABLE UNDER THIS CONTRACT USING INTEGRATED, COMMON MANAGEMENT PRACTICES AND NETWORK SOLUTIONS.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_80GSFC19C0063_8000_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "36C10B18N0003",
+    "internalId": "CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600",
+    "recipientName": "ORACLE HEALTH GOVERNMENT SERVICES, INC.",
+    "recipientUei": "DT2KS3HH5FP5",
+    "awardAmountUsd": 1511268663.21,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Veterans Affairs",
+    "awardingSubAgency": "Department of Veterans Affairs",
+    "fundingAgency": "Department of Veterans Affairs",
+    "startDate": "2018-05-17",
+    "endDate": "2027-08-16",
+    "naicsCode": "541512",
+    "naicsDescription": "COMPUTER SYSTEMS DESIGN SERVICES",
+    "pscCode": "D318",
+    "pscDescription": "IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES",
+    "placeOfPerformanceState": "KS",
+    "placeOfPerformanceCountry": "USA",
+    "description": "IGF::OT::IGF TASK ORDER 36C10B18N0003 UNDER IDIQ CONTRACT 36C10B18D5000 FOR OPERATIONAL MANAGEMENT SERVICES, TO INCLUDE HOSTING, FOR THE EHRM APPLICATIONS, APPLICATION SERVICES, AND ALL SUPPORTING EHRM DATA.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "47QFSA20F0057",
+    "internalId": "CONT_AWD_47QFSA20F0057_4732_GS00Q14OADU428_4732",
+    "recipientName": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+    "recipientUei": "MMLKPW9JLX64",
+    "awardAmountUsd": 1426694597.2,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "General Services Administration",
+    "awardingSubAgency": "Federal Acquisition Service",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2020-05-05",
+    "endDate": "2025-11-04",
+    "naicsCode": "541712",
+    "naicsDescription": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT BIOTECHNOLOGY)",
+    "pscCode": "AD24",
+    "pscDescription": "R&D- DEFENSE OTHER: SERVICES (ENGINEERING DEVELOPMENT)",
+    "placeOfPerformanceState": "AL",
+    "placeOfPerformanceCountry": "USA",
+    "description": "SOFTWARE LIFE CYCLE DEVELOPMENT",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_47QFSA20F0057_4732_GS00Q14OADU428_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "36C10B25F0093",
+    "internalId": "CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732",
+    "recipientName": "DELL FEDERAL SYSTEMS L.P",
+    "recipientUei": "N1C5QLNPJLS4",
+    "awardAmountUsd": 1129630945.35,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Veterans Affairs",
+    "awardingSubAgency": "Department of Veterans Affairs",
+    "fundingAgency": "Department of Veterans Affairs",
+    "startDate": "2025-04-01",
+    "endDate": "2027-03-31",
+    "naicsCode": "511210",
+    "naicsDescription": "SOFTWARE PUBLISHERS",
+    "pscCode": "DA10",
+    "pscDescription": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SOFTWARE AS A SERVICE",
+    "placeOfPerformanceState": "TX",
+    "placeOfPerformanceCountry": "USA",
+    "description": "MICROSOFT ENTERPRISE AGREEMENT",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "DOCYA132316CN0017",
+    "internalId": "CONT_AWD_DOCYA132316CN0017_1323_-NONE-_-NONE-",
+    "recipientName": "MAXIMUS FEDERAL SERVICES, INC.",
+    "recipientUei": "TREKW6J3QSF5",
+    "awardAmountUsd": 911041760.54,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "Department of Commerce",
+    "awardingSubAgency": "U.S. Census Bureau",
+    "fundingAgency": "Department of Commerce",
+    "startDate": "2016-07-11",
+    "endDate": "2021-06-14",
+    "naicsCode": "519190",
+    "naicsDescription": "ALL OTHER INFORMATION SERVICES",
+    "pscCode": "D318",
+    "pscDescription": "IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "IGF::OT::IGF   2020 CENSUS QUESTIONNAIRE ASSISTANCE (2020 CQA)",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_DOCYA132316CN0017_1323_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "NNN10AA08T",
+    "internalId": "CONT_AWD_NNN10AA08T_8000_NNN06AA01C_8000",
+    "recipientName": "THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC",
+    "recipientUei": "C1HBCJ9RMBV3",
+    "awardAmountUsd": 894500235.0,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "National Aeronautics and Space Administration",
+    "awardingSubAgency": "National Aeronautics and Space Administration",
+    "fundingAgency": "National Aeronautics and Space Administration",
+    "startDate": "2010-05-17",
+    "endDate": "2026-03-31",
+    "naicsCode": "541710",
+    "naicsDescription": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES",
+    "pscCode": "AR21",
+    "pscDescription": "R&D- SPACE: SCIENCE/APPLICATIONS (BASIC RESEARCH)",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "SOLAR PROBE PLUS (SPP) PHASE A ACTIVITIES  THE CONTRACTOR SHALL PERFORM THE WORK THAT IS DESIGNATED IN TASK ORDERS ISSUED BY THE CONTRACTING OFFICER.     THE OVERALL SCOPE OF WORK TO BE PERFORMED WILL SUPPORT ALL OF NASA'S MISSION DIRECTORATES. THESE EFFORTS CAN BE CHARACTERIZED AS AEROSPACE RESEARCH, DEVELOPMENT, AND ENGINEERING SUPPORT (ARDES). THE GENERAL NATURE OF THE TASKS TO BE DEVELOPED WILL BE TO CONDUCT SUPPORTING RESEARCH AND ADVANCED TECHNOLOGY DEVELOPMENT DESIGNED TO MAKE CONTRIBUTIONS TO SPACE SCIENCE AND SPACE EXPLORATION AND ASSIST NASA IN THE FORMULATION AND EXECUTION OF ITS PROGRAMS BY PROVIDING NASA WITH TECHNICAL ADVICE, STUDIES, AND REPORTS OF INVESTIGATIONS. EFFORTS UNDERTAKEN BY THE CONTRACTOR, IN THE PERFORMANCE OF THE ASSIGNED TASKS, WHICH INCLUDE TECHNOLOGY TRANSFER, PARTNERING AND COMMERCIALIZATION ACTIVITIES, SHALL SEEK TO ENHANCE THE VALUE AND CONTRIBUTION OF TECHNOLOGY TO THE NATION S TECHNOLOGICAL COMPETITIVENESS, PROSPERITY, QUALITY OF LIFE, AND OTHER NATIONAL PRIORITIES.   INDIVIDUAL TASK ORDERS WILL FALL WITHIN ONE OF TWO BROAD CATEGORIES:  1)  ESSENTIAL RESEARCH CAPABILITY OF SPACE SYSTEMS ENGINEERING, AND RELATED WORK IN THE SUPPORTING ESSENTIAL RESEARCH CAPABILITIES OF SYSTEMS TEST AND EVALUATION, INFORMATION TECHNOLOGY, AND SIMULATION, MODELING AND OPERATIONS ANALYSIS.  TASK ORDERS WITHIN THE CATEGORY OF ESSENTIAL RESEARCH CAPABILITIES ARE INTENDED TO PRESERVE THE NATION S CAPABILITIES TO PERFORM ROBOTIC SPACE MISSIONS OVER THE FULL MISSION LIFE CYCLE FROM CONCEPT FORMULATION THROUGH MISSION OPERATIONS AND DATA ANALYSIS. NASA IS CONTRACTING FOR SUPPORT IN SEVERAL KEY RESEARCH, ENGINEERING AND DEVELOPMENT COMPETENCIES THAT ARE FUNDAMENTAL TO THE PERFORMANCE OF THESE MISSIONS.   2) OTHER AEROSPACE RESEARCH, DEVELOPMENT, AND ENGINEERING SUPPORT.  TASK ORDERS WITHIN THE CATEGORY OF OTHER AEROSPACE RESEARCH, DEVELOPMENT AND ENGINEERING SUPPORT ARE INTENDED TO INCLUDE A BROAD BASE OF SCIENTIFIC AND TECHNICAL CAPABILITIES RELEVANT TO NASA PROGRAM RESPONSIBILITIES AND ASSIGNMENTS.   REGARDLESS OF CATEGORY, TASK ORDERS MAY BE ISSUED RELATED TO AUTONOMOUS DEEP-SPACE AND EARTH-ORBITING SPACECRAFT OR MAJOR SUBSYSTEMS, EXPERIMENTS, INSTRUMENTS OR OTHER DEVICES THAT MAY BE CARRIED AS PAYLOADS ON THE SPACE SHUTTLE OR ON OTHER SPACECRAFT. TASK ASSIGNMENTS WILL EXPLICITLY DESCRIBE A BROAD RANGE OF HARDWARE, SOFTWARE, SYSTEMS ENGINEERING, SCIENTIFIC ANALYSIS, AND MANAGEMENT EFFORTS INCLUDING PROGRAM AND PROJECT MANAGEMENT AND ADMINISTRATION.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_NNN10AA08T_8000_NNN06AA01C_8000",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "36C10B19N10070015",
+    "internalId": "CONT_AWD_36C10B19N10070015_3600_VA11816D1007_3600",
+    "recipientName": "BOOZ ALLEN HAMILTON INC",
+    "recipientUei": "KHK6E1JW9C15",
+    "awardAmountUsd": 809754946.8,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Veterans Affairs",
+    "awardingSubAgency": "Department of Veterans Affairs",
+    "fundingAgency": "Department of Veterans Affairs",
+    "startDate": "2019-05-17",
+    "endDate": "2025-01-22",
+    "naicsCode": "541512",
+    "naicsDescription": "COMPUTER SYSTEMS DESIGN SERVICES",
+    "pscCode": "D318",
+    "pscDescription": "IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES",
+    "placeOfPerformanceState": "NJ",
+    "placeOfPerformanceCountry": "USA",
+    "description": "IGF::OT::IGF  INFORMATION TECHNOLOGY OPERATIONS AND SERVICES TRANSFORMATION SUPPORT SERVICES",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_36C10B19N10070015_3600_VA11816D1007_3600",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "693KA826F00088",
+    "internalId": "CONT_AWD_693KA826F00088_6920_693KA826D00002_6920",
+    "recipientName": "ROHDE & SCHWARZ USA, INC.",
+    "recipientUei": "F4FLM3NP2N46",
+    "awardAmountUsd": 773481529.32,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Transportation",
+    "awardingSubAgency": "Federal Aviation Administration",
+    "fundingAgency": "Department of Transportation",
+    "startDate": "2026-03-19",
+    "endDate": "2028-02-28",
+    "naicsCode": "334210",
+    "naicsDescription": "TELEPHONE APPARATUS MANUFACTURING",
+    "pscCode": "7G21",
+    "pscDescription": "IT AND TELECOM - NETWORK: DIGITAL NETWORK PRODUCTS (HARDWARE AND PERPETUAL LICENSE SOFTWARE)",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "DELIVERY ORDER FOR SUPPLIES AND SERVICES FOR VOICE COMMUNICATION SYSTEMS (VCS'). THIS DELIVERY ORDER DEFINITIZES LETTER CONTRACT 693KA8-25-C-00010 IN ACCORDANCE WITH THE TERMS AND CONDITIONS OF IDIQ CONTRACT 693KA8-26-D-00002.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_693KA826F00088_6920_693KA826D00002_6920",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "47QFCA25F0009",
+    "internalId": "CONT_AWD_47QFCA25F0009_4732_47QFCA22D0337_4732",
+    "recipientName": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+    "recipientUei": "MMLKPW9JLX64",
+    "awardAmountUsd": 750636711.91,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "General Services Administration",
+    "awardingSubAgency": "Federal Acquisition Service",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2025-03-13",
+    "endDate": "2027-09-14",
+    "naicsCode": "541330",
+    "naicsDescription": "ENGINEERING SERVICES",
+    "pscCode": "R499",
+    "pscDescription": "SUPPORT- PROFESSIONAL: OTHER",
+    "placeOfPerformanceState": "AL",
+    "placeOfPerformanceCountry": "USA",
+    "description": "SYSTEM SOFTWARE LIFECYCLE ENGINEERING SSLE",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0009_4732_47QFCA22D0337_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "W9128Z26FA001",
+    "internalId": "CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700",
+    "recipientName": "PALANTIR USG INC",
+    "recipientUei": "HNN4F9JZWDY8",
+    "awardAmountUsd": 742957252.86,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Department of the Army",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2025-10-15",
+    "endDate": "2029-05-31",
+    "naicsCode": "541511",
+    "naicsDescription": "CUSTOM COMPUTER PROGRAMMING SERVICES",
+    "pscCode": "7F20",
+    "pscDescription": "IT AND TELECOM - IT MANAGEMENT TOOLS/PRODUCTS (HARDWARE AND PERPETUAL LICENSE SOFTWARE)",
+    "placeOfPerformanceState": "CA",
+    "placeOfPerformanceCountry": "USA",
+    "description": "CDAO MSS TASK ORDER OFF OF CONTRACT W519TC25D0039",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "80GSFC18C0120",
+    "internalId": "CONT_AWD_80GSFC18C0120_8000_-NONE-_-NONE-",
+    "recipientName": "SCIENCE SYSTEMS AND APPLICATIONS, INC.",
+    "recipientUei": "PJ2SP76D3HJ3",
+    "awardAmountUsd": 671125324.46,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "National Aeronautics and Space Administration",
+    "awardingSubAgency": "National Aeronautics and Space Administration",
+    "fundingAgency": "National Aeronautics and Space Administration",
+    "startDate": "2018-11-01",
+    "endDate": "2025-05-08",
+    "naicsCode": "541715",
+    "naicsDescription": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)",
+    "pscCode": "R425",
+    "pscDescription": "SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICAL",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "ELECTRICAL ENGINEERING SYSTEMS SERVICES THE PRINCIPAL PURPOSE OF THIS CONTRACT IS TO PROVIDE ELECTRICAL/ELECTRONIC ENGINEERING SUPPORT SERVICES AND RELATED WORK TO EED, ISTD, SED, MESA, RELATED ORGANIZATIONS AND OTHER NASA CENTERS AND LOCATIONS SPECIFIED IN TASK ORDERS, FOR THE STUDY, DESIGN, DEVELOPMENT, FABRICATION, INTEGRATION, TESTING, VERIFICATION, AND OPERATIONS OF SPACE FLIGHT, AIRBORNE, AND GROUND SYSTEM HARDWARE AND SOFTWARE, INCLUDING DEVELOPMENT AND VALIDATION OF NEW TECHNOLOGIES TO ENABLE FUTURE SPACE AND SCIENCE MISSIONS.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_80GSFC18C0120_8000_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "HC108421F0175",
+    "internalId": "CONT_AWD_HC108421F0175_9700_NNG15SC55B_8000",
+    "recipientName": "WORLD WIDE TECHNOLOGY LLC",
+    "recipientUei": "C8VFSNKTMQB6",
+    "awardAmountUsd": 627456697.82,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Defense Information Systems Agency",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2021-06-29",
+    "endDate": "2026-04-23",
+    "naicsCode": "541519",
+    "naicsDescription": "OTHER COMPUTER RELATED SERVICES",
+    "pscCode": "DA10",
+    "pscDescription": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SOFTWARE AS A SERVICE",
+    "placeOfPerformanceState": "MO",
+    "placeOfPerformanceCountry": "USA",
+    "description": "EA BUNDLE",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_HC108421F0175_9700_NNG15SC55B_8000",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "1332KP18CNEEJ0005",
+    "internalId": "CONT_AWD_1332KP18CNEEJ0005_1330_-NONE-_-NONE-",
+    "recipientName": "RAYTHEON COMPANY",
+    "recipientUei": "JLWLJXQ3M995",
+    "awardAmountUsd": 606736584.28,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "Department of Commerce",
+    "awardingSubAgency": "National Oceanic and Atmospheric Administration",
+    "fundingAgency": "Department of Commerce",
+    "startDate": "2010-09-22",
+    "endDate": "2023-10-31",
+    "naicsCode": "517919",
+    "naicsDescription": "ALL OTHER TELECOMMUNICATIONS",
+    "pscCode": "D318",
+    "pscDescription": "IT AND TELECOM- INTEGRATED HARDWARE/SOFTWARE/SERVICES SOLUTIONS, PREDOMINANTLY SERVICES",
+    "placeOfPerformanceState": "CO",
+    "placeOfPerformanceCountry": "USA",
+    "description": "IGF::OT::IGF ENGINEERING SERVICES AND DEVELOPMENT LEADING TO THE DELIVERY OF THE JPSS COMMON GROUND SYSTEM INSTRUMENT AND SUPPORT.  THIS CONTRACT ACTION ABSORBS NASA'S CONTRACT ACTION NNG10XA03C.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_1332KP18CNEEJ0005_1330_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "693KA825C00011",
+    "internalId": "CONT_AWD_693KA825C00011_6920_-NONE-_-NONE-",
+    "recipientName": "FREQUENTIS USA, INC",
+    "recipientUei": "P35CUAWMBQ19",
+    "awardAmountUsd": 593614334.79,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "Department of Transportation",
+    "awardingSubAgency": "Federal Aviation Administration",
+    "fundingAgency": "Department of Transportation",
+    "startDate": "2025-03-01",
+    "endDate": "2026-10-31",
+    "naicsCode": "334210",
+    "naicsDescription": "TELEPHONE APPARATUS MANUFACTURING",
+    "pscCode": "7G21",
+    "pscDescription": "IT AND TELECOM - NETWORK: DIGITAL NETWORK PRODUCTS (HARDWARE AND PERPETUAL LICENSE SOFTWARE)",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "PROJECT LIFT VCS LETTER CONTRACT FOR MODERNIZATION OF FAA VCS' IN THE NAS WHICH INCLUDES REPLACEMENT OF VCS' DEPENDENT ON TDM TECHNOLOGY TO VCS' THAT ARE IP CAPABLE.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_693KA825C00011_6920_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "75FCMC25FJ022",
+    "internalId": "CONT_AWD_75FCMC25FJ022_7530_47QTCK18D0003_4732",
+    "recipientName": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+    "recipientUei": "SMNWM6HN79X5",
+    "awardAmountUsd": 593446059.0,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Health and Human Services",
+    "awardingSubAgency": "Centers for Medicare and Medicaid Services",
+    "fundingAgency": "Department of Health and Human Services",
+    "startDate": "2025-02-20",
+    "endDate": "2027-06-30",
+    "naicsCode": "541512",
+    "naicsDescription": "COMPUTER SYSTEMS DESIGN SERVICES",
+    "pscCode": "DC10",
+    "pscDescription": "IT AND TELECOM - DATA CENTER AS A SERVICE",
+    "placeOfPerformanceState": "MD",
+    "placeOfPerformanceCountry": "USA",
+    "description": "THE CLOUD PRODUCTS AND TOOLS (CPT) CONTRACT IS USED TO PROVIDE CLOUD-BASED INFRASTRUCTURE FROM COMMERCIAL CLOUD SERVICE PROVIDERS (CSP) SUCH AS MICROSOFT AZURE GOVERNMENT (MAG) AND AMAZON WEB SERVICES (AWS), AS WELL AS SOFTWARE, HARDWARE, TOOLS, PROF",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_75FCMC25FJ022_7530_47QTCK18D0003_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "47QFCA19C0016",
+    "internalId": "CONT_AWD_47QFCA19C0016_4732_-NONE-_-NONE-",
+    "recipientName": "BLUESTAQ LLC",
+    "recipientUei": "CEWHKDV21BC8",
+    "awardAmountUsd": 585502568.93,
+    "awardType": "DEFINITIVE CONTRACT",
+    "awardingAgency": "General Services Administration",
+    "awardingSubAgency": "Federal Acquisition Service",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2019-08-01",
+    "endDate": "2027-07-31",
+    "naicsCode": "541990",
+    "naicsDescription": "ALL OTHER PROFESSIONAL, SCIENTIFIC, AND TECHNICAL SERVICES",
+    "pscCode": "AC21",
+    "pscDescription": "NATIONAL DEFENSE R&D SERVICES; ATOMIC ENERGY DEFENSE ACTIVITIES; BASIC RESEARCH",
+    "placeOfPerformanceState": "CO",
+    "placeOfPerformanceCountry": "USA",
+    "description": "AIR FORCE RESEARCH LABORATORY (AFRL)/AIR FORCE SPACE AND MISSILE SYSTEMS CENTER (SMC), HAS A NEED TO EXPAND THE ADVANCED COMMAND AND CONTROL ENTERPRISE SYSTEMS AND SOFTWARE (ACCESS) PROJECT.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_47QFCA19C0016_4732_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "HSFEHQ08J2009",
+    "internalId": "CONT_AWD_HSFEHQ08J2009_7022_HSHQDC06D00019_7001",
+    "recipientName": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
+    "recipientUei": "VV9KH3L99VE3",
+    "awardAmountUsd": 580425327.83,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Homeland Security",
+    "awardingSubAgency": "Federal Emergency Management Agency",
+    "fundingAgency": "Department of Homeland Security",
+    "startDate": "2008-09-05",
+    "endDate": "2016-12-14",
+    "naicsCode": "541511",
+    "naicsDescription": "CUSTOM COMPUTER PROGRAMMING SERVICES",
+    "pscCode": "7010",
+    "pscDescription": "INFORMATION TECHNOLOGY EQUIPMENT SYSTEM CONFIGURATION",
+    "placeOfPerformanceState": "DC",
+    "placeOfPerformanceCountry": "USA",
+    "description": "EADIS SOFTWARE DEVELOPMENT",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_HSFEHQ08J2009_7022_HSHQDC06D00019_7001",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "36C10B23F0172",
+    "internalId": "CONT_AWD_36C10B23F0172_3600_NNG15SD27B_8000",
+    "recipientName": "V3GATE, LLC",
+    "recipientUei": "J4KHM5JY79E3",
+    "awardAmountUsd": 576889048.72,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Veterans Affairs",
+    "awardingSubAgency": "Department of Veterans Affairs",
+    "fundingAgency": "Department of Veterans Affairs",
+    "startDate": "2023-06-26",
+    "endDate": "2026-06-30",
+    "naicsCode": "541519",
+    "naicsDescription": "OTHER COMPUTER RELATED SERVICES",
+    "pscCode": "DA10",
+    "pscDescription": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SOFTWARE AS A SERVICE",
+    "placeOfPerformanceState": "CO",
+    "placeOfPerformanceCountry": "USA",
+    "description": "AWARD NASA SEWP FOR SALESFORCE",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_36C10B23F0172_3600_NNG15SD27B_8000",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "NNG15VE05D",
+    "internalId": "CONT_AWD_NNG15VE05D_8000_NNG10AZ13B_8000",
+    "recipientName": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+    "recipientUei": "Q11ZHUFBW741",
+    "awardAmountUsd": 575251038.25,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "National Aeronautics and Space Administration",
+    "awardingSubAgency": "National Aeronautics and Space Administration",
+    "fundingAgency": "Department of Commerce",
+    "startDate": "2015-03-30",
+    "endDate": "2028-04-30",
+    "naicsCode": "336414",
+    "naicsDescription": "GUIDED MISSILE AND SPACE VEHICLE MANUFACTURING",
+    "pscCode": "1810",
+    "pscDescription": "SPACE VEHICLES",
+    "placeOfPerformanceState": "AZ",
+    "placeOfPerformanceCountry": "USA",
+    "description": "JOINT POLAR SATELLITE SYSTEM-2 SPACECRAFT.  GD-300HP CORE SPACECRAFT INCLUDING ALL ASSOCIATED HARDWARE, SOFTWARE, SOURCE CODE, MAINTENANCE SYSTEM AND DOCUMENTATION FOR THE JPSS-2 SPACECRAFT MISSION.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_NNG15VE05D_8000_NNG10AZ13B_8000",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "HQ085625FE001",
+    "internalId": "CONT_AWD_HQ085625FE001_9700_HQ085622D0001_9700",
+    "recipientName": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+    "recipientUei": "U6UKKQU345T7",
+    "awardAmountUsd": 568955752.04,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Missile Defense Agency",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2025-09-24",
+    "endDate": "2030-06-30",
+    "naicsCode": "541715",
+    "naicsDescription": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)",
+    "pscCode": "N012",
+    "pscDescription": "INSTALLATION OF EQUIPMENT- FIRE CONTROL EQUIPMENT",
+    "placeOfPerformanceState": "AL",
+    "placeOfPerformanceCountry": "USA",
+    "description": "THIS CONTRACT COVERS THE GROUND-BASED MIDCOURSE DEFENSE (GMD) WEAPON SYSTEM (GWS) SYSTEMS ENGINEERING, DESIGN, DEVELOPMENT, INTEGRATION, TESTING, AND FIELDING OF SOFTWARE AND HARDWARE.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_HQ085625FE001_9700_HQ085622D0001_9700",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "HQ085622F0001",
+    "internalId": "CONT_AWD_HQ085622F0001_9700_HQ085622D0001_9700",
+    "recipientName": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+    "recipientUei": "U6UKKQU345T7",
+    "awardAmountUsd": 560397053.66,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Missile Defense Agency",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2022-07-29",
+    "endDate": "2027-09-30",
+    "naicsCode": "541715",
+    "naicsDescription": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)",
+    "pscCode": "N012",
+    "pscDescription": "INSTALLATION OF EQUIPMENT- FIRE CONTROL EQUIPMENT",
+    "placeOfPerformanceState": "AL",
+    "placeOfPerformanceCountry": "USA",
+    "description": "GWS SOFTWARE DEVELOPMENT (GFC, IDT, GSS,",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_HQ085622F0001_9700_HQ085622D0001_9700",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "47QFCA20F0032",
+    "internalId": "CONT_AWD_47QFCA20F0032_4732_47QTCK18D0004_4732",
+    "recipientName": "BOOZ ALLEN HAMILTON INC",
+    "recipientUei": "JCBMLGPE6Z71",
+    "awardAmountUsd": 557551246.68,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "General Services Administration",
+    "awardingSubAgency": "Federal Acquisition Service",
+    "fundingAgency": "Department of Defense",
+    "startDate": "2020-05-08",
+    "endDate": "2025-11-07",
+    "naicsCode": "541512",
+    "naicsDescription": "COMPUTER SYSTEMS DESIGN SERVICES",
+    "pscCode": "R425",
+    "pscDescription": "SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICAL",
+    "placeOfPerformanceState": "VA",
+    "placeOfPerformanceCountry": "USA",
+    "description": "THE JAIC REQUIRES OPEN ARCHITECTURE TECHNICAL SERVICES AND PRODUCTS (SOFTWARE AND/OR HARDWARE) ACROSS THE FULL SPECTRUM OF AI-ENABLED CAPABILITIES TO SUPPORT THE JWNMI.",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_47QFCA20F0032_4732_47QTCK18D0004_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  },
+  {
+    "awardId": "75FCMC23F0133",
+    "internalId": "CONT_AWD_75FCMC23F0133_7530_47QSWA18D008F_4732",
+    "recipientName": "CARAHSOFT TECHNOLOGY CORP",
+    "recipientUei": "DT8KJHZXVJH5",
+    "awardAmountUsd": 552601778.75,
+    "awardType": "DELIVERY ORDER",
+    "awardingAgency": "Department of Health and Human Services",
+    "awardingSubAgency": "Centers for Medicare and Medicaid Services",
+    "fundingAgency": "Department of Health and Human Services",
+    "startDate": "2023-09-30",
+    "endDate": "2028-09-29",
+    "naicsCode": "511210",
+    "naicsDescription": "SOFTWARE PUBLISHERS",
+    "pscCode": "R499",
+    "pscDescription": "SUPPORT- PROFESSIONAL: OTHER",
+    "placeOfPerformanceState": "VA",
+    "placeOfPerformanceCountry": "USA",
+    "description": "CURRENT SOURCES OF INCOME AND EMPLOYMENT VERIFICATION SERVICE (CSI)",
+    "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_75FCMC23F0133_7530_47QSWA18D008F_4732",
+    "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'us-federal-contract-leads-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

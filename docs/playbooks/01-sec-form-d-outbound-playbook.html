@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prospecting Newly Funded US Startups Within 24 Hours of SEC Form D Filing | Murmuring Booth</title>
+  <meta name="description" content="Technical GTM playbook: extract newly funded US startups directly from SEC EDGAR Form D XML filings within 24 hours, enrich domains and tech stacks, and push leads to Clay, n8n, or Python for $4.00 per 1,000 leads.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/01-sec-form-d-outbound-playbook.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Prospecting Newly Funded US Startups Within 24 Hours of SEC Form D Filing">
+  <meta property="og:description" content="Bypass Crunchbase and Apollo lag. Build a 24-hour SEC EDGAR Form D outbound pipeline using Apify Pay-Per-Event APIs, Python, Clay, and n8n.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/01-sec-form-d-outbound-playbook.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prospecting Newly Funded US Startups Within 24 Hours of SEC Form D Filing">
+  <meta name="twitter:description" content="Bypass Crunchbase and Apollo lag. Build a 24-hour SEC EDGAR Form D outbound pipeline using Apify Pay-Per-Event APIs, Python, Clay, and n8n.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Prospecting Newly Funded US Startups Within 24 Hours of SEC Form D Filing",
+  "description": "End-to-end technical playbook for building a real-time B2B outbound pipeline from official SEC EDGAR Form D XML filings using murmuring_booth/sec-form-d-startup-leads and murmuring_booth/domain-contact-tech-leads.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/01-sec-form-d-outbound-playbook.html"
+  },
+  "articleSection": "Venture & Outbound",
+  "keywords": [
+    "SEC Form D leads",
+    "newly funded startups API",
+    "EDGAR Form D scraper",
+    "B2B outbound automation",
+    "Clay HTTP API",
+    "n8n lead generation",
+    "Apify Pay-Per-Event"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do SEC Form D filings appear before Crunchbase, PitchBook, or TechCrunch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under SEC Regulation D, any US company raising private capital must file Form D with EDGAR within 15 calendar days of the first sale of securities. Founders frequently file Form D weeks or months before issuing a press release—and many profitable or stealth B2B startups never announce on Crunchbase at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I filter out VC funds, real estate syndications, and hedge funds from Form D filings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Filter on industryGroupType and entityType in the normalized JSON output. Exclude records where industryGroupType equals 'Pooled Investment Fund', 'Real Estate', or 'Banking and Financial Services' (unless targeting fintech), and prioritize 'Other Technology', 'Biotechnology', 'Health Care', and 'Commercial' operating corporations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SEC Form D include company website domains or work email addresses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Official Form D XML filings contain legal companyName, HQ address, direct issuerPhoneNumber, and executiveOfficers names and titles, but not domains or email addresses. That is why this playbook chains murmuring_booth/sec-form-d-startup-leads with domain resolution and murmuring_booth/domain-contact-tech-leads to retrieve verified emails, social links, and 35+ tech-stack signals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the exact cost per 1,000 enriched newly funded startup leads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Extracting 1,000 Form D filings via murmuring_booth/sec-form-d-startup-leads costs $2.50 ($0.0025/record). Enriching all 1,000 resolved domains with murmuring_booth/domain-contact-tech-leads costs $1.50 ($0.0015/record). Combined extraction and domain enrichment totals $4.00 per 1,000 funded startups with zero annual seat commitments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I handle Form D/A amendments without spamming the same founder twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deduplicate on the 10-digit SEC cik (Central Index Key) in your CRM or Clay table rather than companyName, which can change casing between filings. Track previous totalAmountSold per cik so you only re-trigger outreach when a D/A amendment shows a material follow-on closing (for example, an additional $1M+ sold)."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>01 &bull; SEC Form D Outbound</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Venture &amp; Outbound</span>
+        <span class="badge badge-green">$4.00 / 1k Enriched Leads</span>
+        <span class="badge badge-cyan">24-Hour Signal Latency</span>
+        <span class="badge">Clay &bull; n8n &bull; Python</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Prospecting Newly Funded US Startups Within 24 Hours of SEC Form D Filing</h1>
+      <p class="hero-subtitle">
+        Stop competing in the crowded inbox 30 days after a TechCrunch announcement. Pull verified capital raises directly from official SEC EDGAR Form D XML filings, resolve domains and tech stacks automatically, and reach CEOs while budgets are being allocated.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Run SEC Form D Actor on Apify &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/sec-form-d-startup-leads.html">Inspect Actor Docs &amp; Sample</a>
+        <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Domain Enricher Docs</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Model ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.50</div>
+          <div class="kpi-label">Per 1,000 Form D filings (PPE)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">$1.50</div>
+          <div class="kpi-label">Per 1,000 domain tech/contact enrichments</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">14–45d</div>
+          <div class="kpi-label">Lead time ahead of Crunchbase &amp; Apollo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0</div>
+          <div class="kpi-label">Headless browsers or residential proxies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Playbook Body -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="prose" style="max-width: 920px;">
+
+        <!-- 1. Executive Problem Statement -->
+        <h2>1. Why Generic Funding Databases Fail High-Velocity Outbound</h2>
+        <p>
+          Every B2B sales team selling DevOps tooling, SOC 2 compliance, recruiting retainers, fractional CFO services, or cloud infrastructure wants the exact same trigger event: <strong>a startup that just wired $2M to $25M into its operating account</strong>. At that precise moment, headcount freezes lift, vendor evaluations begin, and founders actively buy infrastructure to hit their next board milestone.
+        </p>
+        <p>
+          The problem is that 95% of outbound teams source funding triggers from secondary aggregators—<strong>Apollo.io, Crunchbase Pro, ZoomInfo, or PitchBook</strong>. Those databases suffer from three structural flaws that destroy reply rates:
+        </p>
+        <ul>
+          <li><strong>Severe Ingestion Lag (2 to 8 Weeks):</strong> Secondary databases wait for press releases, PR Newswire wires, or manual analyst tagging. By the time a Series A hits Apollo's "Funding" filter, the founder's inbox has already been flooded by 80 SDRs running identical "Congrats on the raise!" templates.</li>
+          <li><strong>Stealth &amp; Unannounced Blind Spots:</strong> Roughly 40% of US private placements between $1M and $15M are never announced in TechCrunch or Crunchbase. Companies raising bridge rounds, strategic extensions, or quiet Seed/Series A rounds deliberately skip PR—yet they are still <em>legally required</em> under SEC Regulation D to file Form D on EDGAR within 15 days of the first sale of securities.</li>
+          <li><strong>Punitive Seat-Based Pricing:</strong> Crunchbase Pro ($588/yr per seat), Crunchbase Enterprise ($15,000+/yr), and PitchBook ($22,000+/yr) lock raw public government filings behind annual contracts and API rate caps.</li>
+        </ul>
+
+        <div class="callout callout-emerald">
+          <strong>The Primary-Source Advantage:</strong> SEC EDGAR Form D XML filings are public federal records published in real time. By querying EDGAR directly via <a href="../tools/sec-form-d-startup-leads.html"><code>murmuring_booth/sec-form-d-startup-leads</code></a> and chaining live website/tech enrichment via <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a>, you capture exact capital sold, remaining offering size, executive officer names, direct HQ phone numbers, and live tech stacks within 24 hours of filing—for <strong>$4.00 per 1,000 enriched accounts</strong>.
+        </div>
+
+        <!-- 2. Architecture Diagram -->
+        <h2>2. End-to-End 24-Hour Form D Outbound Architecture</h2>
+        <p>
+          Because SEC Form D XML documents contain legal entity metadata (CIK, company name, HQ street address, direct phone, and executive officers) but intentionally omit website URLs and work emails, a production outbound system runs as a deterministic 4-stage pipeline:
+        </p>
+
+        <div class="card" style="padding: 1.25rem; background: var(--bg-code); border-color: var(--border-strong); margin: 1.25rem 0;">
+          <div class="code-toolbar">
+            <span class="mono text-cyan">ARCHITECTURE PIPELINE &bull; DAILY 06:00 UTC CRON</span>
+            <span class="badge badge-green">Pure HTTP &bull; ~35s Runtime / 250 Filings</span>
+          </div>
+<pre style="border:none; padding: 0.5rem 0; background: transparent;"><code>[Stage 1: Primary Trigger — SEC EDGAR EFTS + XML]
+   murmuring_booth/sec-form-d-startup-leads ($2.50 / 1k)
+   Params: daysBack=1, minAmountSoldUsd=500000, includeAmendments=true
+        │
+        ▼  Normalized JSON (cik, companyName, totalAmountSold, executiveOfficers[])
+[Stage 2: Entity Qualification &amp; CIK Deduplication]
+   • Drop Pooled Investment Funds / Real Estate / Holding LLCs
+   • Deduplicate against CRM by 10-digit SEC `cik` (ignore casing drift)
+   • Keep operating Corporations with totalAmountSold &gt;= $500k
+        │
+        ▼  Qualified Operating Startups (typically 25–40% of raw filings)
+[Stage 3: Domain Resolution &amp; Live Stack/Contact Enrichment]
+   • Resolve companyName + city/state -&gt; root domain (Clay / Clearbit / Serper)
+   • Call murmuring_booth/domain-contact-tech-leads ($1.50 / 1k)
+   • Extract: verified business emails, LinkedIn/GitHub URLs, 35+ tech signals
+        │
+        ▼  ICP-Scored Accounts (e.g., Raised $3M+, runs Next.js/AWS, missing SOC2/CRM)
+[Stage 4: Multi-Channel Routing]
+   • Match executiveOfficers[] (CEO / CFO / Director) -&gt; work email waterfall
+   • Push to Smartlead / Instantly / HubSpot + Slack #new-funded-accounts alert</code></pre>
+        </div>
+
+        <!-- 3. Step-by-Step Implementation -->
+        <h2>3. Step-by-Step Implementation (cURL, Python, Clay &amp; n8n)</h2>
+        <p>
+          All code blocks below use the exact production input schema of <code>murmuring_booth/sec-form-d-startup-leads</code> and <code>murmuring_booth/domain-contact-tech-leads</code>. Replace <code>APIFY_TOKEN</code> with your token from <a href="https://console.apify.com/account/integrations" target="_blank" rel="noopener">Apify Console</a>.
+        </p>
+
+        <h3>Step 3.1 — Pull Last 24 Hours of Funded Tech Startups via Apify REST API (cURL)</h3>
+        <p>
+          Use the synchronous <code>run-sync-get-dataset-items</code> endpoint to execute the Actor and receive a clean JSON array in a single HTTP round-trip. Notice <code>expandDateRangeIfSparse: false</code> when running on a strict daily cron so you only ingest fresh filings from the last 1–2 days.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono">bash &bull; Apify Synchronous REST API</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy cURL</button>
+          </div>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items?token=${APIFY_TOKEN}&amp;format=json&amp;clean=true" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchQuery": "software",
+    "daysBack": 2,
+    "maxFilings": 100,
+    "minAmountSoldUsd": 500000,
+    "includeAmendments": true,
+    "expandDateRangeIfSparse": false,
+    "maxConcurrency": 4
+  }'</code></pre>
+        </div>
+
+        <p class="mt-2">
+          <strong>Pro Tip on <code>searchQuery</code>:</strong> Leave <code>"searchQuery": ""</code> (empty string) to pull <em>all</em> Form D filings across every industry, then filter locally on <code>industryGroupType</code>. If you specifically target software, AI, or biotech, running targeted queries (<code>"software"</code>, <code>"AI"</code>, <code>"therapeutics"</code>) keeps dataset volume tight and costs minimal.
+        </p>
+
+        <h3>Step 3.2 — Production Python Pipeline (<code>httpx</code> + <code>apify-b2b-leads</code>)</h3>
+        <p>
+          This script pulls fresh Form D filings, filters out non-operating investment funds, deduplicates by <code>cik</code>, resolves candidate domains, enriches each live domain with <code>murmuring_booth/domain-contact-tech-leads</code>, and exports a flattened CRM-ready CSV.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono">python &bull; form_d_pipeline.py (pip install httpx apify-b2b-leads)</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy Python</button>
+          </div>
+<pre><code>import os
+import re
+import httpx
+from apify_b2b_leads import export_csv
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+
+EXCLUDED_INDUSTRIES = {
+    "Pooled Investment Fund",
+    "Real Estate",
+    "REITS and Finance",
+    "Residential",
+    "Commercial Real Estate",
+    "Oil and Gas",
+}
+
+def run_actor_sync(actor_slug: str, payload: dict) -&gt; list[dict]:
+    url = f"{BASE_URL}/{actor_slug}/run-sync-get-dataset-items"
+    params = {"token": APIFY_TOKEN, "format": "json", "clean": "true"}
+    with httpx.Client(timeout=180.0) as client:
+        resp = client.post(url, params=params, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+def guess_domain(company_name: str) -&gt; str:
+    """Fast heuristic fallback; swap with Serper/Clearbit API in production."""
+    cleaned = re.sub(
+        r"\b(inc|llc|corp|corporation|ltd|co|software|technologies|labs|group)\b",
+        "",
+        company_name.lower(),
+    )
+    slug = re.sub(r"[^a-z0-9]", "", cleaned)
+    return f"{slug}.com" if slug else ""
+
+def main() -&gt; None:
+    # 1. Extract newly funded US startups from SEC EDGAR Form D XML
+    filings = run_actor_sync(
+        "murmuring_booth~sec-form-d-startup-leads",
+        {
+            "searchQuery": "software",
+            "daysBack": 7,
+            "maxFilings": 150,
+            "minAmountSoldUsd": 1_000_000,
+            "includeAmendments": True,
+            "expandDateRangeIfSparse": False,
+            "maxConcurrency": 4,
+        },
+    )
+
+    # 2. Filter operating companies &amp; deduplicate by 10-digit SEC CIK
+    seen_ciks: set[str] = set()
+    qualified: list[dict] = []
+    for row in filings:
+        cik = row.get("cik")
+        if not cik or cik in seen_ciks:
+            continue
+        if row.get("industryGroupType") in EXCLUDED_INDUSTRIES:
+            continue
+        if row.get("entityType") != "Corporation":
+            continue
+        seen_ciks.add(cik)
+        row["candidateDomain"] = guess_domain(row.get("companyName", ""))
+        qualified.append(row)
+
+    print(f"Qualified {len(qualified)} operating corporations from {len(filings)} filings.")
+
+    # 3. Enrich resolved domains with emails, socials &amp; 35+ tech-stack signals
+    domains = [r["candidateDomain"] for r in qualified if r["candidateDomain"]]
+    enriched_rows = run_actor_sync(
+        "murmuring_booth~domain-contact-tech-leads",
+        {
+            "domains": domains,
+            "crawlContactPages": True,
+            "maxConcurrency": 10,
+        },
+    )
+    enriched_by_domain = {r["domain"]: r for r in enriched_rows if r.get("httpStatus") == 200}
+
+    # 4. Merge SEC executive &amp; funding data with live website intelligence
+    output: list[dict] = []
+    for startup in qualified:
+        dom = startup["candidateDomain"]
+        web = enriched_by_domain.get(dom, {})
+        ceos = [
+            f"{o['firstName']} {o['lastName']} ({o.get('title', 'Officer')})"
+            for o in startup.get("executiveOfficers", [])
+            if "ceo" in (o.get("title") or "").lower()
+            or "chief executive" in (o.get("title") or "").lower()
+        ]
+        output.append(
+            {
+                "cik": startup["cik"],
+                "filingDate": startup["filingDate"],
+                "formType": startup["formType"],
+                "companyName": startup["companyName"],
+                "totalAmountSold": startup["totalAmountSold"],
+                "totalOfferingAmount": startup["totalOfferingAmount"],
+                "city": startup["city"],
+                "state": startup["stateOrCountry"],
+                "issuerPhoneNumber": startup["issuerPhoneNumber"],
+                "primaryExecutive": ceos[0] if ceos else "",
+                "domain": dom if web else "",
+                "emails": web.get("emails", []),
+                "linkedin": (web.get("socialLinks") or {}).get("linkedin", ""),
+                "techStack": web.get("techStack", []),
+                "secFilingUrl": startup["secFilingUrl"],
+            }
+        )
+
+    export_csv(output, "sec_form_d_enriched_leads.csv")
+    print(f"Exported {len(output)} enriched Form D leads -&gt; sec_form_d_enriched_leads.csv")
+
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+
+        <h3>Step 3.3 — Clay.com HTTP API Column &amp; n8n Workflow Node</h3>
+        <p>
+          Prefer no-code orchestration? Switch between the <strong>n8n HTTP Request Node JSON</strong> (importable directly onto your n8n canvas) and the <strong>Clay.com HTTP API Enrichment Column</strong> configuration below.
+        </p>
+
+        <div class="tabs-container" data-tabs="automation-snippets">
+          <div class="tabs-header">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="n8n-node" role="tab">n8n HTTP Request Node (JSON)</button>
+              <button type="button" class="tab-btn" data-tab="clay-column" role="tab">Clay.com HTTP API Column</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm copy-tab-btn">Copy Active Config</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="n8n-node">
+<pre><code>{
+  "name": "Fetch Daily SEC Form D Startups",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+        { "name": "format", "value": "json" },
+        { "name": "clean", "value": "true" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"searchQuery\": \"software\",\n  \"daysBack\": 1,\n  \"maxFilings\": 100,\n  \"minAmountSoldUsd\": 500000,\n  \"includeAmendments\": true,\n  \"expandDateRangeIfSparse\": false,\n  \"maxConcurrency\": 4\n}",
+    "options": {
+      "timeout": 180000
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="clay-column">
+<pre><code># Clay Table Setup:
+# 1. Source Table: Triggered daily via Apify Webhook or n8n pushing Form D rows.
+# 2. Column A: Use Clay's "Find Domain from Company Name" using {{companyName}} + {{city}}, {{stateOrCountry}}.
+# 3. Column B: Add "HTTP API" Enrichment Column -> POST to Domain Contact &amp; Tech Enricher:
+
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}&amp;format=json
+Headers:  Content-Type: application/json
+
+Body (JSON):
+{
+  "domains": ["{{Normalized Domain}}"],
+  "crawlContactPages": true,
+  "maxConcurrency": 1
+}
+
+# Field Mapping from JSON Response [0]:
+# - Company Emails  -&gt; {{HTTP API.[0].emails}}
+# - LinkedIn URL    -&gt; {{HTTP API.[0].socialLinks.linkedin}}
+# - Tech Stack      -&gt; {{HTTP API.[0].techStack}}
+# - Page Title      -&gt; {{HTTP API.[0].pageTitle}}</code></pre>
+          </div>
+        </div>
+
+        <!-- 4. Real Output Schema & Verified Sample Record -->
+        <h2>4. Real Output Schema &amp; Verified Sample Record</h2>
+        <p>
+          Below is an unedited, production record captured directly from <code>murmuring_booth/sec-form-d-startup-leads</code> (verified SEC EDGAR XML parsing). Notice how executive titles are resolved cleanly into structured objects alongside exact offering amounts, remaining capital, and audit-grade SEC URLs.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono text-emerald">verified_sample_output.json &bull; Real SEC EDGAR Filing (CIK 0002165715)</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy JSON</button>
+          </div>
+<pre><code>{
+  "cik": "0002165715",
+  "accessionNumber": "0002165715-26-000001",
+  "filingDate": "2026-12-16",
+  "formType": "D",
+  "companyName": "Acclaim Software, Inc.",
+  "entityType": "Corporation",
+  "jurisdictionOfInc": "DELAWARE",
+  "industryGroupType": "Other Technology",
+  "revenueRange": "Decline to Disclose",
+  "totalOfferingAmount": 7834992,
+  "totalAmountSold": 7384985,
+  "totalRemaining": 450007,
+  "minimumInvestmentAccepted": 0,
+  "streetAddress": "11801 DOMAIN BLVD., 3RD FLOOR",
+  "city": "AUSTIN",
+  "stateOrCountry": "TX",
+  "zipCode": "78758",
+  "issuerPhoneNumber": "6622225246",
+  "executiveOfficers": [
+    {
+      "firstName": "Jared",
+      "lastName": "King",
+      "title": "Chief Executive Officer",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "firstName": "Matthew",
+      "lastName": "Teumer",
+      "title": "Executive Officer, Director",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "firstName": "Nnamdi",
+      "lastName": "Okike",
+      "title": "Director",
+      "city": "New York",
+      "state": "NY"
+    }
+  ],
+  "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/primary_doc.xml",
+  "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/xslFormDX01/primary_doc.xml",
+  "scrapedAt": "2026-12-17T09:01:43.273794+00:00"
+}</code></pre>
+        </div>
+
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>RevOps / Outbound Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-mono">cik</td>
+                <td><code>string</code></td>
+                <td>Permanent 10-digit SEC entity ID. Use as your primary deduplication key in HubSpot, Salesforce, or Clay.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">totalAmountSold</td>
+                <td><code>integer</code></td>
+                <td>Verified USD capital already wired. Route <code>$1M–$5M</code> to Seed AE pod and <code>$5M+</code> to Series A/B pod.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">totalRemaining</td>
+                <td><code>integer</code></td>
+                <td>Unsold portion of the offering. High <code>totalRemaining</code> indicates an actively closing round.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">executiveOfficers[]</td>
+                <td><code>array&lt;object&gt;</code></td>
+                <td>Legal first/last name, title, and city/state for CEOs, CFOs, and Board Directors—ideal for Clay person enrichment.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">issuerPhoneNumber</td>
+                <td><code>string</code></td>
+                <td>Direct corporate or founder phone filed with the SEC for multi-channel cold calling.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">formType</td>
+                <td><code>"D" | "D/A"</code></td>
+                <td>Distinguish brand-new rounds (<code>D</code>) from follow-on closings or bridge extensions (<code>D/A</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. Unit Economics -->
+        <h2>5. Unit Economics: Pay-Per-Event vs. Traditional Venture Databases</h2>
+        <p>
+          Compare the all-in cost of sourcing and enriching <strong>1,000 newly funded US startups</strong> per month using Murmuring Booth's Pay-Per-Event Apify Actors against legacy SaaS data subscriptions:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Stack</th>
+                <th>Pricing Model</th>
+                <th>Cost per 1,000 Enriched Funded Startups</th>
+                <th>Signal Freshness</th>
+                <th>Stealth Rounds Captured</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Murmuring Booth Stack</strong><br><span class="text-muted">Form D ($2.50/1k) + Domain Tech ($1.50/1k)</span></td>
+                <td><span class="badge badge-green">Pay-Per-Event</span></td>
+                <td class="cell-mono text-emerald"><strong>$4.00</strong></td>
+                <td>&lt; 24 hours (EDGAR real-time)</td>
+                <td>Yes (100% of Reg D filings)</td>
+              </tr>
+              <tr>
+                <td><strong>Crunchbase Pro + API</strong></td>
+                <td>Annual Seat + Enterprise API</td>
+                <td class="cell-mono">$49 – $1,250+ / mo fixed</td>
+                <td>7 – 45 days lag</td>
+                <td>Partial (PR-biased)</td>
+              </tr>
+              <tr>
+                <td><strong>PitchBook</strong></td>
+                <td>Annual Enterprise Contract</td>
+                <td class="cell-mono">$1,800+ / mo fixed</td>
+                <td>5 – 30 days lag</td>
+                <td>High, but no low-cost API</td>
+              </tr>
+              <tr>
+                <td><strong>Apollo.io / ZoomInfo</strong></td>
+                <td>Seat + Export Credits</td>
+                <td class="cell-mono">$99 – $1,500+ / mo</td>
+                <td>14 – 60 days lag</td>
+                <td>Low (misses unannounced)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-2">
+          Want to model your agency retainer margins or compare against your current seat spend? Open the <a href="../roi-calculator.html">interactive B2B Lead Cost &amp; ROI Calculator</a>.
+        </p>
+
+        <!-- 6. Outbound Copy & Execution Strategy -->
+        <h2>6. High-Converting Outbound Copy Without Sounding Creepy</h2>
+        <p>
+          One subtle mistake teams make with Form D data is opening an email with <em>"I saw your SEC Form D filing #0002165715 for $7,384,985 yesterday!"</em>—especially when the founder has not announced the round publicly yet. Instead, use the Form D filing as an <strong>internal timing and qualification signal</strong>, and anchor the visible personalization on the live website tech stack returned by <code>domain-contact-tech-leads</code>:
+        </p>
+        <ul>
+          <li><strong>Rule 1 — Never cite exact Form D dollar amounts on unannounced rounds:</strong> Reference momentum subtly (<em>"Looks like the Austin team is scaling up this quarter..."</em>) rather than quoting their legal filing verbatim.</li>
+          <li><strong>Rule 2 — Anchor on live technical gaps:</strong> Because Stage 3 gives you <code>techStack</code> (e.g., <code>Next.js</code>, <code>Vercel</code>, <code>Stripe</code>, <code>HubSpot</code>), tailor your pitch to what is visibly missing from their stack today.</li>
+          <li><strong>Rule 3 — Multi-thread CEO + Operational Leader:</strong> Form D filings list both the CEO and operational executives (CFO, COO, VP). Run a 2-track sequence: strategic ROI to the CEO, tactical implementation to the functional lead.</li>
+        </ul>
+
+        <!-- 7. FAQ Section -->
+        <h2>7. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why do SEC Form D filings appear before Crunchbase, PitchBook, or TechCrunch?</summary>
+            <p>Under SEC Regulation D, any US company raising private capital must file Form D with EDGAR within 15 calendar days of the first sale of securities. Founders frequently file Form D weeks or months before issuing a press release—and many profitable or stealth B2B startups never announce on Crunchbase at all.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I filter out VC funds, real estate syndications, and hedge funds from Form D filings?</summary>
+            <p>Filter on <code>industryGroupType</code> and <code>entityType</code> in the normalized JSON output. Exclude records where <code>industryGroupType</code> equals <code>Pooled Investment Fund</code>, <code>Real Estate</code>, or <code>Banking and Financial Services</code> (unless targeting fintech), and prioritize <code>Other Technology</code>, <code>Biotechnology</code>, <code>Health Care</code>, and <code>Commercial</code> operating corporations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does SEC Form D include company website domains or work email addresses?</summary>
+            <p>Official Form D XML filings contain legal <code>companyName</code>, HQ address, direct <code>issuerPhoneNumber</code>, and <code>executiveOfficers</code> names and titles, but not domains or email addresses. That is why this playbook chains <code>murmuring_booth/sec-form-d-startup-leads</code> with domain resolution and <code>murmuring_booth/domain-contact-tech-leads</code> to retrieve verified emails, social links, and 35+ tech-stack signals.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the exact cost per 1,000 enriched newly funded startup leads?</summary>
+            <p>Extracting 1,000 Form D filings via <code>murmuring_booth/sec-form-d-startup-leads</code> costs <strong>$2.50</strong> ($0.0025/record). Enriching all 1,000 resolved domains with <code>murmuring_booth/domain-contact-tech-leads</code> costs <strong>$1.50</strong> ($0.0015/record). Combined extraction and domain enrichment totals <strong>$4.00 per 1,000 funded startups</strong> with zero annual seat commitments.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How should I handle Form D/A amendments without spamming the same founder twice?</summary>
+            <p>Deduplicate on the 10-digit SEC <code>cik</code> (Central Index Key) in your CRM or Clay table rather than <code>companyName</code>, which can change casing between filings. Track previous <code>totalAmountSold</code> per <code>cik</code> so you only re-trigger outreach when a <code>D/A</code> amendment shows a material follow-on closing (for example, an additional $1M+ sold).</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Launch Your 24-Hour SEC Form D Pipeline Today</h2>
+          <p>Inspect 15 live verified Form D records, download sample CSV, or trigger your first Pay-Per-Event run on Apify Store for $2.50 / 1,000 filings.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/sec-form-d-startup-leads.html">Actor Docs &amp; Live Sample</a>
+          <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Domain Enricher Docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Playbook Actors</h4>
+        <ul>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Startup Leads</a></li>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Enricher</a></li>
+          <li><a href="../tools/domain-whois-dns-security.html">Domain WHOIS &amp; DMARC Audit</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+    var copyTabBtn = container.querySelector('.copy-tab-btn');
+    if (copyTabBtn) {
+      copyTabBtn.addEventListener('click', function () {
+        var activeCode = container.querySelector('.tab-panel.active code');
+        if (!activeCode) return;
+        navigator.clipboard.writeText(activeCode.textContent).then(function () {
+          var orig = copyTabBtn.textContent;
+          copyTabBtn.textContent = 'Copied!';
+          setTimeout(function () { copyTabBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.code-block-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

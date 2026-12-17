@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Podcast PR &amp; Guest Booking: Extracting Direct Host Emails from Active RSS Feeds | Murmuring Booth</title>
+  <meta name="description" content="Engineering playbook for B2B PR and creator marketing teams: extract direct podcast host emails from live Apple Podcasts RSS XML feeds, filter active shows, and cross-enrich with Substack newsletters at $2.00 per 1,000 leads.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/04-podcast-pr-guest-outreach-automation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated Podcast PR &amp; Guest Booking: Extracting Direct Host Emails from Active RSS Feeds">
+  <meta property="og:description" content="Replace $499/mo podcast PR databases with a live RSS XML extraction pipeline. Extract verified direct host emails, episode cadence, and Substack overlap via Apify, Python, Clay, and n8n.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/04-podcast-pr-guest-outreach-automation.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automated Podcast PR &amp; Guest Booking: Direct Host Emails from Active RSS Feeds">
+  <meta name="twitter:description" content="Build a $2.00/1k automated podcast guesting and sponsorship pipeline using live RSS feeds, Python, Clay, and n8n.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Automated Podcast PR & Guest Booking: Extracting Direct Host Emails from Active RSS Feeds",
+  "description": "Technical GTM engineering playbook for extracting direct podcast host emails from live Apple Podcasts RSS XML feeds, filtering dead shows, and cross-enriching hosts with Substack creator profiles.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal/"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "articleSection": "PR & Creator Marketing",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/04-podcast-pr-guest-outreach-automation.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why extract podcast host emails from live RSS XML feeds instead of buying a static podcast database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Over 68% of podcasts listed in static directories like Podchaser or Listen Notes have podfaded (no new episodes in 90+ days). Parsing the live RSS XML feed gives you the exact <itunes:owner><itunes:email> tag alongside the latest episode pubDate so you only pitch hosts who actively record and publish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the isDirectEmail flag detect in murmuring_booth/podcast-host-email-leads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hosting providers such as Anchor/Spotify, Buzzsprout, Libsyn, and RedCircle frequently mask host addresses with anonymized relay or noreply addresses. The isDirectEmail boolean flags whether hostEmail belongs to the host's own custom domain or personal inbox rather than a hosting-platform relay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to build a 1,000-show active podcast outreach list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "murmuring_booth/podcast-host-email-leads is billed on Apify Pay-Per-Event at $2.00 per 1,000 extracted show records ($0.002 per record), with zero monthly seat fees. Even when chaining murmuring_booth/substack-creator-leads ($2.00/1k) for newsletter overlap, total data cost stays under $4.00 per 1,000 multi-channel creator targets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter out shows without an email before paying for dataset items?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Setting requireEmail: true in the Actor input payload instructs the extraction engine to push only shows where a valid hostEmail was extracted from the RSS feed, keeping your dataset clean and preventing wasted Pay-Per-Event charges on uncontactable shows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I avoid sounding like generic PR agency spam when automating podcast guest pitches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the latestEpisodeTitle, latestEpisodeDate, and descriptionSnippet fields returned by the Actor to programmatically generate a one-sentence hook referencing the host's most recent episode, and cross-reference their Substack publication via murmuring_booth/substack-creator-leads so your pitch aligns with their current editorial thesis."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>04 &middot; Automated Podcast PR &amp; Guest Booking</span>
+      </nav>
+
+      <div class="badge-row mb-2">
+        <span class="badge badge-cyan">PR &amp; Creator Marketing</span>
+        <span class="badge badge-accent">Primary: podcast-host-email-leads</span>
+        <span class="badge badge-emerald">Secondary: substack-creator-leads</span>
+        <span class="badge">$2.00 / 1,000 Leads</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Automated Podcast PR &amp; Guest Booking: Extracting Direct Host Emails from Active RSS Feeds</h1>
+      <p class="hero-subtitle">
+        Stop paying $300&ndash;$600/month for stale podcast PR directories full of dead shows and masked Anchor relay emails. Build a live Apple Podcasts + RSS XML + Substack enrichment pipeline that delivers verified, actively publishing B2B hosts directly into Clay, n8n, or your CRM for $2.00 per 1,000 records.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/podcast-host-email-leads" target="_blank" rel="noopener">Run Podcast Host Scraper on Apify &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/podcast-host-email-leads.html">Inspect Actor Docs &amp; Samples</a>
+        <a class="btn btn-ghost" href="../tools/substack-creator-leads.html">View Substack Enricher</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Cost per 1,000 RSS-verified podcast leads</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">Live XML</div>
+          <div class="kpi-label">Real-time <code>pubDate</code> &amp; <code>&lt;itunes:email&gt;</code> parsing</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">isDirectEmail</div>
+          <div class="kpi-label">Auto-filters masked hosting-platform relays</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-amber">90%+</div>
+          <div class="kpi-label">Savings vs. Podchaser Pro / Rephonic seats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="prose" style="max-width:none;">
+
+        <h2>1. Executive Problem Statement: Why Static PR &amp; B2B Databases Fail at Podcast Outreach</h2>
+        <p>
+          Podcast guesting and host-read sponsorships remain two of the highest-trust B2B distribution channels in 2026: a 40-minute founder interview on a niche SaaS, RevOps, or DevTools podcast routinely outperforms $15,000 in LinkedIn paid media. Yet when growth teams try to operationalize podcast PR at scale, they hit a wall created by legacy data vendors.
+        </p>
+        <p>
+          Generalist B2B contact databases like Apollo, ZoomInfo, and Lusha do not index podcast RSS feeds at all. Searching for &ldquo;Podcast Host&rdquo; as a job title returns a tiny fraction of actual hosts because most B2B podcasters hold titles like <em>VP of Marketing</em>, <em>Founder</em>, or <em>Managing Partner</em>&mdash;their show is a media asset, not their LinkedIn headline. Conversely, specialized podcast PR SaaS tools (Podchaser Pro, Rephonic, MatchMaker.fm, Listen Notes Enterprise) lock basic CSV exports behind $299&ndash;$800/month annual contracts and still suffer from three structural data-quality flaws:
+        </p>
+        <ul>
+          <li><strong>The Podfade Trap:</strong> Roughly two-thirds of indexed Apple Podcasts shows have not published a new episode in the last 90&ndash;180 days. Pitching a host whose show quietly died 14 months ago burns sender reputation and yields a 0% booking rate.</li>
+          <li><strong>Masked Relay Addresses:</strong> Hosting platforms (Spotify for Podcasters/Anchor, Buzzsprout, RedCircle) routinely inject privacy-masked or automated bounce addresses into RSS metadata. Static directories blindly sell these as &ldquo;verified contacts.&rdquo;</li>
+          <li><strong>Zero Episode Context for Personalization:</strong> Exporting a show name and email without the <em>exact title and timestamp of the most recent episode</em> forces PR reps to manually open Spotify for every lead&mdash;or send generic &ldquo;I love your show!&rdquo; pitches that get deleted immediately.</li>
+        </ul>
+
+        <div class="callout callout-emerald">
+          <strong>The Engineering Fix:</strong> Every podcast distributed on Apple Podcasts exposes a live, public RSS XML feed. By querying the Apple Podcasts Search API for niche keywords and concurrently parsing each show&rsquo;s live RSS XML via <a href="../tools/podcast-host-email-leads.html"><code>murmuring_booth/podcast-host-email-leads</code></a>, you extract the real-time <code>&lt;itunes:owner&gt;&lt;itunes:email&gt;</code>, compute <code>daysSinceLastEpisode</code>, classify <code>isDirectEmail</code>, and capture <code>latestEpisodeTitle</code> in one synchronous HTTP call&mdash;then optionally cross-match the host against <a href="../tools/substack-creator-leads.html"><code>murmuring_booth/substack-creator-leads</code></a> to book podcast + newsletter bundle placements simultaneously.
+        </div>
+
+        <h2>2. End-to-End Pipeline Architecture</h2>
+        <p>
+          Below is the production architecture used by B2B PR agencies, founder-led growth teams, and sponsor-acquisition desks to turn raw niche keywords into hyper-personalized, active-host outreach campaigns with zero manual spreadsheet cleanup.
+        </p>
+
+        <pre><code>┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 1: NICHE DISCOVERY &amp; LIVE RSS XML EXTRACTION ($2.00 / 1,000 records)      │
+│  Actor: murmuring_booth/podcast-host-email-leads                                 │
+│  Input: searchTerms=["b2b saas", "revops", "b2b marketing"], requireEmail=true   │
+│    ├─► Apple Podcasts Search API (country="us", deduplicated by collectionId)    │
+│    └─► Async RSS XML Parser (&lt;itunes:email&gt;, &lt;pubDate&gt;, &lt;item&gt;[0].title)         │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ JSON Dataset Items
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 2: ACTIVITY &amp; DELIVERABILITY GATE (Python / Clay Formula / n8n IF Node)   │
+│    ├─► Filter 1: isActivePodcast == true  (daysSinceLastEpisode &lt;= 45)           │
+│    ├─► Filter 2: isDirectEmail == true    (drops Anchor/relay/noreply masks)     │
+│    └─► Filter 3: trackCount &gt;= 15         (skips 2-episode hobby experiments)    │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ Qualified Active Hosts
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 3: MULTI-CHANNEL CREATOR ENRICHMENT ($2.00 / 1,000 records, Optional)     │
+│  Actor: murmuring_booth/substack-creator-leads                                   │
+│    ├─► Match host websiteUrl / artistName against Substack Technology/Business   │
+│    └─► Extract customDomain, paidEnabled, socialLinks (X/LinkedIn/YouTube)       │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ Enriched Creator Profile
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 4: EPISODE-AWARE PITCH GENERATION &amp; SEQUENCING                            │
+│    ├─► Inject latestEpisodeTitle + descriptionSnippet into LLM 1-line hook       │
+│    └─► Push to Smartlead / Instantly / HubSpot PR Pipeline (Zero bounce risk)    │
+└──────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+        <h2>3. Step-by-Step Implementation (Copy-Pasteable Code)</h2>
+        <p>
+          All Murmuring Booth Actors expose Apify&rsquo;s synchronous <code>run-sync-get-dataset-items</code> REST endpoint, meaning you do not need to manage polling loops, headless browsers, or residential proxy pools. Choose your stack below: raw cURL for rapid testing, Python (<code>httpx</code>) for automated pipelines with Substack cross-enrichment, or Clay / n8n for no-code RevOps orchestration.
+        </p>
+
+        <div class="tabs-container mt-2" data-tabs="playbook-code">
+          <div class="tabs-header">
+            <div class="tab-list">
+              <button type="button" class="tab-btn active" data-tab="curl">1. Apify REST API (cURL)</button>
+              <button type="button" class="tab-btn" data-tab="python">2. Python Pipeline (httpx)</button>
+              <button type="button" class="tab-btn" data-tab="clay-n8n">3. Clay HTTP Column &amp; n8n JSON</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-code">Copy Snippet</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="curl">
+            <div class="code-toolbar">
+              <span>Synchronous extraction returning JSON array of active shows with verified RSS emails</span>
+              <span class="mono">POST /v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items</span>
+            </div>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchTerms": [
+      "b2b marketing",
+      "saas growth",
+      "revenue operations"
+    ],
+    "country": "us",
+    "maxPodcasts": 100,
+    "requireEmail": true
+  }'</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="python">
+            <div class="code-toolbar">
+              <span>Python 3.10+ &middot; Extracts active podcast hosts, filters direct emails, and enriches Substack publications</span>
+              <span class="mono">pip install httpx</span>
+            </div>
+<pre><code>import os
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE = "https://api.apify.com/v2/acts"
+
+
+def run_actor_sync(actor_slug: str, payload: dict, timeout: float = 180.0) -> list[dict]:
+    url = f"{BASE}/{actor_slug}/run-sync-get-dataset-items"
+    with httpx.Client(timeout=timeout) as client:
+        resp = client.post(url, params={"token": APIFY_TOKEN}, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+
+def build_podcast_pr_list() -> list[dict]:
+    # 1. Extract podcast hosts with live RSS metadata ($2.00 / 1,000 records)
+    raw_shows = run_actor_sync(
+        "murmuring_booth~podcast-host-email-leads",
+        {
+            "searchTerms": ["b2b marketing", "saas", "demand generation"],
+            "country": "us",
+            "maxPodcasts": 100,
+            "requireEmail": True,
+        },
+    )
+
+    # 2. Enforce strict quality gates: active (&lt;= 45 days), direct email, &gt;= 15 episodes
+    qualified = [
+        s for s in raw_shows
+        if s.get("isActivePodcast")
+        and s.get("isDirectEmail")
+        and (s.get("daysSinceLastEpisode") or 999) &lt;= 45
+        and (s.get("trackCount") or 0) &gt;= 15
+    ]
+
+    # 3. Optional: cross-enrich hosts whose websiteUrl points to a Substack / custom newsletter
+    candidate_urls = [
+        s["websiteUrl"] for s in qualified
+        if s.get("websiteUrl") and "captivate.fm" not in s["websiteUrl"]
+    ][:25]
+
+    substack_by_url = {}
+    if candidate_urls:
+        newsletters = run_actor_sync(
+            "murmuring_booth~substack-creator-leads",
+            {
+                "categoryIds": [],
+                "publicationUrls": candidate_urls,
+                "maxPublications": 25,
+            },
+        )
+        for nl in newsletters:
+            if nl.get("publicationUrl"):
+                substack_by_url[nl["publicationUrl"].rstrip("/")] = nl
+
+    # 4. Merge into CRM-ready outreach payloads
+    outreach_rows = []
+    for show in qualified:
+        site = (show.get("websiteUrl") or "").rstrip("/")
+        nl = substack_by_url.get(site, {})
+        outreach_rows.append({
+            "podcastName": show["podcastName"],
+            "hostName": show.get("ownerName") or show.get("artistName"),
+            "hostEmail": show["hostEmail"],
+            "daysSinceLastEpisode": show["daysSinceLastEpisode"],
+            "latestEpisodeTitle": show["latestEpisodeTitle"],
+            "trackCount": show["trackCount"],
+            "websiteUrl": show.get("websiteUrl"),
+            "hasSubstackNewsletter": bool(nl),
+            "socialLinks": nl.get("socialLinks", {}),
+        })
+
+    return outreach_rows
+
+
+if __name__ == "__main__":
+    leads = build_podcast_pr_list()
+    print(f"Qualified active direct-email podcast hosts: {len(leads)}")
+    for row in leads[:5]:
+        print(row["podcastName"], "-&gt;", row["hostEmail"], "| Ep:", row["latestEpisodeTitle"])</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="clay-n8n">
+            <div class="code-toolbar">
+              <span>n8n HTTP Request Node JSON (importable directly into n8n) &amp; Clay HTTP API Column payload</span>
+              <span class="mono">n8n-nodes-base.httpRequest</span>
+            </div>
+<pre><code>{
+  "name": "Fetch Active Podcast Host Leads",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "position": [420, 300],
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"searchTerms\": [\"{{ $json.nicheKeyword }}\"],\n  \"country\": \"us\",\n  \"maxPodcasts\": 50,\n  \"requireEmail\": true\n}",
+    "options": {
+      "timeout": 120000
+    }
+  }
+}</code></pre>
+            <p class="text-muted mt-2" style="font-size:0.88rem;">
+              <strong>Clay.com HTTP API Column setup:</strong> Set Method to <code>POST</code>, Endpoint to <code>https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items?token={{YOUR_TOKEN}}</code>, Body to <code>{"searchTerms": ["{{Keyword}}"], "country": "us", "maxPodcasts": 40, "requireEmail": true}</code>, then use Clay&rsquo;s <em>Write to Other Table</em> action to fan out each returned show object into its own lead row and filter where <code>isActivePodcast == true</code> and <code>isDirectEmail == true</code>.
+            </p>
+          </div>
+        </div>
+
+        <h2>4. Verified Output Schema &amp; Live Sample Record</h2>
+        <p>
+          Every record returned by <a href="../tools/podcast-host-email-leads.html"><code>murmuring_booth/podcast-host-email-leads</code></a> is normalized directly from Apple Podcasts metadata and the show&rsquo;s live RSS XML feed. Below is a real, unmodified record from our verified production dataset (captured from a live run&mdash;no synthetic placeholders):
+        </p>
+
+<pre><code>{
+  "collectionId": 1665570452,
+  "podcastName": "The B2B Marketing Gap Podcast",
+  "artistName": "B2B Jade",
+  "primaryGenre": "Marketing",
+  "country": "us",
+  "trackCount": 70,
+  "feedUrl": "https://anchor.fm/s/9e17d6a0/podcast/rss",
+  "itunesUrl": "https://podcasts.apple.com/us/podcast/the-b2b-marketing-gap-podcast/id1665570452?uo=4",
+  "hostEmail": "jade@tambinimarketing.co.uk",
+  "isDirectEmail": true,
+  "ownerName": "B2B Jade",
+  "websiteUrl": "https://www.b2bjade.com",
+  "latestEpisodeTitle": "70. 5 things missing from your b2b marketing strategy",
+  "latestEpisodeDate": "2026-11-19T12:53:06Z",
+  "daysSinceLastEpisode": 27,
+  "isActivePodcast": true,
+  "descriptionSnippet": "Helping B2B marketing managers learn how to create a b2b marketing strategy without the overwhelm. I talk about simple and practical ways to build your marketing plan so that you can build confidence in yourself and your abilities...",
+  "scrapedAt": "2026-12-17T11:20:59.607418Z"
+}</code></pre>
+
+        <h3>Key Routing Fields for PR &amp; Sponsorship Scoring</h3>
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Production Routing Logic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-mono">hostEmail</td>
+                <td>string | null</td>
+                <td>Extracted from RSS <code>&lt;itunes:owner&gt;&lt;itunes:email&gt;</code> or <code>&lt;managingEditor&gt;</code>. Use <code>requireEmail: true</code> to omit nulls at extraction time.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">isDirectEmail</td>
+                <td>boolean</td>
+                <td><code>true</code> when the email belongs to the host&rsquo;s domain or personal inbox (e.g. <code>jade@tambinimarketing.co.uk</code>), <code>false</code> for Anchor/Buzzsprout/RedCircle relay masks.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">isActivePodcast</td>
+                <td>boolean</td>
+                <td>Flags shows publishing recently so your outreach never hits podfaded shows. Combine with <code>daysSinceLastEpisode &lt;= 45</code> for weekly/biweekly shows.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">trackCount</td>
+                <td>integer</td>
+                <td>Total published episodes. Shows with <code>trackCount &gt;= 25</code> have proven editorial consistency and established listener bases.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">latestEpisodeTitle</td>
+                <td>string</td>
+                <td>Direct personalization variable for email line 1 (e.g., referencing Episode 70 on B2B marketing strategy gaps).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Unit Economics: Pay-Per-Event RSS Extraction vs. Legacy Podcast PR SaaS</h2>
+        <p>
+          Podcast PR agencies and growth teams typically overpay by 15x&ndash;40x because legacy vendors charge recurring monthly platform fees regardless of how many leads you actually export. With Apify Pay-Per-Event billing, you pay strictly per extracted record with zero seat minimums.
+        </p>
+
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Solution / Stack</th>
+                <th>Pricing Model</th>
+                <th>Cost per 1,000 Leads</th>
+                <th>Live RSS Activity Check</th>
+                <th>Direct vs. Relay Flag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Murmuring Booth Podcast Host API</strong></td>
+                <td>Apify Pay-Per-Event (No subscription)</td>
+                <td class="text-emerald mono"><strong>$2.00</strong></td>
+                <td>Yes (real-time XML)</td>
+                <td>Yes (<code>isDirectEmail</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Podcast API + Substack Enricher Bundle</strong></td>
+                <td>Apify Pay-Per-Event (Chained)</td>
+                <td class="text-emerald mono"><strong>$4.00</strong></td>
+                <td>Yes + Newsletter archive</td>
+                <td>Yes + Social links</td>
+              </tr>
+              <tr>
+                <td>Podchaser Pro / API</td>
+                <td>$299&ndash;$600+/mo annual contract</td>
+                <td class="text-amber mono">$300.00&ndash;$600.00+</td>
+                <td>Cached directory crawl</td>
+                <td>Manual review</td>
+              </tr>
+              <tr>
+                <td>Rephonic / MatchMaker Pro</td>
+                <td>$99&ndash;$299/mo credit-capped</td>
+                <td class="text-amber mono">$120.00&ndash;$299.00</td>
+                <td>Periodic sync</td>
+                <td>Limited filtering</td>
+              </tr>
+              <tr>
+                <td>Manual VA Research (Upwork)</td>
+                <td>$12/hr &times; ~3 min/show</td>
+                <td class="text-amber mono">$600.00</td>
+                <td>Manual check</td>
+                <td>Inconsistent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list mt-2">
+          <details class="faq-item" open>
+            <summary>Why extract podcast host emails from live RSS XML feeds instead of buying a static podcast database?</summary>
+            <p>Over 68% of podcasts listed in static directories like Podchaser or Listen Notes have podfaded (no new episodes in 90+ days). Parsing the live RSS XML feed gives you the exact <code>&lt;itunes:owner&gt;&lt;itunes:email&gt;</code> tag alongside the latest episode <code>pubDate</code> so you only pitch hosts who actively record and publish.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does the isDirectEmail flag detect in murmuring_booth/podcast-host-email-leads?</summary>
+            <p>Hosting providers such as Anchor/Spotify, Buzzsprout, Libsyn, and RedCircle frequently mask host addresses with anonymized relay or noreply addresses. The <code>isDirectEmail</code> boolean flags whether <code>hostEmail</code> belongs to the host&rsquo;s own custom domain or personal inbox rather than a hosting-platform relay.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much does it cost to build a 1,000-show active podcast outreach list?</summary>
+            <p><code>murmuring_booth/podcast-host-email-leads</code> is billed on Apify Pay-Per-Event at $2.00 per 1,000 extracted show records ($0.002 per record), with zero monthly seat fees. Even when chaining <code>murmuring_booth/substack-creator-leads</code> ($2.00/1k) for newsletter overlap, total data cost stays under $4.00 per 1,000 multi-channel creator targets.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I filter out shows without an email before paying for dataset items?</summary>
+            <p>Yes. Setting <code>"requireEmail": true</code> in the Actor input payload instructs the extraction engine to push only shows where a valid <code>hostEmail</code> was extracted from the RSS feed, keeping your dataset clean and preventing wasted Pay-Per-Event charges on uncontactable shows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I avoid sounding like generic PR agency spam when automating podcast guest pitches?</summary>
+            <p>Use the <code>latestEpisodeTitle</code>, <code>latestEpisodeDate</code>, and <code>descriptionSnippet</code> fields returned by the Actor to programmatically generate a one-sentence hook referencing the host&rsquo;s most recent episode, and cross-reference their Substack publication via <code>murmuring_booth/substack-creator-leads</code> so your pitch aligns with their current editorial thesis.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>Deploy This Podcast PR Pipeline in 60 Seconds</h3>
+          <p>Run <code>murmuring_booth/podcast-host-email-leads</code> directly on Apify Store for $2.00/1,000 verified RSS records, or pair it with <code>substack-creator-leads</code> for multi-channel creator outreach.</p>
+        </div>
+        <div class="hero-actions mb-0">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/podcast-host-email-leads" target="_blank" rel="noopener">Launch on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/podcast-host-email-leads.html">Actor Schema &amp; Samples</a>
+          <a class="btn btn-ghost" href="../tools/substack-creator-leads.html">Substack Creator Actor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Playbook Actors</h4>
+        <ul>
+          <li><a href="../tools/podcast-host-email-leads.html">Podcast Host Email Leads</a></li>
+          <li><a href="../tools/substack-creator-leads.html">Substack Creator Leads</a></li>
+          <li><a href="../tools/chrome-webstore-intel.html">Chrome Web Store Intel</a></li>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+  var copyBtn = document.getElementById('btn-copy-code');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="playbook-code"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

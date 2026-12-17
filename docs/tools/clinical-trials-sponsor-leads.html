@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads — $2.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator. Transparent $2.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/clinical-trials-sponsor-leads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads — $2.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator. Transparent $2.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/clinical-trials-sponsor-leads.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads — $2.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator. Transparent $2.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClinicalTrials.gov Sponsors, PI Contacts & Pipeline Leads",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract structured pharma & biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator (PI) emails/phones, and recruiting site details from the official ClinicalTrials.gov v2 REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/clinical-trials-sponsor-leads.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.50",
+    "priceCurrency": "USD",
+    "description": "$2.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/clinical-trials-sponsor-leads"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does ClinicalTrials.gov Sponsors, PI Contacts & Pipeline Leads cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.50 per 1,000 results ($0.0025 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect ClinicalTrials.gov Sponsors, PI Contacts & Pipeline Leads directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/clinical-trials-sponsor-leads straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>clinical-trials-sponsor-leads</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+        <span class="badge badge-green">$2.50 / 1,000 results ($0.0025 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads</h1>
+      <p class="hero-subtitle">Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator (PI) emails/phones, and recruiting site details from the official ClinicalTrials.gov v2 REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/clinical-trials-sponsor-leads</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Target Commercial Sponsors Instantly (industrySponsorsOnly): Isolate INDUSTRY sponsors (pharma, biotech, and medtech companies) from academic/government (OTHER, NIH, FED) trials for high-intent outbound prospecting.</li><li>Direct Decision-Maker &amp; Clinical Site Contacts: Extracts centralContacts (study directors, clinical trial managers, phone numbers with normalized country codes/extensions, and emails), overallOfficials (Principal Investigators and institutional affiliations), and prioritized topLocations with site-level emails and phone numbers.</li><li>Actionable Pipeline &amp; Trial Velocity Intelligence: Filter by RECRUITING, NOT_YET_RECRUITING, ACTIVE_NOT_RECRUITING, COMPLETED, or other statuses alongside phases, studyType, enrollmentCount, startDate, and completionDate to time CRO, patient-recruitment, central-lab, and regulatory outreach.</li><li>Automated Email Readiness Signal (hasEmailContact): Pre-computed boolean flag indicating whether at least one central or clinical site email address was recovered, making Clay/CRM enrichment routing effortless.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/clinical-trials-sponsor-leads</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>nctId</th><th>briefTitle</th><th>officialTitle</th><th>overallStatus</th><th>studyType</th><th>leadSponsorName</th><th>leadSponsorClass</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="NCT06667700">NCT06667700</td><td class="cell-truncate" title="A Clinical Study of Molnupiravir to Prevent Severe Illness From Coronavirus Disease 2019 (COVID-19) in People Who Are High Risk (MK-4482-023)">A Clinical Study of Molnupiravir to Prevent Severe Illness From Coronavirus Disease 2019 (CO...</td><td class="cell-truncate" title="A Phase 3, Randomized, Placebo-Controlled, Double-Blind Clinical Study to Evaluate the Efficacy and Safety of Molnupiravir (MK-4482) in Non-Hospitalized Adults With COVID-19 at High Risk for Disease Progression">A Phase 3, Randomized, Placebo-Controlled, Double-Blind Clinical Study to Evaluate the Effic...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Merck Sharp &amp; Dohme LLC">Merck Sharp &amp; Dohme LLC</td><td class="cell-truncate" title="INDUSTRY">INDUSTRY</td></tr>
+<tr><td class="cell-truncate" title="NCT07163507">NCT07163507</td><td class="cell-truncate" title="Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples">Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples</td><td class="cell-truncate" title="Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples">Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="University Hospital, Tours">University Hospital, Tours</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT07865793">NCT07865793</td><td class="cell-truncate" title="Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors in the Treatment of Advanced Solid Tumors">Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors...</td><td class="cell-truncate" title="Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors in the Treatment of Advanced Solid Tumors">Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Cancer Institute and Hospital, Chinese Academy of Medical Sciences">Cancer Institute and Hospital, Chinese Academy of Medical Sciences</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT06678516">NCT06678516</td><td class="cell-truncate" title="Intermittent Fasting on the Blood Microbiome">Intermittent Fasting on the Blood Microbiome</td><td class="cell-truncate" title="The Effect of One Month of Intermittent Fasting on the Blood Microbiome in Healthy Volunteers">The Effect of One Month of Intermittent Fasting on the Blood Microbiome in Healthy Volunteers</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Erasmus Medical Center">Erasmus Medical Center</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT06740916">NCT06740916</td><td class="cell-truncate" title="Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk MPN Patients With Aspirin Resistance">Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk MPN Patients With A...</td><td class="cell-truncate" title="Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk Myeloproliferative Neoplasms Patients With Aspirin Resistance">Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk Myeloproliferative ...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Siriraj Hospital">Siriraj Hospital</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT04073706">NCT04073706</td><td class="cell-truncate" title="Sentinel Node Biopsy in Endometrial Cancer">Sentinel Node Biopsy in Endometrial Cancer</td><td class="cell-truncate" title="A Phase III Randomised Clinical Trial Comparing Sentinel Node Biopsy With No Retroperitoneal Node Dissection in Apparent Early-Stage Endometrial Cancer">A Phase III Randomised Clinical Trial Comparing Sentinel Node Biopsy With No Retroperitoneal...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Queensland Centre for Gynaecological Cancer">Queensland Centre for Gynaecological Cancer</td><td class="cell-truncate" title="OTHER_GOV">OTHER_GOV</td></tr>
+<tr><td class="cell-truncate" title="NCT07453706">NCT07453706</td><td class="cell-truncate" title="The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorectal Surgery">The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorecta...</td><td class="cell-truncate" title="The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorectal Surgery: A Prospective Study">The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorecta...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Chinese University of Hong Kong">Chinese University of Hong Kong</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT07596784">NCT07596784</td><td class="cell-truncate" title="Efficacy and Safety of Ravulizumab in Chinese Adults Participants With Generalized Myasthenia Gravis (gMG)">Efficacy and Safety of Ravulizumab in Chinese Adults Participants With Generalized Myastheni...</td><td class="cell-truncate" title="An Open-label, Single-arm, Multi-center, Interventional Study to Evaluate the Efficacy, Safety, Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Ravulizumab in Chinese Adult Patients With Generalized Myasthenia Gravis (gMG)">An Open-label, Single-arm, Multi-center, Interventional Study to Evaluate the Efficacy, Safe...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Alexion Pharmaceuticals, Inc.">Alexion Pharmaceuticals, Inc.</td><td class="cell-truncate" title="INDUSTRY">INDUSTRY</td></tr>
+<tr><td class="cell-truncate" title="NCT07528352">NCT07528352</td><td class="cell-truncate" title="External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory DLBCL">External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory D...</td><td class="cell-truncate" title="REBEL: A Phase 1b Study on the Safety and Feasibility of External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory DLBCL">REBEL: A Phase 1b Study on the Safety and Feasibility of External Beam Radiotherapy Followed...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="University of Utah">University of Utah</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT06574347">NCT06574347</td><td class="cell-truncate" title="Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Advanced or Metastatic NSCLC.">Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Adv...</td><td class="cell-truncate" title="A Phase II Study of Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Advanced or Metastatic Non-small Cell Lung Cancer.">A Phase II Study of Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGF...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Avistone Biotechnology Co., Ltd.">Avistone Biotechnology Co., Ltd.</td><td class="cell-truncate" title="INDUSTRY">INDUSTRY</td></tr>
+<tr><td class="cell-truncate" title="NCT03643549">NCT03643549</td><td class="cell-truncate" title="Bortezomib and Temozolomide in Recurrent Grade-4 Glioma Unmethylated MGMT Promoter (BORTEM-17)">Bortezomib and Temozolomide in Recurrent Grade-4 Glioma Unmethylated MGMT Promoter (BORTEM-17)</td><td class="cell-truncate" title="Bortezomib Sensitization of Recurrent Grade-4 Glioma With Unmethylated MGMT Promoter to Temozolomide Phase 1B/II Study">Bortezomib Sensitization of Recurrent Grade-4 Glioma With Unmethylated MGMT Promoter to Temo...</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Haukeland University Hospital">Haukeland University Hospital</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+<tr><td class="cell-truncate" title="NCT03174938">NCT03174938</td><td class="cell-truncate" title="The Swedish BioFINDER 2 Study">The Swedish BioFINDER 2 Study</td><td class="cell-truncate" title="The Swedish BioFINDER 2 Study">The Swedish BioFINDER 2 Study</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="INTERVENTIONAL">INTERVENTIONAL</td><td class="cell-truncate" title="Skane University Hospital">Skane University Hospital</td><td class="cell-truncate" title="OTHER">OTHER</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;nctId&quot;: &quot;NCT06667700&quot;,
+    &quot;briefTitle&quot;: &quot;A Clinical Study of Molnupiravir to Prevent Severe Illness From Coronavirus Disease 2019 (COVID-19) in People Who Are High Risk (MK-4482-023)&quot;,
+    &quot;officialTitle&quot;: &quot;A Phase 3, Randomized, Placebo-Controlled, Double-Blind Clinical Study to Evaluate the Efficacy and Safety of Molnupiravir (MK-4482) in Non-Hospitalized Adults With COVID-19 at High Risk for Disease Progression&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE3&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Merck Sharp &amp; Dohme LLC&quot;,
+    &quot;leadSponsorClass&quot;: &quot;INDUSTRY&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Coronavirus Disease (COVID-19)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Molnupiravir&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 3082,
+    &quot;startDate&quot;: &quot;2024-12-02&quot;,
+    &quot;completionDate&quot;: &quot;2031-01-26&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Toll Free Number&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;1-888-577-8839&quot;,
+        &quot;email&quot;: &quot;Trialsites@msd.com&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [
+      {
+        &quot;name&quot;: &quot;Medical Director&quot;,
+        &quot;role&quot;: &quot;STUDY_DIRECTOR&quot;,
+        &quot;affiliation&quot;: &quot;Merck Sharp &amp; Dohme LLC&quot;
+      }
+    ],
+    &quot;locationsCount&quot;: 230,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Helios Clinical Research ( Site 3826)&quot;,
+        &quot;city&quot;: &quot;Paradise Valley&quot;,
+        &quot;state&quot;: &quot;Arizona&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;Study Coordinator&quot;,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: &quot;480-659-0448&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;Clinica de Salud del Valle de Salinas ( Site 3825)&quot;,
+        &quot;city&quot;: &quot;Castroville&quot;,
+        &quot;state&quot;: &quot;California&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;Study Coordinator&quot;,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: &quot;805-483-1185&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;Pacific Clinical Studies ( Site 3827)&quot;,
+        &quot;city&quot;: &quot;Los Alamitos&quot;,
+        &quot;state&quot;: &quot;California&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;Study Coordinator&quot;,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: &quot;5625980600x205&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;Valley Clinical Trials, Inc. ( Site 3707)&quot;,
+        &quot;city&quot;: &quot;Northridge&quot;,
+        &quot;state&quot;: &quot;California&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;Study Coordinator&quot;,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: &quot;818-280-4220&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;FOMAT Medical Research ( Site 3720)&quot;,
+        &quot;city&quot;: &quot;Oxnard&quot;,
+        &quot;state&quot;: &quot;California&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;Study Coordinator&quot;,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: &quot;805-483-1185&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06667700&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07163507&quot;,
+    &quot;briefTitle&quot;: &quot;Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples&quot;,
+    &quot;officialTitle&quot;: &quot;Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;University Hospital, Tours&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Lung Cancer (NSCLC)&quot;,
+      &quot;Lung Cancer (Non-Small Cell)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Blood sample&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      },
+      {
+        &quot;name&quot;: &quot;sputum sample&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 50,
+    &quot;startDate&quot;: &quot;2026-06-16&quot;,
+    &quot;completionDate&quot;: &quot;2028-10&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Marion FERREIRA, Dr&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+33 247471640&quot;,
+        &quot;email&quot;: &quot;marion.ferreira@chu-tours.fr&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [
+      {
+        &quot;name&quot;: &quot;Marion FERREIRA, Dr&quot;,
+        &quot;role&quot;: &quot;PRINCIPAL_INVESTIGATOR&quot;,
+        &quot;affiliation&quot;: &quot;University Hospital, Tours&quot;
+      }
+    ],
+    &quot;locationsCount&quot;: 1,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;university hospital, Tours&quot;,
+        &quot;city&quot;: &quot;Tours&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;France&quot;,
+        &quot;contactName&quot;: &quot;Marion FERREIRA, Dr&quot;,
+        &quot;contactEmail&quot;: &quot;marion.ferreira@chu-tours.fr&quot;,
+        &quot;contactPhone&quot;: &quot;+33 247471640&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07163507&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07865793&quot;,
+    &quot;briefTitle&quot;: &quot;Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors in the Treatment of Advanced Solid Tumors&quot;,
+    &quot;officialTitle&quot;: &quot;Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors in the Treatment of Advanced Solid Tumors&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE2&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Cancer Institute and Hospital, Chinese Academy of Medical Sciences&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Advanced Malignant Solid Tumor&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;lattice radiotherapy and PD-1/PD-L1 inhibitors&quot;,
+        &quot;type&quot;: &quot;COMBINATION_PRODUCT&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 52,
+    &quot;startDate&quot;: &quot;2025-06-25&quot;,
+    &quot;completionDate&quot;: &quot;2027-04-01&quot;,
+    &quot;centralContacts&quot;: [],
+    &quot;overallOfficials&quot;: [],
+    &quot;locationsCount&quot;: 1,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Chinese Academy of Medical Sciences Cancer Hospital Shenzhen Hospital&quot;,
+        &quot;city&quot;: &quot;Shenzhen&quot;,
+        &quot;state&quot;: &quot;Guangdong&quot;,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: &quot;Lining Chen&quot;,
+        &quot;contactEmail&quot;: &quot;chenlining2011@163.com&quot;,
+        &quot;contactPhone&quot;: &quot;0755-66618168-60512&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07865793&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06678516&quot;,
+    &quot;briefTitle&quot;: &quot;Intermittent Fasting on the Blood Microbiome&quot;,
+    &quot;officialTitle&quot;: &quot;The Effect of One Month of Intermittent Fasting on the Blood Microbiome in Healthy Volunteers&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Erasmus Medical Center&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Healthy&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Intermittent fasting&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 48,
+    &quot;startDate&quot;: &quot;2025-12-10&quot;,
+    &quot;completionDate&quot;: &quot;2027-11-01&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Maikel P Peppelenbosch, MD, PhD&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+31 07032792&quot;,
+        &quot;email&quot;: &quot;m.peppelenbosch@erasmusmc.nl&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Junhong Su&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: null,
+        &quot;email&quot;: &quot;j.su.1@erasmusmc.nl&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [
+      {
+        &quot;name&quot;: &quot;Maikel P Peppelenbosch, MD, PhD&quot;,
+        &quot;role&quot;: &quot;PRINCIPAL_INVESTIGATOR&quot;,
+        &quot;affiliation&quot;: &quot;Erasmus Medical Center&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Maikel P Peppelenbosch, MD, PhD&quot;,
+        &quot;role&quot;: &quot;STUDY_CHAIR&quot;,
+        &quot;affiliation&quot;: &quot;Erasmus Medical Center&quot;
+      }
+    ],
+    &quot;locationsCount&quot;: 2,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Northwest Minzu University&quot;,
+        &quot;city&quot;: &quot;Lanzhou&quot;,
+        &quot;state&quot;: &quot;Gansu&quot;,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: &quot;Zhongren prof. Ma&quot;,
+        &quot;contactEmail&quot;: &quot;mzr@xbmu.edu.cn&quot;,
+        &quot;contactPhone&quot;: &quot;+86 931-2938311&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;Erasmus Medical Center - Department of Gastroenterology and Hepatology&quot;,
+        &quot;city&quot;: &quot;Rotterdam&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;Netherlands&quot;,
+        &quot;contactName&quot;: &quot;Maikel P prof. Peppelenbosch, MD, PhD&quot;,
+        &quot;contactEmail&quot;: &quot;m.peppelenbosch@erasmusmc.nl&quot;,
+        &quot;contactPhone&quot;: &quot;+310107032792&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06678516&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06740916&quot;,
+    &quot;briefTitle&quot;: &quot;Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk MPN Patients With Aspirin Resistance&quot;,
+    &quot;officialTitle&quot;: &quot;Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk Myeloproliferative Neoplasms Patients With Aspirin Resistance&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE3&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Siriraj Hospital&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Myeloproliferative Neoplasms (MPN)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;81-mg aspirin once daily&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;81-mg aspirin twice daily&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 240,
+    &quot;startDate&quot;: &quot;2024-12-12&quot;,
+    &quot;completionDate&quot;: &quot;2030-12-31&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Yingyong Chinthammitr, MD, RCPT, Thai board of hemato&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+66 + 0814264252&quot;,
+        &quot;email&quot;: &quot;dryingyong@gmail.com&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [],
+    &quot;locationsCount&quot;: 1,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Division of Hematology, Department of Medicine, Faculty of Medicine Siriraj Hospital&quot;,
+        &quot;city&quot;: &quot;Bangkok Noi&quot;,
+        &quot;state&quot;: &quot;Bangkok&quot;,
+        &quot;country&quot;: &quot;Thailand&quot;,
+        &quot;contactName&quot;: &quot;Yingyong Chinthammitr, MD&quot;,
+        &quot;contactEmail&quot;: &quot;dryingyong@gmail.com&quot;,
+        &quot;contactPhone&quot;: &quot;+66 + 0814264252&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06740916&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT04073706&quot;,
+    &quot;briefTitle&quot;: &quot;Sentinel Node Biopsy in Endometrial Cancer&quot;,
+    &quot;officialTitle&quot;: &quot;A Phase III Randomised Clinical Trial Comparing Sentinel Node Biopsy With No Retroperitoneal Node Dissection in Apparent Early-Stage Endometrial Cancer&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE3&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Queensland Centre for Gynaecological Cancer&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER_GOV&quot;,
+    &quot;collaborators&quot;: [
+      {
+        &quot;name&quot;: &quot;The University of Queensland&quot;,
+        &quot;class&quot;: &quot;OTHER&quot;
+      }
+    ],
+    &quot;conditions&quot;: [
+      &quot;Endometrial Cancer Stage I&quot;,
+      &quot;Sentinel Lymph Node&quot;,
+      &quot;Surgery&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;TH BSO with SNB Note: If participants (≤45yo), Grade 1 endometrial adenocarcinoma with myometrial invasion &lt;50%, wish to retain their ovaries a BSO may be omitted&quot;,
+        &quot;type&quot;: &quot;PROCEDURE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;TH BSO without retroperitoneal node dissection Note: If participants (≤45yo), Grade 1 endometrial adenocarcinoma with myometrial invasion &lt;50%, wish to retain their ovaries a BSO may be omitted&quot;,
+        &quot;type&quot;: &quot;PROCEDURE&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 760,
+    &quot;startDate&quot;: &quot;2021-01-18&quot;,
+    &quot;completionDate&quot;: &quot;2031-02&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Grace Ngiam&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+61 7 3346 5590&quot;,
+        &quot;email&quot;: &quot;endo3trial@uq.edu.au&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Sara Baniahmadi&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+61733465073&quot;,
+        &quot;email&quot;: &quot;sara.baniahmadi@health.qld.gov.au&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [
+      {
+        &quot;name&quot;: &quot;Andreas Obermair, Prof&quot;,
+        &quot;role&quot;: &quot;STUDY_CHAIR&quot;,
+        &quot;affiliation&quot;: &quot;Director, Queensland Centre for Gynaecological Cancer Research&quot;
+      }
+    ],
+    &quot;locationsCount&quot;: 23,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Houston Methodist Hospital&quot;,
+        &quot;city&quot;: &quot;Houston&quot;,
+        &quot;state&quot;: &quot;Texas&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;Jaya Kamath&quot;,
+        &quot;contactEmail&quot;: &quot;jskamath@houstonmethodist.org&quot;,
+        &quot;contactPhone&quot;: &quot;713-441-6616&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;The Wesley Hospital&quot;,
+        &quot;city&quot;: &quot;Auchenflower&quot;,
+        &quot;state&quot;: &quot;Queensland&quot;,
+        &quot;country&quot;: &quot;Australia&quot;,
+        &quot;contactName&quot;: &quot;Grace Ngiam&quot;,
+        &quot;contactEmail&quot;: &quot;endo3trial@uq.edu.au&quot;,
+        &quot;contactPhone&quot;: &quot;+61 7 3346 5590&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;Greenslopes Private Hospital&quot;,
+        &quot;city&quot;: &quot;Brisbane&quot;,
+        &quot;state&quot;: &quot;Queensland&quot;,
+        &quot;country&quot;: &quot;Australia&quot;,
+        &quot;contactName&quot;: &quot;Grace Ngiam&quot;,
+        &quot;contactEmail&quot;: &quot;endo3trial@uq.edu.au&quot;,
+        &quot;contactPhone&quot;: &quot;+61733465590&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;Buderim Private Hospital&quot;,
+        &quot;city&quot;: &quot;Buderim&quot;,
+        &quot;state&quot;: &quot;Queensland&quot;,
+        &quot;country&quot;: &quot;Australia&quot;,
+        &quot;contactName&quot;: &quot;Grace Ngiam&quot;,
+        &quot;contactEmail&quot;: &quot;endo3trial@uq.edu.au&quot;,
+        &quot;contactPhone&quot;: &quot;+61 7 3346 5590&quot;
+      },
+      {
+        &quot;facility&quot;: &quot;North West Private Hospital&quot;,
+        &quot;city&quot;: &quot;Everton Park&quot;,
+        &quot;state&quot;: &quot;Queensland&quot;,
+        &quot;country&quot;: &quot;Australia&quot;,
+        &quot;contactName&quot;: &quot;Grace Ngiam&quot;,
+        &quot;contactEmail&quot;: &quot;endo3trial@uq.edu.au&quot;,
+        &quot;contactPhone&quot;: &quot;0733465590&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT04073706&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07453706&quot;,
+    &quot;briefTitle&quot;: &quot;The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorectal Surgery&quot;,
+    &quot;officialTitle&quot;: &quot;The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorectal Surgery: A Prospective Study&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Chinese University of Hong Kong&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Colorectal Adenoma and Carcinoma&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Robotic surgery using the Sentire Surgical System Plus Patient Side Single Arm&quot;,
+        &quot;type&quot;: &quot;PROCEDURE&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 12,
+    &quot;startDate&quot;: &quot;2026-04-16&quot;,
+    &quot;completionDate&quot;: &quot;2028-04&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Simon SM Ng, MD&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+852-35051495&quot;,
+        &quot;email&quot;: &quot;simonng@surgery.cuhk.edu.hk&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Kaori Futaba, MD&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;+852-35051495&quot;,
+        &quot;email&quot;: &quot;kfutaba@surgery.cuhk.edu.hk&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [],
+    &quot;locationsCount&quot;: 1,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Prince of Wales Hospital, The Chinese University of Hong Kong&quot;,
+        &quot;city&quot;: &quot;Hong Kong&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: &quot;Simon SM Ng, MD&quot;,
+        &quot;contactEmail&quot;: &quot;simonng@surgery.cuhk.edu.hk&quot;,
+        &quot;contactPhone&quot;: &quot;+852-35051495&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07453706&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07596784&quot;,
+    &quot;briefTitle&quot;: &quot;Efficacy and Safety of Ravulizumab in Chinese Adults Participants With Generalized Myasthenia Gravis (gMG)&quot;,
+    &quot;officialTitle&quot;: &quot;An Open-label, Single-arm, Multi-center, Interventional Study to Evaluate the Efficacy, Safety, Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Ravulizumab in Chinese Adult Patients With Generalized Myasthenia Gravis (gMG)&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE3&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Alexion Pharmaceuticals, Inc.&quot;,
+    &quot;leadSponsorClass&quot;: &quot;INDUSTRY&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Generalized Myasthenia Gravis&quot;,
+      &quot;gMG&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Ravulizumab&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 20,
+    &quot;startDate&quot;: &quot;2026-07-27&quot;,
+    &quot;completionDate&quot;: &quot;2027-08-24&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Alexion Pharmaceuticals, Inc. (Sponsor)&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;1-855-752-2356&quot;,
+        &quot;email&quot;: &quot;clinicaltrials@alexion.com&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [],
+    &quot;locationsCount&quot;: 10,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Research Site&quot;,
+        &quot;city&quot;: &quot;Beijing&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: null,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: null
+      },
+      {
+        &quot;facility&quot;: &quot;Research Site&quot;,
+        &quot;city&quot;: &quot;Changchun&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: null,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: null
+      },
+      {
+        &quot;facility&quot;: &quot;Research Site&quot;,
+        &quot;city&quot;: &quot;Fuzhou&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: null,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: null
+      },
+      {
+        &quot;facility&quot;: &quot;Research Site&quot;,
+        &quot;city&quot;: &quot;Jinan&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: null,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: null
+      },
+      {
+        &quot;facility&quot;: &quot;Research Site&quot;,
+        &quot;city&quot;: &quot;Shanghai&quot;,
+        &quot;state&quot;: null,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: null,
+        &quot;contactEmail&quot;: null,
+        &quot;contactPhone&quot;: null
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07596784&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07528352&quot;,
+    &quot;briefTitle&quot;: &quot;External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory DLBCL&quot;,
+    &quot;officialTitle&quot;: &quot;REBEL: A Phase 1b Study on the Safety and Feasibility of External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory DLBCL&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE1&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;University of Utah&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Diffuse Large B Cell Lymphoma&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Epcoritamab&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Glofitamab&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;External Beam Radiation Therapy&quot;,
+        &quot;type&quot;: &quot;RADIATION&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 12,
+    &quot;startDate&quot;: &quot;2026-06-01&quot;,
+    &quot;completionDate&quot;: &quot;2031-06&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;David Samuel&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;801-587-4713&quot;,
+        &quot;email&quot;: &quot;david.samuel@hci.utah.edu&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Allison Bock, MD&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;801-585-0255&quot;,
+        &quot;email&quot;: &quot;Allison.Bock@hci.utah.edu&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [],
+    &quot;locationsCount&quot;: 1,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Huntsman Cancer Institute at University of Utah&quot;,
+        &quot;city&quot;: &quot;Salt Lake City&quot;,
+        &quot;state&quot;: &quot;Utah&quot;,
+        &quot;country&quot;: &quot;United States&quot;,
+        &quot;contactName&quot;: &quot;David Samuel&quot;,
+        &quot;contactEmail&quot;: &quot;David.samuel@hci.utah.edu&quot;,
+        &quot;contactPhone&quot;: &quot;801-587-4713&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07528352&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06574347&quot;,
+    &quot;briefTitle&quot;: &quot;Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Advanced or Metastatic NSCLC.&quot;,
+    &quot;officialTitle&quot;: &quot;A Phase II Study of Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Advanced or Metastatic Non-small Cell Lung Cancer.&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE2&quot;
+    ],
+    &quot;leadSponsorName&quot;: &quot;Avistone Biotechnology Co., Ltd.&quot;,
+    &quot;leadSponsorClass&quot;: &quot;INDUSTRY&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;conditions&quot;: [
+      &quot;Non-Small-Cell Lung Cancer&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Vebreltinib&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Osimertinib&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;PLB1004&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;enrollmentCount&quot;: 120,
+    &quot;startDate&quot;: &quot;2024-08-07&quot;,
+    &quot;completionDate&quot;: &quot;2027-07-31&quot;,
+    &quot;centralContacts&quot;: [
+      {
+        &quot;name&quot;: &quot;Liang Lin&quot;,
+        &quot;role&quot;: &quot;CONTACT&quot;,
+        &quot;phone&quot;: &quot;08-10-84148931&quot;,
+        &quot;email&quot;: &quot;linliang@avistonebio.com&quot;
+      }
+    ],
+    &quot;overallOfficials&quot;: [
+      {
+        &quot;name&quot;: &quot;Yi long Wu, MD&quot;,
+        &quot;role&quot;: &quot;PRINCIPAL_INVESTIGATOR&quot;,
+        &quot;affiliation&quot;: &quot;Guangdong Provincial People&#x27;s Hospital&quot;
+      }
+    ],
+    &quot;locationsCount&quot;: 1,
+    &quot;topLocations&quot;: [
+      {
+        &quot;facility&quot;: &quot;Guangdong Provincial People&#x27;s Hospital&quot;,
+        &quot;city&quot;: &quot;Guangzhou&quot;,
+        &quot;state&quot;: &quot;Guangdong&quot;,
+        &quot;country&quot;: &quot;China&quot;,
+        &quot;contactName&quot;: &quot;Jinji Yang, MD&quot;,
+        &quot;contactEmail&quot;: &quot;yangjinji@gdph.org.cn&quot;,
+        &quot;contactPhone&quot;: &quot;+86-20-83827812&quot;
+      }
+    ],
+    &quot;hasEmailContact&quot;: true,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06574347&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:26.605620+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 20 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 20 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchTerm&quot;: &quot;oncology&quot;, &quot;condition&quot;: &quot;&quot;, &quot;sponsor&quot;: &quot;&quot;, &quot;statuses&quot;: [&quot;RECRUITING&quot;], &quot;industrySponsorsOnly&quot;: false, &quot;maxStudies&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;searchTerm&quot;: &quot;oncology&quot;,
+  &quot;condition&quot;: &quot;&quot;,
+  &quot;sponsor&quot;: &quot;&quot;,
+  &quot;statuses&quot;: [
+    &quot;RECRUITING&quot;
+  ],
+  &quot;industrySponsorsOnly&quot;: false,
+  &quot;maxStudies&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/clinical-trials-sponsor-leads&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;searchTerm&quot;: &quot;oncology&quot;,
+  &quot;condition&quot;: &quot;&quot;,
+  &quot;sponsor&quot;: &quot;&quot;,
+  &quot;statuses&quot;: [
+    &quot;RECRUITING&quot;
+  ],
+  &quot;industrySponsorsOnly&quot;: false,
+  &quot;maxStudies&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/clinical-trials-sponsor-leads&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;searchTerm&quot;: &quot;oncology&quot;,
+  &quot;condition&quot;: &quot;&quot;,
+  &quot;sponsor&quot;: &quot;&quot;,
+  &quot;statuses&quot;: [
+    &quot;RECRUITING&quot;
+  ],
+  &quot;industrySponsorsOnly&quot;: false,
+  &quot;maxStudies&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run clinical-trials-sponsor-leads&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;searchTerm&quot;: &quot;oncology&quot;,
+      &quot;condition&quot;: &quot;&quot;,
+      &quot;sponsor&quot;: &quot;&quot;,
+      &quot;statuses&quot;: [
+        &quot;RECRUITING&quot;
+      ],
+      &quot;industrySponsorsOnly&quot;: false,
+      &quot;maxStudies&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/clinical-trials-sponsor-leads&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>clinical-trials-sponsor-leads</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">searchTerm</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="oncology">oncology</td><td>General search query matched across study titles, conditions, interventions, and sponsors (ClinicalTrials.gov query.term, e.g. &#x27;oncology&#x27;, &#x27;GLP-1&#x27;, &#x27;CAR-T&#x27;).</td></tr>
+<tr><td class="cell-mono">condition</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional therapeutic indication or disease filter (ClinicalTrials.gov query.cond, e.g. &#x27;Non-Small Cell Lung Cancer&#x27;, &#x27;Alzheimer Disease&#x27;).</td></tr>
+<tr><td class="cell-mono">sponsor</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional pharma, biotech, or medical device sponsor filter (ClinicalTrials.gov query.spons, e.g. &#x27;Pfizer&#x27;, &#x27;Moderna&#x27;, &#x27;Merck&#x27;).</td></tr>
+<tr><td class="cell-mono">statuses</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;RECRUITING&quot;, &quot;NOT_YET_RECRUITING&quot;]">[&quot;RECRUITING&quot;, &quot;NOT_YET_RECRUITING&quot;]</td><td>Filter studies by overallStatus (ClinicalTrials.gov filter.overallStatus). Supported values: RECRUITING, NOT_YET_RECRUITING, ACTIVE_NOT_RECRUITING, ENROLLING_BY_INVITATION, COMPLETED, SUSPENDED, TERMINATED, WITHDRAWN, AVAILABLE, NO_LONGER_AVAILABLE, TEMPORARILY_NOT_AVAILABLE, APPROVED_FOR_MARKETING, WITHHELD, UNKNOWN. Leave empty for all.</td></tr>
+<tr><td class="cell-mono">industrySponsorsOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, returns only trials whose leadSponsorClass is INDUSTRY (commercial pharma, biotech, and medtech sponsors).</td></tr>
+<tr><td class="cell-mono">maxStudies</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="25">25</td><td>Maximum number of clinical trial records to extract and push to the dataset (1 to 10,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per structured clinical trial record with sponsor, pipeline, PI, and site contact intelligence pushed to the dataset.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.50 per 1,000 results ($0.0025 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/clinical-trials-sponsor-leads straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads</h3>
+          <p>Run on Apify Store for $2.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="us-federal-contract-leads.html">US Federal Contract Awards &amp; GovCon Vendor Leads API</a></h3>
+    <p>Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations from the official USAspending.gov v2 API for B2B GovCon prospecting.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="us-federal-contract-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="openfda-recalls-intel.html">OpenFDA Drug, Device &amp; Food Recalls Intelligence API</a></h3>
+    <p>Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-recalls-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="devtools-maintainer-leads.html">DevTools &amp; OSS Maintainer Leads (npm, PyPI, Docker Hub)</a></h3>
+    <p>Extract verified open-source maintainer emails, publisher handles, GitHub repos, and popularity metrics across npm, PyPI, and Docker Hub public JSON APIs for DevTools GTM and developer outreach.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="devtools-maintainer-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/devtools-maintainer-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "nctId": "NCT06667700",
+    "briefTitle": "A Clinical Study of Molnupiravir to Prevent Severe Illness From Coronavirus Disease 2019 (COVID-19) in People Who Are High Risk (MK-4482-023)",
+    "officialTitle": "A Phase 3, Randomized, Placebo-Controlled, Double-Blind Clinical Study to Evaluate the Efficacy and Safety of Molnupiravir (MK-4482) in Non-Hospitalized Adults With COVID-19 at High Risk for Disease Progression",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "leadSponsorName": "Merck Sharp & Dohme LLC",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [],
+    "conditions": [
+      "Coronavirus Disease (COVID-19)"
+    ],
+    "interventions": [
+      {
+        "name": "Molnupiravir",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 3082,
+    "startDate": "2024-12-02",
+    "completionDate": "2031-01-26",
+    "centralContacts": [
+      {
+        "name": "Toll Free Number",
+        "role": "CONTACT",
+        "phone": "1-888-577-8839",
+        "email": "Trialsites@msd.com"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Medical Director",
+        "role": "STUDY_DIRECTOR",
+        "affiliation": "Merck Sharp & Dohme LLC"
+      }
+    ],
+    "locationsCount": 230,
+    "topLocations": [
+      {
+        "facility": "Helios Clinical Research ( Site 3826)",
+        "city": "Paradise Valley",
+        "state": "Arizona",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "480-659-0448"
+      },
+      {
+        "facility": "Clinica de Salud del Valle de Salinas ( Site 3825)",
+        "city": "Castroville",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "805-483-1185"
+      },
+      {
+        "facility": "Pacific Clinical Studies ( Site 3827)",
+        "city": "Los Alamitos",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "5625980600x205"
+      },
+      {
+        "facility": "Valley Clinical Trials, Inc. ( Site 3707)",
+        "city": "Northridge",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "818-280-4220"
+      },
+      {
+        "facility": "FOMAT Medical Research ( Site 3720)",
+        "city": "Oxnard",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "805-483-1185"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06667700",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07163507",
+    "briefTitle": "Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples",
+    "officialTitle": "Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "leadSponsorName": "University Hospital, Tours",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Lung Cancer (NSCLC)",
+      "Lung Cancer (Non-Small Cell)"
+    ],
+    "interventions": [
+      {
+        "name": "Blood sample",
+        "type": "OTHER"
+      },
+      {
+        "name": "sputum sample",
+        "type": "OTHER"
+      }
+    ],
+    "enrollmentCount": 50,
+    "startDate": "2026-06-16",
+    "completionDate": "2028-10",
+    "centralContacts": [
+      {
+        "name": "Marion FERREIRA, Dr",
+        "role": "CONTACT",
+        "phone": "+33 247471640",
+        "email": "marion.ferreira@chu-tours.fr"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Marion FERREIRA, Dr",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "University Hospital, Tours"
+      }
+    ],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "university hospital, Tours",
+        "city": "Tours",
+        "state": null,
+        "country": "France",
+        "contactName": "Marion FERREIRA, Dr",
+        "contactEmail": "marion.ferreira@chu-tours.fr",
+        "contactPhone": "+33 247471640"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07163507",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07865793",
+    "briefTitle": "Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors in the Treatment of Advanced Solid Tumors",
+    "officialTitle": "Clinical Study of Three-dimensional Lattice Radiotherapy Combined With PD-1/PD-L1 Inhibitors in the Treatment of Advanced Solid Tumors",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "leadSponsorName": "Cancer Institute and Hospital, Chinese Academy of Medical Sciences",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Advanced Malignant Solid Tumor"
+    ],
+    "interventions": [
+      {
+        "name": "lattice radiotherapy and PD-1/PD-L1 inhibitors",
+        "type": "COMBINATION_PRODUCT"
+      }
+    ],
+    "enrollmentCount": 52,
+    "startDate": "2025-06-25",
+    "completionDate": "2027-04-01",
+    "centralContacts": [],
+    "overallOfficials": [],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Chinese Academy of Medical Sciences Cancer Hospital Shenzhen Hospital",
+        "city": "Shenzhen",
+        "state": "Guangdong",
+        "country": "China",
+        "contactName": "Lining Chen",
+        "contactEmail": "chenlining2011@163.com",
+        "contactPhone": "0755-66618168-60512"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07865793",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT06678516",
+    "briefTitle": "Intermittent Fasting on the Blood Microbiome",
+    "officialTitle": "The Effect of One Month of Intermittent Fasting on the Blood Microbiome in Healthy Volunteers",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "leadSponsorName": "Erasmus Medical Center",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Healthy"
+    ],
+    "interventions": [
+      {
+        "name": "Intermittent fasting",
+        "type": "DIETARY_SUPPLEMENT"
+      }
+    ],
+    "enrollmentCount": 48,
+    "startDate": "2025-12-10",
+    "completionDate": "2027-11-01",
+    "centralContacts": [
+      {
+        "name": "Maikel P Peppelenbosch, MD, PhD",
+        "role": "CONTACT",
+        "phone": "+31 07032792",
+        "email": "m.peppelenbosch@erasmusmc.nl"
+      },
+      {
+        "name": "Junhong Su",
+        "role": "CONTACT",
+        "phone": null,
+        "email": "j.su.1@erasmusmc.nl"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Maikel P Peppelenbosch, MD, PhD",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Erasmus Medical Center"
+      },
+      {
+        "name": "Maikel P Peppelenbosch, MD, PhD",
+        "role": "STUDY_CHAIR",
+        "affiliation": "Erasmus Medical Center"
+      }
+    ],
+    "locationsCount": 2,
+    "topLocations": [
+      {
+        "facility": "Northwest Minzu University",
+        "city": "Lanzhou",
+        "state": "Gansu",
+        "country": "China",
+        "contactName": "Zhongren prof. Ma",
+        "contactEmail": "mzr@xbmu.edu.cn",
+        "contactPhone": "+86 931-2938311"
+      },
+      {
+        "facility": "Erasmus Medical Center - Department of Gastroenterology and Hepatology",
+        "city": "Rotterdam",
+        "state": null,
+        "country": "Netherlands",
+        "contactName": "Maikel P prof. Peppelenbosch, MD, PhD",
+        "contactEmail": "m.peppelenbosch@erasmusmc.nl",
+        "contactPhone": "+310107032792"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06678516",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT06740916",
+    "briefTitle": "Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk MPN Patients With Aspirin Resistance",
+    "officialTitle": "Long-term Efficacy of Once Daily Versus Twice Daily Aspirin in High-risk Myeloproliferative Neoplasms Patients With Aspirin Resistance",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "leadSponsorName": "Siriraj Hospital",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Myeloproliferative Neoplasms (MPN)"
+    ],
+    "interventions": [
+      {
+        "name": "81-mg aspirin once daily",
+        "type": "DRUG"
+      },
+      {
+        "name": "81-mg aspirin twice daily",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 240,
+    "startDate": "2024-12-12",
+    "completionDate": "2030-12-31",
+    "centralContacts": [
+      {
+        "name": "Yingyong Chinthammitr, MD, RCPT, Thai board of hemato",
+        "role": "CONTACT",
+        "phone": "+66 + 0814264252",
+        "email": "dryingyong@gmail.com"
+      }
+    ],
+    "overallOfficials": [],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Division of Hematology, Department of Medicine, Faculty of Medicine Siriraj Hospital",
+        "city": "Bangkok Noi",
+        "state": "Bangkok",
+        "country": "Thailand",
+        "contactName": "Yingyong Chinthammitr, MD",
+        "contactEmail": "dryingyong@gmail.com",
+        "contactPhone": "+66 + 0814264252"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06740916",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT04073706",
+    "briefTitle": "Sentinel Node Biopsy in Endometrial Cancer",
+    "officialTitle": "A Phase III Randomised Clinical Trial Comparing Sentinel Node Biopsy With No Retroperitoneal Node Dissection in Apparent Early-Stage Endometrial Cancer",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "leadSponsorName": "Queensland Centre for Gynaecological Cancer",
+    "leadSponsorClass": "OTHER_GOV",
+    "collaborators": [
+      {
+        "name": "The University of Queensland",
+        "class": "OTHER"
+      }
+    ],
+    "conditions": [
+      "Endometrial Cancer Stage I",
+      "Sentinel Lymph Node",
+      "Surgery"
+    ],
+    "interventions": [
+      {
+        "name": "TH BSO with SNB Note: If participants (≤45yo), Grade 1 endometrial adenocarcinoma with myometrial invasion <50%, wish to retain their ovaries a BSO may be omitted",
+        "type": "PROCEDURE"
+      },
+      {
+        "name": "TH BSO without retroperitoneal node dissection Note: If participants (≤45yo), Grade 1 endometrial adenocarcinoma with myometrial invasion <50%, wish to retain their ovaries a BSO may be omitted",
+        "type": "PROCEDURE"
+      }
+    ],
+    "enrollmentCount": 760,
+    "startDate": "2021-01-18",
+    "completionDate": "2031-02",
+    "centralContacts": [
+      {
+        "name": "Grace Ngiam",
+        "role": "CONTACT",
+        "phone": "+61 7 3346 5590",
+        "email": "endo3trial@uq.edu.au"
+      },
+      {
+        "name": "Sara Baniahmadi",
+        "role": "CONTACT",
+        "phone": "+61733465073",
+        "email": "sara.baniahmadi@health.qld.gov.au"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Andreas Obermair, Prof",
+        "role": "STUDY_CHAIR",
+        "affiliation": "Director, Queensland Centre for Gynaecological Cancer Research"
+      }
+    ],
+    "locationsCount": 23,
+    "topLocations": [
+      {
+        "facility": "Houston Methodist Hospital",
+        "city": "Houston",
+        "state": "Texas",
+        "country": "United States",
+        "contactName": "Jaya Kamath",
+        "contactEmail": "jskamath@houstonmethodist.org",
+        "contactPhone": "713-441-6616"
+      },
+      {
+        "facility": "The Wesley Hospital",
+        "city": "Auchenflower",
+        "state": "Queensland",
+        "country": "Australia",
+        "contactName": "Grace Ngiam",
+        "contactEmail": "endo3trial@uq.edu.au",
+        "contactPhone": "+61 7 3346 5590"
+      },
+      {
+        "facility": "Greenslopes Private Hospital",
+        "city": "Brisbane",
+        "state": "Queensland",
+        "country": "Australia",
+        "contactName": "Grace Ngiam",
+        "contactEmail": "endo3trial@uq.edu.au",
+        "contactPhone": "+61733465590"
+      },
+      {
+        "facility": "Buderim Private Hospital",
+        "city": "Buderim",
+        "state": "Queensland",
+        "country": "Australia",
+        "contactName": "Grace Ngiam",
+        "contactEmail": "endo3trial@uq.edu.au",
+        "contactPhone": "+61 7 3346 5590"
+      },
+      {
+        "facility": "North West Private Hospital",
+        "city": "Everton Park",
+        "state": "Queensland",
+        "country": "Australia",
+        "contactName": "Grace Ngiam",
+        "contactEmail": "endo3trial@uq.edu.au",
+        "contactPhone": "0733465590"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT04073706",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07453706",
+    "briefTitle": "The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorectal Surgery",
+    "officialTitle": "The Application of Sentire Surgical System Plus Patient Side Single Arm in Robotic Colorectal Surgery: A Prospective Study",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "leadSponsorName": "Chinese University of Hong Kong",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Colorectal Adenoma and Carcinoma"
+    ],
+    "interventions": [
+      {
+        "name": "Robotic surgery using the Sentire Surgical System Plus Patient Side Single Arm",
+        "type": "PROCEDURE"
+      }
+    ],
+    "enrollmentCount": 12,
+    "startDate": "2026-04-16",
+    "completionDate": "2028-04",
+    "centralContacts": [
+      {
+        "name": "Simon SM Ng, MD",
+        "role": "CONTACT",
+        "phone": "+852-35051495",
+        "email": "simonng@surgery.cuhk.edu.hk"
+      },
+      {
+        "name": "Kaori Futaba, MD",
+        "role": "CONTACT",
+        "phone": "+852-35051495",
+        "email": "kfutaba@surgery.cuhk.edu.hk"
+      }
+    ],
+    "overallOfficials": [],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Prince of Wales Hospital, The Chinese University of Hong Kong",
+        "city": "Hong Kong",
+        "state": null,
+        "country": "China",
+        "contactName": "Simon SM Ng, MD",
+        "contactEmail": "simonng@surgery.cuhk.edu.hk",
+        "contactPhone": "+852-35051495"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07453706",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07596784",
+    "briefTitle": "Efficacy and Safety of Ravulizumab in Chinese Adults Participants With Generalized Myasthenia Gravis (gMG)",
+    "officialTitle": "An Open-label, Single-arm, Multi-center, Interventional Study to Evaluate the Efficacy, Safety, Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Ravulizumab in Chinese Adult Patients With Generalized Myasthenia Gravis (gMG)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "leadSponsorName": "Alexion Pharmaceuticals, Inc.",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [],
+    "conditions": [
+      "Generalized Myasthenia Gravis",
+      "gMG"
+    ],
+    "interventions": [
+      {
+        "name": "Ravulizumab",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 20,
+    "startDate": "2026-07-27",
+    "completionDate": "2027-08-24",
+    "centralContacts": [
+      {
+        "name": "Alexion Pharmaceuticals, Inc. (Sponsor)",
+        "role": "CONTACT",
+        "phone": "1-855-752-2356",
+        "email": "clinicaltrials@alexion.com"
+      }
+    ],
+    "overallOfficials": [],
+    "locationsCount": 10,
+    "topLocations": [
+      {
+        "facility": "Research Site",
+        "city": "Beijing",
+        "state": null,
+        "country": "China",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Research Site",
+        "city": "Changchun",
+        "state": null,
+        "country": "China",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Research Site",
+        "city": "Fuzhou",
+        "state": null,
+        "country": "China",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Research Site",
+        "city": "Jinan",
+        "state": null,
+        "country": "China",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Research Site",
+        "city": "Shanghai",
+        "state": null,
+        "country": "China",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07596784",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07528352",
+    "briefTitle": "External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory DLBCL",
+    "officialTitle": "REBEL: A Phase 1b Study on the Safety and Feasibility of External Beam Radiotherapy Followed by Bispecific Antibody Therapy for Relapsed/Refractory DLBCL",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE1"
+    ],
+    "leadSponsorName": "University of Utah",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Diffuse Large B Cell Lymphoma"
+    ],
+    "interventions": [
+      {
+        "name": "Epcoritamab",
+        "type": "DRUG"
+      },
+      {
+        "name": "Glofitamab",
+        "type": "DRUG"
+      },
+      {
+        "name": "External Beam Radiation Therapy",
+        "type": "RADIATION"
+      }
+    ],
+    "enrollmentCount": 12,
+    "startDate": "2026-06-01",
+    "completionDate": "2031-06",
+    "centralContacts": [
+      {
+        "name": "David Samuel",
+        "role": "CONTACT",
+        "phone": "801-587-4713",
+        "email": "david.samuel@hci.utah.edu"
+      },
+      {
+        "name": "Allison Bock, MD",
+        "role": "CONTACT",
+        "phone": "801-585-0255",
+        "email": "Allison.Bock@hci.utah.edu"
+      }
+    ],
+    "overallOfficials": [],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Huntsman Cancer Institute at University of Utah",
+        "city": "Salt Lake City",
+        "state": "Utah",
+        "country": "United States",
+        "contactName": "David Samuel",
+        "contactEmail": "David.samuel@hci.utah.edu",
+        "contactPhone": "801-587-4713"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07528352",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT06574347",
+    "briefTitle": "Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Advanced or Metastatic NSCLC.",
+    "officialTitle": "A Phase II Study of Vebreltinib Plus PLB1004 as the First-line Therapy for Patients With EGFRm+/MET+ Locally Advanced or Metastatic Non-small Cell Lung Cancer.",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "leadSponsorName": "Avistone Biotechnology Co., Ltd.",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [],
+    "conditions": [
+      "Non-Small-Cell Lung Cancer"
+    ],
+    "interventions": [
+      {
+        "name": "Vebreltinib",
+        "type": "DRUG"
+      },
+      {
+        "name": "Osimertinib",
+        "type": "DRUG"
+      },
+      {
+        "name": "PLB1004",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 120,
+    "startDate": "2024-08-07",
+    "completionDate": "2027-07-31",
+    "centralContacts": [
+      {
+        "name": "Liang Lin",
+        "role": "CONTACT",
+        "phone": "08-10-84148931",
+        "email": "linliang@avistonebio.com"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Yi long Wu, MD",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Guangdong Provincial People's Hospital"
+      }
+    ],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Guangdong Provincial People's Hospital",
+        "city": "Guangzhou",
+        "state": "Guangdong",
+        "country": "China",
+        "contactName": "Jinji Yang, MD",
+        "contactEmail": "yangjinji@gdph.org.cn",
+        "contactPhone": "+86-20-83827812"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06574347",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT03643549",
+    "briefTitle": "Bortezomib and Temozolomide in Recurrent Grade-4 Glioma Unmethylated MGMT Promoter (BORTEM-17)",
+    "officialTitle": "Bortezomib Sensitization of Recurrent Grade-4 Glioma With Unmethylated MGMT Promoter to Temozolomide Phase 1B/II Study",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE1",
+      "PHASE2"
+    ],
+    "leadSponsorName": "Haukeland University Hospital",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      {
+        "name": "Oslo University Hospital",
+        "class": "OTHER"
+      },
+      {
+        "name": "St. Olavs Hospital",
+        "class": "OTHER"
+      },
+      {
+        "name": "University Hospital of North Norway",
+        "class": "OTHER"
+      },
+      {
+        "name": "University of Bergen",
+        "class": "OTHER"
+      },
+      {
+        "name": "University of Bonn",
+        "class": "OTHER"
+      },
+      {
+        "name": "University of Oslo",
+        "class": "OTHER"
+      }
+    ],
+    "conditions": [
+      "Glioblastoma"
+    ],
+    "interventions": [
+      {
+        "name": "Bortezomib and Temozolomide Phase IB",
+        "type": "DRUG"
+      },
+      {
+        "name": "Bortezomib and Temozolomide Phase II",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 63,
+    "startDate": "2018-08-30",
+    "completionDate": "2026-12-31",
+    "centralContacts": [
+      {
+        "name": "Dorota Goplen, MD, PhD",
+        "role": "CONTACT",
+        "phone": "+47 55974019",
+        "email": "dgop@helse-bergen.no"
+      },
+      {
+        "name": "Martha E Chekenya, PhD, Dr. Philos",
+        "role": "CONTACT",
+        "phone": "+47 55586380",
+        "email": "martha.enger@uib.no"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Dorota Goplen, MD, PhD",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Haukeland University Hospital"
+      }
+    ],
+    "locationsCount": 2,
+    "topLocations": [
+      {
+        "facility": "Haukeland University Hospital",
+        "city": "Bergen",
+        "state": null,
+        "country": "Norway",
+        "contactName": "Dorota Goplen, MD, PhD",
+        "contactEmail": "dgop@helse-bergen.no",
+        "contactPhone": "+4755974019"
+      },
+      {
+        "facility": "Oslo University Hospital",
+        "city": "Oslo",
+        "state": null,
+        "country": "Norway",
+        "contactName": "Petter Brandal, MD",
+        "contactEmail": "pebra@ous-hf.no",
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT03643549",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT03174938",
+    "briefTitle": "The Swedish BioFINDER 2 Study",
+    "officialTitle": "The Swedish BioFINDER 2 Study",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "leadSponsorName": "Skane University Hospital",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      {
+        "name": "Lund University",
+        "class": "OTHER"
+      }
+    ],
+    "conditions": [
+      "Dementia",
+      "Alzheimer Disease",
+      "Parkinson Disease",
+      "Lewy Body Disease",
+      "Parkinson-Dementia Syndrome",
+      "Frontotemporal Degeneration",
+      "Semantic Dementia",
+      "Progressive Nonfluent Aphasia",
+      "Progressive Supranuclear Palsy",
+      "Corticobasal Degeneration",
+      "Multiple System Atrophy",
+      "Mild Cognitive Impairment",
+      "ALS (Amyotrophic Lateral Sclerosis)"
+    ],
+    "interventions": [
+      {
+        "name": "Flutemetamol F18 Injection",
+        "type": "DIAGNOSTIC_TEST"
+      },
+      {
+        "name": "[18F]-RO6958948",
+        "type": "DIAGNOSTIC_TEST"
+      },
+      {
+        "name": "Elecsys (Roche) Abeta42, Ttau and Ptau",
+        "type": "DIAGNOSTIC_TEST"
+      },
+      {
+        "name": "Lumipulse (Fujirebio) Abeta42, Ttau and Ptau",
+        "type": "DIAGNOSTIC_TEST"
+      }
+    ],
+    "enrollmentCount": 2950,
+    "startDate": "2017-05-15",
+    "completionDate": "2036-12",
+    "centralContacts": [
+      {
+        "name": "Erik Stomrud, MD, PhD",
+        "role": "CONTACT",
+        "phone": "+46 40 33 10 00",
+        "email": "erik.stomrud@med.lu.se"
+      },
+      {
+        "name": "Sebastian Palmqvist, MD, PhD",
+        "role": "CONTACT",
+        "phone": "+46 40 33 10 00",
+        "email": "sebastian.palmqvist@med.lu.se"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Erik Stomrud, MD, Phd",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Skåne University Hospital, and Lund University"
+      }
+    ],
+    "locationsCount": 2,
+    "topLocations": [
+      {
+        "facility": "Memory Clinic, Hospital of Ängelholm",
+        "city": "Ängelholm",
+        "state": null,
+        "country": "Sweden",
+        "contactName": null,
+        "contactEmail": "per.a.johansson@skane.se",
+        "contactPhone": null
+      },
+      {
+        "facility": "Memory Clinic, Skåne University Hospital",
+        "city": "Malmö",
+        "state": null,
+        "country": "Sweden",
+        "contactName": "Erik Stomrud, MD, PhD",
+        "contactEmail": "erik.stomrud@med.lu.se",
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT03174938",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT04758000",
+    "briefTitle": "Metformin as Maintenance Therapy in Patients With Bone Sarcoma and High Risk of Relapse",
+    "officialTitle": "Metformin as Maintenance Therapy in Patients With Bone Sarcoma and High Risk of Relapse",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "leadSponsorName": "Istituto Ortopedico Rizzoli",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Osteosarcoma",
+      "Ewing Sarcoma"
+    ],
+    "interventions": [
+      {
+        "name": "Metformin Hydrochloride",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 67,
+    "startDate": "2021-03-01",
+    "completionDate": "2027-07",
+    "centralContacts": [
+      {
+        "name": "Alessandra Longhi, MD",
+        "role": "CONTACT",
+        "phone": "+39(051)6366668",
+        "email": "alessandra.longhi@ior.it"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Alessandra Longhi, MD",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Istituto Ortopedico Rizzoli IRCSS, Bologna, Italy"
+      }
+    ],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Chemotherapy Div, Istituto Ortopedico Rizzoli",
+        "city": "Bologna",
+        "state": null,
+        "country": "Italy",
+        "contactName": "Alessandra Longhi, MD",
+        "contactEmail": "alessandra.longhi@ior.it",
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT04758000",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07864207",
+    "briefTitle": "Phase 1/2 Multicenter, Open-label, Dose-escalation Study of IDP- 121 in Patients With Platinum-resistant Small Cell Lung Cancer (MYCrocytic)",
+    "officialTitle": "Phase 1/2 Multicenter, Open-label, Dose-escalation Study of IDP- 121 in Patients With Platinum-resistant Small Cell Lung Cancer (MYCrocytic)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE1",
+      "PHASE2"
+    ],
+    "leadSponsorName": "IDP Discovery Pharma S.L.",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [],
+    "conditions": [
+      "Small Cell Lung Cancer ( SCLC )"
+    ],
+    "interventions": [
+      {
+        "name": "IDP-121",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 60,
+    "startDate": "2026-07-28",
+    "completionDate": "2028-07-30",
+    "centralContacts": [
+      {
+        "name": "David Molina, Doctor",
+        "role": "CONTACT",
+        "phone": "+34 669 616 086",
+        "email": "d.molina@idp-pharma.com"
+      }
+    ],
+    "overallOfficials": [],
+    "locationsCount": 10,
+    "topLocations": [
+      {
+        "facility": "Hospital del Mar",
+        "city": "Barcelona",
+        "state": null,
+        "country": "Spain",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "ICO Badalona Germans trias i Pujol",
+        "city": "Barcelona",
+        "state": null,
+        "country": "Spain",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Hospital Universitario Gran Canaria",
+        "city": "Las Palmas de Gran Canaria",
+        "state": null,
+        "country": "Spain",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Clinica Universidad de Navarra (CUN)",
+        "city": "Madrid",
+        "state": null,
+        "country": "Spain",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Hospital Regional Universitario de Málaga",
+        "city": "Málaga",
+        "state": null,
+        "country": "Spain",
+        "contactName": null,
+        "contactEmail": null,
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07864207",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07714044",
+    "briefTitle": "Rutgers University Study of the Genetics of Blood Cancers",
+    "officialTitle": "The Rutgers University Study of the Genetics of Blood Cancers",
+    "overallStatus": "RECRUITING",
+    "studyType": "OBSERVATIONAL",
+    "phases": [],
+    "leadSponsorName": "Rutgers, The State University of New Jersey",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      {
+        "name": "Regeneron Pharmaceuticals",
+        "class": "INDUSTRY"
+      }
+    ],
+    "conditions": [
+      "Blood Cancers",
+      "Blood Cancer",
+      "Leukemia",
+      "Lymphoma",
+      "Myeloma",
+      "Hematologic Cancer",
+      "Hematologic Malignancies",
+      "Hematologic Neoplasm",
+      "Hematologic Tumors"
+    ],
+    "interventions": [],
+    "enrollmentCount": 10000,
+    "startDate": "2026-09-22",
+    "completionDate": "2029-08",
+    "centralContacts": [
+      {
+        "name": "Tara Matise, PhD",
+        "role": "CONTACT",
+        "phone": "848-445-3125",
+        "email": "rugcc-blood-cancer@rutgers.edu"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Tara Matise, PhD",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Rutgers University"
+      }
+    ],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Rutgers University",
+        "city": "Piscataway",
+        "state": "New Jersey",
+        "country": "United States",
+        "contactName": "Tara Matise, PhD",
+        "contactEmail": "rugcc@rutgers.edu",
+        "contactPhone": "848-445-3125"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07714044",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT07381634",
+    "briefTitle": "The Safety and Efficacy of Ondansetron in Reducing Immune Checkpoint Inhibitor-Related Toxicities",
+    "officialTitle": "The Safety and Efficacy of Ondansetron in Reducing Immune Checkpoint Inhibitor-Related Toxicities: A Single-Center Randomized Controlled Clinical Trial",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "leadSponsorName": "First Affiliated Hospital of Wenzhou Medical University",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Hepatocellular Carcinoma (HCC)",
+      "IrAE"
+    ],
+    "interventions": [
+      {
+        "name": "ondansetron",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 134,
+    "startDate": "2026-04-30",
+    "completionDate": "2027-06-20",
+    "centralContacts": [],
+    "overallOfficials": [],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "First Affiliated Hospital of Wenzhou Medical University",
+        "city": "Wenzhou",
+        "state": "Zhejiang",
+        "country": "China",
+        "contactName": "Gang Chen",
+        "contactEmail": "chen.gang@wmu.edu.cn",
+        "contactPhone": "86+13616619566"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07381634",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT06765109",
+    "briefTitle": "Neladalkib (NVL-655) for TKI-naive Patients With Advanced ALK-Positive NSCLC",
+    "officialTitle": "A Phase 3 Study of the Selective Anaplastic Lymphoma Kinase (ALK) Inhibitor NVL-655 Compared to Alectinib in First-Line Treatment of Patients With ALK-Positive Advanced Non-Small Cell Lung Cancer (ALKAZAR)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "leadSponsorName": "Nuvalent Inc.",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [],
+    "conditions": [
+      "Non-small Cell Lung Cancer",
+      "Anaplastic Lymphoma Kinase-positive"
+    ],
+    "interventions": [
+      {
+        "name": "Neladalkib (NVL-655)",
+        "type": "DRUG"
+      },
+      {
+        "name": "Alectinib",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 450,
+    "startDate": "2025-07-17",
+    "completionDate": "2029-12",
+    "centralContacts": [
+      {
+        "name": "Nuvalent Clinical Trials",
+        "role": "CONTACT",
+        "phone": "857-357-7000",
+        "email": "clinicaltrials@nuvalent.com"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Kelly Curtis, MD",
+        "role": "STUDY_DIRECTOR",
+        "affiliation": "Nuvalent Inc."
+      }
+    ],
+    "locationsCount": 161,
+    "topLocations": [
+      {
+        "facility": "Palo Verde Hematology Oncology",
+        "city": "Glendale",
+        "state": "Arizona",
+        "country": "United States",
+        "contactName": "Amol Nanak Singh Rakkar, M.D.",
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Hoag Hospital Newport Beach",
+        "city": "Newport Beach",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Yaser Homsi, MD",
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "University of California, Irvine Health",
+        "city": "Orange",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Misako Nagasaka, M.D., Ph.D.",
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Rocky Mountain Cancer Centers",
+        "city": "Boulder",
+        "state": "Colorado",
+        "country": "United States",
+        "contactName": "Robert Jotte, MD, PhD",
+        "contactEmail": null,
+        "contactPhone": null
+      },
+      {
+        "facility": "Sylvester Comprehensive Cancer Center Miami",
+        "city": "Miami",
+        "state": "Florida",
+        "country": "United States",
+        "contactName": "Gilberto de Lima Lopes, Jr., M.D.",
+        "contactEmail": null,
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06765109",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT06485609",
+    "briefTitle": "Clinical Study of Radical Right Hemicolectomy Versus Radical Right Hemicolectomy Combined with Indocyanine Green Fluorescence Imaging Lymphatic Tracer Dissection for the Treatment of Right Colon Cancer",
+    "officialTitle": "A Prospective, Randomized, Open, Parallel-controlled, Superiority Clinical Study of Radical Right Hemicolectomy Versus Radical Right Hemicolectomy Combined with Indocyanine Green Fluorescence Imaging Lymphatic Tracer Dissection for the Treatment of Right Colon Cancer",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "leadSponsorName": "Sun Yat-sen University",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Colon Cancer"
+    ],
+    "interventions": [
+      {
+        "name": "radical right hemicolectomy combined with indocyanine green fluorescence imaging lymphatic tracer dissection",
+        "type": "PROCEDURE"
+      }
+    ],
+    "enrollmentCount": 1200,
+    "startDate": "2024-08-10",
+    "completionDate": "2031-07-01",
+    "centralContacts": [
+      {
+        "name": "Yanhong Deng, doctor",
+        "role": "CONTACT",
+        "phone": "38455369",
+        "email": "kangl@mail.sysu.edu.cn"
+      }
+    ],
+    "overallOfficials": [],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "The Sixth Affiliated Hospital, Sun Yat-sen University",
+        "city": "Guangzhou",
+        "state": null,
+        "country": "China",
+        "contactName": "hao Xie, doctor",
+        "contactEmail": "xieh37@mail2.sysu.edu.cn",
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06485609",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT06468332",
+    "briefTitle": "Artificial Intelligence-based Platform, Integrating Pathologic, Imaging and Molecular Profiles of Prostate Cancer",
+    "officialTitle": "Development of Artificial Intelligence-based Multiplex Network for Individualized Risk Stratification of Prostate Cancer",
+    "overallStatus": "RECRUITING",
+    "studyType": "OBSERVATIONAL",
+    "phases": [],
+    "leadSponsorName": "Azienda Ospedaliero Universitaria Maggiore della Carita",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Prostate Cancer"
+    ],
+    "interventions": [],
+    "enrollmentCount": 400,
+    "startDate": "2024-10-30",
+    "completionDate": "2030-12",
+    "centralContacts": [
+      {
+        "name": "Carlotta Palumbo, MD",
+        "role": "CONTACT",
+        "phone": "+393491289501",
+        "email": "carlotta.palumbo@uniupo.it"
+      },
+      {
+        "name": "Livia Salmi, PhD",
+        "role": "CONTACT",
+        "phone": "+393483144264",
+        "email": "livia.salmi@uniupo.it"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Carlotta Palumbo, MD",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "University of Piemonte Orientale"
+      }
+    ],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "AOU Maggiore della Carità, Urology Division",
+        "city": "Novara",
+        "state": null,
+        "country": "Italy",
+        "contactName": "Carlotta Palumbo, MD",
+        "contactEmail": "carlotta.palumbo@uniupo.it",
+        "contactPhone": null
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06468332",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  },
+  {
+    "nctId": "NCT05713006",
+    "briefTitle": "Alectinib Pharmacokinetic in Patients With NSCLC",
+    "officialTitle": "A Phase I/II Open-label Clinical Trial to Evaluate the Pharmacokinetics of Alectinib With Sequential Dose Escalation in Patients Diagnosed With ALK-rearranged Advanced Non-small Cell Lung Cancer.",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE1",
+      "PHASE2"
+    ],
+    "leadSponsorName": "Instituto Nacional de Cancerologia de Mexico",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "conditions": [
+      "Non-small Cell Lung Cancer Stage IIIB",
+      "ALK Gene Mutation"
+    ],
+    "interventions": [
+      {
+        "name": "Alectinib Oral Product",
+        "type": "DRUG"
+      }
+    ],
+    "enrollmentCount": 45,
+    "startDate": "2022-05-01",
+    "completionDate": "2027-12-01",
+    "centralContacts": [
+      {
+        "name": "Oscar G Arrieta Rodriguez, M.D., M.Sc.",
+        "role": "CONTACT",
+        "phone": "5556280400 ext. 71101",
+        "email": "ogar@unam.mx"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Oscar G Arrieta Rodriguez, M.D., M.Sc.",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "Instituto Nacional de Cancerologia de Mexico"
+      }
+    ],
+    "locationsCount": 1,
+    "topLocations": [
+      {
+        "facility": "Thoracic Oncology Unit and Personalized Medicine Laboratory, Instituto Nacional de Cancerología",
+        "city": "Mexico City",
+        "state": "Mexico City",
+        "country": "Mexico",
+        "contactName": "Oscar G Arrieta, M.D., M.Sc.",
+        "contactEmail": "ogar@unam.mx",
+        "contactPhone": "5556280400 ext. 71101"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT05713006",
+    "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'clinical-trials-sponsor-leads-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

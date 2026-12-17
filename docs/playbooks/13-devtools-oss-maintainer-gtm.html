@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bottom-Up DevTools GTM: Finding Active npm, PyPI, Docker Hub &amp; Dev.to Maintainers — Murmuring Booth</title>
+  <meta name="description" content="Build a bottom-up DevTools GTM pipeline by extracting active npm, PyPI, and Docker Hub maintainers plus Dev.to technical writers via Apify API, Python, Clay, and n8n at $2.00 per 1,000 leads.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/13-devtools-oss-maintainer-gtm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bottom-Up DevTools GTM: Finding Active npm, PyPI, Docker Hub &amp; Dev.to Maintainers">
+  <meta property="og:description" content="Skip stale contact databases. Extract active open-source package maintainers from npm, PyPI, Docker Hub, and Dev.to with copy-pasteable cURL, Python, and Clay/n8n pipelines.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/13-devtools-oss-maintainer-gtm.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bottom-Up DevTools GTM: Finding Active npm, PyPI, Docker Hub &amp; Dev.to Maintainers">
+  <meta name="twitter:description" content="Extract active npm, PyPI, Docker Hub maintainers and Dev.to authors at $2.00/1,000 leads using Apify Pay-Per-Event Actors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Bottom-Up DevTools GTM: Finding Active npm, PyPI, Docker Hub & Dev.to Maintainers",
+        "description": "Technical GTM playbook for developer tools, API infrastructure, and cloud startups to identify active open-source package maintainers across npm, PyPI, Docker Hub, and Dev.to using Apify Pay-Per-Event Actors.",
+        "author": {
+          "@type": "Organization",
+          "name": "Murmuring Booth",
+          "url": "https://apify.com/murmuring_booth"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Murmuring Booth",
+          "url": "https://murmuring-booth.github.io/b2b-data-portal/"
+        },
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "articleSection": "DevTools GTM",
+        "mainEntityOfPage": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/13-devtools-oss-maintainer-gtm.html",
+        "keywords": [
+          "DevTools GTM",
+          "OSS maintainer leads",
+          "npm registry scraper",
+          "PyPI maintainer emails",
+          "Docker Hub leads",
+          "DevRel outreach",
+          "Clay HTTP API",
+          "Apify Pay-Per-Event"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do Apollo and ZoomInfo miss active open-source maintainers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditional B2B databases index LinkedIn titles and corporate firmographics, which update every 6 to 12 months and never track package registry commits. They cannot tell you which Staff Engineer published an MCP server to npm yesterday, which Python library crossed 50,000 monthly downloads, or which maintainer ships Docker images for Kubernetes operators."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do the maintainer emails in murmuring_booth/devtools-maintainer-leads come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Actor queries official public package registry metadata APIs (npm Registry JSON manifests, PyPI JSON API project metadata, and Docker Hub v2 repository endpoints). Maintainer emails are only returned when the package author explicitly published them in package.json, pyproject.toml, or registry maintainer fields."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should DevRel and DevTools teams message OSS maintainers without triggering spam complaints?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never run generic SDR sequences against OSS maintainers. Reference the exact packageName, version, and ecosystem they recently shipped, offer genuine developer utility (free pro tier for OSS maintainers, CI/CD sponsorship credits, or an integration PR), and keep the message under 70 words in plain text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does combining devtools-maintainer-leads with devto-author-sponsor-leads improve conversion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Package registries surface builders shipping production code, while Dev.to surfaces technical educators actively writing tutorials and evaluating new stacks. Joining both datasets on GitHub username or domain lets you identify hybrid builder-educators who both maintain high-download libraries and influence thousands of developer readers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact unit cost of running this pipeline on Apify Pay-Per-Event?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "murmuring_booth/devtools-maintainer-leads is priced at $0.002 per enriched package record ($2.00 per 1,000 leads), and murmuring_booth/devto-author-sponsor-leads is priced at $0.0015 per record ($1.50 per 1,000 leads). There are zero monthly subscriptions, proxy surcharges, or browser compute overhead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero / Playbook Header -->
+  <section class="hero" style="padding: 3.5rem 0 2.25rem;">
+    <div class="container-narrow">
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1rem;">
+        <span class="badge badge-accent">Playbook #13</span>
+        <span class="badge badge-cyan">DevTools GTM</span>
+        <span class="badge badge-green">$2.00 / 1,000 Leads</span>
+      </div>
+      <h1 style="font-size: clamp(1.9rem, 3.8vw, 2.85rem); margin-bottom: 1rem;">
+        Bottom-Up DevTools GTM: Finding Active npm, PyPI, Docker Hub &amp; Dev.to Maintainers
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem; max-width: 72ch;">
+        How developer infrastructure, SDK, observability, and AI tooling teams replace $18,000/yr stale contact databases with real-time package registry and technical creator intelligence — capturing active builders the week they ship.
+      </p>
+      <div class="hero-actions" style="margin-bottom: 1.5rem;">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/devtools-maintainer-leads" target="_blank" rel="noopener">Run DevTools Maintainer Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/devtools-maintainer-leads.html">Inspect Actor Schema &amp; Live Data</a>
+        <a class="btn btn-ghost" href="../tools/devto-author-sponsor-leads.html">Pair with Dev.to Leads</a>
+      </div>
+      <div class="kpi-grid" style="display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:0.85rem;">
+        <div class="stat-card">
+          <div class="stat-value text-emerald">$2.00</div>
+          <div class="stat-label">Per 1,000 OSS leads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-cyan">3+1</div>
+          <div class="stat-label">npm, PyPI, Docker + Dev.to</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Zero</div>
+          <div class="stat-label">Headless browsers needed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">14</div>
+          <div class="stat-label">Normalized schema fields</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Technical Article -->
+  <section class="section-sm">
+    <div class="container-narrow prose">
+
+      <h2>1. Executive Problem Statement: Why Apollo &amp; LinkedIn Fail for DevTools GTM</h2>
+      <p>
+        If you sell an API gateway, cloud runtime, CI/CD runner, vector database, observability SDK, or AI agent framework, your highest-converting buyers rarely respond to top-down SDR cold emails. Developer tools win <strong>bottom-up</strong>: a Principal Engineer or open-source maintainer adopts your SDK in a side project or internal tool, ships a package or tutorial around it, and pulls your product into enterprise procurement six months later.
+      </p>
+      <p>
+        Yet 90% of DevTools growth teams still build outbound lists in Apollo, ZoomInfo, or Crunchbase by filtering on <code>Title = "Software Engineer"</code> and <code>Employee Count = 50–500</code>. That approach fails on three structural dimensions:
+      </p>
+      <ul>
+        <li><strong>Zero Technical Intent Signal:</strong> A LinkedIn title cannot tell you whether an engineer is actively building Model Context Protocol (MCP) servers, maintaining a FastAPI wrapper, or shipping Rust/Docker CLI tools. You end up pitching a Python observability SDK to a frontend Angular developer.</li>
+        <li><strong>6–12 Month Data Decay:</strong> Traditional B2B databases lag behind real-world shipping activity. By the time a new AI/DevTools category shows up in Crunchbase or BuiltWith, the early-adopter maintainers who shape ecosystem standards have already picked their stack.</li>
+        <li><strong>High Cost per Usable Contact:</strong> Paying $99–$15,000/yr for generic contact databases yields 3–8% relevance for niche developer personas, pushing your effective cost per <em>qualified</em> technical builder above $0.80–$2.50 per lead before you even verify their GitHub activity.</li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Registry-First Alternative:</strong> Every time a developer publishes a package to <strong>npm</strong>, <strong>PyPI</strong>, or <strong>Docker Hub</strong> — or publishes a deep-dive tutorial on <strong>Dev.to</strong> — they emit a structured, timestamped intent signal containing their exact stack, package adoption velocity (downloads/pulls), repository URL, and often their public maintainer email or GitHub handle. Extracting directly from registry APIs via <a href="../tools/devtools-maintainer-leads.html"><code>murmuring_booth/devtools-maintainer-leads</code></a> and <a href="../tools/devto-author-sponsor-leads.html"><code>murmuring_booth/devto-author-sponsor-leads</code></a> costs <strong>$1.50–$2.00 per 1,000 live records</strong>.
+      </div>
+
+      <h2>2. End-to-End Architecture: Registry-to-CRM Bottom-Up Pipeline</h2>
+      <p>
+        Instead of scraping fragile HTML pages with headless browsers, this pipeline queries deterministic registry JSON APIs and Forem/Dev.to endpoints, normalizes them into a unified maintainer graph, scores each builder by recency and adoption velocity, and routes high-intent maintainers into Clay, n8n, or your DevRel CRM.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  1. TRIGGER (Weekly Cron / n8n Schedule / Growth Engineer Python Script)    │
+│     Keywords: ["mcp", "opentelemetry", "llm-router", "vector-db", "fastapi"]│
+└───────────────────┬─────────────────────────────────────┬───────────────────┘
+                    │                                     │
+                    ▼                                     ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────────┐
+│  PRIMARY ACTOR ($2.00 / 1k items)     │ │  SECONDARY ACTOR ($1.50 / 1k)     │
+│  murmuring_booth/                     │ │  murmuring_booth/                 │
+│  devtools-maintainer-leads            │ │  devto-author-sponsor-leads       │
+│  • npm Registry Search &amp; Manifests    │ │  • Dev.to Top Articles by Tag     │
+│  • PyPI JSON API Project Metadata     │ │  • Reactions, Comments &amp; Velocity │
+│  • Docker Hub v2 Repository Pulls     │ │  • GitHub, X/Twitter, Website URL │
+└───────────────────┬───────────────────┘ └─────────────────┬─────────────────┘
+                    │                                       │
+                    └──────────────────┬────────────────────┘
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  2. ENRICHMENT &amp; SCORING LAYER (Python / Clay.com / n8n)                    │
+│     • Deduplicate by githubUsername / repositoryUrl / maintainerEmails      │
+│     • Filter: lastPublishedAt &lt;= 45 days AND popularityScoreOrPulls &gt;= 5k   │
+│     • Classify Email Domain: corporate (e.g. @microsoft.com) vs indie OSS   │
+│     • Optional: Enrich corporate domains via domain-contact-tech-leads      │
+└───────────────────┬─────────────────────────────────────┬───────────────────┘
+                    │                                     │
+                    ▼                                     ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────────┐
+│  3A. CORPORATE OSS MAINTAINERS        │ │  3B. INDIE BUILDERS &amp; EDUCATORS   │
+│  • Route to AE / Enterprise PLG       │ │  • Route to DevRel / Sponsor Ops  │
+│  • Trigger: "Saw you shipped v0.0.87  │ │  • Offer: OSS Pro Tier, API       │
+│    of @org/pkg — here's a benchmark"  │ │    Credits, or Sponsored Tutorial │
+└───────────────────────────────────────┘ └───────────────────────────────────┘</code></pre>
+
+      <h2>3. Step-by-Step Implementation (cURL, Python &amp; Clay / n8n)</h2>
+      <p>
+        Below are production-ready implementations for running the primary Actor (<a href="../tools/devtools-maintainer-leads.html"><code>murmuring_booth/devtools-maintainer-leads</code></a>) and joining it with <a href="../tools/devto-author-sponsor-leads.html"><code>murmuring_booth/devto-author-sponsor-leads</code></a>. Replace <code>$APIFY_TOKEN</code> with your Apify Personal API Token.
+      </p>
+
+      <div class="tabs-container" data-tabs>
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="curl">1. Apify REST cURL</button>
+            <button class="tab-btn" type="button" data-tab="python">2. Python (httpx)</button>
+            <button class="tab-btn" type="button" data-tab="clay">3. Clay HTTP API / n8n</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy-active>Copy Active Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-toolbar">
+            <span>Synchronous dataset extraction — returns JSON array directly</span>
+            <span class="mono">POST /run-sync-get-dataset-items</span>
+          </div>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/murmuring_booth~devtools-maintainer-leads/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchQuery": "mcp",
+    "ecosystems": ["npm", "dockerhub"],
+    "pypiPackages": ["httpx", "fastapi", "pydantic", "fastmcp"],
+    "maxItems": 100
+  }'</code></pre>
+        </div>
+
+        <div class="tab-panel" data-panel="python">
+          <div class="code-toolbar">
+            <span>Python 3.10+ pipeline joining npm/PyPI/Docker Hub maintainers + Dev.to writers</span>
+            <span class="mono">devtools_gtm_pipeline.py</span>
+          </div>
+<pre><code>import os
+import httpx
+from datetime import datetime, timezone, timedelta
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+
+def run_actor_sync(actor_slug: str, payload: dict) -&gt; list[dict]:
+    url = f"{BASE_URL}/{actor_slug}/run-sync-get-dataset-items"
+    with httpx.Client(timeout=180.0) as client:
+        resp = client.post(url, params={"token": APIFY_TOKEN}, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+# Step 1: Pull active npm, Docker Hub &amp; PyPI maintainers ($0.002/record)
+oss_leads = run_actor_sync(
+    "murmuring_booth~devtools-maintainer-leads",
+    {
+        "searchQuery": "mcp",
+        "ecosystems": ["npm", "dockerhub"],
+        "pypiPackages": ["httpx", "fastapi", "pydantic"],
+        "maxItems": 100,
+    },
+)
+
+# Step 2: Pull trending Dev.to technical authors in the same niche ($0.0015/record)
+devto_authors = run_actor_sync(
+    "murmuring_booth~devto-author-sponsor-leads",
+    {
+        "tags": ["ai", "webdev", "python"],
+        "topDays": 30,
+        "maxArticles": 50,
+        "minReactions": 25,
+        "deduplicateAuthors": True,
+    },
+)
+
+# Step 3: Filter for recently active, high-adoption packages with reachable contacts
+cutoff = datetime.now(timezone.utc) - timedelta(days=45)
+qualified_maintainers = []
+
+for row in oss_leads:
+    pulls = row.get("popularityScoreOrPulls") or 0
+    emails = row.get("maintainerEmails") or []
+    published_raw = row.get("lastPublishedAt")
+    is_recent = True
+    if published_raw:
+        dt = datetime.fromisoformat(published_raw.replace("Z", "+00:00"))
+        is_recent = dt &gt;= cutoff
+
+    if is_recent and (emails or row.get("repositoryUrl")) and pulls &gt;= 50:
+        corp_emails = [
+            e for e in emails
+            if not e.endswith(("@gmail.com", "@yahoo.com", "@outlook.com", "@hotmail.com"))
+        ]
+        qualified_maintainers.append({
+            "ecosystem": row["ecosystem"],
+            "package": row["packageName"],
+            "version": row.get("version"),
+            "pulls_or_score": pulls,
+            "corp_emails": corp_emails,
+            "all_emails": emails,
+            "repo": row.get("repositoryUrl"),
+        })
+
+print(f"Qualified OSS maintainers: {len(qualified_maintainers)}")
+print(f"High-engagement Dev.to writers: {len(devto_authors)}")</code></pre>
+        </div>
+
+        <div class="tab-panel" data-panel="clay">
+          <div class="code-toolbar">
+            <span>Clay.com HTTP API Enrichment Column OR n8n HTTP Request Node JSON</span>
+            <span class="mono">n8n-devtools-node.json</span>
+          </div>
+<pre><code>{
+  "name": "Fetch Active OSS Maintainers (Apify)",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~devtools-maintainer-leads/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+      "parameters": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"searchQuery\": \"{{ $json.keyword }}\",\n  \"ecosystems\": [\"npm\", \"dockerhub\"],\n  \"pypiPackages\": {{ JSON.stringify($json.pypiList || [\"httpx\", \"fastapi\"]) }},\n  \"maxItems\": 50\n}",
+    "options": {
+      "timeout": 120000
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Clay.com Table Setup in 90 Seconds</h3>
+      <ol>
+        <li>Create a Clay table with one column: <code>keyword</code> (e.g., <code>mcp</code>, <code>opentelemetry</code>, <code>langchain</code>, <code>drizzle</code>, <code>trpc</code>).</li>
+        <li>Add an <strong>HTTP API</strong> column set to <code>POST</code> pointing to <code>https://api.apify.com/v2/acts/murmuring_booth~devtools-maintainer-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}</code>.</li>
+        <li>Use Clay's <strong>Write to Other Table</strong> action to explode the returned JSON array so each package becomes its own row with <code>packageName</code>, <code>maintainerEmails</code>, <code>repositoryUrl</code>, and <code>popularityScoreOrPulls</code>.</li>
+        <li>Add a formula column classifying whether <code>maintainerEmails</code> contains a corporate domain (e.g., <code>@microsoft.com</code>, <code>@vercel.com</code>, <code>@stripe.com</code>) vs. an indie maintainer, then route corporate leads to your PLG AE team and indie authors to DevRel.</li>
+      </ol>
+
+      <h2>4. Real Output Schema &amp; Verified Sample Records</h2>
+      <p>
+        Every record returned by <a href="../tools/devtools-maintainer-leads.html"><code>murmuring_booth/devtools-maintainer-leads</code></a> is normalized across npm, PyPI, and Docker Hub into a single consistent JSON schema. Below are two real, verified records from our live dataset (personal emails redacted; public corporate/registry addresses preserved):
+      </p>
+
+      <div class="code-toolbar">
+        <span>Verified live output from <code>devtools-maintainer-leads</code> (npm + PyPI)</span>
+        <span class="mono">verified_sample_output.json</span>
+      </div>
+<pre><code>[
+  {
+    "ecosystem": "npm",
+    "packageName": "@playwright/mcp",
+    "version": "0.0.87",
+    "description": "Playwright Tools for MCP",
+    "publisherHandle": "GitHub Actions",
+    "maintainerEmails": [
+      "dgozman@microsoft.com",
+      "microsoft-oss-publishing@microsoft.com",
+      "npmjs@microsoft.com"
+    ],
+    "maintainersCount": 5,
+    "repositoryUrl": "https://github.com/microsoft/playwright-mcp",
+    "homepageUrl": "https://playwright.dev",
+    "keywords": [],
+    "popularityScoreOrPulls": 48948219,
+    "lastPublishedAt": "2026-12-10T23:05:19.156Z",
+    "packageUrl": "https://www.npmjs.com/package/@playwright/mcp",
+    "scrapedAt": "2026-12-17T11:35:22.814065Z"
+  },
+  {
+    "ecosystem": "pypi",
+    "packageName": "httpx",
+    "version": "0.29.0",
+    "description": "The next generation HTTP client.",
+    "publisherHandle": "Tom Christie",
+    "maintainerEmails": [
+      "tom@tomchristie.com"
+    ],
+    "maintainersCount": 1,
+    "repositoryUrl": "https://github.com/encode/httpx",
+    "homepageUrl": "https://www.python-httpx.org",
+    "keywords": [],
+    "popularityScoreOrPulls": 78,
+    "lastPublishedAt": "2026-11-26T15:58:35.703131Z",
+    "packageUrl": "https://pypi.org/project/httpx/",
+    "scrapedAt": "2026-12-17T11:35:22.814065Z"
+  }
+]</code></pre>
+
+      <p>
+        When paired with <a href="../tools/devto-author-sponsor-leads.html"><code>murmuring_booth/devto-author-sponsor-leads</code></a>, you also capture technical content creators with verified engagement metrics (<code>reactionsCount</code>, <code>commentsCount</code>), <code>githubUsername</code>, <code>twitterUsername</code>, and <code>websiteUrl</code> — ideal for DevRel sponsorship, guest posts, and SDK launch partnerships.
+      </p>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown vs. Legacy SaaS</h2>
+      <p>
+        Because both Actors use pure HTTP calls against official registry APIs with zero Puppeteer/Playwright browser overhead, the Pay-Per-Event (PPE) unit cost is an order of magnitude lower than seat-based B2B data platforms or DevRel intelligence tools.
+      </p>
+
+      <div class="table-wrap" style="margin: 1.25rem 0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Source / Platform</th>
+              <th>Pricing Model</th>
+              <th>Cost per 1,000 Leads</th>
+              <th>Freshness &amp; OSS Signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Murmuring Booth — DevTools Maintainer Leads</strong></td>
+              <td>Apify Pay-Per-Event ($0.002/item)</td>
+              <td class="cell-mono text-emerald"><strong>$2.00</strong></td>
+              <td>Real-time npm, PyPI &amp; Docker Hub publish timestamps + download velocity</td>
+            </tr>
+            <tr>
+              <td><strong>Murmuring Booth — Dev.to Author Sponsor Leads</strong></td>
+              <td>Apify Pay-Per-Event ($0.0015/item)</td>
+              <td class="cell-mono text-emerald"><strong>$1.50</strong></td>
+              <td>Live 30-day article reactions, comments, GitHub &amp; X handles</td>
+            </tr>
+            <tr>
+              <td><strong>Apollo.io / ZoomInfo</strong></td>
+              <td>$99–$1,500+/mo annual seats</td>
+              <td class="cell-mono text-amber">$45.00 – $250.00</td>
+              <td>No package registry data; 6–12 mo title lag; low developer precision</td>
+            </tr>
+            <tr>
+              <td><strong>Common Room / Orbit / Scarf</strong></td>
+              <td>$1,000–$2,500/mo SaaS</td>
+              <td class="cell-mono text-amber">$150.00+</td>
+              <td>Great for inbound telemetry, but cannot prospect cold across npm/PyPI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Real-world budget example:</strong> Extracting 2,500 active npm/PyPI/Docker Hub maintainers across 25 target keywords ($5.00) plus 1,000 trending Dev.to technical writers ($1.50) costs <strong>$6.50 total</strong> — no credit card lock-in, no annual seat contract, and runnable directly inside your existing Clay or n8n workflows. Model your full agency or RevOps savings in our <a href="../roi-calculator.html">B2B ROI Calculator</a>.
+      </p>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why do Apollo and ZoomInfo miss active open-source maintainers?</summary>
+          <p>Traditional B2B databases index LinkedIn titles and corporate firmographics, which update every 6 to 12 months and never track package registry commits. They cannot tell you which Staff Engineer published an MCP server to npm yesterday, which Python library crossed 50,000 monthly downloads, or which maintainer ships Docker images for Kubernetes operators.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where do the maintainer emails in murmuring_booth/devtools-maintainer-leads come from?</summary>
+          <p>The Actor queries official public package registry metadata APIs (npm Registry JSON manifests, PyPI JSON API project metadata, and Docker Hub v2 repository endpoints). Maintainer emails are only returned when the package author explicitly published them in <code>package.json</code>, <code>pyproject.toml</code>, or registry maintainer fields.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How should DevRel and DevTools teams message OSS maintainers without triggering spam complaints?</summary>
+          <p>Never run generic SDR sequences against OSS maintainers. Reference the exact <code>packageName</code>, <code>version</code>, and ecosystem they recently shipped, offer genuine developer utility (free pro tier for OSS maintainers, CI/CD sponsorship credits, or an integration PR), and keep the message under 70 words in plain text.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does combining devtools-maintainer-leads with devto-author-sponsor-leads improve conversion?</summary>
+          <p>Package registries surface builders shipping production code, while Dev.to surfaces technical educators actively writing tutorials and evaluating new stacks. Joining both datasets on GitHub username or domain lets you identify hybrid builder-educators who both maintain high-download libraries and influence thousands of developer readers.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the exact unit cost of running this pipeline on Apify Pay-Per-Event?</summary>
+          <p><code>murmuring_booth/devtools-maintainer-leads</code> is priced at $0.002 per enriched package record ($2.00 per 1,000 leads), and <code>murmuring_booth/devto-author-sponsor-leads</code> is priced at $0.0015 per record ($1.50 per 1,000 leads). There are zero monthly subscriptions, proxy surcharges, or browser compute overhead.</p>
+        </details>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="cta-banner mt-3">
+        <div>
+          <span class="badge badge-accent mb-1">Production-Ready Apify Actors</span>
+          <h3>Ship Your Bottom-Up DevTools Pipeline Today</h3>
+          <p>Run <code>murmuring_booth/devtools-maintainer-leads</code> at $2.00/1,000 leads and pair it with <code>devto-author-sponsor-leads</code> — zero proxies, zero monthly lock-in.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/devtools-maintainer-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/devtools-maintainer-leads.html">View Tool Docs</a>
+          <a class="btn btn-ghost" href="https://apify.com/murmuring_booth/devto-author-sponsor-leads" target="_blank" rel="noopener">Dev.to Actor &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand mb-1" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted" style="font-size:0.88rem; max-width:300px; margin-top:0.65rem;">
+          25 zero-browser, Pay-Per-Event B2B lead generation and market intelligence APIs on Apify Store.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/devtools-maintainer-leads.html">DevTools &amp; OSS Maintainers</a></li>
+          <li><a href="../tools/devto-author-sponsor-leads.html">Dev.to Author Sponsor Leads</a></li>
+          <li><a href="../tools/youtube-video-intel-api.html">YouTube Video &amp; Sponsor Intel</a></li>
+          <li><a href="../tools/openfda-recalls-intel.html">OpenFDA Recalls Intelligence</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = Array.from(container.querySelectorAll('[data-tab]'));
+    var panels = Array.from(container.querySelectorAll('[data-panel]'));
+    var copyBtn = container.querySelector('[data-copy-active]');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var activePanel = container.querySelector('.tab-panel.active pre code');
+        if (!activePanel) return;
+        navigator.clipboard.writeText(activePanel.textContent).then(function () {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

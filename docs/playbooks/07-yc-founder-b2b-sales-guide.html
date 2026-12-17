@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selling DevTools &amp; B2B Services to Y Combinator Batches Using Live Hiring &amp; Founder Signals | Murmuring Booth</title>
+  <meta name="description" content="Technical B2B growth playbook for selling DevTools, cloud infrastructure, and engineering services to Y Combinator W25/F24/S24 founders using live YC profile enrichment and Greenhouse/Lever/Ashby ATS hiring velocity.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/07-yc-founder-b2b-sales-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Selling DevTools &amp; B2B Services to Y Combinator Batches Using Live Hiring &amp; Founder Signals">
+  <meta property="og:description" content="Replace stale Crunchbase and Apollo exports with real-time YC batch founder profiles, Work at a Startup open roles, and Greenhouse/Lever/Ashby ATS hiring velocity at $2.00/1k records.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/07-yc-founder-b2b-sales-guide.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Selling DevTools &amp; B2B Services to Y Combinator Batches Using Live Hiring &amp; Founder Signals">
+  <meta name="twitter:description" content="End-to-end engineering playbook: cURL, Python SDK, Clay HTTP API, and verified JSON schemas for outbound to YC founders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Selling DevTools & B2B Services to Y Combinator Batches Using Live Hiring & Founder Signals",
+  "description": "A technical B2B growth engineering playbook showing how to extract live Y Combinator founder profiles, open roles, and ATS hiring velocity across Greenhouse, Lever, and Ashby to book meetings with freshly funded startup CTOs.",
+  "articleSection": "Venture & DevTools",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/07-yc-founder-b2b-sales-guide.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are Apollo and Crunchbase unreliable for newly launched Y Combinator batches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traditional B2B databases rely on delayed LinkedIn crawls and SEC Form D filings that often lag 60 to 120 days behind YC Demo Day. During the critical post-Demo-Day window when founders are selecting their CI/CD, observability, auth, payroll, and security vendors, static databases either lack the startup entirely or show outdated pre-YC roles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does combining yc-startup-founder-leads with unified-ats-jobs-scraper improve outbound reply rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "yc-startup-founder-leads extracts batch metadata, founder LinkedIn and X URLs, bios, and YC Work at a Startup open roles with salary bands and required skills. Pairing it with unified-ats-jobs-scraper tracks ongoing hiring velocity on Greenhouse, Lever, and Ashby career boards so you can trigger outreach the exact week a startup hires its first Founding Infrastructure Engineer or Enterprise Implementation Engineer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to build a 1,000-startup YC outbound dataset with live hiring signals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "murmuring_booth/yc-startup-founder-leads is billed on Apify Pay-Per-Event at $2.00 per 1,000 enriched startup records ($0.002/record), and murmuring_booth/unified-ats-jobs-scraper is $1.50 per 1,000 normalized ATS job postings. Extracting 1,000 YC startups plus 2,000 live ATS job postings costs $5.00 total with zero monthly seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run this YC founder pipeline directly inside Clay.com or n8n without writing backend code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both Actors expose synchronous Apify REST API endpoints (/run-sync-get-dataset-items) that return clean JSON arrays directly into a Clay HTTP API enrichment column or an n8n HTTP Request node, including flat founderLinkedIns and founderTwitters arrays that require zero complex JSONPath flattening."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which YC batch codes are supported by murmuring_booth/yc-startup-founder-leads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Actor supports short batch codes such as W25, F24, S24, P25, full season names like Winter 2025 or Fall 2024, or an empty array [] to scan newest-first across the entire Y Combinator directory."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>07-yc-founder-b2b-sales-guide</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Venture &amp; DevTools</span>
+        <span class="badge badge-green">Primary: $2.00 / 1,000 leads</span>
+        <span class="badge badge-cyan">Secondary: $1.50 / 1,000 ATS jobs</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Selling DevTools &amp; B2B Services to Y Combinator Batches Using Live Hiring &amp; Founder Signals</h1>
+      <p class="hero-subtitle">How B2B growth engineering teams replace stale Crunchbase and Apollo exports with real-time Y Combinator founder enrichment, Work at a Startup skill-stack signals, and Greenhouse/Lever/Ashby ATS velocity.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/yc-startup-founder-leads" target="_blank" rel="noopener">Run YC Founder Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/yc-startup-founder-leads.html">Inspect Actor Docs &amp; Schema</a>
+        <a class="btn btn-ghost" href="../tools/unified-ats-jobs-scraper.html">Secondary: Unified ATS Jobs</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 enriched YC startups</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">0-Day Lag</div>
+          <div class="kpi-label">Live official YC profile &amp; job data</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3 ATS</div>
+          <div class="kpi-label">Greenhouse, Lever &amp; Ashby velocity</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">96%+</div>
+          <div class="kpi-label">Cost savings vs Crunchbase + Apollo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="prose" style="max-width: 960px;">
+
+      <h2>1. Executive Problem Statement: Why Apollo &amp; Crunchbase Fail on Fresh YC Batches</h2>
+      <p>Every quarter, Y Combinator injects 150 to 250 high-velocity startups into the market—each armed with $500,000 in standardized YC capital, immediate post-Demo-Day seed extensions ($1.5M–$4M), and an urgent mandate to ship production infrastructure in weeks rather than quarters. For DevTools vendors, cloud security platforms, SOC 2 compliance startups, fractional CFO firms, and recruiting agencies, a YC batch is the highest-converting B2B cohort on earth.</p>
+
+      <p>Yet 90% of outbound teams burn their domain reputation and SDR bandwidth pitching these founders with generic "Congrats on YC!" templates sourced from static databases like Apollo, ZoomInfo, or Crunchbase Pro. That workflow breaks down for four structural reasons:</p>
+
+      <ul>
+        <li><strong>60–120 Day Indexing Lag:</strong> Static contact databases wait for founders to update LinkedIn employment histories, publish press releases, or file SEC Form D notices. By the time a Winter 2025 or Fall 2024 company appears in Apollo with verified headcount, the CTO has already locked in their observability stack (Datadog/PostHog), database (Supabase/Neon), auth provider, and payroll vendor.</li>
+        <li><strong>Zero Technical Stack Context:</strong> Crunchbase tells you a company is in "B2B / AI." It does not tell you that the startup just opened a <em>Founding Frontend Engineer (Staff)</em> role requiring <code>React</code>, <code>TypeScript</code>, and <code>CSS</code>, or an <em>Enterprise Implementation Engineer</em> role requiring <code>AWS</code>, <code>Terraform</code>, <code>Next.js</code>, and <code>SQL</code>.</li>
+        <li><strong>Broken Decision-Maker Mapping:</strong> Early-stage YC companies rarely have a "VP of Engineering" or "Head of Procurement." The buyer is the technical co-founder—whose real bio ("Previously built data infrastructure at Meta" or "Ex-Palantir") lives on their official YC company page long before it is normalized into third-party sales intelligence tools.</li>
+        <li><strong>Punitive SaaS Seat &amp; Credit Pricing:</strong> Combining Crunchbase Pro ($588–$1,500+/yr), Apollo Organization seats ($1,188/seat/yr), and a job-change alert tool easily crosses $5,000–$15,000 per year—even if you only need 2,000 hyper-targeted startup accounts per quarter.</li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Signal-First Alternative:</strong> Instead of buying stale contact dumps, extract live startup records directly from Y Combinator's official directory and Work at a Startup pages via <a href="../tools/yc-startup-founder-leads.html"><code>murmuring_booth/yc-startup-founder-leads</code></a> ($2.00/1,000 records), then cross-reference expanding post-seed companies against live Greenhouse, Lever, and Ashby career boards with <a href="../tools/unified-ats-jobs-scraper.html"><code>murmuring_booth/unified-ats-jobs-scraper</code></a> ($1.50/1,000 job postings).
+      </div>
+
+      <h2>2. End-to-End Signal Architecture</h2>
+      <p>The pipeline below turns raw YC batch launches and live engineering requisitions into hyper-personalized, technical founder outreach—fully automated in under 5 minutes per weekly run.</p>
+
+      <div class="card mb-2">
+        <div class="code-toolbar">
+          <span class="mono">PIPELINE ARCHITECTURE &mdash; YC BATCH + LIVE ATS HIRING VELOCITY</span>
+          <span class="badge badge-cyan">Pure Async HTTP &bull; No Browser Overhead</span>
+        </div>
+        <pre><code>+-----------------------------------------------------------------------------+
+| STAGE 1: LIVE YC DIRECTORY &amp; FOUNDER ENRICHMENT                             |
+| Actor: murmuring_booth/yc-startup-founder-leads ($2.00 / 1,000 startups)    |
+| Input: batches=["W25","F24","S24"], industryFilter="B2B", hiringOnly=true   |
+| Output: website, oneLiner, tags, teamSize, openJobsCount, openRoles[].skills|
+|         founders[].{name, title, bio, linkedinUrl, twitterUrl}              |
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+| STAGE 2: ATS HIRING VELOCITY &amp; DEPARTMENT EXPANSION (POST-SEED COHORTS)     |
+| Actor: murmuring_booth/unified-ats-jobs-scraper ($1.50 / 1,000 postings)    |
+| Input: targets=["ashby:linear", "greenhouse:...", "lever:..."]              |
+| Output: sourceAts, department, team, isRemote, compensationText, publishedAt|
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+| STAGE 3: SIGNAL SCORING &amp; STACK ROUTING (Python / Clay / n8n)               |
+| - Score +40 pts: openRoles[].skills contains AWS / Terraform / PyTorch      |
+| - Score +30 pts: hiring "Founding" or "Enterprise Implementation" role      |
+| - Score +20 pts: founder bio matches ex-FAANG / infra background            |
+| - Deduplicate against CRM (HubSpot / Attio / Salesforce) by root domain     |
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+| STAGE 4: MULTI-CHANNEL TECHNICAL OUTREACH                                   |
+| - Email (Smartlead/Instantly): References exact openRole + required stack   |
+| - LinkedIn / X DM: Direct from flat founderLinkedIns[] &amp; founderTwitters[]  |
++-----------------------------------------------------------------------------+</code></pre>
+      </div>
+
+      <h2>3. Step-by-Step Technical Implementation</h2>
+
+      <h3>Step 1: Extract Actively Hiring YC Startups via Apify REST API (cURL)</h3>
+      <p>Call the synchronous Apify endpoint <code>run-sync-get-dataset-items</code> to pull enriched JSON directly without polling run status. Setting <code>hiringOnly: true</code> and <code>enrichFounders: true</code> filters out dormant companies and fetches every founder's LinkedIn/X handle, bio, and active Work at a Startup requisitions concurrently.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">bash &mdash; Synchronous cURL extraction (yc-startup-founder-leads)</span>
+          <span class="badge badge-accent">REST API v2</span>
+        </div>
+        <pre><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~yc-startup-founder-leads/run-sync-get-dataset-items?token=${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "batches": ["W25", "F24", "S24"],
+    "industryFilter": "B2B",
+    "hiringOnly": true,
+    "maxCompanies": 100,
+    "enrichFounders": true,
+    "maxConcurrency": 8
+  }' &gt; yc_b2b_hiring_leads.json</code></pre>
+      </div>
+
+      <p>For Series A/B YC alumni that have graduated from Work at a Startup to dedicated Applicant Tracking Systems, run the secondary Actor against their Greenhouse, Lever, or Ashby boards:</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">bash &mdash; Secondary ATS velocity check (unified-ats-jobs-scraper)</span>
+          <span class="badge badge-cyan">Greenhouse + Lever + Ashby</span>
+        </div>
+        <pre><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token=${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "targets": [
+      "ashby:linear",
+      "greenhouse:stripe",
+      "lever:palantir"
+    ],
+    "keywordFilter": "engineer",
+    "remoteOnly": false,
+    "maxJobsPerTarget": 25
+  }' &gt; ats_velocity_jobs.json</code></pre>
+      </div>
+
+      <h3>Step 2: Python Growth Pipeline Using <code>apify-b2b-leads</code> SDK</h3>
+      <p>Install the official zero-bloat Python SDK (<code>pip install apify-b2b-leads</code>) to score YC startups by technical skill-stack signals, isolate technical co-founders (CTO / Founder/CEO), and export a CRM-ready CSV for HubSpot, Attio, or Smartlead.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">python &mdash; yc_devtools_pipeline.py</span>
+          <span class="badge badge-green">apify-b2b-leads SDK</span>
+        </div>
+        <pre><code>import os
+from apify_b2b_leads import B2BLeadsClient, export_csv
+
+TARGET_SKILLS = {"terraform", "aws", "amazon web services (aws)", "pytorch", "typescript", "next.js", "postgresql"}
+
+def score_yc_account(startup: dict) -&gt; tuple[int, list[str], str]:
+    """Score a YC startup based on live engineering roles and technical stack signals."""
+    score = 0
+    matched_skills: set[str] = set()
+    lead_role = ""
+
+    open_roles = startup.get("openRoles") or []
+    if startup.get("isHiring") and open_roles:
+        score += 25
+        lead_role = open_roles[0].get("title", "")
+
+    for role in open_roles:
+        title_lower = (role.get("title") or "").lower()
+        if any(k in title_lower for k in ("founding", "staff", "infrastructure", "ai", "implementation")):
+            score += 15
+        for skill in role.get("skills") or []:
+            if skill.lower() in TARGET_SKILLS:
+                matched_skills.add(skill)
+
+    score += min(len(matched_skills) * 10, 40)
+    return score, sorted(matched_skills), lead_role
+
+def main():
+    with B2BLeadsClient(token=os.environ["APIFY_TOKEN"]) as client:
+        # 1. Pull actively hiring B2B YC startups across recent batches
+        yc_leads = client.find_yc_startup_founders(
+            batches=["W25", "F24", "S24"],
+            industries=["B2B"],
+            is_hiring=True,
+            max_items=150,
+            enrichFounders=True,
+        )
+
+        # 2. Optionally track ATS hiring surges on graduate YC accounts
+        ats_jobs = client.scrape_unified_ats_jobs(
+            companies=["ashby:linear", "greenhouse:stripe"],
+            keywords=["engineer", "infrastructure"],
+            max_items=60,
+        )
+        print(f"Pulled {len(yc_leads)} YC startups and {len(ats_jobs)} live ATS postings.")
+
+        # 3. Filter and build personalized outbound rows
+        qualified_rows = []
+        for s in yc_leads:
+            if s.get("status") != "Active":
+                continue
+            score, skills, top_role = score_yc_account(s)
+            if score &lt; 35:
+                continue
+
+            for f in s.get("founders") or []:
+                qualified_rows.append({
+                    "company": s["name"],
+                    "batch": s["batchCode"],
+                    "website": s.get("website"),
+                    "team_size": s.get("teamSize"),
+                    "open_jobs_count": s.get("openJobsCount"),
+                    "top_open_role": top_role,
+                    "detected_skills": ", ".join(skills),
+                    "signal_score": score,
+                    "founder_name": f.get("name"),
+                    "founder_title": f.get("title"),
+                    "founder_linkedin": f.get("linkedinUrl"),
+                    "founder_twitter": f.get("twitterUrl"),
+                    "icebreaker_hook": (
+                        f"Saw {s['name']} ({s['batchCode']}) is hiring a {top_role}"
+                        + (f" with {', '.join(skills[:3])}" if skills else "")
+                    ),
+                })
+
+        qualified_rows.sort(key=lambda r: r["signal_score"], reverse=True)
+        export_csv(qualified_rows, "yc_qualified_founders.csv")
+        print(f"Exported {len(qualified_rows)} founder records to yc_qualified_founders.csv")
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+
+      <h3>Step 3: Drop-In Clay.com HTTP API Column Configuration</h3>
+      <p>If your GTM team runs enrichment inside Clay, configure a single <strong>HTTP API</strong> action (or Webhook table) pointing at the synchronous Apify endpoint. Because <code>murmuring_booth/yc-startup-founder-leads</code> outputs flat <code>founderLinkedIns</code> and <code>founderTwitters</code> arrays alongside nested <code>founders[]</code> objects, you can feed LinkedIn URLs straight into Clay's waterfall email finder without writing custom JavaScript.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">json &mdash; Clay.com HTTP API Column Request Config</span>
+          <span class="badge badge-amber">No-Code GTM</span>
+        </div>
+        <pre><code>{
+  "method": "POST",
+  "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~yc-startup-founder-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "batches": ["W25", "F24", "S24"],
+    "industryFilter": "AI",
+    "hiringOnly": true,
+    "maxCompanies": 50,
+    "enrichFounders": true,
+    "maxConcurrency": 8
+  },
+  "clayFieldMappings": {
+    "companyName": "{{response.name}}",
+    "websiteDomain": "{{response.website}}",
+    "batchCode": "{{response.batchCode}}",
+    "openJobsCount": "{{response.openJobsCount}}",
+    "primaryRoleTitle": "{{response.openRoles[0].title}}",
+    "primaryRoleSalary": "{{response.openRoles[0].salaryRange}}",
+    "primaryRoleSkills": "{{response.openRoles[0].skills}}",
+    "founder1Name": "{{response.founders[0].name}}",
+    "founder1LinkedIn": "{{response.founderLinkedIns[0]}}",
+    "founder1Bio": "{{response.founders[0].bio}}"
+  }
+}</code></pre>
+      </div>
+
+      <h2>4. Real Verified Output Schema &amp; Sample Record</h2>
+      <p>Below is a live, unmodified production record captured from <code>murmuring_booth/yc-startup-founder-leads</code> (sanitized directly from our verified sample dataset). Notice how much actionable sales intelligence is packed into a single $0.002 record: exact salary/equity bands, required engineering stack (<code>AWS</code>, <code>TypeScript</code>, <code>SQL</code>, <code>Next.js</code>, <code>Terraform</code>), and full founder biographies.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">json &mdash; Verified live output from murmuring_booth/yc-startup-founder-leads</span>
+          <span class="badge badge-green">Verified Production Schema</span>
+        </div>
+        <pre><code>{
+  "ycId": 29251,
+  "name": "Poka Labs",
+  "slug": "poka-labs",
+  "batch": "Summer 2024",
+  "batchCode": "S24",
+  "status": "Active",
+  "oneLiner": "Helping industrial manufacturers win more business at the best price.",
+  "website": "https://www.pokalabs.com/",
+  "ycUrl": "https://www.ycombinator.com/companies/poka-labs",
+  "industries": ["B2B", "Supply Chain and Logistics"],
+  "tags": ["SaaS", "Supply Chain", "AI", "Industrial"],
+  "teamSize": 6,
+  "location": "San Francisco, CA, USA",
+  "isHiring": true,
+  "openJobsCount": 3,
+  "openRoles": [
+    {
+      "title": "Enterprise Implementation Engineer",
+      "role": "Engineering",
+      "type": "Full-time",
+      "location": "San Francisco, CA, US",
+      "salaryRange": "$160K - $220K",
+      "equityRange": "0.50% - 1.00%",
+      "minExperience": "3+ years",
+      "skills": [
+        "Amazon Web Services (AWS)",
+        "TypeScript",
+        "SQL",
+        "Data Modeling",
+        "Next.js",
+        "Terraform"
+      ],
+      "url": "https://www.ycombinator.com/companies/poka-labs/jobs/GgYyG2Y-enterprise-implementation-engineer"
+    }
+  ],
+  "companyLinkedIn": "https://www.linkedin.com/company/pokalabs/",
+  "companyTwitter": null,
+  "companyGithub": null,
+  "foundersCount": 2,
+  "founders": [
+    {
+      "name": "Malay Shah",
+      "title": "Founder/CEO",
+      "linkedinUrl": "https://linkedin.com/in/yalamshah",
+      "twitterUrl": null,
+      "bio": "Malay is the Co-Founder and CEO of Poka Labs. He earned degrees in Chemical Engineering and Economics from NC State and an MBA from Harvard Business School."
+    },
+    {
+      "name": "Andrew Bass",
+      "title": "Founder/CTO",
+      "linkedinUrl": "https://linkedin.com/in/andrewbass",
+      "twitterUrl": null,
+      "bio": "Andrew is the co-founder and CTO of Poka Labs, where he leads product and engineering. Before Poka, he built critical data infrastructure at Meta and revenue optimization software at a Series A mobility startup."
+    }
+  ],
+  "founderLinkedIns": [
+    "https://linkedin.com/in/yalamshah",
+    "https://linkedin.com/in/andrewbass"
+  ],
+  "founderTwitters": [],
+  "scrapedAt": "2026-12-17T09:02:05.771928Z"
+}</code></pre>
+      </div>
+
+      <p>Look at how that single record writes your cold email for you: if you sell Terraform cloud governance, AWS FinOps, or Next.js observability, you know <strong>Andrew Bass (CTO, ex-Meta data infrastructure)</strong> is actively hiring an <strong>Enterprise Implementation Engineer ($160K–$220K)</strong> to scale an <strong>AWS + Terraform + Next.js</strong> stack for industrial customers. That message converts at 8–15% reply rates instead of 0.5%.</p>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown</h2>
+      <p>Because both Actors run on lightweight async HTTP extraction with Apify Pay-Per-Event billing, you never pay for idle seats, annual contracts, or unverified filler records.</p>
+
+      <div class="table-wrap mb-2">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Stack Option</th>
+              <th>Pricing Model</th>
+              <th>Cost per 1,000 Enriched Accounts</th>
+              <th>Live Hiring &amp; Skill Stack?</th>
+              <th>YC Batch Indexing Lag</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Murmuring Booth YC + ATS Pipeline</strong></td>
+              <td>Pay-Per-Event (Apify)</td>
+              <td class="cell-mono text-emerald">$2.00 – $3.50</td>
+              <td>Yes (Work at a Startup + 3 ATS)</td>
+              <td>0 days (Real-time)</td>
+            </tr>
+            <tr>
+              <td>Crunchbase Pro + Export Add-on</td>
+              <td>Annual seat license</td>
+              <td class="cell-mono">$49.00 – $125.00+</td>
+              <td>No job-level tech skills</td>
+              <td>30–90 days</td>
+            </tr>
+            <tr>
+              <td>Apollo.io Organization Plan</td>
+              <td>$119/mo/user + credits</td>
+              <td class="cell-mono">$60.00 – $150.00</td>
+              <td>Delayed LinkedIn scrape</td>
+              <td>45–120 days</td>
+            </tr>
+            <tr>
+              <td>Harmonic.ai / PitchBook Startup Intel</td>
+              <td>Enterprise annual contract</td>
+              <td class="cell-mono">$300.00 – $1,000.00+</td>
+              <td>Partial (no raw ATS JSON)</td>
+              <td>7–30 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Practical Budget Math:</strong> Refreshing the latest 4 YC batches (~800 companies) every Monday costs <strong>$1.60/week ($6.40/month)</strong>. Adding weekly ATS job-board velocity tracking across 200 priority Series A/B alumni (~2,000 open roles) adds just <strong>$3.00/week</strong>. Total recurring data spend: under <strong>$20/month</strong>.
+      </div>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list mb-3">
+        <details class="faq-item" open>
+          <summary>Why are Apollo and Crunchbase unreliable for newly launched Y Combinator batches?</summary>
+          <p>Traditional B2B databases rely on delayed LinkedIn crawls and SEC Form D filings that often lag 60 to 120 days behind YC Demo Day. During the critical post-Demo-Day window when founders are selecting their CI/CD, observability, auth, payroll, and security vendors, static databases either lack the startup entirely or show outdated pre-YC roles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does combining yc-startup-founder-leads with unified-ats-jobs-scraper improve outbound reply rates?</summary>
+          <p><code>yc-startup-founder-leads</code> extracts batch metadata, founder LinkedIn and X URLs, bios, and YC Work at a Startup open roles with salary bands and required skills. Pairing it with <code>unified-ats-jobs-scraper</code> tracks ongoing hiring velocity on Greenhouse, Lever, and Ashby career boards so you can trigger outreach the exact week a startup hires its first Founding Infrastructure Engineer or Enterprise Implementation Engineer.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does it cost to build a 1,000-startup YC outbound dataset with live hiring signals?</summary>
+          <p><code>murmuring_booth/yc-startup-founder-leads</code> is billed on Apify Pay-Per-Event at $2.00 per 1,000 enriched startup records ($0.002/record), and <code>murmuring_booth/unified-ats-jobs-scraper</code> is $1.50 per 1,000 normalized ATS job postings. Extracting 1,000 YC startups plus 2,000 live ATS job postings costs $5.00 total with zero monthly seat lock-in.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I run this YC founder pipeline directly inside Clay.com or n8n without writing backend code?</summary>
+          <p>Yes. Both Actors expose synchronous Apify REST API endpoints (<code>/run-sync-get-dataset-items</code>) that return clean JSON arrays directly into a Clay HTTP API enrichment column or an n8n HTTP Request node, including flat <code>founderLinkedIns</code> and <code>founderTwitters</code> arrays that require zero complex JSONPath flattening.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which YC batch codes are supported by murmuring_booth/yc-startup-founder-leads?</summary>
+          <p>The Actor supports short batch codes such as <code>W25</code>, <code>F24</code>, <code>S24</code>, <code>P25</code>, full season names like <code>Winter 2025</code> or <code>Fall 2024</code>, or an empty array <code>[]</code> to scan newest-first across the entire Y Combinator directory.</p>
+        </details>
+      </div>
+
+      <section class="cta-banner">
+        <div>
+          <h3>Deploy Your Live YC Founder Pipeline Today</h3>
+          <p>Start extracting enriched YC founder profiles, LinkedIn/X URLs, and Work at a Startup skill-stack hiring signals for $2.00 per 1,000 records—no subscription required.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/yc-startup-founder-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/yc-startup-founder-leads.html">View Tool Docs &amp; Samples</a>
+          <a class="btn btn-ghost" href="../tools/unified-ats-jobs-scraper.html">Explore ATS Jobs Actor</a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand mb-1" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted" style="font-size:0.86rem;">25 commercial Pay-Per-Event B2B Lead Generation &amp; Intelligence APIs on Apify Store. Pure async HTTP, zero seat lock-in.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Actors</a></li>
+          <li><a href="../index.html#playbooks">Growth Playbooks</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">ROI Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startup &amp; Founder Leads</a></li>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/appstore-aso-reviews.html">Apple App Store Reviews</a></li>
+          <li><a href="../tools/us-federal-contract-leads.html">US Federal Contract Leads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Links</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store Profile</a></li>
+          <li><a href="https://apify.com/murmuring_booth/yc-startup-founder-leads" target="_blank" rel="noopener">Run YC Founder Actor</a></li>
+          <li><a href="https://apify.com/murmuring_booth/unified-ats-jobs-scraper" target="_blank" rel="noopener">Run Unified ATS Actor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth. All rights reserved.</span>
+      <span>Pay-Per-Event B2B Data Infrastructure</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

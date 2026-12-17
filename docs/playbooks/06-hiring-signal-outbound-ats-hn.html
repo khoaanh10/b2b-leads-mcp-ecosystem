@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiring-Signal Outbound: Turning Greenhouse, Lever, Ashby &amp; HN Jobs into B2B Sales Triggers | Murmuring Booth</title>
+  <meta name="description" content="B2B RevOps and recruiting playbook: monitor live Greenhouse, Lever, and Ashby ATS boards plus Hacker News Who-Is-Hiring threads to trigger high-intent outbound sales campaigns at $1.50 per 1,000 job records.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/06-hiring-signal-outbound-ats-hn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hiring-Signal Outbound: Turning Greenhouse, Lever, Ashby &amp; HN Jobs into B2B Sales Triggers">
+  <meta property="og:description" content="Replace $25k/yr Bombora and LinkedIn Sales Nav intent feeds with first-party ATS job board and Hacker News hiring signals for $1.50/1k records.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/06-hiring-signal-outbound-ats-hn.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hiring-Signal Outbound: Greenhouse, Lever, Ashby &amp; HN Sales Triggers">
+  <meta name="twitter:description" content="Build a real-time B2B hiring-velocity trigger engine using unified ATS scraping, Hacker News Who-Is-Hiring, Python, Clay, and n8n.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Hiring-Signal Outbound: Turning Greenhouse, Lever, Ashby & HN Jobs into B2B Sales Triggers",
+  "description": "Technical B2B GTM playbook showing how to turn live Greenhouse, Lever, Ashby, and Hacker News Who-Is-Hiring job postings into real-time outbound sales triggers and recruiting pipelines.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal/"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "articleSection": "Recruiting & B2B Sales",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/06-hiring-signal-outbound-ats-hn.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why monitor Greenhouse, Lever, and Ashby directly instead of scraping LinkedIn Jobs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LinkedIn Jobs suffers from aggressive anti-bot throttling, reposted ghost listings, and 2-7 day syndication lag. Querying Greenhouse, Lever, and Ashby boards directly via murmuring_booth/unified-ats-jobs-scraper gives you zero-lag first-party data—including exact department, team, remote flag, and live job URL—for $1.50 per 1,000 postings with zero residential proxy costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Hacker News 'Who is hiring?' complement ATS board monitoring?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seed and Series A startups often hire their first 5-15 engineers directly on Hacker News's monthly 'Ask HN: Who is hiring?' thread before they ever purchase Greenhouse or Ashby. Pairing murmuring_booth/hn-hiring-launch-leads ($1.80/1k) with unified-ats-jobs-scraper lets you capture early-stage technical founders posting explicit salary bands, tech stacks, and direct hiring manager emails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What target formats does murmuring_booth/unified-ats-jobs-scraper accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The targets array accepts shorthand strings ('greenhouse:stripe', 'lever:palantir', 'ashby:linear'), full career board URLs ('https://jobs.ashbyhq.com/linear'), or structured JSON objects ({'provider': 'greenhouse', 'slug': 'stripe'}), and normalizes all three ATS providers into a single identical output schema."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can B2B SaaS sales teams turn job descriptions into concrete buying triggers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use keywordFilter to isolate high-intent roles or tool mentions inside descriptionSnippet—for example, a company opening its first 'SOC 2 / Security Engineer' role signals compliance software budget, a 'RevOps / Salesforce Admin' role signals GTM tooling spend, and 'Staff AI / LLM Engineer' signals cloud inference and observability demand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost to monitor 500 target accounts weekly for hiring triggers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If 500 target accounts average 10 open roles each (5,000 job records per scan), running murmuring_booth/unified-ats-jobs-scraper at $1.50 per 1,000 results costs $7.50 per scan—roughly $30/month for weekly first-party hiring-velocity intelligence across your entire ABM list, compared to $1,500-$3,000/month for legacy intent platforms."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>06 &middot; Hiring-Signal Outbound (ATS + HN)</span>
+      </nav>
+
+      <div class="badge-row mb-2">
+        <span class="badge badge-cyan">Recruiting &amp; B2B Sales</span>
+        <span class="badge badge-accent">Primary: unified-ats-jobs-scraper</span>
+        <span class="badge badge-emerald">Secondary: hn-hiring-launch-leads</span>
+        <span class="badge">$1.50 / 1,000 Jobs</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Hiring-Signal Outbound: Turning Greenhouse, Lever, Ashby &amp; HN Jobs into B2B Sales Triggers</h1>
+      <p class="hero-subtitle">
+        Job postings are the highest-signal, publicly audited indicator of approved departmental budget. Stop paying $25,000/year for noisy third-party &ldquo;intent data&rdquo;&mdash;stream live, normalized postings directly from Greenhouse, Lever, Ashby, and Hacker News <em>Who is hiring?</em> threads into Clay, n8n, or your CRM for $1.50 per 1,000 roles.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/unified-ats-jobs-scraper" target="_blank" rel="noopener">Run Unified ATS Scraper on Apify &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/unified-ats-jobs-scraper.html">Inspect ATS Schema &amp; Samples</a>
+        <a class="btn btn-ghost" href="../tools/hn-hiring-launch-leads.html">View HN Hiring Actor</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.50</div>
+          <div class="kpi-label">Cost per 1,000 normalized ATS job records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">3-in-1 ATS</div>
+          <div class="kpi-label">Greenhouse, Lever &amp; Ashby unified schema</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">+ HN Thread</div>
+          <div class="kpi-label">Early-stage startups + explicit salary bands</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-amber">Zero Lag</div>
+          <div class="kpi-label">Direct first-party board APIs, no proxies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="prose" style="max-width:none;">
+
+        <h2>1. Executive Problem Statement: Why Generic Intent Feeds &amp; Apollo Filters Miss Real Buying Windows</h2>
+        <p>
+          Most B2B outbound sequences fail because they rely on static firmographics (industry, employee count, funding round from 18 months ago) or opaque &ldquo;surge intent&rdquo; scores from Bombora and 6sense that merely indicate someone on a shared corporate IP read a blog post. Neither tells an Account Executive <em>which department just unlocked new budget this week</em>.
+        </p>
+        <p>
+          Headcount requisition data solves this completely: a VP does not publish an open requisition on Ashby, Greenhouse, or Lever unless finance has already signed off on the budget. Better still, the job description itself discloses the exact software stack, pain points, and strategic initiatives the new hire will own:
+        </p>
+        <ul>
+          <li><strong>Compliance &amp; Security Sellers:</strong> A Series A/B startup posting its first <em>Security Engineer</em> or mentioning &ldquo;SOC 2 / ISO 27001&rdquo; inside an Ashby posting is entering a 90-day compliance buying window.</li>
+          <li><strong>DevTools, Cloud &amp; AI Infrastructure Sellers:</strong> A spike in <em>Staff ML / Agentic AI Engineer</em> or <em>Kubernetes SRE</em> roles across Greenhouse and Hacker News signals immediate infrastructure spend.</li>
+          <li><strong>Recruiting &amp; EOR Agencies:</strong> An account suddenly opening 5+ <code>isRemote: true</code> roles across Europe or LATAM needs technical recruiting capacity or EOR/payroll software immediately.</li>
+          <li><strong>Why LinkedIn Scrapers Break:</strong> Scraping LinkedIn Jobs requires expensive residential proxies, triggers frequent CAPTCHAs, and mixes stale promoted &ldquo;evergreen&rdquo; ads with genuine openings. Going directly to the company&rsquo;s first-party ATS board&mdash;and pairing it with Hacker News&rsquo;s monthly <em>Who is hiring?</em> thread for stealth/seed startups&mdash;eliminates noise and cuts data cost by 95%.</li>
+        </ul>
+
+        <div class="callout callout-emerald">
+          <strong>The Engineering Fix:</strong> Combine <a href="../tools/unified-ats-jobs-scraper.html"><code>murmuring_booth/unified-ats-jobs-scraper</code></a> (which normalizes Greenhouse, Lever, and Ashby into a single schema at $1.50/1k) with <a href="../tools/hn-hiring-launch-leads.html"><code>murmuring_booth/hn-hiring-launch-leads</code></a> (which parses the latest monthly <em>Ask HN: Who is hiring?</em> thread into structured company domains, salary ranges, and direct apply/email contacts at $1.80/1k). Diff runs weekly to detect <strong>net-new</strong> roles the day they go live.
+        </div>
+
+        <h2>2. End-to-End Hiring-Signal Outbound Architecture</h2>
+        <p>
+          This architecture powers both ABM sales teams (tracking 200&ndash;2,000 named target accounts) and technical recruiting/staffing firms (spotting fast-hiring startups with explicit compensation bands).
+        </p>
+
+        <pre><code>┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 1A: NAMED-ACCOUNT ATS MONITOR ($1.50 / 1,000 jobs)                        │
+│  Actor: murmuring_booth/unified-ats-jobs-scraper                                 │
+│  Input: targets=["greenhouse:stripe","lever:palantir","ashby:linear", ...],      │
+│         keywordFilter="AI", remoteOnly=false                                     │
+│    └─► Returns normalized sourceAts, companySlug, title, department, isRemote    │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│  STAGE 1B: SEED / EARLY-STAGE HIRING FEED ($1.80 / 1,000 leads)                  │
+│  Actor: murmuring_booth/hn-hiring-launch-leads                                   │
+│  Input: mode="who_is_hiring", keywordFilter="AI"                                 │
+│    └─► Returns companyDomain, rolesText, salaryText, contactEmails, authorHandle │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ Unified Hiring Signal Stream
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 2: DELTA DIFF &amp; TRIGGER CLASSIFICATION (Python / Clay / n8n)              │
+│    ├─► Deduplicate against previously seen jobId / hnUrl in Postgres or Airtable │
+│    ├─► Compute Hiring Velocity: count(net_new_roles_7d) per companySlug          │
+│    └─► Tag Buying Trigger: "AI_BUILD", "FIRST_REVOPS", "GLOBAL_REMOTE_EXPANSION" │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ High-Intent Trigger Accounts
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 3: DECISION-MAKER ROUTING &amp; CONTEXTUAL OUTBOUND                           │
+│    ├─► Map department ("Engineering" -&gt; VP Eng/CTO, "GTM" -&gt; VP Sales/RevOps)    │
+│    ├─► Cite exact job title + jobUrl / salaryText in personalized email Line 1   │
+│    └─► Dispatch to Salesforce / HubSpot / Smartlead + Slack #sales-triggers      │
+└──────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+        <h2>3. Step-by-Step Implementation (Copy-Pasteable Code)</h2>
+        <p>
+          Deploy the unified ATS monitor with a single synchronous API call, combine it with Hacker News <em>Who is hiring?</em> in Python to score account hiring velocity, or wire it into an automated n8n / Clay weekly trigger workflow.
+        </p>
+
+        <div class="tabs-container mt-2" data-tabs="playbook-code">
+          <div class="tabs-header">
+            <div class="tab-list">
+              <button type="button" class="tab-btn active" data-tab="curl">1. Apify REST API (cURL)</button>
+              <button type="button" class="tab-btn" data-tab="python">2. Python ATS + HN Trigger Engine</button>
+              <button type="button" class="tab-btn" data-tab="clay-n8n">3. Clay HTTP Column &amp; n8n JSON</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-code">Copy Snippet</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="curl">
+            <div class="code-toolbar">
+              <span>Query Greenhouse, Lever, and Ashby boards simultaneously with a unified output schema</span>
+              <span class="mono">POST /v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items</span>
+            </div>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "targets": [
+      "greenhouse:stripe",
+      "lever:palantir",
+      "ashby:linear",
+      "https://jobs.ashbyhq.com/ramp",
+      "https://boards.greenhouse.io/vercel"
+    ],
+    "keywordFilter": "engineer",
+    "remoteOnly": false,
+    "maxJobsPerBoard": 25
+  }'</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="python">
+            <div class="code-toolbar">
+              <span>Python 3.10+ &middot; Aggregates ATS hiring velocity + Hacker News Who-Is-Hiring leads into B2B triggers</span>
+              <span class="mono">pip install httpx</span>
+            </div>
+<pre><code>import os
+from collections import defaultdict
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE = "https://api.apify.com/v2/acts"
+
+
+def run_actor_sync(actor_slug: str, payload: dict, timeout: float = 180.0) -> list[dict]:
+    url = f"{BASE}/{actor_slug}/run-sync-get-dataset-items"
+    with httpx.Client(timeout=timeout) as client:
+        resp = client.post(url, params={"token": APIFY_TOKEN}, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+
+def collect_hiring_triggers(ats_targets: list[str], keyword: str = "AI") -&gt; dict:
+    # 1. Pull live roles from Greenhouse, Lever, and Ashby ($1.50 / 1,000 jobs)
+    ats_jobs = run_actor_sync(
+        "murmuring_booth~unified-ats-jobs-scraper",
+        {
+            "targets": ats_targets,
+            "keywordFilter": keyword,
+            "remoteOnly": False,
+            "maxJobsPerBoard": 50,
+        },
+    )
+
+    # Group by company to compute departmental hiring velocity
+    by_company = defaultdict(list)
+    for job in ats_jobs:
+        by_company[job["companySlug"]].append(job)
+
+    ats_triggers = []
+    for slug, roles in by_company.items():
+        remote_count = sum(1 for r in roles if r.get("isRemote"))
+        ats_triggers.append({
+            "company": slug,
+            "source": roles[0]["sourceAts"],
+            "matchingOpenRoles": len(roles),
+            "remoteRoles": remote_count,
+            "sampleTitle": roles[0]["title"],
+            "sampleJobUrl": roles[0]["jobUrl"],
+            "triggerReason": f"Hiring {len(roles)} '{keyword}' roles on {roles[0]['sourceAts']}",
+        })
+
+    # 2. Pull early-stage startups from Ask HN: Who is hiring? ($1.80 / 1,000 leads)
+    hn_leads = run_actor_sync(
+        "murmuring_booth~hn-hiring-launch-leads",
+        {
+            "mode": "who_is_hiring",
+            "keywordFilter": keyword,
+            "maxItems": 40,
+        },
+    )
+
+    hn_triggers = [
+        {
+            "company": row.get("companyName"),
+            "domain": row.get("companyDomain"),
+            "rolesText": row.get("rolesText"),
+            "salaryText": row.get("salaryText"),
+            "contactEmails": row.get("contactEmails", []),
+            "applyUrls": row.get("applyUrls", []),
+            "hnUrl": row.get("hnUrl"),
+        }
+        for row in hn_leads
+        if row.get("companyDomain") or row.get("contactEmails")
+    ]
+
+    return {
+        "ats_triggers": sorted(ats_triggers, key=lambda x: x["matchingOpenRoles"], reverse=True),
+        "hn_triggers": hn_triggers,
+    }
+
+
+if __name__ == "__main__":
+    result = collect_hiring_triggers(
+        ["ashby:linear", "greenhouse:stripe", "lever:palantir"],
+        keyword="engineer",
+    )
+    print(f"ATS trigger accounts: {len(result['ats_triggers'])} | HN startup triggers: {len(result['hn_triggers'])}")</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="clay-n8n">
+            <div class="code-toolbar">
+              <span>n8n HTTP Request Node JSON for automated daily ATS hiring-trigger ingestion</span>
+              <span class="mono">n8n-nodes-base.httpRequest</span>
+            </div>
+<pre><code>{
+  "name": "Poll Target Accounts ATS Boards",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "position": [420, 260],
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"targets\": [\"ashby:linear\", \"greenhouse:stripe\", \"lever:palantir\"],\n  \"keywordFilter\": \"{{ $json.triggerKeyword }}\",\n  \"remoteOnly\": false,\n  \"maxJobsPerBoard\": 25\n}",
+    "options": {
+      "timeout": 120000
+    }
+  }
+}</code></pre>
+            <p class="text-muted mt-2" style="font-size:0.88rem;">
+              <strong>Clay.com ABM Account Table setup:</strong> Store each target account&rsquo;s career board URL (e.g. <code>https://jobs.ashbyhq.com/linear</code>) in a column named <code>ats_url</code>. Add an HTTP API column calling <code>POST https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token={{YOUR_TOKEN}}</code> with body <code>{"targets": ["{{ats_url}}"], "keywordFilter": "Security", "maxJobsPerBoard": 10}</code>. Whenever array length <code>&gt; 0</code>, trigger your Clay People Search to pull the VP of Engineering or CISO and inject <code>{{jobs[0].title}}</code> directly into your outbound opener.
+            </p>
+          </div>
+        </div>
+
+        <h2>4. Verified Output Schema &amp; Live Sample Records</h2>
+        <p>
+          Below is a real, unmodified record from <a href="../tools/unified-ats-jobs-scraper.html"><code>murmuring_booth/unified-ats-jobs-scraper</code></a> (Ashby) alongside a real record from <a href="../tools/hn-hiring-launch-leads.html"><code>murmuring_booth/hn-hiring-launch-leads</code></a> (<em>Ask HN: Who is hiring?</em>), illustrating how both feeds slot cleanly into the same outbound trigger pipeline:
+        </p>
+
+        <h3>Primary Feed: Unified ATS Record (<code>ashby:linear</code>)</h3>
+<pre><code>{
+  "sourceAts": "ashby",
+  "companySlug": "linear",
+  "jobId": "d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+  "title": "Senior / Staff Fullstack Engineer",
+  "department": "Product",
+  "team": "Engineering",
+  "location": "Europe",
+  "isRemote": true,
+  "employmentType": "Full-time",
+  "compensationText": null,
+  "publishedAt": "2021-04-27T20:13:45.158+00:00",
+  "updatedAt": null,
+  "jobUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+  "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we're shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies...",
+  "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+}</code></pre>
+
+        <h3>Secondary Feed: Hacker News <em>Who is hiring?</em> Record (<code>Exponent</code>)</h3>
+<pre><code>{
+  "mode": "who_is_hiring",
+  "sourceThreadId": "50716606",
+  "sourceThreadTitle": "Ask HN: Who is hiring? (December 2026)",
+  "companyName": "Exponent",
+  "companyUrl": "https://exponentfi.com",
+  "companyDomain": "exponentfi.com",
+  "rolesText": "Senior Software Engineer, Software Engineer",
+  "locationText": "New York City (Flatiron)",
+  "isRemote": false,
+  "salaryText": "Senior $175k-$190k, Software Engineer $130k-$145k, plus bonus and equity",
+  "contactEmails": [],
+  "applyUrls": [
+    "https://exponentfi.com/careers",
+    "https://exponentfi.com/careers#senior-software-engineer"
+  ],
+  "authorHandle": "max-exp",
+  "postedAt": "2026-12-16T16:37:54Z",
+  "hnUrl": "https://news.ycombinator.com/item?id=50922007",
+  "scrapedAt": "2026-12-17T11:24:54Z"
+}</code></pre>
+
+        <h3>Sales Trigger Mapping Table</h3>
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Source Actor</th>
+                <th>RevOps / Recruiting Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-mono">sourceAts + companySlug</td>
+                <td><code>unified-ats-jobs-scraper</code></td>
+                <td>Identifies ATS tech stack (useful for HRTech/recruiting sellers) and groups roles to compute weekly hiring velocity.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">title + department + team</td>
+                <td><code>unified-ats-jobs-scraper</code></td>
+                <td>Routes the trigger to the exact buyer persona (e.g., <code>department == "Security"</code> &rarr; CISO; <code>team == "RevOps"</code> &rarr; VP Sales).</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">isRemote + location</td>
+                <td><code>unified-ats-jobs-scraper</code></td>
+                <td>Triggers EOR, global payroll, and distributed-team SaaS plays when companies open cross-border remote roles.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">salaryText + companyDomain</td>
+                <td><code>hn-hiring-launch-leads</code></td>
+                <td>Qualifies cash-rich seed/Series A engineering teams paying $175k+ base and gives recruiters instant comp benchmarks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Unit Economics: First-Party ATS &amp; HN Triggers vs. Legacy Intent Platforms</h2>
+        <p>
+          Intent data vendors charge five-figure annual platform licenses for black-box IP matching. By polling first-party ATS APIs and Hacker News directly on Apify Pay-Per-Event, you pay pennies per run and retain full transparency over every trigger.
+        </p>
+
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform / Data Source</th>
+                <th>Pricing Model</th>
+                <th>Cost per 1,000 Job Signals</th>
+                <th>First-Party Freshness</th>
+                <th>Normalized Multi-ATS Schema</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Murmuring Booth Unified ATS API</strong></td>
+                <td>Apify Pay-Per-Event ($1.50/1k)</td>
+                <td class="text-emerald mono"><strong>$1.50</strong></td>
+                <td>Real-time (0-day lag)</td>
+                <td>Yes (Greenhouse, Lever, Ashby)</td>
+              </tr>
+              <tr>
+                <td><strong>Murmuring Booth HN Hiring Leads</strong></td>
+                <td>Apify Pay-Per-Event ($1.80/1k)</td>
+                <td class="text-emerald mono"><strong>$1.80</strong></td>
+                <td>Real-time monthly thread</td>
+                <td>Structured domain + salary + emails</td>
+              </tr>
+              <tr>
+                <td>PredictLeads / Coresignal Jobs API</td>
+                <td>$500&ndash;$2,000/mo API subscription</td>
+                <td class="text-amber mono">$50.00&ndash;$150.00</td>
+                <td>3&ndash;14 day index lag</td>
+                <td>Partial</td>
+              </tr>
+              <tr>
+                <td>Bombora / 6sense Intent</td>
+                <td>$25,000&ndash;$60,000/yr contract</td>
+                <td class="text-amber mono">$500+ (opaque)</td>
+                <td>Weekly IP rollups</td>
+                <td>No job-level granularity</td>
+              </tr>
+              <tr>
+                <td>Custom Browser Scraper (LinkedIn)</td>
+                <td>Proxies + headless compute + dev ops</td>
+                <td class="text-amber mono">$25.00&ndash;$80.00 + breakage</td>
+                <td>Throttled / CAPTCHA-gated</td>
+                <td>Requires constant maintenance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list mt-2">
+          <details class="faq-item" open>
+            <summary>Why monitor Greenhouse, Lever, and Ashby directly instead of scraping LinkedIn Jobs?</summary>
+            <p>LinkedIn Jobs suffers from aggressive anti-bot throttling, reposted ghost listings, and 2&ndash;7 day syndication lag. Querying Greenhouse, Lever, and Ashby boards directly via <code>murmuring_booth/unified-ats-jobs-scraper</code> gives you zero-lag first-party data&mdash;including exact department, team, remote flag, and live job URL&mdash;for $1.50 per 1,000 postings with zero residential proxy costs.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Hacker News &lsquo;Who is hiring?&rsquo; complement ATS board monitoring?</summary>
+            <p>Seed and Series A startups often hire their first 5&ndash;15 engineers directly on Hacker News&rsquo;s monthly <em>Ask HN: Who is hiring?</em> thread before they ever purchase Greenhouse or Ashby. Pairing <code>murmuring_booth/hn-hiring-launch-leads</code> ($1.80/1k) with <code>unified-ats-jobs-scraper</code> lets you capture early-stage technical founders posting explicit salary bands, tech stacks, and direct hiring manager emails.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What target formats does murmuring_booth/unified-ats-jobs-scraper accept?</summary>
+            <p>The <code>targets</code> array accepts shorthand strings (<code>"greenhouse:stripe"</code>, <code>"lever:palantir"</code>, <code>"ashby:linear"</code>), full career board URLs (<code>"https://jobs.ashbyhq.com/linear"</code>), or structured JSON objects (<code>{"provider": "greenhouse", "slug": "stripe"}</code>), and normalizes all three ATS providers into a single identical output schema.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can B2B SaaS sales teams turn job descriptions into concrete buying triggers?</summary>
+            <p>Use <code>keywordFilter</code> to isolate high-intent roles or tool mentions inside <code>descriptionSnippet</code>&mdash;for example, a company opening its first &ldquo;SOC 2 / Security Engineer&rdquo; role signals compliance software budget, a &ldquo;RevOps / Salesforce Admin&rdquo; role signals GTM tooling spend, and &ldquo;Staff AI / LLM Engineer&rdquo; signals cloud inference and observability demand.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does it cost to monitor 500 target accounts weekly for hiring triggers?</summary>
+            <p>If 500 target accounts average 10 open roles each (5,000 job records per scan), running <code>murmuring_booth/unified-ats-jobs-scraper</code> at $1.50 per 1,000 results costs $7.50 per scan&mdash;roughly $30/month for weekly first-party hiring-velocity intelligence across your entire ABM list, compared to $1,500&ndash;$3,000/month for legacy intent platforms.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>Turn Live Hiring Velocity into Pipeline Today</h3>
+          <p>Launch <code>murmuring_booth/unified-ats-jobs-scraper</code> ($1.50/1k) and <code>hn-hiring-launch-leads</code> ($1.80/1k) on Apify Store and wire first-party buying triggers straight into Clay, n8n, or your CRM.</p>
+        </div>
+        <div class="hero-actions mb-0">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/unified-ats-jobs-scraper" target="_blank" rel="noopener">Launch on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/unified-ats-jobs-scraper.html">ATS Schema &amp; Samples</a>
+          <a class="btn btn-ghost" href="../tools/hn-hiring-launch-leads.html">HN Hiring Leads Actor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Playbook Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/hn-hiring-launch-leads.html">HN Hiring &amp; Launch Leads</a></li>
+          <li><a href="../tools/podcast-host-email-leads.html">Podcast Host Email Leads</a></li>
+          <li><a href="../tools/chrome-webstore-intel.html">Chrome Web Store Intel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+  var copyBtn = document.getElementById('btn-copy-code');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="playbook-code"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

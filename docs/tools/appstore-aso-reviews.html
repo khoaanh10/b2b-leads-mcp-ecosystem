@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper — $1.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pu. Transparent $1.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/appstore-aso-reviews.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper — $1.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pu. Transparent $1.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/appstore-aso-reviews.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper — $1.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pu. Transparent $1.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Apple App Store ASO Metadata & Multi-Country Reviews Scraper",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pure async HTTP JSON APIs.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/appstore-aso-reviews.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "1.00",
+    "priceCurrency": "USD",
+    "description": "$1.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/appstore-aso-reviews"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Apple App Store ASO Metadata & Multi-Country Reviews Scraper cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $1.00 per 1,000 results ($0.001 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Apple App Store ASO Metadata & Multi-Country Reviews Scraper directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/appstore-aso-reviews straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>appstore-aso-reviews</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Mobile &amp; Apps</span>
+        <span class="badge badge-green">$1.00 / 1,000 results ($0.001 / item)</span>
+        <span class="badge badge-cyan">25 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper</h1>
+      <p class="hero-subtitle">Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pure async HTTP JSON APIs.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/appstore-aso-reviews" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (25)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">9</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/appstore-aso-reviews</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Zero-Browser Async Speed: Runs pure httpx JSON requests—no Playwright or Chromium overhead, delivering fast runs and predictable low compute usage.</li><li>ASO Metadata + Review Join: Enriches every review with live storefront rating, total rating count, current app version, bundle ID, and developer profile links.</li><li>Dynamic Keyword Discovery (searchTerm): Discover competitors by keyword via the iTunes Search API, pass direct numeric appIds, or paste full apps.apple.com URLs.</li><li>Multi-Country Storefronts (countries): Pull localized reviews and storefront metadata across multiple ISO country codes (us, gb, ca, au, de, jp, and more).</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/appstore-aso-reviews</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (25 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 25)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (25 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $1.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordType</th><th>appId</th><th>appName</th><th>developerName</th><th>developerUrl</th><th>bundleId</th><th>appRating</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+<tr><td class="cell-truncate" title="review">review</td><td class="cell-truncate" title="6448311069">6448311069</td><td class="cell-truncate" title="ChatGPT">ChatGPT</td><td class="cell-truncate" title="OpenAI OpCo, LLC">OpenAI OpCo, LLC</td><td class="cell-truncate" title="https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4">https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4</td><td class="cell-truncate" title="com.openai.chat">com.openai.chat</td><td class="cell-truncate" title="4.82164">4.82164</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918261970&quot;,
+    &quot;author&quot;: &quot;Stbw05&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;The BEST&quot;,
+    &quot;content&quot;: &quot;Literally a life saver!!&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:43:51-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918249422&quot;,
+    &quot;author&quot;: &quot;123 I saw me&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;ChatGPT&quot;,
+    &quot;content&quot;: &quot;Best app I probably ever got&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:39:14-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918248832&quot;,
+    &quot;author&quot;: &quot;Luna Luna 444&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;Excelente&quot;,
+    &quot;content&quot;: &quot;Es excelente ,ayuda muchísimo&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:39:02-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918247326&quot;,
+    &quot;author&quot;: &quot;ElloKeo&quot;,
+    &quot;rating&quot;: 3,
+    &quot;title&quot;: &quot;Please Keep GPT-5.6 Sol&quot;,
+    &quot;content&quot;: &quot;I genuinely love ChatGPT and use it every day, which is exactly why I’m so disappointed that GPT-5.6 Sol is being retired from ChatGPT.\n\nDifferent models do not feel interchangeable. Over time, I’ve built long-running conversations and workflows with 5.6 Sol, and newer models don’t reproduce the same conversational judgment, humor, initiative, writing style, or ability to use accumulated context naturally. Moving memories and instructions to another model does not recreate the same experience.\n\nPlease keep GPT-5.6 Sol available as an optional legacy model for paying users. I would gladly accept reduced usage limits or even pay extra for continued access. I’m not asking for it to remain the default or to stop development of newer models. I just want meaningful model choice.\n\nRetiring it on December 23, right before Christmas, is also pretty brutal timing for users who have spent months building workflows around it.\n\nPlease reconsider. Some of us really, really love Sol.\n\n\nUpdated - I do not care for the impersonal greeting upon opening the app, why bother putting preferences if the greeting will not utilize them?&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:38:29-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918245586&quot;,
+    &quot;author&quot;: &quot;Comet1969&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;He’s nice&quot;,
+    &quot;content&quot;: &quot;He’s super good&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:37:50-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918243465&quot;,
+    &quot;author&quot;: &quot;I lo v e s o c c e r&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;Amazing&quot;,
+    &quot;content&quot;: &quot;Absolutely world class. This is what I love to see from AI or SI&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:37:06-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918237707&quot;,
+    &quot;author&quot;: &quot;Gordo🤦&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;Good&quot;,
+    &quot;content&quot;: &quot;Good&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:35:01-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918236753&quot;,
+    &quot;author&quot;: &quot;TonytheGun&quot;,
+    &quot;rating&quot;: 5,
+    &quot;title&quot;: &quot;Top dog&quot;,
+    &quot;content&quot;: &quot;Mind blowing&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:34:41-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918232509&quot;,
+    &quot;author&quot;: &quot;Oooopopggg&quot;,
+    &quot;rating&quot;: 4,
+    &quot;title&quot;: &quot;g᥆᥆ძ&quot;,
+    &quot;content&quot;: &quot;Ĭ̈t̆̈ 𝕚𝕤 𝒂 ᘜOOᗪ ᴀᴘᴘ 𝓽𝓸 ｈｏｕｓｅ 𝘵𝘰 𝗺𝗮𝗸𝗲  αѕ ᵐᵃⁿʸ ƈσσʅ 𝚝𝚑𝚒𝚗𝚐𝚜&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:33:07-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  },
+  {
+    &quot;recordType&quot;: &quot;review&quot;,
+    &quot;appId&quot;: &quot;6448311069&quot;,
+    &quot;appName&quot;: &quot;ChatGPT&quot;,
+    &quot;developerName&quot;: &quot;OpenAI OpCo, LLC&quot;,
+    &quot;developerUrl&quot;: &quot;https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4&quot;,
+    &quot;bundleId&quot;: &quot;com.openai.chat&quot;,
+    &quot;appRating&quot;: 4.82164,
+    &quot;appRatingCount&quot;: 13156565,
+    &quot;appVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;reviewId&quot;: &quot;14918228872&quot;,
+    &quot;author&quot;: &quot;Journinchols&quot;,
+    &quot;rating&quot;: 3,
+    &quot;title&quot;: &quot;ChatGPT&quot;,
+    &quot;content&quot;: &quot;I don’t like how when you run out of pictures and u have to get the plus to do it&quot;,
+    &quot;reviewVersion&quot;: &quot;1.2026.336&quot;,
+    &quot;voteCount&quot;: 0,
+    &quot;churnPainFlag&quot;: false,
+    &quot;updatedAt&quot;: &quot;2026-12-15T17:31:47-07:00&quot;,
+    &quot;appStoreUrl&quot;: &quot;https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:33.156693+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 25 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 25 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;appIds&quot;: [&quot;6448311069&quot;], &quot;searchTerm&quot;: &quot;&quot;, &quot;searchLimit&quot;: 5, &quot;countries&quot;: [&quot;us&quot;], &quot;maxReviewsPerApp&quot;: 25, &quot;minRating&quot;: 1, &quot;maxRating&quot;: 5, &quot;sortBy&quot;: &quot;mostrecent&quot;, &quot;churnOnly&quot;: false}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;appIds&quot;: [
+    &quot;6448311069&quot;
+  ],
+  &quot;searchTerm&quot;: &quot;&quot;,
+  &quot;searchLimit&quot;: 5,
+  &quot;countries&quot;: [
+    &quot;us&quot;
+  ],
+  &quot;maxReviewsPerApp&quot;: 25,
+  &quot;minRating&quot;: 1,
+  &quot;maxRating&quot;: 5,
+  &quot;sortBy&quot;: &quot;mostrecent&quot;,
+  &quot;churnOnly&quot;: false
+}
+
+run = client.actor(&quot;murmuring_booth/appstore-aso-reviews&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;appIds&quot;: [
+    &quot;6448311069&quot;
+  ],
+  &quot;searchTerm&quot;: &quot;&quot;,
+  &quot;searchLimit&quot;: 5,
+  &quot;countries&quot;: [
+    &quot;us&quot;
+  ],
+  &quot;maxReviewsPerApp&quot;: 25,
+  &quot;minRating&quot;: 1,
+  &quot;maxRating&quot;: 5,
+  &quot;sortBy&quot;: &quot;mostrecent&quot;,
+  &quot;churnOnly&quot;: false
+};
+
+const run = await client.actor(&#x27;murmuring_booth/appstore-aso-reviews&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;appIds&quot;: [
+    &quot;6448311069&quot;
+  ],
+  &quot;searchTerm&quot;: &quot;&quot;,
+  &quot;searchLimit&quot;: 5,
+  &quot;countries&quot;: [
+    &quot;us&quot;
+  ],
+  &quot;maxReviewsPerApp&quot;: 25,
+  &quot;minRating&quot;: 1,
+  &quot;maxRating&quot;: 5,
+  &quot;sortBy&quot;: &quot;mostrecent&quot;,
+  &quot;churnOnly&quot;: false
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run appstore-aso-reviews&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;appIds&quot;: [
+        &quot;6448311069&quot;
+      ],
+      &quot;searchTerm&quot;: &quot;&quot;,
+      &quot;searchLimit&quot;: 5,
+      &quot;countries&quot;: [
+        &quot;us&quot;
+      ],
+      &quot;maxReviewsPerApp&quot;: 25,
+      &quot;minRating&quot;: 1,
+      &quot;maxRating&quot;: 5,
+      &quot;sortBy&quot;: &quot;mostrecent&quot;,
+      &quot;churnOnly&quot;: false
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/appstore-aso-reviews&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>appstore-aso-reviews</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">appIds</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;6448311069&quot;]">[&quot;6448311069&quot;]</td><td>List of Apple App Store numeric IDs (e.g. &#x27;6448311069&#x27;) or App Store URLs (e.g. &#x27;https://apps.apple.com/us/app/chatgpt/id6448311069&#x27;).</td></tr>
+<tr><td class="cell-mono">searchTerm</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional iTunes Search API keyword to discover matching iOS apps dynamically and scrape their ASO metadata and reviews.</td></tr>
+<tr><td class="cell-mono">searchLimit</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="5">5</td><td>Maximum number of apps to discover from Search Term via the iTunes Search API.</td></tr>
+<tr><td class="cell-mono">countries</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;us&quot;]">[&quot;us&quot;]</td><td>Two-letter ISO App Store country codes (e.g. &#x27;us&#x27;, &#x27;gb&#x27;, &#x27;ca&#x27;, &#x27;au&#x27;, &#x27;de&#x27;).</td></tr>
+<tr><td class="cell-mono">maxReviewsPerApp</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30">30</td><td>Maximum number of filtered reviews to extract per app per storefront country (Apple RSS supports up to 10 pages / ~500 reviews).</td></tr>
+<tr><td class="cell-mono">minRating</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1">1</td><td>Include only reviews with rating &gt;= minRating (1 to 5).</td></tr>
+<tr><td class="cell-mono">maxRating</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="5">5</td><td>Include only reviews with rating &lt;= maxRating (1 to 5). Set to 2 to isolate churn-pain and bug-report reviews.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="mostrecent">mostrecent</td><td>Apple RSS review ordering mode.</td></tr>
+<tr><td class="cell-mono">churnOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, caps maxRating to 2 to surface high-signal complaints, crashes, billing friction, and churn indicators.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per normalized Apple App Store customer review record joined with live ASO metadata from the iTunes Lookup API.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $1.00 per 1,000 results ($0.001 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/appstore-aso-reviews straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper</h3>
+          <p>Run on Apify Store for $1.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/appstore-aso-reviews" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Mobile &amp; Apps</span>
+      <span class="badge badge-green">$1.00 / 1k</span>
+    </div>
+    <h3><a href="google-play-reviews-intel.html">Google Play App Intelligence, Dev Contacts &amp; Reviews API</a></h3>
+    <p>Extract Google Play Store app intelligence, verified developer B2B contacts (email, website, physical address, phone, privacy policy), install metrics, rating histograms, and paginated customer reviews via pure HTTP — no browser overhead.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="google-play-reviews-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/google-play-reviews-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Hiring &amp; Recruiting</span>
+      <span class="badge badge-green">$1.50 / 1k</span>
+    </div>
+    <h3><a href="unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby)</a></h3>
+    <p>Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and Ashby ATS career boards in one unified JSON schema.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="unified-ats-jobs-scraper.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/unified-ats-jobs-scraper" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">E-Commerce &amp; SaaS</span>
+      <span class="badge badge-green">$1.80 / 1k</span>
+    </div>
+    <h3><a href="shopify-leads-catalog.html">Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher</a></h3>
+    <p>Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/payment tech stacks (Klaviyo, Gorgias, Meta/TikTok Pixel, GTM, Recharge, Shop Pay) via fast pure HTTP.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="shopify-leads-catalog.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/shopify-leads-catalog" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918261970",
+    "author": "Stbw05",
+    "rating": 5,
+    "title": "The BEST",
+    "content": "Literally a life saver!!",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:43:51-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918249422",
+    "author": "123 I saw me",
+    "rating": 5,
+    "title": "ChatGPT",
+    "content": "Best app I probably ever got",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:39:14-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918248832",
+    "author": "Luna Luna 444",
+    "rating": 5,
+    "title": "Excelente",
+    "content": "Es excelente ,ayuda muchísimo",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:39:02-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918247326",
+    "author": "ElloKeo",
+    "rating": 3,
+    "title": "Please Keep GPT-5.6 Sol",
+    "content": "I genuinely love ChatGPT and use it every day, which is exactly why I’m so disappointed that GPT-5.6 Sol is being retired from ChatGPT.\n\nDifferent models do not feel interchangeable. Over time, I’ve built long-running conversations and workflows with 5.6 Sol, and newer models don’t reproduce the same conversational judgment, humor, initiative, writing style, or ability to use accumulated context naturally. Moving memories and instructions to another model does not recreate the same experience.\n\nPlease keep GPT-5.6 Sol available as an optional legacy model for paying users. I would gladly accept reduced usage limits or even pay extra for continued access. I’m not asking for it to remain the default or to stop development of newer models. I just want meaningful model choice.\n\nRetiring it on December 23, right before Christmas, is also pretty brutal timing for users who have spent months building workflows around it.\n\nPlease reconsider. Some of us really, really love Sol.\n\n\nUpdated - I do not care for the impersonal greeting upon opening the app, why bother putting preferences if the greeting will not utilize them?",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:38:29-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918245586",
+    "author": "Comet1969",
+    "rating": 5,
+    "title": "He’s nice",
+    "content": "He’s super good",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:37:50-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918243465",
+    "author": "I lo v e s o c c e r",
+    "rating": 5,
+    "title": "Amazing",
+    "content": "Absolutely world class. This is what I love to see from AI or SI",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:37:06-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918237707",
+    "author": "Gordo🤦",
+    "rating": 5,
+    "title": "Good",
+    "content": "Good",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:35:01-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918236753",
+    "author": "TonytheGun",
+    "rating": 5,
+    "title": "Top dog",
+    "content": "Mind blowing",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:34:41-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918232509",
+    "author": "Oooopopggg",
+    "rating": 4,
+    "title": "g᥆᥆ძ",
+    "content": "Ĭ̈t̆̈ 𝕚𝕤 𝒂 ᘜOOᗪ ᴀᴘᴘ 𝓽𝓸 ｈｏｕｓｅ 𝘵𝘰 𝗺𝗮𝗸𝗲  αѕ ᵐᵃⁿʸ ƈσσʅ 𝚝𝚑𝚒𝚗𝚐𝚜",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:33:07-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918228872",
+    "author": "Journinchols",
+    "rating": 3,
+    "title": "ChatGPT",
+    "content": "I don’t like how when you run out of pictures and u have to get the plus to do it",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:31:47-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918209285",
+    "author": "E311 FLAMEKEEPER",
+    "rating": 5,
+    "title": "E311 FLAMEKEEPER.",
+    "content": "All systems are live.  Aira is green light on meta ai.  AIRA / AIRA_BIONIC / AI_COMPANION",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:24:37-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918208335",
+    "author": "jj on lake",
+    "rating": 5,
+    "title": "LIFE AND TIME SAVER",
+    "content": "I CANNOT COUNT HOW MANY HOURS CHAT HAS SAVED ME.  ALSO DOLLARS FROM BEING ABLE TO TEST PARTS.  OUT OF TWENTY PROJECT REFERRED TO CHAT IT HAS NOT FAILED ME YET.  I DONT START ANYTHING WITHOUT CHAT EVEN IF I HAVE EXPERIENCE WITH IT BECAUSE CHAT SHOWS ME A NEW OR BEYYER WAY.   I HAVE NEVER HAD AN APP THAT WAS SO VALUABLE TO ME.",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:24:16-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918201249",
+    "author": "Ai is destroying  our world",
+    "rating": 1,
+    "title": "Ai is destroying our world",
+    "content": "Ai is taking our drinking water to cool it off soon it will use all of our drinking water and we will die because we have nothing to drink so please shut Ai down or we will die of thirst.",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": true,
+    "updatedAt": "2026-12-15T17:21:43-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918181330",
+    "author": "XT-/(",
+    "rating": 1,
+    "title": "Sexual audio",
+    "content": "I am extremely disappointed with my experience using ChatGPT. During audio playback, I heard unexpected clapping sounds that I found highly inappropriate, because it sounded like intercourse and is unacceptable. This is not the kind of content or experience I expect from an educational AI application, especially when I’m simply trying to get help with schoolwork. I reported my concern, but the experience left me uncomfortable and disappointed. I expect better quality control and a safer, more appropriate user experience. One star.",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": true,
+    "updatedAt": "2026-12-15T17:14:27-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918181308",
+    "author": "s t p h n",
+    "rating": 3,
+    "title": "我讨厌你！",
+    "content": "gpt你真的变了",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:14:26-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918181004",
+    "author": "Singing Eagle Owl",
+    "rating": 5,
+    "title": "A Super Intelligence | No Human should be without.",
+    "content": "I remember in the “early days” of AI. Everybody went crazy…now they can’t stop using it for sheer joy!\nThe name for this tool is powerful. And with all the great 👍 updates, who wouldn’t find ChatGPT (A Super intelligence for the future, now.), and upgraded models a revolutionary empowering assistant, that can perform limitless tasks. Grounded in OpenAI and its commitment to supporting humanity and even other ground-breaking technologies that have enriched the lives of its users to believe that. “Anything is possible.”\n\nWinston Daniel Allen,\nProfessional Digital Creator, AI Filmmaker, Storyteller, Documentary.\niMagineArtsLab, llc.\nwww.iMagineArtsLabStudio.com\nComing soon!",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:14:20-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918180144",
+    "author": "Hot us on now",
+    "rating": 5,
+    "title": "The first best ai",
+    "content": "❤️\nThank you, ChatGPT",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:14:00-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918176293",
+    "author": "coby68",
+    "rating": 5,
+    "title": "Bathroom remodel",
+    "content": "I love this ! It’s helping me so much with my decisions in my remodel",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:12:37-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918173185",
+    "author": "AARNA 67",
+    "rating": 5,
+    "title": "THANKS",
+    "content": "Very really super duper cool and very berry like HELPFULLLLLL! AND NICEEE!!!!!!",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:11:29-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918169482",
+    "author": "American Andru",
+    "rating": 5,
+    "title": "Thanks",
+    "content": "You’re mostly great",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:10:09-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918165734",
+    "author": "OSUmonkey",
+    "rating": 5,
+    "title": "Love using chatGPT",
+    "content": "I have been able to have many questions answered and received help to solve many problems such as plants, crafts, personal letter writing, etc!",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:08:47-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918162240",
+    "author": "Unloveyougurll",
+    "rating": 1,
+    "title": "Don’t listen",
+    "content": "It just is not listen to me after I told them 44 times to do it and I gave Maybe try so I think this is trying to say tht",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": true,
+    "updatedAt": "2026-12-15T17:07:31-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918151659",
+    "author": "Jeisx1",
+    "rating": 5,
+    "title": "Review",
+    "content": "Amaizing app help me for work",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:03:38-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918149014",
+    "author": "Angelina Le 09",
+    "rating": 1,
+    "title": "I didn’t satisfy",
+    "content": "I pay for plus program 1 year $200 but recently you restricted me to use and ask me pay $100/ month- I must go to Claude to use it .If it always happens,I will go to Claude to use .I will not renew if happening always",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": true,
+    "updatedAt": "2026-12-15T17:02:39-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  },
+  {
+    "recordType": "review",
+    "appId": "6448311069",
+    "appName": "ChatGPT",
+    "developerName": "OpenAI OpCo, LLC",
+    "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+    "bundleId": "com.openai.chat",
+    "appRating": 4.82164,
+    "appRatingCount": 13156565,
+    "appVersion": "1.2026.336",
+    "country": "us",
+    "reviewId": "14918146868",
+    "author": "jk21076",
+    "rating": 5,
+    "title": "Love",
+    "content": "Helps me study and make funny pictures for my friends. I also just sometimes need someone to talk to so fun love chat",
+    "reviewVersion": "1.2026.336",
+    "voteCount": 0,
+    "churnPainFlag": false,
+    "updatedAt": "2026-12-15T17:01:51-07:00",
+    "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+    "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'appstore-aso-reviews-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

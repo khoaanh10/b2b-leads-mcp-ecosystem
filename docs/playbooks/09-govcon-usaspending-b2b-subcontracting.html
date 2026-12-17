@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GovCon Subcontracting Leads: Tracking Fresh US Federal Contract Winners via USAspending.gov | Murmuring Booth</title>
+  <meta name="description" content="Technical GovCon &amp; Enterprise B2B playbook for tracking fresh US federal prime contract winners from USAspending.gov v2 API (UEI, NAICS, PSC, award value) and enriching vendor domains with verified contacts and tech stack at $2.50/1k records.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/09-govcon-usaspending-b2b-subcontracting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GovCon Subcontracting Leads: Tracking Fresh US Federal Contract Winners via USAspending.gov">
+  <meta property="og:description" content="Replace $15,000/yr GovWin IQ and Bloomberg Government seats with automated USAspending.gov prime award extraction + B2B domain contact enrichment.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/09-govcon-usaspending-b2b-subcontracting.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GovCon Subcontracting Leads: Tracking Fresh US Federal Contract Winners via USAspending.gov">
+  <meta name="twitter:description" content="End-to-end engineering playbook: cURL, Python SDK, Clay HTTP API, and verified USAspending.gov contract award JSON schemas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GovCon Subcontracting Leads: Tracking Fresh US Federal Contract Winners via USAspending.gov",
+  "description": "A technical B2B growth engineering playbook showing how subcontractors, cybersecurity auditors, and staffing firms track fresh US federal contract awards from USAspending.gov and automatically enrich prime contractors with verified domain emails, phones, and tech stack.",
+  "articleSection": "GovCon & Enterprise",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/09-govcon-usaspending-b2b-subcontracting.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why track fresh federal contract awards instead of only bidding directly on SAM.gov RFPs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Direct federal prime bidding takes 6 to 18 months and requires past performance, facility clearances, and heavy proposal overhead. By contrast, prime contractors who just won a $5M to $500M federal award often have mandatory small-business subcontracting plans (FAR 52.219-9) and immediate staffing, CMMC compliance, cloud, or software delivery gaps they must fill within 30 to 90 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does murmuring_booth/us-federal-contract-leads source its contract data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Actor queries the official US Treasury api.usaspending.gov v2 endpoint directly over pure async HTTP—no brittle web scraping or headless browsers. Every record includes the authoritative awardId, prime contractor legal name, Unique Entity Identifier (UEI), obligated dollar amount, NAICS and PSC codes, awarding agency, period of performance, and direct usaspending.gov/award/ link."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get verified emails and phone numbers for prime contractors found on USAspending.gov?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "USAspending.gov publishes legal entity names and UEIs, not sales emails. Chain murmuring_booth/us-federal-contract-leads ($2.50/1k) with domain resolution and murmuring_booth/domain-contact-tech-leads ($1.50/1k), which crawls each contractor's homepage, /contact, /about, and legal pages to extract verified corporate emails, phone numbers, social links, and 35+ SaaS/infrastructure technologies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does this pipeline cost compared to GovWin IQ or Bloomberg Government?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GovWin IQ and Bloomberg Government (BGOV) typically cost $12,000 to $35,000+ per year per seat. Extracting 1,000 freshly awarded federal contracts via murmuring_booth/us-federal-contract-leads costs $2.50, and enriching 1,000 prime contractor domains via murmuring_booth/domain-contact-tech-leads costs $1.50—just $4.00 total per 1,000 fully enriched GovCon accounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter federal awards by specific agencies, states, and minimum contract size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pass awardingAgency (such as 'Department of Defense' or 'Department of Veterans Affairs'), placeOfPerformanceState (such as 'VA', 'MD', 'TX', or 'CA'), minAwardAmountUsd (for example 250000 or 1000000), and domain keywords like ['cybersecurity', 'software', 'cloud'] to isolate high-value prime awards."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>09-govcon-usaspending-b2b-subcontracting</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">GovCon &amp; Enterprise</span>
+        <span class="badge badge-green">Primary: $2.50 / 1,000 awards</span>
+        <span class="badge badge-cyan">Secondary: $1.50 / 1,000 domains</span>
+      </div>
+
+      <h1 class="hero-title-gradient">GovCon Subcontracting Leads: Tracking Fresh US Federal Contract Winners via USAspending.gov</h1>
+      <p class="hero-subtitle">How federal subcontractors, CMMC/FedRAMP cybersecurity vendors, and IT staffing firms intercept newly obligated US government prime awards and enrich winning contractors with verified contacts and tech stacks for $4.00 per 1,000 accounts.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run Federal Contracts Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/us-federal-contract-leads.html">Inspect GovCon Actor Docs</a>
+        <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Secondary: Domain Contact Enricher</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.50</div>
+          <div class="kpi-label">Per 1,000 federal contract awards</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">Official API</div>
+          <div class="kpi-label">Direct api.usaspending.gov v2 feed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">UEI + NAICS</div>
+          <div class="kpi-label">Normalized entity, PSC &amp; agency fields</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">99%</div>
+          <div class="kpi-label">Savings vs GovWin IQ / BGOV seats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="prose" style="max-width: 960px;">
+
+      <h2>1. Executive Problem Statement: Why Prime Award Monitoring Beats Cold Enterprise Outbound</h2>
+      <p>The US federal government obligates over $750 billion per year in prime contracts across the Department of Defense (DoD), Department of Veterans Affairs (VA), NASA, GSA, and DHS. Whenever a prime contractor wins a new multi-million-dollar definitive contract or delivery order, three things happen immediately: (1) they have newly obligated federal budget that must be executed on a strict period-of-performance clock, (2) large primes face mandatory small-business subcontracting quotas (FAR 52.219-9), and (3) they urgently need specialized niche vendors—cleared engineers, CMMC/FedRAMP security auditors, cloud architects, geospatial/AI tooling, or specialized hardware suppliers.</p>
+
+      <p>Despite this transparent public buying signal, most B2B teams trying to break into GovCon hit two painful walls:</p>
+
+      <ul>
+        <li><strong>$15,000–$35,000/yr Legacy Intelligence Gatekeepers:</strong> Traditional GovCon portals like Deltek GovWin IQ and Bloomberg Government (BGOV) charge enterprise annual seat licenses and restrict automated API ingestion into modern GTM stacks like Clay, n8n, or HubSpot.</li>
+        <li><strong>The "Legal Name Only" Gap in Raw Government Portals:</strong> Even if you manually export CSVs from USAspending.gov or FPDS, you get uppercase legal entities (e.g., <code>PERATON INC.</code> or <code>DELL FEDERAL SYSTEMS L.P</code>) and a 12-character <code>recipientUei</code>—with zero corporate emails, phone numbers, LinkedIn pages, or web technology signals. Meanwhile, generic B2B databases like Apollo have no native filter for <em>"Won a $10M+ VA NAICS 511210 software contract in the last 30 days."</em></li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Automated GovCon Enrichment Stack:</strong> Pull fresh, filtered prime contract awards straight from the official USAspending.gov v2 API via <a href="../tools/us-federal-contract-leads.html"><code>murmuring_booth/us-federal-contract-leads</code></a> ($2.50/1k records), resolve the contractor's corporate domain, and enrich every prime with verified corporate emails, phone numbers, social links, and 35+ detected technologies using <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a> ($1.50/1k domains).
+      </div>
+
+      <h2>2. End-to-End GovCon Subcontracting Pipeline Architecture</h2>
+      <p>This two-stage pipeline transforms raw federal obligation filings into prioritized, contact-enriched subcontracting targets with exact contract numbers, agency names, and NAICS/PSC codes ready for personalized BD outreach.</p>
+
+      <div class="card mb-2">
+        <div class="code-toolbar">
+          <span class="mono">PIPELINE ARCHITECTURE &mdash; USASPENDING.GOV PRIME AWARDS -&gt; DOMAIN ENRICHMENT</span>
+          <span class="badge badge-cyan">Official Gov API + Live Contact Crawl</span>
+        </div>
+        <pre><code>+-----------------------------------------------------------------------------+
+| STAGE 1: FRESH FEDERAL CONTRACT AWARD EXTRACTION                            |
+| Actor: murmuring_booth/us-federal-contract-leads ($2.50 / 1,000 awards)     |
+| Source: Official api.usaspending.gov v2 (pure async HTTP, zero fragility)   |
+| Filter: keywords=["software","cybersecurity","cloud"], minAwardAmountUsd,   |
+|         startDate, awardingAgency, placeOfPerformanceState                  |
+| Output: awardId, recipientName, recipientUei, awardAmountUsd, naicsCode,    |
+|         pscCode, awardingAgency, startDate, endDate, description, awardUrl  |
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+| STAGE 2: ENTITY DEDUP &amp; PRIME CONTRACTOR DOMAIN ENRICHMENT                  |
+| Deduplicate by recipientUei -&gt; Map corporate domain (Clay / Clearbit / DNS) |
+| Actor: murmuring_booth/domain-contact-tech-leads ($1.50 / 1,000 domains)    |
+| Crawl: root + /contact, /about, /privacy pages concurrently                 |
+| Output: emails[], phones[], socialLinks.linkedin, techStack[], pageTitle    |
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+| STAGE 3: SUBCONTRACTING PLAYBOOK ROUTING (CRM / Sequencer)                  |
+| - Route by Agency (DoD / VA / NASA / GSA) &amp; NAICS (511210 / 541511 / 541512)|
+| - Alert BD Reps on awards &gt;= $5M with 2+ years left before endDate          |
+| - Personalize outreach: cite exact awardId, agency, PSC code &amp; teaming fit  |
++-----------------------------------------------------------------------------+</code></pre>
+      </div>
+
+      <h2>3. Step-by-Step Technical Implementation</h2>
+
+      <h3>Step 1: Query Fresh High-Value Federal Contract Awards (cURL)</h3>
+      <p>Call <code>murmuring_booth~us-federal-contract-leads</code> synchronously to pull recent software, cybersecurity, and cloud awards above $250,000 sorted by obligated dollar value.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">bash &mdash; Synchronous cURL extraction (us-federal-contract-leads)</span>
+          <span class="badge badge-accent">REST API v2</span>
+        </div>
+        <pre><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items?token=${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "keywords": ["software", "cybersecurity", "cloud"],
+    "startDate": "2026-01-01",
+    "minAwardAmountUsd": 250000,
+    "maxAwards": 100,
+    "awardingAgency": "Department of Veterans Affairs",
+    "sortBy": "Award Amount",
+    "sortOrder": "desc"
+  }' &gt; va_software_awards.json</code></pre>
+      </div>
+
+      <p>Once you resolve the winning prime contractors' domains, pass them in a single batch to <code>murmuring_booth~domain-contact-tech-leads</code> to pull verified corporate emails, phone numbers, LinkedIn URLs, and detected tech stacks:</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">bash &mdash; Secondary domain contact &amp; tech enrichment (domain-contact-tech-leads)</span>
+          <span class="badge badge-cyan">35+ Tech Signals + Contacts</span>
+        </div>
+        <pre><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token=${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domains": ["peraton.com", "saic.com", "boozallen.com"],
+    "crawlContactPages": true,
+    "maxConcurrency": 6
+  }' &gt; prime_contractor_contacts.json</code></pre>
+      </div>
+
+      <h3>Step 2: Python GovCon Teaming Pipeline Using <code>apify-b2b-leads</code> SDK</h3>
+      <p>This Python script pulls fresh federal contract awards, deduplicates prime winners by <code>recipientUei</code>, enriches target domains with corporate contact info and tech stack, and generates a Salesforce/HubSpot-ready CSV complete with a tailored teaming icebreaker referencing the exact contract ID and agency.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">python &mdash; govcon_subcontracting_pipeline.py</span>
+          <span class="badge badge-green">apify-b2b-leads SDK</span>
+        </div>
+        <pre><code>import os
+from apify_b2b_leads import B2BLeadsClient, export_csv
+
+# Example UEI/name-to-domain lookup map (or resolve dynamically via Clay / Clearbit)
+KNOWN_PRIME_DOMAINS = {
+    "PERATON INC.": "peraton.com",
+    "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION": "saic.com",
+    "DELL FEDERAL SYSTEMS L.P": "dell.com",
+    "ORACLE HEALTH GOVERNMENT SERVICES, INC.": "oracle.com",
+}
+
+def main():
+    with B2BLeadsClient(token=os.environ["APIFY_TOKEN"]) as client:
+        # 1. Extract high-value software &amp; IT federal awards from USAspending.gov v2
+        awards = client.find_us_federal_contracts(
+            keywords=["software", "cloud", "cybersecurity"],
+            min_award_amount=500_000,
+            max_items=100,
+            startDate="2026-01-01",
+            sortBy="Award Amount",
+            sortOrder="desc",
+        )
+
+        # 2. Deduplicate prime winners by Unique Entity Identifier (UEI)
+        by_uei: dict[str, dict] = {}
+        for a in awards:
+            uei = a.get("recipientUei") or a.get("recipientName")
+            if uei not in by_uei or (a.get("awardAmountUsd") or 0) &gt; (by_uei[uei].get("awardAmountUsd") or 0):
+                by_uei[uei] = a
+
+        # 3. Enrich resolved prime contractor domains with verified emails, phones &amp; tech stack
+        domains_to_enrich = sorted({
+            KNOWN_PRIME_DOMAINS[a["recipientName"]]
+            for a in by_uei.values()
+            if a.get("recipientName") in KNOWN_PRIME_DOMAINS
+        })
+
+        enriched_map = {}
+        if domains_to_enrich:
+            enriched_list = client.enrich_domain_contacts(
+                domains=domains_to_enrich,
+                crawlContactPages=True,
+            )
+            enriched_map = {item["domain"]: item for item in enriched_list}
+
+        # 4. Assemble BD-ready teaming &amp; subcontracting outreach dataset
+        rows = []
+        for uei, a in by_uei.items():
+            domain = KNOWN_PRIME_DOMAINS.get(a.get("recipientName"), "")
+            enr = enriched_map.get(domain, {})
+            amount_m = round((a.get("awardAmountUsd") or 0) / 1_000_000, 2)
+
+            rows.append({
+                "prime_contractor": a.get("recipientName"),
+                "recipient_uei": uei,
+                "award_id": a.get("awardId"),
+                "award_amount_usd": a.get("awardAmountUsd"),
+                "awarding_agency": a.get("awardingAgency"),
+                "naics_code": a.get("naicsCode"),
+                "naics_description": a.get("naicsDescription"),
+                "psc_code": a.get("pscCode"),
+                "state": a.get("placeOfPerformanceState"),
+                "end_date": a.get("endDate"),
+                "award_url": a.get("awardUrl"),
+                "domain": domain,
+                "verified_emails": "; ".join(enr.get("emails") or []),
+                "verified_phones": "; ".join(enr.get("phones") or []),
+                "linkedin_url": (enr.get("socialLinks") or {}).get("linkedin", ""),
+                "tech_stack": ", ".join(enr.get("techStack") or []),
+                "teaming_hook": (
+                    f"Congrats on winning {a.get('awardingAgency')} contract {a.get('awardId')} "
+                    f"(${amount_m}M, NAICS {a.get('naicsCode')})."
+                ),
+            })
+
+        rows.sort(key=lambda r: r["award_amount_usd"] or 0, reverse=True)
+        export_csv(rows, "govcon_prime_subcontracting_leads.csv")
+        print(f"Exported {len(rows)} unique prime contractor leads to govcon_prime_subcontracting_leads.csv")
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+
+      <h3>Step 3: Clay.com HTTP API Column + Waterfall Enrichment Blueprint</h3>
+      <p>GovCon BD teams using Clay can trigger <code>murmuring_booth~us-federal-contract-leads</code> weekly to populate a master Awards table, automatically run Clay's Company-to-Domain lookup on <code>recipientName</code>, and then invoke <code>murmuring_booth~domain-contact-tech-leads</code> in a second HTTP API column to pull corporate emails, phones, and tech stack for $0.0015/domain.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">json &mdash; Clay.com HTTP API Column Config (us-federal-contract-leads)</span>
+          <span class="badge badge-amber">Clay GovCon Table</span>
+        </div>
+        <pre><code>{
+  "method": "POST",
+  "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "keywords": ["software", "cybersecurity", "AI"],
+    "startDate": "2026-01-01",
+    "minAwardAmountUsd": 500000,
+    "maxAwards": 50,
+    "placeOfPerformanceState": "VA",
+    "sortBy": "Award Amount",
+    "sortOrder": "desc"
+  },
+  "clayFieldMappings": {
+    "awardId": "{{response.awardId}}",
+    "primeContractor": "{{response.recipientName}}",
+    "recipientUei": "{{response.recipientUei}}",
+    "awardAmountUsd": "{{response.awardAmountUsd}}",
+    "awardingAgency": "{{response.awardingAgency}}",
+    "naicsCode": "{{response.naicsCode}}",
+    "pscCode": "{{response.pscCode}}",
+    "periodEndDate": "{{response.endDate}}",
+    "usaspendingUrl": "{{response.awardUrl}}"
+  }
+}</code></pre>
+      </div>
+
+      <h2>4. Real Verified Output Schema &amp; Sample Record</h2>
+      <p>Below is an unmodified live record captured from <code>murmuring_booth/us-federal-contract-leads</code> via the official <code>api.usaspending.gov</code> v2 API. Every field required for GovCon qualification—<code>awardId</code>, <code>recipientUei</code>, obligated USD amount, NAICS <code>511210</code> (Software Publishers), PSC <code>DA01</code> (IT Application Development Support Labor), agency, state, and period of performance—is normalized in clean camelCase JSON.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">json &mdash; Verified live output from murmuring_booth/us-federal-contract-leads</span>
+          <span class="badge badge-green">Verified Production Schema</span>
+        </div>
+        <pre><code>{
+  "awardId": "36C10B22F0089",
+  "internalId": "CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732",
+  "recipientName": "DELL FEDERAL SYSTEMS L.P",
+  "recipientUei": "N1C5QLNPJLS4",
+  "awardAmountUsd": 1590136261.87,
+  "awardType": "DELIVERY ORDER",
+  "awardingAgency": "Department of Veterans Affairs",
+  "awardingSubAgency": "Department of Veterans Affairs",
+  "fundingAgency": "Department of Veterans Affairs",
+  "startDate": "2022-04-01",
+  "endDate": "2026-03-31",
+  "naicsCode": "511210",
+  "naicsDescription": "SOFTWARE PUBLISHERS",
+  "pscCode": "DA01",
+  "pscDescription": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SUPPORT SERVICES (LABOR)",
+  "placeOfPerformanceState": "TX",
+  "placeOfPerformanceCountry": "USA",
+  "description": "VA MICROSOFT ENTERPRISE LICENSE AGREEMENT.",
+  "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_36C10B22F0089_3600_47QTCA22D003G_4732",
+  "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+}</code></pre>
+      </div>
+
+      <p>Notice the strategic timing signal hidden in <code>endDate</code> as well: contracts expiring within 6 to 12 months are entering the <strong>re-compete capture window</strong>—making them prime targets for Capture Managers, Proposal Consultants, and incumbent-displacement teaming partners.</p>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown</h2>
+      <p>Here is how the Pay-Per-Event Apify GovCon stack compares against legacy federal market intelligence platforms for sourcing and enriching 1,000 prime contractor accounts:</p>
+
+      <div class="table-wrap mb-2">
+        <table>
+          <thead>
+            <tr>
+              <th>GovCon Intelligence Stack</th>
+              <th>Billing Model</th>
+              <th>Cost per 1,000 Enriched Primes</th>
+              <th>Annual Commitment</th>
+              <th>REST / Clay / n8n Ready?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Murmuring Booth Federal + Domain Stack</strong></td>
+              <td>Pay-Per-Event (Apify)</td>
+              <td class="cell-mono text-emerald">$4.00 ($2.50 + $1.50)</td>
+              <td class="cell-mono text-emerald">$0 (Pay-as-you-go)</td>
+              <td>Yes (Synchronous REST + SDK + MCP)</td>
+            </tr>
+            <tr>
+              <td>GovTribe Pro</td>
+              <td>Monthly/Annual seat</td>
+              <td class="cell-mono">$45.00 – $120.00</td>
+              <td class="cell-mono">$1,200 – $3,000+/yr</td>
+              <td>Limited API / no domain tech crawl</td>
+            </tr>
+            <tr>
+              <td>Deltek GovWin IQ</td>
+              <td>Enterprise annual contract</td>
+              <td class="cell-mono">$500.00 – $1,500.00+</td>
+              <td class="cell-mono">$12,000 – $35,000+/yr</td>
+              <td>Enterprise API add-on only</td>
+            </tr>
+            <tr>
+              <td>Bloomberg Government (BGOV)</td>
+              <td>Enterprise annual seat</td>
+              <td class="cell-mono">$600.00 – $2,000.00+</td>
+              <td class="cell-mono">$15,000 – $40,000+/yr</td>
+              <td>No native Clay/n8n HTTP JSON</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Practical GovCon BD Budget:</strong> Pulling 400 freshly obligated DoD, VA, and GSA IT/cybersecurity awards every week ($1.00/wk) and enriching 200 unique prime contractor domains ($0.30/wk) costs <strong>$1.30 per week ($5.20/month)</strong>—unlocking the same prime-award visibility that mid-market contractors pay $15,000/year to access.
+      </div>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list mb-3">
+        <details class="faq-item" open>
+          <summary>Why track fresh federal contract awards instead of only bidding directly on SAM.gov RFPs?</summary>
+          <p>Direct federal prime bidding takes 6 to 18 months and requires past performance, facility clearances, and heavy proposal overhead. By contrast, prime contractors who just won a $5M to $500M federal award often have mandatory small-business subcontracting plans (FAR 52.219-9) and immediate staffing, CMMC compliance, cloud, or software delivery gaps they must fill within 30 to 90 days.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where does murmuring_booth/us-federal-contract-leads source its contract data?</summary>
+          <p>The Actor queries the official US Treasury <code>api.usaspending.gov</code> v2 endpoint directly over pure async HTTP—no brittle web scraping or headless browsers. Every record includes the authoritative <code>awardId</code>, prime contractor legal name, Unique Entity Identifier (<code>recipientUei</code>), obligated dollar amount, NAICS and PSC codes, awarding agency, period of performance, and direct <code>usaspending.gov/award/</code> link.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I get verified emails and phone numbers for prime contractors found on USAspending.gov?</summary>
+          <p>USAspending.gov publishes legal entity names and UEIs, not sales emails. Chain <code>murmuring_booth/us-federal-contract-leads</code> ($2.50/1k) with domain resolution and <code>murmuring_booth/domain-contact-tech-leads</code> ($1.50/1k), which crawls each contractor's homepage, <code>/contact</code>, <code>/about</code>, and legal pages to extract verified corporate emails, phone numbers, social links, and 35+ SaaS/infrastructure technologies.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does this pipeline cost compared to GovWin IQ or Bloomberg Government?</summary>
+          <p>GovWin IQ and Bloomberg Government (BGOV) typically cost $12,000 to $35,000+ per year per seat. Extracting 1,000 freshly awarded federal contracts via <code>murmuring_booth/us-federal-contract-leads</code> costs $2.50, and enriching 1,000 prime contractor domains via <code>murmuring_booth/domain-contact-tech-leads</code> costs $1.50—just $4.00 total per 1,000 fully enriched GovCon accounts.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I filter federal awards by specific agencies, states, and minimum contract size?</summary>
+          <p>Yes. Pass <code>awardingAgency</code> (such as <code>"Department of Defense"</code> or <code>"Department of Veterans Affairs"</code>), <code>placeOfPerformanceState</code> (such as <code>"VA"</code>, <code>"MD"</code>, <code>"TX"</code>, or <code>"CA"</code>), <code>minAwardAmountUsd</code> (for example <code>250000</code> or <code>1000000</code>), and domain keywords like <code>["cybersecurity", "software", "cloud"]</code> to isolate high-value prime awards.</p>
+        </details>
+      </div>
+
+      <section class="cta-banner">
+        <div>
+          <h3>Automate Your Federal Subcontracting Pipeline Today</h3>
+          <p>Extract live USAspending.gov v2 prime awards with UEIs, NAICS/PSC codes, and obligated amounts for $2.50 per 1,000 records, then enrich prime domains for $1.50/1k.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run Federal Contracts Actor &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/us-federal-contract-leads.html">View Tool Docs &amp; Samples</a>
+          <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Explore Domain Enricher</a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand mb-1" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted" style="font-size:0.86rem;">25 commercial Pay-Per-Event B2B Lead Generation &amp; Intelligence APIs on Apify Store. Pure async HTTP, zero seat lock-in.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Actors</a></li>
+          <li><a href="../index.html#playbooks">Growth Playbooks</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">ROI Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/us-federal-contract-leads.html">US Federal Contract Leads</a></li>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Enricher</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startup &amp; Founder Leads</a></li>
+          <li><a href="../tools/appstore-aso-reviews.html">Apple App Store Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Links</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store Profile</a></li>
+          <li><a href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run Federal Contracts Actor</a></li>
+          <li><a href="https://apify.com/murmuring_booth/domain-contact-tech-leads" target="_blank" rel="noopener">Run Domain Enricher Actor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth. All rights reserved.</span>
+      <span>Pay-Per-Event B2B Data Infrastructure</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

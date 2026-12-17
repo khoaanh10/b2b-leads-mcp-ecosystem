@@ -1,0 +1,319 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { PassThrough } from 'node:stream';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  ACTOR_CATALOG,
+  APIFY_USERNAME,
+  ApifyB2BClient,
+  ApifyClientError,
+  B2BLeadsMcpServer,
+  META_TOOLS,
+  StdioJsonRpcTransport,
+  estimateCost,
+  getActor,
+  getAllMcpTools,
+} from '../src/index.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
+
+const EXPECTED_25_SLUGS = [
+  'unified-ats-jobs-scraper',
+  'shopify-leads-catalog',
+  'appstore-aso-reviews',
+  'google-play-reviews-intel',
+  'substack-creator-leads',
+  'sec-form-d-startup-leads',
+  'yc-startup-founder-leads',
+  'domain-contact-tech-leads',
+  'chrome-webstore-intel',
+  'clinical-trials-sponsor-leads',
+  'podcast-host-email-leads',
+  'woocommerce-leads-catalog',
+  'google-news-pr-monitor',
+  'remote-jobs-mega-feed',
+  'domain-whois-dns-security',
+  'hn-hiring-launch-leads',
+  'us-federal-contract-leads',
+  'youtube-video-intel-api',
+  'openfda-recalls-intel',
+  'devtools-maintainer-leads',
+  'arxiv-openalex-researchers',
+  'dexscreener-token-intel',
+  'mastodon-fediverse-leads',
+  'sitemap-jsonld-extractor',
+  'devto-author-sponsor-leads',
+];
+
+test('Catalog completeness: all 25 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 25, 'Expected exactly 25 Actors in catalog');
+  assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
+  assert.equal(getAllMcpTools().length, 27, 'Expected 27 total MCP tools');
+
+  const slugs = ACTOR_CATALOG.map((a) => a.slug);
+  assert.deepEqual(slugs, EXPECTED_25_SLUGS, 'Catalog slugs must match all 25 commercial Actors');
+
+  const toolNames = new Set();
+  for (const actor of ACTOR_CATALOG) {
+    assert.ok(/^[a-z0-9_]+$/.test(actor.toolName), `Invalid toolName format: ${actor.toolName}`);
+    assert.ok(!toolNames.has(actor.toolName), `Duplicate toolName: ${actor.toolName}`);
+    toolNames.add(actor.toolName);
+
+    assert.equal(actor.actorId, `${APIFY_USERNAME}/${actor.slug}`);
+    assert.equal(actor.apiActorId, `${APIFY_USERNAME}~${actor.slug}`);
+    assert.equal(actor.apifyStoreUrl, `https://apify.com/${APIFY_USERNAME}/${actor.slug}`);
+    assert.ok(actor.pricePerItemUsd > 0 && actor.pricePerItemUsd < 0.01);
+    assert.equal(actor.pricePer1000Usd, Number((actor.pricePerItemUsd * 1000).toFixed(4)));
+
+    // Validate JSON Schema structure
+    assert.equal(actor.inputSchema.type, 'object');
+    assert.equal(typeof actor.inputSchema.properties, 'object');
+    assert.ok(Object.keys(actor.inputSchema.properties).length > 0);
+    assert.ok(Array.isArray(actor.inputSchema.required));
+    for (const reqField of actor.inputSchema.required) {
+      assert.ok(
+        Object.prototype.hasOwnProperty.call(actor.inputSchema.properties, reqField),
+        `Required field "${reqField}" missing from properties of ${actor.toolName}`
+      );
+    }
+
+    // Lookup helpers work by toolName, slug, and actorId
+    assert.equal(getActor(actor.toolName), actor);
+    assert.equal(getActor(actor.slug), actor);
+    assert.equal(getActor(actor.actorId), actor);
+  }
+});
+
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (27 tools)', async () => {
+  const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
+
+  const initRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'initialize',
+    params: {
+      protocolVersion: '2024-11-05',
+      capabilities: {},
+      clientInfo: { name: 'test-client', version: '1.0.0' },
+    },
+  });
+
+  assert.equal(initRes.jsonrpc, '2.0');
+  assert.equal(initRes.id, 1);
+  assert.equal(initRes.result.protocolVersion, '2024-11-05');
+  assert.equal(initRes.result.serverInfo.name, '@murmuring-booth/b2b-leads-mcp');
+  assert.deepEqual(initRes.result.capabilities.tools, { listChanged: false });
+
+  const notifRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    method: 'notifications/initialized',
+  });
+  assert.equal(notifRes, null, 'Notifications must not return a JSON-RPC response');
+  assert.equal(server.initialized, true);
+
+  const pingRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 2,
+    method: 'ping',
+  });
+  assert.deepEqual(pingRes, { jsonrpc: '2.0', id: 2, result: {} });
+
+  const listRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 3,
+    method: 'tools/list',
+  });
+  assert.equal(listRes.id, 3);
+  assert.equal(listRes.result.tools.length, 27);
+  const names = listRes.result.tools.map((t) => t.name);
+  assert.ok(names.includes('list_b2b_lead_tools'));
+  assert.ok(names.includes('estimate_b2b_lead_cost'));
+  assert.ok(names.includes('sec_form_d_startup_leads'));
+  assert.ok(names.includes('shopify_leads_catalog'));
+});
+
+test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () => {
+  const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
+
+  // 1. list_b2b_lead_tools filtered by query
+  const listCall = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 10,
+    method: 'tools/call',
+    params: {
+      name: 'list_b2b_lead_tools',
+      arguments: { query: 'shopify' },
+    },
+  });
+  assert.equal(listCall.result.isError, false);
+  const listData = JSON.parse(listCall.result.content[0].text);
+  assert.equal(listData.totalAvailable, 25);
+  assert.equal(listData.matchedCount, 1);
+  assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
+
+  // 2. estimate_b2b_lead_cost
+  const estCall = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 11,
+    method: 'tools/call',
+    params: {
+      name: 'estimate_b2b_lead_cost',
+      arguments: { toolName: 'sec_form_d_startup_leads', itemCount: 2000 },
+    },
+  });
+  assert.equal(estCall.result.isError, false);
+  const estData = JSON.parse(estCall.result.content[0].text);
+  assert.equal(estData.actorId, 'murmuring_booth/sec-form-d-startup-leads');
+  assert.equal(estData.pricePerItemUsd, 0.0025);
+  assert.equal(estData.pricePer1000Usd, 2.5);
+  assert.equal(estData.estimatedUsd, 5);
+  assert.equal(estData.formattedEstimate, '$5.0000');
+
+  // Direct helper check
+  assert.equal(estimateCost('nonexistent_tool', 100), null);
+});
+
+test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API URL, Authorization header & formatted JSON', async () => {
+  const capturedCalls = [];
+  const mockItems = [
+    { domain: 'stripe.com', emails: ['sales@stripe.com'], techStack: ['Cloudflare', 'Stripe'] },
+    { domain: 'linear.app', emails: ['hello@linear.app'], techStack: ['Vercel', 'Next.js'] },
+  ];
+
+  const mockFetch = async (url, init) => {
+    capturedCalls.push({ url, init });
+    return new Response(JSON.stringify(mockItems), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+
+  const server = new B2BLeadsMcpServer({
+    token: 'apify_api_secret_token_xyz',
+    fetchImpl: mockFetch,
+  });
+
+  const callRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 42,
+    method: 'tools/call',
+    params: {
+      name: 'domain_contact_tech_leads',
+      arguments: {
+        domains: ['stripe.com', 'linear.app'],
+        crawlContactPages: true,
+      },
+    },
+  });
+
+  assert.equal(capturedCalls.length, 1);
+  assert.equal(
+    capturedCalls[0].url,
+    'https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items'
+  );
+  assert.equal(capturedCalls[0].init.method, 'POST');
+  assert.equal(capturedCalls[0].init.headers.Authorization, 'Bearer apify_api_secret_token_xyz');
+  assert.equal(capturedCalls[0].init.headers['Content-Type'], 'application/json');
+  assert.deepEqual(JSON.parse(capturedCalls[0].init.body), {
+    domains: ['stripe.com', 'linear.app'],
+    crawlContactPages: true,
+  });
+
+  assert.equal(callRes.result.isError, false);
+  const parsedOutput = JSON.parse(callRes.result.content[0].text);
+  assert.equal(parsedOutput.actorId, 'murmuring_booth/domain-contact-tech-leads');
+  assert.equal(parsedOutput.toolName, 'domain_contact_tech_leads');
+  assert.equal(parsedOutput.itemCount, 2);
+  assert.equal(parsedOutput.estimatedCostUsd, 0.003);
+  assert.equal(parsedOutput.apifyStoreUrl, 'https://apify.com/murmuring_booth/domain-contact-tech-leads');
+  assert.deepEqual(parsedOutput.items, mockItems);
+});
+
+test('ApifyB2BClient retries transient 503 and validates missing APIFY_TOKEN', async () => {
+  // Missing token test
+  const prevToken = process.env.APIFY_TOKEN;
+  delete process.env.APIFY_TOKEN;
+  try {
+    const noTokenClient = new ApifyB2BClient({ token: '' });
+    await assert.rejects(
+      () => noTokenClient.runActor('sec_form_d_startup_leads', { searchQuery: 'AI' }),
+      (err) => err instanceof ApifyClientError && err.code === 'MISSING_TOKEN'
+    );
+  } finally {
+    if (prevToken !== undefined) process.env.APIFY_TOKEN = prevToken;
+  }
+
+  // Transient 503 retry test
+  let attempts = 0;
+  const flakyFetch = async () => {
+    attempts++;
+    if (attempts === 1) {
+      return new Response(JSON.stringify({ error: { message: 'Temporary overload' } }), { status: 503 });
+    }
+    return new Response(JSON.stringify([{ company: 'Acme AI', amountSold: 1500000 }]), { status: 200 });
+  };
+
+  const client = new ApifyB2BClient({
+    token: 'apify_api_retry_test',
+    fetchImpl: flakyFetch,
+    maxRetries: 2,
+    retryDelayMs: 5,
+  });
+
+  const res = await client.runActor('sec-form-d-startup-leads', { searchQuery: 'AI' });
+  assert.equal(attempts, 2);
+  assert.equal(res.itemCount, 1);
+  assert.equal(res.items[0].company, 'Acme AI');
+});
+
+test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length framed JSON-RPC messages', async () => {
+  const input = new PassThrough();
+  const output = new PassThrough();
+  const chunks = [];
+  output.on('data', (c) => chunks.push(c.toString('utf8')));
+
+  const server = new B2BLeadsMcpServer({ token: 'test_token' });
+  const transport = new StdioJsonRpcTransport({
+    input,
+    output,
+    onMessage: (msg) => server.handleMessage(msg),
+  });
+  transport.start();
+
+  // 1. Send newline-delimited ping
+  input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 101, method: 'ping' })}\n`);
+
+  // 2. Send Content-Length framed ping
+  const framedBody = JSON.stringify({ jsonrpc: '2.0', id: 102, method: 'ping' });
+  input.write(`Content-Length: ${Buffer.byteLength(framedBody, 'utf8')}\r\n\r\n${framedBody}`);
+
+  await transport.processing;
+
+  const combined = chunks.join('');
+  assert.ok(combined.includes('{"jsonrpc":"2.0","id":101,"result":{}}\n'), 'Expected newline-delimited response for id 101');
+  const expectedFramedResponse = '{"jsonrpc":"2.0","id":102,"result":{}}';
+  assert.ok(
+    combined.includes(`Content-Length: ${Buffer.byteLength(expectedFramedResponse, 'utf8')}\r\n\r\n${expectedFramedResponse}`),
+    'Expected Content-Length framed response for id 102'
+  );
+});
+
+test('CLI list and info commands execute cleanly', () => {
+  const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
+  const listParsed = JSON.parse(listJsonOut);
+  assert.equal(listParsed.total, 25);
+  assert.equal(listParsed.matched, 25);
+
+  const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
+    encoding: 'utf8',
+  });
+  const infoParsed = JSON.parse(infoJsonOut);
+  assert.equal(infoParsed.toolName, 'podcast_host_email_leads');
+  assert.equal(infoParsed.actorId, 'murmuring_booth/podcast-host-email-leads');
+  assert.equal(infoParsed.apifyStoreUrl, 'https://apify.com/murmuring_booth/podcast-host-email-leads');
+  assert.deepEqual(infoParsed.inputSchema.required, ['searchTerms']);
+});

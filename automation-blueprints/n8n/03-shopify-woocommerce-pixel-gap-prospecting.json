@@ -1,0 +1,329 @@
+{
+  "id": "0fa36636-7a90-5ead-85dd-48dec38f8858",
+  "name": "03 - Shopify & WooCommerce Marketing Pixel Gap Prospecting",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "88170576-c222-5c17-aa15-905e142e9012",
+      "name": "Run E-Commerce Prospecting",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"storeUrls\": [\"https://www.allbirds.com\", \"https://www.tentree.com\"], \"maxProductsPerStore\": 10, \"enrichStoreContacts\": true, \"inStockOnly\": false, \"includeCollections\": true, \"maxConcurrency\": 3}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f6889eb3-616a-55cc-8b93-cb602aab3d14",
+      "name": "Scrape Shopify Stores & Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~woocommerce-leads-catalog/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"storeUrls\": [\"https://www.jococups.com\", \"https://www.nutribullet.com\"], \"maxProductsPerStore\": 10, \"enrichStoreContacts\": true}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "53440d4d-5ccd-5261-924b-28af19cd8466",
+      "name": "Scrape WooCommerce Stores & Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "b8f67678-3943-5424-ab82-bd798bac3a0d",
+      "name": "Merge Shopify + WooCommerce",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  const stack = (d.marketingStack || d.plugins || d.techStack || []).map(x => String(x).toLowerCase());\n  const missingKlaviyo = !stack.some(s => s.includes('klaviyo'));\n  const missingTikTok = !stack.some(s => s.includes('tiktok'));\n  const missingMeta = !stack.some(s => s.includes('meta') || s.includes('facebook'));\n  return {\n    json: {\n      storeUrl: d.storeUrl || d.url || d.domain,\n      emails: (d.emails || []).join(', '),\n      productCount: d.productCount || (d.products || []).length || 0,\n      missingKlaviyo,\n      missingTikTok,\n      missingMeta,\n      hasPixelGap: missingKlaviyo || missingTikTok || missingMeta\n    }\n  };\n});"
+      },
+      "id": "d2c48f50-9439-5858-bbb7-38b1c0e267a6",
+      "name": "Detect Marketing Pixel Gaps",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f049782b-e1cc-505d-bf0d-75db8ed24da2",
+              "leftValue": "={{ $json.hasPixelGap }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e39f6100-3ed6-5479-bcc6-265b30aff42b",
+      "name": "Filter Pixel Gap Stores",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Ecom_Pixel_Gap_Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "12c4b713-b2cc-59ed-89d4-4362fd0334f4",
+      "name": "Save Agency Prospects",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ecom-prospects",
+          "mode": "name"
+        },
+        "text": "={{ `E-Com Pixel Gap Lead: ${$json.storeUrl} | Emails: ${$json.emails || 'n/a'} | Missing Klaviyo: ${$json.missingKlaviyo} | Missing TikTok: ${$json.missingTikTok}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "8ebf5bda-42af-50a6-91a3-87a2382d7b24",
+      "name": "Notify Agency Sales",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Run E-Commerce Prospecting": {
+      "main": [
+        [
+          {
+            "node": "Scrape Shopify Stores & Stack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Scrape WooCommerce Stores & Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Shopify Stores & Stack": {
+      "main": [
+        [
+          {
+            "node": "Merge Shopify + WooCommerce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape WooCommerce Stores & Stack": {
+      "main": [
+        [
+          {
+            "node": "Merge Shopify + WooCommerce",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Shopify + WooCommerce": {
+      "main": [
+        [
+          {
+            "node": "Detect Marketing Pixel Gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detect Marketing Pixel Gaps": {
+      "main": [
+        [
+          {
+            "node": "Filter Pixel Gap Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Pixel Gap Stores": {
+      "main": [
+        [
+          {
+            "node": "Save Agency Prospects",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Agency Sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "6f7a2736-f300-54c1-997c-7ef611070b03",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Audits Shopify & WooCommerce stores in parallel, flags brands missing Klaviyo/TikTok/Meta pixels, and pushes agency leads to Sheets & Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "e958dbb6-c842-5dcb-8ec5-9c700cf78eee",
+      "name": "Ecommerce"
+    },
+    {
+      "id": "090b0269-1f2e-51ad-bad2-984810819d26",
+      "name": "Shopify"
+    },
+    {
+      "id": "f5f37f22-3232-50f2-916a-a9ba809e3454",
+      "name": "WooCommerce"
+    },
+    {
+      "id": "953c6be8-b726-5762-97d1-fc74d500dce0",
+      "name": "Agency"
+    }
+  ]
+}

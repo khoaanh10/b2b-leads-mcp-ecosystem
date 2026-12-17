@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mining 1-Star iOS &amp; Google Play Reviews to Identify Competitor Pain Points &amp; Feature Gaps | Murmuring Booth</title>
+  <meta name="description" content="Technical Mobile Growth &amp; ASO playbook for mining 1-star and 2-star Apple App Store and Google Play reviews with built-in churnPainFlag signals, multi-country storefront coverage, and LLM clustering at $1.00/1k reviews.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/08-app-review-churn-competitor-poaching.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mining 1-Star iOS &amp; Google Play Reviews to Identify Competitor Pain Points &amp; Feature Gaps">
+  <meta property="og:description" content="Replace $25,000/yr Sensor Tower and AppTweak contracts with pure async HTTP iOS &amp; Android churn-review pipelines at $1.00 per 1,000 reviews.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/08-app-review-churn-competitor-poaching.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mining 1-Star iOS &amp; Google Play Reviews to Identify Competitor Pain Points &amp; Feature Gaps">
+  <meta name="twitter:description" content="End-to-end engineering playbook: cURL, Python SDK, n8n HTTP Request JSON, and verified 1-star churn review schemas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Mining 1-Star iOS & Google Play Reviews to Identify Competitor Pain Points & Feature Gaps",
+  "description": "A technical Mobile Growth & ASO playbook demonstrating how to extract 1-star and 2-star iOS App Store and Google Play reviews with automated churnPainFlag tagging to fuel competitive positioning, ad creative, and product roadmap prioritization.",
+  "articleSection": "Mobile Growth & ASO",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/08-app-review-churn-competitor-poaching.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why not just use Sensor Tower, data.ai, or AppTweak to monitor competitor app reviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enterprise ASO suites lock raw review export APIs behind $10,000 to $35,000/year annual tiers and rate-limit programmatic access. By contrast, murmuring_booth/appstore-aso-reviews and murmuring_booth/google-play-reviews-intel provide clean, normalized JSON over synchronous REST endpoints at $1.00 per 1,000 reviews with zero subscription lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the churnPainFlag field do in appstore-aso-reviews and google-play-reviews-intel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both Actors automatically evaluate star rating and complaint indicators to set churnPainFlag: true on high-friction 1-star and 2-star reviews—allowing downstream n8n, Python, or warehouse pipelines to filter straight to pricing backlash, crashes, paywall anger, and explicit competitor-switching intent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I filter only 1-star and 2-star reviews before paying for irrelevant 5-star praise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In murmuring_booth/appstore-aso-reviews, pass churnOnly: true (or maxRating: 2). In murmuring_booth/google-play-reviews-intel, pass minScore: 1 and maxScore: 2. Because Apify Pay-Per-Event charges only per record pushed to the dataset, you never pay for 4-star or 5-star noise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pull reviews across multiple countries and correlate bugs to specific app release versions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pass an array of ISO storefront codes such as countries: ['us', 'gb', 'ca', 'au', 'de'] to appstore-aso-reviews. Every review record includes both current appVersion and the exact reviewVersion the user was running when they left the 1-star rating, making regression detection immediate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can B2B SaaS and mobile agencies use Google Play developer metadata for outbound prospecting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "murmuring_booth/google-play-reviews-intel joins every review with verified developer contacts (developerEmail, developerWebsite, developerPhone, developerAddress, installsText, and ratingHistogram). Mobile QA, localization, and growth agencies can filter apps with 1M+ installs and a rising 1-star spike, then pitch the app publisher directly."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>08-app-review-churn-competitor-poaching</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Mobile Growth &amp; ASO</span>
+        <span class="badge badge-green">Primary: $1.00 / 1,000 iOS reviews</span>
+        <span class="badge badge-cyan">Secondary: $1.00 / 1,000 Play reviews</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Mining 1-Star iOS &amp; Google Play Reviews to Identify Competitor Pain Points &amp; Feature Gaps</h1>
+      <p class="hero-subtitle">Turn competitor paywall backlash, broken releases, and explicit switching intent on the Apple App Store and Google Play into high-converting comparison pages, paid UA hooks, and product roadmap wins.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/appstore-aso-reviews" target="_blank" rel="noopener">Run App Store Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/appstore-aso-reviews.html">Inspect iOS Actor Docs</a>
+        <a class="btn btn-ghost" href="../tools/google-play-reviews-intel.html">Secondary: Google Play Intel</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.00</div>
+          <div class="kpi-label">Per 1,000 filtered iOS or Android reviews</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">churnOnly</div>
+          <div class="kpi-label">Native 1–2 star server-side filter</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">175+</div>
+          <div class="kpi-label">Supported iOS storefront country codes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">Zero</div>
+          <div class="kpi-label">Headless browsers or residential proxies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="prose" style="max-width: 960px;">
+
+      <h2>1. Executive Problem Statement: The Untapped Goldmine Hidden Behind $25k ASO Paywalls</h2>
+      <p>Every day, millions of frustrated paying subscribers open the Apple App Store and Google Play to write brutally honest 1-star post-mortems explaining <em>exactly why they are canceling your competitor</em>: sudden $20 to $100/month price hikes, forced ad tiers, broken audio/sync updates after a specific release, or missing workflow features. Unlike anonymous G2 reviews that are often incentivized with gift cards, 1-star mobile store reviews are spontaneous, timestamped, version-tagged, and packed with verbatim buyer language.</p>
+
+      <p>Yet most product marketing, ASO, and B2B growth teams fail to operationalize this data because legacy intelligence tools create three severe bottlenecks:</p>
+
+      <ul>
+        <li><strong>Enterprise ASO Suite Tax:</strong> Platforms like Sensor Tower, data.ai (now part of Sensor Tower), and AppTweak charge $10,000 to $35,000+ per year for raw review API exports—pricing out lean growth teams, indie mobile studios, and B2B agencies.</li>
+        <li><strong>No Pre-Filtered Churn Isolation:</strong> Scraping raw reviews without star-rating filters forces you to pay for 80–90% 5-star noise ("Great app!!"). What growth engineers actually need is a surgical stream of 1-star and 2-star reviews pre-tagged with <code>churnPainFlag: true</code> and joined to live app metadata.</li>
+        <li><strong>Siloed iOS vs. Android Intelligence:</strong> Competitors often ship broken updates on one OS weeks before the other, or monetize differently across US, UK, and EU storefronts. Additionally, Google Play exposes rich <strong>developer contact metadata</strong> (<code>developerEmail</code>, <code>developerPhone</code>, <code>developerWebsite</code>, <code>ratingHistogram</code>) that agencies can use directly for outbound QA, localization, and growth-retainer prospecting.</li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Dual-Store Churn Pipeline:</strong> Pair <a href="../tools/appstore-aso-reviews.html"><code>murmuring_booth/appstore-aso-reviews</code></a> ($1.00/1k records, pure async iTunes + Apple RSS JSON) with <a href="../tools/google-play-reviews-intel.html"><code>murmuring_booth/google-play-reviews-intel</code></a> ($1.00/1k records) to capture cross-platform 1–2 star complaints, cluster recurring feature gaps with an LLM, and trigger Slack alerts whenever a competitor's latest release triggers a churn spike.
+      </div>
+
+      <h2>2. End-to-End Competitive Churn-Mining Architecture</h2>
+      <p>This workflow runs on a daily or weekly cron schedule, pulling only 1-star and 2-star reviews across your top 5–20 competitors on both iOS and Android, normalizing them into a single schema, and routing structured insights to Growth, Product, and Paid UA teams.</p>
+
+      <div class="card mb-2">
+        <div class="code-toolbar">
+          <span class="mono">PIPELINE ARCHITECTURE &mdash; DUAL-STORE 1-STAR CHURN INTELLIGENCE</span>
+          <span class="badge badge-cyan">iOS + Android &bull; $1.00 / 1,000 Reviews</span>
+        </div>
+        <pre><code>+--------------------------------------+    +--------------------------------------+
+| STAGE 1A: APPLE APP STORE (iOS)      |    | STAGE 1B: GOOGLE PLAY STORE (Android)|
+| murmuring_booth/appstore-aso-reviews |    | murmuring_booth/google-play-reviews  |
+| Input: appIds, countries=["us","gb"],|    | Input: appIds, country="us",         |
+|        churnOnly=true, maxRating=2   |    |        minScore=1, maxScore=2        |
+| Output: rating, title, content,      |    | Output: score, reviewText, thumbsUp, |
+|         reviewVersion, churnPainFlag |    |         developerEmail, ratingHist   |
++------------------+-------------------+    +-------------------+------------------+
+                   |                                            |
+                   +---------------------+----------------------+
+                                         |
+                                         v
++----------------------------------------------------------------------------------+
+| STAGE 2: NORMALIZATION &amp; INTENT TAXONOMY (Python / n8n)                          |
+| Deduplicate by (platform, reviewId) -&gt; Classify into 5 actionable buckets:       |
+|   [1] Pricing / Paywall Backlash    [2] Explicit Competitor Switch ("moving to") |
+|   [3] Version Regression / Crash    [4] Missing Feature / Workflow Gap           |
+|   [5] Support / Billing Dispute                                                  |
++----------------------------------------+-----------------------------------------+
+                                         |
+                                         v
++----------------------------------------------------------------------------------+
+| STAGE 3: REVENUE ACTIVATION CHANNELS                                             |
+| -&gt; Paid UA / Meta &amp; Apple Search Ads: Verbatim pain quotes as ad hooks           |
+| -&gt; SEO Comparison Pages: Auto-update "[Competitor] vs Us" objection tables       |
+| -&gt; B2B Agency Outbound: Pitch apps with &gt;500k installs + sudden 1-star spike     |
+|    using Google Play developerEmail &amp; developerWebsite                           |
++----------------------------------------------------------------------------------+</code></pre>
+      </div>
+
+      <h2>3. Step-by-Step Technical Implementation</h2>
+
+      <h3>Step 1: Pull Multi-Country 1–2 Star iOS Reviews via Apify REST API (cURL)</h3>
+      <p>Use <code>churnOnly: true</code> and <code>countries: ["us", "gb", "ca"]</code> to isolate 1-star and 2-star reviews across your top English-speaking markets in a single synchronous HTTP call. Because filtering happens inside the Actor before dataset push, you only pay $0.001 per qualified churn review.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">bash &mdash; Synchronous cURL extraction (appstore-aso-reviews)</span>
+          <span class="badge badge-accent">REST API v2</span>
+        </div>
+        <pre><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items?token=${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appIds": ["6448311069"],
+    "countries": ["us", "gb", "ca"],
+    "maxReviewsPerApp": 100,
+    "minRating": 1,
+    "maxRating": 2,
+    "sortBy": "mostrecent",
+    "churnOnly": true
+  }' &gt; ios_churn_reviews.json</code></pre>
+      </div>
+
+      <p>In parallel, pull Android 1–2 star reviews plus verified developer contacts from the secondary Actor:</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">bash &mdash; Secondary Google Play churn + developer contacts (google-play-reviews-intel)</span>
+          <span class="badge badge-cyan">Google Play API</span>
+        </div>
+        <pre><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~google-play-reviews-intel/run-sync-get-dataset-items?token=${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appIds": ["com.openai.chatgpt", "notion.id"],
+    "country": "us",
+    "language": "en",
+    "maxReviewsPerApp": 100,
+    "sortBy": "most_relevant",
+    "minScore": 1,
+    "maxScore": 2
+  }' &gt; android_churn_reviews.json</code></pre>
+      </div>
+
+      <h3>Step 2: Python Cross-Platform Churn Classifier Using <code>apify-b2b-leads</code> SDK</h3>
+      <p>The Python script below fetches both iOS and Android 1–2 star reviews concurrently via <code>AsyncB2BLeadsClient</code>, tags pricing backlash vs. explicit switching intent vs. version regressions, and outputs a clean CSV ready for your product/marketing team or LLM summarizer.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">python &mdash; dual_store_churn_miner.py</span>
+          <span class="badge badge-green">AsyncB2BLeadsClient</span>
+        </div>
+        <pre><code>import asyncio
+import os
+import re
+from apify_b2b_leads import AsyncB2BLeadsClient, export_csv
+
+PAIN_PATTERNS = {
+    "pricing_paywall": re.compile(r"\b(paywall|expensive|price|renew|subscription|charge|\$\d+|greed|tier)\b", re.I),
+    "switching_intent": re.compile(r"\b(switch|moving to|go to|cancel|uninstall|delete|alternative|claude|gemini|perplexity)\b", re.I),
+    "crash_regression": re.compile(r"\b(crash|freeze|bug|broken|update|lag|slow|won't load|glitch)\b", re.I),
+}
+
+def classify_pain(text: str) -&gt; list[str]:
+    return [label for label, rx in PAIN_PATTERNS.items() if rx.search(text or "")]
+
+async def main():
+    async with AsyncB2BLeadsClient(token=os.environ["APIFY_TOKEN"]) as client:
+        ios_reviews, android_reviews = await asyncio.gather(
+            client.scrape_appstore_aso_reviews(
+                app_ids=["6448311069"],
+                countries=["us", "gb"],
+                max_reviews=100,
+                churnOnly=True,
+                maxRating=2,
+            ),
+            client.scrape_google_play_reviews(
+                app_ids=["com.openai.chatgpt"],
+                country="us",
+                max_reviews=100,
+                minScore=1,
+                maxScore=2,
+                sortBy="most_relevant",
+            ),
+        )
+
+    unified = []
+    for r in ios_reviews:
+        text = f"{r.get('title', '')}. {r.get('content', '')}"
+        tags = classify_pain(text)
+        unified.append({
+            "platform": "iOS",
+            "app_name": r.get("appName"),
+            "app_version": r.get("reviewVersion") or r.get("appVersion"),
+            "country": r.get("country"),
+            "rating": r.get("rating"),
+            "helpful_votes": r.get("voteCount", 0),
+            "pain_tags": ", ".join(tags) or "general_friction",
+            "review_date": r.get("updatedAt"),
+            "review_text": text.strip(),
+            "developer_email": "",
+        })
+
+    for r in android_reviews:
+        text = r.get("reviewText") or ""
+        tags = classify_pain(text)
+        unified.append({
+            "platform": "Android",
+            "app_name": r.get("appTitle"),
+            "app_version": r.get("reviewAppVersion") or r.get("appVersion"),
+            "country": r.get("country"),
+            "rating": r.get("score"),
+            "helpful_votes": r.get("thumbsUp", 0),
+            "pain_tags": ", ".join(tags) or "general_friction",
+            "review_date": r.get("reviewDate"),
+            "review_text": text.strip(),
+            "developer_email": r.get("developerEmail") or "",
+        })
+
+    # Prioritize reviews with highest community agreement (thumbsUp / voteCount) and switching intent
+    unified.sort(key=lambda x: ("switching_intent" in x["pain_tags"], x["helpful_votes"]), reverse=True)
+    export_csv(unified, "competitor_churn_signals.csv")
+    print(f"Exported {len(unified)} unified iOS + Android churn reviews.")
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+      </div>
+
+      <h3>Step 3: Automated n8n HTTP Request Node JSON</h3>
+      <p>Drop this HTTP Request node straight into an n8n workflow triggered by a weekly Schedule Trigger. Pipe the output into an n8n AI Agent / OpenAI node to generate a Monday morning Slack digest titled <em>"Top 5 Competitor 1-Star Feature Gaps This Week"</em>.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">json &mdash; n8n HTTP Request Node (appstore-aso-reviews)</span>
+          <span class="badge badge-amber">n8n Blueprint</span>
+        </div>
+        <pre><code>{
+  "name": "Fetch Competitor 1-2 Star iOS Reviews",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"appIds\": [\"6448311069\"],\n  \"countries\": [\"us\", \"gb\", \"ca\"],\n  \"maxReviewsPerApp\": 50,\n  \"minRating\": 1,\n  \"maxRating\": 2,\n  \"sortBy\": \"mostrecent\",\n  \"churnOnly\": true\n}",
+    "options": {
+      "timeout": 120000
+    }
+  }
+}</code></pre>
+      </div>
+
+      <h2>4. Real Verified Output Schema &amp; Sample Record</h2>
+      <p>Below is a live, verified 1-star record captured from <code>murmuring_booth/appstore-aso-reviews</code>. Notice how it captures explicit pricing backlash, exact subscription spend ($200/yr vs. $100/mo), the competitor being named as the migration target, the exact iOS release version (<code>1.2026.336</code>), and <code>churnPainFlag: true</code>.</p>
+
+      <div class="code-block-wrap mb-2">
+        <div class="code-toolbar">
+          <span class="mono">json &mdash; Verified 1-star churn record from murmuring_booth/appstore-aso-reviews</span>
+          <span class="badge badge-green">Verified Production Schema</span>
+        </div>
+        <pre><code>{
+  "recordType": "review",
+  "appId": "6448311069",
+  "appName": "ChatGPT",
+  "developerName": "OpenAI OpCo, LLC",
+  "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+  "bundleId": "com.openai.chat",
+  "appRating": 4.82164,
+  "appRatingCount": 13156565,
+  "appVersion": "1.2026.336",
+  "country": "us",
+  "reviewId": "14918149014",
+  "author": "Angelina Le 09",
+  "rating": 1,
+  "title": "I didn't satisfy",
+  "content": "I pay for plus program 1 year $200 but recently you restricted me to use and ask me pay $100/ month- I must go to Claude to use it .If it always happens,I will go to Claude to use .I will not renew if happening always",
+  "reviewVersion": "1.2026.336",
+  "voteCount": 0,
+  "churnPainFlag": true,
+  "updatedAt": "2026-12-15T17:02:39-07:00",
+  "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+  "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+}</code></pre>
+      </div>
+
+      <p>Meanwhile, when you run the companion <a href="../tools/google-play-reviews-intel.html"><code>murmuring_booth/google-play-reviews-intel</code></a> Actor on Android, each 1-star record also includes community agreement (<code>thumbsUp: 10454</code> on a single viral pricing complaint!), the full 1-to-5 star <code>ratingHistogram</code>, and verified publisher contact fields (<code>developerEmail</code>, <code>developerPhone</code>, <code>developerAddress</code>, <code>developerWebsite</code>)—making it equally powerful for mobile growth agencies pitching struggling apps.</p>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown</h2>
+      <p>Compare the unit cost of extracting 10,000 filtered competitor churn reviews per month across 10 iOS and Android apps:</p>
+
+      <div class="table-wrap mb-2">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform / Tool</th>
+              <th>Pricing Structure</th>
+              <th>Cost per 1,000 Reviews</th>
+              <th>10,000 Reviews / Month</th>
+              <th>Raw JSON API + Churn Filter?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Murmuring Booth iOS + Play Actors</strong></td>
+              <td>Pay-Per-Event (Apify)</td>
+              <td class="cell-mono text-emerald">$1.00</td>
+              <td class="cell-mono text-emerald">$10.00 / mo</td>
+              <td>Yes (native <code>churnOnly</code> + <code>maxScore</code>)</td>
+            </tr>
+            <tr>
+              <td>AppTweak (Scale / Enterprise API)</td>
+              <td>Monthly SaaS + API credits</td>
+              <td class="cell-mono">$25.00 – $65.00</td>
+              <td class="cell-mono">$250 – $650+ / mo</td>
+              <td>Rate-limited on lower tiers</td>
+            </tr>
+            <tr>
+              <td>Appfigures Enterprise</td>
+              <td>Annual seat + export add-on</td>
+              <td class="cell-mono">$30.00 – $80.00</td>
+              <td class="cell-mono">$300 – $800 / mo</td>
+              <td>Partial (no pre-tagged churn flag)</td>
+            </tr>
+            <tr>
+              <td>Sensor Tower / data.ai Enterprise</td>
+              <td>Annual enterprise contract</td>
+              <td class="cell-mono">$150.00 – $300.00+</td>
+              <td class="cell-mono">$1,500 – $3,000+ / mo</td>
+              <td>Enterprise tier only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Growth Engineering ROI:</strong> Monitoring 10 direct competitors across US, UK, and CA storefronts (100 fresh 1–2 star reviews per competitor per month on both iOS and Android = 2,000 total high-signal churn records) costs exactly <strong>$2.00 per month</strong>—less than a single cup of coffee.
+      </div>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list mb-3">
+        <details class="faq-item" open>
+          <summary>Why not just use Sensor Tower, data.ai, or AppTweak to monitor competitor app reviews?</summary>
+          <p>Enterprise ASO suites lock raw review export APIs behind $10,000 to $35,000/year annual tiers and rate-limit programmatic access. By contrast, <code>murmuring_booth/appstore-aso-reviews</code> and <code>murmuring_booth/google-play-reviews-intel</code> provide clean, normalized JSON over synchronous REST endpoints at $1.00 per 1,000 reviews with zero subscription lock-in.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the churnPainFlag field do in appstore-aso-reviews and google-play-reviews-intel?</summary>
+          <p>Both Actors automatically evaluate star rating and complaint indicators to set <code>churnPainFlag: true</code> on high-friction 1-star and 2-star reviews—allowing downstream n8n, Python, or warehouse pipelines to filter straight to pricing backlash, crashes, paywall anger, and explicit competitor-switching intent.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I filter only 1-star and 2-star reviews before paying for irrelevant 5-star praise?</summary>
+          <p>In <code>murmuring_booth/appstore-aso-reviews</code>, pass <code>churnOnly: true</code> (or <code>maxRating: 2</code>). In <code>murmuring_booth/google-play-reviews-intel</code>, pass <code>minScore: 1</code> and <code>maxScore: 2</code>. Because Apify Pay-Per-Event charges only per record pushed to the dataset, you never pay for 4-star or 5-star noise.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I pull reviews across multiple countries and correlate bugs to specific app release versions?</summary>
+          <p>Yes. Pass an array of ISO storefront codes such as <code>countries: ["us", "gb", "ca", "au", "de"]</code> to <code>appstore-aso-reviews</code>. Every review record includes both current <code>appVersion</code> and the exact <code>reviewVersion</code> the user was running when they left the 1-star rating, making regression detection immediate.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can B2B SaaS and mobile agencies use Google Play developer metadata for outbound prospecting?</summary>
+          <p><code>murmuring_booth/google-play-reviews-intel</code> joins every review with verified developer contacts (<code>developerEmail</code>, <code>developerWebsite</code>, <code>developerPhone</code>, <code>developerAddress</code>, <code>installsText</code>, and <code>ratingHistogram</code>). Mobile QA, localization, and growth agencies can filter apps with 1M+ installs and a rising 1-star spike, then pitch the app publisher directly.</p>
+        </details>
+      </div>
+
+      <section class="cta-banner">
+        <div>
+          <h3>Start Mining Competitor 1-Star Churn Signals Today</h3>
+          <p>Extract multi-country Apple App Store and Google Play 1–2 star reviews with built-in <code>churnPainFlag</code> tagging for $1.00 per 1,000 records.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/appstore-aso-reviews" target="_blank" rel="noopener">Run iOS Reviews Actor &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/appstore-aso-reviews.html">View iOS Docs &amp; Samples</a>
+          <a class="btn btn-ghost" href="../tools/google-play-reviews-intel.html">Explore Google Play Actor</a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand mb-1" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted" style="font-size:0.86rem;">25 commercial Pay-Per-Event B2B Lead Generation &amp; Intelligence APIs on Apify Store. Pure async HTTP, zero seat lock-in.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Actors</a></li>
+          <li><a href="../index.html#playbooks">Growth Playbooks</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">ROI Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/appstore-aso-reviews.html">Apple App Store Reviews</a></li>
+          <li><a href="../tools/google-play-reviews-intel.html">Google Play Reviews Intel</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startup &amp; Founder Leads</a></li>
+          <li><a href="../tools/us-federal-contract-leads.html">US Federal Contract Leads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Links</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store Profile</a></li>
+          <li><a href="https://apify.com/murmuring_booth/appstore-aso-reviews" target="_blank" rel="noopener">Run App Store Actor</a></li>
+          <li><a href="https://apify.com/murmuring_booth/google-play-reviews-intel" target="_blank" rel="noopener">Run Google Play Actor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth. All rights reserved.</span>
+      <span>Pay-Per-Event B2B Data Infrastructure</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

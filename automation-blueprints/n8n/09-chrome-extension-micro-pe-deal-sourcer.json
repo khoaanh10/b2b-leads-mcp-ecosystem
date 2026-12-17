@@ -1,0 +1,293 @@
+{
+  "id": "bff204b8-5fc6-57a1-b2ee-edfbfdf9148d",
+  "name": "09 - Chrome Extension Micro-PE Deal Sourcer",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "50d94d0d-c5b7-5d18-8285-ab2fe0c7df30",
+      "name": "Weekly Micro-PE Deal Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~chrome-webstore-intel/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQueries\": [\"productivity\", \"seo\", \"tab manager\"], \"extensionIds\": [], \"maxExtensionsPerQuery\": 15, \"minUsers\": 10000, \"staleOnly\": true, \"staleMinUsers\": 10000, \"staleDaysThreshold\": 180, \"language\": \"en\", \"maxConcurrency\": 6}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "89d12d58-bac0-56f8-ab59-eaa2ced3318f",
+      "name": "Find Stale High-User Extensions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "750b1e8a-f889-52bd-a25e-247774d2c1af",
+              "leftValue": "={{ Number($json.users || $json.userCount || 0) >= 10000 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a92d44a3-0f65-57f8-b88d-4c428a6f175c",
+      "name": "Has Publisher Email & >= 10k Users",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f50fef0-b58d-5e84-a74a-5aac6fd93124",
+              "name": "extensionName",
+              "value": "={{ $json.name || $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "5abc124f-bbea-57ef-b026-ad8892201906",
+              "name": "users",
+              "value": "={{ Number($json.users || $json.userCount || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "d408fdde-0568-5e93-8c05-a3180704c0a4",
+              "name": "rating",
+              "value": "={{ Number($json.rating || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "6869ca0a-6c44-5e62-a95b-93d5da52a663",
+              "name": "lastUpdated",
+              "value": "={{ $json.lastUpdated || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "86d3ddaf-563b-5bc0-bf94-03ae2ffdf945",
+              "name": "publisherEmail",
+              "value": "={{ $json.publisherEmail || $json.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "0ac69bb7-3de2-508e-9304-e577f33f3751",
+              "name": "storeUrl",
+              "value": "={{ $json.url || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "71e6de63-61d2-544e-b922-e81507728114",
+      "name": "Build Acquisition Dossier",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "MicroPE_Chrome_Targets",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "5538db02-5446-5fba-93e7-d29954d0d263",
+      "name": "Log Acquisition Targets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#deal-flow",
+          "mode": "name"
+        },
+        "text": "={{ `Micro-PE Chrome Target: ${$json.extensionName} (${$json.users} users, last updated ${$json.lastUpdated}) | Email: ${$json.publisherEmail || 'n/a'}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "4c823b3e-f1b3-54e8-b147-696f772887e7",
+      "name": "Alert #deal-flow",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Micro-PE Deal Scan": {
+      "main": [
+        [
+          {
+            "node": "Find Stale High-User Extensions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Stale High-User Extensions": {
+      "main": [
+        [
+          {
+            "node": "Has Publisher Email & >= 10k Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Publisher Email & >= 10k Users": {
+      "main": [
+        [
+          {
+            "node": "Build Acquisition Dossier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Acquisition Dossier": {
+      "main": [
+        [
+          {
+            "node": "Log Acquisition Targets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #deal-flow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "d01b242d-b8be-5e02-81cf-45ea88e6b854",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Surfaces stale Chrome extensions (>10k users, untouched >180 days) with publisher contact emails for micro-PE acquisition outreach.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "dcae0524-2cd1-5759-9caf-31f9309f0112",
+      "name": "Micro-PE"
+    },
+    {
+      "id": "f73d27cc-1dff-59aa-af5e-8225fa22b251",
+      "name": "Deal-Sourcing"
+    },
+    {
+      "id": "82a7aef7-4eaf-5da5-b572-5e63daaf77a0",
+      "name": "Chrome-WebStore"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcast Host Email &amp; Active Show Leads Scraper — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Appl. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/podcast-host-email-leads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Podcast Host Email &amp; Active Show Leads Scraper — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Appl. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/podcast-host-email-leads.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Podcast Host Email &amp; Active Show Leads Scraper — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Appl. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Podcast Host Email & Active Show Leads Scraper",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Apple Podcasts and live RSS XML feeds for B2B outreach and PR booking.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/podcast-host-email-leads.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/podcast-host-email-leads"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Podcast Host Email & Active Show Leads Scraper cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Podcast Host Email & Active Show Leads Scraper directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/podcast-host-email-leads straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>podcast-host-email-leads</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Creators &amp; Media</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Podcast Host Email &amp; Active Show Leads Scraper</h1>
+      <p class="hero-subtitle">Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Apple Podcasts and live RSS XML feeds for B2B outreach and PR booking.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/podcast-host-email-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/podcast-host-email-leads</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Direct Host Contact Discovery: Extracts emails in priority order from &lt;itunes:owner&gt;&lt;itunes:email&gt;, &lt;managingEditor&gt;, &lt;webMaster&gt;, and show &lt;description&gt; fields, automatically filtering out invalid or noreply@ addresses.</li><li>Direct vs. Hosting Relay Classification (isDirectEmail): Instantly separates real host/company inboxes (e.g. founders@company.com) from generic podcast hosting relays (@anchor.fm, @buzzsprout.com, @libsyn.com, @podbean.com, @captivate.fm, etc.).</li><li>Active Show Verification (isActivePodcast): Parses the newest episode&#x27;s publication timestamp from the live RSS feed, calculates daysSinceLastEpisode, and flags shows active within the last 60 days so you never waste outreach on dead podcasts.</li><li>High-Speed Pure Async Engine: Uses async httpx with bounded concurrency (8 parallel RSS fetches) and fault-tolerant lxml XML parsing — fast, lightweight, and reliable at scale.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/podcast-host-email-leads</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>collectionId</th><th>podcastName</th><th>artistName</th><th>primaryGenre</th><th>country</th><th>trackCount</th><th>feedUrl</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="1718719323">1718719323</td><td class="cell-truncate" title="The SaaS Academy Podcast">The SaaS Academy Podcast</td><td class="cell-truncate" title="SaaS Academy">SaaS Academy</td><td class="cell-truncate" title="Entrepreneurship">Entrepreneurship</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="49">49</td><td class="cell-truncate" title="https://feeds.captivate.fm/saas-academy-podcast/">https://feeds.captivate.fm/saas-academy-podcast/</td></tr>
+<tr><td class="cell-truncate" title="1665570452">1665570452</td><td class="cell-truncate" title="The B2B Marketing Gap Podcast">The B2B Marketing Gap Podcast</td><td class="cell-truncate" title="B2B Jade">B2B Jade</td><td class="cell-truncate" title="Marketing">Marketing</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="70">70</td><td class="cell-truncate" title="https://anchor.fm/s/9e17d6a0/podcast/rss">https://anchor.fm/s/9e17d6a0/podcast/rss</td></tr>
+<tr><td class="cell-truncate" title="1523047794">1523047794</td><td class="cell-truncate" title="Masters of SaaS">Masters of SaaS</td><td class="cell-truncate" title="Todd Chambers">Todd Chambers</td><td class="cell-truncate" title="Entrepreneurship">Entrepreneurship</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="23">23</td><td class="cell-truncate" title="https://rss.buzzsprout.com/1195988.rss">https://rss.buzzsprout.com/1195988.rss</td></tr>
+<tr><td class="cell-truncate" title="1452622399">1452622399</td><td class="cell-truncate" title="B2B Marketing Podcast">B2B Marketing Podcast</td><td class="cell-truncate" title="B2B Marketing">B2B Marketing</td><td class="cell-truncate" title="Business">Business</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="233">233</td><td class="cell-truncate" title="https://feeds.soundcloud.com/users/soundcloud:users:262152817/sounds.rss">https://feeds.soundcloud.com/users/soundcloud:users:262152817/sounds.rss</td></tr>
+<tr><td class="cell-truncate" title="916927819">916927819</td><td class="cell-truncate" title="The SaaS Podcast: How B2B SaaS &amp; AI Founders Get Customers">The SaaS Podcast: How B2B SaaS &amp; AI Founders Get Customers</td><td class="cell-truncate" title="Omer Khan">Omer Khan</td><td class="cell-truncate" title="Entrepreneurship">Entrepreneurship</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="502">502</td><td class="cell-truncate" title="https://feeds.transistor.fm/the-saas-podcast-real-lessons-on-growing-profitable-saas">https://feeds.transistor.fm/the-saas-podcast-real-lessons-on-growing-profitable-saas</td></tr>
+<tr><td class="cell-truncate" title="1696171922">1696171922</td><td class="cell-truncate" title="B2B Marketing Mindset">B2B Marketing Mindset</td><td class="cell-truncate" title="Pete Monfre">Pete Monfre</td><td class="cell-truncate" title="Marketing">Marketing</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="85">85</td><td class="cell-truncate" title="https://feeds.blubrry.com/feeds/1473491.xml">https://feeds.blubrry.com/feeds/1473491.xml</td></tr>
+<tr><td class="cell-truncate" title="1725744997">1725744997</td><td class="cell-truncate" title="SaaS Growth Podcast - SaaS Startups, Marketing &amp; Growth Tips from Successful Entrepreneurs">SaaS Growth Podcast - SaaS Startups, Marketing &amp; Growth Tips from Successful Entrepreneurs</td><td class="cell-truncate" title="Carl Anderson">Carl Anderson</td><td class="cell-truncate" title="Entrepreneurship">Entrepreneurship</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="25">25</td><td class="cell-truncate" title="https://app.fusebox.fm/data/show/jkDQkMox95/feed">https://app.fusebox.fm/data/show/jkDQkMox95/feed</td></tr>
+<tr><td class="cell-truncate" title="1761328995">1761328995</td><td class="cell-truncate" title="WeMarketers Podcast | Talks with B2B Marketing Leaders">WeMarketers Podcast | Talks with B2B Marketing Leaders</td><td class="cell-truncate" title="Andrew Demianenko">Andrew Demianenko</td><td class="cell-truncate" title="Marketing">Marketing</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="25">25</td><td class="cell-truncate" title="https://media.rss.com/wemarketers/feed.xml">https://media.rss.com/wemarketers/feed.xml</td></tr>
+<tr><td class="cell-truncate" title="1554436153">1554436153</td><td class="cell-truncate" title="SaaS Mastery">SaaS Mastery</td><td class="cell-truncate" title="SaaS Mastery">SaaS Mastery</td><td class="cell-truncate" title="Technology">Technology</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="100">100</td><td class="cell-truncate" title="https://feeds.castos.com/5ovxv">https://feeds.castos.com/5ovxv</td></tr>
+<tr><td class="cell-truncate" title="1541181625">1541181625</td><td class="cell-truncate" title="Leaders of B2B Podcast - Interviews on Business Leadership, B2B Sales, B2B Marketing and Revenue Growth">Leaders of B2B Podcast - Interviews on Business Leadership, B2B Sales, B2B Marketing and Rev...</td><td class="cell-truncate" title="Content Allies - B2B Podcast Production">Content Allies - B2B Podcast Production</td><td class="cell-truncate" title="Management">Management</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="237">237</td><td class="cell-truncate" title="https://feeds.cohostpodcasting.com/TpoCpIgd">https://feeds.cohostpodcasting.com/TpoCpIgd</td></tr>
+<tr><td class="cell-truncate" title="1791963329">1791963329</td><td class="cell-truncate" title="The Vertical SaaS Podcast">The Vertical SaaS Podcast</td><td class="cell-truncate" title="Gavin Savage">Gavin Savage</td><td class="cell-truncate" title="Technology">Technology</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="20">20</td><td class="cell-truncate" title="https://feeds.acast.com/public/shows/6683eb5ce091a56d49596947">https://feeds.acast.com/public/shows/6683eb5ce091a56d49596947</td></tr>
+<tr><td class="cell-truncate" title="1852582740">1852582740</td><td class="cell-truncate" title="B2B Marketing Leaders Podcast">B2B Marketing Leaders Podcast</td><td class="cell-truncate" title="B2B Marketing Leaders Podcast">B2B Marketing Leaders Podcast</td><td class="cell-truncate" title="Marketing">Marketing</td><td class="cell-truncate" title="us">us</td><td class="cell-truncate" title="11">11</td><td class="cell-truncate" title="https://www.spreaker.com/show/7544561/episodes/feed">https://www.spreaker.com/show/7544561/episodes/feed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;collectionId&quot;: 1718719323,
+    &quot;podcastName&quot;: &quot;The SaaS Academy Podcast&quot;,
+    &quot;artistName&quot;: &quot;SaaS Academy&quot;,
+    &quot;primaryGenre&quot;: &quot;Entrepreneurship&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 49,
+    &quot;feedUrl&quot;: &quot;https://feeds.captivate.fm/saas-academy-podcast/&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-saas-academy-podcast/id1718719323?uo=4&quot;,
+    &quot;hostEmail&quot;: null,
+    &quot;isDirectEmail&quot;: false,
+    &quot;ownerName&quot;: &quot;SaaS Academy&quot;,
+    &quot;websiteUrl&quot;: &quot;https://saas-academy-podcast.captivate.fm&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;The Simple Habits That Can 10x Your Business and Life (with Dan Go) | Ep 48&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2025-04-30T10:00:00Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 596,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;You are now tuned into the SaaS Academy Podcast. Join Matt Verlaque and Johnny Page as they take you behind the scenes of what it takes to become a great SaaS Founder, addressing the challenges, victories, and essential lessons learned in the pursuit of growing a successful business!&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:21:01.423330Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1665570452,
+    &quot;podcastName&quot;: &quot;The B2B Marketing Gap Podcast&quot;,
+    &quot;artistName&quot;: &quot;B2B Jade&quot;,
+    &quot;primaryGenre&quot;: &quot;Marketing&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 70,
+    &quot;feedUrl&quot;: &quot;https://anchor.fm/s/9e17d6a0/podcast/rss&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-b2b-marketing-gap-podcast/id1665570452?uo=4&quot;,
+    &quot;hostEmail&quot;: &quot;jade@tambinimarketing.co.uk&quot;,
+    &quot;isDirectEmail&quot;: true,
+    &quot;ownerName&quot;: &quot;B2B Jade&quot;,
+    &quot;websiteUrl&quot;: &quot;https://www.b2bjade.com&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;70. 5 things missing from your b2b marketing strategy&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2026-11-19T12:53:06Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 27,
+    &quot;isActivePodcast&quot;: true,
+    &quot;descriptionSnippet&quot;: &quot;Helping B2B marketing managers learn how to create a b2b marketing strategy without the overwhelm. I talk about simple and practical ways to build your marketing plan so that you can build confidence in yourself and your abilities, step up to mean sales colleagues and leaders and finally make your b2b breakthrough. The B2B marketing gap is the...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.607418Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1523047794,
+    &quot;podcastName&quot;: &quot;Masters of SaaS&quot;,
+    &quot;artistName&quot;: &quot;Todd Chambers&quot;,
+    &quot;primaryGenre&quot;: &quot;Entrepreneurship&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 23,
+    &quot;feedUrl&quot;: &quot;https://rss.buzzsprout.com/1195988.rss&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/masters-of-saas/id1523047794?uo=4&quot;,
+    &quot;hostEmail&quot;: null,
+    &quot;isDirectEmail&quot;: false,
+    &quot;ownerName&quot;: &quot;Todd Chambers&quot;,
+    &quot;websiteUrl&quot;: &quot;https://uprawmedia.com/&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;Mastering SaaS Marketing - Shane Murphy-Reuter @Webflow&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2023-07-10T14:00:00Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 1255,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;Masters of SaaS is produced by Upraw Media, a Paid Media, Analytics and CRO agency, exclusively for SaaS. The host of the show is Todd Chambers. In each episode, we chat with SaaS entrepreneurs and experts in the field about what got them to where they are today. This includes all the doubts, fears and trade-offs you go through to double down...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.022088Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1452622399,
+    &quot;podcastName&quot;: &quot;B2B Marketing Podcast&quot;,
+    &quot;artistName&quot;: &quot;B2B Marketing&quot;,
+    &quot;primaryGenre&quot;: &quot;Business&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 233,
+    &quot;feedUrl&quot;: &quot;https://feeds.soundcloud.com/users/soundcloud:users:262152817/sounds.rss&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/b2b-marketing-podcast/id1452622399?uo=4&quot;,
+    &quot;hostEmail&quot;: &quot;feeds@soundcloud.com&quot;,
+    &quot;isDirectEmail&quot;: false,
+    &quot;ownerName&quot;: &quot;B2B Marketing Podcast&quot;,
+    &quot;websiteUrl&quot;: &quot;https://www.b2bmarketing.net/en-gb/b2b-marketing-podcast&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;Episode 233: The 2026 B2B Marketing Awards: Creativity, connection and what comes next&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-16T09:18:22Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 1,
+    &quot;isActivePodcast&quot;: true,
+    &quot;descriptionSnippet&quot;: &quot;The essential resource for B2B marketers.&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:21:00.293210Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 916927819,
+    &quot;podcastName&quot;: &quot;The SaaS Podcast: How B2B SaaS &amp; AI Founders Get Customers&quot;,
+    &quot;artistName&quot;: &quot;Omer Khan&quot;,
+    &quot;primaryGenre&quot;: &quot;Entrepreneurship&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 502,
+    &quot;feedUrl&quot;: &quot;https://feeds.transistor.fm/the-saas-podcast-real-lessons-on-growing-profitable-saas&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-saas-podcast-how-b2b-saas-ai-founders-get-customers/id916927819?uo=4&quot;,
+    &quot;hostEmail&quot;: null,
+    &quot;isDirectEmail&quot;: false,
+    &quot;ownerName&quot;: &quot;Omer Khan&quot;,
+    &quot;websiteUrl&quot;: &quot;https://saasclub.io/saas-podcast/&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;SaaS Customer Discovery: 100 Interviews to $1M ARR&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-10T13:00:00Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 6,
+    &quot;isActivePodcast&quot;: true,
+    &quot;descriptionSnippet&quot;: &quot;Building software got easier. Getting customers didn&#x27;t. Every week, a founder building B2B SaaS or an AI product tells you how they got their customers, and how they kept them: what worked, what didn&#x27;t, and what they&#x27;d do differently. You&#x27;ll hear how founders find a channel that works, price their product, sell without a sales team, and stop...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.183142Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1696171922,
+    &quot;podcastName&quot;: &quot;B2B Marketing Mindset&quot;,
+    &quot;artistName&quot;: &quot;Pete Monfre&quot;,
+    &quot;primaryGenre&quot;: &quot;Marketing&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 85,
+    &quot;feedUrl&quot;: &quot;https://feeds.blubrry.com/feeds/1473491.xml&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/b2b-marketing-mindset/id1696171922?uo=4&quot;,
+    &quot;hostEmail&quot;: &quot;b2bmarketingmindset@gmail.com&quot;,
+    &quot;isDirectEmail&quot;: true,
+    &quot;ownerName&quot;: &quot;Pete Monfre&quot;,
+    &quot;websiteUrl&quot;: &quot;https://b2bmarketingmindset.com/&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;Forget “Vibing,” Traction is Where It’s At&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2025-07-17T19:23:25Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 517,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;Marketing Demystified&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.830769Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1725744997,
+    &quot;podcastName&quot;: &quot;SaaS Growth Podcast - SaaS Startups, Marketing &amp; Growth Tips from Successful Entrepreneurs&quot;,
+    &quot;artistName&quot;: &quot;Carl Anderson&quot;,
+    &quot;primaryGenre&quot;: &quot;Entrepreneurship&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 25,
+    &quot;feedUrl&quot;: &quot;https://app.fusebox.fm/data/show/jkDQkMox95/feed&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/saas-growth-podcast-saas-startups-marketing-growth/id1725744997?uo=4&quot;,
+    &quot;hostEmail&quot;: &quot;carl@carlanderson.xyz&quot;,
+    &quot;isDirectEmail&quot;: true,
+    &quot;ownerName&quot;: &quot;Carl Anderson&quot;,
+    &quot;websiteUrl&quot;: &quot;https://carlanderson.xyz/saas-growth&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;Unlocking Success: Navigating the World of Knowledge Bases with Indie Hacker Dominik Sobe, Founder of HelpKit.so&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2024-02-11T01:49:22Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 1040,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;Welcome to the \&quot;SaaS Growth Podcast,\&quot; your go-to destination for unraveling the stories and strategies behind successful Software as a Service ventures. Listen to innovative SaaS experts and founders, and uncover the proven tactics that fueled their growth. Whether you&#x27;re a startup aficionado, aspiring entrepreneur, or industry expert, this...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.205621Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1761328995,
+    &quot;podcastName&quot;: &quot;WeMarketers Podcast | Talks with B2B Marketing Leaders&quot;,
+    &quot;artistName&quot;: &quot;Andrew Demianenko&quot;,
+    &quot;primaryGenre&quot;: &quot;Marketing&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 25,
+    &quot;feedUrl&quot;: &quot;https://media.rss.com/wemarketers/feed.xml&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/wemarketers-podcast-talks-with-b2b-marketing-leaders/id1761328995?uo=4&quot;,
+    &quot;hostEmail&quot;: null,
+    &quot;isDirectEmail&quot;: false,
+    &quot;ownerName&quot;: &quot;Andrew Demianenko&quot;,
+    &quot;websiteUrl&quot;: &quot;https://wemarketerspodcast.com/&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;ABM Playbook for Niche B2B Markets&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2026-05-27T08:25:35Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 204,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;Hey, I&#x27;m Andrew, and welcome to WeMarketers Podcast! I believe that every marketer has a unique story worth hearing. On this podcast, I meet with marketers from all around the world—not just to talk shop but to genuinely connect, share real-life experiences, and learn from each other. Every episode teaches me something new. I&#x27;m here not only as...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.598946Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1554436153,
+    &quot;podcastName&quot;: &quot;SaaS Mastery&quot;,
+    &quot;artistName&quot;: &quot;SaaS Mastery&quot;,
+    &quot;primaryGenre&quot;: &quot;Technology&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 100,
+    &quot;feedUrl&quot;: &quot;https://feeds.castos.com/5ovxv&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/saas-mastery/id1554436153?uo=4&quot;,
+    &quot;hostEmail&quot;: &quot;hello@saasmastery.com&quot;,
+    &quot;isDirectEmail&quot;: true,
+    &quot;ownerName&quot;: &quot;SaaS Mastery&quot;,
+    &quot;websiteUrl&quot;: &quot;https://saasmastery.com/podcast&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;The Simple SaaS SDK That Monetizes Users Who Don’t Convert | Michael Gants&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2026-04-22T11:27:31Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 238,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;Helping non-technical founders launch software products without the guesswork since 2013. Hosted by the tech advisor recommended by the largest SaaS communities such as SaaS Academy and MicroConf. Trusted by 300+ founders, many now exited.&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.299653Z&quot;
+  },
+  {
+    &quot;collectionId&quot;: 1541181625,
+    &quot;podcastName&quot;: &quot;Leaders of B2B Podcast - Interviews on Business Leadership, B2B Sales, B2B Marketing and Revenue Growth&quot;,
+    &quot;artistName&quot;: &quot;Content Allies - B2B Podcast Production&quot;,
+    &quot;primaryGenre&quot;: &quot;Management&quot;,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;trackCount&quot;: 237,
+    &quot;feedUrl&quot;: &quot;https://feeds.cohostpodcasting.com/TpoCpIgd&quot;,
+    &quot;itunesUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/leaders-of-b2b-podcast-interviews-on-business/id1541181625?uo=4&quot;,
+    &quot;hostEmail&quot;: &quot;support@contentallies.com&quot;,
+    &quot;isDirectEmail&quot;: true,
+    &quot;ownerName&quot;: &quot;Content Allies&quot;,
+    &quot;websiteUrl&quot;: &quot;https://www.leadersofb2b.com/&quot;,
+    &quot;latestEpisodeTitle&quot;: &quot;Creating Human-Centered Workplaces in the Age of AI with Oz Rashid at MSH&quot;,
+    &quot;latestEpisodeDate&quot;: &quot;2025-11-18T20:05:00Z&quot;,
+    &quot;daysSinceLastEpisode&quot;: 393,
+    &quot;isActivePodcast&quot;: false,
+    &quot;descriptionSnippet&quot;: &quot;A weekly show where we bring you interviews and in the weeds expertise from today’s B2B experts and thought leaders. You can see more about today’s episode and guest by visiting our website at LeadersOfB2B.com Topics for the show include: B2B leadership, B2B Tech, B2B SaaS, B2B CEO&#x27;s, Venture-Backed Startups, B2B Growth, Analytics, Demand...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:20:59.478003Z&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 20 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 20 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;saas&quot;, &quot;b2b marketing&quot;], &quot;country&quot;: &quot;us&quot;, &quot;maxPodcasts&quot;: 20, &quot;requireEmail&quot;: false}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;searchTerms&quot;: [
+    &quot;saas&quot;,
+    &quot;b2b marketing&quot;
+  ],
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;maxPodcasts&quot;: 20,
+  &quot;requireEmail&quot;: false
+}
+
+run = client.actor(&quot;murmuring_booth/podcast-host-email-leads&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;searchTerms&quot;: [
+    &quot;saas&quot;,
+    &quot;b2b marketing&quot;
+  ],
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;maxPodcasts&quot;: 20,
+  &quot;requireEmail&quot;: false
+};
+
+const run = await client.actor(&#x27;murmuring_booth/podcast-host-email-leads&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;searchTerms&quot;: [
+    &quot;saas&quot;,
+    &quot;b2b marketing&quot;
+  ],
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;maxPodcasts&quot;: 20,
+  &quot;requireEmail&quot;: false
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run podcast-host-email-leads&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;searchTerms&quot;: [
+        &quot;saas&quot;,
+        &quot;b2b marketing&quot;
+      ],
+      &quot;country&quot;: &quot;us&quot;,
+      &quot;maxPodcasts&quot;: 20,
+      &quot;requireEmail&quot;: false
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/podcast-host-email-leads&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>podcast-host-email-leads</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">searchTerms</td><td class="cell-mono">array</td><td><span class="badge badge-rose">Required</span></td><td class="cell-mono cell-truncate" title="[&quot;saas&quot;, &quot;b2b marketing&quot;]">[&quot;saas&quot;, &quot;b2b marketing&quot;]</td><td>List of podcast topics, niches, or keywords to search on Apple Podcasts (e.g. &#x27;saas&#x27;, &#x27;b2b marketing&#x27;, &#x27;ecommerce&#x27;).</td></tr>
+<tr><td class="cell-mono">country</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="us">us</td><td>Two-letter ISO 3166-1 alpha-2 store country code for Apple Podcasts search (e.g. &#x27;us&#x27;, &#x27;gb&#x27;, &#x27;ca&#x27;, &#x27;au&#x27;).</td></tr>
+<tr><td class="cell-mono">maxPodcasts</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of unique podcast lead records to extract across all search terms.</td></tr>
+<tr><td class="cell-mono">requireEmail</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>If enabled, only podcasts with a valid extracted hostEmail in their RSS feed are pushed to the dataset.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per extracted podcast host lead record pushed to the dataset ($2.00 per 1,000 items).</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Podcast Host Email &amp; Active Show Leads Scraper cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Podcast Host Email &amp; Active Show Leads Scraper directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/podcast-host-email-leads straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Podcast Host Email &amp; Active Show Leads Scraper</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/podcast-host-email-leads" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Creators &amp; Media</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="substack-creator-leads.html">Substack Newsletter Discovery, Creator Leads &amp; Archive</a></h3>
+    <p>Discover high-signal Substack newsletters by category or direct URL, enrich creator leads with subscriber tiers, monetization status, social profiles, public contact emails, and latest posts with engagement metrics.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="substack-creator-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/substack-creator-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Creators &amp; Media</span>
+      <span class="badge badge-green">$1.00 / 1k</span>
+    </div>
+    <h3><a href="google-news-pr-monitor.html">Google News Multi-Country PR &amp; Brand Monitor API</a></h3>
+    <p>Fast, pure-HTTP Google News RSS monitor for multi-country PR, brand, and competitor tracking. Extracts clean titles, publisher domains, ISO timestamps, article age in hours, summaries, and related coverage.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="google-news-pr-monitor.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/google-news-pr-monitor" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Creators &amp; Media</span>
+      <span class="badge badge-green">$1.20 / 1k</span>
+    </div>
+    <h3><a href="youtube-video-intel-api.html">YouTube Video Intel, Sponsor Links &amp; Metadata Scraper</a></h3>
+    <p>Fast, browserless HTTP scraper for YouTube search and watch pages. Extracts video metadata, channel IDs, view counts, keywords, caption languages, outbound sponsor/affiliate links, and creator contact emails.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="youtube-video-intel-api.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/youtube-video-intel-api" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "collectionId": 1718719323,
+    "podcastName": "The SaaS Academy Podcast",
+    "artistName": "SaaS Academy",
+    "primaryGenre": "Entrepreneurship",
+    "country": "us",
+    "trackCount": 49,
+    "feedUrl": "https://feeds.captivate.fm/saas-academy-podcast/",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-saas-academy-podcast/id1718719323?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "SaaS Academy",
+    "websiteUrl": "https://saas-academy-podcast.captivate.fm",
+    "latestEpisodeTitle": "The Simple Habits That Can 10x Your Business and Life (with Dan Go) | Ep 48",
+    "latestEpisodeDate": "2025-04-30T10:00:00Z",
+    "daysSinceLastEpisode": 596,
+    "isActivePodcast": false,
+    "descriptionSnippet": "You are now tuned into the SaaS Academy Podcast. Join Matt Verlaque and Johnny Page as they take you behind the scenes of what it takes to become a great SaaS Founder, addressing the challenges, victories, and essential lessons learned in the pursuit of growing a successful business!",
+    "scrapedAt": "2026-12-17T11:21:01.423330Z"
+  },
+  {
+    "collectionId": 1665570452,
+    "podcastName": "The B2B Marketing Gap Podcast",
+    "artistName": "B2B Jade",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 70,
+    "feedUrl": "https://anchor.fm/s/9e17d6a0/podcast/rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-b2b-marketing-gap-podcast/id1665570452?uo=4",
+    "hostEmail": "jade@tambinimarketing.co.uk",
+    "isDirectEmail": true,
+    "ownerName": "B2B Jade",
+    "websiteUrl": "https://www.b2bjade.com",
+    "latestEpisodeTitle": "70. 5 things missing from your b2b marketing strategy",
+    "latestEpisodeDate": "2026-11-19T12:53:06Z",
+    "daysSinceLastEpisode": 27,
+    "isActivePodcast": true,
+    "descriptionSnippet": "Helping B2B marketing managers learn how to create a b2b marketing strategy without the overwhelm. I talk about simple and practical ways to build your marketing plan so that you can build confidence in yourself and your abilities, step up to mean sales colleagues and leaders and finally make your b2b breakthrough. The B2B marketing gap is the...",
+    "scrapedAt": "2026-12-17T11:20:59.607418Z"
+  },
+  {
+    "collectionId": 1523047794,
+    "podcastName": "Masters of SaaS",
+    "artistName": "Todd Chambers",
+    "primaryGenre": "Entrepreneurship",
+    "country": "us",
+    "trackCount": 23,
+    "feedUrl": "https://rss.buzzsprout.com/1195988.rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/masters-of-saas/id1523047794?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "Todd Chambers",
+    "websiteUrl": "https://uprawmedia.com/",
+    "latestEpisodeTitle": "Mastering SaaS Marketing - Shane Murphy-Reuter @Webflow",
+    "latestEpisodeDate": "2023-07-10T14:00:00Z",
+    "daysSinceLastEpisode": 1255,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Masters of SaaS is produced by Upraw Media, a Paid Media, Analytics and CRO agency, exclusively for SaaS. The host of the show is Todd Chambers. In each episode, we chat with SaaS entrepreneurs and experts in the field about what got them to where they are today. This includes all the doubts, fears and trade-offs you go through to double down...",
+    "scrapedAt": "2026-12-17T11:20:59.022088Z"
+  },
+  {
+    "collectionId": 1452622399,
+    "podcastName": "B2B Marketing Podcast",
+    "artistName": "B2B Marketing",
+    "primaryGenre": "Business",
+    "country": "us",
+    "trackCount": 233,
+    "feedUrl": "https://feeds.soundcloud.com/users/soundcloud:users:262152817/sounds.rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/b2b-marketing-podcast/id1452622399?uo=4",
+    "hostEmail": "feeds@soundcloud.com",
+    "isDirectEmail": false,
+    "ownerName": "B2B Marketing Podcast",
+    "websiteUrl": "https://www.b2bmarketing.net/en-gb/b2b-marketing-podcast",
+    "latestEpisodeTitle": "Episode 233: The 2026 B2B Marketing Awards: Creativity, connection and what comes next",
+    "latestEpisodeDate": "2026-12-16T09:18:22Z",
+    "daysSinceLastEpisode": 1,
+    "isActivePodcast": true,
+    "descriptionSnippet": "The essential resource for B2B marketers.",
+    "scrapedAt": "2026-12-17T11:21:00.293210Z"
+  },
+  {
+    "collectionId": 916927819,
+    "podcastName": "The SaaS Podcast: How B2B SaaS & AI Founders Get Customers",
+    "artistName": "Omer Khan",
+    "primaryGenre": "Entrepreneurship",
+    "country": "us",
+    "trackCount": 502,
+    "feedUrl": "https://feeds.transistor.fm/the-saas-podcast-real-lessons-on-growing-profitable-saas",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-saas-podcast-how-b2b-saas-ai-founders-get-customers/id916927819?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "Omer Khan",
+    "websiteUrl": "https://saasclub.io/saas-podcast/",
+    "latestEpisodeTitle": "SaaS Customer Discovery: 100 Interviews to $1M ARR",
+    "latestEpisodeDate": "2026-12-10T13:00:00Z",
+    "daysSinceLastEpisode": 6,
+    "isActivePodcast": true,
+    "descriptionSnippet": "Building software got easier. Getting customers didn't. Every week, a founder building B2B SaaS or an AI product tells you how they got their customers, and how they kept them: what worked, what didn't, and what they'd do differently. You'll hear how founders find a channel that works, price their product, sell without a sales team, and stop...",
+    "scrapedAt": "2026-12-17T11:20:59.183142Z"
+  },
+  {
+    "collectionId": 1696171922,
+    "podcastName": "B2B Marketing Mindset",
+    "artistName": "Pete Monfre",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 85,
+    "feedUrl": "https://feeds.blubrry.com/feeds/1473491.xml",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/b2b-marketing-mindset/id1696171922?uo=4",
+    "hostEmail": "b2bmarketingmindset@gmail.com",
+    "isDirectEmail": true,
+    "ownerName": "Pete Monfre",
+    "websiteUrl": "https://b2bmarketingmindset.com/",
+    "latestEpisodeTitle": "Forget “Vibing,” Traction is Where It’s At",
+    "latestEpisodeDate": "2025-07-17T19:23:25Z",
+    "daysSinceLastEpisode": 517,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Marketing Demystified",
+    "scrapedAt": "2026-12-17T11:20:59.830769Z"
+  },
+  {
+    "collectionId": 1725744997,
+    "podcastName": "SaaS Growth Podcast - SaaS Startups, Marketing & Growth Tips from Successful Entrepreneurs",
+    "artistName": "Carl Anderson",
+    "primaryGenre": "Entrepreneurship",
+    "country": "us",
+    "trackCount": 25,
+    "feedUrl": "https://app.fusebox.fm/data/show/jkDQkMox95/feed",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/saas-growth-podcast-saas-startups-marketing-growth/id1725744997?uo=4",
+    "hostEmail": "carl@carlanderson.xyz",
+    "isDirectEmail": true,
+    "ownerName": "Carl Anderson",
+    "websiteUrl": "https://carlanderson.xyz/saas-growth",
+    "latestEpisodeTitle": "Unlocking Success: Navigating the World of Knowledge Bases with Indie Hacker Dominik Sobe, Founder of HelpKit.so",
+    "latestEpisodeDate": "2024-02-11T01:49:22Z",
+    "daysSinceLastEpisode": 1040,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Welcome to the \"SaaS Growth Podcast,\" your go-to destination for unraveling the stories and strategies behind successful Software as a Service ventures. Listen to innovative SaaS experts and founders, and uncover the proven tactics that fueled their growth. Whether you're a startup aficionado, aspiring entrepreneur, or industry expert, this...",
+    "scrapedAt": "2026-12-17T11:20:59.205621Z"
+  },
+  {
+    "collectionId": 1761328995,
+    "podcastName": "WeMarketers Podcast | Talks with B2B Marketing Leaders",
+    "artistName": "Andrew Demianenko",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 25,
+    "feedUrl": "https://media.rss.com/wemarketers/feed.xml",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/wemarketers-podcast-talks-with-b2b-marketing-leaders/id1761328995?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "Andrew Demianenko",
+    "websiteUrl": "https://wemarketerspodcast.com/",
+    "latestEpisodeTitle": "ABM Playbook for Niche B2B Markets",
+    "latestEpisodeDate": "2026-05-27T08:25:35Z",
+    "daysSinceLastEpisode": 204,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Hey, I'm Andrew, and welcome to WeMarketers Podcast! I believe that every marketer has a unique story worth hearing. On this podcast, I meet with marketers from all around the world—not just to talk shop but to genuinely connect, share real-life experiences, and learn from each other. Every episode teaches me something new. I'm here not only as...",
+    "scrapedAt": "2026-12-17T11:20:59.598946Z"
+  },
+  {
+    "collectionId": 1554436153,
+    "podcastName": "SaaS Mastery",
+    "artistName": "SaaS Mastery",
+    "primaryGenre": "Technology",
+    "country": "us",
+    "trackCount": 100,
+    "feedUrl": "https://feeds.castos.com/5ovxv",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/saas-mastery/id1554436153?uo=4",
+    "hostEmail": "hello@saasmastery.com",
+    "isDirectEmail": true,
+    "ownerName": "SaaS Mastery",
+    "websiteUrl": "https://saasmastery.com/podcast",
+    "latestEpisodeTitle": "The Simple SaaS SDK That Monetizes Users Who Don’t Convert | Michael Gants",
+    "latestEpisodeDate": "2026-04-22T11:27:31Z",
+    "daysSinceLastEpisode": 238,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Helping non-technical founders launch software products without the guesswork since 2013. Hosted by the tech advisor recommended by the largest SaaS communities such as SaaS Academy and MicroConf. Trusted by 300+ founders, many now exited.",
+    "scrapedAt": "2026-12-17T11:20:59.299653Z"
+  },
+  {
+    "collectionId": 1541181625,
+    "podcastName": "Leaders of B2B Podcast - Interviews on Business Leadership, B2B Sales, B2B Marketing and Revenue Growth",
+    "artistName": "Content Allies - B2B Podcast Production",
+    "primaryGenre": "Management",
+    "country": "us",
+    "trackCount": 237,
+    "feedUrl": "https://feeds.cohostpodcasting.com/TpoCpIgd",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/leaders-of-b2b-podcast-interviews-on-business/id1541181625?uo=4",
+    "hostEmail": "support@contentallies.com",
+    "isDirectEmail": true,
+    "ownerName": "Content Allies",
+    "websiteUrl": "https://www.leadersofb2b.com/",
+    "latestEpisodeTitle": "Creating Human-Centered Workplaces in the Age of AI with Oz Rashid at MSH",
+    "latestEpisodeDate": "2025-11-18T20:05:00Z",
+    "daysSinceLastEpisode": 393,
+    "isActivePodcast": false,
+    "descriptionSnippet": "A weekly show where we bring you interviews and in the weeds expertise from today’s B2B experts and thought leaders. You can see more about today’s episode and guest by visiting our website at LeadersOfB2B.com Topics for the show include: B2B leadership, B2B Tech, B2B SaaS, B2B CEO's, Venture-Backed Startups, B2B Growth, Analytics, Demand...",
+    "scrapedAt": "2026-12-17T11:20:59.478003Z"
+  },
+  {
+    "collectionId": 1791963329,
+    "podcastName": "The Vertical SaaS Podcast",
+    "artistName": "Gavin Savage",
+    "primaryGenre": "Technology",
+    "country": "us",
+    "trackCount": 20,
+    "feedUrl": "https://feeds.acast.com/public/shows/6683eb5ce091a56d49596947",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-vertical-saas-podcast/id1791963329?uo=4",
+    "hostEmail": "info+6683eb5ce091a56d49596947@mg-eu.acast.com",
+    "isDirectEmail": false,
+    "ownerName": "Gavin Savage",
+    "websiteUrl": "https://feeds.acast.com/public/shows/the-vertical-saas-podcast",
+    "latestEpisodeTitle": "How a Theatre Teacher and an Entrepreneur Built Ludus: The Software Powering Performing Arts with Zachary Collins",
+    "latestEpisodeDate": "2025-12-03T11:52:26Z",
+    "daysSinceLastEpisode": 378,
+    "isActivePodcast": false,
+    "descriptionSnippet": "The vSaaS Podcast delves into the journeys of visionary founders, software leaders, and industry experts who are building category-defining vertical software for overlooked and underserved sectors. If you want to nerd out on vertical SaaS, this podcast is for you. At Xenata, we’re on a mission to bring you the untold stories behind building...",
+    "scrapedAt": "2026-12-17T11:21:00.018727Z"
+  },
+  {
+    "collectionId": 1852582740,
+    "podcastName": "B2B Marketing Leaders Podcast",
+    "artistName": "B2B Marketing Leaders Podcast",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 11,
+    "feedUrl": "https://www.spreaker.com/show/7544561/episodes/feed",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/b2b-marketing-leaders-podcast/id1852582740?uo=4",
+    "hostEmail": "feeds@spreaker.com",
+    "isDirectEmail": false,
+    "ownerName": "B2B Marketing Leaders Podcast",
+    "websiteUrl": "https://www.spreaker.com/podcast/b2b-marketing-leaders-podcast--7544561",
+    "latestEpisodeTitle": "Marketing strategy in B2B: insights from experts at KORE, Adeptia and Onyx CenterSource",
+    "latestEpisodeDate": "2026-12-10T13:38:58Z",
+    "daysSinceLastEpisode": 6,
+    "isActivePodcast": true,
+    "descriptionSnippet": "Olga Bondareva, founder of ModumUp, brings together B2B marketers from big tech companies to exchange ideas and share real-world experience",
+    "scrapedAt": "2026-12-17T11:21:00.452507Z"
+  },
+  {
+    "collectionId": 997616345,
+    "podcastName": "The Startup Chat with Steli and Hiten",
+    "artistName": "Steli Efti & Hiten Shah: Serial Entrepreneurs, Sales & Marketing Experts, Startup Investors & Advisors, CEOs running multi million dollar SaaS Startups",
+    "primaryGenre": "Business",
+    "country": "us",
+    "trackCount": 300,
+    "feedUrl": "https://thestartupchat.com/feed/podcast/",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-startup-chat-with-steli-and-hiten/id997616345?uo=4",
+    "hostEmail": "ramin@close.io",
+    "isDirectEmail": true,
+    "ownerName": "Steli Efti & Hiten Shah: Serial Entrepreneurs, Sales & Marketing Experts, Startup Investors & Advisors, CEOs running multi million dollar SaaS Startups",
+    "websiteUrl": "https://thestartupchat.com/",
+    "latestEpisodeTitle": "530: Inbox Insanity? Archive All Your Emails Now!",
+    "latestEpisodeDate": "2020-12-15T10:00:58Z",
+    "daysSinceLastEpisode": 2193,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Unfiltered insights and actionable advice straight from the trenches of startup and business life.",
+    "scrapedAt": "2026-12-17T11:21:00.227967Z"
+  },
+  {
+    "collectionId": 1496516404,
+    "podcastName": "Breaking B2B - SaaS Marketing and B2B Marketing Podcast",
+    "artistName": "Sam Dunning",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 517,
+    "feedUrl": "https://feeds.simplecast.com/WtYkR7bN",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/breaking-b2b-saas-marketing-and-b2b-marketing-podcast/id1496516404?uo=4",
+    "hostEmail": "samuelmdunning@gmail.com",
+    "isDirectEmail": true,
+    "ownerName": "Sam Dunning",
+    "websiteUrl": "https://www.breakingb2b.com/blog",
+    "latestEpisodeTitle": "#516 If You Don’t Understand Psychology, You Don’t Understand SEO",
+    "latestEpisodeDate": "2026-12-14T11:20:06Z",
+    "daysSinceLastEpisode": 3,
+    "isActivePodcast": true,
+    "descriptionSnippet": "Break free from sh*t SaaS and b2b marketing. Join 1000s of legends tuning in weekly. No background stories, BS or fluff. Tactical interviews with marketing leaders & practitioners. And solo episodes with specific strategies you can apply to your SaaS or b2b business today. Voted a Top 10 B2B Marketing Podcast by Cognism, Fame, Goldcast, B2B...",
+    "scrapedAt": "2026-12-17T11:21:01.265652Z"
+  },
+  {
+    "collectionId": 1807481409,
+    "podcastName": "The SaaS and AI Growth Podcast",
+    "artistName": "Mr. Minutes / AI | (Minute Creative)",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 22,
+    "feedUrl": "https://anchor.fm/s/102ac1180/podcast/rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-saas-and-ai-growth-podcast/id1807481409?uo=4",
+    "hostEmail": "harsh@minutecreative.com",
+    "isDirectEmail": true,
+    "ownerName": "Mr. Minutes / AI | (Minute Creative)",
+    "websiteUrl": "https://www.minutecreative.com/",
+    "latestEpisodeTitle": "Don't Copy Clay's Homepage (Until You Earn the Right To)",
+    "latestEpisodeDate": "2026-08-05T10:18:01Z",
+    "daysSinceLastEpisode": 134,
+    "isActivePodcast": false,
+    "descriptionSnippet": "The only SaaS and AI growth podcast you need to double your ARR. - By Minute Creative (www.minutecreative.com)",
+    "scrapedAt": "2026-12-17T11:20:59.969433Z"
+  },
+  {
+    "collectionId": 1795783573,
+    "podcastName": "Channel Marketing Champs",
+    "artistName": "Sharper B2B Marketing",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 34,
+    "feedUrl": "https://anchor.fm/s/1005b3280/podcast/rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/channel-marketing-champs/id1795783573?uo=4",
+    "hostEmail": "ben.congalton@sharperb2b.com",
+    "isDirectEmail": true,
+    "ownerName": "Sharper B2B Marketing",
+    "websiteUrl": "https://sharperb2b.com/",
+    "latestEpisodeTitle": "The AI Opportunity Most Channel Teams Are Missing Right Now (Feat. Catharina Krebs)",
+    "latestEpisodeDate": "2026-12-17T06:30:00Z",
+    "daysSinceLastEpisode": 0,
+    "isActivePodcast": true,
+    "descriptionSnippet": "Need to maximise MDF, pump up partnerships, amplify alliances, and rip it up with ROI? Then let's get ready to rumble! Step into the ring with the best and the brightest channel marketers as they share their hard won insights, top tips, and expertise.",
+    "scrapedAt": "2026-12-17T11:20:59.976415Z"
+  },
+  {
+    "collectionId": 1858881367,
+    "podcastName": "The SaaS Growth podcast: Rebuilding SaaS Marketing in the AI era",
+    "artistName": "Digital Hunch",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 7,
+    "feedUrl": "https://media.rss.com/rebuilding-saas-marketing-real-stories-of-founders-fixing-gtm-and-growth-in-the-ai-era/feed.xml",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/the-saas-growth-podcast-rebuilding-saas-marketing-in/id1858881367?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "Digital Hunch",
+    "websiteUrl": "https://rss.com/podcasts/rebuilding-saas-marketing-real-stories-of-founders-fixing-gtm-and-growth-in-the-ai-era",
+    "latestEpisodeTitle": "Stella: Why strong ROAS can hide what's really driving revenue",
+    "latestEpisodeDate": "2026-07-30T09:08:39Z",
+    "daysSinceLastEpisode": 140,
+    "isActivePodcast": false,
+    "descriptionSnippet": "The SaaS Growth podcast about marketing & GTM strategies. Rebuilding SaaS marketing foundations with Digital Hunch. AI is rewriting the rules of marketing, and founders are learning to rebuild from scratch. Proven playbooks no longer work. They’re slow, expensive, and built for a world that no longer exists. New approaches are still emerging —...",
+    "scrapedAt": "2026-12-17T11:21:00.683509Z"
+  },
+  {
+    "collectionId": 1657968325,
+    "podcastName": "Women in B2B Marketing",
+    "artistName": "Podcast Host: Jane Serra, 17+ years in B2B marketing across all industries from SaaS to Marketing Agencies and International Outsourcing.",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 129,
+    "feedUrl": "https://feeds.captivate.fm/women-in-b2b-marketing/",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/women-in-b2b-marketing/id1657968325?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "Podcast Host: Jane Serra, 17+ years in B2B marketing across all industries from SaaS to Marketing Agencies and International Outsourcing.",
+    "websiteUrl": "https://womeninb2bmarketing.com/",
+    "latestEpisodeTitle": "128: Burnout, Boundaries, and the Power of Asking for What You Need - with Leslie Forde, CEO and Founder of Mom's Hierarchy of Needs",
+    "latestEpisodeDate": "2025-11-26T09:45:00Z",
+    "daysSinceLastEpisode": 386,
+    "isActivePodcast": false,
+    "descriptionSnippet": "Women in B2B Marketing is a weekly podcast dedicated to motivating marketers at all levels in their careers through real-life stories of victory and defeat, challenge and triumph. Our goal is to inspire listeners to achieve more, strive for success, and feel a sense of understanding and community. This is a place where CMOs, VPs of Marketing...",
+    "scrapedAt": "2026-12-17T11:21:03.647001Z"
+  },
+  {
+    "collectionId": 1670431932,
+    "podcastName": "Grow Your B2B SaaS",
+    "artistName": "Joran Hofman",
+    "primaryGenre": "Entrepreneurship",
+    "country": "us",
+    "trackCount": 155,
+    "feedUrl": "https://anchor.fm/s/d8d12724/podcast/rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/grow-your-b2b-saas/id1670431932?uo=4",
+    "hostEmail": "joran@getreditus.com",
+    "isDirectEmail": true,
+    "ownerName": "Joran Hofman",
+    "websiteUrl": "https://www.getreditus.com/",
+    "latestEpisodeTitle": "S7E23 – How to grow your B2B SaaS to 10M ARR? Advice from 21 experts",
+    "latestEpisodeDate": "2025-12-23T13:40:01Z",
+    "daysSinceLastEpisode": 358,
+    "isActivePodcast": false,
+    "descriptionSnippet": "We will discuss everything on growing your B2B SaaS, hosted by Joran Hofman, Founder of Reditus. When growing your B2B SaaS you run into a lot of things; we will cover how to generate your first-paying clients, achieve product-market fit, create a go-to-market plan, and more in-depth information about any marketing channel. Or, when thinking...",
+    "scrapedAt": "2026-12-17T11:21:00.359578Z"
+  },
+  {
+    "collectionId": 1459030723,
+    "podcastName": "Finite By Clarity: B2B Marketing Podcast for Tech, Software & SaaS",
+    "artistName": "Jodi Norris",
+    "primaryGenre": "Marketing",
+    "country": "us",
+    "trackCount": 197,
+    "feedUrl": "https://rss.buzzsprout.com/255836.rss",
+    "itunesUrl": "https://podcasts.apple.com/us/podcast/finite-by-clarity-b2b-marketing-podcast-for-tech-software/id1459030723?uo=4",
+    "hostEmail": null,
+    "isDirectEmail": false,
+    "ownerName": "Jodi Norris",
+    "websiteUrl": "https://www.clarity.global/podcast/finite-by-clarity",
+    "latestEpisodeTitle": "#196 - Moving From Segmentation to Personalisation with Lynn Girotto, CMO at Gradial",
+    "latestEpisodeDate": "2026-12-07T05:00:00Z",
+    "daysSinceLastEpisode": 10,
+    "isActivePodcast": true,
+    "descriptionSnippet": "The Finite by Clarity podcast is the leading B2B marketing podcast, sitting down with the world's most innovative B2B marketers in the tech, software & SaaS sectors to talk all things B2B marketing & B2B growth. Our B2B Marketing Podcast podcast explores the latest trends and challenges in B2B marketing by interviewing leading senior marketers...",
+    "scrapedAt": "2026-12-17T11:21:00.446981Z"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'podcast-host-email-leads-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

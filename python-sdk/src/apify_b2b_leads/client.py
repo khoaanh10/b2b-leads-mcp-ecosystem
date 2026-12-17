@@ -1,0 +1,1438 @@
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 25 Apify Actors."""
+
+from __future__ import annotations
+
+import asyncio
+import os
+import time
+from typing import Any, Literal, Mapping, Sequence
+
+import httpx
+
+from .catalog import (
+    APIFY_API_BASE_URL,
+    APIFY_STORE_PROFILE_URL,
+    CostEstimate,
+    estimate_actor_cost,
+    get_actor,
+)
+
+RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
+
+
+class ApifyB2BLeadsError(Exception):
+    """Base exception for all ``apify-b2b-leads`` SDK errors."""
+
+
+class ApifyAuthError(ApifyB2BLeadsError):
+    """Raised when the Apify API token is missing, invalid, or lacks permissions."""
+
+
+class ApifyRateLimitError(ApifyB2BLeadsError):
+    """Raised when Apify returns HTTP 429 and retries are exhausted."""
+
+
+class ApifyAPIError(ApifyB2BLeadsError):
+    """Raised when an Apify Actor run fails with a non-2xx HTTP response."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int | None = None,
+        actor_slug: str | None = None,
+        response_text: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.actor_slug = actor_slug
+        self.response_text = response_text
+
+
+def _build_payload(
+    slug: str,
+    actor_input: Mapping[str, Any] | None,
+    *,
+    merge_defaults: bool,
+) -> dict[str, Any]:
+    spec = get_actor(slug)
+    payload: dict[str, Any] = dict(spec.default_input) if merge_defaults else {}
+    if actor_input:
+        for key, value in actor_input.items():
+            if value is not None:
+                payload[key] = value
+    return payload
+
+
+def _build_query_params(
+    *,
+    token: str,
+    auth_mode: Literal["bearer", "query"],
+    timeout_secs: int | None,
+    memory_mbytes: int | None,
+    limit: int | None,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+    if auth_mode == "query":
+        params["token"] = token
+    if timeout_secs is not None:
+        params["timeout"] = timeout_secs
+    if memory_mbytes is not None:
+        params["memory"] = memory_mbytes
+    if limit is not None:
+        params["limit"] = limit
+    return params
+
+
+def _parse_dataset_response(response: httpx.Response, actor_slug: str) -> list[dict[str, Any]]:
+    try:
+        data = response.json()
+    except ValueError as exc:
+        raise ApifyAPIError(
+            f"Actor '{actor_slug}' returned non-JSON response (HTTP {response.status_code}).",
+            status_code=response.status_code,
+            actor_slug=actor_slug,
+            response_text=response.text[:500],
+        ) from exc
+
+    if isinstance(data, list):
+        return [item if isinstance(item, dict) else {"value": item} for item in data]
+    if isinstance(data, dict):
+        if isinstance(data.get("items"), list):
+            return [item if isinstance(item, dict) else {"value": item} for item in data["items"]]
+        return [data]
+    return [{"value": data}]
+
+
+def _raise_for_status(response: httpx.Response, actor_slug: str) -> None:
+    status = response.status_code
+    if 200 <= status < 300:
+        return
+    snippet = response.text[:500]
+    if status in (401, 403):
+        raise ApifyAuthError(
+            f"Authentication failed for Actor '{actor_slug}' (HTTP {status}). "
+            f"Check your APIFY_TOKEN at https://console.apify.com/account/integrations. Response: {snippet}"
+        )
+    if status == 429:
+        raise ApifyRateLimitError(
+            f"Rate limit exceeded for Actor '{actor_slug}' (HTTP 429). Response: {snippet}"
+        )
+    raise ApifyAPIError(
+        f"Apify API error for Actor '{actor_slug}' (HTTP {status}): {snippet}",
+        status_code=status,
+        actor_slug=actor_slug,
+        response_text=snippet,
+    )
+
+
+def _clean_kwargs(values: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    merged = {k: v for k, v in values.items() if v is not None}
+    for k, v in extra.items():
+        if v is not None:
+            merged[k] = v
+    return merged
+
+
+class _BaseClient:
+    """Shared configuration and helpers for sync and async SDK clients."""
+
+    def __init__(
+        self,
+        token: str | None = None,
+        *,
+        base_url: str = APIFY_API_BASE_URL,
+        timeout: float = 120.0,
+        max_retries: int = 3,
+        backoff_factor: float = 0.5,
+        auth_mode: Literal["bearer", "query"] = "bearer",
+    ) -> None:
+        resolved_token = token or os.environ.get("APIFY_TOKEN")
+        if not resolved_token or not resolved_token.strip():
+            raise ApifyAuthError(
+                "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
+                f"Browse all 25 Actors at {APIFY_STORE_PROFILE_URL}."
+            )
+        self.token = resolved_token.strip()
+        self.base_url = base_url.rstrip("/")
+        self.timeout = timeout
+        self.max_retries = max(0, max_retries)
+        self.backoff_factor = max(0.0, backoff_factor)
+        self.auth_mode = auth_mode
+
+    def _default_headers(self) -> dict[str, str]:
+        headers = {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "apify-b2b-leads-python/1.0.0",
+        }
+        if self.auth_mode == "bearer":
+            headers["Authorization"] = f"Bearer {self.token}"
+        return headers
+
+    def _actor_url(self, slug: str) -> str:
+        spec = get_actor(slug)
+        return f"{self.base_url}/acts/{spec.actor_id}/run-sync-get-dataset-items"
+
+    def estimate_cost(self, actor_slug: str, items: int) -> CostEstimate:
+        """Estimate Pay-Per-Event USD cost for running ``actor_slug`` for ``items`` results."""
+        return estimate_actor_cost(actor_slug, items)
+
+
+class B2BLeadsClient(_BaseClient):
+    """Synchronous Python SDK client for all 25 ``murmuring_booth`` Apify Actors."""
+
+    def __init__(
+        self,
+        token: str | None = None,
+        *,
+        base_url: str = APIFY_API_BASE_URL,
+        timeout: float = 120.0,
+        max_retries: int = 3,
+        backoff_factor: float = 0.5,
+        auth_mode: Literal["bearer", "query"] = "bearer",
+        transport: httpx.BaseTransport | None = None,
+        client: httpx.Client | None = None,
+    ) -> None:
+        super().__init__(
+            token=token,
+            base_url=base_url,
+            timeout=timeout,
+            max_retries=max_retries,
+            backoff_factor=backoff_factor,
+            auth_mode=auth_mode,
+        )
+        self._owns_client = client is None
+        self._client = client or httpx.Client(
+            headers=self._default_headers(),
+            timeout=self.timeout,
+            transport=transport,
+        )
+
+    def __enter__(self) -> B2BLeadsClient:
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def close(self) -> None:
+        """Close the underlying ``httpx.Client`` if owned by this instance."""
+        if self._owns_client:
+            self._client.close()
+
+    def run_actor(
+        self,
+        actor_slug: str,
+        actor_input: Mapping[str, Any] | None = None,
+        *,
+        merge_defaults: bool = True,
+        timeout_secs: int | None = None,
+        memory_mbytes: int | None = None,
+        limit: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Execute an Apify Actor synchronously and return its dataset items."""
+        spec = get_actor(actor_slug)
+        url = self._actor_url(spec.slug)
+        payload = _build_payload(spec.slug, actor_input, merge_defaults=merge_defaults)
+        params = _build_query_params(
+            token=self.token,
+            auth_mode=self.auth_mode,
+            timeout_secs=timeout_secs,
+            memory_mbytes=memory_mbytes,
+            limit=limit,
+        )
+
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = self._client.post(
+                    url,
+                    json=payload,
+                    params=params or None,
+                    headers=self._default_headers(),
+                )
+            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+                last_exc = exc
+                if attempt < self.max_retries:
+                    time.sleep(self.backoff_factor * (2**attempt))
+                    continue
+                raise ApifyAPIError(
+                    f"Network error calling Actor '{spec.slug}' after {self.max_retries + 1} attempts: {exc}",
+                    actor_slug=spec.slug,
+                ) from exc
+
+            if response.status_code in RETRYABLE_STATUS_CODES and attempt < self.max_retries:
+                time.sleep(self.backoff_factor * (2**attempt))
+                continue
+
+            _raise_for_status(response, spec.slug)
+            return _parse_dataset_response(response, spec.slug)
+
+        raise ApifyAPIError(
+            f"Actor '{spec.slug}' failed after {self.max_retries + 1} attempts.",
+            actor_slug=spec.slug,
+        ) from last_exc
+
+    # --- 25 Typed Convenience Methods ---
+
+    def scrape_unified_ats_jobs(
+        self,
+        companies: Sequence[str],
+        *,
+        keywords: Sequence[str] | None = None,
+        remote_only: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``unified-ats-jobs-scraper`` for Greenhouse, Lever & Ashby career boards."""
+        return self.run_actor(
+            "unified-ats-jobs-scraper",
+            _clean_kwargs(
+                {
+                    "companies": list(companies),
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "remoteOnly": remote_only,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def scrape_shopify_leads_catalog(
+        self,
+        store_urls: Sequence[str],
+        *,
+        max_products_per_store: int | None = None,
+        include_marketing_stack: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``shopify-leads-catalog`` for Shopify SKUs, verified emails & marketing stack."""
+        return self.run_actor(
+            "shopify-leads-catalog",
+            _clean_kwargs(
+                {
+                    "storeUrls": list(store_urls),
+                    "maxProductsPerStore": max_products_per_store,
+                    "includeMarketingStack": include_marketing_stack,
+                },
+                extra_input,
+            ),
+        )
+
+    def scrape_appstore_aso_reviews(
+        self,
+        app_ids: Sequence[str],
+        *,
+        countries: Sequence[str] | None = None,
+        max_reviews: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``appstore-aso-reviews`` for Apple App Store ASO metadata & customer reviews."""
+        return self.run_actor(
+            "appstore-aso-reviews",
+            _clean_kwargs(
+                {
+                    "appIds": list(app_ids),
+                    "countries": list(countries) if countries is not None else None,
+                    "maxReviews": max_reviews,
+                },
+                extra_input,
+            ),
+        )
+
+    def scrape_google_play_reviews(
+        self,
+        app_ids: Sequence[str],
+        *,
+        country: str | None = None,
+        max_reviews: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``google-play-reviews-intel`` for Google Play app metrics & reviews."""
+        return self.run_actor(
+            "google-play-reviews-intel",
+            _clean_kwargs(
+                {
+                    "appIds": list(app_ids),
+                    "country": country,
+                    "maxReviews": max_reviews,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_substack_creator_leads(
+        self,
+        queries: Sequence[str],
+        *,
+        categories: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``substack-creator-leads`` for Substack newsletter creators & emails."""
+        return self.run_actor(
+            "substack-creator-leads",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "categories": list(categories) if categories is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_sec_form_d_startups(
+        self,
+        *,
+        days_back: int | None = None,
+        min_amount_raised: float | None = None,
+        states: Sequence[str] | None = None,
+        industry_groups: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form-d-startup-leads`` for SEC EDGAR Form D funded US startups."""
+        return self.run_actor(
+            "sec-form-d-startup-leads",
+            _clean_kwargs(
+                {
+                    "daysBack": days_back,
+                    "minAmountRaised": min_amount_raised,
+                    "states": list(states) if states is not None else None,
+                    "industryGroups": list(industry_groups) if industry_groups is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_yc_startup_founders(
+        self,
+        *,
+        batches: Sequence[str] | None = None,
+        industries: Sequence[str] | None = None,
+        is_hiring: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``yc-startup-founder-leads`` for Y Combinator startups & founder socials."""
+        return self.run_actor(
+            "yc-startup-founder-leads",
+            _clean_kwargs(
+                {
+                    "batches": list(batches) if batches is not None else None,
+                    "industries": list(industries) if industries is not None else None,
+                    "isHiring": is_hiring,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def enrich_domain_contacts(
+        self,
+        domains: Sequence[str],
+        *,
+        max_pages_per_domain: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``domain-contact-tech-leads`` for B2B emails, phones, socials & 35+ tech stack."""
+        return self.run_actor(
+            "domain-contact-tech-leads",
+            _clean_kwargs(
+                {
+                    "domains": list(domains),
+                    "maxPagesPerDomain": max_pages_per_domain,
+                },
+                extra_input,
+            ),
+        )
+
+    def scrape_chrome_webstore_intel(
+        self,
+        queries: Sequence[str],
+        *,
+        min_users: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``chrome-webstore-intel`` for Chrome extension stats, emails & staleness flags."""
+        return self.run_actor(
+            "chrome-webstore-intel",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "minUsers": min_users,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_clinical_trials_sponsors(
+        self,
+        conditions: Sequence[str],
+        *,
+        status: str | None = None,
+        phases: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``clinical-trials-sponsor-leads`` for ClinicalTrials.gov v2 sponsors & PIs."""
+        return self.run_actor(
+            "clinical-trials-sponsor-leads",
+            _clean_kwargs(
+                {
+                    "conditions": list(conditions),
+                    "status": status,
+                    "phases": list(phases) if phases is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_podcast_host_emails(
+        self,
+        queries: Sequence[str],
+        *,
+        country: str | None = None,
+        active_within_days: int | None = None,
+        require_email: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``podcast-host-email-leads`` for Apple Podcasts + RSS direct host emails."""
+        return self.run_actor(
+            "podcast-host-email-leads",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "country": country,
+                    "activeWithinDays": active_within_days,
+                    "requireEmail": require_email,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def scrape_woocommerce_leads_catalog(
+        self,
+        store_urls: Sequence[str],
+        *,
+        max_products_per_store: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``woocommerce-leads-catalog`` for WooCommerce catalogs, emails & WP stack."""
+        return self.run_actor(
+            "woocommerce-leads-catalog",
+            _clean_kwargs(
+                {
+                    "storeUrls": list(store_urls),
+                    "maxProductsPerStore": max_products_per_store,
+                },
+                extra_input,
+            ),
+        )
+
+    def monitor_google_news_pr(
+        self,
+        queries: Sequence[str],
+        *,
+        countries: Sequence[str] | None = None,
+        language: str | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``google-news-pr-monitor`` for multi-country Google News PR monitoring."""
+        return self.run_actor(
+            "google-news-pr-monitor",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "countries": list(countries) if countries is not None else None,
+                    "language": language,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def fetch_remote_jobs_mega_feed(
+        self,
+        *,
+        keywords: Sequence[str] | None = None,
+        sources: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``remote-jobs-mega-feed`` for Remotive, Arbeitnow, Jobicy & Himalayas jobs."""
+        return self.run_actor(
+            "remote-jobs-mega-feed",
+            _clean_kwargs(
+                {
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "sources": list(sources) if sources is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def audit_domain_dmarc_security(
+        self,
+        domains: Sequence[str],
+        *,
+        include_whois: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``domain-whois-dns-security`` for ICANN RDAP & MX/SPF/DMARC risk audits."""
+        return self.run_actor(
+            "domain-whois-dns-security",
+            _clean_kwargs(
+                {
+                    "domains": list(domains),
+                    "includeWhois": include_whois,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_hn_hiring_launches(
+        self,
+        *,
+        mode: str | None = None,
+        keywords: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``hn-hiring-launch-leads`` for Hacker News Who-Is-Hiring & Show HN leads."""
+        return self.run_actor(
+            "hn-hiring-launch-leads",
+            _clean_kwargs(
+                {
+                    "mode": mode,
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_us_federal_contracts(
+        self,
+        *,
+        keywords: Sequence[str] | None = None,
+        naics_codes: Sequence[str] | None = None,
+        min_award_amount: float | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``us-federal-contract-leads`` for USAspending.gov federal contract winners."""
+        return self.run_actor(
+            "us-federal-contract-leads",
+            _clean_kwargs(
+                {
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "naicsCodes": list(naics_codes) if naics_codes is not None else None,
+                    "minAwardAmount": min_award_amount,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def analyze_youtube_videos(
+        self,
+        *,
+        video_urls: Sequence[str] | None = None,
+        search_queries: Sequence[str] | None = None,
+        extract_sponsors: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``youtube-video-intel-api`` for video metadata, captions, sponsors & emails."""
+        return self.run_actor(
+            "youtube-video-intel-api",
+            _clean_kwargs(
+                {
+                    "videoUrls": list(video_urls) if video_urls is not None else None,
+                    "searchQueries": list(search_queries) if search_queries is not None else None,
+                    "extractSponsors": extract_sponsors,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def monitor_openfda_recalls(
+        self,
+        *,
+        product_types: Sequence[str] | None = None,
+        search: str | None = None,
+        days_back: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-recalls-intel`` for OpenFDA drug, device & food recall feeds."""
+        return self.run_actor(
+            "openfda-recalls-intel",
+            _clean_kwargs(
+                {
+                    "productTypes": list(product_types) if product_types is not None else None,
+                    "search": search,
+                    "daysBack": days_back,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_devtools_maintainers(
+        self,
+        queries: Sequence[str],
+        *,
+        registries: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``devtools-maintainer-leads`` for npm, PyPI & Docker Hub maintainer emails."""
+        return self.run_actor(
+            "devtools-maintainer-leads",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "registries": list(registries) if registries is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_arxiv_openalex_researchers(
+        self,
+        queries: Sequence[str],
+        *,
+        from_year: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``arxiv-openalex-researchers`` for ArXiv/OpenAlex papers, ORCID & R&D labs."""
+        return self.run_actor(
+            "arxiv-openalex-researchers",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "fromYear": from_year,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def fetch_dexscreener_tokens(
+        self,
+        *,
+        chains: Sequence[str] | None = None,
+        queries: Sequence[str] | None = None,
+        min_liquidity_usd: float | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``dexscreener-token-intel`` for new crypto tokens, liquidity & socials."""
+        return self.run_actor(
+            "dexscreener-token-intel",
+            _clean_kwargs(
+                {
+                    "chains": list(chains) if chains is not None else None,
+                    "queries": list(queries) if queries is not None else None,
+                    "minLiquidityUsd": min_liquidity_usd,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_mastodon_fediverse_leads(
+        self,
+        hashtags: Sequence[str],
+        *,
+        instances: Sequence[str] | None = None,
+        verified_only: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``mastodon-fediverse-leads`` for Mastodon hashtags & verified rel=me sites."""
+        return self.run_actor(
+            "mastodon-fediverse-leads",
+            _clean_kwargs(
+                {
+                    "hashtags": list(hashtags),
+                    "instances": list(instances) if instances is not None else None,
+                    "verifiedOnly": verified_only,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    def extract_sitemap_jsonld(
+        self,
+        domains: Sequence[str],
+        *,
+        schema_types: Sequence[str] | None = None,
+        max_urls_per_domain: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sitemap-jsonld-extractor`` for robots.txt/sitemap.xml & JSON-LD schemas."""
+        return self.run_actor(
+            "sitemap-jsonld-extractor",
+            _clean_kwargs(
+                {
+                    "domains": list(domains),
+                    "schemaTypes": list(schema_types) if schema_types is not None else None,
+                    "maxUrlsPerDomain": max_urls_per_domain,
+                },
+                extra_input,
+            ),
+        )
+
+    def find_devto_author_leads(
+        self,
+        tags: Sequence[str],
+        *,
+        top_days: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``devto-author-sponsor-leads`` for Dev.to top technical writers & socials."""
+        return self.run_actor(
+            "devto-author-sponsor-leads",
+            _clean_kwargs(
+                {
+                    "tags": list(tags),
+                    "topDays": top_days,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+
+class AsyncB2BLeadsClient(_BaseClient):
+    """Asynchronous Python SDK client for all 25 ``murmuring_booth`` Apify Actors."""
+
+    def __init__(
+        self,
+        token: str | None = None,
+        *,
+        base_url: str = APIFY_API_BASE_URL,
+        timeout: float = 120.0,
+        max_retries: int = 3,
+        backoff_factor: float = 0.5,
+        auth_mode: Literal["bearer", "query"] = "bearer",
+        transport: httpx.AsyncBaseTransport | None = None,
+        client: httpx.AsyncClient | None = None,
+    ) -> None:
+        super().__init__(
+            token=token,
+            base_url=base_url,
+            timeout=timeout,
+            max_retries=max_retries,
+            backoff_factor=backoff_factor,
+            auth_mode=auth_mode,
+        )
+        self._owns_client = client is None
+        self._client = client or httpx.AsyncClient(
+            headers=self._default_headers(),
+            timeout=self.timeout,
+            transport=transport,
+        )
+
+    async def __aenter__(self) -> AsyncB2BLeadsClient:
+        return self
+
+    async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        await self.aclose()
+
+    async def aclose(self) -> None:
+        """Close the underlying ``httpx.AsyncClient`` if owned by this instance."""
+        if self._owns_client:
+            await self._client.aclose()
+
+    async def run_actor(
+        self,
+        actor_slug: str,
+        actor_input: Mapping[str, Any] | None = None,
+        *,
+        merge_defaults: bool = True,
+        timeout_secs: int | None = None,
+        memory_mbytes: int | None = None,
+        limit: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Execute an Apify Actor asynchronously and return its dataset items."""
+        spec = get_actor(actor_slug)
+        url = self._actor_url(spec.slug)
+        payload = _build_payload(spec.slug, actor_input, merge_defaults=merge_defaults)
+        params = _build_query_params(
+            token=self.token,
+            auth_mode=self.auth_mode,
+            timeout_secs=timeout_secs,
+            memory_mbytes=memory_mbytes,
+            limit=limit,
+        )
+
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = await self._client.post(
+                    url,
+                    json=payload,
+                    params=params or None,
+                    headers=self._default_headers(),
+                )
+            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+                last_exc = exc
+                if attempt < self.max_retries:
+                    await asyncio.sleep(self.backoff_factor * (2**attempt))
+                    continue
+                raise ApifyAPIError(
+                    f"Network error calling Actor '{spec.slug}' after {self.max_retries + 1} attempts: {exc}",
+                    actor_slug=spec.slug,
+                ) from exc
+
+            if response.status_code in RETRYABLE_STATUS_CODES and attempt < self.max_retries:
+                await asyncio.sleep(self.backoff_factor * (2**attempt))
+                continue
+
+            _raise_for_status(response, spec.slug)
+            return _parse_dataset_response(response, spec.slug)
+
+        raise ApifyAPIError(
+            f"Actor '{spec.slug}' failed after {self.max_retries + 1} attempts.",
+            actor_slug=spec.slug,
+        ) from last_exc
+
+    # --- 25 Async Typed Convenience Methods ---
+
+    async def scrape_unified_ats_jobs(
+        self,
+        companies: Sequence[str],
+        *,
+        keywords: Sequence[str] | None = None,
+        remote_only: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "unified-ats-jobs-scraper",
+            _clean_kwargs(
+                {
+                    "companies": list(companies),
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "remoteOnly": remote_only,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def scrape_shopify_leads_catalog(
+        self,
+        store_urls: Sequence[str],
+        *,
+        max_products_per_store: int | None = None,
+        include_marketing_stack: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "shopify-leads-catalog",
+            _clean_kwargs(
+                {
+                    "storeUrls": list(store_urls),
+                    "maxProductsPerStore": max_products_per_store,
+                    "includeMarketingStack": include_marketing_stack,
+                },
+                extra_input,
+            ),
+        )
+
+    async def scrape_appstore_aso_reviews(
+        self,
+        app_ids: Sequence[str],
+        *,
+        countries: Sequence[str] | None = None,
+        max_reviews: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "appstore-aso-reviews",
+            _clean_kwargs(
+                {
+                    "appIds": list(app_ids),
+                    "countries": list(countries) if countries is not None else None,
+                    "maxReviews": max_reviews,
+                },
+                extra_input,
+            ),
+        )
+
+    async def scrape_google_play_reviews(
+        self,
+        app_ids: Sequence[str],
+        *,
+        country: str | None = None,
+        max_reviews: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "google-play-reviews-intel",
+            _clean_kwargs(
+                {
+                    "appIds": list(app_ids),
+                    "country": country,
+                    "maxReviews": max_reviews,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_substack_creator_leads(
+        self,
+        queries: Sequence[str],
+        *,
+        categories: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "substack-creator-leads",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "categories": list(categories) if categories is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_sec_form_d_startups(
+        self,
+        *,
+        days_back: int | None = None,
+        min_amount_raised: float | None = None,
+        states: Sequence[str] | None = None,
+        industry_groups: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "sec-form-d-startup-leads",
+            _clean_kwargs(
+                {
+                    "daysBack": days_back,
+                    "minAmountRaised": min_amount_raised,
+                    "states": list(states) if states is not None else None,
+                    "industryGroups": list(industry_groups) if industry_groups is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_yc_startup_founders(
+        self,
+        *,
+        batches: Sequence[str] | None = None,
+        industries: Sequence[str] | None = None,
+        is_hiring: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "yc-startup-founder-leads",
+            _clean_kwargs(
+                {
+                    "batches": list(batches) if batches is not None else None,
+                    "industries": list(industries) if industries is not None else None,
+                    "isHiring": is_hiring,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def enrich_domain_contacts(
+        self,
+        domains: Sequence[str],
+        *,
+        max_pages_per_domain: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "domain-contact-tech-leads",
+            _clean_kwargs(
+                {
+                    "domains": list(domains),
+                    "maxPagesPerDomain": max_pages_per_domain,
+                },
+                extra_input,
+            ),
+        )
+
+    async def scrape_chrome_webstore_intel(
+        self,
+        queries: Sequence[str],
+        *,
+        min_users: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "chrome-webstore-intel",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "minUsers": min_users,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_clinical_trials_sponsors(
+        self,
+        conditions: Sequence[str],
+        *,
+        status: str | None = None,
+        phases: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "clinical-trials-sponsor-leads",
+            _clean_kwargs(
+                {
+                    "conditions": list(conditions),
+                    "status": status,
+                    "phases": list(phases) if phases is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_podcast_host_emails(
+        self,
+        queries: Sequence[str],
+        *,
+        country: str | None = None,
+        active_within_days: int | None = None,
+        require_email: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "podcast-host-email-leads",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "country": country,
+                    "activeWithinDays": active_within_days,
+                    "requireEmail": require_email,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def scrape_woocommerce_leads_catalog(
+        self,
+        store_urls: Sequence[str],
+        *,
+        max_products_per_store: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "woocommerce-leads-catalog",
+            _clean_kwargs(
+                {
+                    "storeUrls": list(store_urls),
+                    "maxProductsPerStore": max_products_per_store,
+                },
+                extra_input,
+            ),
+        )
+
+    async def monitor_google_news_pr(
+        self,
+        queries: Sequence[str],
+        *,
+        countries: Sequence[str] | None = None,
+        language: str | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "google-news-pr-monitor",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "countries": list(countries) if countries is not None else None,
+                    "language": language,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def fetch_remote_jobs_mega_feed(
+        self,
+        *,
+        keywords: Sequence[str] | None = None,
+        sources: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "remote-jobs-mega-feed",
+            _clean_kwargs(
+                {
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "sources": list(sources) if sources is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def audit_domain_dmarc_security(
+        self,
+        domains: Sequence[str],
+        *,
+        include_whois: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "domain-whois-dns-security",
+            _clean_kwargs(
+                {
+                    "domains": list(domains),
+                    "includeWhois": include_whois,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_hn_hiring_launches(
+        self,
+        *,
+        mode: str | None = None,
+        keywords: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "hn-hiring-launch-leads",
+            _clean_kwargs(
+                {
+                    "mode": mode,
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_us_federal_contracts(
+        self,
+        *,
+        keywords: Sequence[str] | None = None,
+        naics_codes: Sequence[str] | None = None,
+        min_award_amount: float | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "us-federal-contract-leads",
+            _clean_kwargs(
+                {
+                    "keywords": list(keywords) if keywords is not None else None,
+                    "naicsCodes": list(naics_codes) if naics_codes is not None else None,
+                    "minAwardAmount": min_award_amount,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def analyze_youtube_videos(
+        self,
+        *,
+        video_urls: Sequence[str] | None = None,
+        search_queries: Sequence[str] | None = None,
+        extract_sponsors: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "youtube-video-intel-api",
+            _clean_kwargs(
+                {
+                    "videoUrls": list(video_urls) if video_urls is not None else None,
+                    "searchQueries": list(search_queries) if search_queries is not None else None,
+                    "extractSponsors": extract_sponsors,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def monitor_openfda_recalls(
+        self,
+        *,
+        product_types: Sequence[str] | None = None,
+        search: str | None = None,
+        days_back: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "openfda-recalls-intel",
+            _clean_kwargs(
+                {
+                    "productTypes": list(product_types) if product_types is not None else None,
+                    "search": search,
+                    "daysBack": days_back,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_devtools_maintainers(
+        self,
+        queries: Sequence[str],
+        *,
+        registries: Sequence[str] | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "devtools-maintainer-leads",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "registries": list(registries) if registries is not None else None,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_arxiv_openalex_researchers(
+        self,
+        queries: Sequence[str],
+        *,
+        from_year: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "arxiv-openalex-researchers",
+            _clean_kwargs(
+                {
+                    "queries": list(queries),
+                    "fromYear": from_year,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def fetch_dexscreener_tokens(
+        self,
+        *,
+        chains: Sequence[str] | None = None,
+        queries: Sequence[str] | None = None,
+        min_liquidity_usd: float | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "dexscreener-token-intel",
+            _clean_kwargs(
+                {
+                    "chains": list(chains) if chains is not None else None,
+                    "queries": list(queries) if queries is not None else None,
+                    "minLiquidityUsd": min_liquidity_usd,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_mastodon_fediverse_leads(
+        self,
+        hashtags: Sequence[str],
+        *,
+        instances: Sequence[str] | None = None,
+        verified_only: bool | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "mastodon-fediverse-leads",
+            _clean_kwargs(
+                {
+                    "hashtags": list(hashtags),
+                    "instances": list(instances) if instances is not None else None,
+                    "verifiedOnly": verified_only,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )
+
+    async def extract_sitemap_jsonld(
+        self,
+        domains: Sequence[str],
+        *,
+        schema_types: Sequence[str] | None = None,
+        max_urls_per_domain: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "sitemap-jsonld-extractor",
+            _clean_kwargs(
+                {
+                    "domains": list(domains),
+                    "schemaTypes": list(schema_types) if schema_types is not None else None,
+                    "maxUrlsPerDomain": max_urls_per_domain,
+                },
+                extra_input,
+            ),
+        )
+
+    async def find_devto_author_leads(
+        self,
+        tags: Sequence[str],
+        *,
+        top_days: int | None = None,
+        max_items: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        return await self.run_actor(
+            "devto-author-sponsor-leads",
+            _clean_kwargs(
+                {
+                    "tags": list(tags),
+                    "topDays": top_days,
+                    "maxItems": max_items,
+                },
+                extra_input,
+            ),
+        )

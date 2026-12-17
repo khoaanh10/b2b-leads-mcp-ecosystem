@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTC Agency Outbound: Finding High-SKU Shopify &amp; WooCommerce Brands Missing Klaviyo or Meta Pixel | Murmuring Booth</title>
+  <meta name="description" content="Technical GTM playbook for retention, paid-social, and CRO agencies: qualify high-SKU Shopify and WooCommerce DTC brands by catalog depth, average selling price, and missing Klaviyo or Meta Pixel for $1.80 per 1,000 stores.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/03-shopify-woocommerce-agency-prospecting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DTC Agency Outbound: Finding High-SKU Shopify &amp; WooCommerce Brands Missing Klaviyo or Meta Pixel">
+  <meta property="og:description" content="Replace $950/mo StoreLeads and BuiltWith subscriptions. Audit live Shopify and WooCommerce catalogs, AOV proxies, emails, and marketing stacks for $1.80 per 1,000 stores.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/03-shopify-woocommerce-agency-prospecting.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DTC Agency Outbound: Finding High-SKU Shopify &amp; WooCommerce Brands Missing Klaviyo or Meta Pixel">
+  <meta name="twitter:description" content="Replace $950/mo StoreLeads and BuiltWith subscriptions. Audit live Shopify and WooCommerce catalogs, AOV proxies, emails, and marketing stacks for $1.80 per 1,000 stores.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DTC Agency Outbound: Finding High-SKU Shopify & WooCommerce Brands Missing Klaviyo or Meta Pixel",
+  "description": "End-to-end technical playbook for e-commerce retention, paid-social, and CRO agencies to identify high-SKU Shopify and WooCommerce brands missing Klaviyo, Meta Pixel, TikTok Pixel, or Gorgias using murmuring_booth/shopify-leads-catalog and murmuring_booth/woocommerce-leads-catalog.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/03-shopify-woocommerce-agency-prospecting.html"
+  },
+  "articleSection": "E-Commerce",
+  "keywords": [
+    "Shopify leads API",
+    "WooCommerce leads scraper",
+    "DTC agency outbound",
+    "Klaviyo agency prospecting",
+    "StoreLeads alternative",
+    "Meta Pixel detection",
+    "Clay HTTP API",
+    "n8n e-commerce leads"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I pay only $1.80 per 1,000 Shopify stores instead of paying per product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set maxProductsPerStore to 1 while keeping enrichStoreContacts: true and includeCollections: true. The Actor still fetches the store's catalog page to compute storeCatalogSampleCount, storeAvgPrice, collectionsCount, storeEmails, socialLinks, and detectedTechStack—emitting exactly 1 billed record per store ($0.0018/store, or $1.80 per 1,000 stores)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which marketing and retention technologies are detected on Shopify and WooCommerce storefronts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "murmuring_booth/shopify-leads-catalog inspects live storefront HTML and script tags for Klaviyo, Gorgias, Yotpo, Meta Pixel, TikTok Pixel, Google Tag Manager, Recharge, Shop Pay, Postscript, Attentive, and more. murmuring_booth/woocommerce-leads-catalog inspects homepage assets and /wp-json/ namespaces to detect WooCommerce, Klaviyo, Meta Pixel, Google Tag Manager, Elementor, Yoast, Stripe, and other WordPress/WooCommerce plugins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why filter by storeCatalogSampleCount and storeAvgPrice before pitching a DTC brand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generic e-commerce databases are flooded with abandoned dropshipping stores and 2-SKU hobby sites that cannot afford a $4,000/mo agency retainer. Filtering for stores with >= 50 SKUs (storeCatalogSampleCount), >= 10 collections, and a storeAvgPrice above $60 immediately isolates real inventory-backed brands with strong gross margins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a Shopify store uses server-side GTM or headless hydrogen storefronts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a brand routes Meta Conversions API or Klaviyo exclusively through Server-Side Google Tag Manager (sGTM), client-side script scanners will detect 'Google Tag Manager' without seeing raw pixel snippets. Always check whether 'Google Tag Manager' is present in detectedTechStack and frame your outbound opener as a question ('Noticed GTM is live but didn't spot client-side Klaviyo forms...') rather than an absolute claim."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I combine Shopify and WooCommerce prospecting in a single Python script or Clay table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both Actors accept a storeUrls array and return normalized storeDomain, storeEmails, socialLinks, and tech/plugin arrays (detectedTechStack on Shopify and detectedPlugins on WooCommerce), allowing you to unify both platforms into a single CRM pipeline."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>03 &bull; Shopify &amp; WooCommerce Agency Outbound</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">E-Commerce</span>
+        <span class="badge badge-green">$1.80 / 1k Enriched Stores</span>
+        <span class="badge badge-cyan">Shopify + WooCommerce</span>
+        <span class="badge">Python &bull; Clay &bull; n8n</span>
+      </div>
+
+      <h1 class="hero-title-gradient">DTC Agency Outbound: Finding High-SKU Shopify &amp; WooCommerce Brands Missing Klaviyo or Meta Pixel</h1>
+      <p class="hero-subtitle">
+        Stop pitching 3-SKU dropshipping stores or paying $950/month for stale e-commerce directories. Audit live Shopify and WooCommerce catalogs, average product prices, contact emails, and installed marketing tech stacks in real time—and target inventory-backed brands with verifiable revenue leaks.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/shopify-leads-catalog" target="_blank" rel="noopener">Run Shopify Actor on Apify &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/shopify-leads-catalog.html">Shopify Actor Docs &amp; Sample</a>
+        <a class="btn btn-ghost" href="../tools/woocommerce-leads-catalog.html">WooCommerce Actor Docs</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Compare vs StoreLeads</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.80</div>
+          <div class="kpi-label">Per 1,000 Shopify stores (1 row/store mode)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">$1.80</div>
+          <div class="kpi-label">Per 1,000 WooCommerce stores (REST API v1)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">Live storefront &amp; catalog verification</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">Zero</div>
+          <div class="kpi-label">Headless browsers or annual seat lock-in</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Playbook Body -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="prose" style="max-width: 920px;">
+
+        <!-- 1. Executive Problem Statement -->
+        <h2>1. Why StoreLeads, BuiltWith &amp; Apollo Burn DTC Agency Margins</h2>
+        <p>
+          Email retention agencies (Klaviyo partners), paid-social media buyers (Meta &amp; TikTok Ads), and CRO studios all share the same qualification criteria: you need <strong>real, multi-SKU DTC brands with healthy Average Order Values ($60+)</strong> that are visibly missing a core piece of their growth stack—such as <strong>Klaviyo</strong> for lifecycle email/SMS, <strong>Meta Pixel</strong> for paid retargeting, or <strong>Gorgias</strong> for support.
+        </p>
+        <p>
+          Relying on legacy e-commerce databases creates three expensive bottlenecks:
+        </p>
+        <ul>
+          <li><strong>Stale Tech-Stack Snapshots (30–90 Days Old):</strong> BuiltWith ($295–$995/mo) and StoreLeads ($75–$950/mo) rely on periodic batch crawls. Pitching a brand on "switching to Klaviyo" when they installed Klaviyo three weeks ago destroys agency credibility on sentence one.</li>
+          <li><strong>No Live Catalog Economics:</strong> Apollo.io and ZoomInfo cannot tell you whether a Shopify store has 250 active SKUs at an $85.72 average selling price or 4 out-of-stock print-on-demand mugs. Without live SKU count and average price filtering, SDRs waste 60% of their sends on sub-$500k/yr hobby stores.</li>
+          <li><strong>Shopify-Only Tunnel Vision:</strong> Most DTC agencies hammer the exact same over-prospected Shopify Plus list while ignoring <strong>high-AOV WooCommerce brands</strong> (industrial gear, specialty coffee, outdoor equipment, B2B wholesale) that have far less agency competition and equally lucrative $4k–$8k/mo retainers.</li>
+        </ul>
+
+        <div class="callout callout-emerald">
+          <strong>The 1-Row-Per-Store Trick ($1.80 / 1,000 Stores):</strong> When calling <a href="../tools/shopify-leads-catalog.html"><code>murmuring_booth/shopify-leads-catalog</code></a> for agency prospecting, set <code>"maxProductsPerStore": 1</code> with <code>"enrichStoreContacts": true</code> and <code>"includeCollections": true</code>. The Actor still computes <code>storeCatalogSampleCount</code>, <code>storeAvgPrice</code>, <code>collectionsCount</code>, <code>storeEmails</code>, <code>socialLinks</code>, and <code>detectedTechStack</code> on that single record—costing exactly <strong>$0.0018 per enriched store</strong> ($1.80 per 1,000 brands).
+        </div>
+
+        <!-- 2. Architecture Diagram -->
+        <h2>2. Dual-Platform DTC Agency Prospecting Architecture</h2>
+        <p>
+          Run both Shopify and WooCommerce store lists through parallel pure-HTTP extractors, normalize them into a unified agency qualification schema, and route each brand to the exact pitch track matching its missing tech stack:
+        </p>
+
+        <div class="card" style="padding: 1.25rem; background: var(--bg-code); border-color: var(--border-strong); margin: 1.25rem 0;">
+          <div class="code-toolbar">
+            <span class="mono text-cyan">DTC AGENCY PIPELINE &bull; SHOPIFY + WOOCOMMERCE DUAL TRACK</span>
+            <span class="badge badge-green">$1.80 / 1k Stores &bull; Live Stack Check</span>
+          </div>
+<pre style="border:none; padding: 0.5rem 0; background: transparent;"><code>[Stage 1: Candidate E-Commerce Store Domains]
+   Seed lists from niche directories, Meta Ad Library, Google Shopping, or Clay
+        │
+        ├───────────────────────────────┬───────────────────────────────┐
+        ▼                                                               ▼
+[Track A: Shopify Storefronts]                               [Track B: WooCommerce Storefronts]
+murmuring_booth/shopify-leads-catalog                        murmuring_booth/woocommerce-leads-catalog
+Params: maxProductsPerStore=1, enrichStoreContacts=true      Params: maxProductsPerStore=1, enrichStoreContacts=true
+Extracts: storeCatalogSampleCount, storeAvgPrice,            Extracts: Store REST API v1 SKU price, storeEmails,
+          collectionsCount, storeEmails, detectedTechStack             socialLinks, detectedPlugins (/wp-json/)
+        │                                                               │
+        └───────────────────────────────┬───────────────────────────────┘
+                                        ▼
+[Stage 2: Agency ICP &amp; Gap Qualification Engine]
+   • Revenue Proxy:  storeCatalogSampleCount &gt;= 40 AND storeAvgPrice &gt;= $55
+   • Pitch Track 1 (Retention Agency):  "Klaviyo" NOT IN tech_stack
+   • Pitch Track 2 (Paid Social Agency): "Meta Pixel" NOT IN tech_stack
+   • Pitch Track 3 (CX / CRO Agency):   "Gorgias" NOT IN tech_stack AND collectionsCount &gt;= 15
+        │
+        ▼  High-Intent DTC Leads with Verified Emails + Instagram/TikTok Handles
+[Stage 3: Personalized Outbound Execution]
+   Inject {{storeCatalogSampleCount}}, {{storeAvgPrice}}, {{detectedTechStack}}
+   into Clay / Smartlead / HubSpot + auto-DM brand Instagram handle</code></pre>
+        </div>
+
+        <!-- 3. Step-by-Step Implementation -->
+        <h2>3. Step-by-Step Implementation (cURL, Python, Clay &amp; n8n)</h2>
+        <p>
+          All code examples below use the exact production parameters from <code>murmuring_booth/shopify-leads-catalog</code> and <code>murmuring_booth/woocommerce-leads-catalog</code>.
+        </p>
+
+        <h3>Step 3.1 — Audit Shopify Stores for Catalog Depth &amp; Missing Tech via cURL</h3>
+        <p>
+          Notice <code>"maxProductsPerStore": 1</code>—this gives you full store-level intelligence (catalog sample count, average price, collections count, contact emails, socials, and marketing stack) while emitting only 1 billed event per store.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono">bash &bull; Apify Synchronous REST API (Shopify)</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy cURL</button>
+          </div>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items?token=${APIFY_TOKEN}&amp;format=json&amp;clean=true" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "storeUrls": [
+      "https://www.allbirds.com",
+      "https://www.tentree.com"
+    ],
+    "maxProductsPerStore": 1,
+    "enrichStoreContacts": true,
+    "inStockOnly": false,
+    "includeCollections": true,
+    "maxConcurrency": 5
+  }'</code></pre>
+        </div>
+
+        <h3>Step 3.2 — Unified Python Script: Qualify Shopify &amp; WooCommerce Brands Missing Klaviyo or Meta Pixel</h3>
+        <p>
+          This script audits both a Shopify store list and a WooCommerce store list, normalizes both schemas into a single table, flags brands missing <code>Klaviyo</code> or <code>Meta Pixel</code>, and exports a clean CSV ready for Clay or Smartlead.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono">python &bull; dtc_agency_prospector.py (pip install httpx apify-b2b-leads)</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy Python</button>
+          </div>
+<pre><code>import os
+import httpx
+from apify_b2b_leads import export_csv
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+
+def run_actor_sync(actor_slug: str, payload: dict) -&gt; list[dict]:
+    url = f"{BASE_URL}/{actor_slug}/run-sync-get-dataset-items"
+    params = {"token": APIFY_TOKEN, "format": "json", "clean": "true"}
+    with httpx.Client(timeout=180.0) as client:
+        resp = client.post(url, params=params, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+def normalize_lead(platform: str, rec: dict) -&gt; dict:
+    stack = rec.get("detectedTechStack") or rec.get("detectedPlugins") or []
+    stack_lower = {s.lower() for s in stack}
+
+    missing_klaviyo = "klaviyo" not in stack_lower
+    missing_meta = "meta pixel" not in stack_lower and "facebook pixel" not in stack_lower
+    has_gtm = "google tag manager" in stack_lower
+
+    if missing_klaviyo and missing_meta:
+        angle = "Retention + Paid Social (Missing Klaviyo &amp; Meta Pixel)"
+    elif missing_klaviyo:
+        angle = "Email/SMS Retention (Missing Klaviyo)"
+    elif missing_meta:
+        angle = "Paid Social Attribution (Missing Meta Pixel)"
+    else:
+        angle = "CRO / Stack Optimization"
+
+    return {
+        "platform": platform,
+        "storeDomain": rec.get("storeDomain"),
+        "storeUrl": rec.get("storeUrl"),
+        "catalogSampleCount": rec.get("storeCatalogSampleCount"),
+        "collectionsCount": rec.get("collectionsCount"),
+        "avgPrice": rec.get("storeAvgPrice") or rec.get("price"),
+        "currency": rec.get("currency"),
+        "storeEmails": rec.get("storeEmails", []),
+        "instagram": (rec.get("socialLinks") or {}).get("instagram", ""),
+        "tiktok": (rec.get("socialLinks") or {}).get("tiktok", ""),
+        "detectedStack": stack,
+        "missingKlaviyo": missing_klaviyo,
+        "missingMetaPixel": missing_meta,
+        "usesServerSideGtmRisk": has_gtm and (missing_klaviyo or missing_meta),
+        "recommendedPitchAngle": angle,
+    }
+
+def main() -&gt; None:
+    shopify_urls = [
+        "https://www.allbirds.com",
+        "https://www.tentree.com",
+    ]
+    woo_urls = [
+        "https://www.jococups.com",
+        "https://www.nutribullet.com",
+    ]
+
+    # 1. Enrich Shopify stores (1 record per store -&gt; $1.80 / 1,000 stores)
+    shopify_raw = run_actor_sync(
+        "murmuring_booth~shopify-leads-catalog",
+        {
+            "storeUrls": shopify_urls,
+            "maxProductsPerStore": 1,
+            "enrichStoreContacts": True,
+            "inStockOnly": False,
+            "includeCollections": True,
+            "maxConcurrency": 5,
+        },
+    )
+
+    # 2. Enrich WooCommerce stores via Store REST API v1 + /wp-json/
+    woo_raw = run_actor_sync(
+        "murmuring_booth~woocommerce-leads-catalog",
+        {
+            "storeUrls": woo_urls,
+            "maxProductsPerStore": 1,
+            "enrichStoreContacts": True,
+        },
+    )
+
+    # 3. Unify, deduplicate by storeDomain, and filter to agency opportunities
+    seen: set[str] = set()
+    agency_leads: list[dict] = []
+    for platform, rows in [("Shopify", shopify_raw), ("WooCommerce", woo_raw)]:
+        for r in rows:
+            dom = r.get("storeDomain")
+            if not dom or dom in seen:
+                continue
+            seen.add(dom)
+            lead = normalize_lead(platform, r)
+            # Filter for brands with actionable stack gaps or high catalog depth
+            if lead["missingKlaviyo"] or lead["missingMetaPixel"]:
+                agency_leads.append(lead)
+
+    export_csv(agency_leads, "dtc_agency_gap_leads.csv")
+    print(f"Exported {len(agency_leads)} qualified DTC agency leads -&gt; dtc_agency_gap_leads.csv")
+
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+
+        <h3>Step 3.3 — Clay.com HTTP API Column &amp; n8n Workflow Node</h3>
+        <p>
+          Plug live Shopify or WooCommerce storefront audits directly into Clay tables or n8n workflows so every new DTC prospect is enriched with SKU depth, average price, and live pixel detection before entering your sequencer.
+        </p>
+
+        <div class="tabs-container" data-tabs="dtc-automation">
+          <div class="tabs-header">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="clay-dtc" role="tab">Clay.com HTTP API Column</button>
+              <button type="button" class="tab-btn" data-tab="n8n-dtc" role="tab">n8n HTTP Request Node (JSON)</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm copy-tab-btn">Copy Active Config</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="clay-dtc">
+<pre><code># Clay Table Setup (DTC Brand Prospect List):
+# Column 1: Store URL (e.g., https://www.allbirds.com)
+# Column 2: Add "HTTP API" Enrichment Column -> Shopify Catalog &amp; Stack Enricher:
+
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items?token={{APIFY_TOKEN}}&amp;format=json
+Headers:  Content-Type: application/json
+
+Body (JSON):
+{
+  "storeUrls": ["{{Store URL}}"],
+  "maxProductsPerStore": 1,
+  "enrichStoreContacts": true,
+  "includeCollections": true,
+  "maxConcurrency": 1
+}
+
+# Field Mapping from JSON Response [0]:
+# - SKU Sample Count -&gt; {{HTTP API.[0].storeCatalogSampleCount}}
+# - Avg Product Price -&gt; {{HTTP API.[0].storeAvgPrice}}
+# - Collections Count -&gt; {{HTTP API.[0].collectionsCount}}
+# - Store Emails      -&gt; {{HTTP API.[0].storeEmails}}
+# - Tech Stack Array  -&gt; {{HTTP API.[0].detectedTechStack}}
+# - Instagram Handle  -&gt; {{HTTP API.[0].socialLinks.instagram}}
+#
+# Clay Formula Column ("Missing Klaviyo?"):
+#   !({{Tech Stack Array}}.join(",").toLowerCase().includes("klaviyo"))</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="n8n-dtc">
+<pre><code>{
+  "name": "Enrich Shopify Store Stack &amp; Catalog",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+        { "name": "format", "value": "json" },
+        { "name": "clean", "value": "true" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"storeUrls\": {{ JSON.stringify($json.storeUrls) }},\n  \"maxProductsPerStore\": 1,\n  \"enrichStoreContacts\": true,\n  \"inStockOnly\": false,\n  \"includeCollections\": true,\n  \"maxConcurrency\": 5\n}",
+    "options": {
+      "timeout": 180000
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- 4. Real Output Schema & Verified Sample Record -->
+        <h2>4. Real Output Schema &amp; Verified Sample Record</h2>
+        <p>
+          Below is a real, verified production record captured from <code>murmuring_booth/shopify-leads-catalog</code> for <code>allbirds.com</code>. Notice how a single JSON object gives your agency exact catalog depth (<code>storeCatalogSampleCount: 250</code>, <code>collectionsCount: 250</code>), average selling price (<code>storeAvgPrice: 85.72</code>), verified contact email, all 5 social channels, and the live <code>detectedTechStack</code> array (<code>["Yotpo", "Google Tag Manager", "Shop Pay"]</code>—flagging no client-side Klaviyo or Meta Pixel).
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono text-emerald">verified_sample_output.json &bull; Real Shopify Storefront Capture (allbirds.com)</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy JSON</button>
+          </div>
+<pre><code>{
+  "storeDomain": "allbirds.com",
+  "storeUrl": "https://www.allbirds.com",
+  "productId": "7216610836560",
+  "title": "Men's Wool Cruiser Waterproof - Dark Grey (Light Grey Sole)",
+  "handle": "mens-wool-cruiser-waterproof-dark-grey",
+  "productType": "Shoes",
+  "vendor": "Allbirds",
+  "priceMin": 112.0,
+  "priceMax": 112.0,
+  "currency": "USD",
+  "inStock": false,
+  "variantsCount": 13,
+  "productUrl": "https://www.allbirds.com/products/mens-wool-cruiser-waterproof-dark-grey",
+  "storeEmails": [
+    "help@allbirds.com"
+  ],
+  "socialLinks": {
+    "instagram": "https://www.instagram.com/allbirds",
+    "facebook": "https://www.facebook.com/weareallbirds",
+    "x": "https://twitter.com/allbirds",
+    "tiktok": "https://www.tiktok.com/@weareallbirds",
+    "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+  },
+  "detectedTechStack": [
+    "Yotpo",
+    "Google Tag Manager",
+    "Shop Pay"
+  ],
+  "storeCatalogSampleCount": 250,
+  "storeAvgPrice": 85.72,
+  "collectionsCount": 250,
+  "publishedAt": "2026-12-16T09:47:31-08:00",
+  "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+}</code></pre>
+        </div>
+
+        <p class="mt-2">
+          On the WooCommerce track, <a href="../tools/woocommerce-leads-catalog.html"><code>murmuring_booth/woocommerce-leads-catalog</code></a> queries Store REST API v1 and <code>/wp-json/</code> to return matching store intelligence—for example, on <code>jococups.com</code> it extracts <code>storeEmails: ["customercare@jococups.com", "sales@jococups.com"]</code>, Instagram/Facebook links, SKU prices, and <code>detectedPlugins: ["WooCommerce", "Klaviyo", "Meta Pixel", "Google Tag Manager"]</code>.
+        </p>
+
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Agency Qualification Signal</th>
+                <th>Target Threshold</th>
+                <th>Why It Predicts Retainer Budget</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-mono">storeCatalogSampleCount</td>
+                <td><code>&gt;= 50</code> (250 = cap)</td>
+                <td>Eliminates single-product dropshippers; confirms real merchandising depth and repeat-purchase potential for email flows.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">storeAvgPrice</td>
+                <td><code>&gt;= $60.00</code></td>
+                <td>Higher AOV gives brands enough gross margin to fund Paid Social acquisition and a $3,500–$8,000/mo agency retainer.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">detectedTechStack / detectedPlugins</td>
+                <td>Missing <code>Klaviyo</code> or <code>Meta Pixel</code></td>
+                <td>Direct, verifiable capability gap. Bonus signal: presence of <code>Yotpo</code> or <code>Shop Pay</code> proves they already pay for apps.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">collectionsCount</td>
+                <td><code>&gt;= 12</code></td>
+                <td>High collection count signals seasonal drops and merchandising complexity—prime fit for automated Klaviyo browse-abandonment flows.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">socialLinks.instagram / tiktok</td>
+                <td>Non-empty</td>
+                <td>Enables omnichannel outbound: email the founder/CMO while sending a 30-second Loom audit to the brand's Instagram DM.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. Unit Economics -->
+        <h2>5. Unit Economics: Pay-Per-Event vs. E-Commerce Intelligence SaaS</h2>
+        <p>
+          Compare the cost of auditing <strong>1,000 DTC storefronts</strong> (Shopify + WooCommerce) with live catalog metrics and tech-stack detection against traditional e-commerce lead databases:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform / Tool</th>
+                <th>Pricing Model</th>
+                <th>Cost per 1,000 Enriched Stores</th>
+                <th>Live Catalog &amp; Avg Price</th>
+                <th>Shopify + WooCommerce</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Murmuring Booth Stack</strong><br><span class="text-muted">Shopify ($1.80/1k) + WooCommerce ($1.80/1k)</span></td>
+                <td><span class="badge badge-green">Pay-Per-Event</span></td>
+                <td class="cell-mono text-emerald"><strong>$1.80</strong></td>
+                <td>Yes (live JSON API)</td>
+                <td>Yes (both native)</td>
+              </tr>
+              <tr>
+                <td><strong>StoreLeads (Pro / Enterprise)</strong></td>
+                <td>Monthly Subscription</td>
+                <td class="cell-mono">$75 – $950 / mo fixed</td>
+                <td>Cached snapshots</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>BuiltWith Pro</strong></td>
+                <td>Monthly Subscription</td>
+                <td class="cell-mono">$295 – $995 / mo fixed</td>
+                <td>No SKU / price stats</td>
+                <td>Tech only (no emails)</td>
+              </tr>
+              <tr>
+                <td><strong>Charm.io</strong></td>
+                <td>Annual Seat Contract</td>
+                <td class="cell-mono">$250 – $1,000+ / mo</td>
+                <td>Estimated ranges</td>
+                <td>Limited WooCommerce</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-2">
+          Need to pitch this stack to your agency partners or calculate margin per client retainer? Run your exact volume through the <a href="../roi-calculator.html">B2B Lead Cost &amp; ROI Calculator</a>.
+        </p>
+
+        <!-- 6. FAQ Section -->
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I pay only $1.80 per 1,000 Shopify stores instead of paying per product?</summary>
+            <p>Set <code>maxProductsPerStore</code> to <code>1</code> while keeping <code>enrichStoreContacts: true</code> and <code>includeCollections: true</code>. The Actor still fetches the store's catalog page to compute <code>storeCatalogSampleCount</code>, <code>storeAvgPrice</code>, <code>collectionsCount</code>, <code>storeEmails</code>, <code>socialLinks</code>, and <code>detectedTechStack</code>—emitting exactly 1 billed record per store ($0.0018/store, or $1.80 per 1,000 stores).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which marketing and retention technologies are detected on Shopify and WooCommerce storefronts?</summary>
+            <p><code>murmuring_booth/shopify-leads-catalog</code> inspects live storefront HTML and script tags for Klaviyo, Gorgias, Yotpo, Meta Pixel, TikTok Pixel, Google Tag Manager, Recharge, Shop Pay, Postscript, Attentive, and more. <code>murmuring_booth/woocommerce-leads-catalog</code> inspects homepage assets and <code>/wp-json/</code> namespaces to detect WooCommerce, Klaviyo, Meta Pixel, Google Tag Manager, Elementor, Yoast, Stripe, and other WordPress/WooCommerce plugins.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why filter by storeCatalogSampleCount and storeAvgPrice before pitching a DTC brand?</summary>
+            <p>Generic e-commerce databases are flooded with abandoned dropshipping stores and 2-SKU hobby sites that cannot afford a $4,000/mo agency retainer. Filtering for stores with &gt;= 50 SKUs (<code>storeCatalogSampleCount</code>), &gt;= 10 collections, and a <code>storeAvgPrice</code> above $60 immediately isolates real inventory-backed brands with strong gross margins.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if a Shopify store uses server-side GTM or headless Hydrogen storefronts?</summary>
+            <p>When a brand routes Meta Conversions API or Klaviyo exclusively through Server-Side Google Tag Manager (sGTM), client-side script scanners will detect <code>Google Tag Manager</code> without seeing raw pixel snippets. Always check whether <code>Google Tag Manager</code> is present in <code>detectedTechStack</code> and frame your outbound opener as a question (<em>"Noticed GTM is live but didn't spot client-side Klaviyo forms..."</em>) rather than an absolute claim.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I combine Shopify and WooCommerce prospecting in a single Python script or Clay table?</summary>
+            <p>Yes. Both Actors accept a <code>storeUrls</code> array and return normalized <code>storeDomain</code>, <code>storeEmails</code>, <code>socialLinks</code>, and tech/plugin arrays (<code>detectedTechStack</code> on Shopify and <code>detectedPlugins</code> on WooCommerce), allowing you to unify both platforms into a single CRM pipeline.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Start Prospecting High-SKU DTC Brands for $1.80 / 1,000 Stores</h2>
+          <p>Inspect live verified Shopify &amp; WooCommerce sample datasets or launch your first Pay-Per-Event run on Apify Store with zero monthly subscription.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/shopify-leads-catalog" target="_blank" rel="noopener">Run Shopify Actor &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/shopify-leads-catalog.html">Shopify Docs &amp; Sample</a>
+          <a class="btn btn-ghost" href="../tools/woocommerce-leads-catalog.html">WooCommerce Docs &amp; Sample</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Playbook Actors</h4>
+        <ul>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/woocommerce-leads-catalog.html">WooCommerce Leads &amp; Plugins</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Startup Leads</a></li>
+          <li><a href="../tools/domain-whois-dns-security.html">Domain WHOIS &amp; DMARC Audit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+    var copyTabBtn = container.querySelector('.copy-tab-btn');
+    if (copyTabBtn) {
+      copyTabBtn.addEventListener('click', function () {
+        var activeCode = container.querySelector('.tab-panel.active code');
+        if (!activeCode) return;
+        navigator.clipboard.writeText(activeCode.textContent).then(function () {
+          var orig = copyTabBtn.textContent;
+          copyTabBtn.textContent = 'Copied!';
+          setTimeout(function () { copyTabBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.code-block-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFDA Drug, Device &amp; Food Recalls Intelligence API — $2.20/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, st. Transparent $2.20/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-recalls-intel.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenFDA Drug, Device &amp; Food Recalls Intelligence API — $2.20/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, st. Transparent $2.20/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-recalls-intel.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFDA Drug, Device &amp; Food Recalls Intelligence API — $2.20/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, st. Transparent $2.20/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenFDA Drug, Device & Food Recalls Intelligence API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-recalls-intel.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.20",
+    "priceCurrency": "USD",
+    "description": "$2.20 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-recalls-intel"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenFDA Drug, Device & Food Recalls Intelligence API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.20 per 1,000 results ($0.0022 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect OpenFDA Drug, Device & Food Recalls Intelligence API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-recalls-intel straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-recalls-intel</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+        <span class="badge badge-green">$2.20 / 1,000 results ($0.0022 / item)</span>
+        <span class="badge badge-cyan">25 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">OpenFDA Drug, Device &amp; Food Recalls Intelligence API</h1>
+      <p class="hero-subtitle">Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (25)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.20</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-recalls-intel</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Unified Multi-Category Enforcement Feed: Query drug, device, and food recalls in a single normalized schema instead of juggling separate endpoints and inconsistent payloads.</li><li>Compliance-Ready Filtering: Filter directly by recall status (Ongoing, Completed, Terminated), FDA hazard severity (Class I, Class II, Class III), or keyword / Lucene query.</li><li>Zero Browser Overhead: Pure async HTTP extraction against official public OpenFDA endpoints for sub-second response times, automatic pagination, graceful 404 empty-match handling, and deduplication.</li><li>Enriched Output: Captures recalling firm details, geographic distribution patterns, reason for recall, product quantity, initiation &amp; report dates, harmonized openfdaBrandNames, and exact sourceApiUrl provenance.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-recalls-intel</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (25 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 25)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (25 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.20 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>category</th><th>recallNumber</th><th>eventId</th><th>status</th><th>classification</th><th>recallingFirm</th><th>city</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0197-2027">D-0197-2027</td><td class="cell-truncate" title="100241">100241</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Evaric Pharmaceuticals Inc.">Evaric Pharmaceuticals Inc.</td><td class="cell-truncate" title="Hauppauge">Hauppauge</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="N/A">N/A</td><td class="cell-truncate" title="100372">100372</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Not Yet Classified">Not Yet Classified</td><td class="cell-truncate" title="GLENMARK PHARMACEUTICALS INC">GLENMARK PHARMACEUTICALS INC</td><td class="cell-truncate" title="Elmwood Park">Elmwood Park</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0196-2027">D-0196-2027</td><td class="cell-truncate" title="100323">100323</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Game Changer Products, LLC">Game Changer Products, LLC</td><td class="cell-truncate" title="Tampa">Tampa</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0194-2027">D-0194-2027</td><td class="cell-truncate" title="100387">100387</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Breckenridge Pharmaceutical, Inc.">Breckenridge Pharmaceutical, Inc.</td><td class="cell-truncate" title="Berkeley Heights">Berkeley Heights</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0195-2027">D-0195-2027</td><td class="cell-truncate" title="100408">100408</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="American Health Packaging">American Health Packaging</td><td class="cell-truncate" title="Columbus">Columbus</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0184-2027">D-0184-2027</td><td class="cell-truncate" title="100219">100219</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Advanced Cosmetic Research Laboratories, Inc.">Advanced Cosmetic Research Laboratories, Inc.</td><td class="cell-truncate" title="Chatsworth">Chatsworth</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0193-2027">D-0193-2027</td><td class="cell-truncate" title="100273">100273</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Teva Pharmaceuticals USA, Inc">Teva Pharmaceuticals USA, Inc</td><td class="cell-truncate" title="Parsippany">Parsippany</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0200-2027">D-0200-2027</td><td class="cell-truncate" title="100263">100263</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Eugia US LLC">Eugia US LLC</td><td class="cell-truncate" title="East Windsor">East Windsor</td></tr>
+<tr><td class="cell-truncate" title="drug">drug</td><td class="cell-truncate" title="D-0183-2027">D-0183-2027</td><td class="cell-truncate" title="100290">100290</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Unichem Pharmaceuticals USA Inc.">Unichem Pharmaceuticals USA Inc.</td><td class="cell-truncate" title="East Brunswick">East Brunswick</td></tr>
+<tr><td class="cell-truncate" title="device">device</td><td class="cell-truncate" title="Z-0581-2027">Z-0581-2027</td><td class="cell-truncate" title="99905">99905</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Rayner Intraocular Lenses Limited">Rayner Intraocular Lenses Limited</td><td class="cell-truncate" title="Worthing">Worthing</td></tr>
+<tr><td class="cell-truncate" title="device">device</td><td class="cell-truncate" title="Z-0529-2027">Z-0529-2027</td><td class="cell-truncate" title="100205">100205</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="COMPACT MEDICAL INC.">COMPACT MEDICAL INC.</td><td class="cell-truncate" title="Indianapolis">Indianapolis</td></tr>
+<tr><td class="cell-truncate" title="device">device</td><td class="cell-truncate" title="Z-0583-2027">Z-0583-2027</td><td class="cell-truncate" title="100152">100152</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="BioFire Diagnostics, LLC">BioFire Diagnostics, LLC</td><td class="cell-truncate" title="Salt Lake City">Salt Lake City</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0197-2027&quot;,
+    &quot;eventId&quot;: &quot;100241&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;Evaric Pharmaceuticals Inc.&quot;,
+    &quot;city&quot;: &quot;Hauppauge&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Pantoprazole Sodium Delayed Release Tablets, USP, 40 mg, 1000-count bottle, Rx only, Manufactured for: XL Care Pharmaceuticals, Inc. 242 South Culver Street, Suite 202, Lawrenceville, GA 30046. Manufactured by: Evaric Pharmaceuticals Inc., 155 Commerce Drive, Hauppauge, New York 11788, NDC 72865-230-10&quot;,
+    &quot;reasonForRecall&quot;: &quot;Discoloration:Four market complaints received concerning unusual tablet appearance, including light-yellow tablets with lighter-colored spots and discoloration.&quot;,
+    &quot;productQuantity&quot;: &quot;7,212 1000-count bottles&quot;,
+    &quot;distributionPattern&quot;: &quot;Nationwide in the USA&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261209&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261027&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;PANTOPRAZOLE SODIUM&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;N/A&quot;,
+    &quot;eventId&quot;: &quot;100372&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Not Yet Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;GLENMARK PHARMACEUTICALS INC&quot;,
+    &quot;city&quot;: &quot;Elmwood Park&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Phytonadione Injectable Emulsion, USP, 10 mg/mL, 25 x 1 Single-Dose Ampuls, Rx only, For Intramuscular, Subcutaneous or Intravenous, Distributed by: Glenmark Pharmaceutical Inc., USA, Elmwood Park, NJ 07407. NDC Outer Carton: 68462-758-25; NDC Tray: 68462-758-05; NDC Ampul: 68462-758-01&quot;,
+    &quot;reasonForRecall&quot;: &quot;Defective Container: Glass ampul shatters when being opened.&quot;,
+    &quot;productQuantity&quot;: &quot;1,677 carton packs (25 ampules each)&quot;,
+    &quot;distributionPattern&quot;: &quot;Nationwide in the USA.&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261209&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261113&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;PHYTONADIONE&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0196-2027&quot;,
+    &quot;eventId&quot;: &quot;100323&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;recallingFirm&quot;: &quot;Game Changer Products, LLC&quot;,
+    &quot;city&quot;: &quot;Tampa&quot;,
+    &quot;state&quot;: &quot;FL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;10 Day Forecast, 3200mg per capsule, Dietary Supplement, packaged in cards of 1 to 2 capsules per card, sold in various box configurations, UPC 1 91645 85271 7&quot;,
+    &quot;reasonForRecall&quot;: &quot;Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.&quot;,
+    &quot;productQuantity&quot;: &quot;17,983 capsules&quot;,
+    &quot;distributionPattern&quot;: &quot;Distributed nationwide in the USA including Guam, Northern Marianna island, and Puerto Rico&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261209&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261110&quot;,
+    &quot;openfdaBrandNames&quot;: [],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0194-2027&quot;,
+    &quot;eventId&quot;: &quot;100387&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;Breckenridge Pharmaceutical, Inc.&quot;,
+    &quot;city&quot;: &quot;Berkeley Heights&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, Rx only, Manufactured by: Adare Pharmaceuticals Inc., Vandalia, OH 04377; Distributed by: Breckenridge Pharmaceutical, Inc., Berkeley Heights, NJ 07922. NDC: 51991-817-01&quot;,
+    &quot;reasonForRecall&quot;: &quot;Presence of Foreign Substance: metal contamination identified as austenitic stainless steel&quot;,
+    &quot;productQuantity&quot;: &quot;&quot;,
+    &quot;distributionPattern&quot;: &quot;Distributed nationwide within the United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261202&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261116&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;PROPRANOLOL HYDROCHLORIDE&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0195-2027&quot;,
+    &quot;eventId&quot;: &quot;100408&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;American Health Packaging&quot;,
+    &quot;city&quot;: &quot;Columbus&quot;,
+    &quot;state&quot;: &quot;OH&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Oxycodone Hydrochloride Tablets, USP, 5 mg, 100 Tablets per carton (10 x 10 unit dose blister cards), Rx Only, Distributed by: American Health Packaging, Columbus, Ohio 43217. NDC Carton: 68084-354-01; NDC Blister Card: 68084-354-11&quot;,
+    &quot;reasonForRecall&quot;: &quot;Defective Container: card seal defects (weak/nonexistent seals), leading to the tablets falling out of their cavities.&quot;,
+    &quot;productQuantity&quot;: &quot;24067 cartons&quot;,
+    &quot;distributionPattern&quot;: &quot;Nationwide in the USA.&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261202&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261116&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;OXYCODONE HYDROCHLORIDE&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0184-2027&quot;,
+    &quot;eventId&quot;: &quot;100219&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;Advanced Cosmetic Research Laboratories, Inc.&quot;,
+    &quot;city&quot;: &quot;Chatsworth&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;shield labs BODY ACNE WASH (benzoyl peroxide10%), 8.5 fl oz / 250 mL bottles, Distributed by Shield Skin LLC, Miami, FL 333130 UPC 1 991284 72073 2&quot;,
+    &quot;reasonForRecall&quot;: &quot;CGMP Deviations&quot;,
+    &quot;productQuantity&quot;: &quot;25023 bottles&quot;,
+    &quot;distributionPattern&quot;: &quot;NY only&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261125&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261023&quot;,
+    &quot;openfdaBrandNames&quot;: [],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0193-2027&quot;,
+    &quot;eventId&quot;: &quot;100273&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;Teva Pharmaceuticals USA, Inc&quot;,
+    &quot;city&quot;: &quot;Parsippany&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Dasatinib Tablets, 100 mg, 30 Tablets per bottle, Rx only, Manufactured For: Teva Pharmaceuticals, Parsippany, NJ 07054. NDC: 0480-5104-56&quot;,
+    &quot;reasonForRecall&quot;: &quot;Product Mix-up: 50mg Dasatinib tablets found in two bottles of Dasatinib 100mg tablets.&quot;,
+    &quot;productQuantity&quot;: &quot;1,992 bottles&quot;,
+    &quot;distributionPattern&quot;: &quot;Nationwide in the USA.&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261125&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261103&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;DASATINIB&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0200-2027&quot;,
+    &quot;eventId&quot;: &quot;100263&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;recallingFirm&quot;: &quot;Eugia US LLC&quot;,
+    &quot;city&quot;: &quot;East Windsor&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packaged in cartons of 10 x 1.25 g Single-Dose Vials, Rx only, Manufactured in India for Eugia US LLC, E Windsor, NJ, 08520 Carton: NDC 55150-471-10, Vial: NDC 55150-471-01&quot;,
+    &quot;reasonForRecall&quot;: &quot;Presence of Particulate Matter: identified as glass&quot;,
+    &quot;productQuantity&quot;: &quot;14,500 vials&quot;,
+    &quot;distributionPattern&quot;: &quot;USA Nationwide&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261125&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261102&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;VANCOMYCIN HYDROCHLORIDE&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;drug&quot;,
+    &quot;recallNumber&quot;: &quot;D-0183-2027&quot;,
+    &quot;eventId&quot;: &quot;100290&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;Unichem Pharmaceuticals USA Inc.&quot;,
+    &quot;city&quot;: &quot;East Brunswick&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;productDescription&quot;: &quot;Amiodarone Hydrochloride Tablets, USP, 200 mg, 60 Tablets per bottle, Rx Only, Manufactured by: UNICHEM LABORATORIES LTD., Ind. Area, Meerut Road, Ghaziabad -201 003, India. Manufactured for: UNICHEM LABORATORIES (USA), INC., East Brunswick, NJ 08816. NDC: 29300-359-16&quot;,
+    &quot;reasonForRecall&quot;: &quot;Presence of Foreign Substance&quot;,
+    &quot;productQuantity&quot;: &quot;23,850 bottles&quot;,
+    &quot;distributionPattern&quot;: &quot;U.S. Nationwide&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261125&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261030&quot;,
+    &quot;openfdaBrandNames&quot;: [
+      &quot;AMIODARONE HYDROCHLORIDE&quot;
+    ],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/drug/enforcement.json?limit=9&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.027899+00:00&quot;
+  },
+  {
+    &quot;category&quot;: &quot;device&quot;,
+    &quot;recallNumber&quot;: &quot;Z-0581-2027&quot;,
+    &quot;eventId&quot;: &quot;99905&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;recallingFirm&quot;: &quot;Rayner Intraocular Lenses Limited&quot;,
+    &quot;city&quot;: &quot;Worthing&quot;,
+    &quot;state&quot;: &quot;N/A&quot;,
+    &quot;country&quot;: &quot;United Kingdom&quot;,
+    &quot;productDescription&quot;: &quot;Generic Name: RayOne Spheric Generic Name: RayOne Spheric Model/Catalog Number: RAO100C Software Version: N/A Product Description: The Rayner C-flex intraocular lenses and the 600C intraocular lens (IOL) are single piece ultraviolet-absorbing posterior chamber intraocular lenses for the treatment of aphakia. The 570C is the C-flex parent model; the 970C is the C-flex Aspheric models and the 600C is 6 mm Aspheric model. The anterior surface of the 600C Aspheric and C-flex Aspheric IOL are modified to have a radially symmetric conic form, designed to reduce spherical aberrations. The 600C is designed to be surgically implanted into the capsular bag of the human eye as a replacement for the crystalline lens following phacoemulsification, with an anterior continuous curvilinear capsulorhexis just covering 360Â¿ of the anterior edge of the IOL optic by 0.5 to 1.0 mm.1 The hydrophilic nature of the Rayacryl material and the design features of the 600C lens reduce the problems of silicone oil adhesion and silicone oil induced opacification.2-5 The Rayner 600C Aspheric IOL has optical and material equivalence to the Rayner C-flex Aspheric 970C. The Rayner 100C Spheric IOL has optical and material equivalence to the Rayner C-flex 570C. The IOL preloaded within the Rayner RayOne injection system is referred to as RayOne Aspheric (RAO600C) and RayOne Spheric (RAO100C)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Due to updating warning in the Intraocular Lens (IOL) injection system Instructions for Use (IFU).&quot;,
+    &quot;productQuantity&quot;: &quot;N/A&quot;,
+    &quot;distributionPattern&quot;: &quot;U.S. Nationwide distribution including in the states and territory of AK, AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and WV. The countries of Belgium, Canada and United Kingdom.&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;reportDate&quot;: &quot;20261209&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261012&quot;,
+    &quot;openfdaBrandNames&quot;: [],
+    &quot;sourceApiUrl&quot;: &quot;https://api.fda.gov/device/enforcement.json?limit=8&amp;skip=0&amp;sort=report_date%3Adesc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T11:24:23.767201+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 25 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 25 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;categories&quot;: [&quot;drug&quot;, &quot;device&quot;], &quot;statusFilter&quot;: &quot;&quot;, &quot;classificationFilter&quot;: &quot;&quot;, &quot;searchTerm&quot;: &quot;&quot;, &quot;maxRecords&quot;: 25}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;categories&quot;: [
+    &quot;drug&quot;,
+    &quot;device&quot;
+  ],
+  &quot;statusFilter&quot;: &quot;&quot;,
+  &quot;classificationFilter&quot;: &quot;&quot;,
+  &quot;searchTerm&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 25
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-recalls-intel&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;categories&quot;: [
+    &quot;drug&quot;,
+    &quot;device&quot;
+  ],
+  &quot;statusFilter&quot;: &quot;&quot;,
+  &quot;classificationFilter&quot;: &quot;&quot;,
+  &quot;searchTerm&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 25
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-recalls-intel&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;categories&quot;: [
+    &quot;drug&quot;,
+    &quot;device&quot;
+  ],
+  &quot;statusFilter&quot;: &quot;&quot;,
+  &quot;classificationFilter&quot;: &quot;&quot;,
+  &quot;searchTerm&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 25
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-recalls-intel&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;categories&quot;: [
+        &quot;drug&quot;,
+        &quot;device&quot;
+      ],
+      &quot;statusFilter&quot;: &quot;&quot;,
+      &quot;classificationFilter&quot;: &quot;&quot;,
+      &quot;searchTerm&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 25
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-recalls-intel&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-recalls-intel</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">categories</td><td class="cell-mono">array</td><td><span class="badge badge-rose">Required</span></td><td class="cell-mono cell-truncate" title="[&quot;drug&quot;, &quot;device&quot;]">[&quot;drug&quot;, &quot;device&quot;]</td><td>OpenFDA enforcement categories to query. Supported values: drug, device, food.</td></tr>
+<tr><td class="cell-mono">statusFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional recall status filter: Ongoing, Completed, or Terminated. Leave blank for all statuses.</td></tr>
+<tr><td class="cell-mono">classificationFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional FDA hazard classification filter: Class I, Class II, or Class III. Leave blank for all classifications.</td></tr>
+<tr><td class="cell-mono">searchTerm</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional keyword or OpenFDA Lucene query (e.g., firm name, product keyword, or allergen). Leave blank for latest recalls.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="25">25</td><td>Total maximum number of recall records to extract across all selected categories.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per structured OpenFDA drug, medical device, or food recall enforcement record extracted.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does OpenFDA Drug, Device &amp; Food Recalls Intelligence API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.20 per 1,000 results ($0.0022 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect OpenFDA Drug, Device &amp; Food Recalls Intelligence API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-recalls-intel straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with OpenFDA Drug, Device &amp; Food Recalls Intelligence API</h3>
+          <p>Run on Apify Store for $2.20 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads</a></h3>
+    <p>Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator (PI) emails/phones, and recruiting site details from the official ClinicalTrials.gov v2 REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="clinical-trials-sponsor-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="us-federal-contract-leads.html">US Federal Contract Awards &amp; GovCon Vendor Leads API</a></h3>
+    <p>Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations from the official USAspending.gov v2 API for B2B GovCon prospecting.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="us-federal-contract-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="devtools-maintainer-leads.html">DevTools &amp; OSS Maintainer Leads (npm, PyPI, Docker Hub)</a></h3>
+    <p>Extract verified open-source maintainer emails, publisher handles, GitHub repos, and popularity metrics across npm, PyPI, and Docker Hub public JSON APIs for DevTools GTM and developer outreach.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="devtools-maintainer-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/devtools-maintainer-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "category": "drug",
+    "recallNumber": "D-0197-2027",
+    "eventId": "100241",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Evaric Pharmaceuticals Inc.",
+    "city": "Hauppauge",
+    "state": "NY",
+    "country": "United States",
+    "productDescription": "Pantoprazole Sodium Delayed Release Tablets, USP, 40 mg, 1000-count bottle, Rx only, Manufactured for: XL Care Pharmaceuticals, Inc. 242 South Culver Street, Suite 202, Lawrenceville, GA 30046. Manufactured by: Evaric Pharmaceuticals Inc., 155 Commerce Drive, Hauppauge, New York 11788, NDC 72865-230-10",
+    "reasonForRecall": "Discoloration:Four market complaints received concerning unusual tablet appearance, including light-yellow tablets with lighter-colored spots and discoloration.",
+    "productQuantity": "7,212 1000-count bottles",
+    "distributionPattern": "Nationwide in the USA",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261027",
+    "openfdaBrandNames": [
+      "PANTOPRAZOLE SODIUM"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "N/A",
+    "eventId": "100372",
+    "status": "Ongoing",
+    "classification": "Not Yet Classified",
+    "recallingFirm": "GLENMARK PHARMACEUTICALS INC",
+    "city": "Elmwood Park",
+    "state": "NJ",
+    "country": "United States",
+    "productDescription": "Phytonadione Injectable Emulsion, USP, 10 mg/mL, 25 x 1 Single-Dose Ampuls, Rx only, For Intramuscular, Subcutaneous or Intravenous, Distributed by: Glenmark Pharmaceutical Inc., USA, Elmwood Park, NJ 07407. NDC Outer Carton: 68462-758-25; NDC Tray: 68462-758-05; NDC Ampul: 68462-758-01",
+    "reasonForRecall": "Defective Container: Glass ampul shatters when being opened.",
+    "productQuantity": "1,677 carton packs (25 ampules each)",
+    "distributionPattern": "Nationwide in the USA.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261113",
+    "openfdaBrandNames": [
+      "PHYTONADIONE"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0196-2027",
+    "eventId": "100323",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "Game Changer Products, LLC",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "United States",
+    "productDescription": "10 Day Forecast, 3200mg per capsule, Dietary Supplement, packaged in cards of 1 to 2 capsules per card, sold in various box configurations, UPC 1 91645 85271 7",
+    "reasonForRecall": "Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.",
+    "productQuantity": "17,983 capsules",
+    "distributionPattern": "Distributed nationwide in the USA including Guam, Northern Marianna island, and Puerto Rico",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261110",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0194-2027",
+    "eventId": "100387",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Breckenridge Pharmaceutical, Inc.",
+    "city": "Berkeley Heights",
+    "state": "NJ",
+    "country": "United States",
+    "productDescription": "Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, Rx only, Manufactured by: Adare Pharmaceuticals Inc., Vandalia, OH 04377; Distributed by: Breckenridge Pharmaceutical, Inc., Berkeley Heights, NJ 07922. NDC: 51991-817-01",
+    "reasonForRecall": "Presence of Foreign Substance: metal contamination identified as austenitic stainless steel",
+    "productQuantity": "",
+    "distributionPattern": "Distributed nationwide within the United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261202",
+    "recallInitiationDate": "20261116",
+    "openfdaBrandNames": [
+      "PROPRANOLOL HYDROCHLORIDE"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0195-2027",
+    "eventId": "100408",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "American Health Packaging",
+    "city": "Columbus",
+    "state": "OH",
+    "country": "United States",
+    "productDescription": "Oxycodone Hydrochloride Tablets, USP, 5 mg, 100 Tablets per carton (10 x 10 unit dose blister cards), Rx Only, Distributed by: American Health Packaging, Columbus, Ohio 43217. NDC Carton: 68084-354-01; NDC Blister Card: 68084-354-11",
+    "reasonForRecall": "Defective Container: card seal defects (weak/nonexistent seals), leading to the tablets falling out of their cavities.",
+    "productQuantity": "24067 cartons",
+    "distributionPattern": "Nationwide in the USA.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261202",
+    "recallInitiationDate": "20261116",
+    "openfdaBrandNames": [
+      "OXYCODONE HYDROCHLORIDE"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0184-2027",
+    "eventId": "100219",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Advanced Cosmetic Research Laboratories, Inc.",
+    "city": "Chatsworth",
+    "state": "CA",
+    "country": "United States",
+    "productDescription": "shield labs BODY ACNE WASH (benzoyl peroxide10%), 8.5 fl oz / 250 mL bottles, Distributed by Shield Skin LLC, Miami, FL 333130 UPC 1 991284 72073 2",
+    "reasonForRecall": "CGMP Deviations",
+    "productQuantity": "25023 bottles",
+    "distributionPattern": "NY only",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261125",
+    "recallInitiationDate": "20261023",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0193-2027",
+    "eventId": "100273",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Teva Pharmaceuticals USA, Inc",
+    "city": "Parsippany",
+    "state": "NJ",
+    "country": "United States",
+    "productDescription": "Dasatinib Tablets, 100 mg, 30 Tablets per bottle, Rx only, Manufactured For: Teva Pharmaceuticals, Parsippany, NJ 07054. NDC: 0480-5104-56",
+    "reasonForRecall": "Product Mix-up: 50mg Dasatinib tablets found in two bottles of Dasatinib 100mg tablets.",
+    "productQuantity": "1,992 bottles",
+    "distributionPattern": "Nationwide in the USA.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261125",
+    "recallInitiationDate": "20261103",
+    "openfdaBrandNames": [
+      "DASATINIB"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0200-2027",
+    "eventId": "100263",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "Eugia US LLC",
+    "city": "East Windsor",
+    "state": "NJ",
+    "country": "United States",
+    "productDescription": "Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packaged in cartons of 10 x 1.25 g Single-Dose Vials, Rx only, Manufactured in India for Eugia US LLC, E Windsor, NJ, 08520 Carton: NDC 55150-471-10, Vial: NDC 55150-471-01",
+    "reasonForRecall": "Presence of Particulate Matter: identified as glass",
+    "productQuantity": "14,500 vials",
+    "distributionPattern": "USA Nationwide",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261125",
+    "recallInitiationDate": "20261102",
+    "openfdaBrandNames": [
+      "VANCOMYCIN HYDROCHLORIDE"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "drug",
+    "recallNumber": "D-0183-2027",
+    "eventId": "100290",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Unichem Pharmaceuticals USA Inc.",
+    "city": "East Brunswick",
+    "state": "NJ",
+    "country": "United States",
+    "productDescription": "Amiodarone Hydrochloride Tablets, USP, 200 mg, 60 Tablets per bottle, Rx Only, Manufactured by: UNICHEM LABORATORIES LTD., Ind. Area, Meerut Road, Ghaziabad -201 003, India. Manufactured for: UNICHEM LABORATORIES (USA), INC., East Brunswick, NJ 08816. NDC: 29300-359-16",
+    "reasonForRecall": "Presence of Foreign Substance",
+    "productQuantity": "23,850 bottles",
+    "distributionPattern": "U.S. Nationwide",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261125",
+    "recallInitiationDate": "20261030",
+    "openfdaBrandNames": [
+      "AMIODARONE HYDROCHLORIDE"
+    ],
+    "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0581-2027",
+    "eventId": "99905",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Rayner Intraocular Lenses Limited",
+    "city": "Worthing",
+    "state": "N/A",
+    "country": "United Kingdom",
+    "productDescription": "Generic Name: RayOne Spheric Generic Name: RayOne Spheric Model/Catalog Number: RAO100C Software Version: N/A Product Description: The Rayner C-flex intraocular lenses and the 600C intraocular lens (IOL) are single piece ultraviolet-absorbing posterior chamber intraocular lenses for the treatment of aphakia. The 570C is the C-flex parent model; the 970C is the C-flex Aspheric models and the 600C is 6 mm Aspheric model. The anterior surface of the 600C Aspheric and C-flex Aspheric IOL are modified to have a radially symmetric conic form, designed to reduce spherical aberrations. The 600C is designed to be surgically implanted into the capsular bag of the human eye as a replacement for the crystalline lens following phacoemulsification, with an anterior continuous curvilinear capsulorhexis just covering 360Â¿ of the anterior edge of the IOL optic by 0.5 to 1.0 mm.1 The hydrophilic nature of the Rayacryl material and the design features of the 600C lens reduce the problems of silicone oil adhesion and silicone oil induced opacification.2-5 The Rayner 600C Aspheric IOL has optical and material equivalence to the Rayner C-flex Aspheric 970C. The Rayner 100C Spheric IOL has optical and material equivalence to the Rayner C-flex 570C. The IOL preloaded within the Rayner RayOne injection system is referred to as RayOne Aspheric (RAO600C) and RayOne Spheric (RAO100C)",
+    "reasonForRecall": "Due to updating warning in the Intraocular Lens (IOL) injection system Instructions for Use (IFU).",
+    "productQuantity": "N/A",
+    "distributionPattern": "U.S. Nationwide distribution including in the states and territory of AK, AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and WV. The countries of Belgium, Canada and United Kingdom.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261012",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0529-2027",
+    "eventId": "100205",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "COMPACT MEDICAL INC.",
+    "city": "Indianapolis",
+    "state": "IN",
+    "country": "United States",
+    "productDescription": "ButterflyBVM Single-Use Bag-Valve-Mask Resuscitator (Correction-continued use with Pre-Use Test) ButterflyBVM, READY R300/R308 ButterflyBVM A100/A108 ButterflyBVM, PLUS P200/P208",
+    "reasonForRecall": "A hole may develop in the bellows. If this happens, tidal volume can leak from the device instead of reaching the patient, causing inadequate ventilation and hypoxia.",
+    "productQuantity": "8448 total",
+    "distributionPattern": "Nationwide US distribution. OUS distribution (demo units only) to Aruba Austria Brazil Canada Colombia Dominican Republic Estonia Guatemala Israel Italy Netherlands Poland Saudi Arabia Singapore Spain Switzerland Turkey United Kingdom",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20260926",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0583-2027",
+    "eventId": "100152",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "BioFire Diagnostics, LLC",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "country": "United States",
+    "productDescription": "BIOFIRE Blood Culture Identification 2 (BCID2) Panel, 30 pack, REF: RFIT-ASY-0147",
+    "reasonForRecall": "Test for detection and identification of bacterial and yeast nucleic acids and genetic determinants associated with antimicrobial resistance have increased risk of false negative results, which may may lead to delayed recognition of pathogen or antimicrobial resistance marker, delays in appropriate: clinical management, antimicrobial therapy, and infection prevention and control measures.",
+    "productQuantity": "82",
+    "distributionPattern": "US Nationwide distribution in the states of SC, MD, NC, PA, FL, GA, NY, MA and the country of CA.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261026",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0582-2027",
+    "eventId": "99905",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Rayner Intraocular Lenses Limited",
+    "city": "Worthing",
+    "state": "N/A",
+    "country": "United Kingdom",
+    "productDescription": "Generic Name: RayOne EMV Generic Name: RayOne EMV Model/Catalog Number: RAO200E Software Version: N/A Product Description: Rayner 200E EMV Intraocular lenses (IOL) are single piece ultraviolet absorbing posterior chamber intraocular lenses for the treatment of aphakia. The 570C is the C-flex parent model; the 970C is the C-flex Aspheric model and the 200E is the 6mm EMV model. The 200E model has material equivalence to the C-flex 570C and 970C IOLs. The anterior surface of the 970C is aspheric and designed to control the spherical aberration of the IOL. This lens is designed to have minimal spherical aberration and is intended to maintain the natural positive spherical aberration of the cornea. The 200E has an aspheric anterior surface designed to control the spherical aberration of the IOL; this lens is designed to have positive spherical aberration and is intended to add to the positive spherical aberration of the cornea. This addition to positive spherical aberration is controlled with pupil size and smoothly transitions to negative spherical aberration towards the edge of the optic (Figure 3) to prevent excessive positive spherical aberration reducing image quality at larger pupil sizes (See Warning #1. for advisory on patients with large pupil sizes). The 200E is designed to be surgically implanted into the capsular bag of the human eye as a replacement for the crystalline lens following phacoemulsification, with an anterior continuous curvilinear capsulorhexis just covering 360Â¿ of the anterior edge of the IOL optic by 0.5 to 1.0 mm [1]. The hydrophilic nature of the Rayacryl material and the design features of the 200E lens reduce the problems of silicone oil adhesion and silicone oil induced opacification [2-6]. The EMV IOL (200E) preloaded within the Rayner RayOne injection system (RAO) is referred to as RayOne EMV (RAO200E). Rayner EMV IOLs are only available as preloaded RAO200E devices. Component: N/A",
+    "reasonForRecall": "Due to updating warning in the Intraocular Lens (IOL) injection system Instructions for Use (IFU).",
+    "productQuantity": "N/A",
+    "distributionPattern": "U.S. Nationwide distribution including in the states and territory of AK, AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and WV. The countries of Belgium, Canada and United Kingdom.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261012",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0569-2027",
+    "eventId": "100239",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "AVID Medical, Inc.",
+    "city": "Toano",
+    "state": "VA",
+    "country": "United States",
+    "productDescription": "GENERAL PACK; Model/Catalog Number: VAMH009-05; Software Version: No; Product Description: Convenience Kit; Component: No;",
+    "reasonForRecall": "Reports of open seals on the header bags for kits distributed between 7/31/2026 and 8/7/2026.The unsealed header bag compromises the sterile barrier integrity of the product and therefore the sterility of its contents.",
+    "productQuantity": "141",
+    "distributionPattern": "US Nationwide distribution in the states of MS and WY.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261022",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0497-2027",
+    "eventId": "100161",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "Datascope Corp.",
+    "city": "Mahwah",
+    "state": "NJ",
+    "country": "United States",
+    "productDescription": "Cardiosave Rescue IABP. Product Code: 0998-00-0800-83.",
+    "reasonForRecall": "Potential issue that may cause an Autofill Failure Alarm and may prevent therapy from starting or continuing.",
+    "productQuantity": "1 unit",
+    "distributionPattern": "No US distribution. International distribution to Australia, Bangladesh, Belgium, Bulgaria, Chile, Cyprus, Czech Republic, Finland, France, Germany, Greece, Hong Kong, Iceland, Indonesia, Ireland, Italy, Korea, Republic of, Lithuania, Malaysia, Morocco, Netherlands, Norway, Oman, Pakistan, Peru, Poland, Portugal, Qatar, Romania, Saudi Arabia, Slovakia, Slovenia, South Africa, Spain, Sweden, Switzerland, Thailand, Turkey, Turkmenistan, United Arab Emirates, United Kingdom, Vietnam.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261102",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0593-2027",
+    "eventId": "100267",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Aerogen Ltd.",
+    "city": "Galway",
+    "state": "N/A",
+    "country": "Ireland",
+    "productDescription": "Aerogen CNTS 60 mL Syringe Pouched - Pack of 5 Nebulizer (Direct Patient Interface) Model No. AG-AS3085",
+    "reasonForRecall": "CNTS syringe packs may contain incorrect ENFit enteral syringes that are incompatible with the CNTS system. In a worst case scenario, issue may lead to a delay in therapy.",
+    "productQuantity": "180640",
+    "distributionPattern": "US distribution nationwide. OUS distribution to Austria, Belgium, Croatia, Czech Republic, Finland, Hungary, Italy, Netherlands, Poland, Portugal, Romania, Slovakia, Spain and Sweden; Australia, Brazil, Canada, Chile, Costa Rica, Hong Kong, Iceland, Israel, Kuwait, Malaysia, New Zealand, Panama, Qatar, Russia, Saudi Arabia, South Africa, South Korea, Switzerland, Thailand, Tunisia, United Arab Emirates, United Kingdom and Vietnam.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261030",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "device",
+    "recallNumber": "Z-0528-2027",
+    "eventId": "100205",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "COMPACT MEDICAL INC.",
+    "city": "Indianapolis",
+    "state": "IN",
+    "country": "United States",
+    "productDescription": "ButterflyBVM Single-Use Bag-Valve-Mask Resuscitator (Removal - Stop use and remove from service) ButterflyBVM, READY R300/R308 ButterflyBVM A100/A108",
+    "reasonForRecall": "A hole may develop in the bellows. If this happens, tidal volume can leak from the device instead of reaching the patient, causing inadequate ventilation and hypoxia.",
+    "productQuantity": "8448 total",
+    "distributionPattern": "Nationwide US distribution. OUS distribution (demo units only) to Aruba Austria Brazil Canada Colombia Dominican Republic Estonia Guatemala Israel Italy Netherlands Poland Saudi Arabia Singapore Spain Switzerland Turkey United Kingdom",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20260926",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/device/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:23.767201+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0239-2027",
+    "eventId": "100394",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "The H.T. Hackney Company",
+    "city": "Indianapolis",
+    "state": "IN",
+    "country": "United States",
+    "productDescription": "Fresh Location Edible Peanut Butter Cookie Dough Bites, 4.75 oz cup UPC 850036694694",
+    "reasonForRecall": "Foreign object: potential metal shavings",
+    "productQuantity": "1763 cups",
+    "distributionPattern": "MI, IL, KY, MO",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261117",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0247-2027",
+    "eventId": "100349",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "SK Food Group",
+    "city": "Tolleson",
+    "state": "AZ",
+    "country": "United States",
+    "productDescription": "Aroma Joe's Sausage Cheddar - Sausage Egg and Cheddar Cheese on Buttermilk Biscuit, 24 count case of 6.25 oz. individually wrapped sandwiches, Net Wt. 9.38 LB, Item #: 7093747, UPC: 1024683900379, Keep Frozen / Perishable, MFG By: SK Food Group Groveport, OH 43125, distributed for institutional/foodservice use only",
+    "reasonForRecall": "Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination",
+    "productQuantity": "4,812 cases (115,488 sandwiches)",
+    "distributionPattern": "One distributor in VA",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261111",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0249-2027",
+    "eventId": "100464",
+    "status": "Ongoing",
+    "classification": "Class II",
+    "recallingFirm": "Van-Lang Enterprises, Inc.",
+    "city": "Countryside",
+    "state": "IL",
+    "country": "United States",
+    "productDescription": "Van Lang Foods Bacon, Egg and Cheese Biscuit Sandwich 4.5 oz., item number #332203, 50 count case, GTIN 00813945024945. Packaged in trays with clear plastic bags; five trays per case, ten sandwiches per tray, 50 sandwiches total per case.",
+    "reasonForRecall": "Potential listeria monocytogenes contamination",
+    "productQuantity": "79 cases",
+    "distributionPattern": "IL",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261118",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0242-2027",
+    "eventId": "100386",
+    "status": "Ongoing",
+    "classification": "Class III",
+    "recallingFirm": "SIMPLOT GLOBAL FOOD LLC",
+    "city": "Boise",
+    "state": "ID",
+    "country": "United States",
+    "productDescription": "Simplot Simple Goodness Whole Edamame, frozen, Net Wt. 40 oz (2.5 lb) 1.13kg, in a poly bag with UPC: 071179003239, Distributed by J.R. Simplot Company Boise, ID 83707, Product of China; packed 6/2.5 lb bags per 15 lb case with SKU: 10071179003236 for institutional/food service distribution only (not for retail sale)",
+    "reasonForRecall": "Product contains pesticide residues above tolerance levels (Chlorfenapyr and Lufenuron)",
+    "productQuantity": "3,145 cases",
+    "distributionPattern": "27 distributors in AL, FL, GA, NC, OK, SC, TN, and TX",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261113",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0262-2027",
+    "eventId": "100336",
+    "status": "Completed",
+    "classification": "Class II",
+    "recallingFirm": "Family Farmstead Dairy, LLC",
+    "city": "Worcester",
+    "state": "NY",
+    "country": "United States",
+    "productDescription": "a.) FAMILY FARMSTEAD brand RAW CHEDDAR; MILD; AGED 3+ MONTHS; A2/A2: EASIER TO DIGEST; 100% GRASS FED; 8oz. (226g); INGREDIENTS: UNPASTEURIZED MILK*, SALT, CULTURES, AND ENZYMES. *NEVER HEATED OVER 103Fo; Family Farmstead Dairy, LLC 1644 County Highway 39 Worcester, NY 12197; Plant #36-1441 b.) FAMILY FARMSTEAD brand RAW SHARP CHEDDAR; AGED 9+ MONTHS; A2/A2; EASIER TO DIGEST; 100% GRASS FED; 8oz. (226g); INGREDIENTS: UNPASTEURIZED MILK*, SALT, CULTURES, AND ENZYMES. *NEVER HEATED OVER 103Fo; Family Farmstead Dairy, LLC 1644 County Highway 39 Worcester, NY 12197; Plant #36-1441",
+    "reasonForRecall": "Product may be contaminated with Listeria monocytogenes.",
+    "productQuantity": "~45,433 - 8oz units",
+    "distributionPattern": "NY, NJ, VT, NH, MA, PA, RI, CT, DE, VA, WV, and TN",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261110",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "N/A",
+    "eventId": "100437",
+    "status": "Ongoing",
+    "classification": "Not Yet Classified",
+    "recallingFirm": "Advanced Nutritional Supplements LLC",
+    "city": "Harrisburg",
+    "state": "PA",
+    "country": "United States",
+    "productDescription": "United Nutra Superior Formulations Pre-Formance Black Extreme Preworkout powder 390 gm, Fruit Smoothie, UPC 725272730843",
+    "reasonForRecall": "Product contains 1,4-dimethylamylamine, or DMAA, not listed on the product label",
+    "productQuantity": "606 units total",
+    "distributionPattern": "Nationwide via internet sales. Products were also sold via their retail store.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261124",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0259-2027",
+    "eventId": "100288",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "Pioneer Frozen Foods, LLC",
+    "city": "Dallas",
+    "state": "TX",
+    "country": "United States",
+    "productDescription": "120/2.5 OZ SYS RDY SPLT BTRMLK BISC Baker's Source (Sysco) SYSCO READY SPLIT BUTTERMILK BISCUIT 144/2.25 OZ CON RS CLSC SIMP SPLT BIS Conestoga (CHG) CONESTOGA REDUCED SODIUM CLASSIC SIMPLE SPLIT BISCUIT 144/2.25 OZ EL FRMS S SPLT BKD BISC Ellington Farms (BEK) ELLINGTON FARMS SIMPLE SPLIT BISCUIT 144/2.4 OZ SYS BKRSC RDY SPLT WFL BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE READY SPLIT WAFFLE BISCUIT 90/3.0 OZ GH SIMP SPLIT BM BISC Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ GH SS BM BKD BISC Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK PREPAKED BISCUIT 90/2.75 OZ GH GLD FLK SS BISC Golden Harvest GOLDEN HARVEST GOLDEN FLAKE SIMPLE SPLIT BISCUIT 75/3 OZ. CL BTR S-SPT BM BISC Chef's Line (US Foods) CHEF'S LINE BUTTER SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.5 OZ WENDY'S PRBKD BISC BUNDLE Wendy's W WENDY'S PREBAKED BISCUIT BUNDLE 120/2.5 OZ SYS IMP BTRMLK BISC Sysco SYSCO IMPERIAL BUTTERMILK BISCUIT 75/3 OZ. SYS BKRSC BTRMLK RDY SPLT BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE BUTTERMILK READY SPLIT BISCUIT 90/3.17 OZ BISCUIT PARBAKED FROZEN Baker's Source (Sysco) BISCUIT PARBAKED FROZEN 90/3 OZ. CONESTOGA SIM SPLT BTRMLK BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ. TH PB BISC Tim Horton's TIM HORTON'S PREBAKED BISCUIT 144/2.25 OZ 3\" GH PRBK BISC Golden Harvest GOLDEN HARVEST PREBAKED BISCUIT 144/2.18 OZ 3\" DQ BKD BIS DQ DAIRY QUEEN BAKED BISCUIT 144/2.1 OZ CON BTRMLK BISC Conestoga (CHG) CONESTOGA BUTTERMILK BISCUIT 90/4''GOLDEN HARVEST SS BTMLK BISCUIT Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ GFS STH STL BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE SOUTHERN STYLE BAKED BISCUIT 120/2.5 OZ GFS BUTTERMILK BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE BUTTERMILK BAKED BISCUIT 120/2.0 OZ GFS BUTTERMILK BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE BUTTERMILK BAKED BISCUIT 90/3.0 OZ PIONEER SS WFL BISC CS Pioneer (CHG) PIONEER SIMPLE SPLIT WAFLE BISCUIT CASE 120/2.25 OZ SS YELLOW BONNET BKD BIS Yellow Bonnet (SGC) SOUTHERN STYLE YELLOW BONNET BAKED BISCUIT 90/4.0 OZ PIO SS BAKED BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT BAKED BISCUIT 90/4.5 OZ PIONEER SS PREBAKE BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT PREBAKED BISCUIT 120/2.85 OZ PIONEER SS 1851 BM BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT 1851 BUTTERMILK BISCUIT 144/2.5 OZ PIONEER SS WFL BISC NEW Pioneer (CHG) PIONEER SIMPLE SPLIT WAFFLE BISCUIT NEW 120/2.1 OZ CON BKD BISC Conestoga (CHG) CONESTOGA BAKED BISCUIT 144/2.25 OZ CON SIMPLE SPLT BKD BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BAKED BISCUIT 90/3.0 OZ CON SIMP SPLIT BKD BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BAKED BISCUIT 210/1.8 OZ CON BKD BISC Conestoga (CHG) CONESTOGA BAKED BISCUIT 144/2.25 OZ CHAMPS SS BISC Champs (PFS Brands) CHAMPS SIMPLE SPLIT BISCUIT 90/3.0 OZ GH PRBKD BISC Golden Harvest GOLDEN HARVEST PREBAKED BISCUIT 90/3.0 OZ WH SS BKD BISC Waffle House WAFFLE HOUSE SIMPLE SPLIT BAKED BISCUIT 120/2.1 OZ SYS BKR SRC BTRMLK BKD BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE BUTTERMILK BAKED BISCUIT 144/2.25 OZ SYS BKR SRC RDY SPL BKD BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE READY SPLIT BAKED BISCUIT 90/3.0 OZ GH SIMP SPLIT BM BISC 144/2.25 OZ GH SS BM BKD BISC 90/2.75 OZ GH GLD FLK SS BISC 75/3 OZ. CL BTR S-SPT BM BISC 144/2.5 OZ WENDY'S PRBKD BISC BUNDLE 120/2.5 OZ SYS IMP BTRMLK BISC 75/3 OZ. SYS BKRSC BTRMLK RDY SPLT BISC 90/3.17 OZ BISCUIT PARBAKED FROZEN 90/3 OZ. CONESTOGA SIM SPLT BTRMLK BISC 144/2.25 OZ. TH PB BISC 144/2.25 OZ 3\" GH PRBK BISC 144/2.18 OZ 3\" DQ BKD BIS 144/2.1 OZ CON BTRMLK BISC 90/4''GOLDEN HARVEST SS BTMLK BISCUIT 144/2.25 OZ GFS STH STL BAKED BISCUIT 120/2.5 OZ GFS BUTTERMILK BAKED BISCUIT 120/2.0 OZ GFS BUTTERMILK BAKED BISCUIT 90/3.0 OZ PIONEER SS WFL BISC CS 120/2.25 OZ SS YELLOW BONNET BKD BIS 90/4.0 OZ PIO SS BAKED BISCUIT 90/4.5 OZ PIONEER SS PREBAKE BIS",
+    "reasonForRecall": "Potential to be contaminated with Listeria monocytogenes",
+    "productQuantity": "1,865,127.00 Cases",
+    "distributionPattern": "FL, TN, GA",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261103",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  },
+  {
+    "category": "food",
+    "recallNumber": "H-0248-2027",
+    "eventId": "100317",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "recallingFirm": "Armanino Foods of Distinction, Inc.",
+    "city": "Hayward",
+    "state": "CA",
+    "country": "United States",
+    "productDescription": "Roasted Garlic Pesto ---Plastic Lid (primary packaging)--- ARMANINO Brand INGREDIENTS: Roasted Garlic, Canola Oil, Parmesan Cheese (pasteurized part skim cows' milk, cheese culture, salt, enzymes), Garlic, Water, Parsley, Salt, Sugar, Spices, Xanthan Gum, Nisin. Allergen Alert: Contains Milk NET WT. 30 OZ Mfg by Armanino Foods of Distinction, Inc., Hayward, CA 94544 UPC: 041622018073 Basil Pesto with Nuts ---Plastic Lid (primary packaging)--- ARMANINO Brand INGREDIENTS: Basil, Water, Olive Oil, Canola Oil, Parmesan Cheese (pasteurized part-skim cows, milk, cheese cultures, salt, enzymes), Garlic, Pine Nuts, Saltt, Citric Acid, Xanthan Gum. Allergen Alert: Contains Milk and Tree Nuts. NET WT. 30 OZ Mfg by Armanino Foods of Distinction, Inc., Hayward, CA 94544 UPC: 041622018561 ---Cartons/cases (secondary packaging)--- Stick on Label: BASIL PESTO WITH NUTS UPC: 10041622018568 Cartons/cases: 3/30 oz. CONTAINERS Armanino Brand MFG. BY: ARMANINO FOODS OF DISTINCTION, INC., HAYWARD, CA 94544",
+    "reasonForRecall": "Undeclared tree nuts (pine nuts).",
+    "productQuantity": "598 cases (3 units/case)",
+    "distributionPattern": "Domestic: CA, IL, TX. Foreign: Not applicable.",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "reportDate": "20261209",
+    "recallInitiationDate": "20261106",
+    "openfdaBrandNames": [],
+    "sourceApiUrl": "https://api.fda.gov/food/enforcement.json?limit=8&skip=0&sort=report_date%3Adesc",
+    "scrapedAt": "2026-12-17T11:24:24.059510+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-recalls-intel-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

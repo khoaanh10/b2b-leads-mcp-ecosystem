@@ -1,0 +1,24 @@
+# Smithery.ai MCP Registry Manifest
+# https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Your Apify API token from https://console.apify.com/account/integrations (free tier available).
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@murmuring-booth/b2b-leads-mcp', '--mcp'],
+      env: {
+        APIFY_TOKEN: config.apifyToken
+      }
+    })
+  exampleConfig:
+    apifyToken: apify_api_xxxxxxxxxxxxxxxxxxxxxxxxxxxx

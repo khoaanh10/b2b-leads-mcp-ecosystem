@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Replace $500/mo Clay Enrichment Credits with $1.50/1k Direct Apify HTTP Columns | Murmuring Booth</title>
+  <meta name="description" content="RevOps &amp; Clay engineering playbook: replace expensive 4–8 credit Clay enrichment waterfalls with direct $1.50/1k Apify HTTP API columns for domain emails, phones, socials, 35+ tech stack detection, and DMARC/SPF security audits.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/11-clay-apify-cheap-enrichment-stack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Replace $500/mo Clay Enrichment Credits with $1.50/1k Direct Apify HTTP Columns">
+  <meta property="og:description" content="Cut Clay enrichment burn by 92% using zero-credit Clay HTTP API columns backed by murmuring_booth/domain-contact-tech-leads and domain-whois-dns-security.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/11-clay-apify-cheap-enrichment-stack.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Replace $500/mo Clay Enrichment Credits with $1.50/1k Direct Apify HTTP Columns">
+  <meta name="twitter:description" content="Copy-paste Clay HTTP API column JSON, cURL, and Python batch enrichment scripts at $1.50 per 1,000 domains.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Replace $500/mo Clay Enrichment Credits with $1.50/1k Direct Apify HTTP Columns",
+  "description": "Step-by-step RevOps playbook showing how to bypass Clay credit markups using native Clay HTTP API columns connected to Apify Pay-Per-Event domain enrichment and DNS/DMARC security Actors at $1.50 per 1,000 domains.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "articleSection": "RevOps & Clay",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/11-clay-apify-cheap-enrichment-stack.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do Clay HTTP API columns consume Clay enrichment credits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. On Clay Explorer, Pro, and Enterprise plans, calling your own external API via the native HTTP API column costs zero Clay credits. You only pay the underlying Apify Pay-Per-Event fee ($1.50 per 1,000 domains = $0.0015 per row)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What data does murmuring_booth/domain-contact-tech-leads return in a single HTTP call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In one synchronous call, it crawls the homepage plus up to 3 discovered /contact, /about, /impressum, or /privacy pages to extract verified emails, phone numbers, 6 social profiles (LinkedIn, X/Twitter, Instagram, Facebook, YouTube, GitHub), page metadata, and 35+ live SaaS/framework tech-stack signatures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why pair domain-contact-tech-leads with domain-whois-dns-security inside Clay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "domain-whois-dns-security ($1.50/1k) adds ICANN RDAP registration age, MX email provider classification (Google Workspace, Microsoft 365, Proofpoint), SPF/DMARC policy enforcement, and an emailSecurityRiskFlag boolean. Together, both columns cost $3.00 per 1,000 domains and unlock cybersecurity, IT MSP, and deliverability outbound angles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I call Apify row-by-row from Clay or batch 100 domains at a time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For tables under 2,000 rows, a direct Clay HTTP API column sending domains: [\"{{Domain}}\"] is effortless and completes in 2–4 seconds per row. For 10,000+ row lists, batch 50–100 domains per request in Python or n8n with maxConcurrency set to 10–20, then import the enriched CSV into Clay for maximum throughput and minimal compute overhead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this compare to BuiltWith, Wappalyzer, and Claygent for tech-stack detection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BuiltWith and Wappalyzer cost $295–$495/mo and rely on cached index snapshots, while Claygent burns 2–5 Clay credits plus LLM tokens per row. domain-contact-tech-leads fetches live HTML and headers on demand for $0.0015 per domain with deterministic JSON output and zero LLM hallucination."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>Clay + Apify $1.50/1k Enrichment Stack</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">RevOps &amp; Clay</span>
+        <span class="badge badge-green">$1.50 / 1,000 Domains</span>
+        <span class="badge badge-cyan">0 Clay Credits Used</span>
+        <span class="badge">~10 min read</span>
+      </div>
+
+      <h1 class="hero-title-gradient">How to Replace $500/mo Clay Enrichment Credits with $1.50/1k Direct Apify HTTP Columns</h1>
+      <p class="hero-subtitle">
+        Clay is the best GTM orchestration spreadsheet on the market — until you burn 40,000 credits/month on basic domain scraping, tech-stack lookups, and contact page extraction. Here is the exact BYO-API architecture that drops enrichment cost from $80/1k rows to $1.50/1k.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value text-emerald">$1.50</div>
+          <div class="stat-label">Per 1,000 enriched domains</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-cyan">0 Credits</div>
+          <div class="stat-label">Clay enrichment credits per HTTP column</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">35+</div>
+          <div class="stat-label">Live SaaS &amp; framework signatures</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-amber">95%+</div>
+          <div class="stat-label">Savings vs. multi-column Clay waterfalls</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container container-narrow prose">
+
+      <h2>1. Executive Problem Statement: The Hidden Clay Credit Burn Tax</h2>
+      <p>
+        Every RevOps engineer and outbound agency hits the same wall inside Clay around week three. You upload a 10,000-row account list and build a standard pre-qualification waterfall:
+      </p>
+      <ul>
+        <li><strong>Column 1 (BuiltWith / HG Insights):</strong> Detect tech stack (2–3 Clay credits/row).</li>
+        <li><strong>Column 2 (Claygent Web Scraper):</strong> Visit <code>/contact</code> and <code>/about</code> to pull company emails, phones, and LinkedIn/GitHub URLs (2–4 credits/row + OpenAI/Anthropic API spend).</li>
+        <li><strong>Column 3 (MX / DNS / Security Check):</strong> Check whether the account uses Google Workspace vs. Microsoft 365 and whether their DMARC policy is set to <code>none</code> or missing (1–2 credits/row).</li>
+        <li><strong>Column 4 (Company Metadata):</strong> Pull title, meta description, and HTTP status to filter dead/parked domains (1 credit/row).</li>
+      </ul>
+      <p>
+        That single pre-qualification pass consumes <strong>6 to 10 Clay credits per row</strong> — 60,000 to 100,000 credits for a single 10,000-account list. On Clay's Explorer ($349/mo for 10k credits) or Pro ($800/mo for 50k credits) plans, you blow through $500 to $1,600/month <em>before you even enrich a single decision-maker's personal email</em>.
+      </p>
+
+      <div class="callout callout-emerald">
+        <strong>The Zero-Credit Clay HTTP API Pattern:</strong> Clay's native <strong>HTTP API column</strong> consumes <strong>0 Clay credits</strong> on Explorer/Pro/Enterprise plans. By pointing two HTTP API columns directly at <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a> ($1.50/1k) and <a href="../tools/domain-whois-dns-security.html"><code>murmuring_booth/domain-whois-dns-security</code></a> ($1.50/1k), you collapse all 4 columns into deterministic, sub-second JSON responses for <strong>$0.0015 to $0.0030 per domain</strong>.
+      </div>
+
+      <h2>2. End-to-End Architecture Diagram</h2>
+      <p>
+        Use Clay as your <strong>orchestration and routing UI</strong>, while offloading all high-volume HTTP crawling, tech-stack fingerprinting, and DNS/RDAP security lookups to Apify's Pay-Per-Event API.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  CLAY TABLE INPUT: Raw Company Domains (e.g., stripe.com, resend.com, ...)  │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │
+           ┌───────────────────────┴───────────────────────┐
+           ▼ (0 Clay Credits • $1.50/1k)                   ▼ (0 Clay Credits • $1.50/1k)
+┌─────────────────────────────────────────┐   ┌─────────────────────────────────────────┐
+│ CLAY HTTP COLUMN #1                     │   │ CLAY HTTP COLUMN #2 (Optional Gate)     │
+│ murmuring_booth/                        │   │ murmuring_booth/                        │
+│ domain-contact-tech-leads               │   │ domain-whois-dns-security               │
+│ • Crawls root + /contact + /about       │   │ • ICANN RDAP age &amp; registrar            │
+│ • Emails, phones, 6 social profiles     │   │ • MX Email Provider (GWS / M365)        │
+│ • 35+ live tech-stack signatures        │   │ • SPF, DMARC policy &amp; risk flag         │
+└──────────────────┬──────────────────────┘   └──────────────────┬──────────────────────┘
+                   │                                             │
+                   └───────────────────────┬─────────────────────┘
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  CLAY FORMULA / GATEKEEPER (Zero Cost)                                      │
+│  Only spend expensive waterfall credits (Findymail/Prospeo) when:           │
+│  • httpStatus == 200 AND techStack contains ICP tool (e.g., Next.js/PostHog)│
+│  • OR emailSecurityRiskFlag == true (Cybersecurity / MSP / Deliverability)  │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  DOWNSTREAM ACTIVATION: Smartlead / Instantly / HubSpot / Salesforce        │
+│  Save 90%+ on Clay credits by only enriching verified, live ICP accounts    │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+      <h2>3. Step-by-Step Implementation (Copy-Paste Production Code)</h2>
+
+      <h3>Step 3A: Direct Clay.com HTTP API Column Configuration</h3>
+      <p>
+        Inside your Clay table, click <strong>Add Column &rarr; Add Enrichment &rarr; HTTP API</strong> and paste the configuration below. Replace <code>{{Domain}}</code> with your Clay domain column token and store your Apify token in Clay's headers or query parameters.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">Clay.com HTTP API Column — Domain Contacts, Socials &amp; Tech Stack ($1.50/1k)</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-clay">Copy Clay Config</button>
+        </div>
+        <pre><code id="code-clay">{
+  "method": "POST",
+  "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&amp;format=json",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "domains": ["{{Domain}}"],
+    "crawlContactPages": true,
+    "maxConcurrency": 6
+  },
+  "clayFieldMapping": {
+    "company_emails": "{{HTTP_API_Col}}[0].emails",
+    "company_phones": "{{HTTP_API_Col}}[0].phones",
+    "linkedin_url": "{{HTTP_API_Col}}[0].socialLinks.linkedin",
+    "github_url": "{{HTTP_API_Col}}[0].socialLinks.github",
+    "tech_stack": "{{HTTP_API_Col}}[0].techStack",
+    "http_status": "{{HTTP_API_Col}}[0].httpStatus"
+  }
+}</code></pre>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Pro Tip for Column #2 (WHOIS + DMARC Security Audit):</strong> Add a second Clay HTTP API column with a conditional run formula <code>{{http_status}} == 200</code> pointing to <code>https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN</code> with body <code>{"domains": ["{{Domain}}"], "includeHttpsProbe": true}</code>. Map <code>[0].emailProvider</code>, <code>[0].dmarcPolicy</code>, <code>[0].domainAgeDays</code>, and <code>[0].emailSecurityRiskFlag</code>.
+      </div>
+
+      <h3>Step 3B: Direct Apify REST API (cURL Batch Test)</h3>
+      <p>
+        Before wiring up Clay, test a multi-domain batch directly from your terminal. Sending 5–100 domains in a single array amortizes HTTP overhead and executes concurrently inside Apify's async runtime.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">cURL — Batch Enrich Domains with Contacts, Socials &amp; 35+ Tech Stack</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-curl">Copy cURL</button>
+        </div>
+        <pre><code id="code-curl">curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&amp;format=json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domains": ["stripe.com", "linear.app", "posthog.com", "resend.com"],
+    "crawlContactPages": true,
+    "maxConcurrency": 6
+  }'</code></pre>
+      </div>
+
+      <h3>Step 3C: High-Volume Python Batch Pipeline (`apify-b2b-leads` + `asyncio`)</h3>
+      <p>
+        When enriching <strong>5,000 to 50,000 domains</strong>, running a parallel Python batch script (and uploading the enriched CSV into Clay or pushing to a Clay Webhook) is 10x faster than row-by-row HTTP calls. This script runs both Actors concurrently in chunks of 50 domains and merges them by normalized domain key.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">Python 3.11+ — Parallel Contacts/Tech + WHOIS/DMARC Batch Enricher</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-python">Copy Python</button>
+        </div>
+        <pre><code id="code-python">import asyncio
+import csv
+import os
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE = "https://api.apify.com/v2/acts"
+
+
+async def call_actor(client: httpx.AsyncClient, slug: str, payload: dict) -&gt; list[dict]:
+    resp = await client.post(
+        f"{BASE}/murmuring_booth~{slug}/run-sync-get-dataset-items",
+        params={"token": APIFY_TOKEN, "format": "json"},
+        json=payload,
+        timeout=180.0,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
+async def enrich_batch(domains: list[str]) -&gt; list[dict]:
+    async with httpx.AsyncClient() as client:
+        contacts_task = call_actor(
+            client,
+            "domain-contact-tech-leads",
+            {"domains": domains, "crawlContactPages": True, "maxConcurrency": 12},
+        )
+        security_task = call_actor(
+            client,
+            "domain-whois-dns-security",
+            {"domains": domains, "maxConcurrency": 12, "includeHttpsProbe": True},
+        )
+        contacts, security = await asyncio.gather(contacts_task, security_task)
+
+    sec_by_domain = {item["domain"]: item for item in security if item.get("domain")}
+    merged = []
+    for c in contacts:
+        d = c.get("domain", "")
+        s = sec_by_domain.get(d, {})
+        socials = c.get("socialLinks") or {}
+        merged.append(
+            {
+                "domain": d,
+                "httpStatus": c.get("httpStatus"),
+                "emails": "; ".join(c.get("emails") or []),
+                "phones": "; ".join(c.get("phones") or []),
+                "linkedin": socials.get("linkedin", ""),
+                "github": socials.get("github", ""),
+                "techStack": "; ".join(c.get("techStack") or []),
+                "emailProvider": s.get("emailProvider", ""),
+                "dmarcPolicy": s.get("dmarcPolicy", ""),
+                "hasSpf": s.get("hasSpf", False),
+                "emailSecurityRiskFlag": s.get("emailSecurityRiskFlag", False),
+                "domainAgeDays": s.get("domainAgeDays", ""),
+                "registrar": s.get("registrar", ""),
+            }
+        )
+    return merged
+
+
+async def main() -&gt; None:
+    target_domains = ["stripe.com", "linear.app", "vercel.com", "posthog.com", "resend.com"]
+    rows = await enrich_batch(target_domains)
+    with open("clay_ready_enrichment.csv", "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Enriched {len(rows)} domains for ${(len(rows) / 1000) * 3.00:.4f} total")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+      </div>
+
+      <h2>4. Real Output Schema &amp; Verified Sample Records</h2>
+      <p>
+        Below are real, live-crawled records from <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a> and <a href="../tools/domain-whois-dns-security.html"><code>murmuring_booth/domain-whois-dns-security</code></a>. Notice how <code>resend.com</code> surfaces direct founder/team emails from <code>/about</code> and <code>/support</code> alongside its live Next.js + PostHog + Vercel stack, while <code>linear.app</code> surfaces its exact Cloudflare registrar, Google Workspace MX records, SPF includes (HubSpot + Postmark + Amazon SES), and strict DMARC policy.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">JSON — Verified Sample Output (domain-contact-tech-leads)</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-sample-1">Copy JSON</button>
+        </div>
+        <pre><code id="code-sample-1">[
+  {
+    "domain": "stripe.com",
+    "finalUrl": "https://stripe.com",
+    "httpStatus": 200,
+    "pageTitle": "Stripe | Financial Infrastructure to Grow Your Revenue",
+    "emails": [
+      "complaints-in@stripe.com",
+      "dpo@stripe.com",
+      "privacy@stripe.com",
+      "sales@stripe.com"
+    ],
+    "phones": ["+1 888 926 2289"],
+    "socialLinks": {
+      "linkedin": "https://www.linkedin.com/company/stripe",
+      "twitter": "https://twitter.com/stripe",
+      "instagram": "https://www.instagram.com/stripehq",
+      "facebook": "https://www.facebook.com/StripeHQ",
+      "youtube": "https://www.youtube.com/@stripe",
+      "github": "https://github.com/stripe"
+    },
+    "techStack": ["Google Tag Manager", "Sentry"],
+    "techStackCount": 2,
+    "pagesCrawled": [
+      "https://stripe.com",
+      "https://stripe.com/contact/sales",
+      "https://stripe.com/about",
+      "https://stripe.com/privacy"
+    ]
+  },
+  {
+    "domain": "resend.com",
+    "finalUrl": "https://resend.com",
+    "httpStatus": 200,
+    "pageTitle": "Resend · Email for developers",
+    "emails": [
+      "support@resend.com",
+      "bu@resend.com",
+      "jonni@resend.com",
+      "zeh@resend.com",
+      "zeno@resend.com"
+    ],
+    "phones": [],
+    "socialLinks": {
+      "linkedin": "https://www.linkedin.com/company/resend",
+      "twitter": "https://x.com/resend",
+      "youtube": "https://www.youtube.com/@resendlabs",
+      "github": "https://github.com/resend"
+    },
+    "techStack": ["Next.js", "React", "Tailwind CSS", "PostHog", "Vercel"],
+    "techStackCount": 5,
+    "pagesCrawled": [
+      "https://resend.com",
+      "https://resend.com/about",
+      "https://resend.com/support",
+      "https://resend.com/legal"
+    ]
+  }
+]</code></pre>
+      </div>
+
+      <div class="code-block-wrap mt-2">
+        <div class="code-toolbar">
+          <span class="mono">JSON — Verified Sample Output (domain-whois-dns-security)</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-sample-2">Copy JSON</button>
+        </div>
+        <pre><code id="code-sample-2">{
+  "domain": "linear.app",
+  "registrar": "CloudFlare, Inc.",
+  "registeredAt": "2018-05-09T23:45:22.384Z",
+  "expiresAt": "2030-05-09T23:45:22.384Z",
+  "domainAgeDays": 3143,
+  "nsRecords": ["tim.ns.cloudflare.com", "zara.ns.cloudflare.com"],
+  "mxRecords": [
+    "1 aspmx.l.google.com",
+    "5 alt1.aspmx.l.google.com",
+    "5 alt2.aspmx.l.google.com"
+  ],
+  "emailProvider": "Google Workspace",
+  "hasSpf": true,
+  "spfRecord": "v=spf1 include:_spf.google.com include:spf.mtasv.net include:44092442.spf10.hubspotemail.net include:amazonses.com ~all",
+  "hasDmarc": true,
+  "dmarcPolicy": "reject",
+  "emailSecurityRiskFlag": false,
+  "serverHeader": "cloudflare",
+  "hasHttps": true
+}</code></pre>
+      </div>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown (10,000 Domains / Month)</h2>
+      <p>
+        Notice how dramatic the math becomes when you process <strong>10,000 domains per month</strong> across an outbound agency or RevOps team. You keep Clay's brilliant table UI and CRM sync, while cutting raw enrichment spend by over 94%.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Enrichment Architecture</th>
+              <th>Credits / Billing Unit</th>
+              <th>Cost / 1,000 Domains</th>
+              <th>Monthly Cost (10,000 Domains)</th>
+              <th>Data Freshness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Native Clay Waterfall (4 Columns)</strong><br><span class="text-muted">BuiltWith + Claygent + MX Lookup + Meta</span></td>
+              <td>~7 Clay credits / row</td>
+              <td class="cell-mono text-amber">$80.00 – $140.00</td>
+              <td class="cell-mono text-amber">$800 – $1,400/mo</td>
+              <td>Mixed (cached + LLM)</td>
+            </tr>
+            <tr>
+              <td><strong>BuiltWith Pro + Clearbit / Apollo</strong></td>
+              <td>SaaS Subscriptions</td>
+              <td class="cell-mono">$45.00 – $95.00</td>
+              <td class="cell-mono">$495 – $950/mo</td>
+              <td>30–90 day index cache</td>
+            </tr>
+            <tr>
+              <td><strong>Clay HTTP Column &rarr; Apify Contacts &amp; Tech</strong><br><span class="text-muted">domain-contact-tech-leads only</span></td>
+              <td>0 Clay credits + PPE</td>
+              <td class="cell-mono text-emerald">$1.50 / 1k</td>
+              <td class="cell-mono text-emerald">$15.00/mo</td>
+              <td>Real-time live crawl</td>
+            </tr>
+            <tr>
+              <td><strong>Full Dual-Column Clay + Apify Stack</strong><br><span class="text-muted">Contacts/Tech + WHOIS/DNS/DMARC Audit</span></td>
+              <td>0 Clay credits + PPE</td>
+              <td class="cell-mono text-emerald">$3.00 / 1k</td>
+              <td class="cell-mono text-emerald">$30.00/mo</td>
+              <td>Real-time live + RDAP/DNS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-2">
+        Calculate your exact monthly Clay credit savings on our <a href="../roi-calculator.html">B2B Data ROI Calculator</a>.
+      </p>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do Clay HTTP API columns consume Clay enrichment credits?</summary>
+          <p>No. On Clay Explorer, Pro, and Enterprise plans, calling your own external API via the native HTTP API column costs zero Clay credits. You only pay the underlying Apify Pay-Per-Event fee ($1.50 per 1,000 domains = $0.0015 per row).</p>
+        </details>
+        <details class="faq-item">
+          <summary>What data does murmuring_booth/domain-contact-tech-leads return in a single HTTP call?</summary>
+          <p>In one synchronous call, it crawls the homepage plus up to 3 discovered <code>/contact</code>, <code>/about</code>, <code>/impressum</code>, or <code>/privacy</code> pages to extract verified emails, phone numbers, 6 social profiles (LinkedIn, X/Twitter, Instagram, Facebook, YouTube, GitHub), page metadata, and 35+ live SaaS/framework tech-stack signatures.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why pair domain-contact-tech-leads with domain-whois-dns-security inside Clay?</summary>
+          <p><a href="../tools/domain-whois-dns-security.html"><code>domain-whois-dns-security</code></a> ($1.50/1k) adds ICANN RDAP registration age, MX email provider classification (Google Workspace, Microsoft 365, Proofpoint), SPF/DMARC policy enforcement, and an <code>emailSecurityRiskFlag</code> boolean. Together, both columns cost $3.00 per 1,000 domains and unlock cybersecurity, IT MSP, and deliverability outbound angles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I call Apify row-by-row from Clay or batch 100 domains at a time?</summary>
+          <p>For tables under 2,000 rows, a direct Clay HTTP API column sending <code>domains: ["{{Domain}}"]</code> is effortless and completes in 2–4 seconds per row. For 10,000+ row lists, batch 50–100 domains per request in Python or n8n with <code>maxConcurrency</code> set to 10–20, then import the enriched CSV into Clay for maximum throughput and minimal compute overhead.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does this compare to BuiltWith, Wappalyzer, and Claygent for tech-stack detection?</summary>
+          <p>BuiltWith and Wappalyzer cost $295–$495/mo and rely on cached index snapshots, while Claygent burns 2–5 Clay credits plus LLM tokens per row. <a href="../tools/domain-contact-tech-leads.html"><code>domain-contact-tech-leads</code></a> fetches live HTML and headers on demand for $0.0015 per domain with deterministic JSON output and zero LLM hallucination.</p>
+        </details>
+      </div>
+
+      <div class="cta-banner mt-3">
+        <div>
+          <h3>Stop Burning Clay Credits on Basic Domain Enrichment</h3>
+          <p>Test 100 domains right now for $0.15 on Apify Store and copy the ready-made Clay HTTP API column template.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/domain-contact-tech-leads" target="_blank" rel="noopener">Run on Apify ($1.50/1k) &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/domain-contact-tech-leads.html">View Actor Docs &amp; Schema</a>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card">
+          <span class="badge badge-cyan mb-1">Companion Security Actor</span>
+          <h3><a href="../tools/domain-whois-dns-security.html">Domain WHOIS/RDAP, DNS &amp; Email Security Audit</a></h3>
+          <p class="text-muted">Audit MX providers, SPF/DMARC enforcement, domain age, and registrar locks at $1.50/1k for IT MSP &amp; cybersecurity outbound.</p>
+          <a class="btn btn-ghost btn-sm" href="https://apify.com/murmuring_booth/domain-whois-dns-security" target="_blank" rel="noopener">Open on Apify &rarr;</a>
+        </div>
+        <div class="card">
+          <span class="badge badge-accent mb-1">Next Playbook</span>
+          <h3><a href="12-mcp-ai-agent-b2b-sales-research.html">Equipping Claude Desktop &amp; Cursor with 25 Live B2B MCP Tools</a></h3>
+          <p class="text-muted">Turn Claude Desktop, Cursor, and Windsurf into autonomous B2B sales research analysts querying SEC Form D and YC live.</p>
+          <a class="btn btn-ghost btn-sm" href="12-mcp-ai-agent-b2b-sales-research.html">Read Playbook #12 &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Stack</a></li>
+          <li><a href="../tools/domain-whois-dns-security.html">Domain WHOIS &amp; DMARC Audit</a></li>
+          <li><a href="../tools/clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    if (!target) return;
+    navigator.clipboard.writeText(target.textContent).then(function () {
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

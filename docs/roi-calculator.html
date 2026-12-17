@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Lead Cost &amp; Agency ROI Calculator — Murmuring Booth vs Apollo, BuiltWith &amp; StoreLeads</title>
+  <meta name="description" content="Calculate your exact Pay-Per-Event data cost vs Apollo.io, Crunchbase Pro, StoreLeads, and BuiltWith, plus estimate outbound agency retainer margins.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/roi-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="B2B Lead Cost &amp; Agency ROI Calculator — Murmuring Booth vs Apollo, BuiltWith &amp; StoreLeads">
+  <meta property="og:description" content="Calculate your exact Pay-Per-Event data cost vs Apollo.io, Crunchbase Pro, StoreLeads, and BuiltWith, plus estimate outbound agency retainer margins.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/roi-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="B2B Lead Cost &amp; Agency ROI Calculator — Murmuring Booth vs Apollo, BuiltWith &amp; StoreLeads">
+  <meta name="twitter:description" content="Calculate your exact Pay-Per-Event data cost vs Apollo.io, Crunchbase Pro, StoreLeads, and BuiltWith, plus estimate outbound agency retainer margins.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "B2B Lead Cost & Agency ROI Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/roi-calculator.html",
+  "description": "Compare Murmuring Booth Pay-Per-Event Apify Actor pricing against Apollo.io, Crunchbase Pro, StoreLeads, and BuiltWith and model agency gross margins.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  }
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#actors" class="">25 Actors</a>
+      <a href="index.html#playbooks" class="">Playbooks</a>
+      <a href="mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="roi-calculator.html" class="active">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <span>ROI Calculator</span>
+      </nav>
+      <span class="hero-eyebrow">Pay-Per-Event Economics &bull; Zero Annual Lock-In</span>
+      <h1 class="hero-title-gradient">B2B Lead Cost &amp; Agency Margin Calculator</h1>
+      <p class="hero-subtitle">
+        Benchmark <code>murmuring_booth</code> Pay-Per-Event extraction against legacy B2B data subscriptions (Apollo, Crunchbase Pro, StoreLeads, and BuiltWith).
+      </p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <!-- Inputs -->
+        <div class="card">
+          <h2 style="font-size:1.25rem;">Configure Your Monthly Pipeline</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="actor-select">
+              <span>Select Murmuring Booth Actor</span>
+            </label>
+            <select id="actor-select" class="input">
+              <option value="1.50" data-slug="unified-ats-jobs-scraper">Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby) ($1.50 / 1,000)</option>
+<option value="1.80" data-slug="shopify-leads-catalog">Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher ($1.80 / 1,000)</option>
+<option value="1.00" data-slug="appstore-aso-reviews">Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper ($1.00 / 1,000)</option>
+<option value="1.00" data-slug="google-play-reviews-intel">Google Play App Intelligence, Dev Contacts &amp; Reviews API ($1.00 / 1,000)</option>
+<option value="2.00" data-slug="substack-creator-leads">Substack Newsletter Discovery, Creator Leads &amp; Archive ($2.00 / 1,000)</option>
+<option value="2.50" data-slug="sec-form-d-startup-leads">SEC Form D Funded Startups &amp; Executive Leads Scraper ($2.50 / 1,000)</option>
+<option value="2.00" data-slug="yc-startup-founder-leads">Y Combinator Startups, Founders &amp; Hiring Signals Scraper ($2.00 / 1,000)</option>
+<option value="1.50" data-slug="domain-contact-tech-leads">B2B Domain Email, Socials &amp; 35+ Tech-Stack Enricher ($1.50 / 1,000)</option>
+<option value="1.50" data-slug="chrome-webstore-intel">Chrome Web Store Stats, Abandonment &amp; Publisher Leads ($1.50 / 1,000)</option>
+<option value="2.50" data-slug="clinical-trials-sponsor-leads">ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads ($2.50 / 1,000)</option>
+<option value="2.00" data-slug="podcast-host-email-leads">Podcast Host Email &amp; Active Show Leads Scraper ($2.00 / 1,000)</option>
+<option value="1.80" data-slug="woocommerce-leads-catalog">WooCommerce Store Catalog, Contacts &amp; Plugins Enricher ($1.80 / 1,000)</option>
+<option value="1.00" data-slug="google-news-pr-monitor">Google News Multi-Country PR &amp; Brand Monitor API ($1.00 / 1,000)</option>
+<option value="1.20" data-slug="remote-jobs-mega-feed">Remote Jobs Mega-Aggregator (Remotive, Jobicy, Himalayas) ($1.20 / 1,000)</option>
+<option value="1.50" data-slug="domain-whois-dns-security">Domain WHOIS/RDAP, DNS &amp; Email Security Audit Enricher ($1.50 / 1,000)</option>
+<option value="1.80" data-slug="hn-hiring-launch-leads">Hacker News Who-Is-Hiring &amp; Startup Launch Leads API ($1.80 / 1,000)</option>
+<option value="2.50" data-slug="us-federal-contract-leads">US Federal Contract Awards &amp; GovCon Vendor Leads API ($2.50 / 1,000)</option>
+<option value="1.20" data-slug="youtube-video-intel-api">YouTube Video Intel, Sponsor Links &amp; Metadata Scraper ($1.20 / 1,000)</option>
+<option value="2.20" data-slug="openfda-recalls-intel">OpenFDA Drug, Device &amp; Food Recalls Intelligence API ($2.20 / 1,000)</option>
+<option value="2.00" data-slug="devtools-maintainer-leads">DevTools &amp; OSS Maintainer Leads (npm, PyPI, Docker Hub) ($2.00 / 1,000)</option>
+<option value="2.00" data-slug="arxiv-openalex-researchers">ArXiv &amp; OpenAlex AI/Biotech Researcher &amp; Lab Leads API ($2.00 / 1,000)</option>
+<option value="1.50" data-slug="dexscreener-token-intel">DexScreener New Crypto Tokens, Liquidity &amp; Socials API ($1.50 / 1,000)</option>
+<option value="1.20" data-slug="mastodon-fediverse-leads">Mastodon &amp; Fediverse Brand Monitor &amp; Creator Leads API ($1.20 / 1,000)</option>
+<option value="1.40" data-slug="sitemap-jsonld-extractor">Universal Sitemap &amp; Schema.org JSON-LD Data Extractor ($1.40 / 1,000)</option>
+<option value="1.50" data-slug="devto-author-sponsor-leads">Dev.to Technical Writer &amp; DevRel Sponsor Leads Scraper ($1.50 / 1,000)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="volume-range">
+              <span>Monthly Verified Leads / Records</span>
+              <span class="val" id="volume-val">25,000</span>
+            </label>
+            <input type="range" id="volume-range" min="1000" max="250000" step="1000" value="25000">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="competitor-select">
+              <span>Primary Legacy SaaS Tool to Compare</span>
+            </label>
+            <select id="competitor-select" class="input">
+              <option value="apollo">Apollo.io Organization (Export Credits + Seats)</option>
+              <option value="crunchbase">Crunchbase Pro / Enterprise API</option>
+              <option value="storeleads">StoreLeads Enterprise / API Plan</option>
+              <option value="builtwith">BuiltWith Pro / Unlimited Tech Lists</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-0">
+            <label class="form-label" for="retainer-range">
+              <span>Agency Monthly Client Retainer (for Margin Calc)</span>
+              <span class="val" id="retainer-val">$3,500 / mo</span>
+            </label>
+            <input type="range" id="retainer-range" min="500" max="15000" step="250" value="3500">
+          </div>
+        </div>
+
+        <!-- Live KPI Output -->
+        <div class="grid">
+          <div class="grid-2">
+            <div class="kpi-card">
+              <div class="kpi-value text-emerald" id="kpi-mb-cost">$37.50</div>
+              <div class="kpi-label">Monthly Murmuring Booth PPE Cost</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value text-amber" id="kpi-comp-cost">$499.00</div>
+              <div class="kpi-label">Estimated Legacy SaaS Monthly Cost</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value text-cyan" id="kpi-annual-savings">$5,538</div>
+              <div class="kpi-label">Projected Annual Data Savings</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpi-margin">98.9%</div>
+              <div class="kpi-label">Agency Data Gross Margin</div>
+            </div>
+          </div>
+
+          <div class="callout callout-emerald mb-0">
+            <strong id="summary-headline">You save 92% per month with Pay-Per-Event pricing.</strong>
+            <p class="mb-0 mt-1" id="summary-detail" style="font-size:0.9rem;">
+              At 25,000 records/month, running this Actor on Apify costs a fraction of fixed SaaS seats—and scales smoothly to zero when campaigns pause.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Comparison Table -->
+      <div class="section-sm">
+        <div class="section-header">
+          <div>
+            <h2>Side-by-Side Platform Comparison</h2>
+            <p>Live cost breakdown at <strong id="table-volume-label">25,000</strong> records/month across all four legacy platforms.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" id="selected-actor-link" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Run Selected Actor &rarr;</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Billing Model</th>
+                <th>Est. Monthly Cost</th>
+                <th>Effective Cost / 1,000</th>
+                <th>Annual Spend</th>
+                <th>Savings vs Murmuring Booth</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3>Deploy your high-margin data stack today</h3>
+          <p>Browse all 25 Pay-Per-Event Actors on Apify Store or generate a ready-to-run MCP config for Claude &amp; Cursor.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Open Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="mcp-config-generator.html">Open MCP Generator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="sitemap.xml">XML Sitemap</a></li>
+          <li><a href="robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var actorSelect = document.getElementById('actor-select');
+  var volumeRange = document.getElementById('volume-range');
+  var compSelect = document.getElementById('competitor-select');
+  var retainerRange = document.getElementById('retainer-range');
+
+  var competitors = {
+    apollo: {
+      name: 'Apollo.io',
+      model: 'Seats + Export Credits (~$119/seat + overages)',
+      calc: function (vol) { return Math.max(149, 119 + Math.ceil(vol / 10000) * 95); }
+    },
+    crunchbase: {
+      name: 'Crunchbase Pro / API',
+      model: 'Annual Seat + Enterprise API Tier',
+      calc: function (vol) { return vol <= 10000 ? 499 : 499 + Math.ceil((vol - 10000) / 25000) * 350; }
+    },
+    storeleads: {
+      name: 'StoreLeads',
+      model: 'Fixed Monthly Tier ($250–$950/mo)',
+      calc: function (vol) { return vol <= 15000 ? 250 : (vol <= 50000 ? 550 : 950); }
+    },
+    builtwith: {
+      name: 'BuiltWith',
+      model: 'Pro / Team Subscription ($295–$995/mo)',
+      calc: function (vol) { return vol <= 20000 ? 295 : (vol <= 75000 ? 495 : 995); }
+    }
+  };
+
+  function fmtUsd(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtUsd0(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function update() {
+    var rate1k = parseFloat(actorSelect.value) || 1.5;
+    var selectedOpt = actorSelect.options[actorSelect.selectedIndex];
+    var slug = selectedOpt ? selectedOpt.getAttribute('data-slug') : '';
+    var vol = parseInt(volumeRange.value, 10) || 25000;
+    var retainer = parseInt(retainerRange.value, 10) || 3500;
+    var compKey = compSelect.value || 'apollo';
+
+    document.getElementById('volume-val').textContent = vol.toLocaleString('en-US');
+    document.getElementById('retainer-val').textContent = fmtUsd0(retainer) + ' / mo';
+    document.getElementById('table-volume-label').textContent = vol.toLocaleString('en-US');
+
+    var mbMonthly = (vol / 1000) * rate1k;
+    var compMonthly = competitors[compKey].calc(vol);
+    var annualSavings = Math.max(0, (compMonthly - mbMonthly) * 12);
+    var marginPct = Math.max(0, ((retainer - mbMonthly) / retainer) * 100);
+    var savingsPct = compMonthly > 0 ? Math.max(0, ((compMonthly - mbMonthly) / compMonthly) * 100) : 0;
+
+    document.getElementById('kpi-mb-cost').textContent = fmtUsd(mbMonthly);
+    document.getElementById('kpi-comp-cost').textContent = fmtUsd(compMonthly);
+    document.getElementById('kpi-annual-savings').textContent = fmtUsd0(annualSavings);
+    document.getElementById('kpi-margin').textContent = marginPct.toFixed(1) + '%';
+
+    document.getElementById('summary-headline').textContent =
+      'You save ' + savingsPct.toFixed(0) + '% per month vs ' + competitors[compKey].name + ' (' + fmtUsd0(annualSavings) + '/yr).';
+    document.getElementById('summary-detail').textContent =
+      'At ' + vol.toLocaleString('en-US') + ' records/month, your Pay-Per-Event spend is ' + fmtUsd(mbMonthly) +
+      '/mo—leaving ' + fmtUsd0(Math.max(0, retainer - mbMonthly)) + '/mo in gross margin on a ' + fmtUsd0(retainer) + ' client retainer.';
+
+    var ctaLink = document.getElementById('selected-actor-link');
+    if (ctaLink && slug) {
+      ctaLink.href = 'https://apify.com/murmuring_booth/' + slug;
+    }
+
+    var rows = [];
+    rows.push(
+      '<tr>' +
+      '<td><strong>Murmuring Booth (Pay-Per-Event)</strong> <span class="badge badge-green">Best Value</span></td>' +
+      '<td>Pure Pay-Per-Event (No seat fees)</td>' +
+      '<td class="cell-mono text-emerald"><strong>' + fmtUsd(mbMonthly) + '</strong></td>' +
+      '<td class="cell-mono">' + fmtUsd(rate1k) + '</td>' +
+      '<td class="cell-mono">' + fmtUsd0(mbMonthly * 12) + '</td>' +
+      '<td><span class="badge badge-green">Baseline</span></td>' +
+      '</tr>'
+    );
+
+    Object.keys(competitors).forEach(function (k) {
+      var c = competitors[k];
+      var mCost = c.calc(vol);
+      var eff1k = mCost / (vol / 1000);
+      var saveYr = Math.max(0, (mCost - mbMonthly) * 12);
+      rows.push(
+        '<tr>' +
+        '<td>' + c.name + '</td>' +
+        '<td>' + c.model + '</td>' +
+        '<td class="cell-mono">' + fmtUsd(mCost) + '</td>' +
+        '<td class="cell-mono">' + fmtUsd(eff1k) + '</td>' +
+        '<td class="cell-mono">' + fmtUsd0(mCost * 12) + '</td>' +
+        '<td class="cell-mono text-cyan">Save ' + fmtUsd0(saveYr) + '/yr</td>' +
+        '</tr>'
+      );
+    });
+
+    document.getElementById('comparison-tbody').innerHTML = rows.join('');
+  }
+
+  [actorSelect, volumeRange, compSelect, retainerRange].forEach(function (el) {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+</script>
+</body>
+</html>

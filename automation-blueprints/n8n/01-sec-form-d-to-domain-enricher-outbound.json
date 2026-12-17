@@ -1,0 +1,375 @@
+{
+  "id": "314d15f8-964c-5664-8450-d2bf804b995e",
+  "name": "01 - SEC Form D Funded Startups -> Domain Enricher Outbound",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "3cb09813-73af-5b7a-8971-9974b2bf7e34",
+      "name": "Daily 08:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQuery\": \"software\", \"daysBack\": 7, \"maxFilings\": 25, \"minAmountSoldUsd\": 1000000, \"includeAmendments\": false, \"expandDateRangeIfSparse\": true, \"maxConcurrency\": 4}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "d14030c1-9abd-588a-be0f-6fca1e7f4d90",
+      "name": "Pull SEC Form D Startups",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "9a27c46b-681f-5bd0-a787-aacaa9da8c22",
+              "leftValue": "={{ Number($json.totalAmountSold || $json.amountSoldUsd || 0) }}",
+              "rightValue": 1000000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9042bae6-d221-54f9-ae47-d807ceab85aa",
+      "name": "Filter >= $1M Raised",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst domains = items.map(i => {\n  const raw = (i.json.website || i.json.entityName || '').toLowerCase();\n  if (raw.includes('.')) return raw.replace(/^https?:\\/\\//, '').split('/')[0];\n  const slug = raw.replace(/[^a-z0-9]/g, '');\n  return slug ? `${slug}.com` : null;\n}).filter(Boolean);\nreturn [{ json: { domains: [...new Set(domains)].slice(0, 20), filings: items.map(i => i.json) } }];"
+      },
+      "id": "ce482e7c-d043-5034-8263-983c43b7e082",
+      "name": "Extract Candidate Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, crawlContactPages: true, maxConcurrency: 6 }) }}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "af535ac8-6e66-58c9-8816-b42626d98114",
+      "name": "Enrich Domains & Tech Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7cd853a0-e724-587f-8a63-f9402ad359f7",
+              "name": "domain",
+              "value": "={{ $json.domain }}",
+              "type": "string"
+            },
+            {
+              "id": "eb949650-dfa8-5db1-8590-a32e0d0dd4a4",
+              "name": "emails",
+              "value": "={{ ($json.emails || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "d76dc013-a77c-55e1-b288-be5df30f90d2",
+              "name": "phones",
+              "value": "={{ ($json.phones || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "249192ed-fc6b-5f25-bf1e-3ff451aed0b2",
+              "name": "techStack",
+              "value": "={{ ($json.technologies || $json.techStack || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "0a5882e8-4aa8-586c-97ed-28d3a9459e4a",
+              "name": "linkedin",
+              "value": "={{ $json.socials?.linkedin || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3462d18-6a70-5672-912d-ece6fa96d393",
+              "name": "source",
+              "value": "SEC Form D + Domain Enricher",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4097593a-665d-5751-83a4-c36b828e1663",
+      "name": "Format Outbound Lead Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1400,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_FormD_Outbound",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "cbfeb1c3-528c-5811-a890-4f711541701e",
+      "name": "Log Funded Leads to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1640,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#outbound-wins",
+          "mode": "name"
+        },
+        "text": "={{ `New SEC Form D Funded Lead Enriched: ${$json.domain} | Emails: ${$json.emails || 'n/a'} | Stack: ${$json.techStack || 'n/a'}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "686f719e-cf0d-5064-a68d-d976b842d102",
+      "name": "Alert #outbound-wins",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1640,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Pull SEC Form D Startups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull SEC Form D Startups": {
+      "main": [
+        [
+          {
+            "node": "Filter >= $1M Raised",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter >= $1M Raised": {
+      "main": [
+        [
+          {
+            "node": "Extract Candidate Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Candidate Domains": {
+      "main": [
+        [
+          {
+            "node": "Enrich Domains & Tech Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Domains & Tech Stack": {
+      "main": [
+        [
+          {
+            "node": "Format Outbound Lead Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Outbound Lead Payload": {
+      "main": [
+        [
+          {
+            "node": "Log Funded Leads to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #outbound-wins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "f50e52c7-8a98-5835-b185-e20eace04273",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily pipeline pulling newly funded SEC Form D startups, enriching their corporate emails & SaaS stack, and routing to Google Sheets + Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "706f03de-3b03-5c4c-ad0e-301022fbaa35",
+      "name": "RevOps"
+    },
+    {
+      "id": "e6b619d1-1c05-5442-8dfd-44e5ce3d45c0",
+      "name": "SEC-Form-D"
+    },
+    {
+      "id": "685f0ddc-6220-5841-8795-a78b6167c9e5",
+      "name": "Outbound"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

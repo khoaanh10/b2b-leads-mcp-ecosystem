@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Sponsorship Arbitrage: Mapping Brands Sponsoring YouTube &amp; Substack Creators — Murmuring Booth</title>
+  <meta name="description" content="Extract outbound sponsor URLs, affiliate links, and creator emails across YouTube and Substack at $1.20–$2.00 per 1,000 records using Apify Pay-Per-Event Actors, Python, Clay, and n8n.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/14-youtube-substack-sponsor-intelligence.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Creator Sponsorship Arbitrage: Mapping Brands Sponsoring YouTube &amp; Substack Creators">
+  <meta property="og:description" content="Reverse-engineer B2B and DTC creator ad spend by mapping outbound sponsor links on YouTube and monetized newsletters on Substack — with copy-pasteable cURL, Python, and n8n/Clay pipelines.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/14-youtube-substack-sponsor-intelligence.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Creator Sponsorship Arbitrage: Mapping Brands Sponsoring YouTube &amp; Substack Creators">
+  <meta name="twitter:description" content="Map active YouTube &amp; Substack sponsors and creator contacts at $1.20/1,000 videos using Apify Pay-Per-Event APIs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Creator Sponsorship Arbitrage: Mapping Brands Sponsoring YouTube & Substack Creators",
+        "description": "Technical sponsorship intelligence playbook for creator agencies, B2B growth marketers, and newsletter operators to extract YouTube outbound sponsor links and Substack creator leads via Apify API, Python, Clay, and n8n.",
+        "author": {
+          "@type": "Organization",
+          "name": "Murmuring Booth",
+          "url": "https://apify.com/murmuring_booth"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Murmuring Booth",
+          "url": "https://murmuring-booth.github.io/b2b-data-portal/"
+        },
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "articleSection": "Sponsor Intelligence",
+        "mainEntityOfPage": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/14-youtube-substack-sponsor-intelligence.html",
+        "keywords": [
+          "Creator sponsorship intelligence",
+          "YouTube sponsor scraper",
+          "Substack creator leads",
+          "influencer ad spend tracking",
+          "affiliate link extraction",
+          "Clay HTTP API",
+          "n8n sponsorship workflow"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does outboundSponsorLinks detection work in murmuring_booth/youtube-video-intel-api?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Actor parses every YouTube video description and extracts non-YouTube outbound URLs, affiliate tracking links (such as ?via=, ?ref=, utm_source=, or bit.ly shortlinks), and public business inquiry email addresses into dedicated outboundSponsorLinks and descriptionEmails arrays without requiring a headless browser or YouTube Data API quota."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is tracking creator sponsorships superior to scraping Meta Ad Library or Apollo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Brands that pay YouTube creators and Substack newsletters for integrations have already allocated dedicated creator-marketing budget and proven conversion tracking. Unlike Meta Ad Library, YouTube descriptions and Substack archives expose exact partner domains, referral codes, and niche audience alignment across B2B SaaS, DevTools, fintech, and AI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can a B2B media company or agency use both YouTube and Substack data together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use murmuring_booth/youtube-video-intel-api to harvest every brand sponsoring high-intent niche videos (e.g., cold email, AI agents, cybersecurity), then use murmuring_booth/substack-creator-leads to find monetized newsletters in the same vertical. Agencies pitch those proven YouTube sponsors on newsletter placements, while SaaS growth teams recruit mid-tier creators who already convert for competitors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does youtube-video-intel-api consume my Google Cloud YouTube Data API v3 quota?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The Actor operates independently of the YouTube Data API v3, so you never hit the 10,000-unit daily Google Cloud ceiling (which normally limits you to roughly 100 search queries per day). You pay strictly $0.0012 per enriched video record ($1.20 per 1,000 videos) on Apify Pay-Per-Event."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I resolve shortened sponsor URLs like bit.ly or geni.us to the underlying brand domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your Python post-processing script or Clay HTTP column, send a lightweight HTTP HEAD request with follow_redirects=True to each URL in outboundSponsorLinks, extract the final netloc domain, and group by root domain to rank the top spending brands across your target keyword set."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero / Playbook Header -->
+  <section class="hero" style="padding: 3.5rem 0 2.25rem;">
+    <div class="container-narrow">
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1rem;">
+        <span class="badge badge-accent">Playbook #14</span>
+        <span class="badge badge-cyan">Sponsor Intelligence</span>
+        <span class="badge badge-green">$1.20 / 1,000 Videos</span>
+      </div>
+      <h1 style="font-size: clamp(1.9rem, 3.8vw, 2.85rem); margin-bottom: 1rem;">
+        Creator Sponsorship Arbitrage: Mapping Brands Sponsoring YouTube &amp; Substack Creators
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem; max-width: 72ch;">
+        How sponsorship agencies, newsletter publishers, and B2B growth teams replace $6,000/yr influencer databases with live YouTube description link extraction and Substack creator discovery — pinpointing active brand budgets and underpriced creators in minutes.
+      </p>
+      <div class="hero-actions" style="margin-bottom: 1.5rem;">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/youtube-video-intel-api" target="_blank" rel="noopener">Run YouTube Intel Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/youtube-video-intel-api.html">Inspect Actor Schema &amp; Live Data</a>
+        <a class="btn btn-ghost" href="../tools/substack-creator-leads.html">Pair with Substack Leads</a>
+      </div>
+      <div class="kpi-grid" style="display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:0.85rem;">
+        <div class="stat-card">
+          <div class="stat-value text-emerald">$1.20</div>
+          <div class="stat-label">Per 1,000 YouTube videos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-cyan">$2.00</div>
+          <div class="stat-label">Per 1,000 Substack creators</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">No Quota</div>
+          <div class="stat-label">Zero YT Data API limits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2-Sided</div>
+          <div class="stat-label">Brand + Creator graph</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Technical Article -->
+  <section class="section-sm">
+    <div class="container-narrow prose">
+
+      <h2>1. Executive Problem Statement: The Blind Spot in Creator &amp; Sponsor Databases</h2>
+      <p>
+        Creator sponsorships have become the highest-ROI acquisition channel for B2B SaaS, DevTools, AI apps, and fintech brands — yet the tooling to buy or sell sponsorships is remarkably broken. Whether you are a <strong>newsletter operator selling ad slots</strong>, a <strong>creator talent agency</strong>, or a <strong>head of growth hunting for undervalued mid-tier creators</strong>, legacy platforms fail in three expensive ways:
+      </p>
+      <ul>
+        <li><strong>$400–$1,200/mo SaaS Paywalls for Stale Directories:</strong> Influencer suites like Modash, Grin, SparkToro, and ThoughtLeaders charge $5,000–$15,000/yr while indexing only the top 1% of mega-channels — the exact creators whose CPMs are already bid up to $60–$120.</li>
+        <li><strong>Zero Visibility into Emerging B2B Sponsors:</strong> Apollo and Crunchbase can tell you a startup raised a Series A, but they cannot tell you which companies are <em>actively cutting $2,500–$15,000 checks to creators this month</em>. That signal lives in one place: <code>?via=</code>, <code>?ref=</code>, and <code>utm_source=</code> links buried inside YouTube video descriptions.</li>
+        <li><strong>YouTube Data API v3 Quota Walls:</strong> Google's official API gives you 10,000 units/day and charges 100 units per search call — capping you at 100 searches/day before rate limits block your pipeline.</li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Arbitrage Play:</strong> By combining <a href="../tools/youtube-video-intel-api.html"><code>murmuring_booth/youtube-video-intel-api</code></a> ($1.20 per 1,000 enriched videos) with <a href="../tools/substack-creator-leads.html"><code>murmuring_booth/substack-creator-leads</code></a> ($2.00 per 1,000 newsletters), you build a two-sided sponsorship graph: (1) every brand actively buying creator integrations in your vertical, and (2) every high-signal Substack &amp; YouTube creator with public emails and verified audience velocity.
+      </div>
+
+      <h2>2. End-to-End Architecture: Two-Sided Sponsorship Graph</h2>
+      <p>
+        This pipeline runs on a weekly schedule, extracts outbound sponsor links and creator emails from YouTube search queries, resolves redirects to root brand domains, and cross-references monetized Substack newsletters in the exact same category.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  1. NICHE SEEDING (Weekly n8n Cron / Python Growth Script)                  │
+│     Queries: ["b2b cold email clay", "mcp server tutorial", "ai agent saas"]│
+│     Substack Categories: Technology (4), Business (62), Finance (153)       │
+└───────────────────┬─────────────────────────────────────┬───────────────────┘
+                    │                                     │
+                    ▼                                     ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────────┐
+│  PRIMARY ACTOR ($1.20 / 1k videos)    │ │  SECONDARY ACTOR ($2.00 / 1k)     │
+│  murmuring_booth/                     │ │  murmuring_booth/                 │
+│  youtube-video-intel-api              │ │  substack-creator-leads           │
+│  • outboundSponsorLinks[]             │ │  • publicEmails[] &amp; socialLinks   │
+│  • descriptionEmails[]                │ │  • paidEnabled &amp; customDomain     │
+│  • viewCount, duration, publishDate   │ │  • recentPosts[] &amp; reactionsCount │
+└───────────────────┬───────────────────┘ └─────────────────┬─────────────────┘
+                    │                                       │
+                    ▼                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  2. SPONSOR DOMAIN RESOLVER &amp; ARBITRAGE SCORING (Python / Clay.com)         │
+│     • Follow 301/302 redirects on bit.ly / geni.us / partner links          │
+│     • Tag affiliate params (?via=, ?ref=, utm_campaign=, /partner)          │
+│     • Group by root domain -&gt; Rank Top Active Sponsors by Video Count       │
+│     • Score creators: Views / Subscriber ratio + Substack post reactions    │
+└───────────────────┬─────────────────────────────────────┬───────────────────┘
+                    │                                     │
+                    ▼                                     ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────────┐
+│  3A. FOR PUBLISHERS &amp; AGENCIES        │ │  3B. FOR B2B GROWTH TEAMS         │
+│  • Enrich top sponsor domains via     │ │  • Reach out to mid-tier YouTube  │
+│    domain-contact-tech-leads          │ │    &amp; Substack creators already    │
+│  • Pitch Head of Growth with proof:   │ │    converting for adjacent tools  │
+│    "Saw your 6 YT integrations..."    │ │    at 3x–5x lower CPM             │
+└───────────────────────────────────────┘ └───────────────────────────────────┘</code></pre>
+
+      <h2>3. Step-by-Step Implementation (cURL, Python &amp; Clay / n8n)</h2>
+      <p>
+        Use the synchronous Apify endpoint below to extract YouTube video intelligence, sponsor URLs, and description emails in one HTTP call, then resolve sponsor domains and pair them with Substack newsletter leads.
+      </p>
+
+      <div class="tabs-container" data-tabs>
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="curl">1. Apify REST cURL</button>
+            <button class="tab-btn" type="button" data-tab="python">2. Python (httpx)</button>
+            <button class="tab-btn" type="button" data-tab="clay">3. n8n / Clay HTTP JSON</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy-active>Copy Active Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-toolbar">
+            <span>Extract YouTube videos, outbound sponsor links &amp; emails synchronously</span>
+            <span class="mono">POST /run-sync-get-dataset-items</span>
+          </div>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/murmuring_booth~youtube-video-intel-api/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchQueries": [
+      "b2b cold email clay",
+      "mcp server tutorial",
+      "n8n ai agent automation"
+    ],
+    "maxVideosPerQuery": 25,
+    "language": "en",
+    "maxConcurrency": 5
+  }'</code></pre>
+        </div>
+
+        <div class="tab-panel" data-panel="python">
+          <div class="code-toolbar">
+            <span>Python 3.10+ sponsor domain aggregator + Substack creator pairing</span>
+            <span class="mono">sponsor_arbitrage.py</span>
+          </div>
+<pre><code>import os
+from collections import Counter
+from urllib.parse import urlparse
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+IGNORE_DOMAINS = {
+    "github.com", "linkedin.com", "twitter.com", "x.com",
+    "discord.gg", "facebook.com", "instagram.com", "youtube.com",
+}
+
+def run_actor(slug: str, payload: dict) -&gt; list[dict]:
+    url = f"{BASE_URL}/{slug}/run-sync-get-dataset-items"
+    with httpx.Client(timeout=180.0) as client:
+        r = client.post(url, params={"token": APIFY_TOKEN}, json=payload)
+        r.raise_for_status()
+        return r.json()
+
+# 1. Extract YouTube videos &amp; outbound sponsor links ($1.20 / 1,000 videos)
+videos = run_actor(
+    "murmuring_booth~youtube-video-intel-api",
+    {
+        "searchQueries": ["b2b cold email clay", "mcp server tutorial"],
+        "maxVideosPerQuery": 20,
+        "language": "en",
+    },
+)
+
+# 2. Identify active sponsoring brands &amp; affiliate tracking links
+sponsor_counts = Counter()
+sponsor_evidence = {}
+
+for v in videos:
+    for link in v.get("outboundSponsorLinks") or []:
+        parsed = urlparse(link)
+        domain = parsed.netloc.lower().removeprefix("www.")
+        if not domain or domain in IGNORE_DOMAINS:
+            continue
+        is_affiliate = any(k in link.lower() for k in ("via=", "ref=", "utm_", "aff=", "promo"))
+        sponsor_counts[domain] += 1
+        sponsor_evidence.setdefault(domain, []).append({
+            "channel": v.get("channelName"),
+            "videoUrl": v.get("videoUrl"),
+            "views": v.get("viewCount"),
+            "affiliateDetected": is_affiliate,
+            "rawUrl": link,
+        })
+
+# 3. Pull monetized Substack newsletters in Technology ($2.00 / 1,000 newsletters)
+substacks = run_actor(
+    "murmuring_booth~substack-creator-leads",
+    {
+        "categoryIds": [4],
+        "maxPublications": 30,
+        "includeRecentPosts": True,
+        "recentPostsLimit": 2,
+        "enrichCreatorProfiles": True,
+    },
+)
+
+print("Top sponsoring domains detected on YouTube:")
+for domain, count in sponsor_counts.most_common(10):
+    print(f"  {domain:28s} | {count} videos")
+
+reachable_substacks = [s for s in substacks if s.get("publicEmails")]
+print(f"\nReachable Substack creators with public email: {len(reachable_substacks)}")</code></pre>
+        </div>
+
+        <div class="tab-panel" data-panel="clay">
+          <div class="code-toolbar">
+            <span>n8n HTTP Request Node / Clay HTTP API Payload for YouTube Sponsor Intel</span>
+            <span class="mono">n8n-youtube-sponsors.json</span>
+          </div>
+<pre><code>{
+  "name": "Extract YouTube Sponsor Links (Apify)",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~youtube-video-intel-api/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+      "parameters": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"searchQueries\": {{ JSON.stringify($json.queries) }},\n  \"maxVideosPerQuery\": 20,\n  \"language\": \"en\",\n  \"maxConcurrency\": 5\n}",
+    "options": {
+      "timeout": 180000
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Clay.com Sponsor Arbitrage Workflow</h3>
+      <ol>
+        <li>Create a Clay table seeded with 15–30 buyer-intent YouTube keywords (e.g., <code>b2b cold email clay</code>, <code>ai voice agent tutorial</code>, <code>supabase auth nextjs</code>).</li>
+        <li>Call <code>murmuring_booth~youtube-video-intel-api</code> via Clay's <strong>HTTP API</strong> column and write each video row to a child table.</li>
+        <li>Extract unique domains from <code>outboundSponsorLinks</code> (filtering out social profiles) and enrich each brand domain with <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a> to pull marketing emails and tech stack.</li>
+        <li>In parallel, run <a href="../tools/substack-creator-leads.html"><code>murmuring_booth/substack-creator-leads</code></a> for matching categories to build your newsletter partner list complete with <code>publicEmails</code>, <code>paidEnabled</code>, and <code>recentPosts</code> engagement metrics.</li>
+      </ol>
+
+      <h2>4. Real Output Schema &amp; Verified Sample Records</h2>
+      <p>
+        Below is a real, verified record from <a href="../tools/youtube-video-intel-api.html"><code>murmuring_booth/youtube-video-intel-api</code></a> capturing an active affiliate/sponsor link (<code>https://clay.com?via=422d85</code> and <code>https://closelixinboxes.com/</code>) right out of the video description, followed by a real verified record from <a href="../tools/substack-creator-leads.html"><code>murmuring_booth/substack-creator-leads</code></a>:
+      </p>
+
+      <div class="code-toolbar">
+        <span>Verified live YouTube sponsor intel record (<code>youtube-video-intel-api</code>)</span>
+        <span class="mono">verified_sample_output.json</span>
+      </div>
+<pre><code>{
+  "videoId": "WOXK4oSD-5Q",
+  "title": "The Complete Cold Email System to Sign B2B Clients",
+  "channelName": "Atishay Jain - Hyperke Growth Partners",
+  "channelId": "UCGJzyjB6A2Iz_XfV65p_iEA",
+  "channelUrl": "https://www.youtube.com/channel/UCGJzyjB6A2Iz_XfV65p_iEA",
+  "viewCount": 601,
+  "durationSeconds": 1697,
+  "publishDate": "2025-12-27T07:37:35-08:00",
+  "keywords": [
+    "cold email", "outbound sales", "b2b lead generation",
+    "smartlead", "clay", "apify", "leadmagic", "crm automation"
+  ],
+  "category": "Howto &amp; Style",
+  "isLiveContent": false,
+  "captionLanguages": ["en"],
+  "outboundSponsorLinks": [
+    "https://clay.com?via=422d85",
+    "https://closelixinboxes.com/",
+    "https://gethyperke.com/lm?lm=niche-research-prompt"
+  ],
+  "descriptionEmails": [],
+  "descriptionSnippet": "Get 3,000 Clay credits if you signup through this link: https://clay.com?via=422d85 ... Get Google and Outlook inboxes for your outreach: https://closelixinboxes.com/",
+  "videoUrl": "https://www.youtube.com/watch?v=WOXK4oSD-5Q",
+  "scrapedAt": "2026-12-17T11:24:46.580766+00:00"
+}</code></pre>
+
+      <div class="code-toolbar mt-2">
+        <span>Verified live Substack creator record (<code>substack-creator-leads</code>)</span>
+        <span class="mono">verified_sample_output.json</span>
+      </div>
+<pre><code>{
+  "publicationId": 817132,
+  "name": "ByteByteGo Newsletter",
+  "subdomain": "bytebytego",
+  "customDomain": "blog.bytebytego.com",
+  "publicationUrl": "https://blog.bytebytego.com",
+  "authorName": "Alex Xu",
+  "authorHandle": "bytebytego",
+  "category": "Technology",
+  "paidEnabled": true,
+  "description": "Explain complex systems with simple terms, from the authors of the best-selling system design book series. Join over 1,000,000 friendly readers.",
+  "socialLinks": {
+    "twitter": "https://x.com/alexxubyte",
+    "youtube": "https://www.youtube.com/@ByteByteGo",
+    "linkedin": "https://www.linkedin.com/in/alexxubyte/",
+    "website": "https://bytebytego.com/"
+  },
+  "publicEmails": ["hi@bytebytego.com"],
+  "recentPosts": [
+    {
+      "title": "How Uber Evaluates A Million Agentic Skill Calls Every Month",
+      "url": "https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic",
+      "postDate": "2026-12-16T16:30:39.161Z",
+      "reactionsCount": 194,
+      "commentCount": 6
+    }
+  ]
+}</code></pre>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown vs. Legacy Influencer Platforms</h2>
+      <p>
+        Most influencer intelligence suites lock you into $6,000–$18,000 annual contracts regardless of how many campaigns you actually run. With Apify Pay-Per-Event, you pay strictly per extracted record and keep raw JSON in your own warehouse or Clay tables.
+      </p>
+
+      <div class="table-wrap" style="margin: 1.25rem 0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform / Tool</th>
+              <th>Pricing Model</th>
+              <th>Cost per 1,000 Records</th>
+              <th>Sponsor Link &amp; Cross-Channel Coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Murmuring Booth — YouTube Video Intel API</strong></td>
+              <td>Apify Pay-Per-Event ($0.0012/video)</td>
+              <td class="cell-mono text-emerald"><strong>$1.20</strong></td>
+              <td>Full outboundSponsorLinks, descriptionEmails, views &amp; captions — no API quota</td>
+            </tr>
+            <tr>
+              <td><strong>Murmuring Booth — Substack Creator Leads</strong></td>
+              <td>Apify Pay-Per-Event ($0.002/newsletter)</td>
+              <td class="cell-mono text-emerald"><strong>$2.00</strong></td>
+              <td>Public emails, paidEnabled flag, custom domains, X/LinkedIn/YT &amp; post reactions</td>
+            </tr>
+            <tr>
+              <td><strong>ThoughtLeaders / SponsorPulse</strong></td>
+              <td>$500–$1,500/mo SaaS contract</td>
+              <td class="cell-mono text-amber">$120.00 – $350.00</td>
+              <td>Pre-indexed big channels only; misses long-tail B2B &amp; AI creators</td>
+            </tr>
+            <tr>
+              <td><strong>Modash / Grin / Upfluence</strong></td>
+              <td>$299–$1,000+/mo annual</td>
+              <td class="cell-mono text-amber">$60.00 – $200.00</td>
+              <td>No Substack archive data; no raw outbound affiliate URL extraction</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Campaign economics:</strong> Mapping 5,000 niche YouTube videos ($6.00) and 1,000 monetized Substack newsletters ($2.00) costs <strong>$8.00 total</strong> — less than a single lunch — while surfacing hundreds of verified brands with active creator spend and direct creator emails. Compare your agency margin in our <a href="../roi-calculator.html">B2B ROI Calculator</a>.
+      </p>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does outboundSponsorLinks detection work in murmuring_booth/youtube-video-intel-api?</summary>
+          <p>The Actor parses every YouTube video description and extracts non-YouTube outbound URLs, affiliate tracking links (such as <code>?via=</code>, <code>?ref=</code>, <code>utm_source=</code>, or bit.ly shortlinks), and public business inquiry email addresses into dedicated <code>outboundSponsorLinks</code> and <code>descriptionEmails</code> arrays without requiring a headless browser or YouTube Data API quota.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is tracking creator sponsorships superior to scraping Meta Ad Library or Apollo?</summary>
+          <p>Brands that pay YouTube creators and Substack newsletters for integrations have already allocated dedicated creator-marketing budget and proven conversion tracking. Unlike Meta Ad Library, YouTube descriptions and Substack archives expose exact partner domains, referral codes, and niche audience alignment across B2B SaaS, DevTools, fintech, and AI.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can a B2B media company or agency use both YouTube and Substack data together?</summary>
+          <p>Use <code>murmuring_booth/youtube-video-intel-api</code> to harvest every brand sponsoring high-intent niche videos (e.g., cold email, AI agents, cybersecurity), then use <code>murmuring_booth/substack-creator-leads</code> to find monetized newsletters in the same vertical. Agencies pitch those proven YouTube sponsors on newsletter placements, while SaaS growth teams recruit mid-tier creators who already convert for competitors.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does youtube-video-intel-api consume my Google Cloud YouTube Data API v3 quota?</summary>
+          <p>No. The Actor operates independently of the YouTube Data API v3, so you never hit the 10,000-unit daily Google Cloud ceiling (which normally limits you to roughly 100 search queries per day). You pay strictly $0.0012 per enriched video record ($1.20 per 1,000 videos) on Apify Pay-Per-Event.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I resolve shortened sponsor URLs like bit.ly or geni.us to the underlying brand domain?</summary>
+          <p>In your Python post-processing script or Clay HTTP column, send a lightweight HTTP <code>HEAD</code> request with <code>follow_redirects=True</code> to each URL in <code>outboundSponsorLinks</code>, extract the final <code>netloc</code> domain, and group by root domain to rank the top spending brands across your target keyword set.</p>
+        </details>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="cta-banner mt-3">
+        <div>
+          <span class="badge badge-accent mb-1">Production-Ready Apify Actors</span>
+          <h3>Map Active Creator Sponsors in Under 5 Minutes</h3>
+          <p>Run <code>murmuring_booth/youtube-video-intel-api</code> at $1.20/1,000 videos and pair with <code>substack-creator-leads</code> at $2.00/1,000 newsletters.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/youtube-video-intel-api" target="_blank" rel="noopener">Run YouTube Actor &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/youtube-video-intel-api.html">View Tool Docs</a>
+          <a class="btn btn-ghost" href="https://apify.com/murmuring_booth/substack-creator-leads" target="_blank" rel="noopener">Substack Actor &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand mb-1" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted" style="font-size:0.88rem; max-width:300px; margin-top:0.65rem;">
+          25 zero-browser, Pay-Per-Event B2B lead generation and market intelligence APIs on Apify Store.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/youtube-video-intel-api.html">YouTube Video &amp; Sponsor Intel</a></li>
+          <li><a href="../tools/substack-creator-leads.html">Substack Creator Leads</a></li>
+          <li><a href="../tools/devtools-maintainer-leads.html">DevTools &amp; OSS Maintainers</a></li>
+          <li><a href="../tools/openfda-recalls-intel.html">OpenFDA Recalls Intelligence</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = Array.from(container.querySelectorAll('[data-tab]'));
+    var panels = Array.from(container.querySelectorAll('[data-panel]'));
+    var copyBtn = container.querySelector('[data-copy-active]');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var activePanel = container.querySelector('.tab-panel.active pre code');
+        if (!activePanel) return;
+        navigator.clipboard.writeText(activePanel.textContent).then(function () {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

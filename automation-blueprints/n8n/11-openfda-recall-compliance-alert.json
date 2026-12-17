@@ -1,0 +1,287 @@
+{
+  "id": "61532027-4586-5996-aea3-cd6e09a7b7de",
+  "name": "11 - OpenFDA Class I Recall Compliance Alert",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "551feb26-ca1b-5de8-ae07-e20e97e0316c",
+      "name": "Daily FDA Compliance Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"categories\": [\"drug\", \"device\", \"food\"], \"statusFilter\": \"Ongoing\", \"classificationFilter\": \"Class I\", \"searchTerm\": \"\", \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "6f1c7cef-bc3f-568a-a1b4-17b349960f6e",
+      "name": "Fetch OpenFDA Recalls",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "685c5290-d52c-59ce-ae28-1f9c0bcfb361",
+              "leftValue": "={{ String($json.classification || '').includes('Class I') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "59ca6e8a-c0f6-515e-bfbd-c39d0a9b9a96",
+      "name": "Class I High-Severity Recall",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a475e828-9982-51c2-8bb2-5aab55170836",
+              "name": "recallNumber",
+              "value": "={{ $json.recallNumber || $json.recall_number || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "53613f2c-4776-540c-b3b4-8e877207fb7d",
+              "name": "recallingFirm",
+              "value": "={{ $json.recallingFirm || $json.recalling_firm || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ca7e08fb-124e-546b-901f-f128b24c2f66",
+              "name": "classification",
+              "value": "={{ $json.classification || 'Class I' }}",
+              "type": "string"
+            },
+            {
+              "id": "eb44e035-dd46-53c5-a4e6-6dc3ba1808e0",
+              "name": "productDescription",
+              "value": "={{ $json.productDescription || $json.product_description || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "0aa4e20c-8f05-5ea3-97b3-160b3ad3d53c",
+              "name": "reasonForRecall",
+              "value": "={{ $json.reasonForRecall || $json.reason_for_recall || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3e2fedc2-9a75-5d49-8d47-e071213375ea",
+      "name": "Format Compliance Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#compliance-urgent",
+          "mode": "name"
+        },
+        "text": "={{ `URGENT OpenFDA ${$json.classification} Recall | Firm: ${$json.recallingFirm} | Reason: ${$json.reasonForRecall}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "d5437425-9025-5fca-a987-c7f9c7a03491",
+      "name": "Alert #compliance-urgent",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "OpenFDA_Recalls_Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "f369bee3-028a-5fff-a1be-f30e1fd12589",
+      "name": "Log Recall Audit Trail",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Daily FDA Compliance Check": {
+      "main": [
+        [
+          {
+            "node": "Fetch OpenFDA Recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OpenFDA Recalls": {
+      "main": [
+        [
+          {
+            "node": "Class I High-Severity Recall",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Class I High-Severity Recall": {
+      "main": [
+        [
+          {
+            "node": "Format Compliance Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Compliance Alert": {
+      "main": [
+        [
+          {
+            "node": "Alert #compliance-urgent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Recall Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "5b49c007-b0cd-5e4e-a128-b3d035be7476",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Polls OpenFDA drug, medical device, and food recalls daily and escalates Class I recalls to Slack & compliance audit Sheets.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "60d5d7d4-c0c3-5924-9953-f5d7926a940a",
+      "name": "Compliance"
+    },
+    {
+      "id": "08a77cda-0ab4-58ef-8256-a29c1c1d7a2a",
+      "name": "FDA"
+    },
+    {
+      "id": "5cdfc6f1-0444-56d1-b7e8-cce8001977b1",
+      "name": "Healthcare"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "id": "bc1b58f9-10b8-5eac-98f9-05ea91b27275",
+  "name": "06 - Multi-Source Hiring Signal Trigger (ATS + HN + Remote)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "daysInterval": null,
+              "hoursInterval": 12,
+              "triggerAtHour": null
+            }
+          ]
+        }
+      },
+      "id": "1391af29-5bdf-548c-9d37-5564dafe4dc3",
+      "name": "Every 12 Hours Hiring Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"targets\": [\"greenhouse:stripe\", \"lever:palantir\", \"ashby:linear\"], \"keywordFilter\": \"engineer\", \"remoteOnly\": false, \"maxJobsPerBoard\": 15}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "19a96ff1-cac5-5033-ba6e-b9baad4b17f5",
+      "name": "Scrape ATS Career Boards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~hn-hiring-launch-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"mode\": \"who_is_hiring\", \"keywordFilter\": \"ai\", \"remoteOnly\": false, \"maxItems\": 20, \"storyId\": \"\"}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "0ede79d5-a46c-543f-b718-1db76eded090",
+      "name": "Scrape HN Who-Is-Hiring",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~remote-jobs-mega-feed/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"sources\": [\"remotive\", \"arbeitnow\", \"jobicy\", \"himalayas\"], \"keywordFilter\": \"revops\", \"worldwideOnly\": false, \"maxJobs\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "09f6d6c9-cbbb-5e29-9484-e8cd04a203bb",
+      "name": "Scrape Remote Jobs Mega Feed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "56e662a4-8265-5c0b-b421-bdc57e167729",
+      "name": "Merge ATS + HN",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        680,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "0111d2ae-e59f-5923-adff-e1f9c9dd1f5d",
+      "name": "Merge All Hiring Signals",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        900,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4f6231a1-0d07-5d56-9958-c53c3e1ac2fc",
+              "name": "company",
+              "value": "={{ $json.company || $json.companyName || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "58acccd0-1a4c-5fd6-a711-42a52f085f29",
+              "name": "roleTitle",
+              "value": "={{ $json.title || $json.jobTitle || 'Hiring Thread' }}",
+              "type": "string"
+            },
+            {
+              "id": "c1dc5ea9-06d7-5e7b-a0ff-87c0b40ccabc",
+              "name": "location",
+              "value": "={{ $json.location || ($json.isRemote ? 'Remote' : 'Unspecified') }}",
+              "type": "string"
+            },
+            {
+              "id": "fc22441c-1b45-5d02-8221-c22b5399d2d7",
+              "name": "applyUrl",
+              "value": "={{ $json.url || $json.applyUrl || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "364c6ecb-3a49-5fe1-84e8-e4e172234259",
+              "name": "contactEmail",
+              "value": "={{ ($json.emails || [])[0] || $json.email || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c44ef38b-fa3d-5bff-b58f-9ba7581ea17e",
+      "name": "Standardize Hiring Signal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Hiring_Signals_Feed",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "5e2bc2ba-54e5-5b6e-9a11-db316582dac0",
+      "name": "Append Hiring Signals Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1380,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#hiring-triggers",
+          "mode": "name"
+        },
+        "text": "={{ `Hiring Signal: ${$json.company} is hiring ${$json.roleTitle} (${$json.location}) -> ${$json.applyUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "ec11329a-0c1e-5182-b494-359398725503",
+      "name": "Post to #hiring-triggers",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1380,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Every 12 Hours Hiring Scan": {
+      "main": [
+        [
+          {
+            "node": "Scrape ATS Career Boards",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Scrape HN Who-Is-Hiring",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Scrape Remote Jobs Mega Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape ATS Career Boards": {
+      "main": [
+        [
+          {
+            "node": "Merge ATS + HN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape HN Who-Is-Hiring": {
+      "main": [
+        [
+          {
+            "node": "Merge ATS + HN",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge ATS + HN": {
+      "main": [
+        [
+          {
+            "node": "Merge All Hiring Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Remote Jobs Mega Feed": {
+      "main": [
+        [
+          {
+            "node": "Merge All Hiring Signals",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge All Hiring Signals": {
+      "main": [
+        [
+          {
+            "node": "Standardize Hiring Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize Hiring Signal": {
+      "main": [
+        [
+          {
+            "node": "Append Hiring Signals Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post to #hiring-triggers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "55d6ffe9-8c8a-542c-815d-b74aa1ca335d",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Combines Greenhouse/Lever/Ashby ATS boards, Hacker News Who-Is-Hiring, and Remote Jobs Mega Feed into one unified buying-intent stream.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "1351c42e-5867-5836-95d5-67c457d2bcfd",
+      "name": "Hiring-Signals"
+    },
+    {
+      "id": "f25457a4-f8ce-524d-9bd5-dd6b308b0e59",
+      "name": "ATS"
+    },
+    {
+      "id": "7197518c-535b-5459-a124-77c9cd0cf8d3",
+      "name": "HN"
+    },
+    {
+      "id": "706f03de-3b03-5c4c-ad0e-301022fbaa35",
+      "name": "RevOps"
+    }
+  ]
+}

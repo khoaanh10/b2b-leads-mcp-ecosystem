@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form D Funded Startups &amp; Executive Leads Scraper — $2.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering. Transparent $2.50/1,000 Pay-Per-Event pricing, 15 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-form-d-startup-leads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form D Funded Startups &amp; Executive Leads Scraper — $2.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering. Transparent $2.50/1,000 Pay-Per-Event pricing, 15 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-form-d-startup-leads.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form D Funded Startups &amp; Executive Leads Scraper — $2.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering. Transparent $2.50/1,000 Pay-Per-Event pricing, 15 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form D Funded Startups & Executive Leads Scraper",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering sizes, industry group, revenue range, HQ address, direct phone, and executive/founder contacts for Clay, n8n, and Make.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-form-d-startup-leads.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.50",
+    "priceCurrency": "USD",
+    "description": "$2.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-form-d-startup-leads"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form D Funded Startups & Executive Leads Scraper cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.50 per 1,000 results ($0.0025 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form D Funded Startups & Executive Leads Scraper directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-form-d-startup-leads straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-form-d-startup-leads</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Startup &amp; Funding</span>
+        <span class="badge badge-green">$2.50 / 1,000 results ($0.0025 / item)</span>
+        <span class="badge badge-cyan">15 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form D Funded Startups &amp; Executive Leads Scraper</h1>
+      <p class="hero-subtitle">Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering sizes, industry group, revenue range, HQ address, direct phone, and executive/founder contacts for Clay, n8n, and Make.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (15)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">15</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-form-d-startup-leads</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Exact Capital Raised &amp; Offering Size — totalOfferingAmount, totalAmountSold, totalRemaining, and minimumInvestmentAccepted.</li><li>Verified Executive Officers &amp; Founders — executiveOfficers array with firstName, lastName, title (resolved from officer clarifications, signature titles, and relationship tags), city, and state.</li><li>Firmographic &amp; HQ Intelligence — companyName, entityType, jurisdictionOfInc, industryGroupType, revenueRange, full streetAddress, city, stateOrCountry, zipCode, and issuerPhoneNumber.</li><li>Audit-Grade SEC Provenance — cik, accessionNumber, filingDate, formType (D or D/A), filingXmlUrl, and human-readable secFilingUrl.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-form-d-startup-leads</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (15 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 15)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (15 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>cik</th><th>accessionNumber</th><th>filingDate</th><th>formType</th><th>companyName</th><th>entityType</th><th>jurisdictionOfInc</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="0002165715">0002165715</td><td class="cell-truncate" title="0002165715-26-000001">0002165715-26-000001</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Acclaim Software, Inc.">Acclaim Software, Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0002161799">0002161799</td><td class="cell-truncate" title="0002161799-26-000001">0002161799-26-000001</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Fullbor Software Inc.">Fullbor Software Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0001628802">0001628802</td><td class="cell-truncate" title="0001628802-26-000004">0001628802-26-000004</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Arena Analytics Inc.">Arena Analytics Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0002081415">0002081415</td><td class="cell-truncate" title="0002081415-26-000001">0002081415-26-000001</td><td class="cell-truncate" title="2026-12-08">2026-12-08</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Campfire Software, Inc.">Campfire Software, Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0002165860">0002165860</td><td class="cell-truncate" title="0002165860-26-000001">0002165860-26-000001</td><td class="cell-truncate" title="2026-11-18">2026-11-18</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="aVillage Group, Inc.">aVillage Group, Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0002164159">0002164159</td><td class="cell-truncate" title="0002164159-26-000001">0002164159-26-000001</td><td class="cell-truncate" title="2026-11-06">2026-11-06</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Squawker Inc">Squawker Inc</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0001390066">0001390066</td><td class="cell-truncate" title="0001390066-26-000004">0001390066-26-000004</td><td class="cell-truncate" title="2026-11-03">2026-11-03</td><td class="cell-truncate" title="D/A">D/A</td><td class="cell-truncate" title="PHASE CHANGE SOFTWARE LLC">PHASE CHANGE SOFTWARE LLC</td><td class="cell-truncate" title="Limited Liability Company">Limited Liability Company</td><td class="cell-truncate" title="COLORADO">COLORADO</td></tr>
+<tr><td class="cell-truncate" title="0002162723">0002162723</td><td class="cell-truncate" title="0002162723-26-000002">0002162723-26-000002</td><td class="cell-truncate" title="2026-10-30">2026-10-30</td><td class="cell-truncate" title="D/A">D/A</td><td class="cell-truncate" title="Green Tiger Software Inc.">Green Tiger Software Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="NEW YORK">NEW YORK</td></tr>
+<tr><td class="cell-truncate" title="0002162723">0002162723</td><td class="cell-truncate" title="0002162723-26-000001">0002162723-26-000001</td><td class="cell-truncate" title="2026-10-30">2026-10-30</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Green Tiger Software Inc.">Green Tiger Software Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="NEW YORK">NEW YORK</td></tr>
+<tr><td class="cell-truncate" title="0002007484">0002007484</td><td class="cell-truncate" title="0001470831-26-000964">0001470831-26-000964</td><td class="cell-truncate" title="2026-10-29">2026-10-29</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="TrashLab Software Inc.">TrashLab Software Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0001546296">0001546296</td><td class="cell-truncate" title="0001437749-26-033805">0001437749-26-033805</td><td class="cell-truncate" title="2026-10-28">2026-10-28</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="Professional Diversity Network, Inc.">Professional Diversity Network, Inc.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+<tr><td class="cell-truncate" title="0001852712">0001852712</td><td class="cell-truncate" title="0001852712-26-000001">0001852712-26-000001</td><td class="cell-truncate" title="2026-10-23">2026-10-23</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="WORKSHOP SOFTWARE, INC.">WORKSHOP SOFTWARE, INC.</td><td class="cell-truncate" title="Corporation">Corporation</td><td class="cell-truncate" title="DELAWARE">DELAWARE</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;cik&quot;: &quot;0002165715&quot;,
+    &quot;accessionNumber&quot;: &quot;0002165715-26-000001&quot;,
+    &quot;filingDate&quot;: &quot;2026-12-16&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;Acclaim Software, Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 7834992,
+    &quot;totalAmountSold&quot;: 7384985,
+    &quot;totalRemaining&quot;: 450007,
+    &quot;minimumInvestmentAccepted&quot;: 0,
+    &quot;streetAddress&quot;: &quot;11801 DOMAIN BLVD., 3RD FLOOR&quot;,
+    &quot;city&quot;: &quot;AUSTIN&quot;,
+    &quot;stateOrCountry&quot;: &quot;TX&quot;,
+    &quot;zipCode&quot;: &quot;78758&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;6622225246&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Jared&quot;,
+        &quot;lastName&quot;: &quot;King&quot;,
+        &quot;title&quot;: &quot;Chief Executive Officer&quot;,
+        &quot;city&quot;: &quot;Austin&quot;,
+        &quot;state&quot;: &quot;TX&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Matthew&quot;,
+        &quot;lastName&quot;: &quot;Teumer&quot;,
+        &quot;title&quot;: &quot;Executive Officer, Director&quot;,
+        &quot;city&quot;: &quot;Austin&quot;,
+        &quot;state&quot;: &quot;TX&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Nnamdi&quot;,
+        &quot;lastName&quot;: &quot;Okike&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;New York&quot;,
+        &quot;state&quot;: &quot;NY&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:43.273794+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002161799&quot;,
+    &quot;accessionNumber&quot;: &quot;0002161799-26-000001&quot;,
+    &quot;filingDate&quot;: &quot;2026-12-11&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;Fullbor Software Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;No Revenues&quot;,
+    &quot;totalOfferingAmount&quot;: 2000000,
+    &quot;totalAmountSold&quot;: 150000,
+    &quot;totalRemaining&quot;: 1850000,
+    &quot;minimumInvestmentAccepted&quot;: 20000,
+    &quot;streetAddress&quot;: &quot;382 SPRINGFIELD AVE, STE 315&quot;,
+    &quot;city&quot;: &quot;SUMMIT&quot;,
+    &quot;stateOrCountry&quot;: &quot;NJ&quot;,
+    &quot;zipCode&quot;: &quot;07901&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;908-430-9080&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Mark&quot;,
+        &quot;lastName&quot;: &quot;D&#x27;Andrea&quot;,
+        &quot;title&quot;: &quot;CEO&quot;,
+        &quot;city&quot;: &quot;Summit&quot;,
+        &quot;state&quot;: &quot;NJ&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Qingde&quot;,
+        &quot;lastName&quot;: &quot;Shi&quot;,
+        &quot;title&quot;: &quot;Executive Officer&quot;,
+        &quot;city&quot;: &quot;North Freedom&quot;,
+        &quot;state&quot;: &quot;WI&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Peter&quot;,
+        &quot;lastName&quot;: &quot;Williams&quot;,
+        &quot;title&quot;: &quot;Executive Officer&quot;,
+        &quot;city&quot;: &quot;New York&quot;,
+        &quot;state&quot;: &quot;NY&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2161799/000216179926000001/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2161799/000216179926000001/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:43.484380+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0001628802&quot;,
+    &quot;accessionNumber&quot;: &quot;0001628802-26-000004&quot;,
+    &quot;filingDate&quot;: &quot;2026-12-11&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;Arena Analytics Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 3950000,
+    &quot;totalAmountSold&quot;: 3950000,
+    &quot;totalRemaining&quot;: 0,
+    &quot;minimumInvestmentAccepted&quot;: 0,
+    &quot;streetAddress&quot;: &quot;1300 THAMES ST, SUITE 20&quot;,
+    &quot;city&quot;: &quot;BALTIMORE&quot;,
+    &quot;stateOrCountry&quot;: &quot;MD&quot;,
+    &quot;zipCode&quot;: &quot;21231&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;(800)734-3630&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Michael&quot;,
+        &quot;lastName&quot;: &quot;Rosenbaum&quot;,
+        &quot;title&quot;: &quot;Chief Executive Officer&quot;,
+        &quot;city&quot;: &quot;Baltimore&quot;,
+        &quot;state&quot;: &quot;MD&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Greg&quot;,
+        &quot;lastName&quot;: &quot;Heard&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;Baltimore&quot;,
+        &quot;state&quot;: &quot;MD&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Angela&quot;,
+        &quot;lastName&quot;: &quot;Jackson&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;Baltimore&quot;,
+        &quot;state&quot;: &quot;MD&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Charles&quot;,
+        &quot;lastName&quot;: &quot;Ledsinger, Jr.&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;Baltimore&quot;,
+        &quot;state&quot;: &quot;MD&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1628802/000162880226000004/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1628802/000162880226000004/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:43.728562+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002081415&quot;,
+    &quot;accessionNumber&quot;: &quot;0002081415-26-000001&quot;,
+    &quot;filingDate&quot;: &quot;2026-12-08&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;Campfire Software, Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 147919,
+    &quot;totalAmountSold&quot;: 147919,
+    &quot;totalRemaining&quot;: 0,
+    &quot;minimumInvestmentAccepted&quot;: 0,
+    &quot;streetAddress&quot;: &quot;300 MONTGOMERY STREET, SUITE 500&quot;,
+    &quot;city&quot;: &quot;SAN FRANCISCO&quot;,
+    &quot;stateOrCountry&quot;: &quot;CA&quot;,
+    &quot;zipCode&quot;: &quot;94104&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;415-234-0706&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;John&quot;,
+        &quot;lastName&quot;: &quot;Glasgow&quot;,
+        &quot;title&quot;: &quot;CEO&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;John&quot;,
+        &quot;lastName&quot;: &quot;Locke&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2081415/000208141526000001/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2081415/000208141526000001/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:43.970135+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002165860&quot;,
+    &quot;accessionNumber&quot;: &quot;0002165860-26-000001&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-18&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;aVillage Group, Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 100000,
+    &quot;totalAmountSold&quot;: 100000,
+    &quot;totalRemaining&quot;: 0,
+    &quot;minimumInvestmentAccepted&quot;: 0,
+    &quot;streetAddress&quot;: &quot;918 4th St SE&quot;,
+    &quot;city&quot;: &quot;Washington&quot;,
+    &quot;stateOrCountry&quot;: &quot;DC&quot;,
+    &quot;zipCode&quot;: &quot;20003&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;202-505-2049&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Creighton&quot;,
+        &quot;lastName&quot;: &quot;Cathey&quot;,
+        &quot;title&quot;: &quot;Chief Executive Officer, President, CFO, Treasurer, Secretary, director and founder.&quot;,
+        &quot;city&quot;: &quot;Washington&quot;,
+        &quot;state&quot;: &quot;DC&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Hannah&quot;,
+        &quot;lastName&quot;: &quot;Johnson&quot;,
+        &quot;title&quot;: &quot;Director. Uncompensated.&quot;,
+        &quot;city&quot;: &quot;Washington&quot;,
+        &quot;state&quot;: &quot;DC&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2165860/000216586026000001/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2165860/000216586026000001/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:44.212526+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002164159&quot;,
+    &quot;accessionNumber&quot;: &quot;0002164159-26-000001&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-06&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;Squawker Inc&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 85000,
+    &quot;totalAmountSold&quot;: 55000,
+    &quot;totalRemaining&quot;: 30000,
+    &quot;minimumInvestmentAccepted&quot;: 10000,
+    &quot;streetAddress&quot;: &quot;UNIT A9 DART MARINE PARK, STEAMER QUAY ROAD&quot;,
+    &quot;city&quot;: &quot;TOTNES&quot;,
+    &quot;stateOrCountry&quot;: &quot;UNITED KINGDOM&quot;,
+    &quot;zipCode&quot;: &quot;TQ95AL&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;00447931619077&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;NICHOLAS&quot;,
+        &quot;lastName&quot;: &quot;LAWTON&quot;,
+        &quot;title&quot;: &quot;Founder / CEO&quot;,
+        &quot;city&quot;: &quot;BLACKAWTON&quot;,
+        &quot;state&quot;: &quot;UNITED KINGDOM&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;GORDON&quot;,
+        &quot;lastName&quot;: &quot;BRIDGE&quot;,
+        &quot;title&quot;: &quot;Director, Promoter&quot;,
+        &quot;city&quot;: &quot;Long Beach Township&quot;,
+        &quot;state&quot;: &quot;NJ&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2164159/000216415926000001/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2164159/000216415926000001/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:45.164760+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0001390066&quot;,
+    &quot;accessionNumber&quot;: &quot;0001390066-26-000004&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-03&quot;,
+    &quot;formType&quot;: &quot;D/A&quot;,
+    &quot;companyName&quot;: &quot;PHASE CHANGE SOFTWARE LLC&quot;,
+    &quot;entityType&quot;: &quot;Limited Liability Company&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;COLORADO&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 10040000,
+    &quot;totalAmountSold&quot;: 5996357,
+    &quot;totalRemaining&quot;: 4043643,
+    &quot;minimumInvestmentAccepted&quot;: 0,
+    &quot;streetAddress&quot;: &quot;13949 W. COLFAX AVENUE, BUILDING 1, SUITE 205&quot;,
+    &quot;city&quot;: &quot;LAKEWOOD&quot;,
+    &quot;stateOrCountry&quot;: &quot;CO&quot;,
+    &quot;zipCode&quot;: &quot;80401&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;303-586-8900&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;GARY&quot;,
+        &quot;lastName&quot;: &quot;BRACH&quot;,
+        &quot;title&quot;: &quot;Chief Executive Officer&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;ELIZABETH&quot;,
+        &quot;lastName&quot;: &quot;RICHARDS&quot;,
+        &quot;title&quot;: &quot;Executive Officer&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;BRADFORD&quot;,
+        &quot;lastName&quot;: &quot;CLEAVENGER&quot;,
+        &quot;title&quot;: &quot;Executive Officer&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;ALAN&quot;,
+        &quot;lastName&quot;: &quot;KUCHECK&quot;,
+        &quot;title&quot;: &quot;Executive Officer&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;JEFFREY&quot;,
+        &quot;lastName&quot;: &quot;DIGGINS&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;DONALD&quot;,
+        &quot;lastName&quot;: &quot;PESKIN&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;MARK&quot;,
+        &quot;lastName&quot;: &quot;BIELER&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;HOWARD&quot;,
+        &quot;lastName&quot;: &quot;CULANG&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;LAKEWOOD&quot;,
+        &quot;state&quot;: &quot;CO&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1390066/000139006626000004/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1390066/000139006626000004/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:45.400767+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002162723&quot;,
+    &quot;accessionNumber&quot;: &quot;0002162723-26-000002&quot;,
+    &quot;filingDate&quot;: &quot;2026-10-30&quot;,
+    &quot;formType&quot;: &quot;D/A&quot;,
+    &quot;companyName&quot;: &quot;Green Tiger Software Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;NEW YORK&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Banking and Financial Services&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 2175000,
+    &quot;totalAmountSold&quot;: 2175000,
+    &quot;totalRemaining&quot;: 0,
+    &quot;minimumInvestmentAccepted&quot;: 25000,
+    &quot;streetAddress&quot;: &quot;4106 MCKINLEY FIELDS DR&quot;,
+    &quot;city&quot;: &quot;AUSTIN&quot;,
+    &quot;stateOrCountry&quot;: &quot;TX&quot;,
+    &quot;zipCode&quot;: &quot;78731&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;6302510014&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Carlos&quot;,
+        &quot;lastName&quot;: &quot;Korten&quot;,
+        &quot;title&quot;: &quot;Executive Officer, Director&quot;,
+        &quot;city&quot;: &quot;Natick&quot;,
+        &quot;state&quot;: &quot;MA&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;John&quot;,
+        &quot;lastName&quot;: &quot;Knorring&quot;,
+        &quot;title&quot;: &quot;CEO&quot;,
+        &quot;city&quot;: &quot;AUSTIN&quot;,
+        &quot;state&quot;: &quot;TX&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Catherine&quot;,
+        &quot;lastName&quot;: &quot;De Guzman&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;Quezon City&quot;,
+        &quot;state&quot;: &quot;PHILIPPINES&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2162723/000216272326000002/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2162723/000216272326000002/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:45.621558+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002162723&quot;,
+    &quot;accessionNumber&quot;: &quot;0002162723-26-000001&quot;,
+    &quot;filingDate&quot;: &quot;2026-10-30&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;Green Tiger Software Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;NEW YORK&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Banking and Financial Services&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 2175000,
+    &quot;totalAmountSold&quot;: 2175000,
+    &quot;totalRemaining&quot;: 0,
+    &quot;minimumInvestmentAccepted&quot;: 25000,
+    &quot;streetAddress&quot;: &quot;4106 MCKINLEY FIELDS DR&quot;,
+    &quot;city&quot;: &quot;AUSTIN&quot;,
+    &quot;stateOrCountry&quot;: &quot;TX&quot;,
+    &quot;zipCode&quot;: &quot;78731&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;6302510014&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Carlos&quot;,
+        &quot;lastName&quot;: &quot;Korten&quot;,
+        &quot;title&quot;: &quot;Executive Officer, Director&quot;,
+        &quot;city&quot;: &quot;Natick&quot;,
+        &quot;state&quot;: &quot;MA&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2162723/000216272326000001/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2162723/000216272326000001/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:45.871552+00:00&quot;
+  },
+  {
+    &quot;cik&quot;: &quot;0002007484&quot;,
+    &quot;accessionNumber&quot;: &quot;0001470831-26-000964&quot;,
+    &quot;filingDate&quot;: &quot;2026-10-29&quot;,
+    &quot;formType&quot;: &quot;D&quot;,
+    &quot;companyName&quot;: &quot;TrashLab Software Inc.&quot;,
+    &quot;entityType&quot;: &quot;Corporation&quot;,
+    &quot;jurisdictionOfInc&quot;: &quot;DELAWARE&quot;,
+    &quot;industryGroupType&quot;: &quot;Other Technology&quot;,
+    &quot;revenueRange&quot;: &quot;Decline to Disclose&quot;,
+    &quot;totalOfferingAmount&quot;: 10999989,
+    &quot;totalAmountSold&quot;: 10699991,
+    &quot;totalRemaining&quot;: 299998,
+    &quot;minimumInvestmentAccepted&quot;: 0,
+    &quot;streetAddress&quot;: &quot;1489 WEBSTER STREET, UNIT 1306&quot;,
+    &quot;city&quot;: &quot;SAN FRANCISCO&quot;,
+    &quot;stateOrCountry&quot;: &quot;CA&quot;,
+    &quot;zipCode&quot;: &quot;94115&quot;,
+    &quot;issuerPhoneNumber&quot;: &quot;7202622079&quot;,
+    &quot;executiveOfficers&quot;: [
+      {
+        &quot;firstName&quot;: &quot;Neil&quot;,
+        &quot;lastName&quot;: &quot;Chaudhary&quot;,
+        &quot;title&quot;: &quot;Chief Executive Officer&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Taijianda&quot;,
+        &quot;lastName&quot;: &quot;Tan&quot;,
+        &quot;title&quot;: &quot;Executive Officer, Director, Promoter&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Brandon&quot;,
+        &quot;lastName&quot;: &quot;Bryant&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Vinay&quot;,
+        &quot;lastName&quot;: &quot;Kumar&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      },
+      {
+        &quot;firstName&quot;: &quot;Ershad&quot;,
+        &quot;lastName&quot;: &quot;Jamil&quot;,
+        &quot;title&quot;: &quot;Director&quot;,
+        &quot;city&quot;: &quot;San Francisco&quot;,
+        &quot;state&quot;: &quot;CA&quot;
+      }
+    ],
+    &quot;filingXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2007484/000147083126000964/primary_doc.xml&quot;,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2007484/000147083126000964/xslFormDX01/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T09:01:46.101560+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 15 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 15 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchQuery&quot;: &quot;software&quot;, &quot;daysBack&quot;: 30, &quot;maxFilings&quot;: 15, &quot;minAmountSoldUsd&quot;: 0, &quot;includeAmendments&quot;: true, &quot;expandDateRangeIfSparse&quot;: true, &quot;maxConcurrency&quot;: 4}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;searchQuery&quot;: &quot;software&quot;,
+  &quot;daysBack&quot;: 30,
+  &quot;maxFilings&quot;: 15,
+  &quot;minAmountSoldUsd&quot;: 0,
+  &quot;includeAmendments&quot;: true,
+  &quot;expandDateRangeIfSparse&quot;: true,
+  &quot;maxConcurrency&quot;: 4
+}
+
+run = client.actor(&quot;murmuring_booth/sec-form-d-startup-leads&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;searchQuery&quot;: &quot;software&quot;,
+  &quot;daysBack&quot;: 30,
+  &quot;maxFilings&quot;: 15,
+  &quot;minAmountSoldUsd&quot;: 0,
+  &quot;includeAmendments&quot;: true,
+  &quot;expandDateRangeIfSparse&quot;: true,
+  &quot;maxConcurrency&quot;: 4
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-form-d-startup-leads&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;searchQuery&quot;: &quot;software&quot;,
+  &quot;daysBack&quot;: 30,
+  &quot;maxFilings&quot;: 15,
+  &quot;minAmountSoldUsd&quot;: 0,
+  &quot;includeAmendments&quot;: true,
+  &quot;expandDateRangeIfSparse&quot;: true,
+  &quot;maxConcurrency&quot;: 4
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-form-d-startup-leads&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;searchQuery&quot;: &quot;software&quot;,
+      &quot;daysBack&quot;: 30,
+      &quot;maxFilings&quot;: 15,
+      &quot;minAmountSoldUsd&quot;: 0,
+      &quot;includeAmendments&quot;: true,
+      &quot;expandDateRangeIfSparse&quot;: true,
+      &quot;maxConcurrency&quot;: 4
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-form-d-startup-leads&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-form-d-startup-leads</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="software">software</td><td>Keyword or phrase to filter SEC Form D filings via EDGAR EFTS (e.g. &#x27;software&#x27;, &#x27;AI&#x27;, &#x27;biotech&#x27;, &#x27;fintech&#x27;). Leave empty to pull the latest Form D filings across all industries.</td></tr>
+<tr><td class="cell-mono">daysBack</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30">30</td><td>Number of calendar days back from today to search for Form D filings.</td></tr>
+<tr><td class="cell-mono">maxFilings</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of verified Form D startup records to extract.</td></tr>
+<tr><td class="cell-mono">minAmountSoldUsd</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Only return filings with total capital already sold &gt;= this USD threshold (e.g. 250000 for $250k+ rounds, or 0 for all filings).</td></tr>
+<tr><td class="cell-mono">includeAmendments</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>Include Form D/A amendment filings alongside initial Form D notices (useful for tracking follow-on closings and updated capital raised).</td></tr>
+<tr><td class="cell-mono">expandDateRangeIfSparse</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>If a query returns fewer than maxFilings matching records within daysBack, progressively expand the date window newest-first to collect up to maxFilings matching filings.</td></tr>
+<tr><td class="cell-mono">maxConcurrency</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="4">4</td><td>Maximum concurrent SEC EDGAR XML requests (globally throttled below 5 requests/second to comply with SEC fair-access limits).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per verified SEC Form D or D/A startup filing record extracted with offering size, capital sold, HQ contact info, and executive officer leads.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form D Funded Startups &amp; Executive Leads Scraper cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.50 per 1,000 results ($0.0025 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form D Funded Startups &amp; Executive Leads Scraper directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-form-d-startup-leads straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form D Funded Startups &amp; Executive Leads Scraper</h3>
+          <p>Run on Apify Store for $2.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="yc-startup-founder-leads.html">Y Combinator Startups, Founders &amp; Hiring Signals Scraper</a></h3>
+    <p>Extract Y Combinator startups by batch, industry, and hiring status, enriched with official YC profile data including founder names, titles, bios, LinkedIn/X URLs, company socials, and open job counts.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="yc-startup-founder-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/yc-startup-founder-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$1.80 / 1k</span>
+    </div>
+    <h3><a href="hn-hiring-launch-leads.html">Hacker News Who-Is-Hiring &amp; Startup Launch Leads API</a></h3>
+    <p>Extract structured B2B hiring leads from Hacker News &#x27;Ask HN: Who is hiring?&#x27; threads plus Show HN startup launches and story mentions via the official HN Algolia API. Parsed company, roles, remote status, salary, emails, and apply URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="hn-hiring-launch-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/hn-hiring-launch-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$1.50 / 1k</span>
+    </div>
+    <h3><a href="dexscreener-token-intel.html">DexScreener New Crypto Tokens, Liquidity &amp; Socials API</a></h3>
+    <p>Extract newly launched crypto tokens, DEX liquidity, 24h trading volume, buy/sell counts, FDV, market cap, and verified project socials (website, X/Twitter, Telegram, Discord) from DexScreener across Solana, Base, Ethereum, BSC, and 80+ chains.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="dexscreener-token-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/dexscreener-token-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "cik": "0002165715",
+    "accessionNumber": "0002165715-26-000001",
+    "filingDate": "2026-12-16",
+    "formType": "D",
+    "companyName": "Acclaim Software, Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 7834992,
+    "totalAmountSold": 7384985,
+    "totalRemaining": 450007,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "11801 DOMAIN BLVD., 3RD FLOOR",
+    "city": "AUSTIN",
+    "stateOrCountry": "TX",
+    "zipCode": "78758",
+    "issuerPhoneNumber": "6622225246",
+    "executiveOfficers": [
+      {
+        "firstName": "Jared",
+        "lastName": "King",
+        "title": "Chief Executive Officer",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Matthew",
+        "lastName": "Teumer",
+        "title": "Executive Officer, Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Nnamdi",
+        "lastName": "Okike",
+        "title": "Director",
+        "city": "New York",
+        "state": "NY"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:43.273794+00:00"
+  },
+  {
+    "cik": "0002161799",
+    "accessionNumber": "0002161799-26-000001",
+    "filingDate": "2026-12-11",
+    "formType": "D",
+    "companyName": "Fullbor Software Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "No Revenues",
+    "totalOfferingAmount": 2000000,
+    "totalAmountSold": 150000,
+    "totalRemaining": 1850000,
+    "minimumInvestmentAccepted": 20000,
+    "streetAddress": "382 SPRINGFIELD AVE, STE 315",
+    "city": "SUMMIT",
+    "stateOrCountry": "NJ",
+    "zipCode": "07901",
+    "issuerPhoneNumber": "908-430-9080",
+    "executiveOfficers": [
+      {
+        "firstName": "Mark",
+        "lastName": "D'Andrea",
+        "title": "CEO",
+        "city": "Summit",
+        "state": "NJ"
+      },
+      {
+        "firstName": "Qingde",
+        "lastName": "Shi",
+        "title": "Executive Officer",
+        "city": "North Freedom",
+        "state": "WI"
+      },
+      {
+        "firstName": "Peter",
+        "lastName": "Williams",
+        "title": "Executive Officer",
+        "city": "New York",
+        "state": "NY"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2161799/000216179926000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2161799/000216179926000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:43.484380+00:00"
+  },
+  {
+    "cik": "0001628802",
+    "accessionNumber": "0001628802-26-000004",
+    "filingDate": "2026-12-11",
+    "formType": "D",
+    "companyName": "Arena Analytics Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 3950000,
+    "totalAmountSold": 3950000,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "1300 THAMES ST, SUITE 20",
+    "city": "BALTIMORE",
+    "stateOrCountry": "MD",
+    "zipCode": "21231",
+    "issuerPhoneNumber": "(800)734-3630",
+    "executiveOfficers": [
+      {
+        "firstName": "Michael",
+        "lastName": "Rosenbaum",
+        "title": "Chief Executive Officer",
+        "city": "Baltimore",
+        "state": "MD"
+      },
+      {
+        "firstName": "Greg",
+        "lastName": "Heard",
+        "title": "Director",
+        "city": "Baltimore",
+        "state": "MD"
+      },
+      {
+        "firstName": "Angela",
+        "lastName": "Jackson",
+        "title": "Director",
+        "city": "Baltimore",
+        "state": "MD"
+      },
+      {
+        "firstName": "Charles",
+        "lastName": "Ledsinger, Jr.",
+        "title": "Director",
+        "city": "Baltimore",
+        "state": "MD"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/1628802/000162880226000004/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1628802/000162880226000004/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:43.728562+00:00"
+  },
+  {
+    "cik": "0002081415",
+    "accessionNumber": "0002081415-26-000001",
+    "filingDate": "2026-12-08",
+    "formType": "D",
+    "companyName": "Campfire Software, Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 147919,
+    "totalAmountSold": 147919,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "300 MONTGOMERY STREET, SUITE 500",
+    "city": "SAN FRANCISCO",
+    "stateOrCountry": "CA",
+    "zipCode": "94104",
+    "issuerPhoneNumber": "415-234-0706",
+    "executiveOfficers": [
+      {
+        "firstName": "John",
+        "lastName": "Glasgow",
+        "title": "CEO",
+        "city": "San Francisco",
+        "state": "CA"
+      },
+      {
+        "firstName": "John",
+        "lastName": "Locke",
+        "title": "Director",
+        "city": "San Francisco",
+        "state": "CA"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2081415/000208141526000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2081415/000208141526000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:43.970135+00:00"
+  },
+  {
+    "cik": "0002165860",
+    "accessionNumber": "0002165860-26-000001",
+    "filingDate": "2026-11-18",
+    "formType": "D",
+    "companyName": "aVillage Group, Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 100000,
+    "totalAmountSold": 100000,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "918 4th St SE",
+    "city": "Washington",
+    "stateOrCountry": "DC",
+    "zipCode": "20003",
+    "issuerPhoneNumber": "202-505-2049",
+    "executiveOfficers": [
+      {
+        "firstName": "Creighton",
+        "lastName": "Cathey",
+        "title": "Chief Executive Officer, President, CFO, Treasurer, Secretary, director and founder.",
+        "city": "Washington",
+        "state": "DC"
+      },
+      {
+        "firstName": "Hannah",
+        "lastName": "Johnson",
+        "title": "Director. Uncompensated.",
+        "city": "Washington",
+        "state": "DC"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2165860/000216586026000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2165860/000216586026000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:44.212526+00:00"
+  },
+  {
+    "cik": "0002164159",
+    "accessionNumber": "0002164159-26-000001",
+    "filingDate": "2026-11-06",
+    "formType": "D",
+    "companyName": "Squawker Inc",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 85000,
+    "totalAmountSold": 55000,
+    "totalRemaining": 30000,
+    "minimumInvestmentAccepted": 10000,
+    "streetAddress": "UNIT A9 DART MARINE PARK, STEAMER QUAY ROAD",
+    "city": "TOTNES",
+    "stateOrCountry": "UNITED KINGDOM",
+    "zipCode": "TQ95AL",
+    "issuerPhoneNumber": "00447931619077",
+    "executiveOfficers": [
+      {
+        "firstName": "NICHOLAS",
+        "lastName": "LAWTON",
+        "title": "Founder / CEO",
+        "city": "BLACKAWTON",
+        "state": "UNITED KINGDOM"
+      },
+      {
+        "firstName": "GORDON",
+        "lastName": "BRIDGE",
+        "title": "Director, Promoter",
+        "city": "Long Beach Township",
+        "state": "NJ"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2164159/000216415926000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2164159/000216415926000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:45.164760+00:00"
+  },
+  {
+    "cik": "0001390066",
+    "accessionNumber": "0001390066-26-000004",
+    "filingDate": "2026-11-03",
+    "formType": "D/A",
+    "companyName": "PHASE CHANGE SOFTWARE LLC",
+    "entityType": "Limited Liability Company",
+    "jurisdictionOfInc": "COLORADO",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 10040000,
+    "totalAmountSold": 5996357,
+    "totalRemaining": 4043643,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "13949 W. COLFAX AVENUE, BUILDING 1, SUITE 205",
+    "city": "LAKEWOOD",
+    "stateOrCountry": "CO",
+    "zipCode": "80401",
+    "issuerPhoneNumber": "303-586-8900",
+    "executiveOfficers": [
+      {
+        "firstName": "GARY",
+        "lastName": "BRACH",
+        "title": "Chief Executive Officer",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "ELIZABETH",
+        "lastName": "RICHARDS",
+        "title": "Executive Officer",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "BRADFORD",
+        "lastName": "CLEAVENGER",
+        "title": "Executive Officer",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "ALAN",
+        "lastName": "KUCHECK",
+        "title": "Executive Officer",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "JEFFREY",
+        "lastName": "DIGGINS",
+        "title": "Director",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "DONALD",
+        "lastName": "PESKIN",
+        "title": "Director",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "MARK",
+        "lastName": "BIELER",
+        "title": "Director",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      },
+      {
+        "firstName": "HOWARD",
+        "lastName": "CULANG",
+        "title": "Director",
+        "city": "LAKEWOOD",
+        "state": "CO"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/1390066/000139006626000004/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1390066/000139006626000004/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:45.400767+00:00"
+  },
+  {
+    "cik": "0002162723",
+    "accessionNumber": "0002162723-26-000002",
+    "filingDate": "2026-10-30",
+    "formType": "D/A",
+    "companyName": "Green Tiger Software Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "NEW YORK",
+    "industryGroupType": "Other Banking and Financial Services",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 2175000,
+    "totalAmountSold": 2175000,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 25000,
+    "streetAddress": "4106 MCKINLEY FIELDS DR",
+    "city": "AUSTIN",
+    "stateOrCountry": "TX",
+    "zipCode": "78731",
+    "issuerPhoneNumber": "6302510014",
+    "executiveOfficers": [
+      {
+        "firstName": "Carlos",
+        "lastName": "Korten",
+        "title": "Executive Officer, Director",
+        "city": "Natick",
+        "state": "MA"
+      },
+      {
+        "firstName": "John",
+        "lastName": "Knorring",
+        "title": "CEO",
+        "city": "AUSTIN",
+        "state": "TX"
+      },
+      {
+        "firstName": "Catherine",
+        "lastName": "De Guzman",
+        "title": "Director",
+        "city": "Quezon City",
+        "state": "PHILIPPINES"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2162723/000216272326000002/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2162723/000216272326000002/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:45.621558+00:00"
+  },
+  {
+    "cik": "0002162723",
+    "accessionNumber": "0002162723-26-000001",
+    "filingDate": "2026-10-30",
+    "formType": "D",
+    "companyName": "Green Tiger Software Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "NEW YORK",
+    "industryGroupType": "Other Banking and Financial Services",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 2175000,
+    "totalAmountSold": 2175000,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 25000,
+    "streetAddress": "4106 MCKINLEY FIELDS DR",
+    "city": "AUSTIN",
+    "stateOrCountry": "TX",
+    "zipCode": "78731",
+    "issuerPhoneNumber": "6302510014",
+    "executiveOfficers": [
+      {
+        "firstName": "Carlos",
+        "lastName": "Korten",
+        "title": "Executive Officer, Director",
+        "city": "Natick",
+        "state": "MA"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2162723/000216272326000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2162723/000216272326000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:45.871552+00:00"
+  },
+  {
+    "cik": "0002007484",
+    "accessionNumber": "0001470831-26-000964",
+    "filingDate": "2026-10-29",
+    "formType": "D",
+    "companyName": "TrashLab Software Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 10999989,
+    "totalAmountSold": 10699991,
+    "totalRemaining": 299998,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "1489 WEBSTER STREET, UNIT 1306",
+    "city": "SAN FRANCISCO",
+    "stateOrCountry": "CA",
+    "zipCode": "94115",
+    "issuerPhoneNumber": "7202622079",
+    "executiveOfficers": [
+      {
+        "firstName": "Neil",
+        "lastName": "Chaudhary",
+        "title": "Chief Executive Officer",
+        "city": "San Francisco",
+        "state": "CA"
+      },
+      {
+        "firstName": "Taijianda",
+        "lastName": "Tan",
+        "title": "Executive Officer, Director, Promoter",
+        "city": "San Francisco",
+        "state": "CA"
+      },
+      {
+        "firstName": "Brandon",
+        "lastName": "Bryant",
+        "title": "Director",
+        "city": "San Francisco",
+        "state": "CA"
+      },
+      {
+        "firstName": "Vinay",
+        "lastName": "Kumar",
+        "title": "Director",
+        "city": "San Francisco",
+        "state": "CA"
+      },
+      {
+        "firstName": "Ershad",
+        "lastName": "Jamil",
+        "title": "Director",
+        "city": "San Francisco",
+        "state": "CA"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2007484/000147083126000964/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2007484/000147083126000964/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:46.101560+00:00"
+  },
+  {
+    "cik": "0001546296",
+    "accessionNumber": "0001437749-26-033805",
+    "filingDate": "2026-10-28",
+    "formType": "D",
+    "companyName": "Professional Diversity Network, Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "$5,000,001 - $25,000,000",
+    "totalOfferingAmount": 120000,
+    "totalAmountSold": 120000,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "55 EAST MONROE STREET, SUITE 2120",
+    "city": "CHICAGO",
+    "stateOrCountry": "IL",
+    "zipCode": "60603",
+    "issuerPhoneNumber": "312-614-0950",
+    "executiveOfficers": [
+      {
+        "firstName": "Yiran",
+        "lastName": "Gu",
+        "title": "Chief Executive Officer and Chief Financial Officer",
+        "city": "Chicago",
+        "state": "IL"
+      },
+      {
+        "firstName": "Zhang",
+        "lastName": "Hao",
+        "title": "Director",
+        "city": "Chicago",
+        "state": "IL"
+      },
+      {
+        "firstName": "Wai Kee",
+        "lastName": "Cheung",
+        "title": "Director",
+        "city": "Chicago",
+        "state": "IL"
+      },
+      {
+        "firstName": "Haixia",
+        "lastName": "Lu",
+        "title": "Director",
+        "city": "Chicago",
+        "state": "IL"
+      },
+      {
+        "firstName": "Tai",
+        "lastName": "Song",
+        "title": "Director",
+        "city": "Chicago",
+        "state": "IL"
+      },
+      {
+        "firstName": "Sze Lok Patrick",
+        "lastName": "Wong",
+        "title": "Director",
+        "city": "Chicago",
+        "state": "IL"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926033805/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926033805/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:46.336388+00:00"
+  },
+  {
+    "cik": "0001852712",
+    "accessionNumber": "0001852712-26-000001",
+    "filingDate": "2026-10-23",
+    "formType": "D",
+    "companyName": "WORKSHOP SOFTWARE, INC.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 7500000,
+    "totalAmountSold": 6974991,
+    "totalRemaining": 525009,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "1229 MILLWORK AVE STE 200",
+    "city": "Omaha",
+    "stateOrCountry": "NE",
+    "zipCode": "68102",
+    "issuerPhoneNumber": "(402) 205-1165",
+    "executiveOfficers": [
+      {
+        "firstName": "Richard",
+        "lastName": "Knudtson",
+        "title": "CEO",
+        "city": "Omaha",
+        "state": "NE"
+      },
+      {
+        "firstName": "Ben",
+        "lastName": "Stevinson",
+        "title": "Executive Officer, Director",
+        "city": "Omaha",
+        "state": "MT"
+      },
+      {
+        "firstName": "BJ",
+        "lastName": "Hansen",
+        "title": "Executive Officer, Director",
+        "city": "Omaha",
+        "state": "NE"
+      },
+      {
+        "firstName": "Derek",
+        "lastName": "Homann",
+        "title": "Executive Officer, Director",
+        "city": "Omaha",
+        "state": "NE"
+      },
+      {
+        "firstName": "Dusty",
+        "lastName": "Davidson",
+        "title": "Director",
+        "city": "Omaha",
+        "state": "NE"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/1852712/000185271226000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1852712/000185271226000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:46.572791+00:00"
+  },
+  {
+    "cik": "0002160728",
+    "accessionNumber": "0002160728-26-000001",
+    "filingDate": "2026-10-22",
+    "formType": "D",
+    "companyName": "Plan Capital Group Ltd",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "VIRGIN ISLANDS, BRITISH",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 13129600,
+    "totalAmountSold": 447000,
+    "totalRemaining": 12682600,
+    "minimumInvestmentAccepted": 5000,
+    "streetAddress": "COMMERCE HOUSE, WICKHAMS CAY 1, P.O. BOX 3140",
+    "city": "ROAD TOWN",
+    "stateOrCountry": "VIRGIN ISLANDS, BRITISH",
+    "zipCode": "VG1110",
+    "issuerPhoneNumber": "345 936 7713",
+    "executiveOfficers": [
+      {
+        "firstName": "The Plan Foundation, Ltd.",
+        "lastName": "",
+        "title": "Director",
+        "city": "Road Town",
+        "state": "VIRGIN ISLANDS, BRITISH"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2160728/000216072826000001/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2160728/000216072826000001/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:46.823446+00:00"
+  },
+  {
+    "cik": "0002035430",
+    "accessionNumber": "0000905148-26-004513",
+    "filingDate": "2026-10-20",
+    "formType": "D/A",
+    "companyName": "Azurite Software Holdings, Inc.",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Other Technology",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": "Indefinite",
+    "totalAmountSold": 0,
+    "totalRemaining": "Indefinite",
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "c/o Clearlake Capital Group, L.P., 233 Wilshire Boulevard, Suite 800",
+    "city": "Santa Monica",
+    "stateOrCountry": "CA",
+    "zipCode": "90401",
+    "issuerPhoneNumber": "310-400-8800",
+    "executiveOfficers": [
+      {
+        "firstName": "Fred",
+        "lastName": "Ebrahemi",
+        "title": "Vice President",
+        "city": "Santa Monica",
+        "state": "CA"
+      },
+      {
+        "firstName": "Pedro",
+        "lastName": "Urrutia",
+        "title": "Vice President",
+        "city": "Santa Monica",
+        "state": "CA"
+      },
+      {
+        "firstName": "Andy",
+        "lastName": "MacMillan",
+        "title": "Chief Executive Officer",
+        "city": "Irvine",
+        "state": "CA"
+      },
+      {
+        "firstName": "Jon",
+        "lastName": "Pexton",
+        "title": "Chief Financial Officer",
+        "city": "Irvine",
+        "state": "CA"
+      },
+      {
+        "firstName": "Prashant",
+        "lastName": "Mehrotra",
+        "title": "Director",
+        "city": "Santa Monica",
+        "state": "CA"
+      },
+      {
+        "firstName": "Erik",
+        "lastName": "Hansen",
+        "title": "Director",
+        "city": "Santa Monica",
+        "state": "CA"
+      },
+      {
+        "firstName": "Himanshu",
+        "lastName": "Palsule",
+        "title": "Director",
+        "city": "Santa Monica",
+        "state": "CA"
+      },
+      {
+        "firstName": "Deven",
+        "lastName": "Parekh",
+        "title": "Director",
+        "city": "New York",
+        "state": "NY"
+      },
+      {
+        "firstName": "Brenda",
+        "lastName": "Harvey",
+        "title": "Director",
+        "city": "New York",
+        "state": "NY"
+      },
+      {
+        "firstName": "Amir",
+        "lastName": "Ravandoust",
+        "title": "Director",
+        "city": "New York",
+        "state": "NY"
+      },
+      {
+        "firstName": "Kevin",
+        "lastName": "Thompson",
+        "title": "Director",
+        "city": "New York",
+        "state": "NY"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2035430/000090514826004513/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2035430/000090514826004513/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:47.074650+00:00"
+  },
+  {
+    "cik": "0000884144",
+    "accessionNumber": "0000884144-26-000002",
+    "filingDate": "2026-10-16",
+    "formType": "D",
+    "companyName": "ASURE SOFTWARE INC",
+    "entityType": "Corporation",
+    "jurisdictionOfInc": "DELAWARE",
+    "industryGroupType": "Business Services",
+    "revenueRange": "Decline to Disclose",
+    "totalOfferingAmount": 15000000,
+    "totalAmountSold": 15000000,
+    "totalRemaining": 0,
+    "minimumInvestmentAccepted": 0,
+    "streetAddress": "405 COLORADO ST, #1800",
+    "city": "AUSTIN",
+    "stateOrCountry": "TX",
+    "zipCode": "78701",
+    "issuerPhoneNumber": "5124372700",
+    "executiveOfficers": [
+      {
+        "firstName": "Patrick",
+        "lastName": "Goepel",
+        "title": "Executive Officer, Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "John",
+        "lastName": "Pence",
+        "title": "Chief Financial Officer",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Eyal",
+        "lastName": "Goldstein",
+        "title": "Executive Officer",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Daniel",
+        "lastName": "Gill",
+        "title": "Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "William",
+        "lastName": "Drew",
+        "title": "Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Bjorn",
+        "lastName": "Reynolds",
+        "title": "Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Benjamin",
+        "lastName": "Allen",
+        "title": "Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Grace",
+        "lastName": "Lee",
+        "title": "Director",
+        "city": "Austin",
+        "state": "TX"
+      },
+      {
+        "firstName": "Bradford",
+        "lastName": "Oberwager",
+        "title": "Director",
+        "city": "Austin",
+        "state": "TX"
+      }
+    ],
+    "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/884144/000088414426000002/primary_doc.xml",
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/884144/000088414426000002/xslFormDX01/primary_doc.xml",
+    "scrapedAt": "2026-12-17T09:01:47.326237+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-form-d-startup-leads-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

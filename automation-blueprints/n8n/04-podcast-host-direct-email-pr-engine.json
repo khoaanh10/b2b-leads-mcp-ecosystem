@@ -1,0 +1,296 @@
+{
+  "id": "f7a82245-27b5-5f40-96c9-bbe6fa0b7d58",
+  "name": "04 - Podcast Host Direct Email PR Engine",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "77b37007-ba37-5f6d-aa37-b97732e24086",
+      "name": "Weekly PR Sourcing Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchTerms\": [\"saas\", \"b2b marketing\", \"startup founder\"], \"country\": \"us\", \"maxPodcasts\": 25, \"requireEmail\": true}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "50770baf-07ff-50af-8e7b-bd40d949d00d",
+      "name": "Fetch Podcast Host Emails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "14782508-a8ac-5c44-a41d-d4459d12b59e",
+              "leftValue": "={{ String($json.hostEmail || $json.email || '').includes('@') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c920c52f-5732-5d27-8cd2-dceaf9a70c48",
+      "name": "Has Valid Host Email",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb74ccf5-5bb3-57ac-b4b5-021d0530127b",
+              "name": "podcastTitle",
+              "value": "={{ $json.title || $json.podcastName }}",
+              "type": "string"
+            },
+            {
+              "id": "e47eef68-8b65-5106-9fa2-c8f5426128c3",
+              "name": "hostName",
+              "value": "={{ $json.author || $json.hostName || 'Host' }}",
+              "type": "string"
+            },
+            {
+              "id": "0c4b1604-ab27-5f2b-be8b-c8bfadd810c2",
+              "name": "hostEmail",
+              "value": "={{ $json.hostEmail || $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "a293fc3b-a2f5-53e4-b365-fe04f67ed3ee",
+              "name": "rssFeedUrl",
+              "value": "={{ $json.feedUrl || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "cc9bdc31-48fb-58c6-b9d3-e5d2cf177181",
+              "name": "pitchSubject",
+              "value": "={{ `Guest idea for ${$json.title || 'your show'}` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3e8bdbd9-9f80-5b78-a53e-fa0d7b4894b6",
+      "name": "Draft Personalized PR Pitch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Podcast_PR_Pipeline",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "9c80ea4e-fe77-5894-99b4-d4132e8091b3",
+      "name": "Log Podcast PR Targets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_WEBHOOK_URL || 'https://hooks.example.com/crm-ingest' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Source",
+              "value": "apify-murmuring-booth-podcast-pr"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "127c452d-d183-5fd6-bdba-c1bcff7ae9b1",
+      "name": "Send to Outreach Sequencer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly PR Sourcing Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Podcast Host Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Podcast Host Emails": {
+      "main": [
+        [
+          {
+            "node": "Has Valid Host Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid Host Email": {
+      "main": [
+        [
+          {
+            "node": "Draft Personalized PR Pitch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Personalized PR Pitch": {
+      "main": [
+        [
+          {
+            "node": "Log Podcast PR Targets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send to Outreach Sequencer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "57a676bb-0bc0-5514-a59e-d16ca9a891ab",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Extracts verified <itunes:email> podcast host addresses for targeted niches and feeds them into a PR guest-pitching pipeline.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "49f34909-ad25-5d3d-9eab-4a7c54d8c0ce",
+      "name": "PR"
+    },
+    {
+      "id": "e31da22b-b2a3-58f3-965b-22e5ac130064",
+      "name": "Podcast"
+    },
+    {
+      "id": "b18b3834-9aa6-58f2-b0fe-208b90f669cb",
+      "name": "Outreach"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

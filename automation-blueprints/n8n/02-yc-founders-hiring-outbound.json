@@ -1,0 +1,308 @@
+{
+  "id": "4d2c99cb-e02d-5fe0-89aa-54fad8f7df7f",
+  "name": "02 - YC Startups & Founders Hiring Outbound",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "b00b9940-09b0-5c0a-bfcf-2d7efedfbfcb",
+      "name": "Weekly Monday Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~yc-startup-founder-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"batches\": [\"W25\", \"F24\", \"S24\"], \"industryFilter\": \"B2B\", \"hiringOnly\": true, \"maxCompanies\": 30, \"enrichFounders\": true, \"maxConcurrency\": 8}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "613c56a3-b77b-51a5-a1c8-aabf1e65eae0",
+      "name": "Pull YC Hiring Startups & Founders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "1c849ceb-2c25-5a94-bcac-d106d07af67d",
+              "leftValue": "={{ Boolean($json.website || ($json.founders && $json.founders.length > 0)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4183deb0-5f3a-5cf4-9462-87787f526c1f",
+      "name": "Has Founder Socials or Website",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0cd89738-e482-5e43-a465-f83f9b7ee38c",
+              "name": "company",
+              "value": "={{ $json.name || $json.companyName }}",
+              "type": "string"
+            },
+            {
+              "id": "08ef2f71-440a-57ea-9e4f-274f0f2b4848",
+              "name": "batch",
+              "value": "={{ $json.batch }}",
+              "type": "string"
+            },
+            {
+              "id": "80365682-b45b-59df-91e1-f5c664481d34",
+              "name": "website",
+              "value": "={{ $json.website || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "d2d703f8-db8b-5fd5-a429-d7d54f8b8c02",
+              "name": "isHiring",
+              "value": "={{ Boolean($json.isHiring) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "43221052-2508-57f0-b2fc-ccd73272eb10",
+              "name": "founderNames",
+              "value": "={{ ($json.founders || []).map(f => f.name).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "6d4b14a9-43e4-5c2b-af7e-a34658b8cf7b",
+              "name": "founderLinkedIns",
+              "value": "={{ ($json.founders || []).map(f => f.linkedin).filter(Boolean).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "447c5473-65ec-58a5-a5de-2aec854401d0",
+              "name": "oneLiner",
+              "value": "={{ $json.oneLiner || $json.description || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ecb06a8d-1ced-5fa2-846f-1897caa2e4c3",
+      "name": "Normalize YC Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YC_Hiring_Founders",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "d94a019f-7498-5f76-803f-e56d8ef3ff2c",
+      "name": "Append to YC CRM Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_WEBHOOK_URL || 'https://hooks.example.com/crm-ingest' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Source",
+              "value": "apify-murmuring-booth-yc-founders"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "76a0ab6f-1314-59ec-8319-c1dfa294e2b5",
+      "name": "Push to Outbound Sequencer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Monday Trigger": {
+      "main": [
+        [
+          {
+            "node": "Pull YC Hiring Startups & Founders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull YC Hiring Startups & Founders": {
+      "main": [
+        [
+          {
+            "node": "Has Founder Socials or Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Founder Socials or Website": {
+      "main": [
+        [
+          {
+            "node": "Normalize YC Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize YC Lead": {
+      "main": [
+        [
+          {
+            "node": "Append to YC CRM Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Push to Outbound Sequencer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "f598294a-37d8-50f2-9b71-c759a157a52f",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Fetches actively hiring Y Combinator B2B startups with founder LinkedIn/X profiles and routes them to Google Sheets & sequencer webhook.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "c10cc934-2f93-5c86-8c53-fd8103583bac",
+      "name": "YC"
+    },
+    {
+      "id": "503cebec-8c5a-525a-a8e7-daef43684210",
+      "name": "Founders"
+    },
+    {
+      "id": "685f0ddc-6220-5841-8795-a78b6167c9e5",
+      "name": "Outbound"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

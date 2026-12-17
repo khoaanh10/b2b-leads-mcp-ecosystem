@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby) — $1.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and. Transparent $1.50/1,000 Pay-Per-Event pricing, 45 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/unified-ats-jobs-scraper.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby) — $1.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and. Transparent $1.50/1,000 Pay-Per-Event pricing, 45 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/unified-ats-jobs-scraper.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby) — $1.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and. Transparent $1.50/1,000 Pay-Per-Event pricing, 45 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Unified ATS Jobs Scraper (Greenhouse, Lever & Ashby)",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and Ashby ATS career boards in one unified JSON schema.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/unified-ats-jobs-scraper.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "1.50",
+    "priceCurrency": "USD",
+    "description": "$1.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/unified-ats-jobs-scraper"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Unified ATS Jobs Scraper (Greenhouse, Lever & Ashby) cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $1.50 per 1,000 results ($0.0015 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Unified ATS Jobs Scraper (Greenhouse, Lever & Ashby) directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/unified-ats-jobs-scraper straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>unified-ats-jobs-scraper</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Hiring &amp; Recruiting</span>
+        <span class="badge badge-green">$1.50 / 1,000 results ($0.0015 / item)</span>
+        <span class="badge badge-cyan">45 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby)</h1>
+      <p class="hero-subtitle">Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and Ashby ATS career boards in one unified JSON schema.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/unified-ats-jobs-scraper" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (45)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">45</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/unified-ats-jobs-scraper</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>3 Major ATS Platforms, 1 Unified Schema: Combine boards.greenhouse.io, jobs.lever.co, and jobs.ashbyhq.com into one standardized JSON/CSV/Parquet dataset—no custom ETL per ATS required.</li><li>Flexible Target Input: Pass shorthand strings (&quot;greenhouse:stripe&quot;), full career URLs (&quot;https://jobs.lever.co/palantir&quot;, &quot;https://jobs.ashbyhq.com/linear&quot;), or structured JSON objects ({&quot;provider&quot;: &quot;greenhouse&quot;, &quot;slug&quot;: &quot;stripe&quot;}).</li><li>Hiring Velocity &amp; Buying Signals: Track publishedAt and updatedAt timestamps alongside department, team, and compensationText to spot GTM expansion, AI team buildouts, and leadership hiring surges.</li><li>Zero-Browser Speed &amp; Reliability: Pure async HTTPX extraction means ultra-low memory footprint, fast cold starts, and sub-5-second multi-board runs.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/unified-ats-jobs-scraper</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (45 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 45)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (45 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $1.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>sourceAts</th><th>companySlug</th><th>jobId</th><th>title</th><th>department</th><th>team</th><th>location</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="d3bc1ced-3ce4-4086-a050-555055dbb1ff">d3bc1ced-3ce4-4086-a050-555055dbb1ff</td><td class="cell-truncate" title="Senior / Staff Fullstack Engineer">Senior / Staff Fullstack Engineer</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Engineering">Engineering</td><td class="cell-truncate" title="Europe">Europe</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="cd5ae036-0223-427a-b038-ba16ef9dcb32">cd5ae036-0223-427a-b038-ba16ef9dcb32</td><td class="cell-truncate" title="Senior / Staff Fullstack Engineer">Senior / Staff Fullstack Engineer</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Engineering">Engineering</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="069c4628-88d7-4e4d-b393-c996fc7f3076">069c4628-88d7-4e4d-b393-c996fc7f3076</td><td class="cell-truncate" title="Senior / Staff Product Engineer">Senior / Staff Product Engineer</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Engineering">Engineering</td><td class="cell-truncate" title="Europe">Europe</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="12f8f208-0b9c-4569-bb3d-41c8a197029e">12f8f208-0b9c-4569-bb3d-41c8a197029e</td><td class="cell-truncate" title="Senior / Staff Product Engineer">Senior / Staff Product Engineer</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Engineering">Engineering</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="0c7c2e26-0a98-42cf-a47c-9a3999fb513b">0c7c2e26-0a98-42cf-a47c-9a3999fb513b</td><td class="cell-truncate" title="Product Engineer">Product Engineer</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Engineering">Engineering</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="b7669c4b-eeca-421d-ba9a-d90203f6fcb2">b7669c4b-eeca-421d-ba9a-d90203f6fcb2</td><td class="cell-truncate" title="Product Manager">Product Manager</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Product Management">Product Management</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="86abcce0-04b2-405c-9a8e-e0ca84813914">86abcce0-04b2-405c-9a8e-e0ca84813914</td><td class="cell-truncate" title="Product Manager">Product Manager</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Product Management">Product Management</td><td class="cell-truncate" title="Europe">Europe</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="d062065e-05bb-42ce-a430-ec205695cc2e">d062065e-05bb-42ce-a430-ec205695cc2e</td><td class="cell-truncate" title="Product Support Specialist, Pacific/Mountain Time">Product Support Specialist, Pacific/Mountain Time</td><td class="cell-truncate" title="GTM">GTM</td><td class="cell-truncate" title="Customer Experience">Customer Experience</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="b4a7764e-c680-4bdf-9956-dc78f2ca94d5">b4a7764e-c680-4bdf-9956-dc78f2ca94d5</td><td class="cell-truncate" title="Senior / Staff Product Engineer, Applied AI">Senior / Staff Product Engineer, Applied AI</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Engineering">Engineering</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f">f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f</td><td class="cell-truncate" title="Creative Producer">Creative Producer</td><td class="cell-truncate" title="GTM">GTM</td><td class="cell-truncate" title="Creative Studio">Creative Studio</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="a264869e-f058-487c-ab7f-9b77dffa427c">a264869e-f058-487c-ab7f-9b77dffa427c</td><td class="cell-truncate" title="Senior / Staff Product Designer">Senior / Staff Product Designer</td><td class="cell-truncate" title="Product">Product</td><td class="cell-truncate" title="Design">Design</td><td class="cell-truncate" title="North America">North America</td></tr>
+<tr><td class="cell-truncate" title="ashby">ashby</td><td class="cell-truncate" title="linear">linear</td><td class="cell-truncate" title="1d652292-04d9-405c-8101-578efd020e94">1d652292-04d9-405c-8101-578efd020e94</td><td class="cell-truncate" title="Developer Relations">Developer Relations</td><td class="cell-truncate" title="GTM">GTM</td><td class="cell-truncate" title="Marketing">Marketing</td><td class="cell-truncate" title="North America">North America</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;d3bc1ced-3ce4-4086-a050-555055dbb1ff&quot;,
+    &quot;title&quot;: &quot;Senior / Staff Fullstack Engineer&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Engineering&quot;,
+    &quot;location&quot;: &quot;Europe&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: null,
+    &quot;publishedAt&quot;: &quot;2021-04-27T20:13:45.158+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;cd5ae036-0223-427a-b038-ba16ef9dcb32&quot;,
+    &quot;title&quot;: &quot;Senior / Staff Fullstack Engineer&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Engineering&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: null,
+    &quot;publishedAt&quot;: &quot;2021-08-18T20:48:26.891+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/cd5ae036-0223-427a-b038-ba16ef9dcb32&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;069c4628-88d7-4e4d-b393-c996fc7f3076&quot;,
+    &quot;title&quot;: &quot;Senior / Staff Product Engineer&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Engineering&quot;,
+    &quot;location&quot;: &quot;Europe&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: null,
+    &quot;publishedAt&quot;: &quot;2022-01-22T08:49:37.626+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/069c4628-88d7-4e4d-b393-c996fc7f3076&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;12f8f208-0b9c-4569-bb3d-41c8a197029e&quot;,
+    &quot;title&quot;: &quot;Senior / Staff Product Engineer&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Engineering&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: &quot;$240K – $320K • Offers Equity&quot;,
+    &quot;publishedAt&quot;: &quot;2026-03-04T02:08:44.483+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/12f8f208-0b9c-4569-bb3d-41c8a197029e&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;0c7c2e26-0a98-42cf-a47c-9a3999fb513b&quot;,
+    &quot;title&quot;: &quot;Product Engineer&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Engineering&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: &quot;$174K – $245K • Offers Equity&quot;,
+    &quot;publishedAt&quot;: &quot;2026-06-09T18:45:53.014+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/0c7c2e26-0a98-42cf-a47c-9a3999fb513b&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;b7669c4b-eeca-421d-ba9a-d90203f6fcb2&quot;,
+    &quot;title&quot;: &quot;Product Manager&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Product Management&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: &quot;$204K – $252K • Offers Equity&quot;,
+    &quot;publishedAt&quot;: &quot;2026-01-21T22:22:21.799+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/b7669c4b-eeca-421d-ba9a-d90203f6fcb2&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;86abcce0-04b2-405c-9a8e-e0ca84813914&quot;,
+    &quot;title&quot;: &quot;Product Manager&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Product Management&quot;,
+    &quot;location&quot;: &quot;Europe&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: &quot;$204K – $252K • Offers Equity&quot;,
+    &quot;publishedAt&quot;: &quot;2026-01-21T22:22:24.412+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/86abcce0-04b2-405c-9a8e-e0ca84813914&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;d062065e-05bb-42ce-a430-ec205695cc2e&quot;,
+    &quot;title&quot;: &quot;Product Support Specialist, Pacific/Mountain Time&quot;,
+    &quot;department&quot;: &quot;GTM&quot;,
+    &quot;team&quot;: &quot;Customer Experience&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: &quot;$95K – $135K • Offers Equity&quot;,
+    &quot;publishedAt&quot;: &quot;2026-05-28T20:46:41.811+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/d062065e-05bb-42ce-a430-ec205695cc2e&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;b4a7764e-c680-4bdf-9956-dc78f2ca94d5&quot;,
+    &quot;title&quot;: &quot;Senior / Staff Product Engineer, Applied AI&quot;,
+    &quot;department&quot;: &quot;Product&quot;,
+    &quot;team&quot;: &quot;Engineering&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: null,
+    &quot;publishedAt&quot;: &quot;2025-07-10T19:17:43.653+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/b4a7764e-c680-4bdf-9956-dc78f2ca94d5&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  },
+  {
+    &quot;sourceAts&quot;: &quot;ashby&quot;,
+    &quot;companySlug&quot;: &quot;linear&quot;,
+    &quot;jobId&quot;: &quot;f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f&quot;,
+    &quot;title&quot;: &quot;Creative Producer&quot;,
+    &quot;department&quot;: &quot;GTM&quot;,
+    &quot;team&quot;: &quot;Creative Studio&quot;,
+    &quot;location&quot;: &quot;North America&quot;,
+    &quot;isRemote&quot;: true,
+    &quot;employmentType&quot;: &quot;Full-time&quot;,
+    &quot;compensationText&quot;: null,
+    &quot;publishedAt&quot;: &quot;2026-10-21T23:20:54.426+00:00&quot;,
+    &quot;updatedAt&quot;: null,
+    &quot;jobUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f&quot;,
+    &quot;descriptionSnippet&quot;: &quot;At Linear, we&#x27;re building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:33:09.569040+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 45 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 45 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;targets&quot;: [&quot;greenhouse:stripe&quot;, &quot;lever:palantir&quot;, &quot;ashby:linear&quot;], &quot;keywordFilter&quot;: &quot;&quot;, &quot;remoteOnly&quot;: false, &quot;maxJobsPerBoard&quot;: 15}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;targets&quot;: [
+    &quot;greenhouse:stripe&quot;,
+    &quot;lever:palantir&quot;,
+    &quot;ashby:linear&quot;
+  ],
+  &quot;keywordFilter&quot;: &quot;&quot;,
+  &quot;remoteOnly&quot;: false,
+  &quot;maxJobsPerBoard&quot;: 15
+}
+
+run = client.actor(&quot;murmuring_booth/unified-ats-jobs-scraper&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;targets&quot;: [
+    &quot;greenhouse:stripe&quot;,
+    &quot;lever:palantir&quot;,
+    &quot;ashby:linear&quot;
+  ],
+  &quot;keywordFilter&quot;: &quot;&quot;,
+  &quot;remoteOnly&quot;: false,
+  &quot;maxJobsPerBoard&quot;: 15
+};
+
+const run = await client.actor(&#x27;murmuring_booth/unified-ats-jobs-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;targets&quot;: [
+    &quot;greenhouse:stripe&quot;,
+    &quot;lever:palantir&quot;,
+    &quot;ashby:linear&quot;
+  ],
+  &quot;keywordFilter&quot;: &quot;&quot;,
+  &quot;remoteOnly&quot;: false,
+  &quot;maxJobsPerBoard&quot;: 15
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run unified-ats-jobs-scraper&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;targets&quot;: [
+        &quot;greenhouse:stripe&quot;,
+        &quot;lever:palantir&quot;,
+        &quot;ashby:linear&quot;
+      ],
+      &quot;keywordFilter&quot;: &quot;&quot;,
+      &quot;remoteOnly&quot;: false,
+      &quot;maxJobsPerBoard&quot;: 15
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/unified-ats-jobs-scraper&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>unified-ats-jobs-scraper</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">targets</td><td class="cell-mono">array</td><td><span class="badge badge-rose">Required</span></td><td class="cell-mono cell-truncate" title="[&quot;greenhouse:stripe&quot;, &quot;lever:palantir&quot;, &quot;ashby:linear&quot;]">[&quot;greenhouse:stripe&quot;, &quot;lever:palantir&quot;, &quot;ashby:linear&quot;]</td><td>List of ATS boards to scrape. Supports shorthand strings (e.g. &#x27;greenhouse:stripe&#x27;, &#x27;lever:palantir&#x27;, &#x27;ashby:linear&#x27;), career URLs (e.g. &#x27;https://boards.greenhouse.io/stripe&#x27;, &#x27;https://jobs.lever.co/palantir&#x27;, &#x27;https://jobs.ashbyhq.com/linear&#x27;), or objects ({ &quot;provider&quot;: &quot;greenhouse&quot;, &quot;slug&quot;: &quot;stripe&quot; }).</td></tr>
+<tr><td class="cell-mono">keywordFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Optional case-insensitive keyword filter applied across job title, department, team, location, and description snippet (e.g. &#x27;engineer&#x27;, &#x27;product&#x27;, &#x27;AI&#x27;). Leave blank to collect all open roles.</td></tr>
+<tr><td class="cell-mono">remoteOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, only returns postings flagged as remote or explicitly listing remote work eligibility.</td></tr>
+<tr><td class="cell-mono">maxJobsPerBoard</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="15">15</td><td>Maximum number of matching jobs to extract per target ATS board (0 = unlimited).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized job posting record extracted from Greenhouse, Lever, or Ashby and pushed to the dataset.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby) cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $1.50 per 1,000 results ($0.0015 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby) directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/unified-ats-jobs-scraper straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby)</h3>
+          <p>Run on Apify Store for $1.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/unified-ats-jobs-scraper" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Hiring &amp; Recruiting</span>
+      <span class="badge badge-green">$1.20 / 1k</span>
+    </div>
+    <h3><a href="remote-jobs-mega-feed.html">Remote Jobs Mega-Aggregator (Remotive, Jobicy, Himalayas)</a></h3>
+    <p>Aggregate and deduplicate live remote jobs from Remotive, Arbeitnow, Jobicy, and Himalayas in one unified feed with structured salary ranges, ISO-8601 timestamps, worldwide filtering, and clean text snippets.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="remote-jobs-mega-feed.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/remote-jobs-mega-feed" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">E-Commerce &amp; SaaS</span>
+      <span class="badge badge-green">$1.80 / 1k</span>
+    </div>
+    <h3><a href="shopify-leads-catalog.html">Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher</a></h3>
+    <p>Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/payment tech stacks (Klaviyo, Gorgias, Meta/TikTok Pixel, GTM, Recharge, Shop Pay) via fast pure HTTP.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="shopify-leads-catalog.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/shopify-leads-catalog" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Mobile &amp; Apps</span>
+      <span class="badge badge-green">$1.00 / 1k</span>
+    </div>
+    <h3><a href="appstore-aso-reviews.html">Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper</a></h3>
+    <p>Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pure async HTTP JSON APIs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="appstore-aso-reviews.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/appstore-aso-reviews" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+    "title": "Senior / Staff Fullstack Engineer",
+    "department": "Product",
+    "team": "Engineering",
+    "location": "Europe",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2021-04-27T20:13:45.158+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "cd5ae036-0223-427a-b038-ba16ef9dcb32",
+    "title": "Senior / Staff Fullstack Engineer",
+    "department": "Product",
+    "team": "Engineering",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2021-08-18T20:48:26.891+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/cd5ae036-0223-427a-b038-ba16ef9dcb32",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "069c4628-88d7-4e4d-b393-c996fc7f3076",
+    "title": "Senior / Staff Product Engineer",
+    "department": "Product",
+    "team": "Engineering",
+    "location": "Europe",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2022-01-22T08:49:37.626+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/069c4628-88d7-4e4d-b393-c996fc7f3076",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "12f8f208-0b9c-4569-bb3d-41c8a197029e",
+    "title": "Senior / Staff Product Engineer",
+    "department": "Product",
+    "team": "Engineering",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$240K – $320K • Offers Equity",
+    "publishedAt": "2026-03-04T02:08:44.483+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/12f8f208-0b9c-4569-bb3d-41c8a197029e",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+    "title": "Product Engineer",
+    "department": "Product",
+    "team": "Engineering",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$174K – $245K • Offers Equity",
+    "publishedAt": "2026-06-09T18:45:53.014+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "b7669c4b-eeca-421d-ba9a-d90203f6fcb2",
+    "title": "Product Manager",
+    "department": "Product",
+    "team": "Product Management",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$204K – $252K • Offers Equity",
+    "publishedAt": "2026-01-21T22:22:21.799+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/b7669c4b-eeca-421d-ba9a-d90203f6fcb2",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "86abcce0-04b2-405c-9a8e-e0ca84813914",
+    "title": "Product Manager",
+    "department": "Product",
+    "team": "Product Management",
+    "location": "Europe",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$204K – $252K • Offers Equity",
+    "publishedAt": "2026-01-21T22:22:24.412+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/86abcce0-04b2-405c-9a8e-e0ca84813914",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "d062065e-05bb-42ce-a430-ec205695cc2e",
+    "title": "Product Support Specialist, Pacific/Mountain Time",
+    "department": "GTM",
+    "team": "Customer Experience",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$95K – $135K • Offers Equity",
+    "publishedAt": "2026-05-28T20:46:41.811+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/d062065e-05bb-42ce-a430-ec205695cc2e",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "b4a7764e-c680-4bdf-9956-dc78f2ca94d5",
+    "title": "Senior / Staff Product Engineer, Applied AI",
+    "department": "Product",
+    "team": "Engineering",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2025-07-10T19:17:43.653+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/b4a7764e-c680-4bdf-9956-dc78f2ca94d5",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f",
+    "title": "Creative Producer",
+    "department": "GTM",
+    "team": "Creative Studio",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2026-10-21T23:20:54.426+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "a264869e-f058-487c-ab7f-9b77dffa427c",
+    "title": "Senior / Staff Product Designer",
+    "department": "Product",
+    "team": "Design",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$220,000 – $268,250 • Offers Equity",
+    "publishedAt": "2026-04-23T21:39:39.618+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/a264869e-f058-487c-ab7f-9b77dffa427c",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "1d652292-04d9-405c-8101-578efd020e94",
+    "title": "Developer Relations",
+    "department": "GTM",
+    "team": "Marketing",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2026-04-24T03:30:24.628+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/1d652292-04d9-405c-8101-578efd020e94",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "62a4524c-75da-499e-b150-7f68ce9f2da3",
+    "title": "Developer Relations",
+    "department": "GTM",
+    "team": "Marketing",
+    "location": "Europe",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2026-04-24T17:19:09.037+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/62a4524c-75da-499e-b150-7f68ce9f2da3",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "c0abc97e-b4d7-4ad7-bd13-bc40f4023227",
+    "title": "Product Marketing Manager",
+    "department": "Product",
+    "team": "Product Management",
+    "location": "North America",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$145K – $192.5K • Offers Equity",
+    "publishedAt": "2026-06-30T20:17:43.790+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/c0abc97e-b4d7-4ad7-bd13-bc40f4023227",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "ashby",
+    "companySlug": "linear",
+    "jobId": "b3346acf-44be-4565-b1c0-10d482d3ad4e",
+    "title": "Product Marketing Manager",
+    "department": "Product",
+    "team": "Product Management",
+    "location": "London",
+    "isRemote": true,
+    "employmentType": "Full-time",
+    "compensationText": "$145K – $192.5K • Offers Equity",
+    "publishedAt": "2026-07-01T19:02:18.122+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.ashbyhq.com/linear/b3346acf-44be-4565-b1c0-10d482d3ad4e",
+    "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+    "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8138044",
+    "title": "Account Executive, AI Sales",
+    "department": "1654 Account Executives (AI)",
+    "team": null,
+    "location": "San Francisco, CA",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-09-18T13:27:51-04:00",
+    "updatedAt": "2026-12-15T17:31:45-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8138044",
+    "descriptionSnippet": "About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8332467",
+    "title": "Account Executive, AI Sales",
+    "department": "1654 Account Executives (AI)",
+    "team": null,
+    "location": "San Francisco, CA",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-06T10:32:55-05:00",
+    "updatedAt": "2026-12-15T17:31:50-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8332467",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8274927",
+    "title": "Account Executive, Amer Platform (Growth Velocity)",
+    "department": "1652 Platforms - Account Executives (NA)",
+    "team": null,
+    "location": "Chicago, San Francisco, New York",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-19T13:15:43-05:00",
+    "updatedAt": "2026-12-15T17:31:48-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8274927",
+    "descriptionSnippet": "About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8215824",
+    "title": "Account Executive - Bridge",
+    "department": "1642 Product Sales - MaaS",
+    "team": null,
+    "location": "SF, NYC, CHI, ATL, SEA",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-10-15T11:50:50-04:00",
+    "updatedAt": "2026-12-15T17:31:47-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8215824",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8077887",
+    "title": "Account Executive, Bridge",
+    "department": "1642 Product Sales - MaaS",
+    "team": null,
+    "location": "SF, NYC, SEA, CHI",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-07-22T13:15:53-04:00",
+    "updatedAt": "2026-12-15T17:31:44-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8077887",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8441541",
+    "title": "Account Executive, China (Grower)",
+    "department": "1195 Account Executives (APAC)",
+    "team": null,
+    "location": "Singapore",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-12-06T19:17:18-05:00",
+    "updatedAt": "2026-12-15T17:30:36-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8441541",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8123027",
+    "title": "Account Executive, Commercial (Grower)",
+    "department": "1651 Velocity - Account Executives (NA)",
+    "team": null,
+    "location": "Chicago",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-08-11T19:45:35-04:00",
+    "updatedAt": "2026-12-15T17:31:44-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8123027",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8345653",
+    "title": "Account Executive (Commercial Grower, Japan)",
+    "department": "1195 Account Executives (APAC)",
+    "team": null,
+    "location": "Tokyo",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-16T20:52:35-05:00",
+    "updatedAt": "2026-12-15T17:30:30-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8345653",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies from the world’s largest enterprises to the most ambitious startups use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8379538",
+    "title": "Account Executive, Commercial Hunter",
+    "department": "1651 Velocity - Account Executives (NA)",
+    "team": null,
+    "location": "Chicago",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-11T12:03:29-05:00",
+    "updatedAt": "2026-12-15T17:31:41-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8379538",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate net new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "7277406",
+    "title": "Account Executive, Commercial (Hunter)",
+    "department": "1651 Velocity - Account Executives (NA)",
+    "team": null,
+    "location": "Chicago",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2025-12-03T11:34:54-05:00",
+    "updatedAt": "2026-12-15T17:31:42-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=7277406",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate net new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8411021",
+    "title": "Account Executive, Commercial Scaled Grower",
+    "department": "1185 Account Executives (EMEA)",
+    "team": null,
+    "location": "Dublin",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-23T05:29:30-05:00",
+    "updatedAt": "2026-12-15T17:30:22-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8411021",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8352489",
+    "title": "Account Executive, Commercial & SMB (India)",
+    "department": "1195 Account Executives (APAC)",
+    "team": null,
+    "location": "Bangalore",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-10T22:43:54-05:00",
+    "updatedAt": "2026-12-15T17:30:31-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8352489",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8201690",
+    "title": "Account Executive, DACH, Commercial (Existing Business)",
+    "department": "1185 Account Executives (EMEA)",
+    "team": null,
+    "location": "Dublin or Germany (Berlin or Remote)",
+    "isRemote": true,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-09-14T13:14:36-04:00",
+    "updatedAt": "2026-12-15T17:30:22-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8201690",
+    "descriptionSnippet": "Account Executive, DACH, Commercial (Existing Business) About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies, from the world’s largest enterprises to the most ambitious startups, use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "8319488",
+    "title": "Account Executive- Enterprise Grower",
+    "department": "1185 Account Executives (EMEA)",
+    "team": null,
+    "location": "London",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-11-02T04:45:37-05:00",
+    "updatedAt": "2026-12-15T17:30:28-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=8319488",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "greenhouse",
+    "companySlug": "stripe",
+    "jobId": "7993151",
+    "title": "Account Executive, Enterprise (Grower)",
+    "department": "1175 Enterprise - Account Executives (NA)",
+    "team": null,
+    "location": "US-New York, US-Chicago",
+    "isRemote": false,
+    "employmentType": null,
+    "compensationText": null,
+    "publishedAt": "2026-06-09T13:38:22-04:00",
+    "updatedAt": "2026-12-15T17:31:43-05:00",
+    "jobUrl": "https://stripe.com/jobs/search?gh_jid=7993151",
+    "descriptionSnippet": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an...",
+    "scrapedAt": "2026-12-17T08:33:10.030251+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "6ed76ce8-4156-4b60-b120-403538bd66cd",
+    "title": "Administrative Business Partner",
+    "department": "Administrative",
+    "team": "Administrative",
+    "location": "Singapore, Singapore",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2026-08-11T17:38:11.368000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd",
+    "descriptionSnippet": "The Role Our team of Administrative Business Partners does more than just support our leaders: we're the backbone of the busiest people at Palantir. We build positive relationships with the people we support and anticipate their needs without being asked. Our passion for helping others makes us an invaluable resource at Palantir! As an Administrative Business Partner, you will be handling a...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "ac978161-6f46-4f6b-ad9e-a258e642751c",
+    "title": "Administrative Business Partner",
+    "department": "Administrative",
+    "team": "Administrative",
+    "location": "London, United Kingdom",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2024-03-25T21:50:16.463000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c",
+    "descriptionSnippet": "The Role Our team of Administrative Business Partners does more than just support our leaders: we're the backbone of the busiest people at Palantir. We build positive relationships with the people we support and anticipate their needs without being asked. Our passion for helping others makes us an invaluable resource at Palantir! As an Administrative Business Partner, you will be handling a...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "e8576397-de3b-41dd-8c34-34cad0e2ad4f",
+    "title": "Administrative Business Partner - UK Government",
+    "department": "Administrative",
+    "team": "Administrative",
+    "location": "London, United Kingdom",
+    "isRemote": false,
+    "employmentType": "Fixed-Term",
+    "compensationText": null,
+    "publishedAt": "2026-12-15T16:04:18.158000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/e8576397-de3b-41dd-8c34-34cad0e2ad4f",
+    "descriptionSnippet": "The Role Our team of Administrative Business Partners does more than just support our leaders: we're the backbone of the busiest people at Palantir. We build positive relationships with the people we support and anticipate their needs without being asked. Our passion for helping others makes us an invaluable resource at Palantir! As an Administrative Business Partner, you will be handling a...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "10dfc8bc-99ad-4ca2-ab76-853cb90a92c2",
+    "title": "Backend Software Engineer - Application Development",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "London, United Kingdom",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2024-03-11T20:25:07.256000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2",
+    "descriptionSnippet": "The Role Backend Software Engineers at Palantir build software at scale to transform how organisations use data. Our Software Engineers are involved throughout the product lifecycle, from idea generation, design, prototyping, and production delivery. You will collaborate closely with technical and non-technical teammates to understand our customers' problems and build products that solve them....",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "ab7e3425-81d5-4705-a7b5-cd60c8a45cdb",
+    "title": "Backend Software Engineer - Application Development",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2024-03-11T21:04:42.166000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb",
+    "descriptionSnippet": "The Role Backend Software Engineers at Palantir build software at scale to transform how organisations use data. Our Software Engineers are involved throughout the product lifecycle, from idea generation, design, prototyping, and production delivery. You will collaborate closely with technical and non-technical teammates to understand our customers' problems and build products that solve them....",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "9aadca04-df88-4b46-95d8-c3b2628b30b0",
+    "title": "Backend Software Engineer - Data Connectors",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2026-11-04T20:57:06.330000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/9aadca04-df88-4b46-95d8-c3b2628b30b0",
+    "descriptionSnippet": "A World-Changing Company Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more. The Role The Connectivity team builds the software that connects Palantir’s platform to customer...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "1345438c-ebfc-4fa5-b545-30c1414f317c",
+    "title": "Backend Software Engineer - Defense",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "Washington, D.C.",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2025-02-24T22:18:51.334000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
+    "descriptionSnippet": "The Role Palantir's defense product vertical builds mission-critical products for the modern warfighter. We provide a complete ecosystem where customers can securely integrate and visualize their data, and build sophisticated, full-fledged programs such as common operating pictures, alert-triaging inboxes, and resource allocation planning tools driven by rich-ML models. Our customers use our...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "a8174f9c-6f46-46b4-8e15-d1ff9e37c9eb",
+    "title": "Backend Software Engineer - Defense",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "Palo Alto, CA",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2025-02-24T22:19:12.105000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/a8174f9c-6f46-46b4-8e15-d1ff9e37c9eb",
+    "descriptionSnippet": "The Role Palantir's defense product vertical builds mission-critical products for the modern warfighter. We provide a complete ecosystem where customers can securely integrate and visualize their data, and build sophisticated, full-fledged programs such as common operating pictures, alert-triaging inboxes, and resource allocation planning tools driven by rich-ML models. Our customers use our...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "d33e0c31-ac7e-4f57-ba74-36f2df6ae2f5",
+    "title": "Backend Software Engineer - Defense",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2025-02-24T22:19:35.088000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/d33e0c31-ac7e-4f57-ba74-36f2df6ae2f5",
+    "descriptionSnippet": "The Role Palantir's defense product vertical builds mission-critical products for the modern warfighter. We provide a complete ecosystem where customers can securely integrate and visualize their data, and build sophisticated, full-fledged programs such as common operating pictures, alert-triaging inboxes, and resource allocation planning tools driven by rich-ML models. Our customers use our...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "6fe5515f-f677-4d98-8ac2-1775a425f5e7",
+    "title": "Backend Software Engineer - Infrastructure",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2025-08-06T19:28:07.190000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/6fe5515f-f677-4d98-8ac2-1775a425f5e7",
+    "descriptionSnippet": "The Role Software Engineers at Palantir build software at scale to transform how organizations use data. Our Software Engineers are involved throughout the product lifecycle, from idea generation, design, prototyping, and production delivery. You will collaborate closely with technical and non-technical teammates to understand our customers' problems and build products that solve them. We...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "f70cdff7-c62f-4b73-a136-909e5e3d1891",
+    "title": "Backend Software Engineer - Infrastructure",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "London, United Kingdom",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2024-02-20T18:13:10.131000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/f70cdff7-c62f-4b73-a136-909e5e3d1891",
+    "descriptionSnippet": "The Role Backend Software Engineers at Palantir build software at scale to transform how organizations use data. Our Software Engineers are involved throughout the product lifecycle, from idea generation, design, prototyping, and production delivery. You will collaborate closely with technical and non-technical teammates to understand our customers' problems and build products that solve them....",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "aaee4d20-7f1b-48b1-ad23-d52ffbf42a49",
+    "title": "Backend Software Engineer - Infrastructure, Foundations",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "London, United Kingdom",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": null,
+    "publishedAt": "2026-03-26T12:35:39.111000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/aaee4d20-7f1b-48b1-ad23-d52ffbf42a49",
+    "descriptionSnippet": "The Role Backend Software Engineers at Palantir build software at scale to transform how organisations use data. Our Software Engineers are involved throughout the product lifecycle, from idea generation, design, prototyping, and production delivery. You will collaborate closely with technical and non-technical teammates to understand our customers' problems and build products that solve them....",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "fb2d3222-dbd8-4e03-8d39-47b820e9509c",
+    "title": "Backend Software Engineer - Infrastructure, Foundations",
+    "department": "Dev",
+    "team": "Dev",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$135,000 - $200,000/year",
+    "publishedAt": "2024-02-20T17:22:27.920000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/fb2d3222-dbd8-4e03-8d39-47b820e9509c",
+    "descriptionSnippet": "The Role Backend Software Engineers at Palantir build software at scale to transform how organizations use data. Our Software Engineers are involved throughout the product lifecycle, from idea generation, design, prototyping, and production delivery. You will collaborate closely with technical and non-technical teammates to understand our customers' problems and build products that solve them....",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "f163223b-db5d-4c6d-b73f-0a2eaf85583f",
+    "title": "Commercial Administrative Business Partner",
+    "department": "Administrative",
+    "team": "Administrative",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$28/hour",
+    "publishedAt": "2026-06-05T15:18:03.975000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/f163223b-db5d-4c6d-b73f-0a2eaf85583f",
+    "descriptionSnippet": "The Role Our team of Administrative Business Partners does more than just support our leaders: we’re the backbone of the busiest people at Palantir. We build positive relationships with the people we support and anticipate their needs without being asked. Our passion for helping others makes us an invaluable resource at Palantir! As an Administrative Business Partner, you will be handling a...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  },
+  {
+    "sourceAts": "lever",
+    "companySlug": "palantir",
+    "jobId": "45241c61-11af-45b5-86a0-a5302c028d6d",
+    "title": "Commercial Contracts Specialist",
+    "department": "Legal",
+    "team": "Legal",
+    "location": "New York, NY",
+    "isRemote": false,
+    "employmentType": "Full-time",
+    "compensationText": "$90,000 - $165,000/year",
+    "publishedAt": "2022-03-23T22:06:43.684000+00:00",
+    "updatedAt": null,
+    "jobUrl": "https://jobs.lever.co/palantir/45241c61-11af-45b5-86a0-a5302c028d6d",
+    "descriptionSnippet": "The Role Palantir’s in-house legal team works to proactively address legal issues so that Palantir can continue to drive positive impact in the world. As a Commercial Contracts Specialist, you will be a non-attorney partnering closely with Commercial Counsel to effectively support our rapidly growing portfolio of commercial customers. In this role, you will also work closely with Palantir’s...",
+    "scrapedAt": "2026-12-17T08:33:11.692308+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'unified-ats-jobs-scraper-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

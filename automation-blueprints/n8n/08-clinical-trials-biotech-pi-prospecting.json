@@ -1,0 +1,302 @@
+{
+  "id": "2eaccaf9-9523-58a8-b23a-a2203fcd5613",
+  "name": "08 - ClinicalTrials.gov Biotech Sponsor & PI Prospecting",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "3b839ffa-d58a-5046-aad0-aa330d440d39",
+      "name": "Weekly ClinicalTrials Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchTerm\": \"oncology\", \"condition\": \"\", \"sponsor\": \"\", \"statuses\": [\"RECRUITING\"], \"industrySponsorsOnly\": true, \"maxStudies\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "abd2129c-0eef-5fce-851c-74d23399db04",
+      "name": "Fetch Recruiting Industry Trials",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "4abaeb43-fb5a-5eda-8132-d9c3b946a03e",
+              "leftValue": "={{ Boolean($json.sponsor || ($json.contacts && $json.contacts.length > 0)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ec83120f-2f64-516b-ac51-83fc246cb725",
+      "name": "Has PI or Sponsor Contact",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4433a8b6-119a-5006-8e61-a162f1d644dd",
+              "name": "nctId",
+              "value": "={{ $json.nctId }}",
+              "type": "string"
+            },
+            {
+              "id": "076da01e-1e86-5971-b513-05728477577d",
+              "name": "title",
+              "value": "={{ $json.briefTitle || $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "49c55a6a-e340-524c-b279-26e2c0c24320",
+              "name": "sponsor",
+              "value": "={{ $json.leadSponsor || $json.sponsor }}",
+              "type": "string"
+            },
+            {
+              "id": "62944730-9a96-5c01-bb3f-59ed8f0d7b52",
+              "name": "phase",
+              "value": "={{ ($json.phases || []).join(', ') || $json.phase || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "677e7cd4-225c-5f5a-b5da-0e25ecfa911d",
+              "name": "contactEmails",
+              "value": "={{ ($json.emails || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "54f7d4c8-eadc-55a2-b7fc-05f5833d8bf5",
+              "name": "status",
+              "value": "={{ $json.overallStatus || 'RECRUITING' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "832aa936-9f57-5e59-91f3-488cd9f3e6dd",
+      "name": "Format Biotech Sponsor Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ClinicalTrials_Biotech_PIs",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "664c65ee-5157-5f69-9fc8-b86b09c0dc44",
+      "name": "Save Biotech Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_WEBHOOK_URL || 'https://hooks.example.com/crm-ingest' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Source",
+              "value": "apify-murmuring-booth-clinical-trials"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "4a41be0a-0ddb-5756-a634-56bc5c9816cb",
+      "name": "Push to LifeSciences CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly ClinicalTrials Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch Recruiting Industry Trials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Recruiting Industry Trials": {
+      "main": [
+        [
+          {
+            "node": "Has PI or Sponsor Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has PI or Sponsor Contact": {
+      "main": [
+        [
+          {
+            "node": "Format Biotech Sponsor Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Biotech Sponsor Lead": {
+      "main": [
+        [
+          {
+            "node": "Save Biotech Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Push to LifeSciences CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "737c0f47-8b37-5839-8aa8-2ce4bca8de90",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Pulls recruiting industry-sponsored clinical trials from ClinicalTrials.gov v2 and extracts sponsor & Principal Investigator contacts.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "a85154ff-e97c-531a-a3bb-9fd594d361bf",
+      "name": "Biotech"
+    },
+    {
+      "id": "4400e7d0-51aa-5626-96ff-5015f6c7916f",
+      "name": "Pharma"
+    },
+    {
+      "id": "e6b408d6-a009-5119-b4e4-3966532ea590",
+      "name": "ClinicalTrials"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

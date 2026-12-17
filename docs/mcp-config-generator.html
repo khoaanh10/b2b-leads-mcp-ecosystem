@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Config Generator — Claude Desktop &amp; Cursor Setup | Murmuring Booth</title>
+  <meta name="description" content="Select from 25 murmuring_booth Apify Actors to generate ready-to-use claude_desktop_config.json, .cursor/mcp.json, and npx @murmuring-booth/b2b-leads-mcp configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/mcp-config-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCP Config Generator — Claude Desktop &amp; Cursor Setup | Murmuring Booth">
+  <meta property="og:description" content="Select from 25 murmuring_booth Apify Actors to generate ready-to-use claude_desktop_config.json, .cursor/mcp.json, and npx @murmuring-booth/b2b-leads-mcp configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/mcp-config-generator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP Config Generator — Claude Desktop &amp; Cursor Setup | Murmuring Booth">
+  <meta name="twitter:description" content="Select from 25 murmuring_booth Apify Actors to generate ready-to-use claude_desktop_config.json, .cursor/mcp.json, and npx @murmuring-booth/b2b-leads-mcp configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Murmuring Booth MCP Config Generator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/mcp-config-generator.html",
+  "description": "Interactive Model Context Protocol (MCP) configuration generator for Claude Desktop, Cursor IDE, and npx @murmuring-booth/b2b-leads-mcp across 25 Apify B2B intelligence Actors.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  }
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#actors" class="">25 Actors</a>
+      <a href="index.html#playbooks" class="">Playbooks</a>
+      <a href="mcp-config-generator.html" class="active">MCP Generator</a>
+      <a href="roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <span>MCP Config Generator</span>
+      </nav>
+      <span class="hero-eyebrow">Model Context Protocol (MCP) &bull; Claude Desktop &amp; Cursor</span>
+      <h1 class="hero-title-gradient">Interactive MCP Config Generator</h1>
+      <p class="hero-subtitle">
+        Check the <code>murmuring_booth</code> Actors you want your AI agent to invoke. Copy or download ready-to-use JSON configs for Claude Desktop, Cursor, or <code>npx @murmuring-booth/b2b-leads-mcp</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <!-- Left: Actor Selection -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:1rem;">
+            <div>
+              <h2 style="font-size:1.25rem;margin-bottom:0.2rem;">1. Select Apify Actors</h2>
+              <p style="font-size:0.86rem;" id="selected-count">5 of 25 Actors selected</p>
+            </div>
+            <div class="badge-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-select-all">Select All</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-all">Clear</button>
+            </div>
+          </div>
+
+          <div class="badge-row mb-2">
+            <button type="button" class="filter-pill preset-btn" data-preset="outbound">Outbound Sales Stack</button>
+            <button type="button" class="filter-pill preset-btn" data-preset="ecom">E-Commerce &amp; SaaS</button>
+            <button type="button" class="filter-pill preset-btn" data-preset="creators">Creators &amp; Media</button>
+            <button type="button" class="filter-pill preset-btn" data-preset="gov">Gov &amp; Biotech</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="apify-token-input">
+              <span>Apify API Token (optional, stays in browser)</span>
+            </label>
+            <input type="text" id="apify-token-input" class="input mono" placeholder="YOUR_APIFY_TOKEN">
+          </div>
+
+          <div class="actor-checklist" id="actor-checklist">
+            <label class="actor-check-item" data-category="Hiring &amp; Recruiting">
+  <input type="checkbox" class="actor-checkbox" value="unified-ats-jobs-scraper" checked>
+  <div>
+    <div class="actor-check-title">Unified ATS Jobs Scraper (Greenhouse, Lever &amp; Ashby)</div>
+    <div class="actor-check-meta">murmuring_booth/unified-ats-jobs-scraper &bull; $1.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="E-Commerce &amp; SaaS">
+  <input type="checkbox" class="actor-checkbox" value="shopify-leads-catalog" checked>
+  <div>
+    <div class="actor-check-title">Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher</div>
+    <div class="actor-check-meta">murmuring_booth/shopify-leads-catalog &bull; $1.80/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Mobile &amp; Apps">
+  <input type="checkbox" class="actor-checkbox" value="appstore-aso-reviews" checked>
+  <div>
+    <div class="actor-check-title">Apple App Store ASO Metadata &amp; Multi-Country Reviews Scraper</div>
+    <div class="actor-check-meta">murmuring_booth/appstore-aso-reviews &bull; $1.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Mobile &amp; Apps">
+  <input type="checkbox" class="actor-checkbox" value="google-play-reviews-intel" checked>
+  <div>
+    <div class="actor-check-title">Google Play App Intelligence, Dev Contacts &amp; Reviews API</div>
+    <div class="actor-check-meta">murmuring_booth/google-play-reviews-intel &bull; $1.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Creators &amp; Media">
+  <input type="checkbox" class="actor-checkbox" value="substack-creator-leads" checked>
+  <div>
+    <div class="actor-check-title">Substack Newsletter Discovery, Creator Leads &amp; Archive</div>
+    <div class="actor-check-meta">murmuring_booth/substack-creator-leads &bull; $2.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Startup &amp; Funding">
+  <input type="checkbox" class="actor-checkbox" value="sec-form-d-startup-leads" >
+  <div>
+    <div class="actor-check-title">SEC Form D Funded Startups &amp; Executive Leads Scraper</div>
+    <div class="actor-check-meta">murmuring_booth/sec-form-d-startup-leads &bull; $2.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Startup &amp; Funding">
+  <input type="checkbox" class="actor-checkbox" value="yc-startup-founder-leads" >
+  <div>
+    <div class="actor-check-title">Y Combinator Startups, Founders &amp; Hiring Signals Scraper</div>
+    <div class="actor-check-meta">murmuring_booth/yc-startup-founder-leads &bull; $2.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="E-Commerce &amp; SaaS">
+  <input type="checkbox" class="actor-checkbox" value="domain-contact-tech-leads" >
+  <div>
+    <div class="actor-check-title">B2B Domain Email, Socials &amp; 35+ Tech-Stack Enricher</div>
+    <div class="actor-check-meta">murmuring_booth/domain-contact-tech-leads &bull; $1.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="E-Commerce &amp; SaaS">
+  <input type="checkbox" class="actor-checkbox" value="chrome-webstore-intel" >
+  <div>
+    <div class="actor-check-title">Chrome Web Store Stats, Abandonment &amp; Publisher Leads</div>
+    <div class="actor-check-meta">murmuring_booth/chrome-webstore-intel &bull; $1.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Gov, Biotech &amp; DevTools">
+  <input type="checkbox" class="actor-checkbox" value="clinical-trials-sponsor-leads" >
+  <div>
+    <div class="actor-check-title">ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads</div>
+    <div class="actor-check-meta">murmuring_booth/clinical-trials-sponsor-leads &bull; $2.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Creators &amp; Media">
+  <input type="checkbox" class="actor-checkbox" value="podcast-host-email-leads" >
+  <div>
+    <div class="actor-check-title">Podcast Host Email &amp; Active Show Leads Scraper</div>
+    <div class="actor-check-meta">murmuring_booth/podcast-host-email-leads &bull; $2.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="E-Commerce &amp; SaaS">
+  <input type="checkbox" class="actor-checkbox" value="woocommerce-leads-catalog" >
+  <div>
+    <div class="actor-check-title">WooCommerce Store Catalog, Contacts &amp; Plugins Enricher</div>
+    <div class="actor-check-meta">murmuring_booth/woocommerce-leads-catalog &bull; $1.80/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Creators &amp; Media">
+  <input type="checkbox" class="actor-checkbox" value="google-news-pr-monitor" >
+  <div>
+    <div class="actor-check-title">Google News Multi-Country PR &amp; Brand Monitor API</div>
+    <div class="actor-check-meta">murmuring_booth/google-news-pr-monitor &bull; $1.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Hiring &amp; Recruiting">
+  <input type="checkbox" class="actor-checkbox" value="remote-jobs-mega-feed" >
+  <div>
+    <div class="actor-check-title">Remote Jobs Mega-Aggregator (Remotive, Jobicy, Himalayas)</div>
+    <div class="actor-check-meta">murmuring_booth/remote-jobs-mega-feed &bull; $1.20/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="E-Commerce &amp; SaaS">
+  <input type="checkbox" class="actor-checkbox" value="domain-whois-dns-security" >
+  <div>
+    <div class="actor-check-title">Domain WHOIS/RDAP, DNS &amp; Email Security Audit Enricher</div>
+    <div class="actor-check-meta">murmuring_booth/domain-whois-dns-security &bull; $1.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Startup &amp; Funding">
+  <input type="checkbox" class="actor-checkbox" value="hn-hiring-launch-leads" >
+  <div>
+    <div class="actor-check-title">Hacker News Who-Is-Hiring &amp; Startup Launch Leads API</div>
+    <div class="actor-check-meta">murmuring_booth/hn-hiring-launch-leads &bull; $1.80/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Gov, Biotech &amp; DevTools">
+  <input type="checkbox" class="actor-checkbox" value="us-federal-contract-leads" >
+  <div>
+    <div class="actor-check-title">US Federal Contract Awards &amp; GovCon Vendor Leads API</div>
+    <div class="actor-check-meta">murmuring_booth/us-federal-contract-leads &bull; $2.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Creators &amp; Media">
+  <input type="checkbox" class="actor-checkbox" value="youtube-video-intel-api" >
+  <div>
+    <div class="actor-check-title">YouTube Video Intel, Sponsor Links &amp; Metadata Scraper</div>
+    <div class="actor-check-meta">murmuring_booth/youtube-video-intel-api &bull; $1.20/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Gov, Biotech &amp; DevTools">
+  <input type="checkbox" class="actor-checkbox" value="openfda-recalls-intel" >
+  <div>
+    <div class="actor-check-title">OpenFDA Drug, Device &amp; Food Recalls Intelligence API</div>
+    <div class="actor-check-meta">murmuring_booth/openfda-recalls-intel &bull; $2.20/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Gov, Biotech &amp; DevTools">
+  <input type="checkbox" class="actor-checkbox" value="devtools-maintainer-leads" >
+  <div>
+    <div class="actor-check-title">DevTools &amp; OSS Maintainer Leads (npm, PyPI, Docker Hub)</div>
+    <div class="actor-check-meta">murmuring_booth/devtools-maintainer-leads &bull; $2.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Gov, Biotech &amp; DevTools">
+  <input type="checkbox" class="actor-checkbox" value="arxiv-openalex-researchers" >
+  <div>
+    <div class="actor-check-title">ArXiv &amp; OpenAlex AI/Biotech Researcher &amp; Lab Leads API</div>
+    <div class="actor-check-meta">murmuring_booth/arxiv-openalex-researchers &bull; $2.00/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Startup &amp; Funding">
+  <input type="checkbox" class="actor-checkbox" value="dexscreener-token-intel" >
+  <div>
+    <div class="actor-check-title">DexScreener New Crypto Tokens, Liquidity &amp; Socials API</div>
+    <div class="actor-check-meta">murmuring_booth/dexscreener-token-intel &bull; $1.50/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Creators &amp; Media">
+  <input type="checkbox" class="actor-checkbox" value="mastodon-fediverse-leads" >
+  <div>
+    <div class="actor-check-title">Mastodon &amp; Fediverse Brand Monitor &amp; Creator Leads API</div>
+    <div class="actor-check-meta">murmuring_booth/mastodon-fediverse-leads &bull; $1.20/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="E-Commerce &amp; SaaS">
+  <input type="checkbox" class="actor-checkbox" value="sitemap-jsonld-extractor" >
+  <div>
+    <div class="actor-check-title">Universal Sitemap &amp; Schema.org JSON-LD Data Extractor</div>
+    <div class="actor-check-meta">murmuring_booth/sitemap-jsonld-extractor &bull; $1.40/1k</div>
+  </div>
+</label>
+<label class="actor-check-item" data-category="Creators &amp; Media">
+  <input type="checkbox" class="actor-checkbox" value="devto-author-sponsor-leads" >
+  <div>
+    <div class="actor-check-title">Dev.to Technical Writer &amp; DevRel Sponsor Leads Scraper</div>
+    <div class="actor-check-meta">murmuring_booth/devto-author-sponsor-leads &bull; $1.50/1k</div>
+  </div>
+</label>
+          </div>
+        </div>
+
+        <!-- Right: Generated Config Output -->
+        <div class="tabs-container" data-tabs="mcp-output">
+          <div class="tabs-header">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="out-claude" role="tab">claude_desktop_config.json</button>
+              <button type="button" class="tab-btn" data-tab="out-cursor" role="tab">.cursor/mcp.json</button>
+              <button type="button" class="tab-btn" data-tab="out-npx" role="tab">npx @murmuring-booth/b2b-leads-mcp</button>
+            </div>
+          </div>
+
+          <div class="tab-panel active" data-panel="out-claude">
+            <div class="code-toolbar">
+              <span>Paste into <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> or <code>%APPDATA%\Claude\claude_desktop_config.json</code></span>
+              <div class="badge-row">
+                <button type="button" class="btn btn-secondary btn-sm copy-out-btn" data-target="code-claude">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm dl-out-btn" data-target="code-claude" data-filename="claude_desktop_config.json">Download</button>
+              </div>
+            </div>
+            <pre><code id="code-claude"></code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="out-cursor">
+            <div class="code-toolbar">
+              <span>Save to <code>.cursor/mcp.json</code> in your project root</span>
+              <div class="badge-row">
+                <button type="button" class="btn btn-secondary btn-sm copy-out-btn" data-target="code-cursor">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm dl-out-btn" data-target="code-cursor" data-filename="mcp.json">Download</button>
+              </div>
+            </div>
+            <pre><code id="code-cursor"></code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="out-npx">
+            <div class="code-toolbar">
+              <span>Run directly with <code>npx @murmuring-booth/b2b-leads-mcp</code></span>
+              <div class="badge-row">
+                <button type="button" class="btn btn-secondary btn-sm copy-out-btn" data-target="code-npx">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm dl-out-btn" data-target="code-npx" data-filename="b2b-leads-mcp.json">Download</button>
+              </div>
+            </div>
+            <pre><code id="code-npx"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner mt-3">
+        <div>
+          <h3>Need an Apify API Token?</h3>
+          <p>Every Murmuring Booth Actor runs on your Apify account with transparent Pay-Per-Event pricing and free starter credit.</p>
+        </div>
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Open Apify Store Profile &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="sitemap.xml">XML Sitemap</a></li>
+          <li><a href="robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="actors-catalog-data" type="application/json">[
+  {
+    "slug": "unified-ats-jobs-scraper",
+    "title": "Unified ATS Jobs Scraper (Greenhouse, Lever & Ashby)",
+    "category": "Hiring & Recruiting",
+    "price_1k": 1.5
+  },
+  {
+    "slug": "shopify-leads-catalog",
+    "title": "Shopify Catalog, B2B Contacts & Tech Stack Enricher",
+    "category": "E-Commerce & SaaS",
+    "price_1k": 1.8
+  },
+  {
+    "slug": "appstore-aso-reviews",
+    "title": "Apple App Store ASO Metadata & Multi-Country Reviews Scraper",
+    "category": "Mobile & Apps",
+    "price_1k": 1.0
+  },
+  {
+    "slug": "google-play-reviews-intel",
+    "title": "Google Play App Intelligence, Dev Contacts & Reviews API",
+    "category": "Mobile & Apps",
+    "price_1k": 1.0
+  },
+  {
+    "slug": "substack-creator-leads",
+    "title": "Substack Newsletter Discovery, Creator Leads & Archive",
+    "category": "Creators & Media",
+    "price_1k": 2.0
+  },
+  {
+    "slug": "sec-form-d-startup-leads",
+    "title": "SEC Form D Funded Startups & Executive Leads Scraper",
+    "category": "Startup & Funding",
+    "price_1k": 2.5
+  },
+  {
+    "slug": "yc-startup-founder-leads",
+    "title": "Y Combinator Startups, Founders & Hiring Signals Scraper",
+    "category": "Startup & Funding",
+    "price_1k": 2.0
+  },
+  {
+    "slug": "domain-contact-tech-leads",
+    "title": "B2B Domain Email, Socials & 35+ Tech-Stack Enricher",
+    "category": "E-Commerce & SaaS",
+    "price_1k": 1.5
+  },
+  {
+    "slug": "chrome-webstore-intel",
+    "title": "Chrome Web Store Stats, Abandonment & Publisher Leads",
+    "category": "E-Commerce & SaaS",
+    "price_1k": 1.5
+  },
+  {
+    "slug": "clinical-trials-sponsor-leads",
+    "title": "ClinicalTrials.gov Sponsors, PI Contacts & Pipeline Leads",
+    "category": "Gov, Biotech & DevTools",
+    "price_1k": 2.5
+  },
+  {
+    "slug": "podcast-host-email-leads",
+    "title": "Podcast Host Email & Active Show Leads Scraper",
+    "category": "Creators & Media",
+    "price_1k": 2.0
+  },
+  {
+    "slug": "woocommerce-leads-catalog",
+    "title": "WooCommerce Store Catalog, Contacts & Plugins Enricher",
+    "category": "E-Commerce & SaaS",
+    "price_1k": 1.8
+  },
+  {
+    "slug": "google-news-pr-monitor",
+    "title": "Google News Multi-Country PR & Brand Monitor API",
+    "category": "Creators & Media",
+    "price_1k": 1.0
+  },
+  {
+    "slug": "remote-jobs-mega-feed",
+    "title": "Remote Jobs Mega-Aggregator (Remotive, Jobicy, Himalayas)",
+    "category": "Hiring & Recruiting",
+    "price_1k": 1.2
+  },
+  {
+    "slug": "domain-whois-dns-security",
+    "title": "Domain WHOIS/RDAP, DNS & Email Security Audit Enricher",
+    "category": "E-Commerce & SaaS",
+    "price_1k": 1.5
+  },
+  {
+    "slug": "hn-hiring-launch-leads",
+    "title": "Hacker News Who-Is-Hiring & Startup Launch Leads API",
+    "category": "Startup & Funding",
+    "price_1k": 1.8
+  },
+  {
+    "slug": "us-federal-contract-leads",
+    "title": "US Federal Contract Awards & GovCon Vendor Leads API",
+    "category": "Gov, Biotech & DevTools",
+    "price_1k": 2.5
+  },
+  {
+    "slug": "youtube-video-intel-api",
+    "title": "YouTube Video Intel, Sponsor Links & Metadata Scraper",
+    "category": "Creators & Media",
+    "price_1k": 1.2
+  },
+  {
+    "slug": "openfda-recalls-intel",
+    "title": "OpenFDA Drug, Device & Food Recalls Intelligence API",
+    "category": "Gov, Biotech & DevTools",
+    "price_1k": 2.2
+  },
+  {
+    "slug": "devtools-maintainer-leads",
+    "title": "DevTools & OSS Maintainer Leads (npm, PyPI, Docker Hub)",
+    "category": "Gov, Biotech & DevTools",
+    "price_1k": 2.0
+  },
+  {
+    "slug": "arxiv-openalex-researchers",
+    "title": "ArXiv & OpenAlex AI/Biotech Researcher & Lab Leads API",
+    "category": "Gov, Biotech & DevTools",
+    "price_1k": 2.0
+  },
+  {
+    "slug": "dexscreener-token-intel",
+    "title": "DexScreener New Crypto Tokens, Liquidity & Socials API",
+    "category": "Startup & Funding",
+    "price_1k": 1.5
+  },
+  {
+    "slug": "mastodon-fediverse-leads",
+    "title": "Mastodon & Fediverse Brand Monitor & Creator Leads API",
+    "category": "Creators & Media",
+    "price_1k": 1.2
+  },
+  {
+    "slug": "sitemap-jsonld-extractor",
+    "title": "Universal Sitemap & Schema.org JSON-LD Data Extractor",
+    "category": "E-Commerce & SaaS",
+    "price_1k": 1.4
+  },
+  {
+    "slug": "devto-author-sponsor-leads",
+    "title": "Dev.to Technical Writer & DevRel Sponsor Leads Scraper",
+    "category": "Creators & Media",
+    "price_1k": 1.5
+  }
+]</script>
+<script>
+(function () {
+  var checkboxes = Array.from(document.querySelectorAll('.actor-checkbox'));
+  var tokenInput = document.getElementById('apify-token-input');
+  var countEl = document.getElementById('selected-count');
+
+  var presets = {
+    outbound: [
+      'unified-ats-jobs-scraper',
+      'sec-form-d-startup-leads',
+      'yc-startup-founder-leads',
+      'domain-contact-tech-leads',
+      'hn-hiring-launch-leads'
+    ],
+    ecom: [
+      'shopify-leads-catalog',
+      'woocommerce-leads-catalog',
+      'domain-contact-tech-leads',
+      'domain-whois-dns-security',
+      'chrome-webstore-intel',
+      'sitemap-jsonld-extractor'
+    ],
+    creators: [
+      'substack-creator-leads',
+      'podcast-host-email-leads',
+      'youtube-video-intel-api',
+      'devto-author-sponsor-leads',
+      'mastodon-fediverse-leads',
+      'google-news-pr-monitor'
+    ],
+    gov: [
+      'us-federal-contract-leads',
+      'clinical-trials-sponsor-leads',
+      'openfda-recalls-intel',
+      'devtools-maintainer-leads',
+      'arxiv-openalex-researchers'
+    ]
+  };
+
+  function renderConfigs() {
+    var selected = checkboxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
+    var token = (tokenInput.value || '').trim() || 'YOUR_APIFY_TOKEN';
+    countEl.textContent = selected.length + ' of ' + checkboxes.length + ' Actors selected';
+
+    var actorIds = selected.map(function (s) { return 'murmuring_booth/' + s; });
+    var actorsCsv = actorIds.join(',');
+
+    var claudeConfig = {
+      mcpServers: {
+        'murmuring-booth-apify': {
+          command: 'npx',
+          args: ['-y', '@apify/actors-mcp-server', '--actors', actorsCsv || 'murmuring_booth/unified-ats-jobs-scraper'],
+          env: { APIFY_TOKEN: token }
+        }
+      }
+    };
+
+    var cursorConfig = {
+      mcpServers: {
+        'murmuring-booth-b2b': {
+          command: 'npx',
+          args: ['-y', '@apify/actors-mcp-server', '--actors', actorsCsv || 'murmuring_booth/unified-ats-jobs-scraper'],
+          env: { APIFY_TOKEN: token }
+        }
+      }
+    };
+
+    var npxConfig = {
+      mcpServers: {
+        'b2b-leads-mcp': {
+          command: 'npx',
+          args: ['-y', '@murmuring-booth/b2b-leads-mcp', '--actors', selected.join(',') || 'unified-ats-jobs-scraper'],
+          env: { APIFY_TOKEN: token }
+        }
+      }
+    };
+
+    document.getElementById('code-claude').textContent = JSON.stringify(claudeConfig, null, 2);
+    document.getElementById('code-cursor').textContent = JSON.stringify(cursorConfig, null, 2);
+    document.getElementById('code-npx').textContent = JSON.stringify(npxConfig, null, 2);
+  }
+
+  checkboxes.forEach(function (cb) { cb.addEventListener('change', renderConfigs); });
+  tokenInput.addEventListener('input', renderConfigs);
+
+  document.getElementById('btn-select-all').addEventListener('click', function () {
+    checkboxes.forEach(function (cb) { cb.checked = true; });
+    renderConfigs();
+  });
+
+  document.getElementById('btn-clear-all').addEventListener('click', function () {
+    checkboxes.forEach(function (cb) { cb.checked = false; });
+    renderConfigs();
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var list = presets[btn.getAttribute('data-preset')] || [];
+      checkboxes.forEach(function (cb) { cb.checked = list.indexOf(cb.value) !== -1; });
+      renderConfigs();
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  document.querySelectorAll('.copy-out-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1500);
+      });
+    });
+  });
+
+  document.querySelectorAll('.dl-out-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      if (!el) return;
+      var blob = new Blob([el.textContent], { type: 'application/json;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = btn.getAttribute('data-filename') || 'mcp.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  });
+
+  renderConfigs();
+})();
+</script>
+</body>
+</html>

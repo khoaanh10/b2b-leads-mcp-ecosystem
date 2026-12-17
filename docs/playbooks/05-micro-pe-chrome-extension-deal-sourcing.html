@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Micro-PE Deal Sourcing: Finding Abandoned 10,000+ User Chrome Extensions Ready to Acquire | Murmuring Booth</title>
+  <meta name="description" content="Off-market Micro-PE &amp; M&amp;A playbook: programmatically discover 10,000+ user Chrome Web Store extensions abandoned for 180+ days, extract publisher emails, and audit monetization tech stacks at $1.50 per 1,000 targets.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/05-micro-pe-chrome-extension-deal-sourcing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Micro-PE Deal Sourcing: Finding Abandoned 10,000+ User Chrome Extensions Ready to Acquire">
+  <meta property="og:description" content="Bypass 4x&ndash;6x broker multiples on Acquire.com and Flippa. Build an automated Chrome Web Store abandonment scanner and publisher enrichment pipeline for $1.50/1k records.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/05-micro-pe-chrome-extension-deal-sourcing.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Micro-PE Deal Sourcing: Abandoned 10,000+ User Chrome Extensions">
+  <meta name="twitter:description" content="Automate off-market browser extension M&amp;A sourcing with Chrome Web Store abandonment signals and domain tech-stack enrichment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Micro-PE Deal Sourcing: Finding Abandoned 10,000+ User Chrome Extensions Ready to Acquire",
+  "description": "Technical M&A deal-sourcing playbook for Micro-PE funds and indie holding companies to programmatically find abandoned 10,000+ user Chrome extensions and enrich publisher domains.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal/"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "articleSection": "Micro-PE & M&A",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/05-micro-pe-chrome-extension-deal-sourcing.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does murmuring_booth/chrome-webstore-intel flag an abandoned acquisition target?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Actor computes daysSinceLastUpdate from the Chrome Web Store listing's lastUpdated date and evaluates isStaleOpportunity as true whenever usersCount >= staleMinUsers (default 10,000) and daysSinceLastUpdate >= staleDaysThreshold (default 180). Setting staleOnly: true emits only qualifying acquisition targets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why pair chrome-webstore-intel with murmuring_booth/domain-contact-tech-leads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chrome Web Store listings frequently show a generic Gmail address or a single support email. Feeding publisherWebsite into murmuring_booth/domain-contact-tech-leads extracts alternate founder/business emails, LinkedIn/GitHub/X profiles, and 35+ tech-stack signals so you can immediately verify whether the extension already has Stripe/Paddle billing or is completely unmonetized."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Chrome Web Store scraper require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. murmuring_booth/chrome-webstore-intel uses lightweight async HTTP extraction with automatic pagination past Chrome Web Store's initial 10 SSR results, keeping cost at a flat $1.50 per 1,000 extracted extension records on Apify Pay-Per-Event."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes a 10,000+ user stale Chrome extension attractive to a Micro-PE buyer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An extension with 10,000 to 100,000+ active weekly users, a 4.0+ rating, and 180+ days since its last commit already possesses organic Chrome Web Store SEO distribution and proven retention. Acquiring it off-market lets an operator add freemium Stripe/ExtensionPay billing, fix Manifest V3 regressions, and capture immediate high-margin MRR without paying a 4x-6x broker multiple."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run this deal-sourcing pipeline on a weekly schedule inside n8n or Clay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both chrome-webstore-intel and domain-contact-tech-leads support synchronous REST calls via Apify's run-sync-get-dataset-items endpoint, making it trivial to schedule a weekly n8n workflow or Clay table that alerts your M&A team whenever a high-traction extension crosses the 180-day abandonment threshold."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>05 &middot; Micro-PE Chrome Extension Deal Sourcing</span>
+      </nav>
+
+      <div class="badge-row mb-2">
+        <span class="badge badge-cyan">Micro-PE &amp; M&amp;A</span>
+        <span class="badge badge-accent">Primary: chrome-webstore-intel</span>
+        <span class="badge badge-emerald">Secondary: domain-contact-tech-leads</span>
+        <span class="badge">$1.50 / 1,000 Targets</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Micro-PE Deal Sourcing: Finding Abandoned 10,000+ User Chrome Extensions Ready to Acquire</h1>
+      <p class="hero-subtitle">
+        Stop bidding against 400 other buyers on Acquire.com and Flippa for over-shopped SaaS listings. Programmatically scan the Chrome Web Store for high-traction (10k&ndash;200k+ user) extensions untouched for 180+ days, verify whether they lack billing infrastructure, and reach the original developer directly for $1.50 per 1,000 records.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/chrome-webstore-intel" target="_blank" rel="noopener">Run Chrome Web Store Intel on Apify &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/chrome-webstore-intel.html">Inspect Actor Docs &amp; Samples</a>
+        <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">View Domain Tech-Stack Enricher</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.50</div>
+          <div class="kpi-label">Cost per 1,000 Chrome extensions scanned</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">isStaleOpportunity</div>
+          <div class="kpi-label">Built-in <code>usersCount</code> + abandonment filter</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">35+ Tech</div>
+          <div class="kpi-label">Monetization &amp; analytics stack detection</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-amber">0% Fee</div>
+          <div class="kpi-label">Off-market direct-to-founder deal flow</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="prose" style="max-width:none;">
+
+        <h2>1. Executive Problem Statement: Why Broker Marketplaces Destroy Micro-PE Alpha</h2>
+        <p>
+          If you operate a Micro-PE fund, search fund, or indie holding company targeting $10k&ndash;$250k software acquisitions, public marketplaces (Acquire.com, Flippa, Empire Flippers, Quiet Light) have a structural adverse-selection problem. By the time a browser extension or micro-SaaS hits a brokered listing, 200+ buyers receive the same teaser email, multiples inflate to 4x&ndash;6x SDE, and the seller is often exiting <em>because</em> organic traffic already peaked.
+        </p>
+        <p>
+          Meanwhile, traditional M&amp;A intelligence databases (PitchBook, Grata, Crunchbase, Apollo) are completely blind to the Chrome Web Store ecosystem. Thousands of profitable or easily monetizable Chrome extensions with 10,000 to 500,000+ active weekly users were built by solo developers who moved on to a full-time engineering job, launched another startup, or burned out during Chrome&rsquo;s Manifest V3 transition. Those assets never appear in Crunchbase because they have no Delaware C-Corp, no VC round, and no LinkedIn company page.
+        </p>
+        <ul>
+          <li><strong>Organic Distribution Already Won:</strong> Ranking top-5 on Chrome Web Store for keywords like &ldquo;tab manager,&rdquo; &ldquo;SEO audit,&rdquo; &ldquo;LinkedIn export,&rdquo; or &ldquo;video speed&rdquo; drives thousands of free weekly installs with $0 CAC.</li>
+          <li><strong>Zero Monetization Upside:</strong> A massive percentage of 10k&ndash;50k user extensions have no Stripe checkout, no Paddle/LemonSqueezy paywall, and no onboarding email capture&mdash;meaning a Micro-PE operator can add a $7/mo Pro tier on Day 14 post-close.</li>
+          <li><strong>Motivated Off-Market Sellers:</strong> A developer maintaining a 3-year-old free extension in their spare time will frequently sell for $15k&ndash;$60k cash (or $0.50&ndash;$2.00 per active user) when approached respectfully with proof of funds.</li>
+        </ul>
+
+        <div class="callout callout-emerald">
+          <strong>The Engineering Fix:</strong> Chain <a href="../tools/chrome-webstore-intel.html"><code>murmuring_booth/chrome-webstore-intel</code></a> (which natively computes <code>daysSinceLastUpdate</code> and <code>isStaleOpportunity</code> across paginated search queries) with <a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a> (which crawls the publisher&rsquo;s domain to uncover founder emails, GitHub/LinkedIn profiles, and whether Stripe/Paddle/Intercom are installed). You get a proprietary, weekly off-market M&amp;A pipeline for $3.00 per 1,000 targets.
+        </div>
+
+        <h2>2. End-to-End Micro-PE Deal Sourcing Architecture</h2>
+        <p>
+          This four-stage pipeline replaces manual Chrome Web Store clicking and $10,000/yr M&amp;A research tools with a deterministic, repeatable acquisition funnel.
+        </p>
+
+        <pre><code>┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 1: CHROME WEB STORE ABANDONMENT SCAN ($1.50 / 1,000 extensions)           │
+│  Actor: murmuring_booth/chrome-webstore-intel                                    │
+│  Input: searchQueries=["productivity","seo","crm","tab manager","pdf"],          │
+│         staleOnly=true, staleMinUsers=10000, staleDaysThreshold=180              │
+│    ├─► Auto-paginates past Chrome Web Store's 10 SSR search results              │
+│    └─► Extracts usersCount, rating, lastUpdated, publisherEmail, publisherWebsite│
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ Stale 10k+ User Extensions
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 2: UNDERWRITING &amp; QUALITY FILTER (Python / Clay / n8n)                    │
+│    ├─► Filter 1: 10,000 &lt;= usersCount &lt;= 500,000 (sweet spot for indie sellers)  │
+│    ├─► Filter 2: rating &gt;= 3.7 &amp;&amp; ratingCount &gt;= 30 (proven product-market fit)  │
+│    └─► Filter 3: daysSinceLastUpdate &gt;= 240 (clear maintenance fatigue)          │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ Qualified Acquisition Targets
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 3: PUBLISHER DOMAIN &amp; MONETIZATION AUDIT ($1.50 / 1,000 domains)          │
+│  Actor: murmuring_booth/domain-contact-tech-leads                                │
+│    ├─► Crawls publisherWebsite (/ , /about, /contact, /pricing, /privacy)        │
+│    ├─► Extracts backup emails, LinkedIn, X/Twitter, GitHub repo/org links        │
+│    └─► Audits techStack: flags "UNMONETIZED_UPSIDE" if no Stripe/Paddle detected │
+└───────────────────────────────────────┬──────────────────────────────────────────┘
+                                        │ Deal-Sheet Ready Records
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│  STAGE 4: DIRECT-TO-FOUNDER M&amp;A OUTREACH (Affinity / HubSpot / Clay)             │
+│    ├─► Auto-calculates indicative offer range ($0.50-$1.50 x usersCount)         │
+│    └─► Sends concise, non-brokered acquisition inquiry citing extension stats    │
+└──────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+        <h2>3. Step-by-Step Implementation (Copy-Pasteable Code)</h2>
+        <p>
+          Run the Chrome Web Store abandonment scan synchronously via cURL, orchestrate the two-actor M&amp;A enrichment waterfall in Python, or drop the JSON node straight into your n8n or Clay deal-sourcing workspace.
+        </p>
+
+        <div class="tabs-container mt-2" data-tabs="playbook-code">
+          <div class="tabs-header">
+            <div class="tab-list">
+              <button type="button" class="tab-btn active" data-tab="curl">1. Apify REST API (cURL)</button>
+              <button type="button" class="tab-btn" data-tab="python">2. Python Two-Stage M&amp;A Pipeline</button>
+              <button type="button" class="tab-btn" data-tab="clay-n8n">3. Clay HTTP Column &amp; n8n JSON</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-code">Copy Snippet</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="curl">
+            <div class="code-toolbar">
+              <span>Discover stale 10,000+ user Chrome extensions untouched for 180+ days</span>
+              <span class="mono">POST /v2/acts/murmuring_booth~chrome-webstore-intel/run-sync-get-dataset-items</span>
+            </div>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/murmuring_booth~chrome-webstore-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchQueries": [
+      "productivity",
+      "seo",
+      "tab manager",
+      "linkedin",
+      "screenshot"
+    ],
+    "maxExtensionsPerQuery": 40,
+    "minUsers": 10000,
+    "staleOnly": true,
+    "staleMinUsers": 10000,
+    "staleDaysThreshold": 180,
+    "language": "en",
+    "maxConcurrency": 6
+  }'</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="python">
+            <div class="code-toolbar">
+              <span>Python 3.10+ &middot; Scans stale extensions, audits publisher domains for billing tech, scores deal targets</span>
+              <span class="mono">pip install httpx</span>
+            </div>
+<pre><code>import os
+from urllib.parse import urlparse
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE = "https://api.apify.com/v2/acts"
+BILLING_TECH = {"Stripe", "Paddle", "Chargebee", "Recurly", "Braintree", "PayPal"}
+
+
+def run_actor_sync(actor_slug: str, payload: dict, timeout: float = 180.0) -> list[dict]:
+    url = f"{BASE}/{actor_slug}/run-sync-get-dataset-items"
+    with httpx.Client(timeout=timeout) as client:
+        resp = client.post(url, params={"token": APIFY_TOKEN}, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+
+def extract_domain(url: str | None) -> str | None:
+    if not url:
+        return None
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    # Skip generic hosts so we only enrich real publisher domains
+    if not host or host in {"github.com", "chrome.google.com", "t.me", "linktr.ee"}:
+        return None
+    return host
+
+
+def source_extension_deals() -> list[dict]:
+    # Stage 1: Find stale 10k+ user Chrome extensions ($1.50 / 1,000 records)
+    stale_exts = run_actor_sync(
+        "murmuring_booth~chrome-webstore-intel",
+        {
+            "searchQueries": ["productivity", "seo", "crm", "email tracker"],
+            "maxExtensionsPerQuery": 35,
+            "minUsers": 10000,
+            "staleOnly": True,
+            "staleMinUsers": 10000,
+            "staleDaysThreshold": 180,
+        },
+    )
+
+    # Filter to indie-sized sweet spot (10k-500k users, solid ratings)
+    shortlist = [
+        e for e in stale_exts
+        if 10_000 &lt;= (e.get("usersCount") or 0) &lt;= 500_000
+        and (e.get("rating") or 0) &gt;= 3.7
+        and (e.get("ratingCount") or 0) &gt;= 25
+    ]
+
+    # Stage 2: Enrich publisher websites for backup emails, socials &amp; billing tech ($1.50 / 1k)
+    domains = sorted({d for e in shortlist if (d := extract_domain(e.get("publisherWebsite")))})
+    domain_intel = {}
+    if domains:
+        enriched = run_actor_sync(
+            "murmuring_booth~domain-contact-tech-leads",
+            {"domains": domains[:50], "maxConcurrency": 6},
+        )
+        domain_intel = {row["domain"].lower(): row for row in enriched if row.get("domain")}
+
+    # Stage 3: Score &amp; package Micro-PE deal memos
+    deals = []
+    for ext in shortlist:
+        dom = extract_domain(ext.get("publisherWebsite"))
+        intel = domain_intel.get(dom, {})
+        tech = set(intel.get("techStack") or [])
+        has_billing = bool(tech &amp; BILLING_TECH)
+
+        all_emails = sorted(
+            {e for e in ([ext.get("publisherEmail")] + (intel.get("emails") or [])) if e}
+        )
+        deals.append({
+            "extensionName": ext["name"],
+            "extensionUrl": ext["extensionUrl"],
+            "usersCount": ext["usersCount"],
+            "rating": ext["rating"],
+            "ratingCount": ext["ratingCount"],
+            "daysSinceLastUpdate": ext["daysSinceLastUpdate"],
+            "developerName": ext.get("developerName"),
+            "contactEmails": all_emails,
+            "socialLinks": intel.get("socialLinks", {}),
+            "detectedTech": sorted(tech),
+            "monetizationUpside": "HIGH (No billing detected)" if not has_billing else "EXISTING_BILLING",
+        })
+
+    return sorted(deals, key=lambda d: (d["monetizationUpside"].startswith("HIGH"), d["usersCount"]), reverse=True)
+
+
+if __name__ == "__main__":
+    targets = source_extension_deals()
+    print(f"Identified {len(targets)} off-market Micro-PE extension targets")
+    for t in targets[:5]:
+        print(f"{t['extensionName']} | {t['usersCount']:,} users | {t['daysSinceLastUpdate']}d stale | {t['monetizationUpside']}")</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="clay-n8n">
+            <div class="code-toolbar">
+              <span>n8n HTTP Request Node JSON for weekly automated Micro-PE deal-flow alerts</span>
+              <span class="mono">n8n-nodes-base.httpRequest</span>
+            </div>
+<pre><code>{
+  "name": "Scan Stale Chrome Extensions (10k+ Users)",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "position": [440, 280],
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~chrome-webstore-intel/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"searchQueries\": [\"productivity\", \"seo\", \"workflow\", \"pdf\"],\n  \"maxExtensionsPerQuery\": 30,\n  \"minUsers\": 10000,\n  \"staleOnly\": true,\n  \"staleMinUsers\": 10000,\n  \"staleDaysThreshold\": 180\n}",
+    "options": {
+      "timeout": 120000
+    }
+  }
+}</code></pre>
+            <p class="text-muted mt-2" style="font-size:0.88rem;">
+              <strong>Clay.com M&amp;A Table Workflow:</strong> Pipe the JSON output into a Clay table, then add a second HTTP API enrichment column calling <code>https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token={{YOUR_TOKEN}}</code> with body <code>{"domains": ["{{publisherWebsite}}"]}</code>. Use a Clay formula column to flag <code>!techStack.includes("Stripe") &amp;&amp; usersCount &gt;= 10000</code> and auto-route A+ targets into Slack or Affinity CRM.
+            </p>
+          </div>
+        </div>
+
+        <h2>4. Verified Output Schema &amp; Live Sample Record</h2>
+        <p>
+          Here is an actual verified record from <a href="../tools/chrome-webstore-intel.html"><code>murmuring_booth/chrome-webstore-intel</code></a> showing a 50,000-user extension with a 4.38 rating across 1,626 reviews that has gone 323 days without an update&mdash;complete with direct publisher email and website:
+        </p>
+
+<pre><code>{
+  "extensionId": "henmfoppjjkcencpbjaigfahdjlgpegn",
+  "name": "New Tab - Dream Afar: Wallpapers &amp; Productivity Widgets",
+  "shortDescription": "Beautiful new tab with stunning wallpapers, productivity widgets, and AI access. Privacy-first, fully customizable.",
+  "category": "Workflow &amp; Planning",
+  "usersCount": 50000,
+  "usersText": "50K users",
+  "rating": 4.38,
+  "ratingCount": 1626,
+  "version": "1.1.1",
+  "lastUpdated": "2026-01-28",
+  "daysSinceLastUpdate": 323,
+  "isStaleOpportunity": true,
+  "size": "5.83MiB",
+  "developerName": "Dream Inc.",
+  "publisherEmail": "dreamafar.us@gmail.com",
+  "publisherWebsite": "https://dreamafar.com",
+  "privacyPolicyUrl": "https://www.dreamafar.com/privacy",
+  "supportUrl": null,
+  "developerAddress": null,
+  "developerPhone": null,
+  "extensionUrl": "https://chromewebstore.google.com/detail/new-tab-dream-afar-wallpa/henmfoppjjkcencpbjaigfahdjlgpegn",
+  "scrapedAt": "2026-12-17T08:41:46.225850+00:00"
+}</code></pre>
+
+        <h3>Underwriting Signal Matrix</h3>
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Micro-PE Underwriting Interpretation</th>
+                <th>Target Threshold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-mono">usersCount</td>
+                <td>Proxy for organic Chrome Web Store distribution &amp; top-of-funnel monetization capacity.</td>
+                <td><code>10,000 &ndash; 250,000</code></td>
+              </tr>
+              <tr>
+                <td class="cell-mono">daysSinceLastUpdate</td>
+                <td>Measures founder disengagement. Extensions untouched for 6&ndash;36 months have high seller receptivity.</td>
+                <td><code>&gt;= 180 days</code></td>
+              </tr>
+              <tr>
+                <td class="cell-mono">rating &amp; ratingCount</td>
+                <td>Separates beloved utilities from spammy/broken plugins. High count + 4.0+ rating indicates durable retention.</td>
+                <td><code>&gt;= 3.8</code> &amp; <code>&gt;= 30 reviews</code></td>
+              </tr>
+              <tr>
+                <td class="cell-mono">publisherEmail / publisherWebsite</td>
+                <td>Direct line to the developer without broker intermediaries. Enrich domain via <code>domain-contact-tech-leads</code>.</td>
+                <td>Direct founder inbox or GitHub/LinkedIn</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">techStack (Secondary Actor)</td>
+                <td>Detects Stripe, Paddle, Analytics, Intercom, Sentry. Absence of billing signals immediate post-acquisition pricing upside.</td>
+                <td>No billing provider detected</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Unit Economics: Automated Deal Sourcing vs. M&amp;A Databases &amp; Brokers</h2>
+        <p>
+          Compare the cost of sourcing 1,000 verified, tech-audited Chrome extension acquisition targets using Murmuring Booth&rsquo;s Pay-Per-Event APIs versus traditional M&amp;A data platforms and buy-side retainers.
+        </p>
+
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Deal-Sourcing Channel</th>
+                <th>Pricing Model</th>
+                <th>Cost per 1,000 Targets</th>
+                <th>Abandonment Signal</th>
+                <th>Off-Market Exclusivity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Murmuring Booth CWS Intel + Domain Enricher</strong></td>
+                <td>Apify Pay-Per-Event ($1.50 + $1.50/1k)</td>
+                <td class="text-emerald mono"><strong>$3.00</strong></td>
+                <td>Real-time <code>daysSinceLastUpdate</code></td>
+                <td>100% off-market direct</td>
+              </tr>
+              <tr>
+                <td>Chrome-Stats Enterprise API</td>
+                <td>$149&ndash;$499/mo subscription</td>
+                <td class="text-amber mono">$150.00&ndash;$499.00</td>
+                <td>Available</td>
+                <td>No domain tech-stack audit</td>
+              </tr>
+              <tr>
+                <td>Grata / Sourcescrub / PitchBook</td>
+                <td>$12,000&ndash;$25,000/yr seat</td>
+                <td class="text-amber mono">$1,000+</td>
+                <td>None (misses indie extensions)</td>
+                <td>Crowded PE lists</td>
+              </tr>
+              <tr>
+                <td>Buy-Side M&amp;A Broker / Acquire.com</td>
+                <td>$780/yr + 5%&ndash;10% success fee</td>
+                <td class="text-amber mono">$5,000&ndash;$25,000 / deal</td>
+                <td>Seller-initiated only</td>
+                <td>Auctioned to 200+ buyers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list mt-2">
+          <details class="faq-item" open>
+            <summary>How does murmuring_booth/chrome-webstore-intel flag an abandoned acquisition target?</summary>
+            <p>The Actor computes <code>daysSinceLastUpdate</code> from the Chrome Web Store listing&rsquo;s <code>lastUpdated</code> date and evaluates <code>isStaleOpportunity</code> as <code>true</code> whenever <code>usersCount &gt;= staleMinUsers</code> (default 10,000) and <code>daysSinceLastUpdate &gt;= staleDaysThreshold</code> (default 180). Setting <code>staleOnly: true</code> emits only qualifying acquisition targets.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why pair chrome-webstore-intel with murmuring_booth/domain-contact-tech-leads?</summary>
+            <p>Chrome Web Store listings frequently show a generic Gmail address or a single support email. Feeding <code>publisherWebsite</code> into <code>murmuring_booth/domain-contact-tech-leads</code> extracts alternate founder/business emails, LinkedIn/GitHub/X profiles, and 35+ tech-stack signals so you can immediately verify whether the extension already has Stripe/Paddle billing or is completely unmonetized.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the Chrome Web Store scraper require headless browsers or expensive residential proxies?</summary>
+            <p>No. <code>murmuring_booth/chrome-webstore-intel</code> uses lightweight async HTTP extraction with automatic pagination past Chrome Web Store&rsquo;s initial 10 SSR results, keeping cost at a flat $1.50 per 1,000 extracted extension records on Apify Pay-Per-Event.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What makes a 10,000+ user stale Chrome extension attractive to a Micro-PE buyer?</summary>
+            <p>An extension with 10,000 to 100,000+ active weekly users, a 4.0+ rating, and 180+ days since its last commit already possesses organic Chrome Web Store SEO distribution and proven retention. Acquiring it off-market lets an operator add freemium Stripe/ExtensionPay billing, fix Manifest V3 regressions, and capture immediate high-margin MRR without paying a 4x&ndash;6x broker multiple.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I run this deal-sourcing pipeline on a weekly schedule inside n8n or Clay?</summary>
+            <p>Yes. Both <code>chrome-webstore-intel</code> and <code>domain-contact-tech-leads</code> support synchronous REST calls via Apify&rsquo;s <code>run-sync-get-dataset-items</code> endpoint, making it trivial to schedule a weekly n8n workflow or Clay table that alerts your M&amp;A team whenever a high-traction extension crosses the 180-day abandonment threshold.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>Start Sourcing Off-Market Chrome Extension Deals Today</h3>
+          <p>Run <code>murmuring_booth/chrome-webstore-intel</code> for $1.50/1,000 extensions and chain <code>domain-contact-tech-leads</code> to uncover unmonetized 10k+ user browser assets before brokers ever see them.</p>
+        </div>
+        <div class="hero-actions mb-0">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/chrome-webstore-intel" target="_blank" rel="noopener">Launch on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/chrome-webstore-intel.html">Actor Schema &amp; Samples</a>
+          <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Domain Tech Enricher</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Playbook Actors</h4>
+        <ul>
+          <li><a href="../tools/chrome-webstore-intel.html">Chrome Web Store Intel</a></li>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Leads</a></li>
+          <li><a href="../tools/podcast-host-email-leads.html">Podcast Host Email Leads</a></li>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+  var copyBtn = document.getElementById('btn-copy-code');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="playbook-code"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSP &amp; Cybersecurity Lead Gen: Auditing 10,000 Business Domains for Missing DMARC &amp; SPF | Murmuring Booth</title>
+  <meta name="description" content="Technical GTM playbook for MSPs, vCISOs, and cybersecurity agencies: audit 10,000 business domains via ICANN RDAP and Google DNS-over-HTTPS for missing DMARC, broken SPF, and M365 posture for $15 total.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/02-msp-dmarc-spf-lead-generation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MSP &amp; Cybersecurity Lead Gen: Auditing 10,000 Business Domains for Missing DMARC &amp; SPF">
+  <meta property="og:description" content="Turn verifiable DNS, SPF, DMARC, and Microsoft 365 security gaps into high-converting MSP outbound campaigns at $1.50 per 1,000 domain audits.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/02-msp-dmarc-spf-lead-generation.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MSP &amp; Cybersecurity Lead Gen: Auditing 10,000 Business Domains for Missing DMARC &amp; SPF">
+  <meta name="twitter:description" content="Turn verifiable DNS, SPF, DMARC, and Microsoft 365 security gaps into high-converting MSP outbound campaigns at $1.50 per 1,000 domain audits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MSP & Cybersecurity Lead Gen: Auditing 10,000 Business Domains for Missing DMARC & SPF",
+  "description": "End-to-end technical playbook for MSPs and cybersecurity firms to audit 10,000 target domains for missing DMARC, weak SPF, Microsoft 365 MX records, and registrar risk using murmuring_booth/domain-whois-dns-security and murmuring_booth/domain-contact-tech-leads.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/02-msp-dmarc-spf-lead-generation.html"
+  },
+  "articleSection": "Cybersecurity & MSP",
+  "keywords": [
+    "MSP lead generation",
+    "DMARC audit API",
+    "SPF security audit",
+    "cybersecurity outbound",
+    "ICANN RDAP API",
+    "Microsoft 365 lead gen",
+    "Clay HTTP API",
+    "n8n DNS audit"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does murmuring_booth/domain-whois-dns-security check DMARC and SPF without getting rate-limited?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Actor queries official ICANN RDAP bootstrap endpoints and Google DNS-over-HTTPS (DoH) JSON APIs over pure async HTTP instead of brittle port-43 WHOIS sockets or headless browsers. This eliminates IP bans, provides deterministic structured JSON, and audits hundreds of domains per minute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What triggers emailSecurityRiskFlag to evaluate as true?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "emailSecurityRiskFlag flags domains that are missing a valid SPF record (hasSpf: false), missing a DMARC TXT record at _dmarc.<domain> (hasDmarc: false), or running an unenforced monitoring-only DMARC policy (dmarcPolicy: 'none'). You can also layer custom checks on spfRecord for permissive '?all' or '+all' qualifiers and empty caaRecords."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to audit 10,000 domains and enrich the vulnerable ones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auditing 10,000 domains with murmuring_booth/domain-whois-dns-security costs $15.00 ($1.50 per 1,000 domains). If 30% (3,000 domains) fail DMARC or SPF checks and you enrich only those 3,000 vulnerable domains with murmuring_booth/domain-contact-tech-leads ($1.50 per 1,000), enrichment adds $4.50—for a total pipeline cost of $19.50 across 10,000 audited accounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I identify whether a prospect uses Microsoft 365 vs. Google Workspace from this audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Actor parses live MX records and returns a normalized emailProvider field (such as 'Microsoft 365', 'Google Workspace', 'Proofpoint', 'Mimecast', or 'Zoho Mail'). MSPs specializing in Microsoft 365 Defender or Business Premium migrations can filter directly on emailProvider == 'Microsoft 365' combined with missing DMARC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is auditing public DNS, RDAP, and HTTPS headers legal for B2B outbound prospecting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Querying public DNS records (A, NS, MX, TXT, CAA), public ICANN RDAP registration data, and standard HTTPS response headers is passive, read-only reconnaissance of publicly broadcast internet infrastructure—identical to running dig or nslookup. It performs zero port scanning or intrusive probing."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>02 &bull; MSP DMARC &amp; SPF Lead Gen</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Cybersecurity &amp; MSP</span>
+        <span class="badge badge-green">$1.50 / 1k Domain Audits</span>
+        <span class="badge badge-cyan">ICANN RDAP + Google DoH</span>
+        <span class="badge">Python &bull; Clay &bull; n8n</span>
+      </div>
+
+      <h1 class="hero-title-gradient">MSP &amp; Cybersecurity Lead Gen: Auditing 10,000 Business Domains for Missing DMARC &amp; SPF</h1>
+      <p class="hero-subtitle">
+        Cold pitching IT services with generic "Are you happy with your current MSP?" emails produces sub-0.5% reply rates. Audit 10,000 prospect domains in minutes, isolate companies exposed to domain spoofing and cyber-insurance rejection, and lead with a verifiable security teardown.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/domain-whois-dns-security" target="_blank" rel="noopener">Run DNS &amp; DMARC Audit Actor &rarr;</a>
+        <a class="btn btn-secondary" href="../tools/domain-whois-dns-security.html">Inspect Actor Docs &amp; Sample</a>
+        <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Contact Enricher Docs</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Model ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$15.00</div>
+          <div class="kpi-label">Total cost to audit 10,000 domains</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value text-cyan">$4.50</div>
+          <div class="kpi-label">Enrich ~3,000 vulnerable domains</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">12+</div>
+          <div class="kpi-label">Security, DNS, MX &amp; RDAP signals/domain</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">Zero</div>
+          <div class="kpi-label">Port-43 WHOIS blocks or headless browsers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Playbook Body -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="prose" style="max-width: 920px;">
+
+        <!-- 1. Executive Problem Statement -->
+        <h2>1. Why Generic B2B Lists Starve MSP &amp; Cybersecurity Pipelines</h2>
+        <p>
+          Managed Service Providers (MSPs), MSSPs, vCISOs, and email deliverability agencies face the hardest cold-outbound problem in B2B: <strong>every prospect already has an IT person or an incumbent MSP</strong>. Pulling 10,000 accounting firms, law offices, healthcare clinics, or manufacturers from Apollo.io or ZoomInfo gives you firmographics, but zero proof that the incumbent IT provider is dropping the ball.
+        </p>
+        <p>
+          Enterprise cyber-risk rating platforms like <strong>BitSight ($25,000+/yr)</strong> and <strong>SecurityScorecard ($18,000+/yr)</strong> solve the signal problem—but their annual contracts are built for Fortune 500 vendor-risk teams, not a 20-person MSP running outbound sales.
+        </p>
+        <p>
+          Meanwhile, two concrete market shifts have turned <strong>DMARC &amp; SPF posture</strong> into an immediate board-level wedge:
+        </p>
+        <ul>
+          <li><strong>Cyber-Insurance Underwriting Mandates:</strong> Carriers (Coalition, At-Bay, Chubb) now audit external DNS posture before binding or renewing policies. Missing DMARC (<code>hasDmarc: false</code>) or unenforced monitoring policies (<code>dmarcPolicy: "none"</code>) directly trigger higher premiums or renewal exclusions.</li>
+          <li><strong>Google, Yahoo &amp; Microsoft Deliverability Enforcement:</strong> Since 2024–2025, unauthenticated domains suffer silent spam-folder placement on transactional invoices, DocuSign links, and client outreach—a tangible revenue pain that CFOs and Managing Partners understand immediately.</li>
+          <li><strong>The Incumbent-Neglect Signal:</strong> If a 75-employee firm running Microsoft 365 (<code>emailProvider: "Microsoft 365"</code>) still lacks a DMARC record or runs an open <code>?all</code> SPF qualifier in 2026, it is objective, publicly verifiable evidence that their current IT vendor is not maintaining basic security hygiene.</li>
+        </ul>
+
+        <div class="callout callout-emerald">
+          <strong>The "Audit-First" Outbound Wedge:</strong> Using <a href="../tools/domain-whois-dns-security.html"><code>murmuring_booth/domain-whois-dns-security</code></a> ($1.50/1k domains), you audit your entire 10,000-domain regional TAM for <strong>$15.00</strong>. Then you spend contact-enrichment budget (<a href="../tools/domain-contact-tech-leads.html"><code>murmuring_booth/domain-contact-tech-leads</code></a>) <em>exclusively</em> on the ~25–35% of domains with verified security gaps.
+        </div>
+
+        <!-- 2. Architecture Diagram -->
+        <h2>2. End-to-End 10,000-Domain Security Audit Architecture</h2>
+        <p>
+          Never enrich contacts before qualifying technical risk. Filtering 10,000 domains down to the ~3,000 with active email-security exposure cuts downstream enrichment spend by 70% while tripling outbound relevance:
+        </p>
+
+        <div class="card" style="padding: 1.25rem; background: var(--bg-code); border-color: var(--border-strong); margin: 1.25rem 0;">
+          <div class="code-toolbar">
+            <span class="mono text-cyan">MSP AUDIT PIPELINE &bull; 10,000 DOMAINS IN CHUNKS OF 500</span>
+            <span class="badge badge-green">$19.50 All-In &bull; Zero Proxies</span>
+          </div>
+<pre style="border:none; padding: 0.5rem 0; background: transparent;"><code>[Stage 1: Target Domain Seed List (10,000 Domains)]
+   Local SMBs, CPA firms, legal, healthcare, logistics (CSV / CRM / Clay)
+        │
+        ▼  Chunk into 20 batches x 500 domains (async parallel execution)
+[Stage 2: Passive Infrastructure &amp; Email Security Audit]
+   murmuring_booth/domain-whois-dns-security ($1.50 / 1k -&gt; $15.00 total)
+   Queries: Official ICANN RDAP + Google DNS-over-HTTPS + HTTPS HEAD
+        │
+        ▼  Risk Triage Engine (Filter in Python / Clay / n8n)
+   • Tier P0 (Critical):  hasDmarc == false OR hasSpf == false
+   • Tier P1 (Exposed):   dmarcPolicy == "none" OR spfRecord ends with "?all" / "+all"
+   • Tier P2 (Hygiene):   emailProvider == "Microsoft 365" AND empty caaRecords
+        │
+        ▼  ~3,000 Flagged Vulnerable Domains (Drop 7,000 hardened domains)
+[Stage 3: Selective Contact &amp; Tech-Stack Enrichment]
+   murmuring_booth/domain-contact-tech-leads ($1.50 / 1k -&gt; $4.50 total)
+   Extract: Verified IT/admin/general emails, phones, LinkedIn, CMS/SaaS stack
+        │
+        ▼  CRM / Sequencer with Dynamic Audit Variables
+[Stage 4: Evidence-Backed Outbound]
+   Inject exact {{emailProvider}}, {{dmarcPolicy}}, {{spfRecord}}, {{registrar}}
+   into 3-step email teardown + 1-page PDF/Loom security snapshot</code></pre>
+        </div>
+
+        <!-- 3. Step-by-Step Implementation -->
+        <h2>3. Step-by-Step Implementation (cURL, Async Python, Clay &amp; n8n)</h2>
+        <p>
+          Every request below matches the exact production input schema of <code>murmuring_booth/domain-whois-dns-security</code> (<code>domains</code>, <code>maxConcurrency</code>, <code>includeHttpsProbe</code>) and <code>murmuring_booth/domain-contact-tech-leads</code>.
+        </p>
+
+        <h3>Step 3.1 — Instant Domain Batch Audit via Apify REST API (cURL)</h3>
+        <p>
+          Test a batch of prospect domains synchronously. Schemes (<code>https://</code>), paths, and leading <code>www.</code> are normalized automatically by the Actor.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono">bash &bull; Apify Synchronous REST API</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy cURL</button>
+          </div>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items?token=${APIFY_TOKEN}&amp;format=json&amp;clean=true" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domains": [
+      "allbirds.com",
+      "tentree.com",
+      "webflow.com",
+      "cal.com",
+      "posthog.com"
+    ],
+    "maxConcurrency": 10,
+    "includeHttpsProbe": true
+  }'</code></pre>
+        </div>
+
+        <h3>Step 3.2 — Async Python Script: Audit 10,000 Domains &amp; Enrich Only Vulnerable Targets</h3>
+        <p>
+          To audit 10,000 domains reliably without hitting HTTP timeout limits, chunk the input list into batches of 250–500 domains, execute up to 4 concurrent Apify Actor runs with <code>asyncio.Semaphore</code>, classify security risk tiers, and enrich only P0/P1 vulnerable domains.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono">python &bull; msp_dmarc_auditor.py (pip install httpx apify-b2b-leads)</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy Python</button>
+          </div>
+<pre><code>import asyncio
+import os
+from pathlib import Path
+import httpx
+from apify_b2b_leads import export_csv
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+BATCH_SIZE = 250
+MAX_PARALLEL_RUNS = 4
+
+def classify_risk(record: dict) -&gt; str:
+    """Assign deterministic MSP sales priority tier from live DNS posture."""
+    has_dmarc = record.get("hasDmarc", False)
+    has_spf = record.get("hasSpf", False)
+    policy = (record.get("dmarcPolicy") or "").lower()
+    spf = (record.get("spfRecord") or "").lower()
+
+    if not has_dmarc or not has_spf:
+        return "P0_CRITICAL_MISSING_AUTH"
+    if policy == "none" or spf.endswith("?all") or spf.endswith("+all"):
+        return "P1_UNENFORCED_POLICY"
+    if record.get("emailSecurityRiskFlag"):
+        return "P1_RISK_FLAGGED"
+    return "PASS_HARDENED"
+
+async def call_actor_batch(
+    client: httpx.AsyncClient,
+    sem: asyncio.Semaphore,
+    actor_slug: str,
+    payload: dict,
+) -&gt; list[dict]:
+    url = f"{BASE_URL}/{actor_slug}/run-sync-get-dataset-items"
+    params = {"token": APIFY_TOKEN, "format": "json", "clean": "true"}
+    async with sem:
+        resp = await client.post(url, params=params, json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+async def main() -&gt; None:
+    # Load up to 10,000 domains (one domain per line in target_domains.txt)
+    domains = [
+        line.strip()
+        for line in Path("target_domains.txt").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    sem = asyncio.Semaphore(MAX_PARALLEL_RUNS)
+
+    async with httpx.AsyncClient(timeout=300.0) as client:
+        # Stage 1: Audit all domains via ICANN RDAP + Google DoH
+        audit_tasks = [
+            call_actor_batch(
+                client,
+                sem,
+                "murmuring_booth~domain-whois-dns-security",
+                {
+                    "domains": domains[i : i + BATCH_SIZE],
+                    "maxConcurrency": 15,
+                    "includeHttpsProbe": True,
+                },
+            )
+            for i in range(0, len(domains), BATCH_SIZE)
+        ]
+        audit_batches = await asyncio.gather(*audit_tasks)
+        all_audits = [row for batch in audit_batches for row in batch]
+
+        # Stage 2: Filter to vulnerable domains (P0 + P1)
+        vulnerable: list[dict] = []
+        for rec in all_audits:
+            tier = classify_risk(rec)
+            if tier != "PASS_HARDENED":
+                rec["riskTier"] = tier
+                vulnerable.append(rec)
+
+        print(f"Audited {len(all_audits)} domains -&gt; {len(vulnerable)} vulnerable MSP leads.")
+
+        # Stage 3: Enrich ONLY vulnerable domains for contacts &amp; LinkedIn
+        vuln_domains = [r["domain"] for r in vulnerable]
+        enrich_tasks = [
+            call_actor_batch(
+                client,
+                sem,
+                "murmuring_booth~domain-contact-tech-leads",
+                {
+                    "domains": vuln_domains[i : i + BATCH_SIZE],
+                    "crawlContactPages": True,
+                    "maxConcurrency": 15,
+                },
+            )
+            for i in range(0, len(vuln_domains), BATCH_SIZE)
+        ]
+        enrich_batches = await asyncio.gather(*enrich_tasks)
+        contacts_by_domain = {
+            r["domain"]: r for batch in enrich_batches for r in batch
+        }
+
+    # Merge security telemetry + business contact details
+    final_leads: list[dict] = []
+    for rec in vulnerable:
+        c = contacts_by_domain.get(rec["domain"], {})
+        final_leads.append(
+            {
+                "domain": rec["domain"],
+                "riskTier": rec["riskTier"],
+                "emailProvider": rec.get("emailProvider"),
+                "hasSpf": rec.get("hasSpf"),
+                "spfRecord": rec.get("spfRecord"),
+                "hasDmarc": rec.get("hasDmarc"),
+                "dmarcPolicy": rec.get("dmarcPolicy"),
+                "registrar": rec.get("registrar"),
+                "expiresAt": rec.get("expiresAt"),
+                "hasCaa": bool(rec.get("caaRecords")),
+                "emails": c.get("emails", []),
+                "phones": c.get("phones", []),
+                "linkedin": (c.get("socialLinks") or {}).get("linkedin", ""),
+                "techStack": c.get("techStack", []),
+            }
+        )
+
+    export_csv(final_leads, "msp_vulnerable_domains_leads.csv")
+    print(f"Saved {len(final_leads)} qualified MSP leads -&gt; msp_vulnerable_domains_leads.csv")
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+        </div>
+
+        <h3>Step 3.3 — Clay.com HTTP API Column &amp; n8n Workflow Node</h3>
+        <p>
+          If your agency manages prospect lists inside Clay or automates regional domain sweeps in n8n, copy either integration below.
+        </p>
+
+        <div class="tabs-container" data-tabs="msp-automation">
+          <div class="tabs-header">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="clay-msp" role="tab">Clay.com HTTP API Column</button>
+              <button type="button" class="tab-btn" data-tab="n8n-msp" role="tab">n8n HTTP Request Node (JSON)</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm copy-tab-btn">Copy Active Config</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="clay-msp">
+<pre><code># Clay Table Setup (10,000-row Account List):
+# Column 1: Domain (e.g., {{Company Domain}})
+# Column 2: Add "HTTP API" Enrichment Column -> Audit DMARC, SPF &amp; M365 Posture:
+
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items?token={{APIFY_TOKEN}}&amp;format=json
+Headers:  Content-Type: application/json
+
+Body (JSON):
+{
+  "domains": ["{{Company Domain}}"],
+  "maxConcurrency": 1,
+  "includeHttpsProbe": true
+}
+
+# Extract Columns from Response [0]:
+# - Email Provider  -&gt; {{HTTP API.[0].emailProvider}}
+# - Has DMARC       -&gt; {{HTTP API.[0].hasDmarc}}
+# - DMARC Policy    -&gt; {{HTTP API.[0].dmarcPolicy}}
+# - Has SPF         -&gt; {{HTTP API.[0].hasSpf}}
+# - Risk Flag       -&gt; {{HTTP API.[0].emailSecurityRiskFlag}}
+# - Registrar       -&gt; {{HTTP API.[0].registrar}}
+#
+# Conditional Run Formula for Downstream Contact Waterfall:
+# Only run Find Work Email / Domain Enricher IF:
+#   {{Risk Flag}} == true OR {{DMARC Policy}} == "none"</code></pre>
+          </div>
+
+          <div class="tab-panel" data-panel="n8n-msp">
+<pre><code>{
+  "name": "Audit Domain Batch (DMARC/SPF/RDAP)",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+        { "name": "format", "value": "json" },
+        { "name": "clean", "value": "true" }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\n  \"domains\": {{ JSON.stringify($json.domainBatch) }},\n  \"maxConcurrency\": 15,\n  \"includeHttpsProbe\": true\n}",
+    "options": {
+      "timeout": 240000
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- 4. Real Output Schema & Verified Sample Record -->
+        <h2>4. Real Output Schema &amp; Verified Sample Record</h2>
+        <p>
+          Below is a real production record captured from <code>murmuring_booth/domain-whois-dns-security</code> for <code>allbirds.com</code> (running Microsoft 365 Exchange Online) and a real SPF-neutral edge case observed on <code>webflow.com</code> (<code>?all</code> neutral SPF + empty <code>caaRecords</code>).
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span class="mono text-emerald">verified_sample_output.json &bull; Real ICANN RDAP + Google DoH Audit</span>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn">Copy JSON</button>
+          </div>
+<pre><code>{
+  "domain": "allbirds.com",
+  "domainUrl": "https://allbirds.com",
+  "registrar": "MarkMonitor Inc.",
+  "registeredAt": "2002-01-09T15:24:37Z",
+  "expiresAt": "2028-01-09T15:24:37Z",
+  "domainAgeDays": 9107,
+  "rdapStatuses": [
+    "client delete prohibited",
+    "client transfer prohibited",
+    "client update prohibited",
+    "server delete prohibited",
+    "server transfer prohibited",
+    "server update prohibited"
+  ],
+  "aRecords": [
+    "23.227.38.32"
+  ],
+  "nsRecords": [
+    "ns3.markmonitor.com",
+    "ns2.markmonitor.com",
+    "ns1.markmonitor.com",
+    "ns5.markmonitor.com",
+    "ns4.markmonitor.com"
+  ],
+  "mxRecords": [
+    "0 allbirds-com.mail.protection.outlook.com"
+  ],
+  "caaRecords": [],
+  "emailProvider": "Microsoft 365",
+  "hasSpf": true,
+  "spfRecord": "v=spf1 include:allbirds_com._es.easydmarc.com include:spf.protection.outlook.com ~all",
+  "hasDmarc": true,
+  "dmarcPolicy": "quarantine",
+  "emailSecurityRiskFlag": false,
+  "serverHeader": "cloudflare",
+  "hasHttps": true,
+  "scrapedAt": "2026-12-17T11:32:15.327562Z"
+}</code></pre>
+        </div>
+
+        <div class="table-wrap mt-2">
+          <table>
+            <thead>
+              <tr>
+                <th>Audit Signal</th>
+                <th>Detected Value</th>
+                <th>MSP / Cybersecurity Sales Angle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-mono">hasDmarc == false</td>
+                <td><span class="badge badge-rose">Critical (P0)</span></td>
+                <td>Zero spoofing protection; attackers can send fake wire-transfer invoices directly from <code>@prospectdomain.com</code>.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">dmarcPolicy == "none"</td>
+                <td><span class="badge badge-amber">Exposed (P1)</span></td>
+                <td>DMARC was started years ago in monitor-only mode and never enforced to <code>quarantine</code> or <code>reject</code>.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">spfRecord ends "?all" / "+all"</td>
+                <td><span class="badge badge-amber">Permissive (P1)</span></td>
+                <td>Neutral or pass-all SPF invalidates sender authentication (even major SaaS domains like <code>webflow.com</code> occasionally ship <code>?all</code>).</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">emailProvider == "Microsoft 365"</td>
+                <td><span class="badge badge-cyan">Stack Match</span></td>
+                <td>High-margin MSP wedge for Microsoft 365 Business Premium, Defender for Office 365, and Conditional Access hardening.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">caaRecords.length == 0</td>
+                <td><span class="badge">Secondary Hygiene</span></td>
+                <td>No Certificate Authority Authorization (CAA) record restricting which CAs may issue SSL certificates for the domain.</td>
+              </tr>
+              <tr>
+                <td class="cell-mono">expiresAt &lt; 60 days</td>
+                <td><span class="badge badge-rose">Urgent Alert</span></td>
+                <td>Domain nearing expiration—a high-trust "helpful heads-up" opener that earns instant C-suite replies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. Unit Economics -->
+        <h2>5. Unit Economics: Auditing 10,000 Domains vs. Cyber-Risk SaaS</h2>
+        <p>
+          Here is the exact cost breakdown for running a <strong>10,000-domain regional MSP campaign</strong> (assuming a conservative 30% DMARC/SPF failure rate yielding 3,000 high-risk prospects):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stack / Vendor</th>
+                <th>Cost to Audit 10,000 Domains</th>
+                <th>Enrich 3,000 Flagged Leads</th>
+                <th>All-In Total</th>
+                <th>Cost per 1,000 Qualified Leads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Murmuring Booth Stack</strong><br><span class="text-muted">WHOIS/DNS ($1.50/1k) + Contact Tech ($1.50/1k)</span></td>
+                <td class="cell-mono text-emerald">$15.00</td>
+                <td class="cell-mono text-emerald">$4.50</td>
+                <td class="cell-mono text-emerald"><strong>$19.50</strong></td>
+                <td class="cell-mono text-emerald"><strong>$6.50 / 1k</strong></td>
+              </tr>
+              <tr>
+                <td><strong>SecurityScorecard / BitSight</strong></td>
+                <td class="cell-mono">$1,500 – $2,100 / mo</td>
+                <td>Not included</td>
+                <td class="cell-mono">$18,000+ / yr</td>
+                <td class="cell-mono">$500+ / 1k</td>
+              </tr>
+              <tr>
+                <td><strong>WhoisXML API + BuiltWith</strong></td>
+                <td class="cell-mono">$295 – $595 / mo</td>
+                <td class="cell-mono">$150+ (credits)</td>
+                <td class="cell-mono">$445 – $745 / mo</td>
+                <td class="cell-mono">$148 – $248 / 1k</td>
+              </tr>
+              <tr>
+                <td><strong>Manual SDR / MXToolbox Lookups</strong></td>
+                <td class="cell-mono">~166 hrs @ $25/hr</td>
+                <td>Manual LinkedIn</td>
+                <td class="cell-mono">$4,150+</td>
+                <td class="cell-mono">$1,383 / 1k</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-2">
+          At $19.50 total data cost, landing a single $3,500/month MSP retainer delivers a <strong>&gt;2,100x first-year ROI</strong> on data acquisition. Model your own agency retainer economics in our <a href="../roi-calculator.html">B2B Lead Cost &amp; ROI Calculator</a>.
+        </p>
+
+        <!-- 6. FAQ Section -->
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does murmuring_booth/domain-whois-dns-security check DMARC and SPF without getting rate-limited?</summary>
+            <p>The Actor queries official ICANN RDAP bootstrap endpoints and Google DNS-over-HTTPS (DoH) JSON APIs over pure async HTTP instead of brittle port-43 WHOIS sockets or headless browsers. This eliminates IP bans, provides deterministic structured JSON, and audits hundreds of domains per minute.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What triggers emailSecurityRiskFlag to evaluate as true?</summary>
+            <p><code>emailSecurityRiskFlag</code> flags domains that are missing a valid SPF record (<code>hasSpf: false</code>), missing a DMARC TXT record at <code>_dmarc.&lt;domain&gt;</code> (<code>hasDmarc: false</code>), or running an unenforced monitoring-only DMARC policy (<code>dmarcPolicy: "none"</code>). You can also layer custom checks on <code>spfRecord</code> for permissive <code>?all</code> or <code>+all</code> qualifiers and empty <code>caaRecords</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much does it cost to audit 10,000 domains and enrich the vulnerable ones?</summary>
+            <p>Auditing 10,000 domains with <code>murmuring_booth/domain-whois-dns-security</code> costs <strong>$15.00</strong> ($1.50 per 1,000 domains). If 30% (3,000 domains) fail DMARC or SPF checks and you enrich only those 3,000 vulnerable domains with <code>murmuring_booth/domain-contact-tech-leads</code> ($1.50 per 1,000), enrichment adds <strong>$4.50</strong>—for a total pipeline cost of <strong>$19.50</strong> across 10,000 audited accounts.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I identify whether a prospect uses Microsoft 365 vs. Google Workspace from this audit?</summary>
+            <p>Yes. The Actor parses live MX records and returns a normalized <code>emailProvider</code> field (such as <code>Microsoft 365</code>, <code>Google Workspace</code>, <code>Proofpoint</code>, <code>Mimecast</code>, or <code>Zoho Mail</code>). MSPs specializing in Microsoft 365 Defender or Business Premium migrations can filter directly on <code>emailProvider == "Microsoft 365"</code> combined with missing DMARC.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is auditing public DNS, RDAP, and HTTPS headers legal for B2B outbound prospecting?</summary>
+            <p>Yes. Querying public DNS records (A, NS, MX, TXT, CAA), public ICANN RDAP registration data, and standard HTTPS response headers is passive, read-only reconnaissance of publicly broadcast internet infrastructure—identical to running <code>dig</code> or <code>nslookup</code>. It performs zero port scanning or intrusive probing.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Audit Your First 1,000 Prospect Domains for $1.50</h2>
+          <p>Inspect live RDAP, MX, SPF, and DMARC sample records or run <code>murmuring_booth/domain-whois-dns-security</code> on Apify Store with zero monthly commitment.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/domain-whois-dns-security" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/domain-whois-dns-security.html">Actor Docs &amp; Live Sample</a>
+          <a class="btn btn-ghost" href="../tools/domain-contact-tech-leads.html">Domain Contact Enricher</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Playbook Actors</h4>
+        <ul>
+          <li><a href="../tools/domain-whois-dns-security.html">Domain WHOIS &amp; DMARC Audit</a></li>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Enricher</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Startup Leads</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+    var copyTabBtn = container.querySelector('.copy-tab-btn');
+    if (copyTabBtn) {
+      copyTabBtn.addEventListener('click', function () {
+        var activeCode = container.querySelector('.tab-panel.active code');
+        if (!activeCode) return;
+        navigator.clipboard.writeText(activeCode.textContent).then(function () {
+          var orig = copyTabBtn.textContent;
+          copyTabBtn.textContent = 'Copied!';
+          setTimeout(function () { copyTabBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.code-block-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

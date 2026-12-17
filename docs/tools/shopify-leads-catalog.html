@@ -1,0 +1,3125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher — $1.80/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/p. Transparent $1.80/1,000 Pay-Per-Event pricing, 30 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/shopify-leads-catalog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher — $1.80/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/p. Transparent $1.80/1,000 Pay-Per-Event pricing, 30 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/shopify-leads-catalog.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher — $1.80/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/p. Transparent $1.80/1,000 Pay-Per-Event pricing, 30 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Shopify Catalog, B2B Contacts & Tech Stack Enricher",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/payment tech stacks (Klaviyo, Gorgias, Meta/TikTok Pixel, GTM, Recharge, Shop Pay) via fast pure HTTP.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/shopify-leads-catalog.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "1.80",
+    "priceCurrency": "USD",
+    "description": "$1.80 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/shopify-leads-catalog"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Shopify Catalog, B2B Contacts & Tech Stack Enricher cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $1.80 per 1,000 results ($0.0018 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Shopify Catalog, B2B Contacts & Tech Stack Enricher directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/shopify-leads-catalog straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">25 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>shopify-leads-catalog</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">E-Commerce &amp; SaaS</span>
+        <span class="badge badge-green">$1.80 / 1,000 results ($0.0018 / item)</span>
+        <span class="badge badge-cyan">30 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher</h1>
+      <p class="hero-subtitle">Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/payment tech stacks (Klaviyo, Gorgias, Meta/TikTok Pixel, GTM, Recharge, Shop Pay) via fast pure HTTP.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/shopify-leads-catalog" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (30)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$1.80</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">30</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/shopify-leads-catalog</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>E-Commerce SaaS &amp; Agency Outbound (Clay / Apollo / Smartlead): Identify high-fit Shopify brands by average catalog price, SKU breadth, collections count, and active tech stack — e.g. brands running Klaviyo + Recharge without Gorgias or Judge.me.</li><li>Verified B2B Store Contacts (Zero Asset Noise): Automatically scans storefront homepages, /pages/contact, /pages/contact-us, /policies/contact-information, and fallback policy pages while stripping @2x.png retina asset false positives and telemetry domains.</li><li>Tech Stack Intelligence (13+ Signals): Detects Klaviyo, Gorgias, Judge.me, Yotpo, Okendo, Meta Pixel, TikTok Pixel, Google Tag Manager, Recharge, Affirm, Afterpay, Klarna, and Shop Pay without triggering false positives from disabled theme flags, FAQ links, or social icon links.</li><li>Merchandising &amp; Pricing Intelligence: Computes priceMin, priceMax, inStock, variantsCount, storeCatalogSampleCount, and storeAvgPrice per store directly from Shopify&#x27;s public catalog endpoints.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/shopify-leads-catalog</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (30 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 30)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (30 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $1.80 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>storeDomain</th><th>storeUrl</th><th>productId</th><th>title</th><th>handle</th><th>productType</th><th>vendor</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7216610836560">7216610836560</td><td class="cell-truncate" title="Men&#x27;s Wool Cruiser Waterproof - Dark Grey (Light Grey Sole)">Men&#x27;s Wool Cruiser Waterproof - Dark Grey (Light Grey Sole)</td><td class="cell-truncate" title="mens-wool-cruiser-waterproof-dark-grey">mens-wool-cruiser-waterproof-dark-grey</td><td class="cell-truncate" title="Shoes">Shoes</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205211570256">7205211570256</td><td class="cell-truncate" title="Men&#x27;s Cruiser Slip On - Natural Black (Blizzard Sole)">Men&#x27;s Cruiser Slip On - Natural Black (Blizzard Sole)</td><td class="cell-truncate" title="mens-cruiser-slip-on-natural-black">mens-cruiser-slip-on-natural-black</td><td class="cell-truncate" title="Shoes">Shoes</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205191974992">7205191974992</td><td class="cell-truncate" title="Men&#x27;s Dasher NZ - Anthracite (Dark Anthracite Sole)">Men&#x27;s Dasher NZ - Anthracite (Dark Anthracite Sole)</td><td class="cell-truncate" title="mens-dasher-nz-anthracite">mens-dasher-nz-anthracite</td><td class="cell-truncate" title="Shoes">Shoes</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="6864244310096">6864244310096</td><td class="cell-truncate" title="Women&#x27;s Recycled Tee - Logo - Natural White">Women&#x27;s Recycled Tee - Logo - Natural White</td><td class="cell-truncate" title="womens-recycled-tee-logo-natural-white">womens-recycled-tee-logo-natural-white</td><td class="cell-truncate" title="Apparel">Apparel</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7351247667280">7351247667280</td><td class="cell-truncate" title="Women&#x27;s Wool Runner Mizzles - Natural Black (Natural Black Sole)">Women&#x27;s Wool Runner Mizzles - Natural Black (Natural Black Sole)</td><td class="cell-truncate" title="womens-wool-runner-mizzles-natural-black-1">womens-wool-runner-mizzles-natural-black-1</td><td class="cell-truncate" title="Shoes">Shoes</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205161173072">7205161173072</td><td class="cell-truncate" title="Women&#x27;s Tree Breezer - Warm Camel (Dark Anthracite Sole)">Women&#x27;s Tree Breezer - Warm Camel (Dark Anthracite Sole)</td><td class="cell-truncate" title="womens-tree-breezer-warm-camel-dark">womens-tree-breezer-warm-camel-dark</td><td class="cell-truncate" title="Shoes">Shoes</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205190795344">7205190795344</td><td class="cell-truncate" title="Women&#x27;s Tree Glider - Warm White/Multi (Natural White Sole)">Women&#x27;s Tree Glider - Warm White/Multi (Natural White Sole)</td><td class="cell-truncate" title="womens-tree-glider-warm-white-burnt-olive">womens-tree-glider-warm-white-burnt-olive</td><td class="cell-truncate" title="Shoes">Shoes</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7223900471376">7223900471376</td><td class="cell-truncate" title="Anytime Ankle Sock - Natural Grey Heather">Anytime Ankle Sock - Natural Grey Heather</td><td class="cell-truncate" title="anytime-ankle-sock-natural-grey-heather">anytime-ankle-sock-natural-grey-heather</td><td class="cell-truncate" title="Socks">Socks</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205177491536">7205177491536</td><td class="cell-truncate" title="Anytime Crew Sock - Ochre (Blizzard Sole)">Anytime Crew Sock - Ochre (Blizzard Sole)</td><td class="cell-truncate" title="anytime-crew-sock-heathered-ochre">anytime-crew-sock-heathered-ochre</td><td class="cell-truncate" title="Socks">Socks</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205173493840">7205173493840</td><td class="cell-truncate" title="Anytime Ankle Sock - Blizzard (Spice Sole)">Anytime Ankle Sock - Blizzard (Spice Sole)</td><td class="cell-truncate" title="anytime-ankle-sock-heathered-blizzard-spice">anytime-ankle-sock-heathered-blizzard-spice</td><td class="cell-truncate" title="Socks">Socks</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7205165301840">7205165301840</td><td class="cell-truncate" title="Anytime No Show Heel Grip Sock - Natural Black">Anytime No Show Heel Grip Sock - Natural Black</td><td class="cell-truncate" title="anytime-no-show-heel-grip-natural-black">anytime-no-show-heel-grip-natural-black</td><td class="cell-truncate" title="Apparel">Apparel</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+<tr><td class="cell-truncate" title="allbirds.com">allbirds.com</td><td class="cell-truncate" title="https://www.allbirds.com">https://www.allbirds.com</td><td class="cell-truncate" title="7113658761296">7113658761296</td><td class="cell-truncate" title="Anytime No Show Sock - Natural Grey Heather/Light Grey">Anytime No Show Sock - Natural Grey Heather/Light Grey</td><td class="cell-truncate" title="anytime-no-show-sock-natural-grey-heather-light-grey">anytime-no-show-sock-natural-grey-heather-light-grey</td><td class="cell-truncate" title="Socks">Socks</td><td class="cell-truncate" title="Allbirds">Allbirds</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7216610836560&quot;,
+    &quot;title&quot;: &quot;Men&#x27;s Wool Cruiser Waterproof - Dark Grey (Light Grey Sole)&quot;,
+    &quot;handle&quot;: &quot;mens-wool-cruiser-waterproof-dark-grey&quot;,
+    &quot;productType&quot;: &quot;Shoes&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;01/27 RESTOCK&quot;,
+      &quot;allbirds::carbon-score =&gt; undefined&quot;,
+      &quot;allbirds::cfId =&gt; color-91b2f405e8089ce921b032f3bf6ab27c&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; classic&quot;,
+      &quot;allbirds::gender =&gt; mens&quot;,
+      &quot;allbirds::hue =&gt; grey&quot;,
+      &quot;allbirds::master =&gt; mens-wool-cruiser-waterproof&quot;,
+      &quot;allbirds::material =&gt; wool&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; runner&quot;,
+      &quot;FINAL SALE&quot;,
+      &quot;FLEX3777714 (PL 553696702662)&quot;,
+      &quot;Holiday Sale - Mens&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoes&quot;,
+      &quot;shoprunner&quot;,
+      &quot;tier-1&quot;,
+      &quot;YCRF_mens-move-shoes-half-sizes&quot;,
+      &quot;YGroup_ygroup_mens-wool-cruiser-waterproof&quot;
+    ],
+    &quot;priceMin&quot;: 112.0,
+    &quot;priceMax&quot;: 112.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: false,
+    &quot;variantsCount&quot;: 13,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/mens-wool-cruiser-waterproof-dark-grey&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A11660_25Q3_Wool-Cruiser-Waterproof-Dark-Grey-Light-Grey-Sole_PDP_LEFT.png?v=1757024728&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-12-16T09:47:31-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7205211570256&quot;,
+    &quot;title&quot;: &quot;Men&#x27;s Cruiser Slip On - Natural Black (Blizzard Sole)&quot;,
+    &quot;handle&quot;: &quot;mens-cruiser-slip-on-natural-black&quot;,
+    &quot;productType&quot;: &quot;Shoes&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;01/27 RESTOCK&quot;,
+      &quot;allbirds::carbon-score =&gt; undefined&quot;,
+      &quot;allbirds::cfId =&gt; color-f15c8f7993c846b8f954c3ac60e2cf58&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; classic&quot;,
+      &quot;allbirds::gender =&gt; mens&quot;,
+      &quot;allbirds::hue =&gt; black&quot;,
+      &quot;allbirds::master =&gt; mens-cruiser-slip-on&quot;,
+      &quot;allbirds::material =&gt; tree&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; lounger&quot;,
+      &quot;FINAL SALE&quot;,
+      &quot;Holiday Sale - Mens&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoes&quot;,
+      &quot;tier-1&quot;,
+      &quot;WC WAVE 1 TRUCK #1-#16 7.30.2026&quot;,
+      &quot;YCRF_mens-move-shoes-half-sizes&quot;,
+      &quot;YGroup_ygroup_mens-cruiser-slip-on&quot;
+    ],
+    &quot;priceMin&quot;: 80.0,
+    &quot;priceMax&quot;: 80.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 13,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/mens-cruiser-slip-on-natural-black&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12649_26Q1_Cruiser-Slip-On-Natural-Black-Blizzard-Sole_PDP_LEFT.png?v=1768947275&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-12-16T09:47:10-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7205191974992&quot;,
+    &quot;title&quot;: &quot;Men&#x27;s Dasher NZ - Anthracite (Dark Anthracite Sole)&quot;,
+    &quot;handle&quot;: &quot;mens-dasher-nz-anthracite&quot;,
+    &quot;productType&quot;: &quot;Shoes&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;01/27 RESTOCK&quot;,
+      &quot;allbirds::carbon-score =&gt; undefined&quot;,
+      &quot;allbirds::cfId =&gt; color-ec0dcc8441508c674c885b8c8a990cfa&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; limited&quot;,
+      &quot;allbirds::gender =&gt; mens&quot;,
+      &quot;allbirds::hue =&gt; grey&quot;,
+      &quot;allbirds::master =&gt; mens-dasher-nz&quot;,
+      &quot;allbirds::material =&gt; tree&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; dasher&quot;,
+      &quot;FINAL SALE&quot;,
+      &quot;FLEX3818571 (PL 553696876312)&quot;,
+      &quot;Holiday Sale - Mens&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoes&quot;,
+      &quot;tier-1&quot;,
+      &quot;WAVE 2 WCDC&quot;,
+      &quot;YCRF_mens-perform-shoes&quot;,
+      &quot;YGroup_ygroup_mens-dasher-nz&quot;
+    ],
+    &quot;priceMin&quot;: 112.0,
+    &quot;priceMax&quot;: 112.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 13,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/mens-dasher-nz-anthracite&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12416_26Q1_Dasher-NZ-Anthracite-Dark-Anthr_PDP_LEFT.png?v=1768948005&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-12-15T09:04:20-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;6864244310096&quot;,
+    &quot;title&quot;: &quot;Women&#x27;s Recycled Tee - Logo - Natural White&quot;,
+    &quot;handle&quot;: &quot;womens-recycled-tee-logo-natural-white&quot;,
+    &quot;productType&quot;: &quot;Apparel&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;allbirds::carbon-score =&gt; 5.9&quot;,
+      &quot;allbirds::cfId =&gt; color-womens-allgd-ctn-script-tee-natural-white&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; classic&quot;,
+      &quot;allbirds::gender =&gt; womens&quot;,
+      &quot;allbirds::hue =&gt; multi color&quot;,
+      &quot;allbirds::hue =&gt; white&quot;,
+      &quot;allbirds::master =&gt; womens-recycled-tee-logo&quot;,
+      &quot;allbirds::material =&gt; cotton&quot;,
+      &quot;allbirds::price-tier =&gt; tier-4&quot;,
+      &quot;allbirds::silhouette =&gt; tee&quot;,
+      &quot;FRESH_CUTS&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoprunner&quot;,
+      &quot;WRENTHAM OUTLETS&quot;,
+      &quot;YCRF_womens-move-apparel&quot;,
+      &quot;YGroup_ygroup_womens-recycled-tee-logo&quot;
+    ],
+    &quot;priceMin&quot;: 25.0,
+    &quot;priceMax&quot;: 25.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 5,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/womens-recycled-tee-logo-natural-white&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/products/A10709W001-Graphic_SS-Logo-Tee-Front-Global-Womens-Natural_White.png?v=1698185517&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-27T16:08:45-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7351247667280&quot;,
+    &quot;title&quot;: &quot;Women&#x27;s Wool Runner Mizzles - Natural Black (Natural Black Sole)&quot;,
+    &quot;handle&quot;: &quot;womens-wool-runner-mizzles-natural-black-1&quot;,
+    &quot;productType&quot;: &quot;Shoes&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;01/27 RESTOCK&quot;,
+      &quot;allbirds::cfId =&gt; color-womens-wool-runner-mizzles-natural-black-rugged-khaki&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; classic&quot;,
+      &quot;allbirds::gender =&gt; womens&quot;,
+      &quot;allbirds::hue =&gt; black&quot;,
+      &quot;allbirds::master =&gt; womens-wool-runner-mizzles&quot;,
+      &quot;allbirds::material =&gt; wool&quot;,
+      &quot;allbirds::price-tier =&gt; tier-1&quot;,
+      &quot;allbirds::silhouette =&gt; runner&quot;,
+      &quot;collection:apr26&quot;,
+      &quot;FINAL SALE&quot;,
+      &quot;FRESH_CUTS&quot;,
+      &quot;Holiday Sale - Womens&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoes&quot;,
+      &quot;shoprunner&quot;,
+      &quot;tier-1&quot;,
+      &quot;WRENTHAM OUTLETS&quot;,
+      &quot;YCRF_womens-move-shoes&quot;,
+      &quot;YGroup_ygroup_womens-wool-runner-mizzles&quot;
+    ],
+    &quot;priceMin&quot;: 111.5,
+    &quot;priceMax&quot;: 111.5,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 7,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/womens-wool-runner-mizzles-natural-black-1&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/AB006YM_SHOE_ANGLE_GLOBAL_MENS_WOOL_RUNNER_MIZZLE2_NATURAL_BLACK_RUGGED_KHAKI.png?v=1776206836&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-27T15:51:33-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7205161173072&quot;,
+    &quot;title&quot;: &quot;Women&#x27;s Tree Breezer - Warm Camel (Dark Anthracite Sole)&quot;,
+    &quot;handle&quot;: &quot;womens-tree-breezer-warm-camel-dark&quot;,
+    &quot;productType&quot;: &quot;Shoes&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;01/27 RESTOCK&quot;,
+      &quot;allbirds::carbon-score =&gt; 2.7&quot;,
+      &quot;allbirds::cfId =&gt; color-66ba52e86155e5646e59d36362346a42&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; classic&quot;,
+      &quot;allbirds::gender =&gt; womens&quot;,
+      &quot;allbirds::hue =&gt; brown&quot;,
+      &quot;allbirds::master =&gt; womens-tree-breezers&quot;,
+      &quot;allbirds::material =&gt; tree&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; breezer&quot;,
+      &quot;FINAL SALE&quot;,
+      &quot;Holiday Sale - Womens&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoes&quot;,
+      &quot;shoprunner&quot;,
+      &quot;tier-1&quot;,
+      &quot;WAVE 2 ECDC&quot;,
+      &quot;WAVE 2 WCDC&quot;,
+      &quot;Wave1_EC-A PL&quot;,
+      &quot;YCRF_womens-move-shoes-half-sizes&quot;,
+      &quot;YGroup_ygroup_womens-tree-breezers&quot;
+    ],
+    &quot;priceMin&quot;: 84.0,
+    &quot;priceMax&quot;: 84.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 13,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/womens-tree-breezer-warm-camel-dark&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12336_26Q1_Tree-Breezer-Warm-Caramel-Dark-Anthracite_PDP_LEFT.png?v=1765244451&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-23T13:07:18-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7205190795344&quot;,
+    &quot;title&quot;: &quot;Women&#x27;s Tree Glider - Warm White/Multi (Natural White Sole)&quot;,
+    &quot;handle&quot;: &quot;womens-tree-glider-warm-white-burnt-olive&quot;,
+    &quot;productType&quot;: &quot;Shoes&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;01/27 RESTOCK&quot;,
+      &quot;allbirds::carbon-score =&gt; 4.19&quot;,
+      &quot;allbirds::cfId =&gt; color-b9289c37f36752419ec1d95e984b7f55&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; limited&quot;,
+      &quot;allbirds::gender =&gt; womens&quot;,
+      &quot;allbirds::hue =&gt; green&quot;,
+      &quot;allbirds::hue =&gt; white&quot;,
+      &quot;allbirds::master =&gt; womens-tree-gliders&quot;,
+      &quot;allbirds::material =&gt; tree&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; dasher&quot;,
+      &quot;FINAL SALE&quot;,
+      &quot;Holiday Sale - Womens&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;OOS DNS&quot;,
+      &quot;shoes&quot;,
+      &quot;shoprunner&quot;,
+      &quot;tier-1&quot;,
+      &quot;WAVE 2 ECDC&quot;,
+      &quot;WC WAVE 1 TRUCK #1-#16 7.30.2026&quot;,
+      &quot;YCRF_womens-perform-shoes&quot;,
+      &quot;YGroup_ygroup_womens-tree-gliders&quot;
+    ],
+    &quot;priceMin&quot;: 112.0,
+    &quot;priceMax&quot;: 112.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 13,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/womens-tree-glider-warm-white-burnt-olive&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12366_26Q1_Tree-Glider-Warm-White-Multi-Natural-White_PDP_LEFT.png?v=1765305013&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-23T13:06:59-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7223900471376&quot;,
+    &quot;title&quot;: &quot;Anytime Ankle Sock - Natural Grey Heather&quot;,
+    &quot;handle&quot;: &quot;anytime-ankle-sock-natural-grey-heather&quot;,
+    &quot;productType&quot;: &quot;Socks&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;allbirds::carbon-score =&gt; 1&quot;,
+      &quot;allbirds::cfId =&gt; color-e207ff118c89656e3ea91d3cfa16c77c&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; classic&quot;,
+      &quot;allbirds::gender =&gt; unisex&quot;,
+      &quot;allbirds::hue =&gt; grey&quot;,
+      &quot;allbirds::master =&gt; anytime-ankle-sock&quot;,
+      &quot;allbirds::material =&gt; cotton&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; quarter&quot;,
+      &quot;DNAM BRANDS&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;shoprunner&quot;,
+      &quot;socks&quot;,
+      &quot;YCRF_socks&quot;,
+      &quot;YGroup_ygroup_anytime-ankle-sock&quot;
+    ],
+    &quot;priceMin&quot;: 16.0,
+    &quot;priceMax&quot;: 16.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 4,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/anytime-ankle-sock-natural-grey-heather&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12163_25Q3_Anytime-Ankle-Sock-Natural-Grey-Heather_PDP_F.png?v=1770421448&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-20T10:14:12-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7205177491536&quot;,
+    &quot;title&quot;: &quot;Anytime Crew Sock - Ochre (Blizzard Sole)&quot;,
+    &quot;handle&quot;: &quot;anytime-crew-sock-heathered-ochre&quot;,
+    &quot;productType&quot;: &quot;Socks&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;allbirds::carbon-score =&gt; 1.71&quot;,
+      &quot;allbirds::cfId =&gt; color-53c6a7e3682a427062d6184a6203d605&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; limited&quot;,
+      &quot;allbirds::gender =&gt; unisex&quot;,
+      &quot;allbirds::hue =&gt; green&quot;,
+      &quot;allbirds::hue =&gt; white&quot;,
+      &quot;allbirds::master =&gt; anytime-crew-sock&quot;,
+      &quot;allbirds::material =&gt; cotton&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; tuber&quot;,
+      &quot;DNAM BRANDS&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;shoprunner&quot;,
+      &quot;socks&quot;,
+      &quot;YCRF_socks&quot;,
+      &quot;YGroup_ygroup_anytime-crew-sock&quot;
+    ],
+    &quot;priceMin&quot;: 18.0,
+    &quot;priceMax&quot;: 18.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 4,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/anytime-crew-sock-heathered-ochre&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12702_front_1600x1600_fcf2357e-0b8b-4d50-af4f-2b48f90e956c.png?v=1770399951&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-20T10:14:08-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  },
+  {
+    &quot;storeDomain&quot;: &quot;allbirds.com&quot;,
+    &quot;storeUrl&quot;: &quot;https://www.allbirds.com&quot;,
+    &quot;productId&quot;: &quot;7205173493840&quot;,
+    &quot;title&quot;: &quot;Anytime Ankle Sock - Blizzard (Spice Sole)&quot;,
+    &quot;handle&quot;: &quot;anytime-ankle-sock-heathered-blizzard-spice&quot;,
+    &quot;productType&quot;: &quot;Socks&quot;,
+    &quot;vendor&quot;: &quot;Allbirds&quot;,
+    &quot;tags&quot;: [
+      &quot;allbirds::carbon-score =&gt; 1&quot;,
+      &quot;allbirds::cfId =&gt; color-d45229e068f9be148e873125b68f6d1c&quot;,
+      &quot;allbirds::complete =&gt; true&quot;,
+      &quot;allbirds::edition =&gt; limited&quot;,
+      &quot;allbirds::gender =&gt; unisex&quot;,
+      &quot;allbirds::hue =&gt; red&quot;,
+      &quot;allbirds::hue =&gt; white&quot;,
+      &quot;allbirds::master =&gt; anytime-ankle-sock&quot;,
+      &quot;allbirds::material =&gt; cotton&quot;,
+      &quot;allbirds::price-tier =&gt; msrp&quot;,
+      &quot;allbirds::silhouette =&gt; quarter&quot;,
+      &quot;DNAM BRANDS&quot;,
+      &quot;loop::returnable =&gt; true&quot;,
+      &quot;shoprunner&quot;,
+      &quot;socks&quot;,
+      &quot;YCRF_socks&quot;,
+      &quot;YGroup_ygroup_anytime-ankle-sock&quot;
+    ],
+    &quot;priceMin&quot;: 16.0,
+    &quot;priceMax&quot;: 16.0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;inStock&quot;: true,
+    &quot;variantsCount&quot;: 4,
+    &quot;productUrl&quot;: &quot;https://www.allbirds.com/products/anytime-ankle-sock-heathered-blizzard-spice&quot;,
+    &quot;imageUrl&quot;: &quot;https://cdn.shopify.com/s/files/1/1104/4168/files/A12699-front-2400x2400.png?v=1769025823&quot;,
+    &quot;storeEmails&quot;: [
+      &quot;help@allbirds.com&quot;
+    ],
+    &quot;socialLinks&quot;: {
+      &quot;instagram&quot;: &quot;https://www.instagram.com/allbirds&quot;,
+      &quot;facebook&quot;: &quot;https://www.facebook.com/weareallbirds&quot;,
+      &quot;x&quot;: &quot;https://twitter.com/allbirds&quot;,
+      &quot;tiktok&quot;: &quot;https://www.tiktok.com/@weareallbirds&quot;,
+      &quot;youtube&quot;: &quot;https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw&quot;
+    },
+    &quot;detectedTechStack&quot;: [
+      &quot;Yotpo&quot;,
+      &quot;Google Tag Manager&quot;,
+      &quot;Shop Pay&quot;
+    ],
+    &quot;storeCatalogSampleCount&quot;: 250,
+    &quot;storeAvgPrice&quot;: 85.72,
+    &quot;collectionsCount&quot;: 250,
+    &quot;publishedAt&quot;: &quot;2026-11-20T10:14:06-08:00&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T08:50:56.910932+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 30 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 30 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;storeUrls&quot;: [&quot;https://www.allbirds.com&quot;, &quot;https://www.tentree.com&quot;], &quot;maxProductsPerStore&quot;: 15, &quot;enrichStoreContacts&quot;: true, &quot;inStockOnly&quot;: false, &quot;includeCollections&quot;: true, &quot;maxConcurrency&quot;: 3}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;storeUrls&quot;: [
+    &quot;https://www.allbirds.com&quot;,
+    &quot;https://www.tentree.com&quot;
+  ],
+  &quot;maxProductsPerStore&quot;: 15,
+  &quot;enrichStoreContacts&quot;: true,
+  &quot;inStockOnly&quot;: false,
+  &quot;includeCollections&quot;: true,
+  &quot;maxConcurrency&quot;: 3
+}
+
+run = client.actor(&quot;murmuring_booth/shopify-leads-catalog&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;storeUrls&quot;: [
+    &quot;https://www.allbirds.com&quot;,
+    &quot;https://www.tentree.com&quot;
+  ],
+  &quot;maxProductsPerStore&quot;: 15,
+  &quot;enrichStoreContacts&quot;: true,
+  &quot;inStockOnly&quot;: false,
+  &quot;includeCollections&quot;: true,
+  &quot;maxConcurrency&quot;: 3
+};
+
+const run = await client.actor(&#x27;murmuring_booth/shopify-leads-catalog&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;storeUrls&quot;: [
+    &quot;https://www.allbirds.com&quot;,
+    &quot;https://www.tentree.com&quot;
+  ],
+  &quot;maxProductsPerStore&quot;: 15,
+  &quot;enrichStoreContacts&quot;: true,
+  &quot;inStockOnly&quot;: false,
+  &quot;includeCollections&quot;: true,
+  &quot;maxConcurrency&quot;: 3
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run shopify-leads-catalog&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;storeUrls&quot;: [
+        &quot;https://www.allbirds.com&quot;,
+        &quot;https://www.tentree.com&quot;
+      ],
+      &quot;maxProductsPerStore&quot;: 15,
+      &quot;enrichStoreContacts&quot;: true,
+      &quot;inStockOnly&quot;: false,
+      &quot;includeCollections&quot;: true,
+      &quot;maxConcurrency&quot;: 3
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/shopify-leads-catalog&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>shopify-leads-catalog</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">storeUrls</td><td class="cell-mono">array</td><td><span class="badge badge-rose">Required</span></td><td class="cell-mono cell-truncate" title="[&quot;https://www.allbirds.com&quot;, &quot;https://www.tentree.com&quot;]">[&quot;https://www.allbirds.com&quot;, &quot;https://www.tentree.com&quot;]</td><td>List of Shopify store URLs or domains to scrape products and B2B lead intelligence from.</td></tr>
+<tr><td class="cell-mono">maxProductsPerStore</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="15">15</td><td>Maximum number of product records to extract per Shopify store.</td></tr>
+<tr><td class="cell-mono">enrichStoreContacts</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>Fetch storefront homepage, contact pages, and policies to extract verified contact emails, social links, currency, and marketing/payment tech stack.</td></tr>
+<tr><td class="cell-mono">inStockOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, only return products that have at least one available variant in stock.</td></tr>
+<tr><td class="cell-mono">includeCollections</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>Fetch /collections.json to enrich each record with the store&#x27;s public collections count.</td></tr>
+<tr><td class="cell-mono">maxConcurrency</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="3">3</td><td>Maximum number of Shopify stores to process concurrently.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per Shopify product record enriched with store B2B contact emails, social media profiles, detected marketing/payment tech stack, and catalog pricing stats.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $1.80 per 1,000 results ($0.0018 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/shopify-leads-catalog straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Shopify Catalog, B2B Contacts &amp; Tech Stack Enricher</h3>
+          <p>Run on Apify Store for $1.80 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/shopify-leads-catalog" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 25 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">E-Commerce &amp; SaaS</span>
+      <span class="badge badge-green">$1.50 / 1k</span>
+    </div>
+    <h3><a href="domain-contact-tech-leads.html">B2B Domain Email, Socials &amp; 35+ Tech-Stack Enricher</a></h3>
+    <p>Fast pure-HTTP B2B domain enricher crawling homepages and contact/about subpages to extract business emails, phone numbers, social media profiles (LinkedIn, X, Instagram, GitHub, TikTok), metadata, and 35+ SaaS, CMS, payment, and analytics technologies.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="domain-contact-tech-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/domain-contact-tech-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">E-Commerce &amp; SaaS</span>
+      <span class="badge badge-green">$1.50 / 1k</span>
+    </div>
+    <h3><a href="chrome-webstore-intel.html">Chrome Web Store Stats, Abandonment &amp; Publisher Leads</a></h3>
+    <p>Extract Chrome Web Store extension analytics, verified publisher contact leads (email, website, privacy policy), user counts, ratings, versions, and daysSinceLastUpdate / isStaleOpportunity deal-sourcing flags via pure async HTTP.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="chrome-webstore-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/chrome-webstore-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">E-Commerce &amp; SaaS</span>
+      <span class="badge badge-green">$1.80 / 1k</span>
+    </div>
+    <h3><a href="woocommerce-leads-catalog.html">WooCommerce Store Catalog, Contacts &amp; Plugins Enricher</a></h3>
+    <p>Extract full product catalogs from any public WooCommerce store via Store REST API v1 and enrich every store with B2B contact emails, social profiles, and detected WordPress/WooCommerce plugins.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="woocommerce-leads-catalog.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/woocommerce-leads-catalog" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7216610836560",
+    "title": "Men's Wool Cruiser Waterproof - Dark Grey (Light Grey Sole)",
+    "handle": "mens-wool-cruiser-waterproof-dark-grey",
+    "productType": "Shoes",
+    "vendor": "Allbirds",
+    "tags": [
+      "01/27 RESTOCK",
+      "allbirds::carbon-score => undefined",
+      "allbirds::cfId => color-91b2f405e8089ce921b032f3bf6ab27c",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => mens",
+      "allbirds::hue => grey",
+      "allbirds::master => mens-wool-cruiser-waterproof",
+      "allbirds::material => wool",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => runner",
+      "FINAL SALE",
+      "FLEX3777714 (PL 553696702662)",
+      "Holiday Sale - Mens",
+      "loop::returnable => true",
+      "OOS DNS",
+      "shoes",
+      "shoprunner",
+      "tier-1",
+      "YCRF_mens-move-shoes-half-sizes",
+      "YGroup_ygroup_mens-wool-cruiser-waterproof"
+    ],
+    "priceMin": 112.0,
+    "priceMax": 112.0,
+    "currency": "USD",
+    "inStock": false,
+    "variantsCount": 13,
+    "productUrl": "https://www.allbirds.com/products/mens-wool-cruiser-waterproof-dark-grey",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11660_25Q3_Wool-Cruiser-Waterproof-Dark-Grey-Light-Grey-Sole_PDP_LEFT.png?v=1757024728",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-16T09:47:31-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205211570256",
+    "title": "Men's Cruiser Slip On - Natural Black (Blizzard Sole)",
+    "handle": "mens-cruiser-slip-on-natural-black",
+    "productType": "Shoes",
+    "vendor": "Allbirds",
+    "tags": [
+      "01/27 RESTOCK",
+      "allbirds::carbon-score => undefined",
+      "allbirds::cfId => color-f15c8f7993c846b8f954c3ac60e2cf58",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => mens",
+      "allbirds::hue => black",
+      "allbirds::master => mens-cruiser-slip-on",
+      "allbirds::material => tree",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => lounger",
+      "FINAL SALE",
+      "Holiday Sale - Mens",
+      "loop::returnable => true",
+      "OOS DNS",
+      "shoes",
+      "tier-1",
+      "WC WAVE 1 TRUCK #1-#16 7.30.2026",
+      "YCRF_mens-move-shoes-half-sizes",
+      "YGroup_ygroup_mens-cruiser-slip-on"
+    ],
+    "priceMin": 80.0,
+    "priceMax": 80.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 13,
+    "productUrl": "https://www.allbirds.com/products/mens-cruiser-slip-on-natural-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12649_26Q1_Cruiser-Slip-On-Natural-Black-Blizzard-Sole_PDP_LEFT.png?v=1768947275",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-16T09:47:10-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205191974992",
+    "title": "Men's Dasher NZ - Anthracite (Dark Anthracite Sole)",
+    "handle": "mens-dasher-nz-anthracite",
+    "productType": "Shoes",
+    "vendor": "Allbirds",
+    "tags": [
+      "01/27 RESTOCK",
+      "allbirds::carbon-score => undefined",
+      "allbirds::cfId => color-ec0dcc8441508c674c885b8c8a990cfa",
+      "allbirds::complete => true",
+      "allbirds::edition => limited",
+      "allbirds::gender => mens",
+      "allbirds::hue => grey",
+      "allbirds::master => mens-dasher-nz",
+      "allbirds::material => tree",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => dasher",
+      "FINAL SALE",
+      "FLEX3818571 (PL 553696876312)",
+      "Holiday Sale - Mens",
+      "loop::returnable => true",
+      "OOS DNS",
+      "shoes",
+      "tier-1",
+      "WAVE 2 WCDC",
+      "YCRF_mens-perform-shoes",
+      "YGroup_ygroup_mens-dasher-nz"
+    ],
+    "priceMin": 112.0,
+    "priceMax": 112.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 13,
+    "productUrl": "https://www.allbirds.com/products/mens-dasher-nz-anthracite",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12416_26Q1_Dasher-NZ-Anthracite-Dark-Anthr_PDP_LEFT.png?v=1768948005",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-15T09:04:20-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "6864244310096",
+    "title": "Women's Recycled Tee - Logo - Natural White",
+    "handle": "womens-recycled-tee-logo-natural-white",
+    "productType": "Apparel",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 5.9",
+      "allbirds::cfId => color-womens-allgd-ctn-script-tee-natural-white",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => womens",
+      "allbirds::hue => multi color",
+      "allbirds::hue => white",
+      "allbirds::master => womens-recycled-tee-logo",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => tier-4",
+      "allbirds::silhouette => tee",
+      "FRESH_CUTS",
+      "OOS DNS",
+      "shoprunner",
+      "WRENTHAM OUTLETS",
+      "YCRF_womens-move-apparel",
+      "YGroup_ygroup_womens-recycled-tee-logo"
+    ],
+    "priceMin": 25.0,
+    "priceMax": 25.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.allbirds.com/products/womens-recycled-tee-logo-natural-white",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/products/A10709W001-Graphic_SS-Logo-Tee-Front-Global-Womens-Natural_White.png?v=1698185517",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-27T16:08:45-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7351247667280",
+    "title": "Women's Wool Runner Mizzles - Natural Black (Natural Black Sole)",
+    "handle": "womens-wool-runner-mizzles-natural-black-1",
+    "productType": "Shoes",
+    "vendor": "Allbirds",
+    "tags": [
+      "01/27 RESTOCK",
+      "allbirds::cfId => color-womens-wool-runner-mizzles-natural-black-rugged-khaki",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => womens",
+      "allbirds::hue => black",
+      "allbirds::master => womens-wool-runner-mizzles",
+      "allbirds::material => wool",
+      "allbirds::price-tier => tier-1",
+      "allbirds::silhouette => runner",
+      "collection:apr26",
+      "FINAL SALE",
+      "FRESH_CUTS",
+      "Holiday Sale - Womens",
+      "loop::returnable => true",
+      "OOS DNS",
+      "shoes",
+      "shoprunner",
+      "tier-1",
+      "WRENTHAM OUTLETS",
+      "YCRF_womens-move-shoes",
+      "YGroup_ygroup_womens-wool-runner-mizzles"
+    ],
+    "priceMin": 111.5,
+    "priceMax": 111.5,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 7,
+    "productUrl": "https://www.allbirds.com/products/womens-wool-runner-mizzles-natural-black-1",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/AB006YM_SHOE_ANGLE_GLOBAL_MENS_WOOL_RUNNER_MIZZLE2_NATURAL_BLACK_RUGGED_KHAKI.png?v=1776206836",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-27T15:51:33-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205161173072",
+    "title": "Women's Tree Breezer - Warm Camel (Dark Anthracite Sole)",
+    "handle": "womens-tree-breezer-warm-camel-dark",
+    "productType": "Shoes",
+    "vendor": "Allbirds",
+    "tags": [
+      "01/27 RESTOCK",
+      "allbirds::carbon-score => 2.7",
+      "allbirds::cfId => color-66ba52e86155e5646e59d36362346a42",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => womens",
+      "allbirds::hue => brown",
+      "allbirds::master => womens-tree-breezers",
+      "allbirds::material => tree",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => breezer",
+      "FINAL SALE",
+      "Holiday Sale - Womens",
+      "loop::returnable => true",
+      "OOS DNS",
+      "shoes",
+      "shoprunner",
+      "tier-1",
+      "WAVE 2 ECDC",
+      "WAVE 2 WCDC",
+      "Wave1_EC-A PL",
+      "YCRF_womens-move-shoes-half-sizes",
+      "YGroup_ygroup_womens-tree-breezers"
+    ],
+    "priceMin": 84.0,
+    "priceMax": 84.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 13,
+    "productUrl": "https://www.allbirds.com/products/womens-tree-breezer-warm-camel-dark",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12336_26Q1_Tree-Breezer-Warm-Caramel-Dark-Anthracite_PDP_LEFT.png?v=1765244451",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-23T13:07:18-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205190795344",
+    "title": "Women's Tree Glider - Warm White/Multi (Natural White Sole)",
+    "handle": "womens-tree-glider-warm-white-burnt-olive",
+    "productType": "Shoes",
+    "vendor": "Allbirds",
+    "tags": [
+      "01/27 RESTOCK",
+      "allbirds::carbon-score => 4.19",
+      "allbirds::cfId => color-b9289c37f36752419ec1d95e984b7f55",
+      "allbirds::complete => true",
+      "allbirds::edition => limited",
+      "allbirds::gender => womens",
+      "allbirds::hue => green",
+      "allbirds::hue => white",
+      "allbirds::master => womens-tree-gliders",
+      "allbirds::material => tree",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => dasher",
+      "FINAL SALE",
+      "Holiday Sale - Womens",
+      "loop::returnable => true",
+      "OOS DNS",
+      "shoes",
+      "shoprunner",
+      "tier-1",
+      "WAVE 2 ECDC",
+      "WC WAVE 1 TRUCK #1-#16 7.30.2026",
+      "YCRF_womens-perform-shoes",
+      "YGroup_ygroup_womens-tree-gliders"
+    ],
+    "priceMin": 112.0,
+    "priceMax": 112.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 13,
+    "productUrl": "https://www.allbirds.com/products/womens-tree-glider-warm-white-burnt-olive",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12366_26Q1_Tree-Glider-Warm-White-Multi-Natural-White_PDP_LEFT.png?v=1765305013",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-23T13:06:59-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7223900471376",
+    "title": "Anytime Ankle Sock - Natural Grey Heather",
+    "handle": "anytime-ankle-sock-natural-grey-heather",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 1",
+      "allbirds::cfId => color-e207ff118c89656e3ea91d3cfa16c77c",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => unisex",
+      "allbirds::hue => grey",
+      "allbirds::master => anytime-ankle-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => quarter",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-ankle-sock"
+    ],
+    "priceMin": 16.0,
+    "priceMax": 16.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-ankle-sock-natural-grey-heather",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12163_25Q3_Anytime-Ankle-Sock-Natural-Grey-Heather_PDP_F.png?v=1770421448",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:14:12-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205177491536",
+    "title": "Anytime Crew Sock - Ochre (Blizzard Sole)",
+    "handle": "anytime-crew-sock-heathered-ochre",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 1.71",
+      "allbirds::cfId => color-53c6a7e3682a427062d6184a6203d605",
+      "allbirds::complete => true",
+      "allbirds::edition => limited",
+      "allbirds::gender => unisex",
+      "allbirds::hue => green",
+      "allbirds::hue => white",
+      "allbirds::master => anytime-crew-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => tuber",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-crew-sock"
+    ],
+    "priceMin": 18.0,
+    "priceMax": 18.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-crew-sock-heathered-ochre",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12702_front_1600x1600_fcf2357e-0b8b-4d50-af4f-2b48f90e956c.png?v=1770399951",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:14:08-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205173493840",
+    "title": "Anytime Ankle Sock - Blizzard (Spice Sole)",
+    "handle": "anytime-ankle-sock-heathered-blizzard-spice",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 1",
+      "allbirds::cfId => color-d45229e068f9be148e873125b68f6d1c",
+      "allbirds::complete => true",
+      "allbirds::edition => limited",
+      "allbirds::gender => unisex",
+      "allbirds::hue => red",
+      "allbirds::hue => white",
+      "allbirds::master => anytime-ankle-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => quarter",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-ankle-sock"
+    ],
+    "priceMin": 16.0,
+    "priceMax": 16.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-ankle-sock-heathered-blizzard-spice",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12699-front-2400x2400.png?v=1769025823",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:14:06-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7205165301840",
+    "title": "Anytime No Show Heel Grip Sock - Natural Black",
+    "handle": "anytime-no-show-heel-grip-natural-black",
+    "productType": "Apparel",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => undefined",
+      "allbirds::cfId => color-5dcaac1bde34e93506dd7325fbc8e403",
+      "allbirds::complete => true",
+      "allbirds::edition => classic",
+      "allbirds::gender => unisex",
+      "allbirds::hue => black",
+      "allbirds::master => anytime-no-show-heel-grip",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => hider",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "Onsite @ WC 5.26.26",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-no-show-heel-grip"
+    ],
+    "priceMin": 14.0,
+    "priceMax": 14.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-no-show-heel-grip-natural-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12726-front-2400x2400_2.png?v=1770422132",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:13:55-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7113658761296",
+    "title": "Anytime No Show Sock - Natural Grey Heather/Light Grey",
+    "handle": "anytime-no-show-sock-natural-grey-heather-light-grey",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 0.71",
+      "allbirds::cfId => color-anytime-no-show-sock-ntrl-gry-hthr-lgt-gry",
+      "allbirds::complete => true",
+      "allbirds::edition => graphic",
+      "allbirds::gender => unisex",
+      "allbirds::hue => grey",
+      "allbirds::master => anytime-no-show-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => hider",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "SF OUTLET INVENTORY",
+      "shoprunner",
+      "socks",
+      "WRENTHAM OUTLETS",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-no-show-sock"
+    ],
+    "priceMin": 14.0,
+    "priceMax": 14.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-no-show-sock-natural-grey-heather-light-grey",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11494_24Q4_Anytime_No_Show_Hthr_Stripe_Natural_Grey_Heather_Lt_Grey_PDP_F-1000x1000.png?v=1731016158",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:13:39-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7113658400848",
+    "title": "Anytime Crew Sock - Medium Grey/Blizzard (Natural Black) - Sheep",
+    "handle": "anytime-crew-sock-sheep",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 1.71",
+      "allbirds::cfId => color-anytime-crew-sock-medium-gry-blz-ntl-blk",
+      "allbirds::complete => true",
+      "allbirds::edition => graphic",
+      "allbirds::gender => unisex",
+      "allbirds::hue => black",
+      "allbirds::hue => grey",
+      "allbirds::hue => white",
+      "allbirds::master => anytime-crew-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => tuber",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-crew-sock"
+    ],
+    "priceMin": 18.0,
+    "priceMax": 18.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-crew-sock-sheep",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11496_24Q4_Anytime_Crew_Sheep_Medium_Grey-Blizzard_PDP_F-1000x1000.png?v=1729706063",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:13:37-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7113657581648",
+    "title": "Anytime Crew Sock - Rugged Beige (Hazy Pine) - NZ Map",
+    "handle": "anytime-crew-sock-nz-map",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 1.71",
+      "allbirds::cfId => color-anytime-crew-sock-rugged-beige-hazy-pine",
+      "allbirds::complete => true",
+      "allbirds::edition => graphic",
+      "allbirds::gender => unisex",
+      "allbirds::hue => beige",
+      "allbirds::hue => green",
+      "allbirds::master => anytime-crew-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => tuber",
+      "collection:apr26",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-crew-sock"
+    ],
+    "priceMin": 18.0,
+    "priceMax": 18.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-crew-sock-nz-map",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11497_24Q4_Anytime_Crew_NZ_Map_Rugged_Beige-Hazy_Pine_PDP_F-1000x1000.png?v=1776207008",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:13:35-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "allbirds.com",
+    "storeUrl": "https://www.allbirds.com",
+    "productId": "7113653616720",
+    "title": "Anytime Crew Sock - Deep Navy/Rugged Beige (Medium Grey) - Cloudstripe",
+    "handle": "anytime-crew-sock-cloudstripe",
+    "productType": "Socks",
+    "vendor": "Allbirds",
+    "tags": [
+      "allbirds::carbon-score => 1.71",
+      "allbirds::cfId => color-anytime-crew-sock-deep-nvy-rugd-bg-md-gr",
+      "allbirds::complete => true",
+      "allbirds::edition => graphic",
+      "allbirds::gender => unisex",
+      "allbirds::hue => beige",
+      "allbirds::hue => blue",
+      "allbirds::hue => grey",
+      "allbirds::master => anytime-crew-sock",
+      "allbirds::material => cotton",
+      "allbirds::price-tier => msrp",
+      "allbirds::silhouette => tuber",
+      "DNAM BRANDS",
+      "loop::returnable => true",
+      "shoprunner",
+      "socks",
+      "YCRF_socks",
+      "YGroup_ygroup_anytime-crew-sock"
+    ],
+    "priceMin": 18.0,
+    "priceMax": 18.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 4,
+    "productUrl": "https://www.allbirds.com/products/anytime-crew-sock-cloudstripe",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11493_24Q4_Anytime_Crew_Cloudstripe_Deep_Navy-Rugged_Beige_PDP_F-1000x1000.png?v=1729705460",
+    "storeEmails": [
+      "help@allbirds.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://www.instagram.com/allbirds",
+      "facebook": "https://www.facebook.com/weareallbirds",
+      "x": "https://twitter.com/allbirds",
+      "tiktok": "https://www.tiktok.com/@weareallbirds",
+      "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+    },
+    "detectedTechStack": [
+      "Yotpo",
+      "Google Tag Manager",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 85.72,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-20T10:13:28-08:00",
+    "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7126732341434",
+    "title": "TreeFleece Atlas Sweatpant",
+    "handle": "mens-treefleece-atlas-sweatpant-dark-forest-green",
+    "productType": "Mens",
+    "vendor": "tentree",
+    "tags": [
+      "adventure-essentials",
+      "back-to-school",
+      "best-of-tentree-26",
+      "best-sellers",
+      "BFCM26-generic",
+      "BIS",
+      "BOGO",
+      "bogo-tote",
+      "direct-mail",
+      "elastic-waistband",
+      "FA26",
+      "FA26-CO",
+      "FA26-launch1",
+      "fifty-fifty-blocks",
+      "fleece",
+      "FW26",
+      "gh-m-treefleece-atlas-sweatpant",
+      "gift-guide-25-all",
+      "gift-guide-25-him",
+      "gift-guide-26-all",
+      "gift-guide-26-him",
+      "gift-guide-26-u80",
+      "gifts-best-sellers-26",
+      "giftsforhim",
+      "in-stock",
+      "joggers-pants",
+      "kids-set",
+      "loungewear",
+      "low-in-stock",
+      "m",
+      "men",
+      "mens",
+      "mix-and-match",
+      "new arrivals",
+      "oke-m-treefleece-atlas-sweatpant",
+      "organic-cotton",
+      "Pants",
+      "points_10",
+      "recycled-polyester",
+      "sitewide-sale",
+      "SS26-FW26",
+      "ss26-sitewide-sale",
+      "stamped-recommend-collection-232945844410",
+      "supercircle",
+      "sweatpant",
+      "tencel",
+      "top-of-page",
+      "treefleece",
+      "WI26"
+    ],
+    "priceMin": 78.0,
+    "priceMax": 78.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/mens-treefleece-atlas-sweatpant-dark-forest-green",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Green-Treefleece-Regular-Tapered-Jogger-TCM3121-2012_4_resized.png?v=1784763063",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-15T12:14:08-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8468279886010",
+    "title": "Whitney Mockneck",
+    "handle": "whitney-mockneck-plum-royale",
+    "productType": "Womens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM2026-bestseller",
+      "BFCM26-black-friday-generic",
+      "BFCM26-generic",
+      "FA26",
+      "FA26-launch2",
+      "FA26-new-style",
+      "FW26",
+      "gh-womens-whitney-mockneck-cotton-white",
+      "gift-guide-26-all",
+      "gift-guide-26-u80",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "low-in-stock",
+      "oke-w-whitney-mockneck",
+      "organic-cotton",
+      "pma-sync",
+      "points_10",
+      "shortsleeve",
+      "shortsleeve-tshirts",
+      "shortsleeves",
+      "SS26-FW26",
+      "supercircle",
+      "tops",
+      "tops-shirts",
+      "w",
+      "womens"
+    ],
+    "priceMin": 58.0,
+    "priceMax": 58.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/whitney-mockneck-plum-royale",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Purple-Women_s-Short-sleeve-Mockneck-TCW6607-6291_4_resized.png?v=1785365560",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-15T09:24:18-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8462693138618",
+    "title": "Mackenzie Quilted Bag",
+    "handle": "mackenzie-quilted-bag-ashwood",
+    "productType": "Accessories",
+    "vendor": "tentree",
+    "tags": [
+      "accessories",
+      "back-pack",
+      "back-to-school",
+      "bags",
+      "bags-backpacks",
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-generic",
+      "direct-mail",
+      "FA26",
+      "FA26-launch2",
+      "FA26-new-style",
+      "FW26",
+      "gh-unisex-mackenzie-quilted-bag-ashwood",
+      "gift-guide-26-all",
+      "gift-guide-26-her",
+      "gift-guide-26-ss",
+      "gift-guide-26-u80",
+      "gifts-best-sellers-26",
+      "giftsforthem",
+      "impact-accessories",
+      "in-stock",
+      "mens",
+      "mix-and-match",
+      "no-size-chart",
+      "oke-mackenzie-quilted-bag",
+      "pma-sync-task-1",
+      "pma-sync-task-2",
+      "points_10",
+      "recycled-polyester",
+      "shoulder-bag",
+      "SS26-FW26",
+      "supercircle",
+      "womens",
+      "womens-basics"
+    ],
+    "priceMin": 58.0,
+    "priceMax": 58.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 1,
+    "productUrl": "https://www.tentree.com/products/mackenzie-quilted-bag-ashwood",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Brown-Quilted-Shoulder-Bag-TAU6693-6303_4.png?v=1784936491",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-15T09:23:33-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8462677803194",
+    "title": "Juniper Zip Hoodie",
+    "handle": "juniper-zip-hoodie-plum-royale-heather-white",
+    "productType": "Womens",
+    "vendor": "tentree",
+    "tags": [
+      "best-of-tentree-26",
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-generic",
+      "BOGO",
+      "bogo-tote",
+      "FA26",
+      "FA26-launch2",
+      "FA26-new-color",
+      "fleece",
+      "FW26",
+      "fw26-primary-colour",
+      "gh-w-juniper-zip-hoodie",
+      "gift-guide-26-all",
+      "gift-guide-26-her",
+      "gifts-best-sellers-26",
+      "graphic",
+      "hoodie",
+      "hoodies",
+      "hoodies-sweatshirts",
+      "impact-womens",
+      "in-stock",
+      "juniper",
+      "loungewear",
+      "low-in-stock",
+      "oke-w-juniper-zip-hoodie",
+      "organic-cotton",
+      "points_10",
+      "production",
+      "recycled-polyester",
+      "SS26-FW26",
+      "supercircle",
+      "top-of-page",
+      "tops",
+      "w",
+      "womens",
+      "zip-up"
+    ],
+    "priceMin": 98.0,
+    "priceMax": 98.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/juniper-zip-hoodie-plum-royale-heather-white",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Purple-Heather-Fleece-Longsleeve-Zip-Hoodie-TCW1760-6465_5_resized.jpg?v=1784935908",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-14T09:24:38-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8143577153722",
+    "title": "Nimbus Insulated Rain Jacket",
+    "handle": "nimbus-insulated-rain-jacket-meteorite-black",
+    "productType": "Womens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM26-generic",
+      "direct-mail",
+      "dirty-deals",
+      "final-sale",
+      "gh-womens-nimbus-insulated-rain-jacket-agave-green",
+      "gift-guide-25-all",
+      "gift-guide-25-her",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "jackets-coats",
+      "low-in-stock",
+      "oke-w-nimbus-insulated-rain-jacket",
+      "outerwear",
+      "points_20",
+      "rain-jacket",
+      "recycled polyester",
+      "rtly-non-returnable",
+      "ss26-sitewide-sale",
+      "supercircle",
+      "tops",
+      "w",
+      "WI26",
+      "womens"
+    ],
+    "priceMin": 222.4,
+    "priceMax": 222.4,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/A004905-R1-16-17_2.jpg?v=1795652779",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-08T10:22:02-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8462683734202",
+    "title": "Mesa Sweater",
+    "handle": "mesa-sweater-pine-green",
+    "productType": "Womens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM2026-bestseller",
+      "BFCM26-black-friday-generic",
+      "BFCM26-generic",
+      "FA26",
+      "FA26-launch1",
+      "FA26-new-style",
+      "FW26",
+      "gh-womens-mesa-sweater-ashwood-heather",
+      "gift-guide-26-all",
+      "gift-guide-26-her",
+      "gifts-best-sellers-26",
+      "highline",
+      "highline sweater",
+      "in-stock",
+      "low-in-stock",
+      "oke-w-mesa-sweater",
+      "online-whs",
+      "organic-cotton",
+      "points_10",
+      "SS26-FW26",
+      "supercircle",
+      "sweater",
+      "sweaters-cardigans",
+      "tops",
+      "w",
+      "womens"
+    ],
+    "priceMin": 98.0,
+    "priceMax": 98.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/mesa-sweater-pine-green",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Green-Women_s-Relaxed-Organic-Cotton-Sweater-TCW6645-6299_4_resized.png?v=1784936165",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-07T09:26:18-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8143573549242",
+    "title": "Regenerative Boreal Bear T-Shirt",
+    "handle": "regenerative-boreal-bear-t-shirt-meteorite-black-jade",
+    "productType": "Womens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "dirty-deals",
+      "final-sale",
+      "gh-womens-regenerative-boreal-bear-t-shirt-jade-meteorite-black",
+      "gifts-best-sellers-26",
+      "graphic",
+      "in-stock",
+      "low-in-stock",
+      "mk-march-26",
+      "oke-w-regenerative-boreal-bear-t-shirt",
+      "organic-cotton",
+      "points_10",
+      "rtly-non-returnable",
+      "shortsleeve",
+      "ss26-deepest-markdowns",
+      "ss26-sitewide-sale",
+      "supercircle",
+      "t-shirts-tanks",
+      "tops",
+      "w",
+      "womens"
+    ],
+    "priceMin": 27.0,
+    "priceMax": 27.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/regenerative-boreal-bear-t-shirt-meteorite-black-jade",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Black-Relax-Graphic-Printed-T-Shirt-TCW6243-5708_2.jpg?v=1749230871",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-12-04T14:24:06-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7133077242042",
+    "title": "Men's Mystery Box (5 Items)",
+    "handle": "mens-mystery-bag",
+    "productType": "Mystery Bags",
+    "vendor": "tentree",
+    "tags": [
+      "accessories",
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "deepest-discounts",
+      "dirty-deals",
+      "final-sale",
+      "gh-mens-mystery-bag",
+      "gift-guide-26-all",
+      "gift-guide-26-him",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "m",
+      "mens",
+      "mk-march-26",
+      "mystery",
+      "mystery bags",
+      "organic-cotton",
+      "pdp-plus",
+      "pma-show",
+      "production",
+      "redirect",
+      "rtly-non-returnable",
+      "sitewide-sale",
+      "size-chart-old",
+      "test",
+      "tops"
+    ],
+    "priceMin": 150.0,
+    "priceMax": 150.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/mens-mystery-bag",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Mens_Hover_FA.jpg?v=1763057185",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-28T19:54:29-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7133121544378",
+    "title": "Women's Mystery Box (5 Items)",
+    "handle": "womens-mystery-bag",
+    "productType": "Mystery Bags",
+    "vendor": "tentree",
+    "tags": [
+      "accessories",
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "deepest-discounts",
+      "dirty-deals",
+      "final-sale",
+      "gh-womens-mystery-bag",
+      "gift-guide-26-all",
+      "gift-guide-26-her",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "mk-march-26",
+      "mystery",
+      "mystery bags",
+      "organic-cotton",
+      "pdp-plus",
+      "pma-show",
+      "production",
+      "redirect",
+      "rtly-non-returnable",
+      "sitewide-sale",
+      "size-chart-old",
+      "test",
+      "test1",
+      "tops",
+      "w",
+      "womens"
+    ],
+    "priceMin": 150.0,
+    "priceMax": 150.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/womens-mystery-bag",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Womens_Hover_FA.jpg?v=1763057140",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-26T18:00:55-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7470774255802",
+    "title": "Women's Mini Mystery Box (3 Items)",
+    "handle": "womens-mini-mystery-box-3-items-multi",
+    "productType": "Mystery Bags",
+    "vendor": "tentree",
+    "tags": [
+      "accessories",
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "deepest-discounts",
+      "dirty-deals",
+      "eco-gifts-for-her",
+      "final-sale",
+      "gh-womens-mini-mystery-box-3-items-multi",
+      "gift-guide-25-all",
+      "gift-guide-25-her",
+      "gift-guide-25-ss",
+      "gift-guide-26-all",
+      "gift-guide-26-her",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "mini-mystery",
+      "mystery",
+      "mystery bags",
+      "organic-cotton",
+      "pdp-plus",
+      "pma-show",
+      "production",
+      "redirect",
+      "rtly-non-returnable",
+      "sitewide-sale",
+      "size-chart-old",
+      "test",
+      "test1",
+      "tops",
+      "w",
+      "womens"
+    ],
+    "priceMin": 88.0,
+    "priceMax": 88.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/womens-mini-mystery-box-3-items-multi",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_3-Item-Mystery-Box_Womens_Hover_FA.jpg?v=1763057089",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-25T16:54:12-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7470776451258",
+    "title": "Men's Mini Mystery Box (3 Items)",
+    "handle": "mens-mini-mystery-box-3-items-multi",
+    "productType": "Mystery Bags",
+    "vendor": "tentree",
+    "tags": [
+      "accessories",
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "deepest-discounts",
+      "dirty-deals",
+      "final-sale",
+      "gh-mens-mini-mystery-box-3-items-multi",
+      "gift-guide-25-all",
+      "gift-guide-25-him",
+      "gift-guide-25-ss",
+      "gift-guide-26-all",
+      "gift-guide-26-him",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "m",
+      "mens",
+      "mini-mystery",
+      "mystery",
+      "mystery bags",
+      "organic-cotton",
+      "pdp-plus",
+      "pma-show",
+      "production",
+      "redirect",
+      "rtly-non-returnable",
+      "sitewide-sale",
+      "size-chart-old",
+      "test",
+      "tops"
+    ],
+    "priceMin": 88.0,
+    "priceMax": 88.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/mens-mini-mystery-box-3-items-multi",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_3-Item-Mystery-Box_Mens_Hover_FA.jpg?v=1763057014",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-25T16:53:52-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8143553953978",
+    "title": "Vintage Sunset T-Shirt",
+    "handle": "vintage-sunset-t-shirt-warm-oak-heather-terra",
+    "productType": "Mens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "BIS",
+      "BOGO",
+      "bogo-tote",
+      "dirty-deals",
+      "final-sale",
+      "gh-m-vintage-sunset-t",
+      "gifts-best-sellers-26",
+      "graphic",
+      "in-stock",
+      "low-in-stock",
+      "m",
+      "mens",
+      "oke-m-vintage-sunset-t-shirt",
+      "organic-cotton",
+      "perfmax",
+      "points_10",
+      "recycled-polyester",
+      "rtly-non-returnable",
+      "shortsleeve",
+      "ss26-deepest-markdowns",
+      "ss26-sitewide-sale",
+      "supercircle",
+      "t-shirts-tanks",
+      "tencel",
+      "top-of-page",
+      "tops",
+      "travel-essentials",
+      "treeblend"
+    ],
+    "priceMin": 27.0,
+    "priceMax": 27.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/vintage-sunset-t-shirt-warm-oak-heather-terra",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Oatmeal-Regular-Fit-Crew-Neck-T-shirt-TCM2096-5858_1.jpg?v=1753494988",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-19T17:23:21-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "8106124116154",
+    "title": "Seaforestation Logo T-Shirt",
+    "handle": "seaforestation-logo-t-shirt-deep-coral-sea-blue",
+    "productType": "Mens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "dirty-deals",
+      "final-sale",
+      "gh-mens-seaforestation-logo-t-shirt-oasis-sea-blue",
+      "gifts-best-sellers-26",
+      "graphic",
+      "in-stock",
+      "low-in-stock",
+      "m",
+      "mens",
+      "oke-m-seaforestation-logo-t-shirt",
+      "organic-cotton",
+      "pma-sync-task-1",
+      "pma-sync-task-2",
+      "points_10",
+      "recycled-polyester",
+      "repreve",
+      "rtly-non-returnable",
+      "shortsleeve",
+      "ss26-deepest-markdowns",
+      "ss26-sitewide-sale",
+      "supercircle",
+      "t-shirts-tanks",
+      "tencel",
+      "tops",
+      "treeblend"
+    ],
+    "priceMin": 27.0,
+    "priceMax": 27.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 5,
+    "productUrl": "https://www.tentree.com/products/seaforestation-logo-t-shirt-deep-coral-sea-blue",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/Red-Regular-Fit-Printed-Graphic-T-shirt-TCM6150-5426_2.jpg?v=1743119675",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-12T15:50:57-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7133125083322",
+    "title": "The Everyday Thong",
+    "handle": "womens-thong",
+    "productType": "Womens",
+    "vendor": "tentree",
+    "tags": [
+      "best-sellers",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "bogo-tote",
+      "bottoms",
+      "brief",
+      "dirty-deals",
+      "final-sale",
+      "gh-womens-thong",
+      "gifts-best-sellers-26",
+      "in-stock",
+      "low-in-stock",
+      "oke-w-the-everyday-thong",
+      "organic-cotton",
+      "points_5",
+      "production",
+      "rtly-non-returnable",
+      "sitewide-sale",
+      "ss26-deepest-markdowns",
+      "supercircle",
+      "tencel",
+      "underwear",
+      "w",
+      "womens"
+    ],
+    "priceMin": 12.0,
+    "priceMax": 12.0,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 6,
+    "productUrl": "https://www.tentree.com/products/womens-thong",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/products/BlackWomen_sThongUnderwearTCW4333-01042_1.jpg?v=1657688116",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-11T03:13:53-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  },
+  {
+    "storeDomain": "tentree.com",
+    "storeUrl": "https://www.tentree.com",
+    "productId": "7133073178810",
+    "title": "InMotion Latitude Short Light",
+    "handle": "mens-destination-latitude-shorts-light",
+    "productType": "Mens",
+    "vendor": "tentree",
+    "tags": [
+      "active-short",
+      "activewear",
+      "adventure-essentials",
+      "BFCM26-black-friday-generic",
+      "BFCM26-deepest-discounts",
+      "BFCM26-generic",
+      "bottoms",
+      "direct-mail",
+      "dirty-deals",
+      "final-sale",
+      "gh-mens-destination-latitude-shorts-light",
+      "in-stock",
+      "inmotion-recpolystretch",
+      "low-in-stock",
+      "m",
+      "mens",
+      "oke-m-inmotion-latitude-short-light-",
+      "points_10",
+      "production",
+      "recycled-polyester",
+      "rtly-non-returnable",
+      "shorts",
+      "ss26-deepest-markdowns",
+      "ss26-sitewide-sale",
+      "stamped-recommend-collection-263315816634",
+      "supercircle",
+      "travel-essentials"
+    ],
+    "priceMin": 52.8,
+    "priceMax": 52.8,
+    "currency": "USD",
+    "inStock": true,
+    "variantsCount": 8,
+    "productUrl": "https://www.tentree.com/products/mens-destination-latitude-shorts-light",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/products/Grey-Mens-Repreve-Polyester-Shorts-TCM5248-0812_2.jpg?v=1678071878",
+    "storeEmails": [
+      "support@tentree.com"
+    ],
+    "socialLinks": {
+      "instagram": "https://instagram.com/tentree",
+      "facebook": "https://facebook.com/tentree",
+      "youtube": "https://youtube.com/@tentree"
+    },
+    "detectedTechStack": [
+      "Klaviyo",
+      "Yotpo",
+      "Okendo",
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Recharge",
+      "Klarna",
+      "Shop Pay"
+    ],
+    "storeCatalogSampleCount": 250,
+    "storeAvgPrice": 82.18,
+    "collectionsCount": 250,
+    "publishedAt": "2026-11-11T03:12:33-07:00",
+    "scrapedAt": "2026-12-17T08:50:55.605354+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'shopify-leads-catalog-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

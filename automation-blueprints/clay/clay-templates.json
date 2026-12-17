@@ -1,0 +1,259 @@
+{
+  "version": "1.0.0",
+  "provider": "Apify Store — murmuring_booth",
+  "storeUrl": "https://apify.com/murmuring_booth",
+  "description": "10 turnkey Clay.com HTTP API Column enrichment configurations wired to murmuring_booth Pay-Per-Event Apify Actors.",
+  "templates": [
+    {
+      "id": "clay-01-domain-contact-tech",
+      "name": "B2B Domain Emails, Phones & 35+ Tech Stack",
+      "actor": "murmuring_booth~domain-contact-tech-leads",
+      "pricePerItemUsd": 0.0015,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "domains": ["/Domain"],
+        "crawlContactPages": true,
+        "maxConcurrency": 1
+      },
+      "fieldMappings": {
+        "emails": "[0].emails",
+        "phones": "[0].phones",
+        "techStack": "[0].technologies",
+        "linkedin": "[0].socials.linkedin",
+        "twitter": "[0].socials.twitter"
+      }
+    },
+    {
+      "id": "clay-02-msp-dmarc-security",
+      "name": "MSP DMARC / SPF / MX Email Security Audit",
+      "actor": "murmuring_booth~domain-whois-dns-security",
+      "pricePerItemUsd": 0.0015,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "domains": ["/Domain"],
+        "maxConcurrency": 1,
+        "includeHttpsProbe": true
+      },
+      "fieldMappings": {
+        "hasDmarc": "[0].hasDmarc",
+        "dmarcPolicy": "[0].dmarcPolicy",
+        "hasSpf": "[0].hasSpf",
+        "mxProvider": "[0].mxProvider",
+        "riskScore": "[0].riskScore"
+      }
+    },
+    {
+      "id": "clay-03-shopify-store-leads",
+      "name": "Shopify Store Emails, Socials & Marketing Stack",
+      "actor": "murmuring_booth~shopify-leads-catalog",
+      "pricePerItemUsd": 0.0018,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "storeUrls": ["/Store URL"],
+        "maxProductsPerStore": 5,
+        "enrichStoreContacts": true,
+        "inStockOnly": false,
+        "includeCollections": false,
+        "maxConcurrency": 1
+      },
+      "fieldMappings": {
+        "emails": "[0].emails",
+        "socials": "[0].socials",
+        "marketingStack": "[0].marketingStack",
+        "productCount": "[0].productCount"
+      }
+    },
+    {
+      "id": "clay-04-woocommerce-store-leads",
+      "name": "WooCommerce Store Emails & WP Plugin Stack",
+      "actor": "murmuring_booth~woocommerce-leads-catalog",
+      "pricePerItemUsd": 0.0018,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~woocommerce-leads-catalog/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "storeUrls": ["/Store URL"],
+        "maxProductsPerStore": 5,
+        "enrichStoreContacts": true
+      },
+      "fieldMappings": {
+        "emails": "[0].emails",
+        "socials": "[0].socials",
+        "plugins": "[0].plugins",
+        "productCount": "[0].productCount"
+      }
+    },
+    {
+      "id": "clay-05-sec-form-d-funding",
+      "name": "SEC Form D Funding & Executive Lookup",
+      "actor": "murmuring_booth~sec-form-d-startup-leads",
+      "pricePerItemUsd": 0.0025,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "searchQuery": "/Company Name",
+        "daysBack": 180,
+        "maxFilings": 3,
+        "minAmountSoldUsd": 0,
+        "includeAmendments": true,
+        "expandDateRangeIfSparse": true,
+        "maxConcurrency": 2
+      },
+      "fieldMappings": {
+        "entityName": "[0].entityName",
+        "totalAmountSold": "[0].totalAmountSold",
+        "filingDate": "[0].filingDate",
+        "executives": "[0].executives",
+        "phone": "[0].phone"
+      }
+    },
+    {
+      "id": "clay-06-unified-ats-jobs",
+      "name": "Unified ATS Open Roles Signal (Greenhouse/Lever/Ashby)",
+      "actor": "murmuring_booth~unified-ats-jobs-scraper",
+      "pricePerItemUsd": 0.0015,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "targets": ["/ATS Board Slug"],
+        "keywordFilter": "",
+        "remoteOnly": false,
+        "maxJobsPerBoard": 10
+      },
+      "fieldMappings": {
+        "jobTitle": "[0].title",
+        "location": "[0].location",
+        "isRemote": "[0].isRemote",
+        "salary": "[0].salary",
+        "jobUrl": "[0].url"
+      }
+    },
+    {
+      "id": "clay-07-google-news-pr",
+      "name": "Google News PR & Company Trigger Lookup",
+      "actor": "murmuring_booth~google-news-pr-monitor",
+      "pricePerItemUsd": 0.001,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~google-news-pr-monitor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "queries": ["/Company Name"],
+        "country": "US",
+        "language": "en",
+        "timeWindow": "30d",
+        "maxArticlesPerQuery": 3
+      },
+      "fieldMappings": {
+        "headline": "[0].title",
+        "publisher": "[0].source",
+        "publishedAt": "[0].publishedAt",
+        "articleUrl": "[0].url"
+      }
+    },
+    {
+      "id": "clay-08-podcast-host-emails",
+      "name": "Podcast Host Direct Email Enrichment",
+      "actor": "murmuring_booth~podcast-host-email-leads",
+      "pricePerItemUsd": 0.002,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "searchTerms": ["/Keyword"],
+        "country": "us",
+        "maxPodcasts": 5,
+        "requireEmail": true
+      },
+      "fieldMappings": {
+        "podcastTitle": "[0].title",
+        "hostName": "[0].author",
+        "hostEmail": "[0].hostEmail",
+        "feedUrl": "[0].feedUrl"
+      }
+    },
+    {
+      "id": "clay-09-clinical-trials-sponsor",
+      "name": "ClinicalTrials.gov Biotech Sponsor & PI Lookup",
+      "actor": "murmuring_booth~clinical-trials-sponsor-leads",
+      "pricePerItemUsd": 0.0025,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "searchTerm": "",
+        "condition": "",
+        "sponsor": "/Company Name",
+        "statuses": ["RECRUITING"],
+        "industrySponsorsOnly": true,
+        "maxStudies": 5
+      },
+      "fieldMappings": {
+        "nctId": "[0].nctId",
+        "studyTitle": "[0].briefTitle",
+        "leadSponsor": "[0].leadSponsor",
+        "emails": "[0].emails",
+        "phases": "[0].phases"
+      }
+    },
+    {
+      "id": "clay-10-sitemap-jsonld",
+      "name": "Universal Sitemap & Schema.org JSON-LD Extractor",
+      "actor": "murmuring_booth~sitemap-jsonld-extractor",
+      "pricePerItemUsd": 0.0014,
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/murmuring_booth~sitemap-jsonld-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "siteUrls": ["/Website URL"],
+        "urlIncludePattern": "",
+        "maxPagesPerSite": 5,
+        "maxSitemapsPerSite": 5,
+        "concurrency": 3
+      },
+      "fieldMappings": {
+        "pageUrl": "[0].url",
+        "title": "[0].title",
+        "schemaTypes": "[0].schemaTypes",
+        "jsonLd": "[0].jsonLd"
+      }
+    }
+  ]
+}

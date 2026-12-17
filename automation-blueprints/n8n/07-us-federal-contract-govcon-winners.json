@@ -1,0 +1,287 @@
+{
+  "id": "96f93b6c-6781-5b18-9f0f-d520ed9242e9",
+  "name": "07 - US Federal Contract (GovCon) Award Winners Monitor",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "12536d17-bd29-52f0-a590-6bf1b5b9a1cc",
+      "name": "Daily GovCon Award Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"keywords\": [\"software\", \"cybersecurity\", \"cloud\"], \"startDate\": \"2026-01-01\", \"endDate\": \"\", \"minAwardAmountUsd\": 250000, \"maxAwards\": 25, \"awardingAgency\": \"\", \"placeOfPerformanceState\": \"\", \"sortBy\": \"Award Amount\", \"sortOrder\": \"desc\"}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a00159f1-eee3-5ebf-99c8-eee0fb88388a",
+      "name": "Query USAspending.gov Awards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "846ca81e-eccd-5b0b-a191-4297021f083c",
+              "leftValue": "={{ Number($json.awardAmount || $json.amount || 0) }}",
+              "rightValue": 250000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "46671ca9-d506-5b00-9128-5eeb63f362f4",
+      "name": "Award >= $250k",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01eb0852-b21a-5f69-b477-e532f0efb2a4",
+              "name": "recipientName",
+              "value": "={{ $json.recipientName || $json.recipient }}",
+              "type": "string"
+            },
+            {
+              "id": "74bc3089-e9fb-581b-b17e-fb1d01408895",
+              "name": "awardAmount",
+              "value": "={{ Number($json.awardAmount || $json.amount || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "db9a18bc-f39e-5cdc-bd7f-f4b300215120",
+              "name": "awardingAgency",
+              "value": "={{ $json.awardingAgency || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "1423f023-9c26-5848-a66c-9aea74632f03",
+              "name": "description",
+              "value": "={{ $json.description || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "2c9447d6-d0f6-548d-8799-18ce2c437afb",
+              "name": "awardId",
+              "value": "={{ $json.awardId || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6dd3ad2f-3087-5af2-8d58-f64d1cf7e5f9",
+      "name": "Format GovCon Winner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "GovCon_Federal_Winners",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "2b511914-82b4-54ed-ab05-24afdc36e39a",
+      "name": "Log GovCon Winners",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#govcon-deals",
+          "mode": "name"
+        },
+        "text": "={{ `GovCon Award Winner: ${$json.recipientName} won $${$json.awardAmount} from ${$json.awardingAgency}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "9b000d13-c287-5401-b7dc-c00859800f7f",
+      "name": "Notify #govcon-deals",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Daily GovCon Award Check": {
+      "main": [
+        [
+          {
+            "node": "Query USAspending.gov Awards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query USAspending.gov Awards": {
+      "main": [
+        [
+          {
+            "node": "Award >= $250k",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Award >= $250k": {
+      "main": [
+        [
+          {
+            "node": "Format GovCon Winner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format GovCon Winner": {
+      "main": [
+        [
+          {
+            "node": "Log GovCon Winners",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify #govcon-deals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "4076f37f-24dd-5d9c-9543-1935dc4ce517",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Monitors USAspending.gov for >= $250K federal contract winners to trigger subcontracting, insurance, and enterprise B2B outreach.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "be901891-fe1e-536a-9907-07fc259b3f41",
+      "name": "GovCon"
+    },
+    {
+      "id": "4856994b-c342-576f-ac33-e833e4c24129",
+      "name": "Federal-Contracts"
+    },
+    {
+      "id": "8b964580-fc4b-5a7f-9185-47c0bc595921",
+      "name": "B2B"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

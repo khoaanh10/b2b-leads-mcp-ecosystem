@@ -1,0 +1,374 @@
+{
+  "id": "a03ebf01-adac-543c-974c-7e442f252803",
+  "name": "10 - App Store & Google Play 1-Star Churn Monitor",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "daysInterval": null,
+              "hoursInterval": 6,
+              "triggerAtHour": null
+            }
+          ]
+        }
+      },
+      "id": "e335ded4-e5a3-53fb-9896-53c67fd6e2f7",
+      "name": "Every 6 Hours Review Monitor",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"appIds\": [\"6448311069\"], \"searchTerm\": \"\", \"searchLimit\": 5, \"countries\": [\"us\"], \"maxReviewsPerApp\": 25, \"minRating\": 1, \"maxRating\": 2, \"sortBy\": \"mostrecent\", \"churnOnly\": true}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a649daf7-a141-5750-9257-f24b7c0505fc",
+      "name": "Fetch iOS 1-2 Star Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~google-play-reviews-intel/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"appIds\": [\"com.openai.chatgpt\", \"notion.id\"], \"searchQueries\": [], \"maxAppsPerQuery\": 5, \"country\": \"us\", \"language\": \"en\", \"maxReviewsPerApp\": 25, \"sortBy\": \"newest\", \"minScore\": 1, \"maxScore\": 2, \"includeAppMetadataOnlyIfNoReviews\": false, \"maxConcurrency\": 4}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "9067a877-6370-5da3-bf1f-47973c6dd1ff",
+      "name": "Fetch Android 1-2 Star Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "5312bece-73f2-58ac-996c-a520e1335385",
+      "name": "Merge iOS + Android Reviews",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "8e526def-c2db-53ce-a17d-3d4d68498eab",
+              "leftValue": "={{ Number($json.rating || $json.score || 5) }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8004a855-1c7c-50ca-92f6-773c23f6be54",
+      "name": "Filter Low Rating <= 2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7acc662d-0af2-59da-b115-20454a6557e3",
+              "name": "platform",
+              "value": "={{ $json.platform || ($json.score ? 'Android' : 'iOS') }}",
+              "type": "string"
+            },
+            {
+              "id": "c8df7d42-8a72-5417-bf9f-bee708eb5cc3",
+              "name": "appName",
+              "value": "={{ $json.appName || $json.appId }}",
+              "type": "string"
+            },
+            {
+              "id": "335543fe-59a8-59a5-8466-64bb4b532169",
+              "name": "rating",
+              "value": "={{ Number($json.rating || $json.score || 1) }}",
+              "type": "number"
+            },
+            {
+              "id": "8b633f04-1b36-509c-8352-58dff6eeb9cb",
+              "name": "reviewText",
+              "value": "={{ $json.content || $json.text || $json.review || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "cd794752-33f9-53be-b4bd-c53350a2ca73",
+              "name": "author",
+              "value": "={{ $json.author || $json.userName || 'Anonymous' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b5d2c80-794d-502c-84b2-f5c2609f321f",
+      "name": "Format Churn Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1180,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#product-churn",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.platform}] ${$json.rating}-Star Churn Review on ${$json.appName}: \"${$json.reviewText.slice(0, 240)}\"` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "7e5f8b4f-e229-50b2-b893-a1e42b50b340",
+      "name": "Alert #product-churn",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Mobile_Churn_Monitor",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "5d7670c6-14d3-5b55-86a8-394e4797340e",
+      "name": "Log Churn Reviews",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        360
+      ]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours Review Monitor": {
+      "main": [
+        [
+          {
+            "node": "Fetch iOS 1-2 Star Reviews",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Android 1-2 Star Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch iOS 1-2 Star Reviews": {
+      "main": [
+        [
+          {
+            "node": "Merge iOS + Android Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Android 1-2 Star Reviews": {
+      "main": [
+        [
+          {
+            "node": "Merge iOS + Android Reviews",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge iOS + Android Reviews": {
+      "main": [
+        [
+          {
+            "node": "Filter Low Rating <= 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Low Rating <= 2": {
+      "main": [
+        [
+          {
+            "node": "Format Churn Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Churn Alert": {
+      "main": [
+        [
+          {
+            "node": "Alert #product-churn",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Churn Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "5706e080-9440-5fc1-9b01-0f1718adf583",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Monitors Apple App Store and Google Play 1-2 star churn reviews in parallel and dispatches real-time Slack & Sheets alerts.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "31e5a402-dc80-5d2d-b465-03eea171fa18",
+      "name": "ASO"
+    },
+    {
+      "id": "345ad142-ce1e-55ce-a7f8-2024d911cf16",
+      "name": "Mobile"
+    },
+    {
+      "id": "e209b3b0-de52-5471-9423-af0c1efd9e3f",
+      "name": "Churn"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}

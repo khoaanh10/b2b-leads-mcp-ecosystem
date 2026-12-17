@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biotech &amp; CRO Business Development: Extracting Recruiting Clinical Trials &amp; PI Contacts | Murmuring Booth</title>
+  <meta name="description" content="Technical B2B growth playbook for CROs, life sciences vendors, and biotech BD teams: extract recruiting ClinicalTrials.gov sponsors, PI contacts, and OpenFDA recall signals via Apify, Python, Clay, and n8n at $2.50/1k records.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/playbooks/10-biotech-cro-clinical-trials-prospecting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Biotech &amp; CRO Business Development: Extracting Recruiting Clinical Trials &amp; PI Contacts">
+  <meta property="og:description" content="Replace $15,000/yr life sciences databases with a live ClinicalTrials.gov v2 + OpenFDA prospecting pipeline at $2.50 per 1,000 verified trial records.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/playbooks/10-biotech-cro-clinical-trials-prospecting.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Biotech &amp; CRO Business Development: Extracting Recruiting Clinical Trials &amp; PI Contacts">
+  <meta name="twitter:description" content="Live ClinicalTrials.gov v2 + OpenFDA recall prospecting architecture with cURL, Python, Clay, and n8n code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Biotech & CRO Business Development: Extracting Recruiting Clinical Trials & PI Contacts",
+  "description": "End-to-end technical playbook for CROs, eClinical SaaS vendors, central labs, and patient recruitment agencies to extract live recruiting clinical trials, sponsor teams, Principal Investigator contacts, and FDA recall signals at $2.50/1k records.",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://murmuring-booth.github.io/b2b-data-portal"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "articleSection": "Healthcare & Biotech",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murmuring-booth.github.io/b2b-data-portal/playbooks/10-biotech-cro-clinical-trials-prospecting.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does clinical-trials-sponsor-leads scrape HTML or query the official ClinicalTrials.gov v2 REST API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It queries the official ClinicalTrials.gov v2 REST API directly over async HTTP with zero headless browsers. That guarantees structured NCT IDs, phase arrays, enrollment targets, lead sponsor classes, central contacts, overall officials, and site-level coordinator contacts with zero DOM breakage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I filter out academic hospital studies and only target commercial biotech or pharma sponsors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set industrySponsorsOnly to true in the Actor input payload. The Actor filters for leadSponsorClass equal to INDUSTRY so your dataset contains only commercial biopharma, biotech, and medical device sponsors rather than university or NIH-only investigator-initiated studies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I combine ClinicalTrials.gov sponsor leads with OpenFDA recall intelligence for higher reply rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run murmuring_booth/clinical-trials-sponsor-leads to capture active Phase 1-3 sponsors, then join sponsor names against murmuring_booth/openfda-recalls-intel ($2.20/1k). When a pharma or medtech manufacturer is simultaneously managing a Class I or Class II FDA recall and launching a new trial, QA/RA, pharmacovigilance, and clinical operations budgets spike immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Principal Investigator (PI) emails and phone numbers always present on ClinicalTrials.gov?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ClinicalTrials.gov requires sponsors to publish centralContacts or site-level contact details for recruiting trials. The Actor inspects both centralContacts and topLocations and sets a boolean hasEmailContact flag on every record so you can route direct-email records straight to outreach and send phone-only records to domain enrichment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to monitor 1,000 recruiting oncology or GLP-1 trials per month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At $2.50 per 1,000 results ($0.0025 per trial record) under Apify Pay-Per-Event billing, extracting 1,000 recruiting trials costs exactly $2.50 — roughly 99% cheaper than legacy life-sciences intelligence seats like Citeline Trialtrove, GlobalData, or Evaluate Pharma ($15,000 to $45,000/year)."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors">25 Actors</a>
+      <a href="../index.html#playbooks" class="active">Playbooks</a>
+      <a href="../mcp-config-generator.html">MCP Generator</a>
+      <a href="../roi-calculator.html">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <span class="sep">/</span>
+        <span>Biotech &amp; CRO Clinical Trials Prospecting</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Healthcare &amp; Biotech</span>
+        <span class="badge badge-green">$2.50 / 1,000 Trials</span>
+        <span class="badge badge-cyan">ClinicalTrials.gov v2 + OpenFDA</span>
+        <span class="badge">~11 min read</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Biotech &amp; CRO Business Development: Extracting Recruiting Clinical Trials &amp; PI Contacts</h1>
+      <p class="hero-subtitle">
+        How Contract Research Organizations (CROs), eClinical SaaS teams, central labs, and patient recruitment agencies replace $20,000/yr pharma databases with a live, automated ClinicalTrials.gov + OpenFDA signal pipeline for $2.50 per 1,000 trials.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value text-emerald">$2.50</div>
+          <div class="stat-label">Per 1,000 verified trials (Pay-Per-Event)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-cyan">24 hrs</div>
+          <div class="stat-label">Signal freshness vs. 30–90d SaaS lag</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">230+</div>
+          <div class="stat-label">Site locations parsed per Phase 3 study</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-amber">99.4%</div>
+          <div class="stat-label">Cost reduction vs. legacy pharma seats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container container-narrow prose">
+
+      <h2>1. Executive Problem Statement: Why Apollo &amp; Crunchbase Fail Biotech BD</h2>
+      <p>
+        Selling into biopharma, biotech, and medical device companies is fundamentally different from selling horizontal B2B SaaS. A Series B biotech with 28 employees on LinkedIn might look like an unqualified SMB inside Apollo, ZoomInfo, or Crunchbase. In reality, if that 28-person sponsor just registered a <strong>Phase 2 multi-center oncology trial</strong> targeting 180 patients across 22 sites, they are about to deploy <strong>$4M to $18M in external vendor spend</strong> across CRO management, EDC/ePRO software, central laboratory logistics, imaging core labs, biostatistics, and patient recruitment.
+      </p>
+      <p>
+        Generic contact databases fail biotech and CRO business development teams in three structural ways:
+      </p>
+      <ul>
+        <li><strong>Zero Protocol-Level Intent:</strong> Apollo and ZoomInfo tell you a company's headcount and headquarters, not whether they have a trial transitioning from <code>NOT_YET_RECRUITING</code> to <code>RECRUITING</code> next month, what therapeutic indication they are targeting (e.g., NSCLC, GLP-1, CAR-T), or how many patients they must enroll.</li>
+        <li><strong>Stale Funding &amp; Pipeline Snapshots:</strong> Crunchbase tracks press releases weeks after a round closes. By the time a clinical operations VP is profiled in a static database, their Phase 1/2 CRO RFP is already locked.</li>
+        <li><strong>Prohibitive Life-Sciences Seat Tax:</strong> Specialized pharma intelligence platforms (Citeline Trialtrove, GlobalData, Evaluate Pharma) solve the protocol problem but charge <strong>$15,000 to $45,000 per seat annually</strong>, lock exports behind strict seat caps, and rarely expose clean webhook/REST APIs for Clay, n8n, or CRM automation.</li>
+      </ul>
+
+      <div class="callout callout-emerald">
+        <strong>The Regulatory Signal Arbitrage:</strong> Under FDAAA 801, US-regulated clinical sponsors are legally required to register interventional studies on ClinicalTrials.gov and publish active recruitment contacts. Meanwhile, FDA enforcement actions are published weekly via OpenFDA. By chaining <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a> ($2.50/1k) with <a href="../tools/openfda-recalls-intel.html"><code>murmuring_booth/openfda-recalls-intel</code></a> ($2.20/1k), growth engineers can build a live, protocol-aware outbound engine that costs pennies per run.
+      </div>
+
+      <h2>2. End-to-End Architecture Diagram</h2>
+      <p>
+        Below is the production architecture used by boutique CROs, clinical trial recruitment networks, and QA/RA consultancies to turn raw federal clinical and regulatory filings into enriched, prioritized CRM accounts every morning.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  TRIGGER LAYER: Daily Cron (n8n / GitHub Actions) or Clay Scheduled Table   │
+│  Target: RECRUITING &amp; NOT_YET_RECRUITING | Phases 1–3 | INDUSTRY Sponsors   │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │ POST /run-sync-get-dataset-items
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PRIMARY EXTRACTION: murmuring_booth/clinical-trials-sponsor-leads          │
+│  ($2.50 / 1,000 trials • Zero-browser ClinicalTrials.gov v2 REST API)       │
+│  Outputs: nctId, phases[], leadSponsorName, enrollmentCount,                │
+│           centralContacts[], overallOfficials[] (PIs), topLocations[]       │
+└──────────────────┬───────────────────────────────────┬──────────────────────┘
+                   │                                   │
+     [hasEmailContact == true]           [Sponsor Risk &amp; Compliance Check]
+                   │                                   ▼
+                   │               ┌──────────────────────────────────────────┐
+                   │               │ SECONDARY SIGNAL:                        │
+                   │               │ murmuring_booth/openfda-recalls-intel    │
+                   │               │ ($2.20 / 1,000 recalls • Class I/II/III) │
+                   │               │ Flags active drug/device recalls by firm │
+                   │               └───────────────────┬──────────────────────┘
+                   │                                   │
+                   ▼                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SCORING &amp; ROUTING ENGINE (Python / Clay Formula / n8n Switch Node)         │
+│  • Tier A (High Urgency): Phase 2/3 + enrollmentCount &gt;= 100 + INDUSTRY     │
+│  • Tier A+ (Compliance Spike): Active Trial + Ongoing OpenFDA Class I/II    │
+│  • Tier B (Site Outreach): Academic/Hospital PIs with direct .edu/.fr email │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ACTIVATION: HubSpot / Salesforce Deals + Personalized Sequence             │
+│  "Saw {{leadSponsorName}} is recruiting {{enrollmentCount}} patients for    │
+│   {{nctId}} ({{conditions[0]}}) across {{locationsCount}} sites..."         │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+      <h2>3. Step-by-Step Implementation (Copy-Paste Production Code)</h2>
+      <p>
+        Every code block below uses the exact input schema of <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a> and <a href="../tools/openfda-recalls-intel.html"><code>murmuring_booth/openfda-recalls-intel</code></a>. Grab an Apify API token (includes $5/mo free platform credit) from <a href="https://console.apify.com/account/integrations" target="_blank" rel="noopener">Apify Console</a> and replace <code>YOUR_APIFY_TOKEN</code>.
+      </p>
+
+      <h3>Step 3A: Direct Apify REST API (cURL)</h3>
+      <p>
+        Use the synchronous <code>run-sync-get-dataset-items</code> endpoint to pull commercial oncology or GLP-1 trials that are actively recruiting or about to open recruitment. The response is a clean JSON array ready for <code>jq</code>, webhooks, or BI ingestion.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">cURL — Extract Recruiting Industry Oncology Trials</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-curl">Copy cURL</button>
+        </div>
+        <pre><code id="code-curl">curl -sS -X POST \
+  "https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&amp;format=json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "searchTerm": "oncology",
+    "condition": "Non-Small Cell Lung Cancer",
+    "statuses": ["RECRUITING", "NOT_YET_RECRUITING"],
+    "industrySponsorsOnly": true,
+    "maxStudies": 100
+  }'</code></pre>
+      </div>
+
+      <h3>Step 3B: Python Pipeline (`httpx` + `apify-b2b-leads` Cross-Enrichment)</h3>
+      <p>
+        In production, the highest-converting biotech outbound workflow combines <strong>trial expansion signals</strong> with <strong>regulatory compliance urgency</strong>. This Python script extracts recruiting industry trials, cross-checks each sponsor against active OpenFDA drug/device enforcement recalls, scores each lead by enrollment scale and recall urgency, and exports a CRM-ready CSV.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">Python 3.11+ — Trial Extraction + OpenFDA Recall Cross-Reference</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-python">Copy Python</button>
+        </div>
+        <pre><code id="code-python">import os
+import csv
+import httpx
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+BASE_URL = "https://api.apify.com/v2/acts"
+
+
+def run_actor_sync(actor_slug: str, payload: dict, timeout: int = 120) -&gt; list[dict]:
+    """Run a Murmuring Booth Pay-Per-Event Actor synchronously and return JSON items."""
+    url = f"{BASE_URL}/murmuring_booth~{actor_slug}/run-sync-get-dataset-items"
+    resp = httpx.post(
+        url,
+        params={"token": APIFY_TOKEN, "format": "json"},
+        json=payload,
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
+def main() -&gt; None:
+    # 1. Pull actively recruiting commercial biotech/pharma trials ($2.50 / 1,000)
+    trials = run_actor_sync(
+        "clinical-trials-sponsor-leads",
+        {
+            "searchTerm": "immunotherapy",
+            "statuses": ["RECRUITING", "NOT_YET_RECRUITING"],
+            "industrySponsorsOnly": True,
+            "maxStudies": 150,
+        },
+    )
+
+    # 2. Pull ongoing FDA Class I &amp; Class II drug/device recalls ($2.20 / 1,000)
+    recalls = run_actor_sync(
+        "openfda-recalls-intel",
+        {
+            "categories": ["drug", "device"],
+            "statusFilter": "Ongoing",
+            "classificationFilter": "Class II",
+            "maxRecords": 200,
+        },
+    )
+
+    recall_firms = {
+        (r.get("recallingFirm") or "").strip().lower(): r
+        for r in recalls
+        if r.get("recallingFirm")
+    }
+
+    rows = []
+    for t in trials:
+        sponsor = t.get("leadSponsorName") or ""
+        sponsor_key = sponsor.strip().lower()
+        enrollment = t.get("enrollmentCount") or 0
+        phases = ",".join(t.get("phases") or [])
+
+        # Extract primary email from centralContacts or topLocations
+        central = t.get("centralContacts") or []
+        pi_list = t.get("overallOfficials") or []
+        primary_email = next((c.get("email") for c in central if c.get("email")), None)
+        primary_phone = next((c.get("phone") for c in central if c.get("phone")), None)
+        pi_name = pi_list[0].get("name") if pi_list else ""
+
+        # Check if sponsor has an ongoing OpenFDA enforcement action
+        matched_recall = next(
+            (rec for firm, rec in recall_firms.items() if sponsor_key[:12] in firm),
+            None,
+        )
+
+        tier = "Tier A+" if matched_recall else ("Tier A" if enrollment &gt;= 100 else "Tier B")
+        rows.append(
+            {
+                "tier": tier,
+                "nctId": t.get("nctId"),
+                "leadSponsorName": sponsor,
+                "phases": phases,
+                "enrollmentCount": enrollment,
+                "locationsCount": t.get("locationsCount", 0),
+                "primaryCondition": (t.get("conditions") or [""])[0],
+                "piName": pi_name,
+                "contactEmail": primary_email or "",
+                "contactPhone": primary_phone or "",
+                "openfdaRecallNumber": matched_recall.get("recallNumber", "") if matched_recall else "",
+                "studyUrl": t.get("studyUrl"),
+            }
+        )
+
+    with open("biotech_cro_targets.csv", "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+    print(f"Exported {len(rows)} qualified clinical trial leads to biotech_cro_targets.csv")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+
+      <h3>Step 3C: n8n Automated Workflow Node (JSON Import)</h3>
+      <p>
+        Drop this <strong>n8n HTTP Request node</strong> into a daily Schedule Trigger workflow. Pair it with a <code>Filter</code> node (<code>$json.hasEmailContact === true</code> and <code>$json.enrollmentCount &gt;= 50</code>) and push directly into HubSpot, Pipedrive, or Slack <code>#biotech-bd-alerts</code>.
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">n8n HTTP Request Node — ClinicalTrials.gov Daily Feed</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-n8n">Copy n8n JSON</button>
+        </div>
+        <pre><code id="code-n8n">{
+  "nodes": [
+    {
+      "name": "Fetch Recruiting Clinical Trials",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 260],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "format", "value": "json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchTerm\": \"GLP-1\",\n  \"statuses\": [\"RECRUITING\", \"NOT_YET_RECRUITING\"],\n  \"industrySponsorsOnly\": true,\n  \"maxStudies\": 50\n}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    }
+  ]
+}</code></pre>
+      </div>
+
+      <h2>4. Real Output Schema &amp; Verified Sample Records</h2>
+      <p>
+        Below are two real, unmodified records extracted by <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a> directly from ClinicalTrials.gov v2. Notice how the schema captures both <strong>large commercial Phase 3 industry trials</strong> (with 230 recruiting sites and central sponsor email) and <strong>specialized oncology Principal Investigators</strong> (with direct hospital email and phone).
+      </p>
+
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span class="mono">JSON — Verified Sample Output (Commercial Phase 3 + Academic PI)</span>
+          <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="code-sample">Copy JSON</button>
+        </div>
+        <pre><code id="code-sample">[
+  {
+    "nctId": "NCT06667700",
+    "briefTitle": "A Clinical Study of Molnupiravir to Prevent Severe Illness From Coronavirus Disease 2019 (COVID-19) in People Who Are High Risk (MK-4482-023)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": ["PHASE3"],
+    "leadSponsorName": "Merck Sharp &amp; Dohme LLC",
+    "leadSponsorClass": "INDUSTRY",
+    "conditions": ["Coronavirus Disease (COVID-19)"],
+    "interventions": [
+      { "name": "Molnupiravir", "type": "DRUG" },
+      { "name": "Placebo", "type": "DRUG" }
+    ],
+    "enrollmentCount": 3082,
+    "startDate": "2024-12-02",
+    "completionDate": "2031-01-26",
+    "centralContacts": [
+      {
+        "name": "Toll Free Number",
+        "role": "CONTACT",
+        "phone": "1-888-577-8839",
+        "email": "Trialsites@msd.com"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Medical Director",
+        "role": "STUDY_DIRECTOR",
+        "affiliation": "Merck Sharp &amp; Dohme LLC"
+      }
+    ],
+    "locationsCount": 230,
+    "topLocations": [
+      {
+        "facility": "Helios Clinical Research ( Site 3826)",
+        "city": "Paradise Valley",
+        "state": "Arizona",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "480-659-0448"
+      },
+      {
+        "facility": "Pacific Clinical Studies ( Site 3827)",
+        "city": "Los Alamitos",
+        "state": "California",
+        "country": "United States",
+        "contactName": "Study Coordinator",
+        "contactEmail": null,
+        "contactPhone": "5625980600x205"
+      }
+    ],
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06667700"
+  },
+  {
+    "nctId": "NCT07163507",
+    "briefTitle": "Immune Response to Immunotherapy in Lung Cancer: Study of Sputum and Blood Samples",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": ["NA"],
+    "leadSponsorName": "University Hospital, Tours",
+    "leadSponsorClass": "OTHER",
+    "conditions": ["Lung Cancer (NSCLC)", "Lung Cancer (Non-Small Cell)"],
+    "enrollmentCount": 50,
+    "startDate": "2026-06-16",
+    "completionDate": "2028-10",
+    "centralContacts": [
+      {
+        "name": "Marion FERREIRA, Dr",
+        "role": "CONTACT",
+        "phone": "+33 247471640",
+        "email": "marion.ferreira@chu-tours.fr"
+      }
+    ],
+    "overallOfficials": [
+      {
+        "name": "Marion FERREIRA, Dr",
+        "role": "PRINCIPAL_INVESTIGATOR",
+        "affiliation": "University Hospital, Tours"
+      }
+    ],
+    "locationsCount": 1,
+    "hasEmailContact": true,
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07163507"
+  }
+]</code></pre>
+      </div>
+
+      <h3>Key Enrichment Fields &amp; How BD Teams Use Them</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Field Path</th>
+              <th>Type</th>
+              <th>GTM / Outbound Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-mono">leadSponsorClass</td>
+              <td>String</td>
+              <td>Segment commercial budgets (<code>INDUSTRY</code>) vs. academic/NIH grants (<code>OTHER</code>, <code>NIH</code>).</td>
+            </tr>
+            <tr>
+              <td class="cell-mono">phases[]</td>
+              <td>Array</td>
+              <td>Match service lines: Phase 1 (bioanalytical/PK labs), Phase 2/3 (full-service CROs, ePRO, patient recruitment).</td>
+            </tr>
+            <tr>
+              <td class="cell-mono">enrollmentCount</td>
+              <td>Integer</td>
+              <td>Proxy for trial budget. Studies recruiting 200+ patients across 20+ sites require dedicated recruitment and EDC ops.</td>
+            </tr>
+            <tr>
+              <td class="cell-mono">centralContacts[]</td>
+              <td>Array</td>
+              <td>Direct sponsor clinical operations or PI inbox/phone for immediate protocol-contextualized outreach.</td>
+            </tr>
+            <tr>
+              <td class="cell-mono">topLocations[]</td>
+              <td>Array</td>
+              <td>Identify active clinical research sites (e.g., Helios Clinical Research, FOMAT Medical Research) for site-network partnerships.</td>
+            </tr>
+            <tr>
+              <td class="cell-mono">hasEmailContact</td>
+              <td>Boolean</td>
+              <td>Instant Clay/n8n routing flag: push <code>true</code> to email sequences and <code>false</code> to <a href="../tools/domain-contact-tech-leads.html">domain contact enrichment</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Unit Economics &amp; Cost Breakdown</h2>
+      <p>
+        Compare the real-world cost of sourcing <strong>5,000 recruiting clinical trials + 2,000 FDA recall alerts per month</strong> across legacy life sciences intelligence platforms versus Murmuring Booth's serverless Pay-Per-Event API stack.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Stack</th>
+              <th>Pricing Model</th>
+              <th>Cost / 1,000 Trials</th>
+              <th>Monthly Cost (5k Trials + 2k Recalls)</th>
+              <th>API / Clay / n8n Ready?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Citeline Trialtrove / GlobalData</strong></td>
+              <td>Annual Enterprise Seat</td>
+              <td class="cell-mono">~$250 – $750</td>
+              <td class="cell-mono text-amber">$1,250 – $3,750/mo</td>
+              <td>Restricted / Extra API fee</td>
+            </tr>
+            <tr>
+              <td><strong>ZoomInfo + Manual ClinicalTrials.gov</strong></td>
+              <td>Seat + SDR Research Time</td>
+              <td class="cell-mono">~$180+</td>
+              <td class="cell-mono text-amber">$1,500+/mo</td>
+              <td>No native protocol filtering</td>
+            </tr>
+            <tr>
+              <td><strong>Custom In-House Scraper + Proxies</strong></td>
+              <td>Dev Ops + Cloud Compute</td>
+              <td class="cell-mono">~$25 – $60</td>
+              <td class="cell-mono">$400+/mo (eng time)</td>
+              <td>Requires maintenance</td>
+            </tr>
+            <tr>
+              <td><strong>Murmuring Booth Apify Stack</strong><br><span class="text-muted">clinical-trials-sponsor-leads + openfda-recalls-intel</span></td>
+              <td>Pay-Per-Event (No Seat)</td>
+              <td class="cell-mono text-emerald">$2.50 / 1k</td>
+              <td class="cell-mono text-emerald">$16.90/mo total</td>
+              <td>Native REST, Clay, n8n, MCP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-2">
+        Want to model your exact team volume? Plug your monthly lead targets into our <a href="../roi-calculator.html">interactive B2B Data ROI Calculator</a>.
+      </p>
+
+      <h2>6. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does clinical-trials-sponsor-leads scrape HTML or query the official ClinicalTrials.gov v2 REST API?</summary>
+          <p>It queries the official ClinicalTrials.gov v2 REST API directly over async HTTP with zero headless browsers. That guarantees structured NCT IDs, phase arrays, enrollment targets, lead sponsor classes, central contacts, overall officials, and site-level coordinator contacts with zero DOM breakage.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I filter out academic hospital studies and only target commercial biotech or pharma sponsors?</summary>
+          <p>Set <code>industrySponsorsOnly</code> to <code>true</code> in the Actor input payload. The Actor filters for <code>leadSponsorClass</code> equal to <code>INDUSTRY</code> so your dataset contains only commercial biopharma, biotech, and medical device sponsors rather than university or NIH-only investigator-initiated studies.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I combine ClinicalTrials.gov sponsor leads with OpenFDA recall intelligence for higher reply rates?</summary>
+          <p>Run <a href="../tools/clinical-trials-sponsor-leads.html"><code>murmuring_booth/clinical-trials-sponsor-leads</code></a> to capture active Phase 1–3 sponsors, then join sponsor names against <a href="../tools/openfda-recalls-intel.html"><code>murmuring_booth/openfda-recalls-intel</code></a> ($2.20/1k). When a pharma or medtech manufacturer is simultaneously managing a Class I or Class II FDA recall and launching a new trial, QA/RA, pharmacovigilance, and clinical operations budgets spike immediately.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are Principal Investigator (PI) emails and phone numbers always present on ClinicalTrials.gov?</summary>
+          <p>ClinicalTrials.gov requires sponsors to publish <code>centralContacts</code> or site-level contact details for recruiting trials. The Actor inspects both <code>centralContacts</code> and <code>topLocations</code> and sets a boolean <code>hasEmailContact</code> flag on every record so you can route direct-email records straight to outreach and send phone-only records to domain enrichment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does it cost to monitor 1,000 recruiting oncology or GLP-1 trials per month?</summary>
+          <p>At $2.50 per 1,000 results ($0.0025 per trial record) under Apify Pay-Per-Event billing, extracting 1,000 recruiting trials costs exactly $2.50 — roughly 99% cheaper than legacy life-sciences intelligence seats like Citeline Trialtrove, GlobalData, or Evaluate Pharma ($15,000 to $45,000/year).</p>
+        </details>
+      </div>
+
+      <div class="cta-banner mt-3">
+        <div>
+          <h3>Launch Your Biotech &amp; CRO Signal Pipeline Today</h3>
+          <p>Inspect 20 live verified trial records, copy the full OpenAPI schema, or run your first 100 recruiting trials for $0.25 on Apify Store.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">Run on Apify ($2.50/1k) &rarr;</a>
+          <a class="btn btn-secondary" href="../tools/clinical-trials-sponsor-leads.html">View Actor Docs &amp; Schema</a>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card">
+          <span class="badge badge-cyan mb-1">Secondary Signal Actor</span>
+          <h3><a href="../tools/openfda-recalls-intel.html">OpenFDA Drug, Device &amp; Food Recalls API</a></h3>
+          <p class="text-muted">Monitor Class I, II, and III FDA enforcement recalls ($2.20/1k) to spot QA/RA, pharmacovigilance, and supply-chain buying triggers.</p>
+          <a class="btn btn-ghost btn-sm" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Open on Apify &rarr;</a>
+        </div>
+        <div class="card">
+          <span class="badge badge-accent mb-1">Next Playbook</span>
+          <h3><a href="11-clay-apify-cheap-enrichment-stack.html">Replace $500/mo Clay Credits with $1.50/1k Apify HTTP Columns</a></h3>
+          <p class="text-muted">Enrich sponsor domains with verified emails, social links, 35+ tech signals, and DMARC/SPF security audits inside Clay.</p>
+          <a class="btn btn-ghost btn-sm" href="11-clay-apify-cheap-enrichment-stack.html">Read Playbook #11 &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 25 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Featured Actors</h4>
+        <ul>
+          <li><a href="../tools/clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors</a></li>
+          <li><a href="../tools/openfda-recalls-intel.html">OpenFDA Recalls Intel</a></li>
+          <li><a href="../tools/domain-contact-tech-leads.html">Domain Contact &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    if (!target) return;
+    navigator.clipboard.writeText(target.textContent).then(function () {
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+{
+  "id": "0c4102f6-e46f-5408-adb3-8a325d3a6154",
+  "name": "12 - DevTools Open-Source Maintainer Outreach",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 11
+            }
+          ]
+        }
+      },
+      "id": "d5c6b459-a178-53ff-bbdc-d09e3f8a10b5",
+      "name": "Weekly DevRel Sourcing",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~devtools-maintainer-leads/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQuery\": \"mcp\", \"ecosystems\": [\"npm\", \"dockerhub\"], \"pypiPackages\": [\"httpx\", \"fastapi\", \"pydantic\"], \"maxItems\": 30}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "523f8a45-3445-5824-86b7-3a0fc9954b97",
+      "name": "Fetch OSS Maintainer Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "114bbf79-4373-54e7-a3df-63575b4bb9d8",
+              "leftValue": "={{ Boolean(($json.emails && $json.emails.length > 0) || $json.email) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6dbb7715-56e9-57da-9537-4ccca41f2864",
+      "name": "Has Maintainer Email",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64a4c2d8-005d-5ded-b573-c6f7a4f5a842",
+              "name": "packageName",
+              "value": "={{ $json.packageName || $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "e87ef7ce-fa76-5461-ba49-1a521b734bfe",
+              "name": "ecosystem",
+              "value": "={{ $json.ecosystem || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "6b305e62-ab2c-5aec-8aec-b4e1af81f16b",
+              "name": "maintainerEmail",
+              "value": "={{ ($json.emails || [])[0] || $json.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c3f6e580-fd34-5388-b4d9-825a95b59464",
+              "name": "repoUrl",
+              "value": "={{ $json.repositoryUrl || $json.repoUrl || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "403a45c3-e755-5034-a0d4-646e56bbf41b",
+              "name": "description",
+              "value": "={{ $json.description || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7ff8ceb9-048d-5f04-9ec8-a1e04c413173",
+      "name": "Format DevRel Contact",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "OSS_Maintainer_Outreach",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "953993aa-cb27-5a24-a3a3-db27dd873523",
+      "name": "Append DevRel Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_WEBHOOK_URL || 'https://hooks.example.com/crm-ingest' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Source",
+              "value": "apify-murmuring-booth-devtools-oss"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "cde03b22-4b94-5318-b84d-e4e5ee258177",
+      "name": "Sync to DevRel CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly DevRel Sourcing": {
+      "main": [
+        [
+          {
+            "node": "Fetch OSS Maintainer Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OSS Maintainer Leads": {
+      "main": [
+        [
+          {
+            "node": "Has Maintainer Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Maintainer Email": {
+      "main": [
+        [
+          {
+            "node": "Format DevRel Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format DevRel Contact": {
+      "main": [
+        [
+          {
+            "node": "Append DevRel Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sync to DevRel CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "853aacef-ad09-52bd-b5d7-63e9292e49a9",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Finds npm, PyPI & Docker Hub maintainers building in target ecosystems (e.g. MCP/AI) with direct emails for DevRel & sponsorship outreach.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "39f9e3a2-c22d-5034-bd87-7b4e1073d5dc",
+      "name": "DevRel"
+    },
+    {
+      "id": "12dd14d2-3bf1-53a2-9b69-f3bcc95f48a8",
+      "name": "OpenSource"
+    },
+    {
+      "id": "dea27286-6f99-50df-ad85-3bfa52c91de9",
+      "name": "npm"
+    },
+    {
+      "id": "e20f4519-ce3d-5cd0-8916-884b670732b5",
+      "name": "PyPI"
+    }
+  ]
+}

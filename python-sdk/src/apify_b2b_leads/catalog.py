@@ -1,0 +1,738 @@
+"""Catalog of all 25 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+APIFY_USERNAME = "murmuring_booth"
+APIFY_API_BASE_URL = "https://api.apify.com/v2"
+APIFY_STORE_PROFILE_URL = f"https://apify.com/{APIFY_USERNAME}"
+
+
+class ActorSpec(BaseModel):
+    """Metadata, pricing, default input, and JSON Schema for a single Apify Actor."""
+
+    model_config = ConfigDict(frozen=True)
+
+    slug: str = Field(..., description="Actor slug under murmuring_booth.")
+    method_name: str = Field(..., description="Typed convenience method name on SDK clients.")
+    title: str = Field(..., description="Human-readable Actor title.")
+    category: str = Field(..., description="Primary lead-generation or intelligence category.")
+    price_per_item_usd: float = Field(..., gt=0, description="Pay-Per-Event USD price per dataset item.")
+    description: str = Field(..., description="Concise summary of the data returned by this Actor.")
+    default_input: dict[str, Any] = Field(default_factory=dict, description="Sensible default Actor input.")
+    input_schema: dict[str, Any] = Field(
+        default_factory=dict,
+        description="JSON Schema object describing accepted input parameters for AI Agents.",
+    )
+
+    @property
+    def actor_id(self) -> str:
+        """Return Apify Actor identifier in ``username~slug`` format."""
+        return f"{APIFY_USERNAME}~{self.slug}"
+
+    @property
+    def store_url(self) -> str:
+        """Return public Apify Store URL for this Actor."""
+        return f"https://apify.com/{APIFY_USERNAME}/{self.slug}"
+
+    @property
+    def run_sync_url(self) -> str:
+        """Return Apify synchronous dataset-items endpoint URL."""
+        return f"{APIFY_API_BASE_URL}/acts/{self.actor_id}/run-sync-get-dataset-items"
+
+    @property
+    def tool_name(self) -> str:
+        """Return canonical AI Agent tool name."""
+        return self.method_name
+
+
+class CostEstimate(BaseModel):
+    """Estimated Pay-Per-Event cost breakdown for running an Actor."""
+
+    model_config = ConfigDict(frozen=True)
+
+    slug: str
+    title: str
+    items: int = Field(..., ge=0)
+    price_per_item_usd: float = Field(..., gt=0)
+    estimated_cost_usd: float = Field(..., ge=0)
+    store_url: str
+
+
+def _schema(
+    properties: dict[str, dict[str, Any]],
+    required: list[str] | None = None,
+) -> dict[str, Any]:
+    schema: dict[str, Any] = {
+        "type": "object",
+        "properties": properties,
+        "additionalProperties": True,
+    }
+    if required:
+        schema["required"] = required
+    return schema
+
+
+ACTORS: tuple[ActorSpec, ...] = (
+    ActorSpec(
+        slug="unified-ats-jobs-scraper",
+        method_name="scrape_unified_ats_jobs",
+        title="Unified ATS Jobs Scraper",
+        category="Jobs & Recruiting",
+        price_per_item_usd=0.0015,
+        description="Greenhouse, Lever & Ashby career boards jobs, salaries & remote flags.",
+        default_input={"companies": ["stripe", "openai"], "remoteOnly": False, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "companies": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Company slugs or career board URLs on Greenhouse, Lever, or Ashby.",
+                },
+                "keywords": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional role title or skill keywords to filter jobs.",
+                },
+                "remoteOnly": {"type": "boolean", "description": "Return only remote-eligible jobs."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum job listings to return."},
+            },
+            required=["companies"],
+        ),
+    ),
+    ActorSpec(
+        slug="shopify-leads-catalog",
+        method_name="scrape_shopify_leads_catalog",
+        title="Shopify Leads & SKU Catalog",
+        category="E-Commerce",
+        price_per_item_usd=0.0018,
+        description="Shopify SKU catalog + verified store emails, socials & marketing stack.",
+        default_input={"storeUrls": ["https://allbirds.com"], "maxProductsPerStore": 50},
+        input_schema=_schema(
+            {
+                "storeUrls": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Shopify store domains or URLs to extract leads and SKUs from.",
+                },
+                "maxProductsPerStore": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum products per Shopify store.",
+                },
+                "includeMarketingStack": {
+                    "type": "boolean",
+                    "description": "Detect installed marketing pixels, Klaviyo, and apps.",
+                },
+            },
+            required=["storeUrls"],
+        ),
+    ),
+    ActorSpec(
+        slug="appstore-aso-reviews",
+        method_name="scrape_appstore_aso_reviews",
+        title="Apple App Store ASO & Reviews",
+        category="App Intelligence",
+        price_per_item_usd=0.0010,
+        description="Apple App Store ASO metadata & multi-country customer reviews + churn flags.",
+        default_input={"appIds": ["389801252"], "countries": ["us"], "maxReviews": 100},
+        input_schema=_schema(
+            {
+                "appIds": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Apple App Store numeric IDs or App Store URLs.",
+                },
+                "countries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Two-letter ISO country codes (e.g. us, gb, de).",
+                },
+                "maxReviews": {"type": "integer", "minimum": 1, "description": "Maximum reviews to fetch."},
+            },
+            required=["appIds"],
+        ),
+    ),
+    ActorSpec(
+        slug="google-play-reviews-intel",
+        method_name="scrape_google_play_reviews",
+        title="Google Play Reviews Intel",
+        category="App Intelligence",
+        price_per_item_usd=0.0010,
+        description="Google Play app metrics, developer contacts & paginated reviews.",
+        default_input={"appIds": ["com.whatsapp"], "country": "us", "maxReviews": 100},
+        input_schema=_schema(
+            {
+                "appIds": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Google Play package IDs (e.g. com.whatsapp).",
+                },
+                "country": {"type": "string", "description": "Two-letter country code."},
+                "maxReviews": {"type": "integer", "minimum": 1, "description": "Maximum reviews to fetch."},
+            },
+            required=["appIds"],
+        ),
+    ),
+    ActorSpec(
+        slug="substack-creator-leads",
+        method_name="find_substack_creator_leads",
+        title="Substack Creator Leads",
+        category="Creator & Media",
+        price_per_item_usd=0.0020,
+        description="Substack newsletter discovery, creator socials, emails & recent posts.",
+        default_input={"queries": ["ai", "saas"], "maxItems": 50},
+        input_schema=_schema(
+            {
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Topic or niche search terms for Substack newsletters.",
+                },
+                "categories": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional Substack categories (e.g. technology, finance).",
+                },
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum creators to return."},
+            },
+            required=["queries"],
+        ),
+    ),
+    ActorSpec(
+        slug="sec-form-d-startup-leads",
+        method_name="find_sec_form_d_startups",
+        title="SEC Form D Funded Startup Leads",
+        category="Startups & VC",
+        price_per_item_usd=0.0025,
+        description="Official SEC EDGAR Form D funded US startups, capital raised, phone & execs.",
+        default_input={"daysBack": 30, "minAmountRaised": 500000, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "daysBack": {"type": "integer", "minimum": 1, "description": "Number of days back to search Form D filings."},
+                "minAmountRaised": {"type": "number", "minimum": 0, "description": "Minimum USD capital raised."},
+                "states": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional US state codes (e.g. CA, NY, TX).",
+                },
+                "industryGroups": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional SEC industry groups (e.g. Technology, Biotechnology).",
+                },
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum startup filings to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="yc-startup-founder-leads",
+        method_name="find_yc_startup_founders",
+        title="Y Combinator Startup & Founder Leads",
+        category="Startups & VC",
+        price_per_item_usd=0.0020,
+        description="Y Combinator startups by batch with founder LinkedIn/X & hiring signals.",
+        default_input={"batches": ["W24", "S24", "W25"], "isHiring": True, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "batches": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "YC batch codes (e.g. W24, S24, W25).",
+                },
+                "industries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional industry filters (e.g. B2B, Fintech, Healthcare).",
+                },
+                "isHiring": {"type": "boolean", "description": "Filter to YC startups actively hiring."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum startups to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="domain-contact-tech-leads",
+        method_name="enrich_domain_contacts",
+        title="Domain Contact & Tech Stack Enrichment",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.0015,
+        description="B2B domain email, phone, social links & 35+ SaaS/CMS/payment tech stack.",
+        default_input={"domains": ["stripe.com", "linear.app"], "maxPagesPerDomain": 5},
+        input_schema=_schema(
+            {
+                "domains": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of B2B company domains or URLs to enrich.",
+                },
+                "maxPagesPerDomain": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum pages to crawl per domain for contact discovery.",
+                },
+            },
+            required=["domains"],
+        ),
+    ),
+    ActorSpec(
+        slug="chrome-webstore-intel",
+        method_name="scrape_chrome_webstore_intel",
+        title="Chrome Web Store Extension Intel",
+        category="App Intelligence",
+        price_per_item_usd=0.0015,
+        description="Chrome Web Store extension stats, publisher emails & staleness deal-sourcing flags.",
+        default_input={"queries": ["crm", "email finder"], "maxItems": 50},
+        input_schema=_schema(
+            {
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Search keywords or extension URLs on the Chrome Web Store.",
+                },
+                "minUsers": {"type": "integer", "minimum": 0, "description": "Minimum active user count."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum extensions to return."},
+            },
+            required=["queries"],
+        ),
+    ),
+    ActorSpec(
+        slug="clinical-trials-sponsor-leads",
+        method_name="find_clinical_trials_sponsors",
+        title="ClinicalTrials.gov Sponsor & PI Leads",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.0025,
+        description="ClinicalTrials.gov v2 recruiting pharma/biotech sponsors & PI contacts.",
+        default_input={"conditions": ["oncology"], "status": "RECRUITING", "maxItems": 100},
+        input_schema=_schema(
+            {
+                "conditions": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Medical conditions or disease areas (e.g. oncology, diabetes).",
+                },
+                "status": {"type": "string", "description": "Trial recruitment status (e.g. RECRUITING)."},
+                "phases": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Clinical phases (e.g. PHASE2, PHASE3).",
+                },
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum trials to return."},
+            },
+            required=["conditions"],
+        ),
+    ),
+    ActorSpec(
+        slug="podcast-host-email-leads",
+        method_name="find_podcast_host_emails",
+        title="Podcast Host Direct Email Leads",
+        category="Creator & Media",
+        price_per_item_usd=0.0020,
+        description="Apple Podcasts + RSS XML direct host <itunes:email> & active show filter.",
+        default_input={"queries": ["b2b saas", "founders"], "activeWithinDays": 90, "maxItems": 50},
+        input_schema=_schema(
+            {
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Podcast search keywords or niches.",
+                },
+                "country": {"type": "string", "description": "Apple Podcasts storefront country code (default us)."},
+                "activeWithinDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Filter for podcasts that published an episode within N days.",
+                },
+                "requireEmail": {"type": "boolean", "description": "Only return podcasts with a verified RSS host email."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum podcasts to return."},
+            },
+            required=["queries"],
+        ),
+    ),
+    ActorSpec(
+        slug="woocommerce-leads-catalog",
+        method_name="scrape_woocommerce_leads_catalog",
+        title="WooCommerce Leads & Catalog",
+        category="E-Commerce",
+        price_per_item_usd=0.0018,
+        description="WooCommerce Store API catalog + emails, socials & WP plugin stack.",
+        default_input={"storeUrls": ["https://example-woo-store.com"], "maxProductsPerStore": 50},
+        input_schema=_schema(
+            {
+                "storeUrls": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "WooCommerce store URLs to inspect.",
+                },
+                "maxProductsPerStore": {"type": "integer", "minimum": 1, "description": "Maximum products per store."},
+            },
+            required=["storeUrls"],
+        ),
+    ),
+    ActorSpec(
+        slug="google-news-pr-monitor",
+        method_name="monitor_google_news_pr",
+        title="Google News PR & Brand Monitor",
+        category="Creator & Media",
+        price_per_item_usd=0.0010,
+        description="Multi-country Google News RSS PR, brand & competitor monitoring.",
+        default_input={"queries": ["OpenAI", "Anthropic"], "countries": ["US"], "maxItems": 100},
+        input_schema=_schema(
+            {
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Brand names, competitors, or PR topics to monitor.",
+                },
+                "countries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Two-letter country codes (e.g. US, GB, DE).",
+                },
+                "language": {"type": "string", "description": "Language code (e.g. en)."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum articles to return."},
+            },
+            required=["queries"],
+        ),
+    ),
+    ActorSpec(
+        slug="remote-jobs-mega-feed",
+        method_name="fetch_remote_jobs_mega_feed",
+        title="Remote Jobs Mega Feed",
+        category="Jobs & Recruiting",
+        price_per_item_usd=0.0012,
+        description="Unified remote jobs aggregator (Remotive, Arbeitnow, Jobicy, Himalayas).",
+        default_input={"keywords": ["python", "ai engineer"], "maxItems": 100},
+        input_schema=_schema(
+            {
+                "keywords": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Job title or skill keywords.",
+                },
+                "sources": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Sources to include (remotive, arbeitnow, jobicy, himalayas).",
+                },
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum jobs to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="domain-whois-dns-security",
+        method_name="audit_domain_dmarc_security",
+        title="Domain WHOIS, DNS & DMARC Security Audit",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.0015,
+        description="ICANN RDAP + Google DoH MX/SPF/DMARC email security risk audit (MSP leads).",
+        default_input={"domains": ["example.com"], "includeWhois": True},
+        input_schema=_schema(
+            {
+                "domains": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Target domains to audit for MX, SPF, DMARC, and RDAP expiry risk.",
+                },
+                "includeWhois": {"type": "boolean", "description": "Include ICANN RDAP registrar and expiry metadata."},
+            },
+            required=["domains"],
+        ),
+    ),
+    ActorSpec(
+        slug="hn-hiring-launch-leads",
+        method_name="find_hn_hiring_launches",
+        title="Hacker News Who-Is-Hiring & Show HN Leads",
+        category="Startups & VC",
+        price_per_item_usd=0.0018,
+        description="Hacker News Who-Is-Hiring founder emails & Show HN startup launches.",
+        default_input={"mode": "who_is_hiring", "keywords": ["python", "remote"], "maxItems": 100},
+        input_schema=_schema(
+            {
+                "mode": {
+                    "type": "string",
+                    "enum": ["who_is_hiring", "show_hn", "both"],
+                    "description": "Target Hacker News feed mode.",
+                },
+                "keywords": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional keyword filters.",
+                },
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum items to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="us-federal-contract-leads",
+        method_name="find_us_federal_contracts",
+        title="US Federal Government Contract Leads",
+        category="Government & Research",
+        price_per_item_usd=0.0025,
+        description="Official USAspending.gov US Federal Government contract winners & awards.",
+        default_input={"keywords": ["cybersecurity", "cloud"], "minAwardAmount": 100000, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "keywords": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Contract description or NAICS keywords.",
+                },
+                "naicsCodes": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional 6-digit NAICS industry codes.",
+                },
+                "minAwardAmount": {"type": "number", "minimum": 0, "description": "Minimum contract award in USD."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum contract awards to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="youtube-video-intel-api",
+        method_name="analyze_youtube_videos",
+        title="YouTube Video Intel & Sponsor Links API",
+        category="Creator & Media",
+        price_per_item_usd=0.0012,
+        description="YouTube video metadata, caption languages, sponsor links & creator emails.",
+        default_input={"videoUrls": ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], "extractSponsors": True},
+        input_schema=_schema(
+            {
+                "videoUrls": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "YouTube video URLs or IDs to inspect.",
+                },
+                "searchQueries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional search queries to discover videos.",
+                },
+                "extractSponsors": {"type": "boolean", "description": "Extract outbound sponsor and affiliate links."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum videos to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-recalls-intel",
+        method_name="monitor_openfda_recalls",
+        title="OpenFDA Drug, Device & Food Recalls Intel",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.0022,
+        description="Official OpenFDA drug, medical device & food recalls compliance feed.",
+        default_input={"productTypes": ["drug", "device", "food"], "daysBack": 30, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "productTypes": {
+                    "type": "array",
+                    "items": {"type": "string", "enum": ["drug", "device", "food"]},
+                    "description": "FDA product categories to monitor.",
+                },
+                "search": {"type": "string", "description": "Optional firm name, ingredient, or recall reason filter."},
+                "daysBack": {"type": "integer", "minimum": 1, "description": "Lookback window in days."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum recall records to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="devtools-maintainer-leads",
+        method_name="find_devtools_maintainers",
+        title="DevTools Open-Source Maintainer Leads",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.0020,
+        description="npm, PyPI & Docker Hub open-source package maintainer emails & repos.",
+        default_input={"registries": ["npm", "pypi"], "queries": ["llm", "vector"], "maxItems": 100},
+        input_schema=_schema(
+            {
+                "registries": {
+                    "type": "array",
+                    "items": {"type": "string", "enum": ["npm", "pypi", "dockerhub"]},
+                    "description": "Package registries to search.",
+                },
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Package names or topic keywords.",
+                },
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum packages/maintainers to return."},
+            },
+            required=["queries"],
+        ),
+    ),
+    ActorSpec(
+        slug="arxiv-openalex-researchers",
+        method_name="find_arxiv_openalex_researchers",
+        title="ArXiv & OpenAlex AI/Biotech Researchers",
+        category="Government & Research",
+        price_per_item_usd=0.0020,
+        description="OpenAlex & ArXiv AI/Biotech papers, authors, ORCID & R&D institutions.",
+        default_input={"queries": ["large language models"], "fromYear": 2024, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Research topics, paper keywords, or author names.",
+                },
+                "fromYear": {"type": "integer", "minimum": 1990, "description": "Minimum publication year."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum papers/researchers to return."},
+            },
+            required=["queries"],
+        ),
+    ),
+    ActorSpec(
+        slug="dexscreener-token-intel",
+        method_name="fetch_dexscreener_tokens",
+        title="DexScreener Crypto Token & Social Intel",
+        category="Web & Crypto",
+        price_per_item_usd=0.0015,
+        description="DexScreener new crypto tokens, liquidity, volume & Website/X/Telegram/Discord links.",
+        default_input={"chains": ["solana", "base"], "minLiquidityUsd": 25000, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "chains": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Blockchain networks (e.g. solana, base, ethereum).",
+                },
+                "queries": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional token tickers or pair queries.",
+                },
+                "minLiquidityUsd": {"type": "number", "minimum": 0, "description": "Minimum pool liquidity in USD."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum token pairs to return."},
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="mastodon-fediverse-leads",
+        method_name="find_mastodon_fediverse_leads",
+        title="Mastodon & Fediverse Creator Leads",
+        category="Creator & Media",
+        price_per_item_usd=0.0012,
+        description="Mastodon hashtag monitor & creator verified rel=me websites.",
+        default_input={"hashtags": ["indiehacker", "opensource"], "instances": ["mastodon.social"], "maxItems": 100},
+        input_schema=_schema(
+            {
+                "hashtags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Hashtags to monitor across Fediverse instances.",
+                },
+                "instances": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Mastodon instance hostnames.",
+                },
+                "verifiedOnly": {"type": "boolean", "description": "Only return profiles with rel=me verified websites."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum leads to return."},
+            },
+            required=["hashtags"],
+        ),
+    ),
+    ActorSpec(
+        slug="sitemap-jsonld-extractor",
+        method_name="extract_sitemap_jsonld",
+        title="Sitemap & Schema.org JSON-LD Extractor",
+        category="Web & Crypto",
+        price_per_item_usd=0.0014,
+        description="Universal robots.txt/sitemap.xml & Schema.org JSON-LD product/article extractor.",
+        default_input={"domains": ["https://stripe.com"], "maxUrlsPerDomain": 50},
+        input_schema=_schema(
+            {
+                "domains": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Target domains or sitemap URLs.",
+                },
+                "schemaTypes": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional Schema.org types to keep (e.g. Product, Article, Organization).",
+                },
+                "maxUrlsPerDomain": {"type": "integer", "minimum": 1, "description": "Maximum sitemap URLs to crawl per domain."},
+            },
+            required=["domains"],
+        ),
+    ),
+    ActorSpec(
+        slug="devto-author-sponsor-leads",
+        method_name="find_devto_author_leads",
+        title="Dev.to Technical Author & Sponsor Leads",
+        category="Creator & Media",
+        price_per_item_usd=0.0015,
+        description="Dev.to top technical writers with GitHub, Twitter/X & website links.",
+        default_input={"tags": ["python", "ai"], "topDays": 30, "maxItems": 100},
+        input_schema=_schema(
+            {
+                "tags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Dev.to article tags (e.g. python, ai, devops).",
+                },
+                "topDays": {"type": "integer", "minimum": 1, "description": "Lookback window in days for top articles."},
+                "maxItems": {"type": "integer", "minimum": 1, "description": "Maximum author leads to return."},
+            },
+            required=["tags"],
+        ),
+    ),
+)
+
+ACTORS_BY_SLUG: dict[str, ActorSpec] = {actor.slug: actor for actor in ACTORS}
+ACTORS_BY_METHOD: dict[str, ActorSpec] = {actor.method_name: actor for actor in ACTORS}
+
+
+def get_actor(identifier: str) -> ActorSpec:
+    """Resolve an Actor by slug, ``username~slug``, or SDK method name."""
+    cleaned = identifier.strip()
+    if "~" in cleaned:
+        _, cleaned = cleaned.split("~", 1)
+    if cleaned in ACTORS_BY_SLUG:
+        return ACTORS_BY_SLUG[cleaned]
+    if cleaned in ACTORS_BY_METHOD:
+        return ACTORS_BY_METHOD[cleaned]
+    available = ", ".join(ACTORS_BY_SLUG.keys())
+    raise KeyError(f"Unknown Actor '{identifier}'. Available slugs: {available}")
+
+
+def list_actors(
+    *,
+    category: str | None = None,
+    search: str | None = None,
+) -> list[ActorSpec]:
+    """Return Actors filtered by optional category or substring search."""
+    results = list(ACTORS)
+    if category:
+        cat_lower = category.strip().lower()
+        results = [a for a in results if cat_lower in a.category.lower()]
+    if search:
+        q = search.strip().lower()
+        results = [
+            a
+            for a in results
+            if q in a.slug.lower()
+            or q in a.title.lower()
+            or q in a.description.lower()
+            or q in a.category.lower()
+            or q in a.method_name.lower()
+        ]
+    return results
+
+
+def estimate_actor_cost(identifier: str, items: int) -> CostEstimate:
+    """Calculate estimated Pay-Per-Event USD cost for ``items`` dataset records."""
+    if items < 0:
+        raise ValueError("items must be >= 0")
+    spec = get_actor(identifier)
+    cost = round(spec.price_per_item_usd * items, 6)
+    return CostEstimate(
+        slug=spec.slug,
+        title=spec.title,
+        items=items,
+        price_per_item_usd=spec.price_per_item_usd,
+        estimated_cost_usd=cost,
+        store_url=spec.store_url,
+    )

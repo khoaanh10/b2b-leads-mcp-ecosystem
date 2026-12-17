@@ -1,0 +1,282 @@
+{
+  "id": "d8123f22-9d83-5cf4-a1aa-36d89d19967a",
+  "name": "05 - MSP DMARC & SPF Email Security Lead Scanner",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ce933196-0863-5ecb-9c79-17f138c9f14f",
+      "name": "Start MSP Security Audit",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domains\": [\"stripe.com\", \"linear.app\", \"allbirds.com\", \"tentree.com\", \"cal.com\"], \"maxConcurrency\": 6, \"includeHttpsProbe\": true}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "42d7b127-e10e-5178-9618-b6d3ea6c8065",
+      "name": "Audit Domains DMARC/SPF/MX",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1e2a98e-9c87-5c68-b928-4ab6c1aabafd",
+              "leftValue": "={{ Boolean(!$json.hasDmarc || !$json.hasSpf || ($json.riskScore && Number($json.riskScore) >= 50) || $json.dmarcPolicy === 'none') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "79feb7d3-8d25-5f1d-b707-b04302efbcf6",
+      "name": "Filter Vulnerable Email Security",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7819609-3e59-55a2-bd30-4350a672638e",
+              "name": "domain",
+              "value": "={{ $json.domain }}",
+              "type": "string"
+            },
+            {
+              "id": "885da836-e9f7-56f6-8ab9-d07a3aba022f",
+              "name": "hasDmarc",
+              "value": "={{ Boolean($json.hasDmarc) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "041359d4-4650-534d-9576-5124ff335a21",
+              "name": "dmarcPolicy",
+              "value": "={{ $json.dmarcPolicy || 'missing' }}",
+              "type": "string"
+            },
+            {
+              "id": "6fde8971-54d8-5fda-9e9b-6c9d9d48b75d",
+              "name": "hasSpf",
+              "value": "={{ Boolean($json.hasSpf) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "3c0c8393-a88e-5fb6-a640-4a3ad2d47bf4",
+              "name": "mxProvider",
+              "value": "={{ $json.mxProvider || ($json.mxRecords || [])[0] || 'unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "79965fe0-3bc0-5118-846c-c2a14bd5da38",
+              "name": "riskSummary",
+              "value": "={{ `DMARC=${$json.dmarcPolicy || 'missing'}, SPF=${$json.hasSpf ? 'present' : 'missing'}` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aedbbd37-b541-5c24-8fc5-5ebea5da227f",
+      "name": "Build Security Audit Finding",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "MSP_Security_Audit_Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "f5870f43-8223-50bd-88fa-0d92f90a7e38",
+      "name": "Log MSP Hot Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#msp-sales",
+          "mode": "name"
+        },
+        "text": "={{ `MSP Security Lead: ${$json.domain} | ${$json.riskSummary} | MX: ${$json.mxProvider}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "c58654f3-a4fc-5abf-b5d7-7ed33f35c017",
+      "name": "Alert #msp-sales",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Start MSP Security Audit": {
+      "main": [
+        [
+          {
+            "node": "Audit Domains DMARC/SPF/MX",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit Domains DMARC/SPF/MX": {
+      "main": [
+        [
+          {
+            "node": "Filter Vulnerable Email Security",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Vulnerable Email Security": {
+      "main": [
+        [
+          {
+            "node": "Build Security Audit Finding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Security Audit Finding": {
+      "main": [
+        [
+          {
+            "node": "Log MSP Hot Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #msp-sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a3f51f31-77d0-5f64-9a90-548478afdab6",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Audits prospect domains via RDAP + Google DoH for missing SPF/DMARC policies to generate high-intent MSP/cybersecurity leads.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "daeb42c4-28ed-56e1-a43c-063f85dc20ca",
+      "name": "MSP"
+    },
+    {
+      "id": "11baaca2-2ff2-5280-a096-46be68b17938",
+      "name": "Cybersecurity"
+    },
+    {
+      "id": "8e936565-0b15-531a-b0cc-10e3c9f6c1ee",
+      "name": "DMARC"
+    },
+    {
+      "id": "514e3e3b-99a3-59da-99e9-0c5cbec37e7e",
+      "name": "Apify"
+    }
+  ]
+}
