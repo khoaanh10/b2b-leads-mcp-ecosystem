@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **269 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **278 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **269 typed convenience methods:** Full autocomplete for every Actor.
+- **278 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 269 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 278 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 269 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 278 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 269 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 278 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 269 Actors in One Line)
+#### FastMCP Server (All 278 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 269 Actors with Pay-Per-Event pricing
+# List all 278 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 269 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 278 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -418,6 +418,15 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 267 | [`nyfed-treasury-operations`](https://apify.com/murmuring_booth/nyfed-treasury-operations) | `fetch_nyfed_treasury_operations` | Financial & SEC Filings | `$2.00` |
 | 268 | [`ecb-euro-yield-curve`](https://apify.com/murmuring_booth/ecb-euro-yield-curve) | `fetch_ecb_euro_yield_curve` | Financial & SEC Filings | `$2.00` |
 | 269 | [`ecb-estr-benchmark`](https://apify.com/murmuring_booth/ecb-estr-benchmark) | `fetch_ecb_estr_benchmark` | Financial & SEC Filings | `$2.00` |
+| 270 | [`treasury-dts-tax-refunds`](https://apify.com/murmuring_booth/treasury-dts-tax-refunds) | `fetch_treasury_dts_tax_refunds` | Financial & SEC Filings | `$2.00` |
+| 271 | [`sec-mai-muni-reps`](https://apify.com/murmuring_booth/sec-mai-muni-reps) | `scrape_sec_mai_muni_reps` | Financial & SEC Filings | `$3.00` |
+| 272 | [`sec-n8b2-uit-registrations`](https://apify.com/murmuring_booth/sec-n8b2-uit-registrations) | `scrape_sec_n8b2_uit_registrations` | Financial & SEC Filings | `$3.00` |
+| 273 | [`sec-t3-trust-indentures`](https://apify.com/murmuring_booth/sec-t3-trust-indentures) | `scrape_sec_t3_trust_indentures` | Financial & SEC Filings | `$3.00` |
+| 274 | [`sec-253g-rega-supplements`](https://apify.com/murmuring_booth/sec-253g-rega-supplements) | `scrape_sec_253g_rega_supplements` | Financial & SEC Filings | `$3.00` |
+| 275 | [`treasury-mts-financing`](https://apify.com/murmuring_booth/treasury-mts-financing) | `fetch_treasury_mts_financing` | Financial & SEC Filings | `$2.00` |
+| 276 | [`sec-s3d-drip-plans`](https://apify.com/murmuring_booth/sec-s3d-drip-plans) | `scrape_sec_s3d_drip_plans` | Financial & SEC Filings | `$3.00` |
+| 277 | [`treasury-dts-tax-deposits`](https://apify.com/murmuring_booth/treasury-dts-tax-deposits) | `fetch_treasury_dts_tax_deposits` | Financial & SEC Filings | `$2.00` |
+| 278 | [`treasury-mspd-debt-held-public`](https://apify.com/murmuring_booth/treasury-mspd-debt-held-public) | `fetch_treasury_mspd_debt_held_public` | Financial & SEC Filings | `$2.00` |
 
 ---
 

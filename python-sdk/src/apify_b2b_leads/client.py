@@ -6708,6 +6708,213 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_treasury_dts_tax_refunds(
+        self,
+        *,
+        sort_by: str | None = None,
+        refund_type_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-dts-tax-refunds`` (US Treasury DTS Income Tax Refunds Issued API)."""
+        return self.run_actor(
+            'treasury-dts-tax-refunds',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                refund_type_filter=refund_type_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_mai_muni_reps(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        firm_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-mai-muni-reps`` (SEC Form MA-I Municipal Advisor Reps API)."""
+        return self.run_actor(
+            'sec-mai-muni-reps',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                firm_filter=firm_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n8b2_uit_registrations(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        sponsor_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n8b2-uit-registrations`` (SEC Form N-8B-2 UIT Registrations API)."""
+        return self.run_actor(
+            'sec-n8b2-uit-registrations',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                sponsor_filter=sponsor_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_t3_trust_indentures(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-t3-trust-indentures`` (SEC Form T-3 Trust Indentures & Restructuring API)."""
+        return self.run_actor(
+            'sec-t3-trust-indentures',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_253g_rega_supplements(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-253g-rega-supplements`` (SEC Form 253G Reg A Supplements API)."""
+        return self.run_actor(
+            'sec-253g-rega-supplements',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mts_financing(
+        self,
+        *,
+        exclude_header_rows: bool | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mts-financing`` (US Treasury MTS Table 6 Means of Financing API)."""
+        return self.run_actor(
+            'treasury-mts-financing',
+            _clean_camel_kwargs(
+                extra_input,
+                exclude_header_rows=exclude_header_rows,
+                category_filter=category_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_s3d_drip_plans(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-s3d-drip-plans`` (SEC Form S-3D & S-3DPOS DRIP Plans API)."""
+        return self.run_actor(
+            'sec-s3d-drip-plans',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_dts_tax_deposits(
+        self,
+        *,
+        sort_by: str | None = None,
+        deposit_type_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-dts-tax-deposits`` (US Treasury DTS Federal Tax Deposits API)."""
+        return self.run_actor(
+            'treasury-dts-tax-deposits',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                deposit_type_filter=deposit_type_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mspd_debt_held_public(
+        self,
+        *,
+        sort_by: str | None = None,
+        security_class_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mspd-debt-held-public`` (US Treasury MSPD Debt Held by Public API)."""
+        return self.run_actor(
+            'treasury-mspd-debt-held-public',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                security_class_filter=security_class_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
     """Asynchronous Python SDK client for all 216 ``murmuring_booth`` Apify Actors."""
@@ -13187,6 +13394,213 @@ class AsyncB2BLeadsClient(_BaseClient):
                 last_n_observations=last_n_observations,
                 min_rate_pct=min_rate_pct,
                 sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_dts_tax_refunds(
+        self,
+        *,
+        sort_by: str | None = None,
+        refund_type_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-dts-tax-refunds`` (US Treasury DTS Income Tax Refunds Issued API)."""
+        return await self.run_actor(
+            'treasury-dts-tax-refunds',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                refund_type_filter=refund_type_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_mai_muni_reps(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        firm_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-mai-muni-reps`` (SEC Form MA-I Municipal Advisor Reps API)."""
+        return await self.run_actor(
+            'sec-mai-muni-reps',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                firm_filter=firm_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n8b2_uit_registrations(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        sponsor_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n8b2-uit-registrations`` (SEC Form N-8B-2 UIT Registrations API)."""
+        return await self.run_actor(
+            'sec-n8b2-uit-registrations',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                sponsor_filter=sponsor_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_t3_trust_indentures(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-t3-trust-indentures`` (SEC Form T-3 Trust Indentures & Restructuring API)."""
+        return await self.run_actor(
+            'sec-t3-trust-indentures',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_253g_rega_supplements(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-253g-rega-supplements`` (SEC Form 253G Reg A Supplements API)."""
+        return await self.run_actor(
+            'sec-253g-rega-supplements',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mts_financing(
+        self,
+        *,
+        exclude_header_rows: bool | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mts-financing`` (US Treasury MTS Table 6 Means of Financing API)."""
+        return await self.run_actor(
+            'treasury-mts-financing',
+            _clean_camel_kwargs(
+                extra_input,
+                exclude_header_rows=exclude_header_rows,
+                category_filter=category_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_s3d_drip_plans(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-s3d-drip-plans`` (SEC Form S-3D & S-3DPOS DRIP Plans API)."""
+        return await self.run_actor(
+            'sec-s3d-drip-plans',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_dts_tax_deposits(
+        self,
+        *,
+        sort_by: str | None = None,
+        deposit_type_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-dts-tax-deposits`` (US Treasury DTS Federal Tax Deposits API)."""
+        return await self.run_actor(
+            'treasury-dts-tax-deposits',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                deposit_type_filter=deposit_type_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mspd_debt_held_public(
+        self,
+        *,
+        sort_by: str | None = None,
+        security_class_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mspd-debt-held-public`` (US Treasury MSPD Debt Held by Public API)."""
+        return await self.run_actor(
+            'treasury-mspd-debt-held-public',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                security_class_filter=security_class_filter,
+                start_date=start_date,
                 max_records=max_records,
             ),
         )

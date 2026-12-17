@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 269 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 278 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **269 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **278 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **271 Ready-to-Use MCP Tools**: All **269 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **280 Ready-to-Use MCP Tools**: All **278 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 269 B2B lead Actors & pricing
+# List all 278 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 269 Actors synchronously
+// Run any of the 278 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 269 Included Apify Actors & Pay-Per-Event Pricing
+## All 278 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -418,6 +418,15 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 267 | `nyfed_treasury_operations` | Financial & SEC Filings | \$2.00 | Extract live Federal Reserve Bank of New York Treasury securities outright purchase and sale auction results by CUSIP, including operation dates, par accepted, weighted average and least favorable accepted prices, and auction totals. | [Open Actor](https://apify.com/murmuring_booth/nyfed-treasury-operations) |
 | 268 | `ecb_euro_yield_curve` | Financial & SEC Filings | \$2.00 | Extract official European Central Bank (ECB) daily euro area AAA government bond spot yield curves across 3M-30Y maturities (Svensson model) via the zero-auth ECB Data Portal SDMX API. | [Open Actor](https://apify.com/murmuring_booth/ecb-euro-yield-curve) |
 | 269 | `ecb_estr_benchmark` | Financial & SEC Filings | \$2.00 | Extract official European Central Bank Euro Short-Term Rate (€STR) daily benchmarks—volume-weighted rate, 25th/75th rate percentiles, total EUR volume (millions), transaction count, active reporting banks, and top-5 bank share—via the zero-auth ECB SDMX API. | [Open Actor](https://apify.com/murmuring_booth/ecb-estr-benchmark) |
+| 270 | `treasury_dts_tax_refunds` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Daily Treasury Statement (DTS Table V) Income Tax Refunds Issued records across Business and Individual checks, EFT refunds, and economic payments via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-dts-tax-refunds) |
+| 271 | `sec_mai_muni_reps` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form MA-I and MA-I/A municipal advisor natural-person representative filings with CIK, advisory firm name, co-filing entities, file number, business location, filing URL, and streamed XML/HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-mai-muni-reps) |
+| 272 | `sec_n8b2_uit_registrations` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form N-8B-2 and N-8B-2/A Unit Investment Trust (UIT) registration statements with CIK, trust name, co-filing entities, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-n8b2-uit-registrations) |
+| 273 | `sec_t3_trust_indentures` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form T-3 and T-3/A Trust Indenture Act qualification applications for debt restructurings, exchange offers, Chapter 11 plans, and convertible notes with CIK, co-filing guarantors, SIC, file number, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-t3-trust-indentures) |
+| 274 | `sec_253g_rega_supplements` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form 253G1 and 253G2 Regulation A offering circulars and supplements with CIK, issuer name, co-filing entities, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-253g-rega-supplements) |
+| 275 | `treasury_mts_financing` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement Table 6 (Means of Financing of Deficit or Disposition of Surplus) records across borrowing from the public, Treasury operating cash, SDR holdings, and debt financing via the official Fiscal Data API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-financing) |
+| 276 | `sec_s3d_drip_plans` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form S-3D and S-3DPOS dividend reinvestment and direct stock purchase plan filings with CIK, company name, primaryTicker, tickers, SIC, file number, co-filing entities, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-s3d-drip-plans) |
+| 277 | `treasury_dts_tax_deposits` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Daily Treasury Statement (DTS Table IV) Federal Tax Deposits records across Withheld Income, Individual, Corporate, Excise, Railroad, and Cash deposits via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-dts-tax-deposits) |
+| 278 | `treasury_mspd_debt_held_public` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Statement of the Public Debt (MSPD Table 4 — Historical Comparison) data across Debt Held by the Public, Intragovernmental Holdings, and Total Public Debt Outstanding with YoY % change via Fiscal Data API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mspd-debt-held-public) |
 
 ---
 

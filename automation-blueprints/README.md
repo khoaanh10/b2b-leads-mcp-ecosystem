@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 269 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 278 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 134 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 127 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 139 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 132 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (134 Ready-to-Import Blueprints)
+## 1. n8n Workflows (139 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -150,6 +150,11 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 125 | [`125-sec-pos462b-upsize-offerings-alerts.json`](./make/125-sec-pos462b-upsize-offerings-alerts.json) | `sec-pos462b-upsize-offerings` | HTTP -> Iterator -> Router (SEC Rule 462(b) Upsize Offerings API Sheet + Slack Alert) |
 | 126 | [`126-nyfed-treasury-operations-alerts.json`](./make/126-nyfed-treasury-operations-alerts.json) | `nyfed-treasury-operations` | HTTP -> Iterator -> Router (NY Fed Treasury Securities Operations & Auctions API Sheet + Slack Alert) |
 | 127 | [`127-ecb-estr-benchmark-alerts.json`](./make/127-ecb-estr-benchmark-alerts.json) | `ecb-estr-benchmark` | HTTP -> Iterator -> Router (ECB ESTR Daily Benchmark, Volume & Percentile API Sheet + Slack Alert) |
+| 128 | [`128-treasury-dts-tax-refunds-alerts.json`](./make/128-treasury-dts-tax-refunds-alerts.json) | `treasury-dts-tax-refunds` | HTTP -> Iterator -> Router (US Treasury DTS Income Tax Refunds Issued API Sheet + Slack Alert) |
+| 129 | [`129-sec-n8b2-uit-registrations-alerts.json`](./make/129-sec-n8b2-uit-registrations-alerts.json) | `sec-n8b2-uit-registrations` | HTTP -> Iterator -> Router (SEC Form N-8B-2 UIT Registrations API Sheet + Slack Alert) |
+| 130 | [`130-sec-253g-rega-supplements-alerts.json`](./make/130-sec-253g-rega-supplements-alerts.json) | `sec-253g-rega-supplements` | HTTP -> Iterator -> Router (SEC Form 253G Reg A Supplements API Sheet + Slack Alert) |
+| 131 | [`131-sec-s3d-drip-plans-alerts.json`](./make/131-sec-s3d-drip-plans-alerts.json) | `sec-s3d-drip-plans` | HTTP -> Iterator -> Router (SEC Form S-3D & S-3DPOS DRIP Plans API Sheet + Slack Alert) |
+| 132 | [`132-treasury-mspd-debt-held-public-alerts.json`](./make/132-treasury-mspd-debt-held-public-alerts.json) | `treasury-mspd-debt-held-public` | HTTP -> Iterator -> Router (US Treasury MSPD Debt Held by Public API Sheet + Slack Alert) |
 | 101 | [`101-openfda-unii-defillama-stablecoin-risk.json`](./n8n/101-openfda-unii-defillama-stablecoin-risk.json) | `openfda-substance-unii`, `defillama-stablecoin-prices` | Daily parallel US FDA GSRS UNII chemical substance registry enrichment + DefiLlama stablecoin USD peg deviations, 30d volatility & depeg risk alerts synced to Sheets & Slack |
 | 102 | [`102-nyfed-soma-repo-qt-liquidity.json`](./n8n/102-nyfed-soma-repo-qt-liquidity.json) | `nyfed-soma-holdings`, `nyfed-repo-operations` | Daily parallel NY Fed SOMA CUSIP-level Treasury holdings (Bills, Notes/Bonds, TIPS, FRNs & weekly QT runoff) + NY Fed Repo & ON RRP liquidity operations synced to Sheets & Slack |
 | 103 | [`103-sec-497-cb-funds-crossborder.json`](./n8n/103-sec-497-cb-funds-crossborder.json) | `sec-497-fund-prospectuses`, `sec-cb-crossborder-deals` | Daily parallel SEC Form 497/497J/497E definitive fund & ETF prospectuses + Form CB/CB-A cross-border tender/exchange offers & business combinations synced to Sheets & Slack |
@@ -184,10 +189,15 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 132 | [`132-sec-pos462b-upsize-offerings-sync.json`](./n8n/132-sec-pos462b-upsize-offerings-sync.json) | `sec-pos462b-upsize-offerings`, `sec-40-17f2-custody-audits` | Daily parallel SEC Rule 462(b) Upsize Offerings API & SEC 40-17F2 Custody Audits & 40-17G Bonds API live extraction synced to Sheets & Slack |
 | 133 | [`133-nyfed-treasury-operations-sync.json`](./n8n/133-nyfed-treasury-operations-sync.json) | `nyfed-treasury-operations`, `ecb-euro-yield-curve` | Daily parallel NY Fed Treasury Securities Operations & Auctions API & ECB Euro Area Yield Curve Spot Rates API live extraction synced to Sheets & Slack |
 | 134 | [`134-ecb-estr-benchmark-sync.json`](./n8n/134-ecb-estr-benchmark-sync.json) | `ecb-estr-benchmark` | Daily parallel ECB ESTR Daily Benchmark, Volume & Percentile API & ECB ESTR Daily Benchmark, Volume & Percentile API live extraction synced to Sheets & Slack |
+| 135 | [`135-treasury-dts-tax-refunds-sync.json`](./n8n/135-treasury-dts-tax-refunds-sync.json) | `treasury-dts-tax-refunds`, `sec-mai-muni-reps` | Daily parallel US Treasury DTS Income Tax Refunds Issued API & SEC Form MA-I Municipal Advisor Reps API live extraction synced to Sheets & Slack |
+| 136 | [`136-sec-n8b2-uit-registrations-sync.json`](./n8n/136-sec-n8b2-uit-registrations-sync.json) | `sec-n8b2-uit-registrations`, `sec-t3-trust-indentures` | Daily parallel SEC Form N-8B-2 UIT Registrations API & SEC Form T-3 Trust Indentures & Restructuring API live extraction synced to Sheets & Slack |
+| 137 | [`137-sec-253g-rega-supplements-sync.json`](./n8n/137-sec-253g-rega-supplements-sync.json) | `sec-253g-rega-supplements`, `treasury-mts-financing` | Daily parallel SEC Form 253G Reg A Supplements API & US Treasury MTS Table 6 Means of Financing API live extraction synced to Sheets & Slack |
+| 138 | [`138-sec-s3d-drip-plans-sync.json`](./n8n/138-sec-s3d-drip-plans-sync.json) | `sec-s3d-drip-plans`, `treasury-dts-tax-deposits` | Daily parallel SEC Form S-3D & S-3DPOS DRIP Plans API & US Treasury DTS Federal Tax Deposits API live extraction synced to Sheets & Slack |
+| 139 | [`139-treasury-mspd-debt-held-public-sync.json`](./n8n/139-treasury-mspd-debt-held-public-sync.json) | `treasury-mspd-debt-held-public` | Daily parallel US Treasury MSPD Debt Held by Public API & US Treasury MSPD Debt Held by Public API live extraction synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (127 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (132 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -564,8 +574,17 @@ All 191 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 242 | `nyfed-treasury-operations` | `$2.00` | `{"numAuctions": 5, "cusipFilter": "", "acceptedOnly": false, "sortBy": "OP_DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/nyfed-treasury-operations.html) · [Store](https://apify.com/murmuring_booth/nyfed-treasury-operations) |
 | 243 | `ecb-euro-yield-curve` | `$2.00` | `{"maturity": "ALL", "lastNObservations": 5, "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/ecb-euro-yield-curve.html) · [Store](https://apify.com/murmuring_booth/ecb-euro-yield-curve) |
 | 244 | `ecb-estr-benchmark` | `$2.00` | `{"lastNObservations": 30, "minRatePct": -10, "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/ecb-estr-benchmark.html) · [Store](https://apify.com/murmuring_booth/ecb-estr-benchmark) |
+| 245 | `treasury-dts-tax-refunds` | `$2.00` | `{"sortBy": "DATE_DESC", "refundTypeFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-dts-tax-refunds.html) · [Store](https://apify.com/murmuring_booth/treasury-dts-tax-refunds) |
+| 246 | `sec-mai-muni-reps` | `$3.00` | `{"formFilter": "ALL_MAI", "searchQuery": "", "firmFilter": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-mai-muni-reps.html) · [Store](https://apify.com/murmuring_booth/sec-mai-muni-reps) |
+| 247 | `sec-n8b2-uit-registrations` | `$3.00` | `{"dateRange": "5y", "searchQuery": "", "sponsorFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n8b2-uit-registrations.html) · [Store](https://apify.com/murmuring_booth/sec-n8b2-uit-registrations) |
+| 248 | `sec-t3-trust-indentures` | `$3.00` | `{"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-t3-trust-indentures.html) · [Store](https://apify.com/murmuring_booth/sec-t3-trust-indentures) |
+| 249 | `sec-253g-rega-supplements` | `$3.00` | `{"formFilter": "ALL_253G", "searchQuery": "", "issuerFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-253g-rega-supplements.html) · [Store](https://apify.com/murmuring_booth/sec-253g-rega-supplements) |
+| 250 | `treasury-mts-financing` | `$2.00` | `{"excludeHeaderRows": true, "categoryFilter": "", "startDate": "", "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-financing.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-financing) |
+| 251 | `sec-s3d-drip-plans` | `$3.00` | `{"formFilter": "ALL_S3D", "searchQuery": "", "companyFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-s3d-drip-plans.html) · [Store](https://apify.com/murmuring_booth/sec-s3d-drip-plans) |
+| 252 | `treasury-dts-tax-deposits` | `$2.00` | `{"sortBy": "DATE_DESC", "depositTypeFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-dts-tax-deposits.html) · [Store](https://apify.com/murmuring_booth/treasury-dts-tax-deposits) |
+| 253 | `treasury-mspd-debt-held-public` | `$2.00` | `{"sortBy": "DATE_DESC", "securityClassFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mspd-debt-held-public.html) · [Store](https://apify.com/murmuring_booth/treasury-mspd-debt-held-public) |
 
 ---
 
-## Explore All 269 Commercial Actors
+## Explore All 278 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

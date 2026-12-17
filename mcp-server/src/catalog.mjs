@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 269 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 278 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -13988,6 +13988,436 @@ const rawActors = [
       "required": []
     }
   },
+  {
+    "toolName": "treasury_dts_tax_refunds",
+    "slug": "treasury-dts-tax-refunds",
+    "title": "US Treasury DTS Income Tax Refunds Issued API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.002,
+    "description": "Extract live US Treasury Daily Treasury Statement (DTS Table V) Income Tax Refunds Issued records across Business and Individual checks, EFT refunds, and economic payments via the official Fiscal Data REST API v1. ($2.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "description": "Sort order for returned tax refund records: 'DATE_DESC' (newest record_date first), 'DATE_ASC' (oldest record_date first), or 'TODAY_DESC' (largest daily todayMilUsd first via Decimal).",
+          "enum": [
+            "DATE_DESC",
+            "DATE_ASC",
+            "TODAY_DESC"
+          ],
+          "default": "DATE_DESC"
+        },
+        "refundTypeFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against taxRefundType (tax_refund_type) and taxRefundSubDesc (tax_refund_type_desc), e.g., 'Individual', 'Business', 'EFT', 'Checks', or 'Economic Impact'. Leave blank for all refund types.",
+          "default": ""
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Optional inclusive minimum record_date in YYYY-MM-DD format (e.g., '2026-01-01'). Applied server-side as record_date:gte:<startDate>. Leave blank for no lower date bound.",
+          "default": ""
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of normalized US Treasury DTS Income Tax Refunds Issued records to extract and push to the dataset (1 to 2,000).",
+          "minimum": 1,
+          "maximum": 2000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "sec_mai_muni_reps",
+    "slug": "sec-mai-muni-reps",
+    "title": "SEC Form MA-I Municipal Advisor Reps API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.003,
+    "description": "Extract live US SEC Form MA-I and MA-I/A municipal advisor natural-person representative filings with CIK, advisory firm name, co-filing entities, file number, business location, filing URL, and streamed XML/HTML cover summaries via official SEC EDGAR EFTS & Archives. ($3.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "formFilter": {
+          "type": "string",
+          "description": "Form MA-I filing scope: 'ALL_MAI' (both initial MA-I and amended MA-I/A filings), 'INITIAL_MAI' (initial Form MA-I filings only), or 'AMENDED_MAIA' (Form MA-I/A amendments only).",
+          "enum": [
+            "ALL_MAI",
+            "INITIAL_MAI",
+            "AMENDED_MAIA"
+          ],
+          "default": "ALL_MAI"
+        },
+        "searchQuery": {
+          "type": "string",
+          "description": "Optional full-text EFTS search query (e.g., 'PFM', 'Piper Sandler', 'Raymond James', 'Stifel', or representative name). Leave empty to stream all recent Form MA-I filings.",
+          "default": ""
+        },
+        "firmFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against companyName, coFilingEntities, and EFTS display_names (e.g., 'PFM', 'Piper Sandler', 'Raymond James', 'Stifel').",
+          "default": ""
+        },
+        "dateRange": {
+          "type": "string",
+          "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+          "enum": [
+            "30d",
+            "90d",
+            "1y"
+          ],
+          "default": "90d"
+        },
+        "includeHtmlSummary": {
+          "type": "boolean",
+          "description": "When enabled, streams up to 500 KB of each filing's primary SEC Archives XML/HTML document to extract summaryExcerpt (up to 450 chars) and fallback fileNumber.",
+          "default": true
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of deduplicated SEC Form MA-I records to extract and push to the dataset (1 to 1,000).",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "sec_n8b2_uit_registrations",
+    "slug": "sec-n8b2-uit-registrations",
+    "title": "SEC Form N-8B-2 UIT Registrations API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.003,
+    "description": "Extract live US SEC Form N-8B-2 and N-8B-2/A Unit Investment Trust (UIT) registration statements with CIK, trust name, co-filing entities, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. ($3.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dateRange": {
+          "type": "string",
+          "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+          "enum": [
+            "1y",
+            "3y",
+            "5y"
+          ],
+          "default": "5y"
+        },
+        "searchQuery": {
+          "type": "string",
+          "description": "Optional full-text EFTS search query passed as 'q' when non-empty (e.g., 'Trust', 'Series', 'Units', or 'Sponsors'). Leave empty to stream all Form N-8B-2 filings.",
+          "default": ""
+        },
+        "sponsorFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against companyName, coFilingEntities, and EFTS display_names (e.g., 'Advisors Disciplined', 'Smart Trust', 'FTP Series', 'Strategas').",
+          "default": ""
+        },
+        "includeHtmlSummary": {
+          "type": "boolean",
+          "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML/text document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback, PDF/binary safe) to extract summaryExcerpt (up to 450 chars) and fallback fileNumber.",
+          "default": true
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of deduplicated SEC Form N-8B-2 UIT records to extract and push to the dataset (1 to 500).",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "sec_t3_trust_indentures",
+    "slug": "sec-t3-trust-indentures",
+    "title": "SEC Form T-3 Trust Indentures & Restructuring API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.003,
+    "description": "Extract live US SEC Form T-3 and T-3/A Trust Indenture Act qualification applications for debt restructurings, exchange offers, Chapter 11 plans, and convertible notes with CIK, co-filing guarantors, SIC, file number, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. ($3.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dateRange": {
+          "type": "string",
+          "description": "Lookback window relative to today (UTC) mapped to SEC EDGAR EFTS custom startdt and enddt bounds ('90d', '1y', or '3y').",
+          "enum": [
+            "90d",
+            "1y",
+            "3y"
+          ],
+          "default": "1y"
+        },
+        "searchQuery": {
+          "type": "string",
+          "description": "Optional full-text EFTS search query ('q' parameter), such as 'Senior Notes', 'exchange offer', 'Chapter 11', 'Trustee', or 'convertible'. Leave empty to retrieve all recent Form T-3 filings.",
+          "default": ""
+        },
+        "companyFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against companyName, coFilingEntities, and EFTS display_names (including stock tickers).",
+          "default": ""
+        },
+        "includeHtmlSummary": {
+          "type": "boolean",
+          "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and fallback fileNumber.",
+          "default": true
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of deduplicated SEC Form T-3 records to extract and push to the dataset (1 to 1,000).",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "sec_253g_rega_supplements",
+    "slug": "sec-253g-rega-supplements",
+    "title": "SEC Form 253G Reg A Supplements API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.003,
+    "description": "Extract live US SEC Form 253G1 and 253G2 Regulation A offering circulars and supplements with CIK, issuer name, co-filing entities, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. ($3.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "formFilter": {
+          "type": "string",
+          "description": "Regulation A supplement scope: 'ALL_253G' (both Form 253G1 and Form 253G2 filings), 'FORM_253G1' (Rule 253(g)(1) filings only), or 'FORM_253G2' (Rule 253(g)(2) filings only).",
+          "enum": [
+            "ALL_253G",
+            "FORM_253G1",
+            "FORM_253G2"
+          ],
+          "default": "ALL_253G"
+        },
+        "searchQuery": {
+          "type": "string",
+          "description": "Optional full-text EFTS search query (e.g., 'Tier 2', 'Series', 'real estate', 'Series A', 'minimum investment'). Leave empty to stream all recent Form 253G filings.",
+          "default": ""
+        },
+        "issuerFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against companyName, coFilingEntities, and EFTS display_names (e.g., 'Arrived', 'Masterworks', 'Bequest', 'Greene').",
+          "default": ""
+        },
+        "dateRange": {
+          "type": "string",
+          "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+          "enum": [
+            "90d",
+            "1y",
+            "3y"
+          ],
+          "default": "1y"
+        },
+        "includeHtmlSummary": {
+          "type": "boolean",
+          "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document to extract summaryExcerpt (up to 450 chars) and fallback Regulation A fileNumber if missing from EFTS metadata.",
+          "default": true
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of deduplicated SEC Form 253G records to extract and push to the dataset (1 to 1,000).",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "treasury_mts_financing",
+    "slug": "treasury-mts-financing",
+    "title": "US Treasury MTS Table 6 Means of Financing API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.002,
+    "description": "Extract live US Treasury Monthly Treasury Statement Table 6 (Means of Financing of Deficit or Disposition of Surplus) records across borrowing from the public, Treasury operating cash, SDR holdings, and debt financing via the official Fiscal Data API v1. ($2.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "excludeHeaderRows": {
+          "type": "boolean",
+          "description": "When enabled, skips section header rows where all three dollar columns (currentMonthNetUsd, fytdNetUsd, priorFytdNetUsd) are null ('null'). Disable to include section headers such as 'Liability Accounts:' and 'Borrowing from the Public:'.",
+          "default": true
+        },
+        "categoryFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against classificationDesc (e.g., 'Debt Held by the Public', 'Intragovernmental Holdings', 'Federal Reserve Account', 'Special Drawing Rights', 'Deposit Funds', 'Total'). Leave blank for all categories.",
+          "default": ""
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2025-01-01'). Leave blank for no lower date bound.",
+          "default": ""
+        },
+        "sortBy": {
+          "type": "string",
+          "description": "Server-side Fiscal Data sort order: 'DATE_DESC' (-record_date,src_line_nbr), 'DATE_ASC' (record_date,src_line_nbr), or 'FYTD_DESC' (-fytd_net_txn_amt,-record_date,src_line_nbr).",
+          "enum": [
+            "DATE_DESC",
+            "DATE_ASC",
+            "FYTD_DESC"
+          ],
+          "default": "DATE_DESC"
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of normalized US Treasury MTS Table 6 Means of Financing records to extract and push to the dataset (1 to 2,000).",
+          "minimum": 1,
+          "maximum": 2000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "sec_s3d_drip_plans",
+    "slug": "sec-s3d-drip-plans",
+    "title": "SEC Form S-3D & S-3DPOS DRIP Plans API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.003,
+    "description": "Extract live US SEC Form S-3D and S-3DPOS dividend reinvestment and direct stock purchase plan filings with CIK, company name, primaryTicker, tickers, SIC, file number, co-filing entities, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. ($3.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "formFilter": {
+          "type": "string",
+          "description": "Form S-3D filing scope: 'ALL_S3D' (both Form S-3D and S-3DPOS filings), 'S_3D' (initial Form S-3D DRIP registrations only), or 'S_3DPOS' (Form S-3DPOS post-effective amendments only).",
+          "enum": [
+            "ALL_S3D",
+            "S_3D",
+            "S_3DPOS"
+          ],
+          "default": "ALL_S3D"
+        },
+        "searchQuery": {
+          "type": "string",
+          "description": "Optional full-text EFTS search query (e.g., 'dividend reinvestment', 'direct stock purchase', 'Computershare', or issuer name). Leave empty to stream all recent Form S-3D/S-3DPOS filings.",
+          "default": ""
+        },
+        "companyFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against companyName, coFilingEntities, and EFTS display_names (e.g., 'Energy Transfer', 'LXP', 'Carnival', 'Bank').",
+          "default": ""
+        },
+        "dateRange": {
+          "type": "string",
+          "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+          "enum": [
+            "1y",
+            "3y",
+            "5y"
+          ],
+          "default": "3y"
+        },
+        "includeHtmlSummary": {
+          "type": "boolean",
+          "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document to extract summaryExcerpt (up to 450 chars) and fallback fileNumber.",
+          "default": true
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of deduplicated SEC Form S-3D/S-3DPOS records to extract and push to the dataset (1 to 1,000).",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "treasury_dts_tax_deposits",
+    "slug": "treasury-dts-tax-deposits",
+    "title": "US Treasury DTS Federal Tax Deposits API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.002,
+    "description": "Extract live US Treasury Daily Treasury Statement (DTS Table IV) Federal Tax Deposits records across Withheld Income, Individual, Corporate, Excise, Railroad, and Cash deposits via the official Fiscal Data REST API v1. ($2.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "description": "Sort order for returned tax deposit records: 'DATE_DESC' (newest record_date first), 'DATE_ASC' (oldest record_date first), 'TODAY_DESC' (largest daily todayMilUsd first via Decimal), or 'FYTD_DESC' (largest fiscal-year-to-date fytdMilUsd first via Decimal).",
+          "enum": [
+            "DATE_DESC",
+            "DATE_ASC",
+            "TODAY_DESC",
+            "FYTD_DESC"
+          ],
+          "default": "DATE_DESC"
+        },
+        "depositTypeFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against taxDepositType (tax_deposit_type) and taxDepositSubDesc (tax_deposit_type_desc), e.g., 'Withheld', 'Corporation', 'Individual', 'Railroad', 'Excise', or 'Through Depositaries'. Leave blank for all deposit types.",
+          "default": ""
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Optional inclusive minimum record_date in YYYY-MM-DD format (e.g., '2023-01-01'). Applied server-side as record_date:gte:<startDate>. Leave blank for no lower date bound.",
+          "default": ""
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of normalized US Treasury DTS Federal Tax Deposits records to extract and push to the dataset (1 to 2,000).",
+          "minimum": 1,
+          "maximum": 2000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "toolName": "treasury_mspd_debt_held_public",
+    "slug": "treasury-mspd-debt-held-public",
+    "title": "US Treasury MSPD Debt Held by Public API",
+    "category": "Financial & SEC Filings",
+    "pricePerItemUsd": 0.002,
+    "description": "Extract live US Treasury Monthly Statement of the Public Debt (MSPD Table 4 — Historical Comparison) data across Debt Held by the Public, Intragovernmental Holdings, and Total Public Debt Outstanding with YoY % change via Fiscal Data API v1. ($2.00 / 1,000 items).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "description": "Server-side Fiscal Data sort order: 'DATE_DESC' (newest record_date first), 'DATE_ASC' (oldest record_date first), or 'CURRENT_DESC' (largest curr_mth_mil_amt first).",
+          "enum": [
+            "DATE_DESC",
+            "DATE_ASC",
+            "CURRENT_DESC"
+          ],
+          "default": "DATE_DESC"
+        },
+        "securityClassFilter": {
+          "type": "string",
+          "description": "Optional case-insensitive substring filter matched against security_class_desc (e.g., 'Public', 'Debt Held by the Public', 'Intragovernmental', 'Total'). Leave blank for all classes.",
+          "default": ""
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Optional inclusive minimum record_date in YYYY-MM-DD format (e.g., '2024-01-01'). Mapped server-side to record_date:gte:<startDate>. Leave blank for no lower date bound.",
+          "default": ""
+        },
+        "maxRecords": {
+          "type": "integer",
+          "description": "Maximum number of normalized Treasury MSPD Table 4 records to extract and push to the dataset (1 to 2,000).",
+          "minimum": 1,
+          "maximum": 2000,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -14032,7 +14462,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 269 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 278 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -14111,7 +14541,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 271 MCP tool definitions (2 helper meta-tools + 269 Apify Actor tools).
+ * Returns all 280 MCP tool definitions (2 helper meta-tools + 278 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({
