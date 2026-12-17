@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 67 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 70 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -3577,6 +3577,169 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_def14a_proxy_comp',
+    slug: 'sec-def14a-proxy-comp',
+    title: 'SEC DEF 14A Proxy Governance & Executive Filings',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US SEC EDGAR proxy statements (DEF 14A, DEFM14A merger votes, DFAN14A activist proxy fights, PRE 14A) with CIK, ticker, file number, annual meeting period, SIC codes, business/incorporation states, and direct EDGAR URLs via the official SEC EFTS API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC proxy form type to retrieve: 'ALL_PROXY' (DEF 14A, DEFM14A, PRE 14A, DFAN14A), 'DEF_14A' (exact DEF 14A excluding DEFA14A), 'DEFM14A_MERGER' (M&A merger shareholder votes), 'CONTESTED_ACTIVIST_DFAN14A' (activist proxy fights), or 'PRE_14A' (preliminary proxy statements).",
+          enum: ['ALL_PROXY', 'DEF_14A', 'DEFM14A_MERGER', 'CONTESTED_ACTIVIST_DFAN14A', 'PRE_14A'],
+          default: 'ALL_PROXY',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped strictly to SEC EFTS custom startdt/enddt dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query against SEC EDGAR proxy filings (e.g., 'say on pay', 'chief executive officer', 'merger', 'AI governance', or company name/ticker).",
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description:
+            "Optional uppercase 2-letter US state or SEC EDGAR location code filter matched against biz_states (e.g., 'CA', 'NY', 'TX', 'MA', 'DE'). Leave empty for all jurisdictions.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC EDGAR proxy filing records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'dockerhub_container_intel',
+    slug: 'dockerhub-container-intel',
+    title: 'Docker Hub Container Pulls & DevTool Adoption API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live Docker Hub container repository intelligence via the official Registry v2 Search and Repository APIs: pull counts, star counts, official/automated flags, collaborator counts, descriptions, timestamps, and canonical URLs ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Keyword or repository query passed to Docker Hub Registry v2 search (e.g., 'vllm', 'redis', 'postgres', 'ollama', 'mcp').",
+          default: 'vllm',
+        },
+        minPullCount: {
+          type: 'integer',
+          description:
+            'Minimum total pull count required to include a repository in the dataset (0 to 100,000,000,000). Set to 0 to include repositories of all pull volumes.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 100,
+        },
+        officialOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, returns only Docker Official Images (is_official = true, canonical library namespace).',
+          default: false,
+        },
+        automatedOnly: {
+          type: 'boolean',
+          description: 'When enabled, returns only repositories flagged as automated builds (is_automated = true).',
+          default: false,
+        },
+        enrichDetails: {
+          type: 'boolean',
+          description:
+            'When enabled, fetches /v2/repositories/{namespace}/{name} with bounded concurrency (Semaphore(4), <= 4 req/sec) to enrich exact pullCount, starCount, full description, statusDescription, collaboratorCount, lastUpdated, and dateRegistered.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Docker Hub repository records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nuget_dotnet_packages',
+    slug: 'nuget-dotnet-packages',
+    title: 'NuGet .NET Package Downloads, Owners & CVE Audit API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live .NET NuGet package metadata, cumulative download counts, owners/authors, verified publisher flags, package types (including McpServer and DotnetTool), tags, version counts, and known security vulnerability advisories directly from the official NuGet V3 Search API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "NuGet search query string (e.g., 'mcp', 'Newtonsoft.Json', 'EntityFrameworkCore', 'tags:opentelemetry'). Leave empty to browse all NuGet packages ordered by search relevance and popularity.",
+          default: 'mcp',
+        },
+        packageType: {
+          type: 'string',
+          description:
+            "Optional NuGet V3 packageType filter (e.g., 'Dependency', 'DotnetTool', 'McpServer', 'Template'). Leave empty to include all package types.",
+          default: '',
+        },
+        includePrerelease: {
+          type: 'boolean',
+          description:
+            'When enabled, sets prerelease=true so preview, alpha, beta, and release-candidate NuGet package versions are included in results.',
+          default: false,
+        },
+        minDownloads: {
+          type: 'integer',
+          description:
+            'Post-filter minimum cumulative totalDownloads required for a package to be pushed to the dataset (0 to 100,000,000,000).',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 100,
+        },
+        verifiedOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, only returns packages with verified=true (reserved NuGet ID prefixes verified by NuGet.org).',
+          default: false,
+        },
+        vulnerableOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, only returns packages whose latest matched version has one or more known security vulnerability advisories.',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized NuGet package records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -3621,7 +3784,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 67 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 70 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -3700,7 +3863,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 69 MCP tool definitions (2 helper meta-tools + 67 Apify Actor tools).
+ * Returns all 72 MCP tool definitions (2 helper meta-tools + 70 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

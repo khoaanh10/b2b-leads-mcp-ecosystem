@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 67 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 70 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 67 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 70 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 67 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 70 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 67 Typed Convenience Methods ---
+    # --- 70 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -1932,9 +1932,84 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def search_sec_def14a_proxies(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-def14a-proxy-comp`` for SEC EDGAR DEF 14A, DEFM14A merger & DFAN14A activist proxy filings."""
+        return self.run_actor(
+            "sec-def14a-proxy-comp",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def search_dockerhub_containers(
+        self,
+        *,
+        search_query: str | None = None,
+        min_pull_count: int | None = None,
+        official_only: bool | None = None,
+        automated_only: bool | None = None,
+        enrich_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``dockerhub-container-intel`` for Docker Hub container pull counts, stars & DevTool adoption metrics."""
+        return self.run_actor(
+            "dockerhub-container-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                min_pull_count=min_pull_count,
+                official_only=official_only,
+                automated_only=automated_only,
+                enrich_details=enrich_details,
+                max_records=max_records,
+            ),
+        )
+
+    def search_nuget_packages(
+        self,
+        *,
+        search_query: str | None = None,
+        package_type: str | None = None,
+        include_prerelease: bool | None = None,
+        min_downloads: int | None = None,
+        verified_only: bool | None = None,
+        vulnerable_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nuget-dotnet-packages`` for NuGet .NET package downloads, verified owners & CVE vulnerability audits."""
+        return self.run_actor(
+            "nuget-dotnet-packages",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                package_type=package_type,
+                include_prerelease=include_prerelease,
+                min_downloads=min_downloads,
+                verified_only=verified_only,
+                vulnerable_only=vulnerable_only,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 67 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 70 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2027,7 +2102,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 67 Async Typed Convenience Methods ---
+    # --- 70 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -3635,6 +3710,81 @@ class AsyncB2BLeadsClient(_BaseClient):
                 country_code=country_code,
                 search_query=search_query,
                 status_filter=status_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_sec_def14a_proxies(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-def14a-proxy-comp`` for SEC EDGAR DEF 14A, DEFM14A merger & DFAN14A activist proxy filings."""
+        return await self.run_actor(
+            "sec-def14a-proxy-comp",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_dockerhub_containers(
+        self,
+        *,
+        search_query: str | None = None,
+        min_pull_count: int | None = None,
+        official_only: bool | None = None,
+        automated_only: bool | None = None,
+        enrich_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``dockerhub-container-intel`` for Docker Hub container pull counts, stars & DevTool adoption metrics."""
+        return await self.run_actor(
+            "dockerhub-container-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                min_pull_count=min_pull_count,
+                official_only=official_only,
+                automated_only=automated_only,
+                enrich_details=enrich_details,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_nuget_packages(
+        self,
+        *,
+        search_query: str | None = None,
+        package_type: str | None = None,
+        include_prerelease: bool | None = None,
+        min_downloads: int | None = None,
+        verified_only: bool | None = None,
+        vulnerable_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nuget-dotnet-packages`` for NuGet .NET package downloads, verified owners & CVE vulnerability audits."""
+        return await self.run_actor(
+            "nuget-dotnet-packages",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                package_type=package_type,
+                include_prerelease=include_prerelease,
+                min_downloads=min_downloads,
+                verified_only=verified_only,
+                vulnerable_only=vulnerable_only,
                 max_records=max_records,
             ),
         )

@@ -105,6 +105,9 @@ EXPECTED_SLUGS = {
     "sec-13d-activist-holdings",
     "crates-io-rust-ecosystem",
     "ror-research-org-graph",
+    "sec-def14a-proxy-comp",
+    "dockerhub-container-intel",
+    "nuget-dotnet-packages",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -150,20 +153,23 @@ HARD_PROTOCOL_PRICES = {
     "sec-13d-activist-holdings": 0.003,
     "crates-io-rust-ecosystem": 0.002,
     "ror-research-org-graph": 0.002,
+    "sec-def14a-proxy-comp": 0.002,
+    "dockerhub-container-intel": 0.002,
+    "nuget-dotnet-packages": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 67 Actors)
+# 1. Catalog & Client Method Coverage (All 70 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_67_actors() -> None:
-    assert len(ACTORS) == 67
+def test_catalog_contains_all_70_actors() -> None:
+    assert len(ACTORS) == 70
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 67
-    assert len(EXPECTED_SLUGS) == 67
-    assert len(HARD_PROTOCOL_PRICES) == 42
+    assert len({a.method_name for a in ACTORS}) == 70
+    assert len(EXPECTED_SLUGS) == 70
+    assert len(HARD_PROTOCOL_PRICES) == 45
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -174,7 +180,7 @@ def test_catalog_contains_all_67_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_67_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_70_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -212,9 +218,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 5
-    assert len(list_actors(category="Financial")) == 10
+    assert len(list_actors(category="Financial")) == 11
     assert len(list_actors(category="Healthcare")) == 12
-    assert len(list_actors(category="Government")) == 16
+    assert len(list_actors(category="Government")) == 18
     assert len(list_actors(category="B2B Enrichment")) == 6
     assert len(list_actors(category="Web & Crypto")) == 3
 
@@ -289,7 +295,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_42_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_45_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -529,8 +535,32 @@ def test_sync_client_all_42_hard_protocol_methods_mock_transport() -> None:
             status_filter="active",
             max_records=10,
         )
+        client.search_sec_def14a_proxies(
+            form_filter="DEF_14A",
+            date_range="30d",
+            search_query="say on pay",
+            state_filter="CA",
+            max_records=10,
+        )
+        client.search_dockerhub_containers(
+            search_query="vllm",
+            min_pull_count=1000,
+            official_only=False,
+            automated_only=False,
+            enrich_details=True,
+            max_records=10,
+        )
+        client.search_nuget_packages(
+            search_query="mcp",
+            package_type="McpServer",
+            include_prerelease=True,
+            min_downloads=500,
+            verified_only=True,
+            vulnerable_only=False,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 42
+    assert len(requests_log) == 45
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -843,6 +873,39 @@ def test_sync_client_all_42_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-def14a-proxy-comp",
+            {
+                "formFilter": "DEF_14A",
+                "dateRange": "30d",
+                "searchQuery": "say on pay",
+                "stateFilter": "CA",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "dockerhub-container-intel",
+            {
+                "searchQuery": "vllm",
+                "minPullCount": 1000,
+                "officialOnly": False,
+                "automatedOnly": False,
+                "enrichDetails": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nuget-dotnet-packages",
+            {
+                "searchQuery": "mcp",
+                "packageType": "McpServer",
+                "includePrerelease": True,
+                "minDownloads": 500,
+                "verifiedOnly": True,
+                "vulnerableOnly": False,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1087,9 +1150,33 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 status_filter="ALL",
                 max_records=5,
             )
+            await client.search_sec_def14a_proxies(
+                form_filter="DEFM14A_MERGER",
+                date_range="1y",
+                search_query="merger",
+                state_filter="NY",
+                max_records=5,
+            )
+            await client.search_dockerhub_containers(
+                search_query="redis",
+                min_pull_count=0,
+                official_only=True,
+                automated_only=False,
+                enrich_details=False,
+                max_records=5,
+            )
+            await client.search_nuget_packages(
+                search_query="Newtonsoft.Json",
+                package_type="Dependency",
+                include_prerelease=False,
+                min_downloads=10000,
+                verified_only=True,
+                vulnerable_only=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 33
+    assert len(captured) == 36
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1222,6 +1309,39 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-def14a-proxy-comp",
+            {
+                "formFilter": "DEFM14A_MERGER",
+                "dateRange": "1y",
+                "searchQuery": "merger",
+                "stateFilter": "NY",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "dockerhub-container-intel",
+            {
+                "searchQuery": "redis",
+                "minPullCount": 0,
+                "officialOnly": True,
+                "automatedOnly": False,
+                "enrichDetails": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nuget-dotnet-packages",
+            {
+                "searchQuery": "Newtonsoft.Json",
+                "packageType": "Dependency",
+                "includePrerelease": False,
+                "minDownloads": 10000,
+                "verifiedOnly": True,
+                "vulnerableOnly": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1282,7 +1402,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 67
+    assert len(openai_tools) == 70
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1291,7 +1411,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 67
+    assert len(anthropic_tools) == 70
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1308,13 +1428,19 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"lei": "894500EDC64T52PGFL08", "legalName": "STRIPE"}])
         if "sec-13d-activist-holdings" in str(request.url):
             return httpx.Response(200, json=[{"ticker": "RAKR", "isActivist13D": True}])
+        if "sec-def14a-proxy-comp" in str(request.url):
+            return httpx.Response(200, json=[{"ticker": "BDX", "formType": "DEF 14A"}])
+        if "dockerhub-container-intel" in str(request.url):
+            return httpx.Response(200, json=[{"repoName": "vllm/vllm-openai", "pullCount": 49769795}])
+        if "nuget-dotnet-packages" in str(request.url):
+            return httpx.Response(200, json=[{"packageId": "ModelContextProtocol.Core", "verified": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 67
-        assert len(build_langchain_tools(client)) == 67
-        assert len(build_crewai_tools(client)) == 67
+        assert len(agent_tools) == 70
+        assert len(build_langchain_tools(client)) == 70
+        assert len(build_crewai_tools(client)) == 70
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1358,8 +1484,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 67
-        assert len(registered_map) == 67
+        assert len(names) == 70
+        assert len(registered_map) == 70
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1370,6 +1496,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_gleif({"entityName": "Stripe"})[0]["legalName"] == "STRIPE"
         _, mcp_13d = registered_map["scrape_sec_13d_activist_holdings"]
         assert mcp_13d({"formFilter": "SCHEDULE_13D"})[0]["isActivist13D"] is True
+        _, mcp_def14a = registered_map["search_sec_def14a_proxies"]
+        assert mcp_def14a({"formFilter": "DEF_14A"})[0]["ticker"] == "BDX"
+        _, mcp_docker = registered_map["search_dockerhub_containers"]
+        assert mcp_docker({"searchQuery": "vllm"})[0]["repoName"] == "vllm/vllm-openai"
+        _, mcp_nuget = registered_map["search_nuget_packages"]
+        assert mcp_nuget({"searchQuery": "mcp"})[0]["verified"] is True
 
 
 # ---------------------------------------------------------------------------
@@ -1407,12 +1539,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-13d-activist-holdings" in out
     assert "crates-io-rust-ecosystem" in out
     assert "ror-research-org-graph" in out
+    assert "sec-def14a-proxy-comp" in out
+    assert "dockerhub-container-intel" in out
+    assert "nuget-dotnet-packages" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 67
+    assert len(catalog_json) == 70
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -1446,6 +1581,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     sec_13d_cost_json = json.loads(capsys.readouterr().out)
     assert sec_13d_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-def14a-proxy-comp", "--items", "1000", "--json"])
+    assert rc == 0
+    sec_def14a_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_def14a_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

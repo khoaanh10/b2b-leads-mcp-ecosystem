@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_67_SLUGS = [
+const EXPECTED_70_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -89,9 +89,12 @@ const EXPECTED_67_SLUGS = [
   'sec-13d-activist-holdings',
   'crates-io-rust-ecosystem',
   'ror-research-org-graph',
+  'sec-def14a-proxy-comp',
+  'dockerhub-container-intel',
+  'nuget-dotnet-packages',
 ];
 
-const EXPECTED_42_HARD_PROTOCOL_TOOLS = [
+const EXPECTED_45_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
   { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
   { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
@@ -134,17 +137,20 @@ const EXPECTED_42_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-13d-activist-holdings', toolName: 'sec_13d_activist_holdings', pricePerItemUsd: 0.003 },
   { slug: 'crates-io-rust-ecosystem', toolName: 'crates_io_rust_ecosystem', pricePerItemUsd: 0.002 },
   { slug: 'ror-research-org-graph', toolName: 'ror_research_org_graph', pricePerItemUsd: 0.002 },
+  { slug: 'sec-def14a-proxy-comp', toolName: 'sec_def14a_proxy_comp', pricePerItemUsd: 0.002 },
+  { slug: 'dockerhub-container-intel', toolName: 'dockerhub_container_intel', pricePerItemUsd: 0.002 },
+  { slug: 'nuget-dotnet-packages', toolName: 'nuget_dotnet_packages', pricePerItemUsd: 0.002 },
 ];
 
 const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
 
-test('Catalog completeness: all 67 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 67, 'Expected exactly 67 Actors in catalog');
+test('Catalog completeness: all 70 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 70, 'Expected exactly 70 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 69, 'Expected 69 total MCP tools');
+  assert.equal(getAllMcpTools().length, 72, 'Expected 72 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_67_SLUGS, 'Catalog slugs must match all 67 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_70_SLUGS, 'Catalog slugs must match all 70 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -201,8 +207,8 @@ test('Catalog completeness: all 67 Actors present with unique tool names, valid 
     assert.equal(getActor(actor.actorId), actor);
   }
 
-  // Verify all 42 Hard-Protocol Actors specifically
-  for (const expected of EXPECTED_42_HARD_PROTOCOL_TOOLS) {
+  // Verify all 45 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_45_HARD_PROTOCOL_TOOLS) {
     const actor = getActor(expected.slug);
     assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
     assert.equal(actor.toolName, expected.toolName);
@@ -211,7 +217,7 @@ test('Catalog completeness: all 67 Actors present with unique tool names, valid 
   }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (69 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (72 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -251,13 +257,13 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 69);
+  assert.equal(listRes.result.tools.length, 72);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
-  for (const expected of EXPECTED_42_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_45_HARD_PROTOCOL_TOOLS) {
     assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
   }
 });
@@ -277,7 +283,7 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 67);
+  assert.equal(listData.totalAvailable, 70);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
@@ -442,6 +448,30 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
     assert.equal(estWave7Data.formattedEstimate, formattedEstimate);
   }
 
+  const wave8Tools = [
+    ['sec_def14a_proxy_comp', 'murmuring_booth/sec-def14a-proxy-comp', 0.002, 2, '$2.0000'],
+    ['dockerhub_container_intel', 'murmuring_booth/dockerhub-container-intel', 0.002, 2, '$2.0000'],
+    ['nuget_dotnet_packages', 'murmuring_booth/nuget-dotnet-packages', 0.002, 2, '$2.0000'],
+  ];
+  for (const [idx, [toolName, actorId, pricePerItemUsd, pricePer1000Usd, formattedEstimate]] of wave8Tools.entries()) {
+    const estWave8Call = await server.handleMessage({
+      jsonrpc: '2.0',
+      id: 28 + idx,
+      method: 'tools/call',
+      params: {
+        name: 'estimate_b2b_lead_cost',
+        arguments: { toolName, itemCount: 1000 },
+      },
+    });
+    assert.equal(estWave8Call.result.isError, false);
+    const estWave8Data = JSON.parse(estWave8Call.result.content[0].text);
+    assert.equal(estWave8Data.actorId, actorId);
+    assert.equal(estWave8Data.pricePerItemUsd, pricePerItemUsd);
+    assert.equal(estWave8Data.pricePer1000Usd, pricePer1000Usd);
+    assert.equal(estWave8Data.estimatedUsd, pricePer1000Usd);
+    assert.equal(estWave8Data.formattedEstimate, formattedEstimate);
+  }
+
   // Direct helper check
   assert.equal(estimateCost('nonexistent_tool', 100), null);
 });
@@ -502,7 +532,7 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.deepEqual(parsedOutput.items, mockItems);
 });
 
-test('MCP tools/call on all 42 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+test('MCP tools/call on all 45 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
   const samplePayloads = {
     sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
     sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
@@ -546,9 +576,12 @@ test('MCP tools/call on all 42 Hard-Protocol Actors with mocked fetch verifies e
     sec_13d_activist_holdings: { formFilter: 'SCHEDULE_13D', dateRange: '30d', maxRecords: 5 },
     crates_io_rust_ecosystem: { searchQuery: 'mcp', minDownloads: 1000, maxRecords: 5 },
     ror_research_org_graph: { orgType: 'company', countryCode: 'US', maxRecords: 5 },
+    sec_def14a_proxy_comp: { formFilter: 'DEF_14A', dateRange: '90d', maxRecords: 5 },
+    dockerhub_container_intel: { searchQuery: 'vllm', minPullCount: 100, maxRecords: 5 },
+    nuget_dotnet_packages: { searchQuery: 'mcp', minDownloads: 100, maxRecords: 5 },
   };
 
-  for (const expected of EXPECTED_42_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_45_HARD_PROTOCOL_TOOLS) {
     const capturedCalls = [];
     const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
     const mockFetch = async (url, init) => {
@@ -653,7 +686,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const framedBody = JSON.stringify({ jsonrpc: '2.0', id: 102, method: 'ping' });
   input.write(`Content-Length: ${Buffer.byteLength(framedBody, 'utf8')}\r\n\r\n${framedBody}`);
 
-  // 3. Send newline-delimited tools/list to verify 69-tool catalog over transport
+  // 3. Send newline-delimited tools/list to verify 72-tool catalog over transport
   input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 103, method: 'tools/list' })}\n`);
 
   await transport.processing;
@@ -668,7 +701,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const idx103 = combined.indexOf('{"jsonrpc":"2.0","id":103,');
   assert.ok(idx103 !== -1, 'Expected newline-delimited tools/list response for id 103');
   const toolsListRes = JSON.parse(combined.slice(idx103).trim());
-  assert.equal(toolsListRes.result.tools.length, 69);
+  assert.equal(toolsListRes.result.tools.length, 72);
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'arxiv_ai_research_preprints'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'openfda_faers_drug_events'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'npm_registry_maintainer_leads'));
@@ -677,13 +710,16 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'sec_13d_activist_holdings'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'crates_io_rust_ecosystem'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'ror_research_org_graph'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'sec_def14a_proxy_comp'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'dockerhub_container_intel'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'nuget_dotnet_packages'));
 });
 
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 67);
-  assert.equal(listParsed.matched, 67);
+  assert.equal(listParsed.total, 70);
+  assert.equal(listParsed.matched, 70);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -758,5 +794,20 @@ test('CLI list and info commands execute cleanly', () => {
     assert.equal(wave7InfoParsed.actorId, `murmuring_booth/${slug}`);
     assert.equal(wave7InfoParsed.pricePerItemUsd, expectedPrice);
     assert.deepEqual(wave7InfoParsed.inputSchema.required, []);
+  }
+
+  for (const [slug, toolName, expectedPrice] of [
+    ['sec-def14a-proxy-comp', 'sec_def14a_proxy_comp', 0.002],
+    ['dockerhub-container-intel', 'dockerhub_container_intel', 0.002],
+    ['nuget-dotnet-packages', 'nuget_dotnet_packages', 0.002],
+  ]) {
+    const wave8InfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', slug, '--json'], {
+      encoding: 'utf8',
+    });
+    const wave8InfoParsed = JSON.parse(wave8InfoOut);
+    assert.equal(wave8InfoParsed.toolName, toolName);
+    assert.equal(wave8InfoParsed.actorId, `murmuring_booth/${slug}`);
+    assert.equal(wave8InfoParsed.pricePerItemUsd, expectedPrice);
+    assert.deepEqual(wave8InfoParsed.inputSchema.required, []);
   }
 });

@@ -1,4 +1,4 @@
-"""Catalog of all 67 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 70 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -2705,6 +2705,153 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 2000,
                     "description": "Maximum number of normalized ROR organization records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-def14a-proxy-comp",
+        method_name="search_sec_def14a_proxies",
+        title="SEC DEF 14A Proxy Governance & Executive Filings",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Live SEC EDGAR DEF 14A, DEFM14A merger & DFAN14A contested activist proxy filings with CIKs, tickers, SIC codes, states & EDGAR URLs.",
+        default_input={
+            "formFilter": "ALL_PROXY",
+            "dateRange": "90d",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": [
+                        "ALL_PROXY",
+                        "DEF_14A",
+                        "DEFM14A_MERGER",
+                        "CONTESTED_ACTIVIST_DFAN14A",
+                        "PRE_14A",
+                    ],
+                    "description": "SEC proxy form type to retrieve: 'ALL_PROXY' (DEF 14A, DEFM14A, PRE 14A, DFAN14A), 'DEF_14A' (exact DEF 14A excluding DEFA14A), 'DEFM14A_MERGER' (M&A merger shareholder votes), 'CONTESTED_ACTIVIST_DFAN14A' (activist proxy fights), or 'PRE_14A' (preliminary proxy statements).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped strictly to SEC EFTS custom startdt/enddt dates.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text query against SEC EDGAR proxy filings (e.g., 'say on pay', 'chief executive officer', 'merger', 'AI governance', or company name/ticker).",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional uppercase 2-letter US state or SEC EDGAR location code filter matched against biz_states (e.g., 'CA', 'NY', 'TX', 'MA', 'DE'). Leave empty for all jurisdictions.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized SEC EDGAR proxy filing records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="dockerhub-container-intel",
+        method_name="search_dockerhub_containers",
+        title="Docker Hub Container Pulls & DevTool Adoption API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official Docker Hub Registry v2 API container repositories with exact pull counts, stars, official/automated flags, collaborators & timestamps.",
+        default_input={
+            "searchQuery": "vllm",
+            "minPullCount": 100,
+            "officialOnly": False,
+            "automatedOnly": False,
+            "enrichDetails": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Keyword or repository query passed to Docker Hub Registry v2 search (e.g., 'vllm', 'redis', 'postgres', 'ollama', 'mcp').",
+                },
+                "minPullCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum total pull count required to include a repository in the dataset (0 to 100,000,000,000). Set to 0 to include repositories of all pull volumes.",
+                },
+                "officialOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only Docker Official Images (is_official = true, canonical library namespace).",
+                },
+                "automatedOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only repositories flagged as automated builds (is_automated = true).",
+                },
+                "enrichDetails": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches /v2/repositories/{namespace}/{name} with bounded concurrency (Semaphore(4), <= 4 req/sec) to enrich exact pullCount, starCount, full description, statusDescription, collaboratorCount, lastUpdated, and dateRegistered.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Docker Hub repository records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nuget-dotnet-packages",
+        method_name="search_nuget_packages",
+        title="NuGet .NET Package Downloads, Owners & CVE Audit API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official NuGet V3 Azure Search API .NET packages with download totals, verified owners, package types (DotnetTool/McpServer) & CVE/GHSA advisories.",
+        default_input={
+            "searchQuery": "mcp",
+            "includePrerelease": False,
+            "minDownloads": 100,
+            "verifiedOnly": False,
+            "vulnerableOnly": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "NuGet search query string (e.g., 'mcp', 'Newtonsoft.Json', 'EntityFrameworkCore', 'tags:opentelemetry'). Leave empty to browse all NuGet packages ordered by search relevance and popularity.",
+                },
+                "packageType": {
+                    "type": "string",
+                    "description": "Optional NuGet V3 packageType filter (e.g., 'Dependency', 'DotnetTool', 'McpServer', 'Template'). Leave empty to include all package types.",
+                },
+                "includePrerelease": {
+                    "type": "boolean",
+                    "description": "When enabled, sets prerelease=true so preview, alpha, beta, and release-candidate NuGet package versions are included in results.",
+                },
+                "minDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Post-filter minimum cumulative totalDownloads required for a package to be pushed to the dataset (0 to 100,000,000,000).",
+                },
+                "verifiedOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, only returns packages with verified=true (reserved NuGet ID prefixes verified by NuGet.org).",
+                },
+                "vulnerableOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, only returns packages whose latest matched version has one or more known security vulnerability advisories.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized NuGet package records to extract and push to the dataset (1 to 2,000).",
                 },
             }
         ),

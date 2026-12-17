@@ -1,15 +1,15 @@
-# B2B Leads & Hard-Protocol Intelligence Ecosystem — 67 Pure-HTTP Apify Actors, MCP Server, Python SDK, n8n/Make/Clay & Google Sheets Add-on
+# B2B Leads & Hard-Protocol Intelligence Ecosystem — 70 Pure-HTTP Apify Actors, MCP Server, Python SDK, n8n/Make/Clay & Google Sheets Add-on
 
-[![Live Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-67_Tool_Docs_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
-[![Apify Store 67 Actors](https://img.shields.io/badge/Apify_Store-67_Pure--HTTP_%26_Hard--Protocol_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
-[![48 Free Live Sample Packs](https://img.shields.io/badge/Free_Sample_Packs-48_Live_CSV_%26_JSON_Datasets-a855f7?style=for-the-badge)](./free-sample-packs/)
+[![Live Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-70_Tool_Docs_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
+[![Apify Store 70 Actors](https://img.shields.io/badge/Apify_Store-70_Pure--HTTP_%26_Hard--Protocol_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
+[![51 Free Live Sample Packs](https://img.shields.io/badge/Free_Sample_Packs-51_Live_CSV_%26_JSON_Datasets-a855f7?style=for-the-badge)](./free-sample-packs/)
 
-Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI (`apify-b2b-leads`)**, **51 n8n & Make.com Workflows** (`29 n8n` + `22 Make`), **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **48 Free Live Sample Packs** powered by **67 fast, pure-HTTP & Hard-Protocol Apify Store Actors** (`25 B2B Lead Actors` + `42 Quantitative Financial, Tender, Compliance & Entity-Graph APIs`) starting at **`$1.00–$4.00` per 1,000 results** — replacing `$200–$2,000/mo` B2B & financial data subscriptions.
+Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI (`apify-b2b-leads`)**, **55 n8n & Make.com Workflows** (`31 n8n` + `24 Make`), **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **51 Free Live Sample Packs** powered by **70 fast, pure-HTTP & Hard-Protocol Apify Store Actors** (`25 B2B Lead Actors` + `45 Quantitative Financial, Tender, Compliance & Entity-Graph APIs`) starting at **`$1.00–$4.00` per 1,000 results** — replacing `$200–$2,000/mo` B2B & financial data subscriptions.
 
 - **Live Interactive Portal, Live Sample Explorer & 15 Deep B2B Playbooks:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/
 - **Interactive MCP Config Generator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/mcp-config-generator.html
 - **B2B Lead ROI & Margin Calculator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/roi-calculator.html
-- **Full 67-Actor Apify Store Catalog:** https://apify.com/murmuring_booth
+- **Full 70-Actor Apify Store Catalog:** https://apify.com/murmuring_booth
 
 ---
 
@@ -17,18 +17,18 @@ Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI 
 
 | Folder | Description | Best For |
 | :--- | :--- | :--- |
-| [`mcp-server/`](./mcp-server/) | Zero-dependency Node.js/ESM MCP Server (`@murmuring-booth/b2b-leads-mcp`) exposing all **67 Actors + 2 discovery/cost tools** (`69` MCP tools) + `smithery.yaml` & `glama.json` | Claude Desktop, Cursor, Windsurf, Antigravity, AI Agents |
-| [`python-sdk/`](./python-sdk/) | Installable Python Sync/Async SDK (`apify-b2b-leads`), CLI (`b2b-leads`), 67 typed methods, CSV/JSONL exporter & OpenAI/Anthropic/LangChain/CrewAI/FastMCP tool generators | Python engineers, quants & AI agent pipelines |
-| [`automation-blueprints/n8n/`](./automation-blueprints/n8n/) | **29 ready-to-import n8n workflow JSONs** for B2B outbound, SEC Schedule 13D/13G activist stake radar, Crates.io Rust + ROR enterprise enrichment, npm maintainer DevRel outreach, SEC 10-K/10-Q + PubChem R&D monitor, SEC S-1 IPO + HuggingFace tracker, OpenFDA Drugs@FDA + FAERS safety monitor, SEC Reg D + GLEIF investor radar, CPSC recalls & DefiLlama + arXiv quant feeds | n8n automation builders & RevOps |
-| [`automation-blueprints/make/`](./automation-blueprints/make/) | **22 ready-to-import Make.com blueprint JSONs** (`$1.00–$4.00/1k` Pay-Per-Event triggers) | Make.com agencies & ops teams |
+| [`mcp-server/`](./mcp-server/) | Zero-dependency Node.js/ESM MCP Server (`@murmuring-booth/b2b-leads-mcp`) exposing all **70 Actors + 2 discovery/cost tools** (`72` MCP tools) + `smithery.yaml` & `glama.json` | Claude Desktop, Cursor, Windsurf, Antigravity, AI Agents |
+| [`python-sdk/`](./python-sdk/) | Installable Python Sync/Async SDK (`apify-b2b-leads`), CLI (`b2b-leads`), 70 typed methods, CSV/JSONL exporter & OpenAI/Anthropic/LangChain/CrewAI/FastMCP tool generators | Python engineers, quants & AI agent pipelines |
+| [`automation-blueprints/n8n/`](./automation-blueprints/n8n/) | **31 ready-to-import n8n workflow JSONs** for B2B outbound, SEC DEF 14A proxy & merger vote tracker, Docker Hub + NuGet CVE radar, SEC Schedule 13D/13G activist stake radar, Crates.io Rust + ROR enterprise enrichment, npm maintainer DevRel outreach, SEC 10-K/10-Q + PubChem R&D monitor, SEC S-1 IPO + HuggingFace tracker, OpenFDA Drugs@FDA + FAERS safety monitor, SEC Reg D + GLEIF investor radar, CPSC recalls & DefiLlama + arXiv quant feeds | n8n automation builders & RevOps |
+| [`automation-blueprints/make/`](./automation-blueprints/make/) | **24 ready-to-import Make.com blueprint JSONs** (`$1.00–$4.00/1k` Pay-Per-Event triggers) | Make.com agencies & ops teams |
 | [`automation-blueprints/clay/`](./automation-blueprints/clay/) | **10 Clay.com HTTP API enrichment column configs** (`$1.50/1k` vs expensive Clay credits) | Clay outbound agencies |
 | [`automation-blueprints/google-sheets/`](./automation-blueprints/google-sheets/) | 1-paste `Code.gs` Apps Script adding a **B2B Lead Suite** 12-action menu directly inside Google Sheets | Non-coder marketers, recruiters & founders |
-| [`free-sample-packs/`](./free-sample-packs/) | **48 real, live-extracted CSV + JSON sample packs** (`1,027` verified records across B2B leads, SEC 13D/13G activist holdings, Crates.io Rust maintainers, ROR research org graphs, npm Registry maintainers, SEC Form 4/13F/8-K/10-K/10-Q/XBRL/Reg D/S-1 IPOs, PubChem pharma compounds, GLEIF LEI, ProPublica 990, Europe PMC, DefiLlama TVL & Yields, CPSC recalls, arXiv preprints, HuggingFace Hub, OSV.dev CVEs, USGS seismic events, OpenFDA Drugs@FDA & FAERS, ClinicalTrials.gov, USAspending, CMS Open Payments, FDIC banks, U.S. Treasury, World Bank & EU TED tenders, NVD/CISA KEV, NIH grants & Wikidata) | Immediate data inspection & testing |
-| [`docs/`](./docs/) | Static SEO Web Portal featuring **67 Actor documentation pages** (`docs/tools/`), **15 GTM playbooks**, live daily B2B signals feed, MCP Config Generator & ROI Calculator | Self-hostable docs & interactive exploration |
+| [`free-sample-packs/`](./free-sample-packs/) | **51 real, live-extracted CSV + JSON sample packs** (`1,087` verified records across B2B leads, SEC DEF 14A proxies, Docker Hub container pulls, NuGet .NET packages & CVEs, SEC 13D/13G activist holdings, Crates.io Rust maintainers, ROR research org graphs, npm Registry maintainers, SEC Form 4/13F/8-K/10-K/10-Q/XBRL/Reg D/S-1 IPOs, PubChem pharma compounds, GLEIF LEI, ProPublica 990, Europe PMC, DefiLlama TVL & Yields, CPSC recalls, arXiv preprints, HuggingFace Hub, OSV.dev CVEs, USGS seismic events, OpenFDA Drugs@FDA & FAERS, ClinicalTrials.gov, USAspending, CMS Open Payments, FDIC banks, U.S. Treasury, World Bank & EU TED tenders, NVD/CISA KEV, NIH grants & Wikidata) | Immediate data inspection & testing |
+| [`docs/`](./docs/) | Static SEO Web Portal featuring **70 Actor documentation pages** (`docs/tools/`), **15 GTM playbooks**, live daily B2B signals feed, MCP Config Generator & ROI Calculator | Self-hostable docs & interactive exploration |
 
 ---
 
-## 42 Quantitative Financial, Tender, Compliance & Entity-Graph APIs (Hard-Protocol Suite)
+## 45 Quantitative Financial, Tender, Compliance & Entity-Graph APIs (Hard-Protocol Suite)
 
 Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, quant research, GovTech bid intelligence, CISO/SOC triage, ESG/MedTech compliance, R&D grant sourcing, and corporate entity resolution. Every Actor runs synchronously at `https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items`.
 
@@ -76,6 +76,9 @@ Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, q
 | 65 | `sec-13d-activist-holdings` | Financial & SEC Filings | `$3.00` | SEC EDGAR EFTS + Schedule `13D`/`13D/A`/`13G`/`13G/A` XML parser: CUSIP, reporting persons, aggregate shares, ownership % & Item 4 purpose | [Docs](./docs/tools/sec-13d-activist-holdings.html) · [Apify](https://apify.com/murmuring_booth/sec-13d-activist-holdings) |
 | 66 | `crates-io-rust-ecosystem` | Developer & Research | `$2.00` | Official Crates.io Registry API Rust packages, download velocity, versions, repo/docs URLs & GitHub maintainer/team ownership | [Docs](./docs/tools/crates-io-rust-ecosystem.html) · [Apify](https://apify.com/murmuring_booth/crates-io-rust-ecosystem) |
 | 67 | `ror-research-org-graph` | B2B Enrichment & Security | `$2.00` | Official Research Organization Registry (ROR) v2 API global R&D orgs, domains, GeoNames HQ, FundRef/ISNI/Wikidata IDs & parent/child trees | [Docs](./docs/tools/ror-research-org-graph.html) · [Apify](https://apify.com/murmuring_booth/ror-research-org-graph) |
+| 68 | `sec-def14a-proxy-comp` | Financial & SEC Filings | `$2.00` | Official SEC EDGAR EFTS proxy filings (`DEF 14A`, `DEFM14A` merger votes, `DFAN14A` contested activist fights, `PRE 14A`) with CIK, ticker, `periodEnding` & EDGAR URLs | [Docs](./docs/tools/sec-def14a-proxy-comp.html) · [Apify](https://apify.com/murmuring_booth/sec-def14a-proxy-comp) |
+| 69 | `dockerhub-container-intel` | Developer & Research | `$2.00` | Official Docker Hub Registry v2 container repositories: exact pull counts, star counts, official/automated flags, collaborators & release freshness | [Docs](./docs/tools/dockerhub-container-intel.html) · [Apify](https://apify.com/murmuring_booth/dockerhub-container-intel) |
+| 70 | `nuget-dotnet-packages` | Developer & Research | `$2.00` | Official NuGet V3 Azure Search API .NET packages: cumulative downloads, verified publishers, `McpServer`/`DotnetTool` types & CVE/GHSA advisories | [Docs](./docs/tools/nuget-dotnet-packages.html) · [Apify](https://apify.com/murmuring_booth/nuget-dotnet-packages) |
 
 ---
 
@@ -111,9 +114,9 @@ Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, q
 
 ---
 
-## 48 Free Live Sample Packs (`./free-sample-packs/`)
+## 51 Free Live Sample Packs (`./free-sample-packs/`)
 
-Inspect **1,027 live-extracted, verified CSV + JSON records** right inside the repo before spending a single Apify credit:
+Inspect **1,087 live-extracted, verified CSV + JSON records** right inside the repo before spending a single Apify credit:
 
 | # | Sample Pack Folder | Rows | Source Actor | Formats |
 |---:|---|---:|---|---|
@@ -165,6 +168,9 @@ Inspect **1,027 live-extracted, verified CSV + JSON records** right inside the r
 | 46 | [`46-sec-13d-activist-holdings`](./free-sample-packs/46-sec-13d-activist-holdings/) | 20 | `sec-13d-activist-holdings` | CSV + JSON |
 | 47 | [`47-crates-io-rust-ecosystem`](./free-sample-packs/47-crates-io-rust-ecosystem/) | 20 | `crates-io-rust-ecosystem` | CSV + JSON |
 | 48 | [`48-ror-research-org-graph`](./free-sample-packs/48-ror-research-org-graph/) | 20 | `ror-research-org-graph` | CSV + JSON |
+| 49 | [`49-sec-def14a-proxy-comp`](./free-sample-packs/49-sec-def14a-proxy-comp/) | 20 | `sec-def14a-proxy-comp` | CSV + JSON |
+| 50 | [`50-dockerhub-container-intel`](./free-sample-packs/50-dockerhub-container-intel/) | 20 | `dockerhub-container-intel` | CSV + JSON |
+| 51 | [`51-nuget-dotnet-packages`](./free-sample-packs/51-nuget-dotnet-packages/) | 20 | `nuget-dotnet-packages` | CSV + JSON |
 
 ---
 
@@ -184,4 +190,4 @@ Inspect **1,027 live-extracted, verified CSV + JSON records** right inside the r
 }
 ```
 
-Get your free Apify API token (includes `$5/mo` free usage to test all 67 Actors immediately) at [console.apify.com](https://console.apify.com) and explore the live catalog at [apify.com/murmuring_booth](https://apify.com/murmuring_booth).
+Get your free Apify API token (includes `$5/mo` free usage to test all 70 Actors immediately) at [console.apify.com](https://console.apify.com) and explore the live catalog at [apify.com/murmuring_booth](https://apify.com/murmuring_booth).
