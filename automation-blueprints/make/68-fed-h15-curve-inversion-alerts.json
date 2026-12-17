@@ -1,0 +1,176 @@
+{
+  "name": "68 - Federal Reserve H.15 Curve Inversion & Yield Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~fed-h15-interest-rates/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"sortBy\": \"DATE_DESC\", \"skipHolidayRows\": true, \"startDate\": \"\", \"endDate\": \"\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~fed-h15-interest-rates synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every daily Federal Reserve H.15 Treasury yield curve record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs daily Federal Reserve H.15 CMT yields to Google Sheets and routes 10Y-2Y curve inversions (<=0 bps) or 10Y >= 4.75% alerts to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Record Date",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.recordDate}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "Fed_H15_Interest_Rates",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized recordDate, rate1Mo through rate30Yr, spread10Y2YBps, isMarketHoliday, and sourceUrl into sheet 'Fed_H15_Interest_Rates'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "10Y-2Y Inverted (<=0 bps) or 10Y Yield >= 4.75%",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.spread10Y2YBps}}",
+                      "b": "0",
+                      "o": "number:lessOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.rate10Yr}}",
+                      "b": "4.75",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#fed-h15-curve-alerts",
+                "text": "Fed H.15 Curve [{{2.recordDate}}] 3M: {{2.rate3Mo}}% | 2Y: {{2.rate2Yr}}% | 10Y: {{2.rate10Yr}}% | 30Y: {{2.rate30Yr}}% | 10Y-2Y Spread: {{2.spread10Y2YBps}} bps | {{2.sourceUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches Federal Reserve H.15 curve inversion and high-yield alerts to Slack channel #fed-h15-curve-alerts."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/fed-h15-interest-rates"
+  }
+}

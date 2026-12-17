@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 150 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 156 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 74 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 67 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 77 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 70 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (74 Ready-to-Import Blueprints)
+## 1. n8n Workflows (77 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -97,10 +97,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 72 | [`72-treasury-yield-curve-absee-rates.json`](./n8n/72-treasury-yield-curve-absee-rates.json) | `treasury-daily-yield-curve`, `sec-abs-ee-securitizations` | Daily parallel US Treasury Daily Par Yield Curve (1 Mo–30 Yr & 10Y-2Y/10Y-3M spreads) + SEC Form ABS-EE asset-backed securitization filings synced to Sheets & Slack |
 | 73 | [`73-defillama-dex-sec-n2-crypto-credit.json`](./n8n/73-defillama-dex-sec-n2-crypto-credit.json) | `defillama-dex-volumes`, `sec-n-2-closed-end-funds` | Daily parallel DefiLlama DEX trading volumes & multi-chain momentum + SEC Form N-2 closed-end fund, interval fund & BDC filings synced to Sheets & Slack |
 | 74 | [`74-noaa-space-weather-cran-r-ops.json`](./n8n/74-noaa-space-weather-cran-r-ops.json) | `noaa-space-weather-alerts`, `cran-r-packages-analytics` | Daily parallel NOAA SWPC G/S/R solar storm alerts + CRAN R packages download velocity & maintainer leads synced to Sheets & Slack |
+| 75 | [`75-fed-h15-sec-f6-macro-adr.json`](./n8n/75-fed-h15-sec-f6-macro-adr.json) | `fed-h15-interest-rates`, `sec-f6-adr-depositary-receipts` | Daily parallel Federal Reserve H.15 Treasury yield curve (1Mo–30Yr & 10Y-2Y spread bps) + SEC Form F-6 ADR depositary receipt filings synced to Sheets & Slack |
+| 76 | [`76-defillama-fees-sec-497k-yields.json`](./n8n/76-defillama-fees-sec-497k-yields.json) | `defillama-fees-revenue`, `sec-497k-fund-prospectuses` | Daily parallel DefiLlama protocol fees & revenue leaderboards + SEC Form 497K mutual fund & ETF summary prospectuses with expense ratio hints synced to Sheets & Slack |
+| 77 | [`77-noaa-ndbc-reactome-maritime-biotech.json`](./n8n/77-noaa-ndbc-reactome-maritime-biotech.json) | `noaa-ndbc-marine-buoys`, `reactome-biotech-diseases` | Daily parallel NOAA NDBC global marine buoy wave/wind observations + EMBL-EBI Reactome DOID/SYMP disease ontology & human pathways synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (67 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (70 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -171,6 +174,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 65 | [`65-treasury-10y2y-inversion-alerts.json`](./make/65-treasury-10y2y-inversion-alerts.json) | `treasury-daily-yield-curve` | HTTP -> Iterator -> Router (Treasury Yield Curve Sheet + 10Y-2Y/10Y-3M Inversion or 10Y >=4.75% Slack Alert) |
 | 66 | [`66-defillama-dex-volume-spikes-crm.json`](./make/66-defillama-dex-volume-spikes-crm.json) | `defillama-dex-volumes` | HTTP -> Iterator -> Router (DefiLlama DEX CRM Sheet + >=$100M 24h Volume or >=25% 7d Surge Slack Alert) |
 | 67 | [`67-noaa-swpc-g3-satellite-ops.json`](./make/67-noaa-swpc-g3-satellite-ops.json) | `noaa-space-weather-alerts` | HTTP -> Iterator -> Router (NOAA SWPC Space Weather Sheet + G/S/R Storm Scale or WARNING Slack Alert) |
+| 68 | [`68-fed-h15-curve-inversion-alerts.json`](./make/68-fed-h15-curve-inversion-alerts.json) | `fed-h15-interest-rates` | HTTP -> Iterator -> Router (Fed H.15 Rates Sheet + 10Y-2Y Inversion or 10Y >=4.75% Slack Alert) |
+| 69 | [`69-defillama-protocol-revenue-tracker.json`](./make/69-defillama-protocol-revenue-tracker.json) | `defillama-fees-revenue` | HTTP -> Iterator -> Router (DefiLlama Fees/Revenue Sheet + >=$100K 24h Rev or >=$500K 24h Fees Slack Alert) |
+| 70 | [`70-noaa-ndbc-swell-shipping-alerts.json`](./make/70-noaa-ndbc-swell-shipping-alerts.json) | `noaa-ndbc-marine-buoys` | HTTP -> Iterator -> Router (NOAA NDBC Marine Buoys Sheet + >=5.0m Wave or >=15 m/s Wind Slack Alert) |
 
 ---
 
@@ -192,9 +198,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (125 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (131 APIs)
 
-All 125 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 131 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -325,8 +331,14 @@ All 125 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 123 | `sec-n-2-closed-end-funds` | `$3.00` | `{"formFilter": "ALL_N2", "searchQuery": "", "fundFilter": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n-2-closed-end-funds.html) · [Store](https://apify.com/murmuring_booth/sec-n-2-closed-end-funds) |
 | 124 | `noaa-space-weather-alerts` | `$2.00` | `{"alertKindFilter": "ALL", "scaleCategory": "ALL", "searchQuery": "", "maxRecords": 20}` | [Docs](../docs/tools/noaa-space-weather-alerts.html) · [Store](https://apify.com/murmuring_booth/noaa-space-weather-alerts) |
 | 125 | `cran-r-packages-analytics` | `$2.00` | `{"period": "last-week", "searchQuery": "", "minDownloads": 0, "maxRecords": 20}` | [Docs](../docs/tools/cran-r-packages-analytics.html) · [Store](https://apify.com/murmuring_booth/cran-r-packages-analytics) |
+| 126 | `fed-h15-interest-rates` | `$2.00` | `{"sortBy": "DATE_DESC", "skipHolidayRows": true, "startDate": "", "endDate": "", "maxRecords": 20}` | [Docs](../docs/tools/fed-h15-interest-rates.html) · [Store](https://apify.com/murmuring_booth/fed-h15-interest-rates) |
+| 127 | `sec-f6-adr-depositary-receipts` | `$3.00` | `{"formFilter": "ALL_F6", "searchQuery": "", "bankOrIssuerFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-f6-adr-depositary-receipts.html) · [Store](https://apify.com/murmuring_booth/sec-f6-adr-depositary-receipts) |
+| 128 | `reactome-biotech-diseases` | `$2.00` | `{"datasetMode": "DISEASES", "searchQuery": "", "requireDefinition": false, "speciesId": "9606", "maxRecords": 20}` | [Docs](../docs/tools/reactome-biotech-diseases.html) · [Store](https://apify.com/murmuring_booth/reactome-biotech-diseases) |
+| 129 | `defillama-fees-revenue` | `$2.00` | `{"sortBy": "FEES_24H_DESC", "searchQuery": "", "chainFilter": "", "categoryFilter": "", "minFees24h": 0, "maxRecords": 20}` | [Docs](../docs/tools/defillama-fees-revenue.html) · [Store](https://apify.com/murmuring_booth/defillama-fees-revenue) |
+| 130 | `sec-497k-fund-prospectuses` | `$3.00` | `{"dateRange": "7d", "searchQuery": "", "trustFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-497k-fund-prospectuses.html) · [Store](https://apify.com/murmuring_booth/sec-497k-fund-prospectuses) |
+| 131 | `noaa-ndbc-marine-buoys` | `$2.00` | `{"sortBy": "WAVE_HEIGHT_DESC", "stationFilter": "", "minWaveHeightMeters": 0, "minWindSpeedMps": 0, "maxRecords": 20}` | [Docs](../docs/tools/noaa-ndbc-marine-buoys.html) · [Store](https://apify.com/murmuring_booth/noaa-ndbc-marine-buoys) |
 
 ---
 
-## Explore All 150 Commercial Actors
+## Explore All 156 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

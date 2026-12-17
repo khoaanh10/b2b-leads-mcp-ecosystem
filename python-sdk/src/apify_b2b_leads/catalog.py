@@ -1,4 +1,4 @@
-"""Catalog of all 150 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 156 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -6513,6 +6513,264 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 100,
                     "description": "Maximum number of normalized CRAN R package records to extract and push to the dataset (1 to 100).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="fed-h15-interest-rates",
+        method_name="fetch_fed_h15_interest_rates",
+        title="Federal Reserve H.15 Treasury Yield Curve & Rates API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official Federal Reserve Board H.15 Data Download Program (DDP) daily US Treasury Constant Maturity yield curve rates (1Mo to 30Yr), 10Y-2Y curve spreads in bps, holiday filtering & ISO dates.",
+        default_input={
+            "sortBy": "DATE_DESC",
+            "skipHolidayRows": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC"],
+                    "description": "Sort extracted H.15 yield curve observations by recordDate descending ('DATE_DESC', newest first) or ascending ('DATE_ASC', oldest first).",
+                },
+                "skipHolidayRows": {
+                    "type": "boolean",
+                    "description": "When enabled (default), omits Federal Reserve bank holiday observations where all 11 maturity columns report 'ND' (no data). Disable to include holiday rows with null yields and isMarketHoliday=true.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive minimum observation date in YYYY-MM-DD format (e.g., '2026-01-01'). Leave blank for no lower date bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive maximum observation date in YYYY-MM-DD format (e.g., '2026-12-15'). Leave blank for no upper date bound.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Federal Reserve H.15 yield curve records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-f6-adr-depositary-receipts",
+        method_name="scrape_sec_f6_adr_depositary_receipts",
+        title="SEC Form F-6 ADR Depositary Receipts Filings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form F-6, F-6/A, F-6EF & F-6 POS American Depositary Receipt (ADR) filings via EFTS search and Archives HTML parsing with issuer CIKs, depositary banks, co-filing entities, SICs & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_F6",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_F6", "F6_STANDARD", "F6EF_IMMEDIATE"],
+                    "description": "SEC Form F-6 registration scope: 'ALL_F6' (F-6, F-6/A, F-6EF, and F-6 POS), 'F6_STANDARD' (standard F-6 and F-6/A amendments), or 'F6EF_IMMEDIATE' (immediate-effective F-6EF filings).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query (e.g., 'ADR', 'Japan', 'Brazil', 'Citibank', or company name). Leave empty for all matching Form F-6 ADR filings.",
+                },
+                "bankOrIssuerFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names, issuerName, and depositaryBank (e.g., 'Citibank', 'BANK OF NEW YORK', 'JPMorgan', 'Deutsche Bank', or 'Nissan').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped cleanly to custom startdt and enddt bounds.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document (via candidate CIK fallback across all co-filing CIKs) to extract a clean cover-page summaryExcerpt (up to 450 chars).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form F-6 ADR records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="reactome-biotech-diseases",
+        method_name="search_reactome_biotech_diseases",
+        title="Reactome Biotech Diseases & Human Pathways API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official EMBL-EBI / OICR Reactome ContentService REST API for curated DOID/SYMP disease ontology definitions, synonyms & top-level human/species signaling pathways with PathwayBrowser URLs.",
+        default_input={
+            "datasetMode": "DISEASES",
+            "requireDefinition": False,
+            "speciesId": "9606",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "datasetMode": {
+                    "type": "string",
+                    "enum": ["DISEASES", "HUMAN_TOP_PATHWAYS"],
+                    "description": "Reactome ContentService endpoint to query: 'DISEASES' (curated DOID/SYMP disease ontology definitions) or 'HUMAN_TOP_PATHWAYS' (top-level signaling and metabolic pathways for the target species).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter applied across displayName, definition, identifier, and stableId (e.g., 'carcinoma', 'DOID', 'Autophagy', 'R-HSA-9612973').",
+                },
+                "requireDefinition": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes Reactome entries whose normalized definition text is missing or empty.",
+                },
+                "speciesId": {
+                    "type": "string",
+                    "description": "Optional NCBI taxonomy ID or species name used when datasetMode is 'HUMAN_TOP_PATHWAYS' (e.g., '9606' for Homo sapiens, '10090' for Mus musculus).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Reactome records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-fees-revenue",
+        method_name="fetch_defillama_fees_revenue",
+        title="DefiLlama Protocol Fees & Revenue API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Fees & Revenue REST API across 3,400+ DeFi protocols and blockchains with 24h/7d/30d/all-time USD protocol fees & revenue, 1d/7d % changes & multi-chain breakdowns.",
+        default_input={
+            "sortBy": "FEES_24H_DESC",
+            "minFees24h": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["FEES_24H_DESC", "REVENUE_24H_DESC", "FEES_30D_DESC", "REVENUE_30D_DESC"],
+                    "description": "Sort matched protocols descending by 24h fees, 24h revenue, 30d fees, or 30d revenue (nulls placed last).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword filter matching protocol name, displayName, slug, or category (e.g., 'Uniswap', 'Aave', 'Tether', 'Hyperliquid').",
+                },
+                "chainFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive blockchain filter matching the protocol's chains list (e.g., 'Ethereum', 'Solana', 'Arbitrum', 'Base').",
+                },
+                "categoryFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive protocol category filter (e.g., 'Dexs', 'Chain', 'Lending', 'Derivatives', 'Liquid Staking').",
+                },
+                "minFees24h": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum 24-hour protocol fees in USD (0 or greater). Set to 0 to include protocols of all fee sizes.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized DefiLlama fees & revenue records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-497k-fund-prospectuses",
+        method_name="scrape_sec_497k_fund_prospectuses",
+        title="SEC Form 497K Mutual Fund & ETF Summary Prospectuses API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 497K mutual fund and ETF summary prospectuses via EFTS search and Archives HTML parsing with CIKs, trust names, tickers, file numbers, expense ratio hints & cover excerpts.",
+        default_input={
+            "dateRange": "7d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["1d", "7d", "30d"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('1d', '7d', or '30d').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'ETF', 'Vanguard', 'BlackRock', 'Artificial Intelligence'). Leave empty to retrieve all recent Form 497K filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names and parsed fundTrustName (e.g., 'WisdomTree', 'BlackRock', 'T. Rowe Price').",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary SEC Archives Form 497K HTML document to extract summaryExcerpt (up to 450 chars) and conservative detectedExpenseHint (Total Annual Fund Operating Expenses %).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 497K fund prospectus records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="noaa-ndbc-marine-buoys",
+        method_name="fetch_noaa_ndbc_marine_buoys",
+        title="NOAA NDBC Marine Buoys, Wave Heights & Ocean Observations",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official NOAA National Data Buoy Center (NDBC) live global marine buoy observations with wave heights, dominant wave periods, wind speeds/gusts, barometric pressure, air/water temperatures & coordinates.",
+        default_input={
+            "sortBy": "WAVE_HEIGHT_DESC",
+            "minWaveHeightMeters": 0,
+            "minWindSpeedMps": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["WAVE_HEIGHT_DESC", "WIND_SPEED_DESC", "STATION_ASC"],
+                    "description": "Sort matched marine buoy observations by significant wave height descending, wind speed descending, or station ID ascending (null values always placed last).",
+                },
+                "stationFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring or exact station ID filter (e.g., '410' for US East Coast buoys, '460' for Pacific buoys, or '44137' for a single buoy).",
+                },
+                "minWaveHeightMeters": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50,
+                    "description": "Minimum significant wave height in meters (0 to 50). Set to 0 to include all stations regardless of wave height availability.",
+                },
+                "minWindSpeedMps": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 150,
+                    "description": "Minimum sustained wind speed in meters per second (0 to 150). Set to 0 to include all stations regardless of wind speed availability.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800,
+                    "description": "Maximum number of normalized marine buoy observation records to extract and push to the dataset (1 to 800).",
                 },
             }
         ),

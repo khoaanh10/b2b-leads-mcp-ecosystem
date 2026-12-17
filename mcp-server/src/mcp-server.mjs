@@ -159,7 +159,7 @@ export class B2BLeadsMcpServer {
           content: [
             {
               type: 'text',
-              text: `Unknown tool "${target}". Use list_b2b_lead_tools to inspect all 150 available tools.`,
+              text: `Unknown tool "${target}". Use list_b2b_lead_tools to inspect all 156 available tools.`,
             },
           ],
         };
@@ -177,7 +177,7 @@ export class B2BLeadsMcpServer {
         content: [
           {
             type: 'text',
-            text: `Unknown tool "${toolName}". Use list_b2b_lead_tools to see all 150 available B2B lead tools.`,
+            text: `Unknown tool "${toolName}". Use list_b2b_lead_tools to see all 156 available B2B lead tools.`,
           },
         ],
       };

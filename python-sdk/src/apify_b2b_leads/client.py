@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 150 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 156 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 150 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 156 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 150 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 156 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 150 Typed Convenience Methods ---
+    # --- 156 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3887,9 +3887,151 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_fed_h15_interest_rates(
+        self,
+        *,
+        sort_by: str | None = None,
+        skip_holiday_rows: bool | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fed-h15-interest-rates`` for Federal Reserve H.15 daily US Treasury Constant Maturity yield curve rates & 10Y-2Y spreads."""
+        return self.run_actor(
+            "fed-h15-interest-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                skip_holiday_rows=skip_holiday_rows,
+                start_date=start_date,
+                end_date=end_date,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_f6_adr_depositary_receipts(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        bank_or_issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-f6-adr-depositary-receipts`` for SEC EDGAR Form F-6, F-6/A, F-6EF & F-6 POS ADR depositary receipt filings."""
+        return self.run_actor(
+            "sec-f6-adr-depositary-receipts",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                bank_or_issuer_filter=bank_or_issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_reactome_biotech_diseases(
+        self,
+        *,
+        dataset_mode: str | None = None,
+        search_query: str | None = None,
+        require_definition: bool | None = None,
+        species_id: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``reactome-biotech-diseases`` for EMBL-EBI / OICR Reactome curated DOID/SYMP diseases & top-level human/species pathways."""
+        return self.run_actor(
+            "reactome-biotech-diseases",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset_mode=dataset_mode,
+                search_query=search_query,
+                require_definition=require_definition,
+                species_id=species_id,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_fees_revenue(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        category_filter: str | None = None,
+        min_fees_24h: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-fees-revenue`` for DefiLlama DeFi protocol 24h/7d/30d/all-time fees, revenue & multi-chain breakdowns."""
+        return self.run_actor(
+            "defillama-fees-revenue",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                category_filter=category_filter,
+                min_fees_24h=min_fees_24h,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_497k_fund_prospectuses(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-497k-fund-prospectuses`` for SEC EDGAR Form 497K mutual fund & ETF summary prospectuses and expense hints."""
+        return self.run_actor(
+            "sec-497k-fund-prospectuses",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_noaa_ndbc_marine_buoys(
+        self,
+        *,
+        sort_by: str | None = None,
+        station_filter: str | None = None,
+        min_wave_height_meters: float | None = None,
+        min_wind_speed_mps: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``noaa-ndbc-marine-buoys`` for NOAA NDBC live global marine buoy wave heights, winds & ocean observations."""
+        return self.run_actor(
+            "noaa-ndbc-marine-buoys",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                station_filter=station_filter,
+                min_wave_height_meters=min_wave_height_meters,
+                min_wind_speed_mps=min_wind_speed_mps,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 150 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 156 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3982,7 +4124,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 150 Async Typed Convenience Methods ---
+    # --- 156 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -7545,6 +7687,148 @@ class AsyncB2BLeadsClient(_BaseClient):
                 period=period,
                 search_query=search_query,
                 min_downloads=min_downloads,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_fed_h15_interest_rates(
+        self,
+        *,
+        sort_by: str | None = None,
+        skip_holiday_rows: bool | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fed-h15-interest-rates`` for Federal Reserve H.15 daily US Treasury Constant Maturity yield curve rates & 10Y-2Y spreads."""
+        return await self.run_actor(
+            "fed-h15-interest-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                skip_holiday_rows=skip_holiday_rows,
+                start_date=start_date,
+                end_date=end_date,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_f6_adr_depositary_receipts(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        bank_or_issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-f6-adr-depositary-receipts`` for SEC EDGAR Form F-6, F-6/A, F-6EF & F-6 POS ADR depositary receipt filings."""
+        return await self.run_actor(
+            "sec-f6-adr-depositary-receipts",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                bank_or_issuer_filter=bank_or_issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_reactome_biotech_diseases(
+        self,
+        *,
+        dataset_mode: str | None = None,
+        search_query: str | None = None,
+        require_definition: bool | None = None,
+        species_id: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``reactome-biotech-diseases`` for EMBL-EBI / OICR Reactome curated DOID/SYMP diseases & top-level human/species pathways."""
+        return await self.run_actor(
+            "reactome-biotech-diseases",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset_mode=dataset_mode,
+                search_query=search_query,
+                require_definition=require_definition,
+                species_id=species_id,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_fees_revenue(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        category_filter: str | None = None,
+        min_fees_24h: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-fees-revenue`` for DefiLlama DeFi protocol 24h/7d/30d/all-time fees, revenue & multi-chain breakdowns."""
+        return await self.run_actor(
+            "defillama-fees-revenue",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                category_filter=category_filter,
+                min_fees_24h=min_fees_24h,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_497k_fund_prospectuses(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-497k-fund-prospectuses`` for SEC EDGAR Form 497K mutual fund & ETF summary prospectuses and expense hints."""
+        return await self.run_actor(
+            "sec-497k-fund-prospectuses",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_noaa_ndbc_marine_buoys(
+        self,
+        *,
+        sort_by: str | None = None,
+        station_filter: str | None = None,
+        min_wave_height_meters: float | None = None,
+        min_wind_speed_mps: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``noaa-ndbc-marine-buoys`` for NOAA NDBC live global marine buoy wave heights, winds & ocean observations."""
+        return await self.run_actor(
+            "noaa-ndbc-marine-buoys",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                station_filter=station_filter,
+                min_wave_height_meters=min_wave_height_meters,
+                min_wind_speed_mps=min_wind_speed_mps,
                 max_records=max_records,
             ),
         )

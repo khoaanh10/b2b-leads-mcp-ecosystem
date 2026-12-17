@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 150 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 156 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -7902,6 +7902,312 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'fed_h15_interest_rates',
+    slug: 'fed-h15-interest-rates',
+    title: 'Federal Reserve H.15 Treasury Yield Curve & Rates API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract daily US Treasury Constant Maturity yield curve rates (1Mo to 30Yr) and 10Y-2Y curve spread in bps directly from the official Federal Reserve Board H.15 Data Download Program (DDP) CSV endpoint with holiday filtering and ISO date normalization ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            "Sort extracted H.15 yield curve observations by recordDate descending ('DATE_DESC', newest first) or ascending ('DATE_ASC', oldest first).",
+          enum: ['DATE_DESC', 'DATE_ASC'],
+          default: 'DATE_DESC',
+        },
+        skipHolidayRows: {
+          type: 'boolean',
+          description:
+            "When enabled (default), omits Federal Reserve bank holiday observations where all 11 maturity columns report 'ND' (no data). Disable to include holiday rows with null yields and isMarketHoliday=true.",
+          default: true,
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive minimum observation date in YYYY-MM-DD format (e.g., '2026-01-01'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive maximum observation date in YYYY-MM-DD format (e.g., '2026-12-15'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Federal Reserve H.15 yield curve records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_f6_adr_depositary_receipts',
+    slug: 'sec-f6-adr-depositary-receipts',
+    title: 'SEC Form F-6 ADR Depositary Receipts Filings API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form F-6, F-6/A, F-6EF, and F-6 POS American Depositary Receipt (ADR) filings with issuer CIK, depositary bank (BNY, Citibank, JPMorgan, Deutsche Bank), co-filing entities, SIC, locations, and cover-page HTML summaries via SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form F-6 registration scope: 'ALL_F6' (F-6, F-6/A, F-6EF, and F-6 POS), 'F6_STANDARD' (standard F-6 and F-6/A amendments), or 'F6EF_IMMEDIATE' (immediate-effective F-6EF filings).",
+          enum: ['ALL_F6', 'F6_STANDARD', 'F6EF_IMMEDIATE'],
+          default: 'ALL_F6',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query (e.g., 'ADR', 'Japan', 'Brazil', 'Citibank', or company name). Leave empty for all matching Form F-6 ADR filings.",
+          default: '',
+        },
+        bankOrIssuerFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against EFTS display_names, issuerName, and depositaryBank (e.g., 'Citibank', 'BANK OF NEW YORK', 'JPMorgan', 'Deutsche Bank', or 'Nissan').",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped cleanly to custom startdt and enddt bounds.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document (via candidate CIK fallback across all co-filing CIKs) to extract a clean cover-page summaryExcerpt (up to 450 chars).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form F-6 ADR records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'reactome_biotech_diseases',
+    slug: 'reactome-biotech-diseases',
+    title: 'Reactome Biotech Diseases & Human Pathways API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract curated DOID/SYMP disease ontology definitions, synonyms, and top-level human/species signaling pathways from the official EMBL-EBI / OICR Reactome ContentService REST API with PathwayBrowser links ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        datasetMode: {
+          type: 'string',
+          description:
+            "Reactome ContentService endpoint to query: 'DISEASES' (curated DOID/SYMP disease ontology definitions) or 'HUMAN_TOP_PATHWAYS' (top-level signaling and metabolic pathways for the target species).",
+          enum: ['DISEASES', 'HUMAN_TOP_PATHWAYS'],
+          default: 'DISEASES',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter applied across displayName, definition, identifier, and stableId (e.g., 'carcinoma', 'DOID', 'Autophagy', 'R-HSA-9612973').",
+          default: '',
+        },
+        requireDefinition: {
+          type: 'boolean',
+          description:
+            'When enabled, excludes Reactome entries whose normalized definition text is missing or empty.',
+          default: false,
+        },
+        speciesId: {
+          type: 'string',
+          description:
+            "Optional NCBI taxonomy ID or species name used when datasetMode is 'HUMAN_TOP_PATHWAYS' (e.g., '9606' for Homo sapiens, '10090' for Mus musculus).",
+          default: '9606',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Reactome records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_fees_revenue',
+    slug: 'defillama-fees-revenue',
+    title: 'DefiLlama Protocol Fees & Revenue API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live 24h, 7d, 30d, and all-time protocol fees, protocol revenue, 1d/7d percentage changes, categories, and multi-chain coverage across 3,400+ DeFi protocols and blockchains from the official DefiLlama Fees & Revenue API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched protocols descending by 24h fees, 24h revenue, 30d fees, or 30d revenue (nulls placed last).',
+          enum: ['FEES_24H_DESC', 'REVENUE_24H_DESC', 'FEES_30D_DESC', 'REVENUE_30D_DESC'],
+          default: 'FEES_24H_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive keyword filter matching protocol name, displayName, slug, or category (e.g., 'Uniswap', 'Aave', 'Tether', 'Hyperliquid').",
+          default: '',
+        },
+        chainFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive blockchain filter matching the protocol's chains list (e.g., 'Ethereum', 'Solana', 'Arbitrum', 'Base').",
+          default: '',
+        },
+        categoryFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive protocol category filter (e.g., 'Dexs', 'Chain', 'Lending', 'Derivatives', 'Liquid Staking').",
+          default: '',
+        },
+        minFees24h: {
+          type: 'number',
+          description:
+            'Minimum 24-hour protocol fees in USD (0 or greater). Set to 0 to include protocols of all fee sizes.',
+          minimum: 0,
+          maximum: 1000000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized DefiLlama fees & revenue records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_497k_fund_prospectuses',
+    slug: 'sec-497k-fund-prospectuses',
+    title: 'SEC Form 497K Mutual Fund & ETF Summary Prospectuses API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 497K mutual fund and ETF summary prospectuses with CIK, fund trust names, tickers, file numbers, location codes, cover-page summaries, and conservative expense ratio detection via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('1d', '7d', or '30d').",
+          enum: ['1d', '7d', '30d'],
+          default: '7d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'ETF', 'Vanguard', 'BlackRock', 'Artificial Intelligence'). Leave empty to retrieve all recent Form 497K filings.",
+          default: '',
+        },
+        trustFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against EFTS display_names and parsed fundTrustName (e.g., 'WisdomTree', 'BlackRock', 'T. Rowe Price').",
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives Form 497K HTML document to extract summaryExcerpt (up to 450 chars) and conservative detectedExpenseHint (Total Annual Fund Operating Expenses %).',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 497K fund prospectus records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'noaa_ndbc_marine_buoys',
+    slug: 'noaa-ndbc-marine-buoys',
+    title: 'NOAA NDBC Marine Buoys, Wave Heights & Ocean Observations',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live global marine buoy observations from NOAA National Data Buoy Center (NDBC), including wave height, dominant wave period, wind speed/gusts, barometric pressure, air/water temperature, visibility, and coordinates ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched marine buoy observations by significant wave height descending, wind speed descending, or station ID ascending (null values always placed last).',
+          enum: ['WAVE_HEIGHT_DESC', 'WIND_SPEED_DESC', 'STATION_ASC'],
+          default: 'WAVE_HEIGHT_DESC',
+        },
+        stationFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring or exact station ID filter (e.g., '410' for US East Coast buoys, '460' for Pacific buoys, or '44137' for a single buoy).",
+          default: '',
+        },
+        minWaveHeightMeters: {
+          type: 'number',
+          description:
+            'Minimum significant wave height in meters (0 to 50). Set to 0 to include all stations regardless of wave height availability.',
+          minimum: 0,
+          maximum: 50,
+          default: 0,
+        },
+        minWindSpeedMps: {
+          type: 'number',
+          description:
+            'Minimum sustained wind speed in meters per second (0 to 150). Set to 0 to include all stations regardless of wind speed availability.',
+          minimum: 0,
+          maximum: 150,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized marine buoy observation records to extract and push to the dataset (1 to 800).',
+          minimum: 1,
+          maximum: 800,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -7946,7 +8252,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 150 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 156 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -8025,7 +8331,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 152 MCP tool definitions (2 helper meta-tools + 150 Apify Actor tools).
+ * Returns all 158 MCP tool definitions (2 helper meta-tools + 156 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({
