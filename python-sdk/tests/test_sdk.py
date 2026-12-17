@@ -212,6 +212,12 @@ EXPECTED_SLUGS = {
     "treasury-mspd-debt-summary",
     "sec-sc14d9-takeover-defense",
     "treasury-debt-to-penny",
+    "defillama-chains-tvl",
+    "openfda-device-pma",
+    "sec-sd-conflict-minerals",
+    "sec-10ka-restatements",
+    "openfda-device-udi",
+    "treasury-interest-expense",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -364,20 +370,26 @@ HARD_PROTOCOL_PRICES = {
     "treasury-mspd-debt-summary": 0.002,
     "sec-sc14d9-takeover-defense": 0.003,
     "treasury-debt-to-penny": 0.002,
+    "defillama-chains-tvl": 0.002,
+    "openfda-device-pma": 0.002,
+    "sec-sd-conflict-minerals": 0.003,
+    "sec-10ka-restatements": 0.003,
+    "openfda-device-udi": 0.002,
+    "treasury-interest-expense": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 174 Actors)
+# 1. Catalog & Client Method Coverage (All 180 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_174_actors() -> None:
-    assert len(ACTORS) == 174
+def test_catalog_contains_all_180_actors() -> None:
+    assert len(ACTORS) == 180
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 174
-    assert len(EXPECTED_SLUGS) == 174
-    assert len(HARD_PROTOCOL_PRICES) == 149
+    assert len({a.method_name for a in ACTORS}) == 180
+    assert len(EXPECTED_SLUGS) == 180
+    assert len(HARD_PROTOCOL_PRICES) == 155
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -388,7 +400,7 @@ def test_catalog_contains_all_174_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_174_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_180_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -426,11 +438,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 59
+    assert len(list_actors(category="Financial")) == 62
     assert len(list_actors(category="Healthcare")) == 24
-    assert len(list_actors(category="Government")) == 39
+    assert len(list_actors(category="Government")) == 41
     assert len(list_actors(category="B2B Enrichment")) == 12
-    assert len(list_actors(category="Web & Crypto")) == 17
+    assert len(list_actors(category="Web & Crypto")) == 18
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -505,7 +517,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_149_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_155_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1531,8 +1543,52 @@ def test_sync_client_all_149_hard_protocol_methods_mock_transport() -> None:
             min_total_trillions=40.0,
             max_records=10,
         )
+        client.fetch_defillama_chains_tvl(
+            sort_by="TVL_DESC",
+            search_query="Ethereum",
+            min_tvl_usd=1_000_000.0,
+            evm_only=True,
+            max_records=10,
+        )
+        client.search_openfda_device_pma(
+            decision_code_filter="APPR",
+            search_query="paclitaxel",
+            expedited_only=False,
+            date_range="3y",
+            max_records=10,
+        )
+        client.scrape_sec_sd_conflict_minerals(
+            form_filter="ALL_SD",
+            search_query="conflict minerals",
+            company_filter="HARMONY",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_10ka_restatements(
+            date_range="90d",
+            search_query="restatement",
+            company_filter="BioRestorative",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_openfda_device_udi(
+            mri_safety_filter="MR_CONDITIONAL",
+            search_query="VBR-11",
+            commercial_status_filter="IN_COMMERCIAL_DISTRIBUTION",
+            rx_only=True,
+            max_records=10,
+        )
+        client.fetch_treasury_interest_expense(
+            expense_group_filter="MARKETABLE",
+            search_query="Treasury Notes",
+            start_date="2026-01-01",
+            end_date="2026-11-30",
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 149
+    assert len(requests_log) == 155
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -2952,6 +3008,68 @@ def test_sync_client_all_149_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "defillama-chains-tvl",
+            {
+                "sortBy": "TVL_DESC",
+                "searchQuery": "Ethereum",
+                "minTvlUsd": 1_000_000.0,
+                "evmOnly": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-device-pma",
+            {
+                "decisionCodeFilter": "APPR",
+                "searchQuery": "paclitaxel",
+                "expeditedOnly": False,
+                "dateRange": "3y",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-sd-conflict-minerals",
+            {
+                "formFilter": "ALL_SD",
+                "searchQuery": "conflict minerals",
+                "companyFilter": "HARMONY",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-10ka-restatements",
+            {
+                "dateRange": "90d",
+                "searchQuery": "restatement",
+                "companyFilter": "BioRestorative",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-device-udi",
+            {
+                "mriSafetyFilter": "MR_CONDITIONAL",
+                "searchQuery": "VBR-11",
+                "commercialStatusFilter": "IN_COMMERCIAL_DISTRIBUTION",
+                "rxOnly": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-interest-expense",
+            {
+                "expenseGroupFilter": "MARKETABLE",
+                "searchQuery": "Treasury Notes",
+                "startDate": "2026-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3980,9 +4098,53 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_total_trillions=35.5,
                 max_records=5,
             )
+            await client.fetch_defillama_chains_tvl(
+                sort_by="NAME_ASC",
+                search_query="Solana",
+                min_tvl_usd=0.0,
+                evm_only=False,
+                max_records=5,
+            )
+            await client.search_openfda_device_pma(
+                decision_code_filter="ALL",
+                search_query="Medtronic",
+                expedited_only=True,
+                date_range="all",
+                max_records=5,
+            )
+            await client.scrape_sec_sd_conflict_minerals(
+                form_filter="INITIAL_SD",
+                search_query="Rule 13p-1",
+                company_filter="NEWP",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_10ka_restatements(
+                date_range="30d",
+                search_query="material weakness",
+                company_filter="WSTN",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_openfda_device_udi(
+                mri_safety_filter="ALL",
+                search_query="Zimmer",
+                commercial_status_filter="ALL",
+                rx_only=False,
+                max_records=5,
+            )
+            await client.fetch_treasury_interest_expense(
+                expense_group_filter="NONMARKETABLE",
+                search_query="Savings Bonds",
+                start_date="2025-01-01",
+                end_date="2026-11-30",
+                sort_by="EXPENSE_DESC",
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 140
+    assert len(captured) == 146
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -5220,6 +5382,68 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "defillama-chains-tvl",
+            {
+                "sortBy": "NAME_ASC",
+                "searchQuery": "Solana",
+                "minTvlUsd": 0.0,
+                "evmOnly": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-device-pma",
+            {
+                "decisionCodeFilter": "ALL",
+                "searchQuery": "Medtronic",
+                "expeditedOnly": True,
+                "dateRange": "all",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-sd-conflict-minerals",
+            {
+                "formFilter": "INITIAL_SD",
+                "searchQuery": "Rule 13p-1",
+                "companyFilter": "NEWP",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-10ka-restatements",
+            {
+                "dateRange": "30d",
+                "searchQuery": "material weakness",
+                "companyFilter": "WSTN",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-device-udi",
+            {
+                "mriSafetyFilter": "ALL",
+                "searchQuery": "Zimmer",
+                "commercialStatusFilter": "ALL",
+                "rxOnly": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-interest-expense",
+            {
+                "expenseGroupFilter": "NONMARKETABLE",
+                "searchQuery": "Savings Bonds",
+                "startDate": "2025-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "EXPENSE_DESC",
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -5280,7 +5504,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 174
+    assert len(openai_tools) == 180
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -5289,7 +5513,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 174
+    assert len(anthropic_tools) == 180
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -5520,13 +5744,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001437749-26-040075", "formType": "SC 14D9/A", "companyName": "AYTU BIOPHARMA, INC", "primaryTicker": "AYTU", "boardRecommendation": "AMENDMENT"}])
         if "treasury-debt-to-penny" in str(request.url):
             return httpx.Response(200, json=[{"recordDate": "2026-12-15", "totalPublicDebtUsd": 40888775757971.03, "totalPublicDebtTrillions": 40.8888, "publicSharePct": 80.93}])
+        if "defillama-chains-tvl" in str(request.url):
+            return httpx.Response(200, json=[{"chainName": "Ethereum", "tvlRank": 1, "tvlUsd": 32236762224.93, "tvlBillionsUsd": 32.2368, "isEvmChain": True}])
+        if "openfda-device-pma" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "P180040:S006", "pmaNumber": "P180040", "applicant": "Fidia Farmaceutici S.P.A.", "decisionCode": "APPR"}])
+        if "sec-sd-conflict-minerals" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001628280-26-077845", "formType": "SD", "primaryTicker": "HMY", "mentionsConflictMinerals": True}])
+        if "sec-10ka-restatements" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001493152-26-056935", "formType": "10-K/A", "primaryTicker": "WSTN", "mentionsRestatementOrWeakness": True}])
+        if "openfda-device-udi" in str(request.url):
+            return httpx.Response(200, json=[{"recordKey": "3daaecad-5d00-448d-bd24-36083b19fd73", "brandName": "VBR-11 Device", "mriSafety": "MR Conditional", "isRx": True}])
+        if "treasury-interest-expense" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-11-30:1:Treasury Notes", "expenseTypeDesc": "Treasury Notes", "monthExpenseBillionsUsd": 45.006, "fiscalPeriod": "FY2027 Q1"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 174
-        assert len(build_langchain_tools(client)) == 174
-        assert len(build_crewai_tools(client)) == 174
+        assert len(agent_tools) == 180
+        assert len(build_langchain_tools(client)) == 180
+        assert len(build_crewai_tools(client)) == 180
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -5570,8 +5806,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 174
-        assert len(registered_map) == 174
+        assert len(names) == 180
+        assert len(registered_map) == 180
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -5796,6 +6032,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_sc14d9({"formFilter": "ALL_14D9"})[0]["boardRecommendation"] == "AMENDMENT"
         _, mcp_penny = registered_map["fetch_treasury_debt_to_penny"]
         assert mcp_penny({"sortBy": "DATE_DESC"})[0]["totalPublicDebtTrillions"] == pytest.approx(40.8888)
+        _, mcp_chains = registered_map["fetch_defillama_chains_tvl"]
+        assert mcp_chains({"sortBy": "TVL_DESC"})[0]["tvlBillionsUsd"] == pytest.approx(32.2368)
+        _, mcp_pma = registered_map["search_openfda_device_pma"]
+        assert mcp_pma({"decisionCodeFilter": "APPR"})[0]["pmaNumber"] == "P180040"
+        _, mcp_sd = registered_map["scrape_sec_sd_conflict_minerals"]
+        assert mcp_sd({"formFilter": "ALL_SD"})[0]["mentionsConflictMinerals"] is True
+        _, mcp_10ka = registered_map["scrape_sec_10ka_restatements"]
+        assert mcp_10ka({"dateRange": "90d"})[0]["mentionsRestatementOrWeakness"] is True
+        _, mcp_udi = registered_map["search_openfda_device_udi"]
+        assert mcp_udi({"mriSafetyFilter": "MR_CONDITIONAL"})[0]["mriSafety"] == "MR Conditional"
+        _, mcp_int = registered_map["fetch_treasury_interest_expense"]
+        assert mcp_int({"expenseGroupFilter": "ALL"})[0]["monthExpenseBillionsUsd"] == pytest.approx(45.006)
 
 
 # ---------------------------------------------------------------------------
@@ -5940,12 +6188,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "treasury-mspd-debt-summary" in out
     assert "sec-sc14d9-takeover-defense" in out
     assert "treasury-debt-to-penny" in out
+    assert "defillama-chains-tvl" in out
+    assert "openfda-device-pma" in out
+    assert "sec-sd-conflict-minerals" in out
+    assert "sec-10ka-restatements" in out
+    assert "openfda-device-udi" in out
+    assert "treasury-interest-expense" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 174
+    assert len(catalog_json) == 180
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -6484,6 +6738,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     penny_cost_json = json.loads(capsys.readouterr().out)
     assert penny_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "defillama-chains-tvl", "--items", "1000", "--json"])
+    assert rc == 0
+    chains_cost_json = json.loads(capsys.readouterr().out)
+    assert chains_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "openfda-device-pma", "--items", "1000", "--json"])
+    assert rc == 0
+    pma_cost_json = json.loads(capsys.readouterr().out)
+    assert pma_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-sd-conflict-minerals", "--items", "1000", "--json"])
+    assert rc == 0
+    sd_cost_json = json.loads(capsys.readouterr().out)
+    assert sd_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-10ka-restatements", "--items", "1000", "--json"])
+    assert rc == 0
+    k10a_cost_json = json.loads(capsys.readouterr().out)
+    assert k10a_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openfda-device-udi", "--items", "1000", "--json"])
+    assert rc == 0
+    udi_cost_json = json.loads(capsys.readouterr().out)
+    assert udi_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-interest-expense", "--items", "1000", "--json"])
+    assert rc == 0
+    int_cost_json = json.loads(capsys.readouterr().out)
+    assert int_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 174 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 180 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 174 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 180 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 174 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 180 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 174 Typed Convenience Methods ---
+    # --- 180 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -4467,9 +4467,151 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_defillama_chains_tvl(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_tvl_usd: float | None = None,
+        evm_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-chains-tvl`` for live Total Value Locked (TVL), chain rankings & EVM chain IDs across 400+ blockchains."""
+        return self.run_actor(
+            "defillama-chains-tvl",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_tvl_usd=min_tvl_usd,
+                evm_only=evm_only,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_device_pma(
+        self,
+        *,
+        decision_code_filter: str | None = None,
+        search_query: str | None = None,
+        expedited_only: bool | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-device-pma`` for US FDA Class III Premarket Approval (PMA) medical device decisions and supplements."""
+        return self.run_actor(
+            "openfda-device-pma",
+            _clean_camel_kwargs(
+                extra_input,
+                decision_code_filter=decision_code_filter,
+                search_query=search_query,
+                expedited_only=expedited_only,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_sd_conflict_minerals(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-sd-conflict-minerals`` for SEC EDGAR Form SD & SD/A conflict minerals (Rule 13p-1) specialized disclosure filings."""
+        return self.run_actor(
+            "sec-sd-conflict-minerals",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_10ka_restatements(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-10ka-restatements`` for SEC EDGAR Form 10-K/A annual report amendments, financial restatements & material weaknesses."""
+        return self.run_actor(
+            "sec-10ka-restatements",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_device_udi(
+        self,
+        *,
+        mri_safety_filter: str | None = None,
+        search_query: str | None = None,
+        commercial_status_filter: str | None = None,
+        rx_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-device-udi`` for US FDA Device UDI (GUDID) records across 5M+ medical devices, MRI safety & GMDN terms."""
+        return self.run_actor(
+            "openfda-device-udi",
+            _clean_camel_kwargs(
+                extra_input,
+                mri_safety_filter=mri_safety_filter,
+                search_query=search_query,
+                commercial_status_filter=commercial_status_filter,
+                rx_only=rx_only,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_interest_expense(
+        self,
+        *,
+        expense_group_filter: str | None = None,
+        search_query: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-interest-expense`` for US Treasury monthly & FYTD interest expense on public debt from Fiscal Data API v2."""
+        return self.run_actor(
+            "treasury-interest-expense",
+            _clean_camel_kwargs(
+                extra_input,
+                expense_group_filter=expense_group_filter,
+                search_query=search_query,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 174 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 180 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -4562,7 +4704,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 174 Async Typed Convenience Methods ---
+    # --- 180 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -8705,6 +8847,148 @@ class AsyncB2BLeadsClient(_BaseClient):
                 start_date=start_date,
                 end_date=end_date,
                 min_total_trillions=min_total_trillions,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_chains_tvl(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_tvl_usd: float | None = None,
+        evm_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-chains-tvl`` for live Total Value Locked (TVL), chain rankings & EVM chain IDs across 400+ blockchains."""
+        return await self.run_actor(
+            "defillama-chains-tvl",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_tvl_usd=min_tvl_usd,
+                evm_only=evm_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_device_pma(
+        self,
+        *,
+        decision_code_filter: str | None = None,
+        search_query: str | None = None,
+        expedited_only: bool | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-device-pma`` for US FDA Class III Premarket Approval (PMA) medical device decisions and supplements."""
+        return await self.run_actor(
+            "openfda-device-pma",
+            _clean_camel_kwargs(
+                extra_input,
+                decision_code_filter=decision_code_filter,
+                search_query=search_query,
+                expedited_only=expedited_only,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_sd_conflict_minerals(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-sd-conflict-minerals`` for SEC EDGAR Form SD & SD/A conflict minerals (Rule 13p-1) specialized disclosure filings."""
+        return await self.run_actor(
+            "sec-sd-conflict-minerals",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_10ka_restatements(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-10ka-restatements`` for SEC EDGAR Form 10-K/A annual report amendments, financial restatements & material weaknesses."""
+        return await self.run_actor(
+            "sec-10ka-restatements",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_device_udi(
+        self,
+        *,
+        mri_safety_filter: str | None = None,
+        search_query: str | None = None,
+        commercial_status_filter: str | None = None,
+        rx_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-device-udi`` for US FDA Device UDI (GUDID) records across 5M+ medical devices, MRI safety & GMDN terms."""
+        return await self.run_actor(
+            "openfda-device-udi",
+            _clean_camel_kwargs(
+                extra_input,
+                mri_safety_filter=mri_safety_filter,
+                search_query=search_query,
+                commercial_status_filter=commercial_status_filter,
+                rx_only=rx_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_interest_expense(
+        self,
+        *,
+        expense_group_filter: str | None = None,
+        search_query: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-interest-expense`` for US Treasury monthly & FYTD interest expense on public debt from Fiscal Data API v2."""
+        return await self.run_actor(
+            "treasury-interest-expense",
+            _clean_camel_kwargs(
+                extra_input,
+                expense_group_filter=expense_group_filter,
+                search_query=search_query,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
                 max_records=max_records,
             ),
         )

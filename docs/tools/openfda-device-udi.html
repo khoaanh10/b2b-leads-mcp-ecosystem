@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFDA Medical Device UDI &amp; GUDID API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract US FDA medical device UDI records from the official openFDA GUDID REST API across 5M+ devices, including brand, manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC/single-use flags, product codes, and GMDN terms. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-udi.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenFDA Medical Device UDI &amp; GUDID API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract US FDA medical device UDI records from the official openFDA GUDID REST API across 5M+ devices, including brand, manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC/single-use flags, product codes, and GMDN terms. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-udi.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFDA Medical Device UDI &amp; GUDID API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract US FDA medical device UDI records from the official openFDA GUDID REST API across 5M+ devices, including brand, manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC/single-use flags, product codes, and GMDN terms. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenFDA Medical Device UDI & GUDID API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract US FDA medical device UDI records from the official openFDA GUDID REST API across 5M+ devices, including brand, manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC/single-use flags, product codes, and GMDN terms.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-udi.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-device-udi"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenFDA Medical Device UDI & GUDID API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect OpenFDA Medical Device UDI & GUDID API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-udi straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">180 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-device-udi</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">OpenFDA Medical Device UDI &amp; GUDID API</h1>
+      <p class="hero-subtitle">Extract US FDA medical device UDI records from the official openFDA GUDID REST API across 5M+ devices, including brand, manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC/single-use flags, product codes, and GMDN terms.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-udi" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-device-udi</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official openFDA Device UDI (GUDID) Search — Queries 5,000,000+ live US FDA Global Unique Device Identification Database records directly via /device/udi.json with zero authentication.</li><li>Keyword &amp; Sanitized Lucene Queries — Expands searchQuery across brand_name, company_name, version_or_model_number, catalog_number, device_description, product_codes.code, and gmdn_terms.name.</li><li>MRI Safety, Distribution &amp; Rx Filters — Filters directly by mriSafetyFilter (ALL, MR_SAFE, MR_CONDITIONAL, MR_UNSAFE), commercialStatusFilter, and prescription-only rxOnly toggle.</li><li>Typed Flags, Codes, GMDN Terms &amp; AccessGUDID URLs — Normalizes isRx, isOtc, isSingleUse, and hasSerialNumber booleans, productCodes, gmdnTerms, deviceDescription, and canonical AccessGUDID gudidUrl links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-device-udi</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>publicVersionDate</th><th>brandName</th><th>companyName</th><th>modelNumber</th><th>mriSafety</th><th>commercialStatus</th><th>isRx</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2025-12-03">2025-12-03</td><td class="cell-truncate" title="VBR-11 Device">VBR-11 Device</td><td class="cell-truncate" title="Highridge Medical, LLC">Highridge Medical, LLC</td><td class="cell-truncate" title="06-111-00232">06-111-00232</td><td class="cell-truncate" title="MR Conditional">MR Conditional</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2025-11-13">2025-11-13</td><td class="cell-truncate" title="AESCULAP">AESCULAP</td><td class="cell-truncate" title="Aesculap AG">Aesculap AG</td><td class="cell-truncate" title="NP598R">NP598R</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="Not in Commercial Distribution">Not in Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2020-05-21">2020-05-21</td><td class="cell-truncate" title="Initia Total Hip System">Initia Total Hip System</td><td class="cell-truncate" title="KYOCERA CORPORATION">KYOCERA CORPORATION</td><td class="cell-truncate" title="GMH06-900014">GMH06-900014</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2023-05-03">2023-05-03</td><td class="cell-truncate" title="Persona®">Persona®</td><td class="cell-truncate" title="Zimmer, Inc.">Zimmer, Inc.</td><td class="cell-truncate" title="42-5398-079-11">42-5398-079-11</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2026-03-27">2026-03-27</td><td class="cell-truncate" title="Monoplus">Monoplus</td><td class="cell-truncate" title="B BRAUN SURGICAL SA">B BRAUN SURGICAL SA</td><td class="cell-truncate" title="C0024847">C0024847</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="Not in Commercial Distribution">Not in Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2023-04-04">2023-04-04</td><td class="cell-truncate" title="ER802.000N">ER802.000N</td><td class="cell-truncate" title="Ermis MedTech GmbH">Ermis MedTech GmbH</td><td class="cell-truncate" title="ER802.000N">ER802.000N</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="False">False</td></tr>
+<tr><td class="cell-truncate" title="2018-07-06">2018-07-06</td><td class="cell-truncate" title="VAMP JR.">VAMP JR.</td><td class="cell-truncate" title="Edwards Lifesciences LLC">Edwards Lifesciences LLC</td><td class="cell-truncate" title="VMP426">VMP426</td><td class="cell-truncate" title="MR Safe">MR Safe</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2026-03-30">2026-03-30</td><td class="cell-truncate" title="PEEK Patient Specific Cranial/Craniofacial Implant(PSCI)">PEEK Patient Specific Cranial/Craniofacial Implant(PSCI)</td><td class="cell-truncate" title="Kontour(Xi&#x27;An) Medical Technology Co.,Ltd.">Kontour(Xi&#x27;An) Medical Technology Co.,Ltd.</td><td class="cell-truncate" title="KT-T8L14H2">KT-T8L14H2</td><td class="cell-truncate" title="MR Safe">MR Safe</td><td class="cell-truncate" title="Not in Commercial Distribution">Not in Commercial Distribution</td><td class="cell-truncate" title="False">False</td></tr>
+<tr><td class="cell-truncate" title="2026-04-08">2026-04-08</td><td class="cell-truncate" title="GENESIS II">GENESIS II</td><td class="cell-truncate" title="Smith &amp; Nephew, Inc.">Smith &amp; Nephew, Inc.</td><td class="cell-truncate" title="71430676">71430676</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2023-11-02">2023-11-02</td><td class="cell-truncate" title="INSTRUMENT">INSTRUMENT</td><td class="cell-truncate" title="Howmedica Osteonics Corp.">Howmedica Osteonics Corp.</td><td class="cell-truncate" title="1126-0002">1126-0002</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2026-04-23">2026-04-23</td><td class="cell-truncate" title="Brilliant">Brilliant</td><td class="cell-truncate" title="Lepu Medical Technology (Beijing) Co.,Ltd.">Lepu Medical Technology (Beijing) Co.,Ltd.</td><td class="cell-truncate" title="CS061121">CS061121</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2025-02-06">2025-02-06</td><td class="cell-truncate" title="5.0mm Locking screw, Self-drilling">5.0mm Locking screw, Self-drilling</td><td class="cell-truncate" title="Double Medical Technology Inc.">Double Medical Technology Inc.</td><td class="cell-truncate" title="040100026">040100026</td><td class="cell-truncate" title="Labeling does not contain MRI Safety Information">Labeling does not contain MRI Safety Information</td><td class="cell-truncate" title="In Commercial Distribution">In Commercial Distribution</td><td class="cell-truncate" title="True">True</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordKey&quot;: &quot;3daaecad-5d00-448d-bd24-36083b19fd73&quot;,
+    &quot;brandName&quot;: &quot;VBR-11 Device&quot;,
+    &quot;companyName&quot;: &quot;Highridge Medical, LLC&quot;,
+    &quot;modelNumber&quot;: &quot;06-111-00232&quot;,
+    &quot;catalogNumber&quot;: &quot;06-111-00232&quot;,
+    &quot;mriSafety&quot;: &quot;MR Conditional&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2025-12-03&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;MAX&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Vertebral body prosthesis&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;TM VBR-11 - 11X14 23MM&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/3daaecad-5d00-448d-bd24-36083b19fd73&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;908e81f1-6e90-421d-abc7-e5f45b6acd93&quot;,
+    &quot;brandName&quot;: &quot;AESCULAP&quot;,
+    &quot;companyName&quot;: &quot;Aesculap AG&quot;,
+    &quot;modelNumber&quot;: &quot;NP598R&quot;,
+    &quot;catalogNumber&quot;: &quot;NP598R&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;Not in Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2025-11-13&quot;,
+    &quot;publicVersionNumber&quot;: 4,
+    &quot;productCodes&quot;: [
+      &quot;LXH&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Orthopaedic prosthesis implantation positioning instrument, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;FEMORAL CUTTING BLOCK DISTAL (NAV)&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/908e81f1-6e90-421d-abc7-e5f45b6acd93&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;6e4a2d3d-3865-4a27-b970-a050779cb5bd&quot;,
+    &quot;brandName&quot;: &quot;Initia Total Hip System&quot;,
+    &quot;companyName&quot;: &quot;KYOCERA CORPORATION&quot;,
+    &quot;modelNumber&quot;: &quot;GMH06-900014&quot;,
+    &quot;catalogNumber&quot;: &quot;GMH06-900014&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: true,
+    &quot;publicVersionDate&quot;: &quot;2020-05-21&quot;,
+    &quot;publicVersionNumber&quot;: 4,
+    &quot;productCodes&quot;: [
+      &quot;LPH&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Metal-on-polyethylene total hip prosthesis&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;BONE SCREW 6.5X15MM&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/6e4a2d3d-3865-4a27-b970-a050779cb5bd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;407c7bbc-7747-4a9f-af19-3638282b0174&quot;,
+    &quot;brandName&quot;: &quot;Persona®&quot;,
+    &quot;companyName&quot;: &quot;Zimmer, Inc.&quot;,
+    &quot;modelNumber&quot;: &quot;42-5398-079-11&quot;,
+    &quot;catalogNumber&quot;: &quot;42-5398-079-11&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2023-05-03&quot;,
+    &quot;publicVersionNumber&quot;: 4,
+    &quot;productCodes&quot;: [
+      &quot;MBH&quot;,
+      &quot;JWH&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Orthopaedic prosthesis implantation positioning instrument, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: null,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/407c7bbc-7747-4a9f-af19-3638282b0174&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;4a50c1dc-f6c7-4cb1-878b-64b1762ef87a&quot;,
+    &quot;brandName&quot;: &quot;Monoplus&quot;,
+    &quot;companyName&quot;: &quot;B BRAUN SURGICAL SA&quot;,
+    &quot;modelNumber&quot;: &quot;C0024847&quot;,
+    &quot;catalogNumber&quot;: &quot;C0024847&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;Not in Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2026-03-27&quot;,
+    &quot;publicVersionNumber&quot;: 16,
+    &quot;productCodes&quot;: [
+      &quot;NEW&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Polyester suture, bioabsorbable, monofilament, non-antimicrobial&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;MONOPLUS VIOLET 5/0(1)70CM 2XHR13FF(M)&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/4a50c1dc-f6c7-4cb1-878b-64b1762ef87a&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;7d940c98-fc43-40a4-a3b6-55dcd7435d64&quot;,
+    &quot;brandName&quot;: &quot;ER802.000N&quot;,
+    &quot;companyName&quot;: &quot;Ermis MedTech GmbH&quot;,
+    &quot;modelNumber&quot;: &quot;ER802.000N&quot;,
+    &quot;catalogNumber&quot;: &quot;ER802.000N&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: false,
+    &quot;isOtc&quot;: true,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2023-04-04&quot;,
+    &quot;publicVersionNumber&quot;: 6,
+    &quot;productCodes&quot;: [
+      &quot;KCT&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Device sterilization/disinfection container, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;Single use paper filter, 100 Pcs/Package&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/7d940c98-fc43-40a4-a3b6-55dcd7435d64&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;2ea6b1a7-f8b3-4f22-8dc7-2216b4045d5a&quot;,
+    &quot;brandName&quot;: &quot;VAMP JR.&quot;,
+    &quot;companyName&quot;: &quot;Edwards Lifesciences LLC&quot;,
+    &quot;modelNumber&quot;: &quot;VMP426&quot;,
+    &quot;catalogNumber&quot;: &quot;VMP426&quot;,
+    &quot;mriSafety&quot;: &quot;MR Safe&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2018-07-06&quot;,
+    &quot;publicVersionNumber&quot;: 3,
+    &quot;productCodes&quot;: [
+      &quot;KRA&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Arterial blood sampling kit&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;BLOOD MANAGEMENT SYSTEM&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/2ea6b1a7-f8b3-4f22-8dc7-2216b4045d5a&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;0fb1b454-896f-4f77-be5b-c3ebd9dca210&quot;,
+    &quot;brandName&quot;: &quot;PEEK Patient Specific Cranial/Craniofacial Implant(PSCI)&quot;,
+    &quot;companyName&quot;: &quot;Kontour(Xi&#x27;An) Medical Technology Co.,Ltd.&quot;,
+    &quot;modelNumber&quot;: &quot;KT-T8L14H2&quot;,
+    &quot;catalogNumber&quot;: &quot;CF26080015&quot;,
+    &quot;mriSafety&quot;: &quot;MR Safe&quot;,
+    &quot;commercialStatus&quot;: &quot;Not in Commercial Distribution&quot;,
+    &quot;isRx&quot;: false,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: true,
+    &quot;publicVersionDate&quot;: &quot;2026-03-30&quot;,
+    &quot;publicVersionNumber&quot;: 3,
+    &quot;productCodes&quot;: [
+      &quot;GXN&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Cranioplasty plate, non-alterable&quot;
+    ],
+    &quot;deviceDescription&quot;: null,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/0fb1b454-896f-4f77-be5b-c3ebd9dca210&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;04ba4907-9580-4e1e-9c77-c8b96d75421e&quot;,
+    &quot;brandName&quot;: &quot;GENESIS II&quot;,
+    &quot;companyName&quot;: &quot;Smith &amp; Nephew, Inc.&quot;,
+    &quot;modelNumber&quot;: &quot;71430676&quot;,
+    &quot;catalogNumber&quot;: &quot;71430676&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2026-04-08&quot;,
+    &quot;publicVersionNumber&quot;: 7,
+    &quot;productCodes&quot;: [
+      &quot;HRY&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Knee femur prosthesis trial, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;GENESIS II STACKED DISTAL L-WEDGE TRIAL SIZE 7&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/04ba4907-9580-4e1e-9c77-c8b96d75421e&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;15389892-d615-4d3c-abed-9a7dd38b2d51&quot;,
+    &quot;brandName&quot;: &quot;INSTRUMENT&quot;,
+    &quot;companyName&quot;: &quot;Howmedica Osteonics Corp.&quot;,
+    &quot;modelNumber&quot;: &quot;1126-0002&quot;,
+    &quot;catalogNumber&quot;: &quot;1126-0002&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2023-11-02&quot;,
+    &quot;publicVersionNumber&quot;: 4,
+    &quot;productCodes&quot;: [
+      &quot;LXH&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Orthopaedic prosthesis implantation positioning instrument, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;RESTORATION HIP SYSTEM NECK RESECTION GUIDE&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/15389892-d615-4d3c-abed-9a7dd38b2d51&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;c8abeb5f-c265-4d0a-ae1c-58c7ca6789a5&quot;,
+    &quot;brandName&quot;: &quot;Brilliant&quot;,
+    &quot;companyName&quot;: &quot;Lepu Medical Technology (Beijing) Co.,Ltd.&quot;,
+    &quot;modelNumber&quot;: &quot;CS061121&quot;,
+    &quot;catalogNumber&quot;: null,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2026-04-23&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;DYB&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Vascular catheter introduction set, nonimplantable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;The puncture needle or an intravascular catheter incorporates a lumen, which provides a conduit for the insertion of the guide wire into the vascular system. The various types of guide wires, model dependent, are utilized as a guiding mechanism for the insertion of the introduction sheath into the vascular system. The guide wire contains a wire collimator, which assists in funneling the wire through the lumen of the puncture needle or the intrava&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/c8abeb5f-c265-4d0a-ae1c-58c7ca6789a5&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;50037d2b-cc4c-4df3-afd9-960d09a7bfcb&quot;,
+    &quot;brandName&quot;: &quot;5.0mm Locking screw, Self-drilling&quot;,
+    &quot;companyName&quot;: &quot;Double Medical Technology Inc.&quot;,
+    &quot;modelNumber&quot;: &quot;040100026&quot;,
+    &quot;catalogNumber&quot;: &quot;040100026&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2025-02-06&quot;,
+    &quot;publicVersionNumber&quot;: 6,
+    &quot;productCodes&quot;: [
+      &quot;HWC&quot;,
+      &quot;HRS&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Orthopaedic bone screw (non-sliding)&quot;
+    ],
+    &quot;deviceDescription&quot;: null,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/50037d2b-cc4c-4df3-afd9-960d09a7bfcb&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;3820cd32-adcb-4b2c-94f5-8309bae338db&quot;,
+    &quot;brandName&quot;: &quot;EMI Super Micro Scissors&quot;,
+    &quot;companyName&quot;: &quot;EMI FACTORY CO., LTD.&quot;,
+    &quot;modelNumber&quot;: &quot;EMI092S&quot;,
+    &quot;catalogNumber&quot;: null,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: false,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: true,
+    &quot;publicVersionDate&quot;: &quot;2025-07-15&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;HNF&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Vascular scissors&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;Operate the handle of this product to cut the suture during surgery. The blade tip opens and closes due to the repulsive action of the spring. It refers to an instrument used for cutting sutures during surgery. It consists of two blades with a rotating axis and is operated by closing the two blades on the material to be cut.&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/3820cd32-adcb-4b2c-94f5-8309bae338db&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;e13a497a-e747-4ae3-afe0-590a8c1eb3b5&quot;,
+    &quot;brandName&quot;: &quot;PLEUR-EVAC&quot;,
+    &quot;companyName&quot;: &quot;TELEFLEX INCORPORATED&quot;,
+    &quot;modelNumber&quot;: &quot;IPN011518&quot;,
+    &quot;catalogNumber&quot;: &quot;DSTC-32S&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2024-01-03&quot;,
+    &quot;publicVersionNumber&quot;: 3,
+    &quot;productCodes&quot;: [
+      &quot;GBX&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Pleural catheter&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;THORACIC CATHETER STRAIGHT 32 FRENCH SOFT&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/e13a497a-e747-4ae3-afe0-590a8c1eb3b5&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;e70a7971-24a3-460e-83b0-9c3498d6c075&quot;,
+    &quot;brandName&quot;: &quot;TEKNO®&quot;,
+    &quot;companyName&quot;: &quot;Tekno-Medical Optik-Chirurgie GmbH&quot;,
+    &quot;modelNumber&quot;: &quot;8025-16&quot;,
+    &quot;catalogNumber&quot;: &quot;8025-16&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2022-10-27&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;LRW&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;General-purpose surgical scissors, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;STANDARD SCISSORS STRAIGHT FIG. 3 16,5CM&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/e70a7971-24a3-460e-83b0-9c3498d6c075&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;aee205b4-9c8d-43b7-9fa8-c66772fd8d70&quot;,
+    &quot;brandName&quot;: &quot;Surtex&quot;,
+    &quot;companyName&quot;: &quot;SURTEX INSTRUMENTS LTD.&quot;,
+    &quot;modelNumber&quot;: &quot;FR-750-09&quot;,
+    &quot;catalogNumber&quot;: null,
+    &quot;mriSafety&quot;: &quot;MR Conditional&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: false,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2026-05-20&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;GEN&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Surgical soft-tissue manipulation forceps, tweezers-like, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;Castroviejo Suture Tying Forcep 1 x 2 Teeth with Tying Platform 11 cm - 4 1/4\&quot; Tip Size 0.9 mm Stainless Steel&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/aee205b4-9c8d-43b7-9fa8-c66772fd8d70&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;701060b1-2dcb-44b2-a07a-d30d539aad01&quot;,
+    &quot;brandName&quot;: &quot;Fielmann&quot;,
+    &quot;companyName&quot;: &quot;Fielmann Group AG&quot;,
+    &quot;modelNumber&quot;: &quot;BD 579 FLEX CL MARTIN_28340&quot;,
+    &quot;catalogNumber&quot;: null,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: false,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2025-09-25&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;HQZ&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Spectacle frame&quot;
+    ],
+    &quot;deviceDescription&quot;: null,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/701060b1-2dcb-44b2-a07a-d30d539aad01&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;4096859e-61cf-40ed-9dda-c88e52bb490a&quot;,
+    &quot;brandName&quot;: &quot;Unimed&quot;,
+    &quot;companyName&quot;: &quot;Unimed Medical Supplies, Inc.&quot;,
+    &quot;modelNumber&quot;: &quot;NEGE9001-S&quot;,
+    &quot;catalogNumber&quot;: null,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: false,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2021-11-01&quot;,
+    &quot;publicVersionNumber&quot;: 4,
+    &quot;productCodes&quot;: [
+      &quot;DSA&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Electrical-only medical device connection cable, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;GE CAM14 ECG Monitor Trunk Cable/1.4M+0.3M/376-375/Pacific&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/4096859e-61cf-40ed-9dda-c88e52bb490a&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;d30cde61-1a53-4ce6-998f-a33e67441ea1&quot;,
+    &quot;brandName&quot;: &quot;NEOFIX&quot;,
+    &quot;companyName&quot;: &quot;Neoortho Produtos Ortopédicos S/A.&quot;,
+    &quot;modelNumber&quot;: &quot;903.029&quot;,
+    &quot;catalogNumber&quot;: null,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: true,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2024-02-19&quot;,
+    &quot;publicVersionNumber&quot;: 4,
+    &quot;productCodes&quot;: [
+      &quot;HWC&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Orthopaedic bone screw, non-bioabsorbable, non-sterile&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;Star Head Standard Cortical Screw Ø 3.5 x 10 mm&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/d30cde61-1a53-4ce6-998f-a33e67441ea1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  },
+  {
+    &quot;recordKey&quot;: &quot;279f2b39-9d9d-491e-bcf8-316d13f75c9e&quot;,
+    &quot;brandName&quot;: &quot;U2 Total Knee System&quot;,
+    &quot;companyName&quot;: &quot;UNITED ORTHOPEDIC CORP.&quot;,
+    &quot;modelNumber&quot;: &quot;9403-2815&quot;,
+    &quot;catalogNumber&quot;: &quot;9403-2815&quot;,
+    &quot;mriSafety&quot;: &quot;Labeling does not contain MRI Safety Information&quot;,
+    &quot;commercialStatus&quot;: &quot;In Commercial Distribution&quot;,
+    &quot;isRx&quot;: true,
+    &quot;isOtc&quot;: false,
+    &quot;isSingleUse&quot;: false,
+    &quot;hasSerialNumber&quot;: false,
+    &quot;publicVersionDate&quot;: &quot;2022-11-11&quot;,
+    &quot;publicVersionNumber&quot;: 1,
+    &quot;productCodes&quot;: [
+      &quot;LXH&quot;
+    ],
+    &quot;gmdnTerms&quot;: [
+      &quot;Osteotomy guide, reusable&quot;
+    ],
+    &quot;deviceDescription&quot;: &quot;Tibial cutting jig, medial 1.5°, right&quot;,
+    &quot;gudidUrl&quot;: &quot;https://accessgudid.nlm.nih.gov/devices/279f2b39-9d9d-491e-bcf8-316d13f75c9e&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:19:39.323805+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-device-udi</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-udi/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;mriSafetyFilter&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;commercialStatusFilter&quot;: &quot;ALL&quot;, &quot;rxOnly&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;mriSafetyFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;commercialStatusFilter&quot;: &quot;ALL&quot;,
+  &quot;rxOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-device-udi&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;mriSafetyFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;commercialStatusFilter&quot;: &quot;ALL&quot;,
+  &quot;rxOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-device-udi&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-device-udi/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;mriSafetyFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;commercialStatusFilter&quot;: &quot;ALL&quot;,
+  &quot;rxOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-device-udi&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-udi/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;mriSafetyFilter&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;commercialStatusFilter&quot;: &quot;ALL&quot;,
+      &quot;rxOnly&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-device-udi&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-device-udi</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">mriSafetyFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter medical devices by FDA GUDID MRI safety designation: &#x27;ALL&#x27; (all designations), &#x27;MR_SAFE&#x27; (&#x27;MR Safe&#x27;), &#x27;MR_CONDITIONAL&#x27; (&#x27;MR Conditional&#x27;), or &#x27;MR_UNSAFE&#x27; (&#x27;MR Unsafe&#x27;).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword or phrase matched across brand_name, company_name, version_or_model_number, catalog_number, device_description, product_codes.code, and gmdn_terms.name (e.g., &#x27;stent&#x27;, &#x27;Medtronic&#x27;, &#x27;pacemaker&#x27;), or raw openFDA Lucene syntax when a field colon is present (e.g., &#x27;company_name:&quot;Zimmer&quot; AND product_codes.code:&quot;MBH&quot;&#x27;).</td></tr>
+<tr><td class="cell-mono">commercialStatusFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter medical devices by GUDID commercial distribution status: &#x27;ALL&#x27;, &#x27;IN_COMMERCIAL_DISTRIBUTION&#x27; (&#x27;In Commercial Distribution&#x27;), or &#x27;NOT_IN_COMMERCIAL_DISTRIBUTION&#x27; (&#x27;Not in Commercial Distribution&#x27;).</td></tr>
+<tr><td class="cell-mono">rxOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, returns only prescription-only medical devices (is_rx:true).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDA device UDI records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does OpenFDA Medical Device UDI &amp; GUDID API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect OpenFDA Medical Device UDI &amp; GUDID API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-udi straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with OpenFDA Medical Device UDI &amp; GUDID API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-udi" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 180 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-classification.html">OpenFDA Medical Device Classification API</a></h3>
+    <p>Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-classification.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-classification" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-510k.html">FDA 510(k) Medical Device Clearances &amp; Applicant API</a></h3>
+    <p>Extract live US FDA 510(k) premarket medical device clearances via the official openFDA Device 510(k) API. Filter by keyword, Lucene query, FDA advisory committee panel, or country code with decision dates, product codes, applicants, contacts, and CDRH PMN links.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-510k.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-510k" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="openfda-maude-device-events.html">OpenFDA MAUDE Medical Device Adverse Events &amp; Manufacturers</a></h3>
+    <p>MedTech regulatory QA &amp; legal intelligence Actor powered by the official FDA MAUDE API. Extracts medical device malfunction, injury &amp; death reports with manufacturer names, product codes, device class, medical specialty, and cleaned clinical narratives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-maude-device-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-maude-device-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 180 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordKey": "3daaecad-5d00-448d-bd24-36083b19fd73",
+    "brandName": "VBR-11 Device",
+    "companyName": "Highridge Medical, LLC",
+    "modelNumber": "06-111-00232",
+    "catalogNumber": "06-111-00232",
+    "mriSafety": "MR Conditional",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2025-12-03",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "MAX"
+    ],
+    "gmdnTerms": [
+      "Vertebral body prosthesis"
+    ],
+    "deviceDescription": "TM VBR-11 - 11X14 23MM",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/3daaecad-5d00-448d-bd24-36083b19fd73",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "908e81f1-6e90-421d-abc7-e5f45b6acd93",
+    "brandName": "AESCULAP",
+    "companyName": "Aesculap AG",
+    "modelNumber": "NP598R",
+    "catalogNumber": "NP598R",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "Not in Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2025-11-13",
+    "publicVersionNumber": 4,
+    "productCodes": [
+      "LXH"
+    ],
+    "gmdnTerms": [
+      "Orthopaedic prosthesis implantation positioning instrument, reusable"
+    ],
+    "deviceDescription": "FEMORAL CUTTING BLOCK DISTAL (NAV)",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/908e81f1-6e90-421d-abc7-e5f45b6acd93",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "6e4a2d3d-3865-4a27-b970-a050779cb5bd",
+    "brandName": "Initia Total Hip System",
+    "companyName": "KYOCERA CORPORATION",
+    "modelNumber": "GMH06-900014",
+    "catalogNumber": "GMH06-900014",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": true,
+    "publicVersionDate": "2020-05-21",
+    "publicVersionNumber": 4,
+    "productCodes": [
+      "LPH"
+    ],
+    "gmdnTerms": [
+      "Metal-on-polyethylene total hip prosthesis"
+    ],
+    "deviceDescription": "BONE SCREW 6.5X15MM",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/6e4a2d3d-3865-4a27-b970-a050779cb5bd",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "407c7bbc-7747-4a9f-af19-3638282b0174",
+    "brandName": "Persona®",
+    "companyName": "Zimmer, Inc.",
+    "modelNumber": "42-5398-079-11",
+    "catalogNumber": "42-5398-079-11",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2023-05-03",
+    "publicVersionNumber": 4,
+    "productCodes": [
+      "MBH",
+      "JWH"
+    ],
+    "gmdnTerms": [
+      "Orthopaedic prosthesis implantation positioning instrument, reusable"
+    ],
+    "deviceDescription": null,
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/407c7bbc-7747-4a9f-af19-3638282b0174",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "4a50c1dc-f6c7-4cb1-878b-64b1762ef87a",
+    "brandName": "Monoplus",
+    "companyName": "B BRAUN SURGICAL SA",
+    "modelNumber": "C0024847",
+    "catalogNumber": "C0024847",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "Not in Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2026-03-27",
+    "publicVersionNumber": 16,
+    "productCodes": [
+      "NEW"
+    ],
+    "gmdnTerms": [
+      "Polyester suture, bioabsorbable, monofilament, non-antimicrobial"
+    ],
+    "deviceDescription": "MONOPLUS VIOLET 5/0(1)70CM 2XHR13FF(M)",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/4a50c1dc-f6c7-4cb1-878b-64b1762ef87a",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "7d940c98-fc43-40a4-a3b6-55dcd7435d64",
+    "brandName": "ER802.000N",
+    "companyName": "Ermis MedTech GmbH",
+    "modelNumber": "ER802.000N",
+    "catalogNumber": "ER802.000N",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": false,
+    "isOtc": true,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2023-04-04",
+    "publicVersionNumber": 6,
+    "productCodes": [
+      "KCT"
+    ],
+    "gmdnTerms": [
+      "Device sterilization/disinfection container, reusable"
+    ],
+    "deviceDescription": "Single use paper filter, 100 Pcs/Package",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/7d940c98-fc43-40a4-a3b6-55dcd7435d64",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "2ea6b1a7-f8b3-4f22-8dc7-2216b4045d5a",
+    "brandName": "VAMP JR.",
+    "companyName": "Edwards Lifesciences LLC",
+    "modelNumber": "VMP426",
+    "catalogNumber": "VMP426",
+    "mriSafety": "MR Safe",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2018-07-06",
+    "publicVersionNumber": 3,
+    "productCodes": [
+      "KRA"
+    ],
+    "gmdnTerms": [
+      "Arterial blood sampling kit"
+    ],
+    "deviceDescription": "BLOOD MANAGEMENT SYSTEM",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/2ea6b1a7-f8b3-4f22-8dc7-2216b4045d5a",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "0fb1b454-896f-4f77-be5b-c3ebd9dca210",
+    "brandName": "PEEK Patient Specific Cranial/Craniofacial Implant(PSCI)",
+    "companyName": "Kontour(Xi'An) Medical Technology Co.,Ltd.",
+    "modelNumber": "KT-T8L14H2",
+    "catalogNumber": "CF26080015",
+    "mriSafety": "MR Safe",
+    "commercialStatus": "Not in Commercial Distribution",
+    "isRx": false,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": true,
+    "publicVersionDate": "2026-03-30",
+    "publicVersionNumber": 3,
+    "productCodes": [
+      "GXN"
+    ],
+    "gmdnTerms": [
+      "Cranioplasty plate, non-alterable"
+    ],
+    "deviceDescription": null,
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/0fb1b454-896f-4f77-be5b-c3ebd9dca210",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "04ba4907-9580-4e1e-9c77-c8b96d75421e",
+    "brandName": "GENESIS II",
+    "companyName": "Smith & Nephew, Inc.",
+    "modelNumber": "71430676",
+    "catalogNumber": "71430676",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2026-04-08",
+    "publicVersionNumber": 7,
+    "productCodes": [
+      "HRY"
+    ],
+    "gmdnTerms": [
+      "Knee femur prosthesis trial, reusable"
+    ],
+    "deviceDescription": "GENESIS II STACKED DISTAL L-WEDGE TRIAL SIZE 7",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/04ba4907-9580-4e1e-9c77-c8b96d75421e",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "15389892-d615-4d3c-abed-9a7dd38b2d51",
+    "brandName": "INSTRUMENT",
+    "companyName": "Howmedica Osteonics Corp.",
+    "modelNumber": "1126-0002",
+    "catalogNumber": "1126-0002",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2023-11-02",
+    "publicVersionNumber": 4,
+    "productCodes": [
+      "LXH"
+    ],
+    "gmdnTerms": [
+      "Orthopaedic prosthesis implantation positioning instrument, reusable"
+    ],
+    "deviceDescription": "RESTORATION HIP SYSTEM NECK RESECTION GUIDE",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/15389892-d615-4d3c-abed-9a7dd38b2d51",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "c8abeb5f-c265-4d0a-ae1c-58c7ca6789a5",
+    "brandName": "Brilliant",
+    "companyName": "Lepu Medical Technology (Beijing) Co.,Ltd.",
+    "modelNumber": "CS061121",
+    "catalogNumber": null,
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2026-04-23",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "DYB"
+    ],
+    "gmdnTerms": [
+      "Vascular catheter introduction set, nonimplantable"
+    ],
+    "deviceDescription": "The puncture needle or an intravascular catheter incorporates a lumen, which provides a conduit for the insertion of the guide wire into the vascular system. The various types of guide wires, model dependent, are utilized as a guiding mechanism for the insertion of the introduction sheath into the vascular system. The guide wire contains a wire collimator, which assists in funneling the wire through the lumen of the puncture needle or the intrava",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/c8abeb5f-c265-4d0a-ae1c-58c7ca6789a5",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "50037d2b-cc4c-4df3-afd9-960d09a7bfcb",
+    "brandName": "5.0mm Locking screw, Self-drilling",
+    "companyName": "Double Medical Technology Inc.",
+    "modelNumber": "040100026",
+    "catalogNumber": "040100026",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2025-02-06",
+    "publicVersionNumber": 6,
+    "productCodes": [
+      "HWC",
+      "HRS"
+    ],
+    "gmdnTerms": [
+      "Orthopaedic bone screw (non-sliding)"
+    ],
+    "deviceDescription": null,
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/50037d2b-cc4c-4df3-afd9-960d09a7bfcb",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "3820cd32-adcb-4b2c-94f5-8309bae338db",
+    "brandName": "EMI Super Micro Scissors",
+    "companyName": "EMI FACTORY CO., LTD.",
+    "modelNumber": "EMI092S",
+    "catalogNumber": null,
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": false,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": true,
+    "publicVersionDate": "2025-07-15",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "HNF"
+    ],
+    "gmdnTerms": [
+      "Vascular scissors"
+    ],
+    "deviceDescription": "Operate the handle of this product to cut the suture during surgery. The blade tip opens and closes due to the repulsive action of the spring. It refers to an instrument used for cutting sutures during surgery. It consists of two blades with a rotating axis and is operated by closing the two blades on the material to be cut.",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/3820cd32-adcb-4b2c-94f5-8309bae338db",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "e13a497a-e747-4ae3-afe0-590a8c1eb3b5",
+    "brandName": "PLEUR-EVAC",
+    "companyName": "TELEFLEX INCORPORATED",
+    "modelNumber": "IPN011518",
+    "catalogNumber": "DSTC-32S",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2024-01-03",
+    "publicVersionNumber": 3,
+    "productCodes": [
+      "GBX"
+    ],
+    "gmdnTerms": [
+      "Pleural catheter"
+    ],
+    "deviceDescription": "THORACIC CATHETER STRAIGHT 32 FRENCH SOFT",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/e13a497a-e747-4ae3-afe0-590a8c1eb3b5",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "e70a7971-24a3-460e-83b0-9c3498d6c075",
+    "brandName": "TEKNO®",
+    "companyName": "Tekno-Medical Optik-Chirurgie GmbH",
+    "modelNumber": "8025-16",
+    "catalogNumber": "8025-16",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2022-10-27",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "LRW"
+    ],
+    "gmdnTerms": [
+      "General-purpose surgical scissors, reusable"
+    ],
+    "deviceDescription": "STANDARD SCISSORS STRAIGHT FIG. 3 16,5CM",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/e70a7971-24a3-460e-83b0-9c3498d6c075",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "aee205b4-9c8d-43b7-9fa8-c66772fd8d70",
+    "brandName": "Surtex",
+    "companyName": "SURTEX INSTRUMENTS LTD.",
+    "modelNumber": "FR-750-09",
+    "catalogNumber": null,
+    "mriSafety": "MR Conditional",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": false,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2026-05-20",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "GEN"
+    ],
+    "gmdnTerms": [
+      "Surgical soft-tissue manipulation forceps, tweezers-like, reusable"
+    ],
+    "deviceDescription": "Castroviejo Suture Tying Forcep 1 x 2 Teeth with Tying Platform 11 cm - 4 1/4\" Tip Size 0.9 mm Stainless Steel",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/aee205b4-9c8d-43b7-9fa8-c66772fd8d70",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "701060b1-2dcb-44b2-a07a-d30d539aad01",
+    "brandName": "Fielmann",
+    "companyName": "Fielmann Group AG",
+    "modelNumber": "BD 579 FLEX CL MARTIN_28340",
+    "catalogNumber": null,
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": false,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2025-09-25",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "HQZ"
+    ],
+    "gmdnTerms": [
+      "Spectacle frame"
+    ],
+    "deviceDescription": null,
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/701060b1-2dcb-44b2-a07a-d30d539aad01",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "4096859e-61cf-40ed-9dda-c88e52bb490a",
+    "brandName": "Unimed",
+    "companyName": "Unimed Medical Supplies, Inc.",
+    "modelNumber": "NEGE9001-S",
+    "catalogNumber": null,
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": false,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2021-11-01",
+    "publicVersionNumber": 4,
+    "productCodes": [
+      "DSA"
+    ],
+    "gmdnTerms": [
+      "Electrical-only medical device connection cable, reusable"
+    ],
+    "deviceDescription": "GE CAM14 ECG Monitor Trunk Cable/1.4M+0.3M/376-375/Pacific",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/4096859e-61cf-40ed-9dda-c88e52bb490a",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "d30cde61-1a53-4ce6-998f-a33e67441ea1",
+    "brandName": "NEOFIX",
+    "companyName": "Neoortho Produtos Ortopédicos S/A.",
+    "modelNumber": "903.029",
+    "catalogNumber": null,
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": true,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2024-02-19",
+    "publicVersionNumber": 4,
+    "productCodes": [
+      "HWC"
+    ],
+    "gmdnTerms": [
+      "Orthopaedic bone screw, non-bioabsorbable, non-sterile"
+    ],
+    "deviceDescription": "Star Head Standard Cortical Screw Ø 3.5 x 10 mm",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/d30cde61-1a53-4ce6-998f-a33e67441ea1",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  },
+  {
+    "recordKey": "279f2b39-9d9d-491e-bcf8-316d13f75c9e",
+    "brandName": "U2 Total Knee System",
+    "companyName": "UNITED ORTHOPEDIC CORP.",
+    "modelNumber": "9403-2815",
+    "catalogNumber": "9403-2815",
+    "mriSafety": "Labeling does not contain MRI Safety Information",
+    "commercialStatus": "In Commercial Distribution",
+    "isRx": true,
+    "isOtc": false,
+    "isSingleUse": false,
+    "hasSerialNumber": false,
+    "publicVersionDate": "2022-11-11",
+    "publicVersionNumber": 1,
+    "productCodes": [
+      "LXH"
+    ],
+    "gmdnTerms": [
+      "Osteotomy guide, reusable"
+    ],
+    "deviceDescription": "Tibial cutting jig, medial 1.5°, right",
+    "gudidUrl": "https://accessgudid.nlm.nih.gov/devices/279f2b39-9d9d-491e-bcf8-316d13f75c9e",
+    "scrapedAt": "2026-12-17T19:19:39.323805+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-device-udi-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

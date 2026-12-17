@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form 10-K/A Restatements &amp; Amendments API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-10ka-restatements.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form 10-K/A Restatements &amp; Amendments API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-10ka-restatements.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form 10-K/A Restatements &amp; Amendments API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form 10-K/A Restatements & Amendments API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-10ka-restatements.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-10ka-restatements"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form 10-K/A Restatements & Amendments API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form 10-K/A Restatements & Amendments API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-10ka-restatements straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">180 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-10ka-restatements</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form 10-K/A Restatements &amp; Amendments API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-10ka-restatements" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-10ka-restatements</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR Form 10-K/A Search — Queries 10,000+ historical and recent Form 10-K/A annual report amendments across 30d, 90d, or 1y UTC lookback windows via official SEC EDGAR EFTS.</li><li>Primary Document Ranking &amp; Deduplication — Deduplicates multi-document EFTS hits by accessionNumber, ranking primary .htm Form 10-K/A filings ahead of exhibits (EX-97.1, EX-31.1, EX-23.1).</li><li>Registrant, Ticker, Co-Filer &amp; Period Metadata — Parses companyName, primaryTicker, tickers array, coFilingEntities, zero-padded 10-digit cik, periodOfReport, fileDate, and canonical filingUrl.</li><li>Explanatory Note &amp; Restatement Detection — Streams up to 1.5 MB of primary SEC Archives HTML (&lt;= 5 req/sec) to extract Explanatory Note summaryExcerpt snippets and mentionsRestatementOrWeakness flags.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-10ka-restatements</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>primaryTicker</th><th>companyName</th><th>mentionsRestatementOrWeakness</th><th>periodOfReport</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0002076192">0002076192</td><td class="cell-truncate" title="WSTN">WSTN</td><td class="cell-truncate" title="Westin Acquisition Corp">Westin Acquisition Corp</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001663038">0001663038</td><td class="cell-truncate" title="QGAI">QGAI</td><td class="cell-truncate" title="Quantum Genesis AI Corp.">Quantum Genesis AI Corp.</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-07-31">2026-07-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001505497">0001505497</td><td class="cell-truncate" title="BRTX">BRTX</td><td class="cell-truncate" title="BioRestorative Therapies, Inc.">BioRestorative Therapies, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001324759">0001324759</td><td class="cell-truncate" title="HGYN">HGYN</td><td class="cell-truncate" title="HONG YUAN HOLDING GROUP">HONG YUAN HOLDING GROUP</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0002032609">0002032609</td><td class="cell-truncate" title="SHFH">SHFH</td><td class="cell-truncate" title="Scientist Home Future Health Ltd">Scientist Home Future Health Ltd</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001910975">0001910975</td><td class="cell-truncate" title="RPDL">RPDL</td><td class="cell-truncate" title="Rapid Line Inc.">Rapid Line Inc.</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-01-31">2026-01-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0002143673">0002143673</td><td class="cell-truncate" title="UROY">UROY</td><td class="cell-truncate" title="Uranium Royalty Corp.">Uranium Royalty Corp.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2026-04-30">2026-04-30</td></tr>
+<tr><td class="cell-truncate" title="2026-12-08">2026-12-08</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001557798">0001557798</td><td class="cell-truncate" title="CIIT">CIIT</td><td class="cell-truncate" title="Tianci International, Inc.">Tianci International, Inc.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2026-07-31">2026-07-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-07">2026-12-07</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001871181">0001871181</td><td class="cell-truncate" title="FOFA">FOFA</td><td class="cell-truncate" title="FAMILY OFFICE OF AMERICA, INC.">FAMILY OFFICE OF AMERICA, INC.</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td></tr>
+<tr><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0002143673">0002143673</td><td class="cell-truncate" title="UROY">UROY</td><td class="cell-truncate" title="Uranium Royalty Corp.">Uranium Royalty Corp.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2026-04-30">2026-04-30</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001681769">0001681769</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="ORIGIN TEA INC.">ORIGIN TEA INC.</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2026-07-31">2026-07-31</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="10-K/A">10-K/A</td><td class="cell-truncate" title="0001057060">0001057060</td><td class="cell-truncate" title="HZO">HZO</td><td class="cell-truncate" title="MARINEMAX INC">MARINEMAX INC</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-09-30">2026-09-30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056935&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0002076192&quot;,
+    &quot;companyName&quot;: &quot;Westin Acquisition Corp&quot;,
+    &quot;primaryTicker&quot;: &quot;WSTN&quot;,
+    &quot;tickers&quot;: [
+      &quot;WSTN&quot;,
+      &quot;WSTNR&quot;,
+      &quot;WSTNU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;8011&quot;,
+    &quot;bizLocation&quot;: &quot;Singapore&quot;,
+    &quot;bizState&quot;: null,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;001-42926&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Westin Acquisition Corp. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to its Annual Report on Form 10-K for the fiscal year ended June 30, 2026 originally filed with the Securities and Exchange Commission (the “SEC”) on September 29, 2026 (the “Original Form 10-K”). This Amendment is being filed in response to a comment letter received from the staff of the SEC’s Division of Corporation...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2076192/000149315226056935/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001477932-26-007593&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001663038&quot;,
+    &quot;companyName&quot;: &quot;Quantum Genesis AI Corp.&quot;,
+    &quot;primaryTicker&quot;: &quot;QGAI&quot;,
+    &quot;tickers&quot;: [
+      &quot;QGAI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2860&quot;,
+    &quot;bizLocation&quot;: &quot;San Diego, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-07-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;000-56725&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Quantum Genesis AI Corp.(the “Company”) is filing this Amendment No. 1 on Form 10-K/A (the “Amended 10-K”) to amend the Company’s Annual Report on Form 10-K for the fiscal year ended July 31, 2026 (the “Original 10-K”), originally filed with the Securities and Exchange Commission (the “SEC”) on December 9, 2026, solely to amend the Report of Independent Registered Public Accounting Firm included in Item 8 and update the date...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1663038/000147793226007593/qtzm_10ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130193&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001505497&quot;,
+    &quot;companyName&quot;: &quot;BioRestorative Therapies, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;BRTX&quot;,
+    &quot;tickers&quot;: [
+      &quot;BRTX&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;8090&quot;,
+    &quot;bizLocation&quot;: &quot;Melville, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;001-37603&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 on Form 10-K/A (this “Amendment”) amends the Annual Report on Form 10-K of BioRestorative Therapies, Inc. (the “Company”) for the fiscal year ended December 31, 2025, originally filed with the Securities and Exchange Commission (the “SEC”) on March 26, 2026 (the “Original Report”). Background of the restatement. On August 28, 2026, the Company dismissed CBIZ CPAs P.C. and engaged Bush &amp; Associates CPA...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1505497/000121390026130193/ea0315520-10ka1_biorestor.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056617&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001324759&quot;,
+    &quot;companyName&quot;: &quot;HONG YUAN HOLDING GROUP&quot;,
+    &quot;primaryTicker&quot;: &quot;HGYN&quot;,
+    &quot;tickers&quot;: [
+      &quot;HGYN&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2821&quot;,
+    &quot;bizLocation&quot;: &quot;Chengdu High-tech Zone&quot;,
+    &quot;bizState&quot;: null,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;000-56252&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Hong Yuan Holding Group (the “Company” or “HGYN”) is filing this Amendment No. 2 on Form 10-K/A to its Annual Report on Form 10-K for the fiscal year ended December 31, 2025, originally filed with the Securities and Exchange Commission on May 8, 2026. ITEMS AMENDED IN THIS FILING This Amendment is being filed solely to include Risks Related to Doing Business Based in China and Hong Kong. In response to an SEC comment letter...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1324759/000149315226056617/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001477932-26-007506&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0002032609&quot;,
+    &quot;companyName&quot;: &quot;Scientist Home Future Health Ltd&quot;,
+    &quot;primaryTicker&quot;: &quot;SHFH&quot;,
+    &quot;tickers&quot;: [
+      &quot;SHFH&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2844&quot;,
+    &quot;bizLocation&quot;: &quot;Kwun Tong, K3&quot;,
+    &quot;bizState&quot;: &quot;K3&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;333-283430&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Scientist Home Future Health Limited (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to amend its Annual Report on Form 10-K for the fiscal year ended December 31, 2025, originally filed with the Securities and Exchange Commission (the “SEC”) on March 27, 2026 (the “Original Form 10-K”). The sole purpose of this Amendment is to amend and restate Part I, Item 1 (Business) in its entirety in...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2032609/000147793226007506/scientist_10ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009388&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001910975&quot;,
+    &quot;companyName&quot;: &quot;Rapid Line Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;RPDL&quot;,
+    &quot;tickers&quot;: [
+      &quot;RPDL&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;8200&quot;,
+    &quot;bizLocation&quot;: &quot;Carson City, NV&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-01-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;000-56569&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 on Form 10-K/A (this \&quot;Amendment\&quot;) amends the Annual Report on Form 10-K of Rapid Line Inc. (the \&quot;Company\&quot;) for the fiscal year ended January 31, 2026, originally filed with the U.S. Securities and Exchange Commission on May 13, 2026 (the \&quot;Original 10-K\&quot;). This Amendment is being filed to correct certain presentation errors in the Management&#x27;s Discussion and Analysis of Financial Condition and Results of...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1910975/000168316826009388/rapidline_i10ka1-013126.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056011&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0002143673&quot;,
+    &quot;companyName&quot;: &quot;Uranium Royalty Corp.&quot;,
+    &quot;primaryTicker&quot;: &quot;UROY&quot;,
+    &quot;tickers&quot;: [
+      &quot;UROY&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;1090&quot;,
+    &quot;bizLocation&quot;: &quot;Lakewood, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-04-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;001-43420&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 3 on Form 10-K/A (this “Amendment No. 3”) amends the Annual Report on Form 10-K of Uranium Royalty Corp. (the “Company”) for the fiscal year ended April 30, 2026, originally filed with the Securities and Exchange Commission (the “SEC”) on July 28, 2026 (the “Original Report”), as amended by Amendment No. 1 on Form 10-K/A filed with the SEC on August 28, 2026 (“Amendment No. 1”), and as amended by Amendment...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2143673/000149315226056011/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009363&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001557798&quot;,
+    &quot;companyName&quot;: &quot;Tianci International, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;CIIT&quot;,
+    &quot;tickers&quot;: [
+      &quot;CIIT&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3576&quot;,
+    &quot;bizLocation&quot;: &quot;Kowloon&quot;,
+    &quot;bizState&quot;: null,
+    &quot;periodOfReport&quot;: &quot;2026-07-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-08&quot;,
+    &quot;fileNumber&quot;: &quot;001-42591&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Tianci International, Inc. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to amend the Company’s Annual Report on Form 10-K for the fiscal year ended July 31, 2026, originally filed with the Securities and Exchange Commission on November 4, 2026 (the “Original 10-K”), to (a) amend the Report of Independent Registered Public Accounting Firm included in Item 8, Financial Statements and...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1557798/000168316826009363/tianci_i10ka1-073126.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-055555&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001871181&quot;,
+    &quot;companyName&quot;: &quot;FAMILY OFFICE OF AMERICA, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;FOFA&quot;,
+    &quot;tickers&quot;: [
+      &quot;FOFA&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3841&quot;,
+    &quot;bizLocation&quot;: &quot;Centennial, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-07&quot;,
+    &quot;fileNumber&quot;: &quot;333-260982&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 to Annual Report on Form 10-K/A (the “Amended Report”) is being filed solely to amend the cover page and disclosure in Items 9A-9C of the original Annual Report on Form 10-K filed by the registrant on April 16, 2026 (the “Original Report”). No other changes have been made to the Original Report, and the Original 10-K is incorporated by reference herein. Pursuant to Rule 12b-15 under the Securities...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1871181/000149315226055555/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-055321&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0002143673&quot;,
+    &quot;companyName&quot;: &quot;Uranium Royalty Corp.&quot;,
+    &quot;primaryTicker&quot;: &quot;UROY&quot;,
+    &quot;tickers&quot;: [
+      &quot;UROY&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;1090&quot;,
+    &quot;bizLocation&quot;: &quot;Lakewood, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-04-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-04&quot;,
+    &quot;fileNumber&quot;: &quot;001-43420&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 2 on Form 10-K/A (this “Amendment No. 2”) amends the Annual Report on Form 10-K of Uranium Royalty Corp. (the “Company”) for the fiscal year ended April 30, 2026, originally filed with the Securities and Exchange Commission (the “SEC”) on July 28, 2026 (the “Original Report”), as amended by Amendment No. 1 on Form 10-K/A filed with the SEC on August 28, 2026 (“Amendment No. 1”). This Amendment No. 2 is...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2143673/000149315226055321/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001520138-26-000536&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001681769&quot;,
+    &quot;companyName&quot;: &quot;ORIGIN TEA INC.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2840&quot;,
+    &quot;bizLocation&quot;: &quot;Baisha Li Autonomous County&quot;,
+    &quot;bizState&quot;: null,
+    &quot;periodOfReport&quot;: &quot;2026-07-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-30&quot;,
+    &quot;fileNumber&quot;: &quot;333-213698&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Origin Tea Inc. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to amend its Annual Report on Form 10-K for the fiscal year ended July 31, 2026, originally filed with the Securities and Exchange Commission on November 16, 2026 (the “Original Report”; accession number 0001520138-26-000478). The primary purpose of this Amendment is to amend Item 8 to include the predecessor independent...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1681769/000152013826000536/bnev-20260731_10ka1.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-482074&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001057060&quot;,
+    &quot;companyName&quot;: &quot;MARINEMAX INC&quot;,
+    &quot;primaryTicker&quot;: &quot;HZO&quot;,
+    &quot;tickers&quot;: [
+      &quot;HZO&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;5531&quot;,
+    &quot;bizLocation&quot;: &quot;Clearwater, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-30&quot;,
+    &quot;fileNumber&quot;: &quot;001-14173&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE: This Amendment No. 1 on Form 10-K/A (this “Amendment”) amends our Annual Report on Form 10-K for the fiscal year ended September 30, 2026, originally filed with the Securities and Exchange Commission (the “SEC”) on November 16, 2026 (the “Original Filing”). We are filing this Amendment pursuant to General Instruction G(3) of Form 10-K to include the information required by Part III of Form 10-K that we did not include in...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1057060/000119312526482074/d171791d10ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001829126-26-012928&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0002087450&quot;,
+    &quot;companyName&quot;: &quot;Legato Merger Corp. IV&quot;,
+    &quot;primaryTicker&quot;: &quot;LEGO&quot;,
+    &quot;tickers&quot;: [
+      &quot;LEGO&quot;,
+      &quot;LEGO-UN&quot;,
+      &quot;LEGO-WT&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6770&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-08-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-27&quot;,
+    &quot;fileNumber&quot;: &quot;001-43070&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 (this “Amendment”) on Form 10-K/A amends the Annual Report on Form 10-K for the year ended August 31, 2026 of Legato Merger Corp. IV (the “Company”), filed with the Securities and Exchange Commission on November 13, 2026 (the “Original Form 10-K”), to correct certain errors in the calculation and presentation of net income per ordinary share included in the financial statements included in Item 8 of such...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2087450/000182912626012928/legatomerger4_10ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001477932-26-007323&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001590715&quot;,
+    &quot;companyName&quot;: &quot;American Resources Corp&quot;,
+    &quot;primaryTicker&quot;: &quot;AREC&quot;,
+    &quot;tickers&quot;: [
+      &quot;AREC&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;1220&quot;,
+    &quot;bizLocation&quot;: &quot;Fishers, IN&quot;,
+    &quot;bizState&quot;: &quot;IN&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-27&quot;,
+    &quot;fileNumber&quot;: &quot;001-38816&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 to Form 10-K amends the Annual Report of American Resources Corporation (the “Company”) which was filed for the year ended December 31, 2025 (the “Original Filing”) with the Securities and Exchange Commission (the “SEC”) on May 20, 2026. This Annual Report on Form 10-K/A includes financial statements that amend and restate the Company’s consolidated financial statements as of and for the fiscal years...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1590715/000147793226007323/arec_10ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-054289&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001080657&quot;,
+    &quot;companyName&quot;: &quot;Presidio Property Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;SQFT&quot;,
+    &quot;tickers&quot;: [
+      &quot;SQFT&quot;,
+      &quot;SQFTP&quot;,
+      &quot;SQFTW&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;San Diego, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-25&quot;,
+    &quot;fileNumber&quot;: &quot;001-34049&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 (“Amendment No. 1”) to the Annual Report on Form 10-K of Presidio Property Trust, Inc. (the “Company”) for the fiscal year ended December 31, 2025, as filed with the U.S. Securities and Exchange Commission on March 27, 2026 (the “Original Form 10-K”), is being filed for the sole purpose of correcting the Consent of Independent Registered Public Accounting Firm (the “Consent”) filed as Exhibit 23.1 to the...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1080657/000149315226054289/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001809519-26-000224&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001809519&quot;,
+    &quot;companyName&quot;: &quot;GoodRx Holdings, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;GDRX&quot;,
+    &quot;tickers&quot;: [
+      &quot;GDRX&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Santa Monica, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-24&quot;,
+    &quot;fileNumber&quot;: &quot;001-39549&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Explanatory Note This Amendment No. 1 to our Annual Report on Form 10-K (this “Form 10-K/A”) amends and restates certain items noted below in the Annual Report on Form 10-K of GoodRx Holdings, Inc. (the \&quot;Company,\&quot; \&quot;we,\&quot; \&quot;us\&quot; or \&quot;our\&quot;) for the fiscal year ended December 31, 2025, as originally filed with the Securities and Exchange Commission (the “SEC”) on February 26, 2026 (the “Original Filing”) to: (i) amend and restate management&#x27;s...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1809519/000180951926000224/gdrx-20251231.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000023197-26-000125&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0000023197&quot;,
+    &quot;companyName&quot;: &quot;COMTECH TELECOMMUNICATIONS CORP /DE/&quot;,
+    &quot;primaryTicker&quot;: &quot;CMTL&quot;,
+    &quot;tickers&quot;: [
+      &quot;CMTL&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3663&quot;,
+    &quot;bizLocation&quot;: &quot;Chandler, AZ&quot;,
+    &quot;bizState&quot;: &quot;AZ&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-07-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-24&quot;,
+    &quot;fileNumber&quot;: &quot;000-07928&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Comtech Telecommunications Corp. (the “Company,” “Comtech,” “our,” “us” or “we”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment No. 1”) to our Annual Report on Form 10-K for the fiscal year ended July 31, 2026 (the “Form 10-K”), which was filed with the U.S. Securities and Exchange Commission (the “SEC”) on October 14, 2026, to provide the information required by Part III of Form 10-K. This information was...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/23197/000002319726000125/cmtl-20260731.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-053720&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001751707&quot;,
+    &quot;companyName&quot;: &quot;OZ VISION INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;OZVN&quot;,
+    &quot;tickers&quot;: [
+      &quot;OZVN&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;4700&quot;,
+    &quot;bizLocation&quot;: &quot;Las Vegas, NV&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-23&quot;,
+    &quot;fileNumber&quot;: &quot;333-227194&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE OZ Vision Inc. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to its Annual Report on Form 10-K for the fiscal year ended June 30, 2026, originally filed with the Securities and Exchange Commission on October 13, 2026 (the “Original Report”), to restate the Company’s financial statements as of June 30, 2026 and 2025 and for the years then ended. In connection with the acquisition of Jebour...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1751707/000149315226053720/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001829126-26-012677&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001842138&quot;,
+    &quot;companyName&quot;: &quot;ULIXE CORP.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7389&quot;,
+    &quot;bizLocation&quot;: &quot;Dover, DE&quot;,
+    &quot;bizState&quot;: &quot;DE&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-07-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-19&quot;,
+    &quot;fileNumber&quot;: &quot;333-252505&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE Ulixe Corp. (the “Company”) is filing this Amendment No. 2 to its Annual Report on Form 10-K for the fiscal year ended July 31, 2024, originally filed with the Securities and Exchange Commission (the “SEC”) on September 5, 2024 (the “Original Report”), and previously amended by Amendment No. 1 filed on October 9, 2024 (“Amendment No. 1”), to correct certain errors in the cover page described herein. First, the Company...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1842138/000182912626012677/ulixecorp_10ka2.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-053306&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;rootForm&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001838163&quot;,
+    &quot;companyName&quot;: &quot;Brand Engagement Network Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;BNAI&quot;,
+    &quot;tickers&quot;: [
+      &quot;BNAI&quot;,
+      &quot;BNAIW&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7373&quot;,
+    &quot;bizLocation&quot;: &quot;Wilmington, DE&quot;,
+    &quot;bizState&quot;: &quot;DE&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-19&quot;,
+    &quot;fileNumber&quot;: &quot;001-40130&quot;,
+    &quot;mentionsRestatementOrWeakness&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;EXPLANATORY NOTE This Amendment No. 1 to Form 10-K of Brand Engagement Network Inc., referred to in this report as the “Company,” “we,” “us” or “our,” is being filed solely: (i) to amend and restate Part II, Item 9A to include management’s report on internal control over financial reporting and to reflect deficiencies in disclosure controls and procedures relating to the same and other items that are the subject matter of this Amendment No....&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1838163/000149315226053306/form10-ka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:22:36.398114+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-10ka-restatements</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-10ka-restatements/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dateRange&quot;: &quot;90d&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;companyFilter&quot;: &quot;&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-10ka-restatements&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-10ka-restatements&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-10ka-restatements/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-10ka-restatements&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-10ka-restatements/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dateRange&quot;: &quot;90d&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;companyFilter&quot;: &quot;&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-10ka-restatements&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-10ka-restatements</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="90d">90d</td><td>Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text EFTS search query (&#x27;q&#x27; parameter), such as &#x27;restatement&#x27;, &#x27;material weakness&#x27;, &#x27;explanatory note&#x27;, &#x27;executive compensation&#x27;, or a company/ticker name. Leave empty for all recent Form 10-K/A filings.</td></tr>
+<tr><td class="cell-mono">companyFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, streams up to 1.5 MB of each filing&#x27;s primary SEC Archives HTML document (&lt;= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and mentionsRestatementOrWeakness.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of deduplicated SEC Form 10-K/A records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form 10-K/A Restatements &amp; Amendments API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form 10-K/A Restatements &amp; Amendments API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-10ka-restatements straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form 10-K/A Restatements &amp; Amendments API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-10ka-restatements" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 180 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-nt-late-filings.html">SEC Form NT Late Filings (NT 10-K &amp; NT 10-Q) API</a></h3>
+    <p>Extract live US SEC Form NT 10-K and NT 10-Q (Rule 12b-25) late filing notifications with registrant CIK, ticker, SIC, locations, filing dates, and Part III narrative delay explanations via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-nt-late-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-nt-late-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-10k-10q-filings.html">SEC EDGAR 10-K / 10-Q Public Earnings Filings</a></h3>
+    <p>Extract live US SEC EDGAR annual and quarterly periodic filings (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) directly from the official SEC EDGAR Full-Text Search (EFTS) API with CIK, ticker, SIC codes, business/incorporation states, period ending dates, and direct EDGAR filing URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-10k-10q-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-10k-10q-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-xbrl-financial-facts.html">SEC EDGAR XBRL Company Facts &amp; Financials API</a></h3>
+    <p>Extract normalized SEC EDGAR XBRL company financial facts (revenue, net income, operating income, EPS, assets, cash) from official 10-K and 10-Q filings via data.sec.gov.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-xbrl-financial-facts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-xbrl-financial-facts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 180 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001493152-26-056935",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0002076192",
+    "companyName": "Westin Acquisition Corp",
+    "primaryTicker": "WSTN",
+    "tickers": [
+      "WSTN",
+      "WSTNR",
+      "WSTNU"
+    ],
+    "coFilingEntities": [],
+    "sic": "8011",
+    "bizLocation": "Singapore",
+    "bizState": null,
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-16",
+    "fileNumber": "001-42926",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE Westin Acquisition Corp. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to its Annual Report on Form 10-K for the fiscal year ended June 30, 2026 originally filed with the Securities and Exchange Commission (the “SEC”) on September 29, 2026 (the “Original Form 10-K”). This Amendment is being filed in response to a comment letter received from the staff of the SEC’s Division of Corporation...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2076192/000149315226056935/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001477932-26-007593",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001663038",
+    "companyName": "Quantum Genesis AI Corp.",
+    "primaryTicker": "QGAI",
+    "tickers": [
+      "QGAI"
+    ],
+    "coFilingEntities": [],
+    "sic": "2860",
+    "bizLocation": "San Diego, CA",
+    "bizState": "CA",
+    "periodOfReport": "2026-07-31",
+    "fileDate": "2026-12-16",
+    "fileNumber": "000-56725",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE Quantum Genesis AI Corp.(the “Company”) is filing this Amendment No. 1 on Form 10-K/A (the “Amended 10-K”) to amend the Company’s Annual Report on Form 10-K for the fiscal year ended July 31, 2026 (the “Original 10-K”), originally filed with the Securities and Exchange Commission (the “SEC”) on December 9, 2026, solely to amend the Report of Independent Registered Public Accounting Firm included in Item 8 and update the date...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1663038/000147793226007593/qtzm_10ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-130193",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001505497",
+    "companyName": "BioRestorative Therapies, Inc.",
+    "primaryTicker": "BRTX",
+    "tickers": [
+      "BRTX"
+    ],
+    "coFilingEntities": [],
+    "sic": "8090",
+    "bizLocation": "Melville, NY",
+    "bizState": "NY",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-12-16",
+    "fileNumber": "001-37603",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 on Form 10-K/A (this “Amendment”) amends the Annual Report on Form 10-K of BioRestorative Therapies, Inc. (the “Company”) for the fiscal year ended December 31, 2025, originally filed with the Securities and Exchange Commission (the “SEC”) on March 26, 2026 (the “Original Report”). Background of the restatement. On August 28, 2026, the Company dismissed CBIZ CPAs P.C. and engaged Bush & Associates CPA...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1505497/000121390026130193/ea0315520-10ka1_biorestor.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-056617",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001324759",
+    "companyName": "HONG YUAN HOLDING GROUP",
+    "primaryTicker": "HGYN",
+    "tickers": [
+      "HGYN"
+    ],
+    "coFilingEntities": [],
+    "sic": "2821",
+    "bizLocation": "Chengdu High-tech Zone",
+    "bizState": null,
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-12-14",
+    "fileNumber": "000-56252",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE Hong Yuan Holding Group (the “Company” or “HGYN”) is filing this Amendment No. 2 on Form 10-K/A to its Annual Report on Form 10-K for the fiscal year ended December 31, 2025, originally filed with the Securities and Exchange Commission on May 8, 2026. ITEMS AMENDED IN THIS FILING This Amendment is being filed solely to include Risks Related to Doing Business Based in China and Hong Kong. In response to an SEC comment letter...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1324759/000149315226056617/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001477932-26-007506",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0002032609",
+    "companyName": "Scientist Home Future Health Ltd",
+    "primaryTicker": "SHFH",
+    "tickers": [
+      "SHFH"
+    ],
+    "coFilingEntities": [],
+    "sic": "2844",
+    "bizLocation": "Kwun Tong, K3",
+    "bizState": "K3",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-12-11",
+    "fileNumber": "333-283430",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE Scientist Home Future Health Limited (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to amend its Annual Report on Form 10-K for the fiscal year ended December 31, 2025, originally filed with the Securities and Exchange Commission (the “SEC”) on March 27, 2026 (the “Original Form 10-K”). The sole purpose of this Amendment is to amend and restate Part I, Item 1 (Business) in its entirety in...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2032609/000147793226007506/scientist_10ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-009388",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001910975",
+    "companyName": "Rapid Line Inc.",
+    "primaryTicker": "RPDL",
+    "tickers": [
+      "RPDL"
+    ],
+    "coFilingEntities": [],
+    "sic": "8200",
+    "bizLocation": "Carson City, NV",
+    "bizState": "NV",
+    "periodOfReport": "2026-01-31",
+    "fileDate": "2026-12-09",
+    "fileNumber": "000-56569",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 on Form 10-K/A (this \"Amendment\") amends the Annual Report on Form 10-K of Rapid Line Inc. (the \"Company\") for the fiscal year ended January 31, 2026, originally filed with the U.S. Securities and Exchange Commission on May 13, 2026 (the \"Original 10-K\"). This Amendment is being filed to correct certain presentation errors in the Management's Discussion and Analysis of Financial Condition and Results of...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1910975/000168316826009388/rapidline_i10ka1-013126.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-056011",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0002143673",
+    "companyName": "Uranium Royalty Corp.",
+    "primaryTicker": "UROY",
+    "tickers": [
+      "UROY"
+    ],
+    "coFilingEntities": [],
+    "sic": "1090",
+    "bizLocation": "Lakewood, CO",
+    "bizState": "CO",
+    "periodOfReport": "2026-04-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "001-43420",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 3 on Form 10-K/A (this “Amendment No. 3”) amends the Annual Report on Form 10-K of Uranium Royalty Corp. (the “Company”) for the fiscal year ended April 30, 2026, originally filed with the Securities and Exchange Commission (the “SEC”) on July 28, 2026 (the “Original Report”), as amended by Amendment No. 1 on Form 10-K/A filed with the SEC on August 28, 2026 (“Amendment No. 1”), and as amended by Amendment...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2143673/000149315226056011/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-009363",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001557798",
+    "companyName": "Tianci International, Inc.",
+    "primaryTicker": "CIIT",
+    "tickers": [
+      "CIIT"
+    ],
+    "coFilingEntities": [],
+    "sic": "3576",
+    "bizLocation": "Kowloon",
+    "bizState": null,
+    "periodOfReport": "2026-07-31",
+    "fileDate": "2026-12-08",
+    "fileNumber": "001-42591",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE Tianci International, Inc. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to amend the Company’s Annual Report on Form 10-K for the fiscal year ended July 31, 2026, originally filed with the Securities and Exchange Commission on November 4, 2026 (the “Original 10-K”), to (a) amend the Report of Independent Registered Public Accounting Firm included in Item 8, Financial Statements and...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1557798/000168316826009363/tianci_i10ka1-073126.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-055555",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001871181",
+    "companyName": "FAMILY OFFICE OF AMERICA, INC.",
+    "primaryTicker": "FOFA",
+    "tickers": [
+      "FOFA"
+    ],
+    "coFilingEntities": [],
+    "sic": "3841",
+    "bizLocation": "Centennial, CO",
+    "bizState": "CO",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-12-07",
+    "fileNumber": "333-260982",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 to Annual Report on Form 10-K/A (the “Amended Report”) is being filed solely to amend the cover page and disclosure in Items 9A-9C of the original Annual Report on Form 10-K filed by the registrant on April 16, 2026 (the “Original Report”). No other changes have been made to the Original Report, and the Original 10-K is incorporated by reference herein. Pursuant to Rule 12b-15 under the Securities...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1871181/000149315226055555/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-055321",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0002143673",
+    "companyName": "Uranium Royalty Corp.",
+    "primaryTicker": "UROY",
+    "tickers": [
+      "UROY"
+    ],
+    "coFilingEntities": [],
+    "sic": "1090",
+    "bizLocation": "Lakewood, CO",
+    "bizState": "CO",
+    "periodOfReport": "2026-04-30",
+    "fileDate": "2026-12-04",
+    "fileNumber": "001-43420",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 2 on Form 10-K/A (this “Amendment No. 2”) amends the Annual Report on Form 10-K of Uranium Royalty Corp. (the “Company”) for the fiscal year ended April 30, 2026, originally filed with the Securities and Exchange Commission (the “SEC”) on July 28, 2026 (the “Original Report”), as amended by Amendment No. 1 on Form 10-K/A filed with the SEC on August 28, 2026 (“Amendment No. 1”). This Amendment No. 2 is...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2143673/000149315226055321/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001520138-26-000536",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001681769",
+    "companyName": "ORIGIN TEA INC.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "2840",
+    "bizLocation": "Baisha Li Autonomous County",
+    "bizState": null,
+    "periodOfReport": "2026-07-31",
+    "fileDate": "2026-11-30",
+    "fileNumber": "333-213698",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE Origin Tea Inc. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to amend its Annual Report on Form 10-K for the fiscal year ended July 31, 2026, originally filed with the Securities and Exchange Commission on November 16, 2026 (the “Original Report”; accession number 0001520138-26-000478). The primary purpose of this Amendment is to amend Item 8 to include the predecessor independent...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1681769/000152013826000536/bnev-20260731_10ka1.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-482074",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001057060",
+    "companyName": "MARINEMAX INC",
+    "primaryTicker": "HZO",
+    "tickers": [
+      "HZO"
+    ],
+    "coFilingEntities": [],
+    "sic": "5531",
+    "bizLocation": "Clearwater, FL",
+    "bizState": "FL",
+    "periodOfReport": "2026-09-30",
+    "fileDate": "2026-11-30",
+    "fileNumber": "001-14173",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE: This Amendment No. 1 on Form 10-K/A (this “Amendment”) amends our Annual Report on Form 10-K for the fiscal year ended September 30, 2026, originally filed with the Securities and Exchange Commission (the “SEC”) on November 16, 2026 (the “Original Filing”). We are filing this Amendment pursuant to General Instruction G(3) of Form 10-K to include the information required by Part III of Form 10-K that we did not include in...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1057060/000119312526482074/d171791d10ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001829126-26-012928",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0002087450",
+    "companyName": "Legato Merger Corp. IV",
+    "primaryTicker": "LEGO",
+    "tickers": [
+      "LEGO",
+      "LEGO-UN",
+      "LEGO-WT"
+    ],
+    "coFilingEntities": [],
+    "sic": "6770",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "periodOfReport": "2026-08-31",
+    "fileDate": "2026-11-27",
+    "fileNumber": "001-43070",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 (this “Amendment”) on Form 10-K/A amends the Annual Report on Form 10-K for the year ended August 31, 2026 of Legato Merger Corp. IV (the “Company”), filed with the Securities and Exchange Commission on November 13, 2026 (the “Original Form 10-K”), to correct certain errors in the calculation and presentation of net income per ordinary share included in the financial statements included in Item 8 of such...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2087450/000182912626012928/legatomerger4_10ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001477932-26-007323",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001590715",
+    "companyName": "American Resources Corp",
+    "primaryTicker": "AREC",
+    "tickers": [
+      "AREC"
+    ],
+    "coFilingEntities": [],
+    "sic": "1220",
+    "bizLocation": "Fishers, IN",
+    "bizState": "IN",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-11-27",
+    "fileNumber": "001-38816",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 to Form 10-K amends the Annual Report of American Resources Corporation (the “Company”) which was filed for the year ended December 31, 2025 (the “Original Filing”) with the Securities and Exchange Commission (the “SEC”) on May 20, 2026. This Annual Report on Form 10-K/A includes financial statements that amend and restate the Company’s consolidated financial statements as of and for the fiscal years...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1590715/000147793226007323/arec_10ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-054289",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001080657",
+    "companyName": "Presidio Property Trust, Inc.",
+    "primaryTicker": "SQFT",
+    "tickers": [
+      "SQFT",
+      "SQFTP",
+      "SQFTW"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "San Diego, CA",
+    "bizState": "CA",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-11-25",
+    "fileNumber": "001-34049",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 (“Amendment No. 1”) to the Annual Report on Form 10-K of Presidio Property Trust, Inc. (the “Company”) for the fiscal year ended December 31, 2025, as filed with the U.S. Securities and Exchange Commission on March 27, 2026 (the “Original Form 10-K”), is being filed for the sole purpose of correcting the Consent of Independent Registered Public Accounting Firm (the “Consent”) filed as Exhibit 23.1 to the...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1080657/000149315226054289/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001809519-26-000224",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001809519",
+    "companyName": "GoodRx Holdings, Inc.",
+    "primaryTicker": "GDRX",
+    "tickers": [
+      "GDRX"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Santa Monica, CA",
+    "bizState": "CA",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-11-24",
+    "fileNumber": "001-39549",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "Explanatory Note This Amendment No. 1 to our Annual Report on Form 10-K (this “Form 10-K/A”) amends and restates certain items noted below in the Annual Report on Form 10-K of GoodRx Holdings, Inc. (the \"Company,\" \"we,\" \"us\" or \"our\") for the fiscal year ended December 31, 2025, as originally filed with the Securities and Exchange Commission (the “SEC”) on February 26, 2026 (the “Original Filing”) to: (i) amend and restate management's...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000224/gdrx-20251231.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0000023197-26-000125",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0000023197",
+    "companyName": "COMTECH TELECOMMUNICATIONS CORP /DE/",
+    "primaryTicker": "CMTL",
+    "tickers": [
+      "CMTL"
+    ],
+    "coFilingEntities": [],
+    "sic": "3663",
+    "bizLocation": "Chandler, AZ",
+    "bizState": "AZ",
+    "periodOfReport": "2026-07-31",
+    "fileDate": "2026-11-24",
+    "fileNumber": "000-07928",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE Comtech Telecommunications Corp. (the “Company,” “Comtech,” “our,” “us” or “we”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment No. 1”) to our Annual Report on Form 10-K for the fiscal year ended July 31, 2026 (the “Form 10-K”), which was filed with the U.S. Securities and Exchange Commission (the “SEC”) on October 14, 2026, to provide the information required by Part III of Form 10-K. This information was...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/23197/000002319726000125/cmtl-20260731.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-053720",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001751707",
+    "companyName": "OZ VISION INC.",
+    "primaryTicker": "OZVN",
+    "tickers": [
+      "OZVN"
+    ],
+    "coFilingEntities": [],
+    "sic": "4700",
+    "bizLocation": "Las Vegas, NV",
+    "bizState": "NV",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-11-23",
+    "fileNumber": "333-227194",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE OZ Vision Inc. (the “Company”) is filing this Amendment No. 1 on Form 10-K/A (this “Amendment”) to its Annual Report on Form 10-K for the fiscal year ended June 30, 2026, originally filed with the Securities and Exchange Commission on October 13, 2026 (the “Original Report”), to restate the Company’s financial statements as of June 30, 2026 and 2025 and for the years then ended. In connection with the acquisition of Jebour...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1751707/000149315226053720/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001829126-26-012677",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001842138",
+    "companyName": "ULIXE CORP.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "7389",
+    "bizLocation": "Dover, DE",
+    "bizState": "DE",
+    "periodOfReport": "2024-07-31",
+    "fileDate": "2026-11-19",
+    "fileNumber": "333-252505",
+    "mentionsRestatementOrWeakness": false,
+    "summaryExcerpt": "EXPLANATORY NOTE Ulixe Corp. (the “Company”) is filing this Amendment No. 2 to its Annual Report on Form 10-K for the fiscal year ended July 31, 2024, originally filed with the Securities and Exchange Commission (the “SEC”) on September 5, 2024 (the “Original Report”), and previously amended by Amendment No. 1 filed on October 9, 2024 (“Amendment No. 1”), to correct certain errors in the cover page described herein. First, the Company...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1842138/000182912626012677/ulixecorp_10ka2.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-053306",
+    "formType": "10-K/A",
+    "rootForm": "10-K",
+    "cik": "0001838163",
+    "companyName": "Brand Engagement Network Inc.",
+    "primaryTicker": "BNAI",
+    "tickers": [
+      "BNAI",
+      "BNAIW"
+    ],
+    "coFilingEntities": [],
+    "sic": "7373",
+    "bizLocation": "Wilmington, DE",
+    "bizState": "DE",
+    "periodOfReport": "2025-12-31",
+    "fileDate": "2026-11-19",
+    "fileNumber": "001-40130",
+    "mentionsRestatementOrWeakness": true,
+    "summaryExcerpt": "EXPLANATORY NOTE This Amendment No. 1 to Form 10-K of Brand Engagement Network Inc., referred to in this report as the “Company,” “we,” “us” or “our,” is being filed solely: (i) to amend and restate Part II, Item 9A to include management’s report on internal control over financial reporting and to reflect deficiencies in disclosure controls and procedures relating to the same and other items that are the subject matter of this Amendment No....",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226053306/form10-ka.htm",
+    "scrapedAt": "2026-12-17T19:22:36.398114+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-10ka-restatements-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 174 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 180 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -9143,6 +9143,303 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'defillama_chains_tvl',
+    slug: 'defillama-chains-tvl',
+    title: 'DefiLlama Blockchain TVL & Chain Rankings API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens, CoinGecko/CoinMarketCap IDs, and DefiLlama chain dashboard URLs across 400+ L1 and L2 blockchains from the official DefiLlama Chains v2 REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched blockchains descending by TVL (TVL_DESC), ascending by TVL (TVL_ASC), or alphabetically by chain name (NAME_ASC).',
+          enum: ['TVL_DESC', 'TVL_ASC', 'NAME_ASC'],
+          default: 'TVL_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matching chain name, tokenSymbol, or geckoId (e.g., 'Ethereum', 'Solana', 'ARB', 'Base').",
+          default: '',
+        },
+        minTvlUsd: {
+          type: 'number',
+          description:
+            'Minimum Total Value Locked in USD (0 or greater). Set to 0 to include all chains including zero-TVL networks.',
+          minimum: 0,
+          maximum: 10000000000000,
+          default: 0,
+        },
+        evmOnly: {
+          type: 'boolean',
+          description: 'When enabled, returns only EVM-compatible chains that have a numeric EVM chainId.',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized DefiLlama chain TVL records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_device_pma',
+    slug: 'openfda-device-pma',
+    title: 'OpenFDA Medical Device PMA Approvals API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US FDA Class III Premarket Approval (PMA) medical device decisions and supplements via the official openFDA Device PMA REST API. Filter by keyword, Lucene query, decision code, expedited review flag, or date range ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        decisionCodeFilter: {
+          type: 'string',
+          description:
+            "Filter PMA approvals and supplements by FDA decision code ('ALL', 'APPR' for Approved, 'DENY' for Denied, or 'WDRN' for Withdrawn).",
+          enum: ['ALL', 'APPR', 'DENY', 'WDRN'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional keyword or phrase matched across trade_name, generic_name, applicant, pma_number, product_code, docket_number, and ao_statement (e.g., \'paclitaxel\', \'Medtronic\', \'P180040\'), or explicit openFDA Lucene syntax when a field colon is present (e.g., \'advisory_committee:"CV" AND decision_code:"APPR"\').',
+          default: '',
+        },
+        expeditedOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, filters only PMA submissions granted FDA expedited review status (expedited_review_flag:"Y"). Note: set dateRange to \'all\' when querying historical expedited approvals prior to the last 3 years.',
+          default: false,
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            "Filter PMA records by decision_date window relative to today ('1y', '3y', '5y', or 'all' for full historical records).",
+          enum: ['1y', '3y', '5y', 'all'],
+          default: '3y',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized FDA Device PMA records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_sd_conflict_minerals',
+    slug: 'sec-sd-conflict-minerals',
+    title: 'SEC Form SD Conflict Minerals & Specialized Disclosures API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form SD & SD/A conflict minerals (Rule 13p-1) and specialized disclosure filings with CIK, tickers, co-filing entities, SIC, locations, filing URLs, conflict minerals flags, and streamed HTML cover summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Form SD filing scope: 'ALL_SD' (initial Form SD and Form SD/A amendments), 'INITIAL_SD' (initial Form SD filings only), or 'AMENDED_SDA' (Form SD/A amended filings only).",
+          enum: ['ALL_SD', 'INITIAL_SD', 'AMENDED_SDA'],
+          default: 'ALL_SD',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text search query passed via EFTS q parameter (e.g., 'conflict minerals', 'tin', 'gold', 'smelters', 'Rule 13p-1'). Leave empty to retrieve all recent Form SD filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, SEC EFTS display_names (including stock tickers), and co-filing entities.',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and mentionsConflictMinerals (Rule 13p-1 / 3TG / tantalum / tungsten / tin / gold cover detection).',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form SD records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_10ka_restatements',
+    slug: 'sec-10ka-restatements',
+    title: 'SEC Form 10-K/A Restatements & Amendments API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.',
+          enum: ['30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query ('q' parameter), such as 'restatement', 'material weakness', 'explanatory note', 'executive compensation', or a company/ticker name. Leave empty for all recent Form 10-K/A filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and mentionsRestatementOrWeakness.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form 10-K/A records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_device_udi',
+    slug: 'openfda-device-udi',
+    title: 'OpenFDA Medical Device UDI & GUDID API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract US FDA medical device UDI records from the official openFDA GUDID REST API across 5M+ devices, including brand, manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC/single-use flags, product codes, and GMDN terms ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        mriSafetyFilter: {
+          type: 'string',
+          description:
+            "Filter medical devices by FDA GUDID MRI safety designation: 'ALL' (all designations), 'MR_SAFE' ('MR Safe'), 'MR_CONDITIONAL' ('MR Conditional'), or 'MR_UNSAFE' ('MR Unsafe').",
+          enum: ['ALL', 'MR_SAFE', 'MR_CONDITIONAL', 'MR_UNSAFE'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional keyword or phrase matched across brand_name, company_name, version_or_model_number, catalog_number, device_description, product_codes.code, and gmdn_terms.name (e.g., \'stent\', \'Medtronic\', \'pacemaker\'), or raw openFDA Lucene syntax when a field colon is present (e.g., \'company_name:"Zimmer" AND product_codes.code:"MBH"\').',
+          default: '',
+        },
+        commercialStatusFilter: {
+          type: 'string',
+          description:
+            "Filter medical devices by GUDID commercial distribution status: 'ALL', 'IN_COMMERCIAL_DISTRIBUTION' ('In Commercial Distribution'), or 'NOT_IN_COMMERCIAL_DISTRIBUTION' ('Not in Commercial Distribution').",
+          enum: ['ALL', 'IN_COMMERCIAL_DISTRIBUTION', 'NOT_IN_COMMERCIAL_DISTRIBUTION'],
+          default: 'ALL',
+        },
+        rxOnly: {
+          type: 'boolean',
+          description: 'When enabled, returns only prescription-only medical devices (is_rx:true).',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized FDA device UDI records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_interest_expense',
+    slug: 'treasury-interest-expense',
+    title: 'US Treasury Interest Expense on Public Debt API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US Treasury monthly and fiscal year-to-date (FYTD) interest expense on public debt (Notes, Bonds, Bills, TIPS, FRNs, Savings Bonds, SLGS, and Govt Account Series) from the official Fiscal Data REST API v2 with USD billions normalization and filtering ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        expenseGroupFilter: {
+          type: 'string',
+          description:
+            "Filter US Treasury interest expense rows by debt classification: 'ALL' (all public issues and government account series), 'MARKETABLE' (Treasury Bills, Notes, Bonds, TIPS, FRNs), or 'NONMARKETABLE' (Savings Bonds, SLGS, Domestic/Foreign Series, Govt Account Series).",
+          enum: ['ALL', 'MARKETABLE', 'NONMARKETABLE'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against expenseCategoryDesc, expenseGroupDesc, expenseTypeDesc, fiscalPeriod, and recordDate (e.g., 'Treasury Notes', 'TIPS', 'Savings Bonds', 'Govt Account', 'FY2027 Q1'). Leave blank for all rows.",
+          default: '',
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive minimum record_date in YYYY-MM-DD format (e.g., '2024-01-01'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive maximum record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Server-side Fiscal Data sort order: 'DATE_DESC' (newest record_date first), 'DATE_ASC' (oldest record_date first), or 'EXPENSE_DESC' (highest month_expense_amt first).",
+          enum: ['DATE_DESC', 'DATE_ASC', 'EXPENSE_DESC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized US Treasury interest expense records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -9187,7 +9484,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 174 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 180 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -9266,7 +9563,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 176 MCP tool definitions (2 helper meta-tools + 174 Apify Actor tools).
+ * Returns all 182 MCP tool definitions (2 helper meta-tools + 180 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

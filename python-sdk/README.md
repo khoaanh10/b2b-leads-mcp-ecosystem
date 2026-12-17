@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **174 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **180 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **174 typed convenience methods:** Full autocomplete for every Actor.
+- **180 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 174 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 180 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 174 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 180 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 174 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 180 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 174 Actors in One Line)
+#### FastMCP Server (All 180 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 174 Actors with Pay-Per-Event pricing
+# List all 180 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 174 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 180 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -323,6 +323,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 172 | [`treasury-mspd-debt-summary`](https://apify.com/murmuring_booth/treasury-mspd-debt-summary) | `$0.0020` | `fetch_treasury_mspd_debt_summary` | Official US Treasury Fiscal Data REST API v1 for Monthly Statement of the Public Debt (MSPD Table 1) summary records across Marketable & Nonmarketable securities, debt held by the public, intragovernmental holdings & total debt outstanding |
 | 173 | [`sec-sc14d9-takeover-defense`](https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense) | `$0.0030` | `scrape_sec_sc14d9_takeover_defense` | Live US SEC EDGAR Schedule 14D-9 & 14D-9/A takeover defense and board recommendation filings via EFTS search and Archives HTML cover parsing with target tickers, co-filers & conservative board stance classification |
 | 174 | [`treasury-debt-to-penny`](https://apify.com/murmuring_booth/treasury-debt-to-penny) | `$0.0020` | `fetch_treasury_debt_to_penny` | Official US Treasury Fiscal Data REST API v2 for daily US national debt outstanding to the penny with debt held by the public, intragovernmental holdings, trillions normalization, public share % & fiscal period tags |
+| 175 | [`defillama-chains-tvl`](https://apify.com/murmuring_booth/defillama-chains-tvl) | `$0.0020` | `fetch_defillama_chains_tvl` | Official DefiLlama Chains v2 REST API for live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens & CoinGecko/CoinMarketCap IDs across 400+ L1 and L2 blockchains |
+| 176 | [`openfda-device-pma`](https://apify.com/murmuring_booth/openfda-device-pma) | `$0.0020` | `search_openfda_device_pma` | Official US FDA openFDA Device Premarket Approval (PMA) REST API for Class III medical device approvals, supplements, decision codes, expedited review flags & advisory committees |
+| 177 | [`sec-sd-conflict-minerals`](https://apify.com/murmuring_booth/sec-sd-conflict-minerals) | `$0.0030` | `scrape_sec_sd_conflict_minerals` | Live US SEC EDGAR Form SD & SD/A conflict minerals (Rule 13p-1) and specialized disclosure filings via EFTS search and Archives HTML parsing with CIK, tickers, co-filers, SICs & cover excerpts |
+| 178 | [`sec-10ka-restatements`](https://apify.com/murmuring_booth/sec-10ka-restatements) | `$0.0030` | `scrape_sec_10ka_restatements` | Live US SEC EDGAR Form 10-K/A annual report amendments and financial restatements via EFTS search and Archives HTML parsing with CIK, tickers, period of report, explanatory notes & restatement/material weakness flags |
+| 179 | [`openfda-device-udi`](https://apify.com/murmuring_booth/openfda-device-udi) | `$0.0020` | `search_openfda_device_udi` | Official US FDA openFDA Device UDI (GUDID) REST API across 5M+ medical devices with brand/manufacturer, model/catalog numbers, MRI safety, commercial distribution status, Rx/OTC flags, product codes & GMDN terms |
+| 180 | [`treasury-interest-expense`](https://apify.com/murmuring_booth/treasury-interest-expense) | `$0.0020` | `fetch_treasury_interest_expense` | Official US Treasury Fiscal Data REST API v2 for monthly and fiscal year-to-date (FYTD) interest expense on public debt (Notes, Bonds, Bills, TIPS, FRNs, Savings Bonds, SLGS & Govt Account Series) with USD billions normalization |
 
 ---
 

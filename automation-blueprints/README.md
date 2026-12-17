@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 174 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 180 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 86 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 79 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 89 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 82 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (86 Ready-to-Import Blueprints)
+## 1. n8n Workflows (89 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -109,10 +109,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 84 | [`84-sec-pre14a-sc14d9-activism-takeovers.json`](./n8n/84-sec-pre14a-sc14d9-activism-takeovers.json) | `sec-pre14a-proxy-contests`, `sec-sc14d9-takeover-defense` | Daily parallel SEC Form PRE 14A/PREC14A/PREN14A/PREM14A preliminary proxy contests + SEC Schedule 14D-9 takeover defense board stances synced to Sheets & Slack |
 | 85 | [`85-sec-form3-openfda-device-alerts.json`](./n8n/85-sec-form3-openfda-device-alerts.json) | `sec-form3-initial-insiders`, `openfda-device-classification` | Daily parallel SEC Form 3 initial insider ownership (officers, directors, 10% owners) + OpenFDA CDRH medical device classifications synced to Sheets & Slack |
 | 86 | [`86-treasury-mspd-debt-to-penny-macro.json`](./n8n/86-treasury-mspd-debt-to-penny-macro.json) | `treasury-mspd-debt-summary`, `treasury-debt-to-penny` | Daily parallel US Treasury MSPD Table 1 debt breakdown + Debt to the Penny daily public debt & share metrics synced to Sheets & Slack |
+| 87 | [`87-sec-10ka-sd-audit-esg-alerts.json`](./n8n/87-sec-10ka-sd-audit-esg-alerts.json) | `sec-10ka-restatements`, `sec-sd-conflict-minerals` | Daily parallel SEC Form 10-K/A financial restatements & material weakness amendments + SEC Form SD Rule 13p-1 conflict minerals (3TG) disclosures synced to Sheets & Slack |
+| 88 | [`88-openfda-pma-udi-medtech-radar.json`](./n8n/88-openfda-pma-udi-medtech-radar.json) | `openfda-device-pma`, `openfda-device-udi` | Daily parallel US FDA Class III Device Premarket Approvals (PMA) + openFDA GUDID Unique Device Identification (UDI) MRI safety & distribution records synced to Sheets & Slack |
+| 89 | [`89-defillama-chains-treasury-yield-macro.json`](./n8n/89-defillama-chains-treasury-yield-macro.json) | `defillama-chains-tvl`, `treasury-interest-expense` | Daily parallel DefiLlama L1/L2 blockchain TVL rankings + US Treasury monthly & FYTD public debt interest expense macro feeds synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (79 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (82 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -195,6 +198,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 77 | [`77-sec-14d9-hostile-bid-crm.json`](./make/77-sec-14d9-hostile-bid-crm.json) | `sec-sc14d9-takeover-defense` | HTTP -> Iterator -> Router (SEC 14D-9 Takeover Defense CRM Sheet + RECOMMEND_REJECT/RECOMMEND_ACCEPT/SC 14D9 Slack Alert) |
 | 78 | [`78-sec-form3-new-csuite-alerts.json`](./make/78-sec-form3-new-csuite-alerts.json) | `sec-form3-initial-insiders` | HTTP -> Iterator -> Router (SEC Form 3 Initial Insiders CRM Sheet + New Officer/10% Owner/Director Slack Alert) |
 | 79 | [`79-openfda-class3-medtech-radar.json`](./make/79-openfda-class3-medtech-radar.json) | `openfda-device-classification` | HTTP -> Iterator -> Router (OpenFDA Device Classification CRM Sheet + Class III/Implantable/Life-Support Slack Alert) |
+| 80 | [`80-sec-10ka-restatement-short-radar.json`](./make/80-sec-10ka-restatement-short-radar.json) | `sec-10ka-restatements` | HTTP -> Iterator -> Router (SEC 10-K/A Restatements CRM Sheet + Restatement/Material Weakness or Ticker Slack Alert) |
+| 81 | [`81-openfda-pma-udi-hospital-crm.json`](./make/81-openfda-pma-udi-hospital-crm.json) | `openfda-device-pma`, `openfda-device-udi` | PMA HTTP -> UDI HTTP -> Iterator -> Router (Hospital MedTech CRM Sheet + Approved/Expedited/CV PMA + UDI Safety Slack Alert) |
+| 82 | [`82-treasury-interest-burden-macro.json`](./make/82-treasury-interest-burden-macro.json) | `treasury-interest-expense` | HTTP -> Iterator -> Router (Treasury Interest Expense CRM Sheet + Monthly >=$5B / FYTD >=$10B / Treasury Notes Slack Alert) |
 
 ---
 
@@ -216,9 +222,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (149 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (155 APIs)
 
-All 149 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 155 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -373,8 +379,14 @@ All 149 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 147 | `treasury-mspd-debt-summary` | `$2.00` | `{"securityTypeFilter": "ALL", "searchQuery": "", "startDate": "", "endDate": "", "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mspd-debt-summary.html) · [Store](https://apify.com/murmuring_booth/treasury-mspd-debt-summary) |
 | 148 | `sec-sc14d9-takeover-defense` | `$3.00` | `{"formFilter": "ALL_14D9", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-sc14d9-takeover-defense.html) · [Store](https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense) |
 | 149 | `treasury-debt-to-penny` | `$2.00` | `{"sortBy": "DATE_DESC", "startDate": "", "endDate": "", "minTotalTrillions": 0, "maxRecords": 20}` | [Docs](../docs/tools/treasury-debt-to-penny.html) · [Store](https://apify.com/murmuring_booth/treasury-debt-to-penny) |
+| 150 | `defillama-chains-tvl` | `$2.00` | `{"sortBy": "TVL_DESC", "searchQuery": "", "minTvlUsd": 0, "evmOnly": false, "maxRecords": 20}` | [Docs](../docs/tools/defillama-chains-tvl.html) · [Store](https://apify.com/murmuring_booth/defillama-chains-tvl) |
+| 151 | `openfda-device-pma` | `$2.00` | `{"decisionCodeFilter": "ALL", "searchQuery": "", "expeditedOnly": false, "dateRange": "3y", "maxRecords": 20}` | [Docs](../docs/tools/openfda-device-pma.html) · [Store](https://apify.com/murmuring_booth/openfda-device-pma) |
+| 152 | `sec-sd-conflict-minerals` | `$3.00` | `{"formFilter": "ALL_SD", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-sd-conflict-minerals.html) · [Store](https://apify.com/murmuring_booth/sec-sd-conflict-minerals) |
+| 153 | `sec-10ka-restatements` | `$3.00` | `{"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-10ka-restatements.html) · [Store](https://apify.com/murmuring_booth/sec-10ka-restatements) |
+| 154 | `openfda-device-udi` | `$2.00` | `{"mriSafetyFilter": "ALL", "searchQuery": "", "commercialStatusFilter": "ALL", "rxOnly": false, "maxRecords": 20}` | [Docs](../docs/tools/openfda-device-udi.html) · [Store](https://apify.com/murmuring_booth/openfda-device-udi) |
+| 155 | `treasury-interest-expense` | `$2.00` | `{"expenseGroupFilter": "ALL", "searchQuery": "", "startDate": "", "endDate": "", "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-interest-expense.html) · [Store](https://apify.com/murmuring_booth/treasury-interest-expense) |
 
 ---
 
-## Explore All 174 Commercial Actors
+## Explore All 180 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFDA Medical Device PMA Approvals API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US FDA Class III Premarket Approval (PMA) medical device decisions and supplements via the official openFDA Device PMA REST API. Filter by keyword, Lucene query, decision code, expedited review flag, or date range. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-pma.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenFDA Medical Device PMA Approvals API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US FDA Class III Premarket Approval (PMA) medical device decisions and supplements via the official openFDA Device PMA REST API. Filter by keyword, Lucene query, decision code, expedited review flag, or date range. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-pma.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFDA Medical Device PMA Approvals API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US FDA Class III Premarket Approval (PMA) medical device decisions and supplements via the official openFDA Device PMA REST API. Filter by keyword, Lucene query, decision code, expedited review flag, or date range. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenFDA Medical Device PMA Approvals API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US FDA Class III Premarket Approval (PMA) medical device decisions and supplements via the official openFDA Device PMA REST API. Filter by keyword, Lucene query, decision code, expedited review flag, or date range.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-pma.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-device-pma"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenFDA Medical Device PMA Approvals API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect OpenFDA Medical Device PMA Approvals API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-pma straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">180 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-device-pma</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">OpenFDA Medical Device PMA Approvals API</h1>
+      <p class="hero-subtitle">Extract live US FDA Class III Premarket Approval (PMA) medical device decisions and supplements via the official openFDA Device PMA REST API. Filter by keyword, Lucene query, decision code, expedited review flag, or date range.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-pma" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-device-pma</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official openFDA Device PMA Search — Queries 57,000+ historical and recent US FDA Class III Premarket Approval (PMA) decisions and supplements directly from /device/pma.json with zero API keys.</li><li>Composite recordId Deduplication — Uniquely identifies original PMAs and supplements using {pmaNumber}:{supplementNumber or &#x27;000&#x27;} (e.g., P260014:000 or P180040:S006).</li><li>Keyword &amp; Sanitized Lucene Queries — Expands plain-text searchQuery across trade_name, generic_name, applicant, pma_number, product_code, docket_number, and ao_statement, or executes field-colon Lucene queries.</li><li>Decision Code, Expedited &amp; Date Filters — Filters by decisionCodeFilter (ALL, APPR, DENY, WDRN), expeditedOnly flag, and dateRange (1y, 3y, 5y, all), with normalized ISO dates and fdaUrl links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-device-pma</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordId</th><th>decisionDate</th><th>decisionCode</th><th>applicant</th><th>tradeName</th><th>productCode</th><th>advisoryCommitteeDesc</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="P180040:S006">P180040:S006</td><td class="cell-truncate" title="2026-12-06">2026-12-06</td><td class="cell-truncate" title="APPR">APPR</td><td class="cell-truncate" title="Fidia Farmaceutici S.P.A.">Fidia Farmaceutici S.P.A.</td><td class="cell-truncate" title="TRILURON®">TRILURON®</td><td class="cell-truncate" title="MOZ">MOZ</td><td class="cell-truncate" title="Orthopedic">Orthopedic</td></tr>
+<tr><td class="cell-truncate" title="P040036:S102">P040036:S102</td><td class="cell-truncate" title="2026-12-05">2026-12-05</td><td class="cell-truncate" title="OK30">OK30</td><td class="cell-truncate" title="Biosense Webster, Inc.">Biosense Webster, Inc.</td><td class="cell-truncate" title="THERMOCOOLSMARTTOUCH®SF Catheter">THERMOCOOLSMARTTOUCH®SF Catheter</td><td class="cell-truncate" title="LPB">LPB</td><td class="cell-truncate" title="Cardiovascular">Cardiovascular</td></tr>
+<tr><td class="cell-truncate" title="P030031:S147">P030031:S147</td><td class="cell-truncate" title="2026-12-05">2026-12-05</td><td class="cell-truncate" title="OK30">OK30</td><td class="cell-truncate" title="Biosense Webster, Inc.">Biosense Webster, Inc.</td><td class="cell-truncate" title="THERMOCOOL SMARTTOUCH® Catheter">THERMOCOOL SMARTTOUCH® Catheter</td><td class="cell-truncate" title="OAD">OAD</td><td class="cell-truncate" title="Cardiovascular">Cardiovascular</td></tr>
+<tr><td class="cell-truncate" title="P240040:S009">P240040:S009</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="APPR">APPR</td><td class="cell-truncate" title="Life Technologies Corporation">Life Technologies Corporation</td><td class="cell-truncate" title="Oncomine™ Dx Express Test">Oncomine™ Dx Express Test</td><td class="cell-truncate" title="PQP">PQP</td><td class="cell-truncate" title="Pathology">Pathology</td></tr>
+<tr><td class="cell-truncate" title="P140010:S107">P140010:S107</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="APPR">APPR</td><td class="cell-truncate" title="Medtronic, Inc.">Medtronic, Inc.</td><td class="cell-truncate" title="IN.PACT 018 Paclitaxel-Coated Percutaneous Transluminal Angioplasty (PTA) Balloon">IN.PACT 018 Paclitaxel-Coated Percutaneous Transluminal Angioplasty (PTA) Balloon</td><td class="cell-truncate" title="ONU">ONU</td><td class="cell-truncate" title="Cardiovascular">Cardiovascular</td></tr>
+<tr><td class="cell-truncate" title="P080011:S208">P080011:S208</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="OK30">OK30</td><td class="cell-truncate" title="CooperVision, Inc.">CooperVision, Inc.</td><td class="cell-truncate" title="comfilcon A Soft (Hydrophilic) Contact Lenses for Extended Wear">comfilcon A Soft (Hydrophilic) Contact Lenses for Extended Wear</td><td class="cell-truncate" title="LPM">LPM</td><td class="cell-truncate" title="Ophthalmic">Ophthalmic</td></tr>
+<tr><td class="cell-truncate" title="P250034:S002">P250034:S002</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="APPR">APPR</td><td class="cell-truncate" title="Novocure, GmbH">Novocure, GmbH</td><td class="cell-truncate" title="Optune Pax®">Optune Pax®</td><td class="cell-truncate" title="SHC">SHC</td><td class="cell-truncate" title="General, Plastic Surgery">General, Plastic Surgery</td></tr>
+<tr><td class="cell-truncate" title="P170024:S028">P170024:S028</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="OK30">OK30</td><td class="cell-truncate" title="Stryker Neurovascular">Stryker Neurovascular</td><td class="cell-truncate" title="Surpass Elite Flow Diverter System">Surpass Elite Flow Diverter System</td><td class="cell-truncate" title="OUT">OUT</td><td class="cell-truncate" title="Neurology">Neurology</td></tr>
+<tr><td class="cell-truncate" title="P130008:S141">P130008:S141</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="APPR">APPR</td><td class="cell-truncate" title="Inspire Medical Systems">Inspire Medical Systems</td><td class="cell-truncate" title="Inspire V IPG (Model 3150) Test System">Inspire V IPG (Model 3150) Test System</td><td class="cell-truncate" title="MNQ">MNQ</td><td class="cell-truncate" title="Anesthesiology">Anesthesiology</td></tr>
+<tr><td class="cell-truncate" title="P220003:S035">P220003:S035</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="OK30">OK30</td><td class="cell-truncate" title="Edwards Lifesciences, LLC">Edwards Lifesciences, LLC</td><td class="cell-truncate" title="PASCAL Precision Transcatheter Valve Repair System; PASCAL Ace with Capture Clarity Valve Repair System">PASCAL Precision Transcatheter Valve Repair System; PASCAL Ace with Capture Clarity Valve Repair System</td><td class="cell-truncate" title="NKM">NKM</td><td class="cell-truncate" title="Cardiovascular">Cardiovascular</td></tr>
+<tr><td class="cell-truncate" title="P230042:S009">P230042:S009</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="APPR">APPR</td><td class="cell-truncate" title="Novocure, GmbH">Novocure, GmbH</td><td class="cell-truncate" title="Optune Lua® NSCLC">Optune Lua® NSCLC</td><td class="cell-truncate" title="SDA">SDA</td><td class="cell-truncate" title="Anesthesiology">Anesthesiology</td></tr>
+<tr><td class="cell-truncate" title="P240009:S014">P240009:S014</td><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="OK30">OK30</td><td class="cell-truncate" title="Contego Medical, Inc.">Contego Medical, Inc.</td><td class="cell-truncate" title="Neuroguard IEP® Direct 3-in-1 Carotid Stent and Post-Dilatation Balloon System with Integrated Embolic Protection (Neuro">Neuroguard IEP® Direct 3-in-1 Carotid Stent and Post-Dilatation Balloon System with Integrated Embolic Protection (Neuro</td><td class="cell-truncate" title="NIM">NIM</td><td class="cell-truncate" title="Cardiovascular">Cardiovascular</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;P180040:S006&quot;,
+    &quot;pmaNumber&quot;: &quot;P180040&quot;,
+    &quot;supplementNumber&quot;: &quot;S006&quot;,
+    &quot;applicant&quot;: &quot;Fidia Farmaceutici S.P.A.&quot;,
+    &quot;tradeName&quot;: &quot;TRILURON®&quot;,
+    &quot;genericName&quot;: &quot;Acid, hyaluronic, intraarticular&quot;,
+    &quot;productCode&quot;: &quot;MOZ&quot;,
+    &quot;advisoryCommittee&quot;: &quot;OR&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Orthopedic&quot;,
+    &quot;supplementType&quot;: &quot;Normal 180 Day Track&quot;,
+    &quot;supplementReason&quot;: &quot;Location Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-06&quot;,
+    &quot;dateReceived&quot;: &quot;2026-02-09&quot;,
+    &quot;aoStatement&quot;: &quot;Approval for modification of the manufacturing process for TRILURON to incorporate a change in the source of sodium hyaluronate from rooster comb extraction to bacterial fermentation.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P180040S006&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P040036:S102&quot;,
+    &quot;pmaNumber&quot;: &quot;P040036&quot;,
+    &quot;supplementNumber&quot;: &quot;S102&quot;,
+    &quot;applicant&quot;: &quot;Biosense Webster, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;THERMOCOOLSMARTTOUCH®SF Catheter&quot;,
+    &quot;genericName&quot;: &quot;Cardiac ablation percutaneous catheter&quot;,
+    &quot;productCode&quot;: &quot;LPB&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-05&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-03&quot;,
+    &quot;aoStatement&quot;: &quot;addition of alternate sub-tier suppliers for printed circuit board components&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P040036S102&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P030031:S147&quot;,
+    &quot;pmaNumber&quot;: &quot;P030031&quot;,
+    &quot;supplementNumber&quot;: &quot;S147&quot;,
+    &quot;applicant&quot;: &quot;Biosense Webster, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;THERMOCOOL SMARTTOUCH® Catheter&quot;,
+    &quot;genericName&quot;: &quot;catheter, percutaneous, cardiac ablation, for treatment of atrial flutter&quot;,
+    &quot;productCode&quot;: &quot;OAD&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-05&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-03&quot;,
+    &quot;aoStatement&quot;: &quot;addition of alternate sub-tier suppliers for printed circuit board components&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P030031S147&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P240040:S009&quot;,
+    &quot;pmaNumber&quot;: &quot;P240040&quot;,
+    &quot;supplementNumber&quot;: &quot;S009&quot;,
+    &quot;applicant&quot;: &quot;Life Technologies Corporation&quot;,
+    &quot;tradeName&quot;: &quot;Oncomine™ Dx Express Test&quot;,
+    &quot;genericName&quot;: &quot;Next generation sequencing oncology panel, somatic or germline variant detection system&quot;,
+    &quot;productCode&quot;: &quot;PQP&quot;,
+    &quot;advisoryCommittee&quot;: &quot;PA&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Pathology&quot;,
+    &quot;supplementType&quot;: &quot;Special (Immediate Track)&quot;,
+    &quot;supplementReason&quot;: &quot;Labeling Change - Indications/instructions/shelf life/tradename&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-06&quot;,
+    &quot;aoStatement&quot;: &quot;Approval for changes to the limitation Section and the Sequencer hardware configuration in the Oncomine™ Dx Express Test User Guide.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P240040S009&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P140010:S107&quot;,
+    &quot;pmaNumber&quot;: &quot;P140010&quot;,
+    &quot;supplementNumber&quot;: &quot;S107&quot;,
+    &quot;applicant&quot;: &quot;Medtronic, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;IN.PACT 018 Paclitaxel-Coated Percutaneous Transluminal Angioplasty (PTA) Balloon&quot;,
+    &quot;genericName&quot;: &quot;Drug-Eluting Peripheral Transluminal Angioplasty Catheter&quot;,
+    &quot;productCode&quot;: &quot;ONU&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;Real-Time Process&quot;,
+    &quot;supplementReason&quot;: &quot;Change Design/Components/Specifications/Material&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-09-08&quot;,
+    &quot;aoStatement&quot;: &quot;the addition of semi-synthetic paclitaxel as an alternate active pharmaceutical ingredient&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P140010S107&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P080011:S208&quot;,
+    &quot;pmaNumber&quot;: &quot;P080011&quot;,
+    &quot;supplementNumber&quot;: &quot;S208&quot;,
+    &quot;applicant&quot;: &quot;CooperVision, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;comfilcon A Soft (Hydrophilic) Contact Lenses for Extended Wear&quot;,
+    &quot;genericName&quot;: &quot;Lenses, soft contact, extended wear&quot;,
+    &quot;productCode&quot;: &quot;LPM&quot;,
+    &quot;advisoryCommittee&quot;: &quot;OP&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Ophthalmic&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-09&quot;,
+    &quot;aoStatement&quot;: &quot;modification to the in-process check (IPC) regime on Automated Wet Lines at the Hamble, United Kingdom facility&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P080011S208&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P250034:S002&quot;,
+    &quot;pmaNumber&quot;: &quot;P250034&quot;,
+    &quot;supplementNumber&quot;: &quot;S002&quot;,
+    &quot;applicant&quot;: &quot;Novocure, GmbH&quot;,
+    &quot;tradeName&quot;: &quot;Optune Pax®&quot;,
+    &quot;genericName&quot;: &quot;Low Electric Field Generator for Pancreatic Cancer Treatment&quot;,
+    &quot;productCode&quot;: &quot;SHC&quot;,
+    &quot;advisoryCommittee&quot;: &quot;SU&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;General, Plastic Surgery&quot;,
+    &quot;supplementType&quot;: &quot;Normal 180 Day Track No User Fee&quot;,
+    &quot;supplementReason&quot;: &quot;Location Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-05-05&quot;,
+    &quot;aoStatement&quot;: &quot;approval for a manufacturing site located at STERIS Schweiz AG, Walkistrasse 1 Däniken, Solothurn, Switzerland, as a second-source contract sterilization site for the ITE transducer array.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P250034S002&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P170024:S028&quot;,
+    &quot;pmaNumber&quot;: &quot;P170024&quot;,
+    &quot;supplementNumber&quot;: &quot;S028&quot;,
+    &quot;applicant&quot;: &quot;Stryker Neurovascular&quot;,
+    &quot;tradeName&quot;: &quot;Surpass Elite Flow Diverter System&quot;,
+    &quot;genericName&quot;: &quot;Intracranial aneurysm flow diverter&quot;,
+    &quot;productCode&quot;: &quot;OUT&quot;,
+    &quot;advisoryCommittee&quot;: &quot;NE&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Neurology&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-13&quot;,
+    &quot;aoStatement&quot;: &quot;approval of the addition of a third Flow Diverting Stent (FDS) manufacturing line for the Surpass Elite Flow Diverter System&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P170024S028&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P130008:S141&quot;,
+    &quot;pmaNumber&quot;: &quot;P130008&quot;,
+    &quot;supplementNumber&quot;: &quot;S141&quot;,
+    &quot;applicant&quot;: &quot;Inspire Medical Systems&quot;,
+    &quot;tradeName&quot;: &quot;Inspire V IPG (Model 3150) Test System&quot;,
+    &quot;genericName&quot;: &quot;Stimulator, hypoglossal nerve, implanted, apnea&quot;,
+    &quot;productCode&quot;: &quot;MNQ&quot;,
+    &quot;advisoryCommittee&quot;: &quot;AN&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Anesthesiology&quot;,
+    &quot;supplementType&quot;: &quot;135 Review Track For 30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-07-09&quot;,
+    &quot;aoStatement&quot;: &quot;Inspire V IPG (Model 3150) Test System Software and Hardware Updates and applicable test system specification updates to increase yield and production throughput&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130008S141&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P220003:S035&quot;,
+    &quot;pmaNumber&quot;: &quot;P220003&quot;,
+    &quot;supplementNumber&quot;: &quot;S035&quot;,
+    &quot;applicant&quot;: &quot;Edwards Lifesciences, LLC&quot;,
+    &quot;tradeName&quot;: &quot;PASCAL Precision Transcatheter Valve Repair System; PASCAL Ace with Capture Clarity Valve Repair System&quot;,
+    &quot;genericName&quot;: &quot;Mitral valve repair devices&quot;,
+    &quot;productCode&quot;: &quot;NKM&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-13&quot;,
+    &quot;aoStatement&quot;: &quot;the addition of a temporary inspection of the PASCAL Introducer&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P220003S035&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P230042:S009&quot;,
+    &quot;pmaNumber&quot;: &quot;P230042&quot;,
+    &quot;supplementNumber&quot;: &quot;S009&quot;,
+    &quot;applicant&quot;: &quot;Novocure, GmbH&quot;,
+    &quot;tradeName&quot;: &quot;Optune Lua® NSCLC&quot;,
+    &quot;genericName&quot;: &quot;Electrical tumor treatment fields for non-small cell lung cancer&quot;,
+    &quot;productCode&quot;: &quot;SDA&quot;,
+    &quot;advisoryCommittee&quot;: &quot;AN&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Anesthesiology&quot;,
+    &quot;supplementType&quot;: &quot;Normal 180 Day Track No User Fee&quot;,
+    &quot;supplementReason&quot;: &quot;Location Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-05-05&quot;,
+    &quot;aoStatement&quot;: &quot;approval for a manufacturing site located at STERIS Schweiz AG, Walkistrasse 1 Däniken, Solothurn, Switzerland, as a second-source contract sterilization site for the ITE transducer array.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230042S009&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P240009:S014&quot;,
+    &quot;pmaNumber&quot;: &quot;P240009&quot;,
+    &quot;supplementNumber&quot;: &quot;S014&quot;,
+    &quot;applicant&quot;: &quot;Contego Medical, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;Neuroguard IEP® Direct 3-in-1 Carotid Stent and Post-Dilatation Balloon System with Integrated Embolic Protection (Neuro&quot;,
+    &quot;genericName&quot;: &quot;Stent, carotid&quot;,
+    &quot;productCode&quot;: &quot;NIM&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-04&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-06&quot;,
+    &quot;aoStatement&quot;: &quot;addition of a component in the Neuroguard IEP Direct System handle assembly&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P240009S014&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P950022:S155&quot;,
+    &quot;pmaNumber&quot;: &quot;P950022&quot;,
+    &quot;supplementNumber&quot;: &quot;S155&quot;,
+    &quot;applicant&quot;: &quot;ABBOTT MEDICAL&quot;,
+    &quot;tradeName&quot;: &quot;Durata, Optisure&quot;,
+    &quot;genericName&quot;: &quot;Implantable cardioverter defibrillator (non-CRT)&quot;,
+    &quot;productCode&quot;: &quot;LWS&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-03&quot;,
+    &quot;aoStatement&quot;: &quot;to replace the degreaser and pre-passivation cleaning solutions used in the manufacturing of titanium battery enclosures used in Abbott cardiac implantable electronic devices (CIEDs)&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P950022S155&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P990040:S039&quot;,
+    &quot;pmaNumber&quot;: &quot;P990040&quot;,
+    &quot;supplementNumber&quot;: &quot;S039&quot;,
+    &quot;applicant&quot;: &quot;Cerenovus, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;TRUFILL™ n-Butyl Cyanoacrylate (n-BCA) Liquid Embolic System&quot;,
+    &quot;genericName&quot;: &quot;tissue adhesive for use in embolization of brain arteriovenous malformations&quot;,
+    &quot;productCode&quot;: &quot;KGG&quot;,
+    &quot;advisoryCommittee&quot;: &quot;NE&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Neurology&quot;,
+    &quot;supplementType&quot;: &quot;Normal 180 Day Track No User Fee&quot;,
+    &quot;supplementReason&quot;: &quot;Postapproval Study Protocol&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;APPR&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-05&quot;,
+    &quot;aoStatement&quot;: &quot;Approval of the revised protocol for the TRUFILL post approval study (PAS).&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P990040S039&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P150033:S232&quot;,
+    &quot;pmaNumber&quot;: &quot;P150033&quot;,
+    &quot;supplementNumber&quot;: &quot;S232&quot;,
+    &quot;applicant&quot;: &quot;Medtronic, Inc.&quot;,
+    &quot;tradeName&quot;: &quot;Miera AVTPS (MClAVRl), Miera AV2 TPS (MC2VAR1), Miera TPS (MClVROl), Miera VR2 TPS (MC2VR01)&quot;,
+    &quot;genericName&quot;: &quot;Leadless pacemaker&quot;,
+    &quot;productCode&quot;: &quot;PNJ&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-05&quot;,
+    &quot;aoStatement&quot;: &quot;to add an alternate sub-tier supplier source of CSRM034 Pigment Green 7&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150033S232&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P960030:S086&quot;,
+    &quot;pmaNumber&quot;: &quot;P960030&quot;,
+    &quot;supplementNumber&quot;: &quot;S086&quot;,
+    &quot;applicant&quot;: &quot;ABBOTT MEDICAL&quot;,
+    &quot;tradeName&quot;: &quot;IsoFlex Optim&quot;,
+    &quot;genericName&quot;: &quot;Drug eluting permanent right ventricular (RV) or right atrial (RA) pacemaker electrodes&quot;,
+    &quot;productCode&quot;: &quot;NVN&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-03&quot;,
+    &quot;aoStatement&quot;: &quot;to replace the degreaser and pre-passivation cleaning solutions used in the manufacturing of titanium battery enclosures used in Abbott cardiac implantable electronic devices (CIEDs)&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P960030S086&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P150004:S102&quot;,
+    &quot;pmaNumber&quot;: &quot;P150004&quot;,
+    &quot;supplementNumber&quot;: &quot;S102&quot;,
+    &quot;applicant&quot;: &quot;ABBOTT MEDICAL&quot;,
+    &quot;tradeName&quot;: &quot;Axium Neurostimulator System&quot;,
+    &quot;genericName&quot;: &quot;Dorsal root ganglion stimulator for pain relief&quot;,
+    &quot;productCode&quot;: &quot;PMP&quot;,
+    &quot;advisoryCommittee&quot;: &quot;NE&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Neurology&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-06&quot;,
+    &quot;aoStatement&quot;: &quot;the addition of interchangeable mixed-cycle EO sterilization using Midwest Cycle 39 and Midwest Cycle 59 at a qualified contract sterilization supplier&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150004S102&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P210006:S021&quot;,
+    &quot;pmaNumber&quot;: &quot;P210006&quot;,
+    &quot;supplementNumber&quot;: &quot;S021&quot;,
+    &quot;applicant&quot;: &quot;Vascutek, Ltd.&quot;,
+    &quot;tradeName&quot;: &quot;Thoraflex™ Hybrid&quot;,
+    &quot;genericName&quot;: &quot;Hybrid stent graft, thoracic aortic lesion treatment&quot;,
+    &quot;productCode&quot;: &quot;QSK&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-02&quot;,
+    &quot;aoStatement&quot;: &quot;the implementation of manufacturing changes for cutting and cauterizing the collar component of the Thoraflex Hybrid&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P210006S021&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P170038:S037&quot;,
+    &quot;pmaNumber&quot;: &quot;P170038&quot;,
+    &quot;supplementNumber&quot;: &quot;S037&quot;,
+    &quot;applicant&quot;: &quot;Abbott&quot;,
+    &quot;tradeName&quot;: &quot;CentriMag™ Circulatory Support System&quot;,
+    &quot;genericName&quot;: &quot;Ventricular (assist) bypass&quot;,
+    &quot;productCode&quot;: &quot;DSQ&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-05&quot;,
+    &quot;aoStatement&quot;: &quot;a manufacturing process modification associated with the EMC shield termination at the LEMO connector interface of the CentriMag Motor cable&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P170038S037&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;P910023:S488&quot;,
+    &quot;pmaNumber&quot;: &quot;P910023&quot;,
+    &quot;supplementNumber&quot;: &quot;S488&quot;,
+    &quot;applicant&quot;: &quot;ABBOTT MEDICAL&quot;,
+    &quot;tradeName&quot;: &quot;Gallant, Neutrino NxT, Entrant, Ellipse, Fortify, Fortify Assura&quot;,
+    &quot;genericName&quot;: &quot;Implantable cardioverter defibrillator (non-CRT)&quot;,
+    &quot;productCode&quot;: &quot;LWS&quot;,
+    &quot;advisoryCommittee&quot;: &quot;CV&quot;,
+    &quot;advisoryCommitteeDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;supplementType&quot;: &quot;30-Day Notice&quot;,
+    &quot;supplementReason&quot;: &quot;Process Change - Manufacturer/Sterilizer/Packager/Supplier&quot;,
+    &quot;expeditedReviewFlag&quot;: false,
+    &quot;decisionCode&quot;: &quot;OK30&quot;,
+    &quot;decisionDate&quot;: &quot;2026-12-03&quot;,
+    &quot;dateReceived&quot;: &quot;2026-11-03&quot;,
+    &quot;aoStatement&quot;: &quot;to replace the degreaser and pre-passivation cleaning solutions used in the manufacturing of titanium battery enclosures used in Abbott cardiac implantable electronic devices (CIEDs)&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P910023S488&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:18:25.222495+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-device-pma</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-pma/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;decisionCodeFilter&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;expeditedOnly&quot;: false, &quot;dateRange&quot;: &quot;3y&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;decisionCodeFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;expeditedOnly&quot;: false,
+  &quot;dateRange&quot;: &quot;3y&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-device-pma&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;decisionCodeFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;expeditedOnly&quot;: false,
+  &quot;dateRange&quot;: &quot;3y&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-device-pma&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-device-pma/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;decisionCodeFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;expeditedOnly&quot;: false,
+  &quot;dateRange&quot;: &quot;3y&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-device-pma&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-pma/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;decisionCodeFilter&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;expeditedOnly&quot;: false,
+      &quot;dateRange&quot;: &quot;3y&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-device-pma&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-device-pma</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">decisionCodeFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter PMA approvals and supplements by FDA decision code (&#x27;ALL&#x27;, &#x27;APPR&#x27; for Approved, &#x27;DENY&#x27; for Denied, or &#x27;WDRN&#x27; for Withdrawn).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword or phrase matched across trade_name, generic_name, applicant, pma_number, product_code, docket_number, and ao_statement (e.g., &#x27;paclitaxel&#x27;, &#x27;Medtronic&#x27;, &#x27;P180040&#x27;), or explicit openFDA Lucene syntax when a field colon is present (e.g., &#x27;advisory_committee:&quot;CV&quot; AND decision_code:&quot;APPR&quot;&#x27;).</td></tr>
+<tr><td class="cell-mono">expeditedOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, filters only PMA submissions granted FDA expedited review status (expedited_review_flag:&quot;Y&quot;). Note: set dateRange to &#x27;all&#x27; when querying historical expedited approvals prior to the last 3 years.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="3y">3y</td><td>Filter PMA records by decision_date window relative to today (&#x27;1y&#x27;, &#x27;3y&#x27;, &#x27;5y&#x27;, or &#x27;all&#x27; for full historical records).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDA Device PMA records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does OpenFDA Medical Device PMA Approvals API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect OpenFDA Medical Device PMA Approvals API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-pma straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with OpenFDA Medical Device PMA Approvals API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-pma" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 180 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-classification.html">OpenFDA Medical Device Classification API</a></h3>
+    <p>Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-classification.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-classification" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-510k.html">FDA 510(k) Medical Device Clearances &amp; Applicant API</a></h3>
+    <p>Extract live US FDA 510(k) premarket medical device clearances via the official openFDA Device 510(k) API. Filter by keyword, Lucene query, FDA advisory committee panel, or country code with decision dates, product codes, applicants, contacts, and CDRH PMN links.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-510k.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-510k" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-recalls.html">FDA Medical Device Recalls &amp; Enforcement API</a></h3>
+    <p>Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-recalls.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-recalls" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 180 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "P180040:S006",
+    "pmaNumber": "P180040",
+    "supplementNumber": "S006",
+    "applicant": "Fidia Farmaceutici S.P.A.",
+    "tradeName": "TRILURON®",
+    "genericName": "Acid, hyaluronic, intraarticular",
+    "productCode": "MOZ",
+    "advisoryCommittee": "OR",
+    "advisoryCommitteeDesc": "Orthopedic",
+    "supplementType": "Normal 180 Day Track",
+    "supplementReason": "Location Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-06",
+    "dateReceived": "2026-02-09",
+    "aoStatement": "Approval for modification of the manufacturing process for TRILURON to incorporate a change in the source of sodium hyaluronate from rooster comb extraction to bacterial fermentation.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P180040S006",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P040036:S102",
+    "pmaNumber": "P040036",
+    "supplementNumber": "S102",
+    "applicant": "Biosense Webster, Inc.",
+    "tradeName": "THERMOCOOLSMARTTOUCH®SF Catheter",
+    "genericName": "Cardiac ablation percutaneous catheter",
+    "productCode": "LPB",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-05",
+    "dateReceived": "2026-11-03",
+    "aoStatement": "addition of alternate sub-tier suppliers for printed circuit board components",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P040036S102",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P030031:S147",
+    "pmaNumber": "P030031",
+    "supplementNumber": "S147",
+    "applicant": "Biosense Webster, Inc.",
+    "tradeName": "THERMOCOOL SMARTTOUCH® Catheter",
+    "genericName": "catheter, percutaneous, cardiac ablation, for treatment of atrial flutter",
+    "productCode": "OAD",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-05",
+    "dateReceived": "2026-11-03",
+    "aoStatement": "addition of alternate sub-tier suppliers for printed circuit board components",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P030031S147",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P240040:S009",
+    "pmaNumber": "P240040",
+    "supplementNumber": "S009",
+    "applicant": "Life Technologies Corporation",
+    "tradeName": "Oncomine™ Dx Express Test",
+    "genericName": "Next generation sequencing oncology panel, somatic or germline variant detection system",
+    "productCode": "PQP",
+    "advisoryCommittee": "PA",
+    "advisoryCommitteeDesc": "Pathology",
+    "supplementType": "Special (Immediate Track)",
+    "supplementReason": "Labeling Change - Indications/instructions/shelf life/tradename",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-11-06",
+    "aoStatement": "Approval for changes to the limitation Section and the Sequencer hardware configuration in the Oncomine™ Dx Express Test User Guide.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P240040S009",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P140010:S107",
+    "pmaNumber": "P140010",
+    "supplementNumber": "S107",
+    "applicant": "Medtronic, Inc.",
+    "tradeName": "IN.PACT 018 Paclitaxel-Coated Percutaneous Transluminal Angioplasty (PTA) Balloon",
+    "genericName": "Drug-Eluting Peripheral Transluminal Angioplasty Catheter",
+    "productCode": "ONU",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "Real-Time Process",
+    "supplementReason": "Change Design/Components/Specifications/Material",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-09-08",
+    "aoStatement": "the addition of semi-synthetic paclitaxel as an alternate active pharmaceutical ingredient",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P140010S107",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P080011:S208",
+    "pmaNumber": "P080011",
+    "supplementNumber": "S208",
+    "applicant": "CooperVision, Inc.",
+    "tradeName": "comfilcon A Soft (Hydrophilic) Contact Lenses for Extended Wear",
+    "genericName": "Lenses, soft contact, extended wear",
+    "productCode": "LPM",
+    "advisoryCommittee": "OP",
+    "advisoryCommitteeDesc": "Ophthalmic",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-11-09",
+    "aoStatement": "modification to the in-process check (IPC) regime on Automated Wet Lines at the Hamble, United Kingdom facility",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P080011S208",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P250034:S002",
+    "pmaNumber": "P250034",
+    "supplementNumber": "S002",
+    "applicant": "Novocure, GmbH",
+    "tradeName": "Optune Pax®",
+    "genericName": "Low Electric Field Generator for Pancreatic Cancer Treatment",
+    "productCode": "SHC",
+    "advisoryCommittee": "SU",
+    "advisoryCommitteeDesc": "General, Plastic Surgery",
+    "supplementType": "Normal 180 Day Track No User Fee",
+    "supplementReason": "Location Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-05-05",
+    "aoStatement": "approval for a manufacturing site located at STERIS Schweiz AG, Walkistrasse 1 Däniken, Solothurn, Switzerland, as a second-source contract sterilization site for the ITE transducer array.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P250034S002",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P170024:S028",
+    "pmaNumber": "P170024",
+    "supplementNumber": "S028",
+    "applicant": "Stryker Neurovascular",
+    "tradeName": "Surpass Elite Flow Diverter System",
+    "genericName": "Intracranial aneurysm flow diverter",
+    "productCode": "OUT",
+    "advisoryCommittee": "NE",
+    "advisoryCommitteeDesc": "Neurology",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-11-13",
+    "aoStatement": "approval of the addition of a third Flow Diverting Stent (FDS) manufacturing line for the Surpass Elite Flow Diverter System",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P170024S028",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P130008:S141",
+    "pmaNumber": "P130008",
+    "supplementNumber": "S141",
+    "applicant": "Inspire Medical Systems",
+    "tradeName": "Inspire V IPG (Model 3150) Test System",
+    "genericName": "Stimulator, hypoglossal nerve, implanted, apnea",
+    "productCode": "MNQ",
+    "advisoryCommittee": "AN",
+    "advisoryCommitteeDesc": "Anesthesiology",
+    "supplementType": "135 Review Track For 30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-07-09",
+    "aoStatement": "Inspire V IPG (Model 3150) Test System Software and Hardware Updates and applicable test system specification updates to increase yield and production throughput",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130008S141",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P220003:S035",
+    "pmaNumber": "P220003",
+    "supplementNumber": "S035",
+    "applicant": "Edwards Lifesciences, LLC",
+    "tradeName": "PASCAL Precision Transcatheter Valve Repair System; PASCAL Ace with Capture Clarity Valve Repair System",
+    "genericName": "Mitral valve repair devices",
+    "productCode": "NKM",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-11-13",
+    "aoStatement": "the addition of a temporary inspection of the PASCAL Introducer",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P220003S035",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P230042:S009",
+    "pmaNumber": "P230042",
+    "supplementNumber": "S009",
+    "applicant": "Novocure, GmbH",
+    "tradeName": "Optune Lua® NSCLC",
+    "genericName": "Electrical tumor treatment fields for non-small cell lung cancer",
+    "productCode": "SDA",
+    "advisoryCommittee": "AN",
+    "advisoryCommitteeDesc": "Anesthesiology",
+    "supplementType": "Normal 180 Day Track No User Fee",
+    "supplementReason": "Location Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-05-05",
+    "aoStatement": "approval for a manufacturing site located at STERIS Schweiz AG, Walkistrasse 1 Däniken, Solothurn, Switzerland, as a second-source contract sterilization site for the ITE transducer array.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230042S009",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P240009:S014",
+    "pmaNumber": "P240009",
+    "supplementNumber": "S014",
+    "applicant": "Contego Medical, Inc.",
+    "tradeName": "Neuroguard IEP® Direct 3-in-1 Carotid Stent and Post-Dilatation Balloon System with Integrated Embolic Protection (Neuro",
+    "genericName": "Stent, carotid",
+    "productCode": "NIM",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-04",
+    "dateReceived": "2026-11-06",
+    "aoStatement": "addition of a component in the Neuroguard IEP Direct System handle assembly",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P240009S014",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P950022:S155",
+    "pmaNumber": "P950022",
+    "supplementNumber": "S155",
+    "applicant": "ABBOTT MEDICAL",
+    "tradeName": "Durata, Optisure",
+    "genericName": "Implantable cardioverter defibrillator (non-CRT)",
+    "productCode": "LWS",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-03",
+    "aoStatement": "to replace the degreaser and pre-passivation cleaning solutions used in the manufacturing of titanium battery enclosures used in Abbott cardiac implantable electronic devices (CIEDs)",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P950022S155",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P990040:S039",
+    "pmaNumber": "P990040",
+    "supplementNumber": "S039",
+    "applicant": "Cerenovus, Inc.",
+    "tradeName": "TRUFILL™ n-Butyl Cyanoacrylate (n-BCA) Liquid Embolic System",
+    "genericName": "tissue adhesive for use in embolization of brain arteriovenous malformations",
+    "productCode": "KGG",
+    "advisoryCommittee": "NE",
+    "advisoryCommitteeDesc": "Neurology",
+    "supplementType": "Normal 180 Day Track No User Fee",
+    "supplementReason": "Postapproval Study Protocol",
+    "expeditedReviewFlag": false,
+    "decisionCode": "APPR",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-05",
+    "aoStatement": "Approval of the revised protocol for the TRUFILL post approval study (PAS).",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P990040S039",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P150033:S232",
+    "pmaNumber": "P150033",
+    "supplementNumber": "S232",
+    "applicant": "Medtronic, Inc.",
+    "tradeName": "Miera AVTPS (MClAVRl), Miera AV2 TPS (MC2VAR1), Miera TPS (MClVROl), Miera VR2 TPS (MC2VR01)",
+    "genericName": "Leadless pacemaker",
+    "productCode": "PNJ",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-05",
+    "aoStatement": "to add an alternate sub-tier supplier source of CSRM034 Pigment Green 7",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150033S232",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P960030:S086",
+    "pmaNumber": "P960030",
+    "supplementNumber": "S086",
+    "applicant": "ABBOTT MEDICAL",
+    "tradeName": "IsoFlex Optim",
+    "genericName": "Drug eluting permanent right ventricular (RV) or right atrial (RA) pacemaker electrodes",
+    "productCode": "NVN",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-03",
+    "aoStatement": "to replace the degreaser and pre-passivation cleaning solutions used in the manufacturing of titanium battery enclosures used in Abbott cardiac implantable electronic devices (CIEDs)",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P960030S086",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P150004:S102",
+    "pmaNumber": "P150004",
+    "supplementNumber": "S102",
+    "applicant": "ABBOTT MEDICAL",
+    "tradeName": "Axium Neurostimulator System",
+    "genericName": "Dorsal root ganglion stimulator for pain relief",
+    "productCode": "PMP",
+    "advisoryCommittee": "NE",
+    "advisoryCommitteeDesc": "Neurology",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-06",
+    "aoStatement": "the addition of interchangeable mixed-cycle EO sterilization using Midwest Cycle 39 and Midwest Cycle 59 at a qualified contract sterilization supplier",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150004S102",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P210006:S021",
+    "pmaNumber": "P210006",
+    "supplementNumber": "S021",
+    "applicant": "Vascutek, Ltd.",
+    "tradeName": "Thoraflex™ Hybrid",
+    "genericName": "Hybrid stent graft, thoracic aortic lesion treatment",
+    "productCode": "QSK",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-02",
+    "aoStatement": "the implementation of manufacturing changes for cutting and cauterizing the collar component of the Thoraflex Hybrid",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P210006S021",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P170038:S037",
+    "pmaNumber": "P170038",
+    "supplementNumber": "S037",
+    "applicant": "Abbott",
+    "tradeName": "CentriMag™ Circulatory Support System",
+    "genericName": "Ventricular (assist) bypass",
+    "productCode": "DSQ",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-05",
+    "aoStatement": "a manufacturing process modification associated with the EMC shield termination at the LEMO connector interface of the CentriMag Motor cable",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P170038S037",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  },
+  {
+    "recordId": "P910023:S488",
+    "pmaNumber": "P910023",
+    "supplementNumber": "S488",
+    "applicant": "ABBOTT MEDICAL",
+    "tradeName": "Gallant, Neutrino NxT, Entrant, Ellipse, Fortify, Fortify Assura",
+    "genericName": "Implantable cardioverter defibrillator (non-CRT)",
+    "productCode": "LWS",
+    "advisoryCommittee": "CV",
+    "advisoryCommitteeDesc": "Cardiovascular",
+    "supplementType": "30-Day Notice",
+    "supplementReason": "Process Change - Manufacturer/Sterilizer/Packager/Supplier",
+    "expeditedReviewFlag": false,
+    "decisionCode": "OK30",
+    "decisionDate": "2026-12-03",
+    "dateReceived": "2026-11-03",
+    "aoStatement": "to replace the degreaser and pre-passivation cleaning solutions used in the manufacturing of titanium battery enclosures used in Abbott cardiac implantable electronic devices (CIEDs)",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P910023S488",
+    "scrapedAt": "2026-12-17T19:18:25.222495+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-device-pma-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

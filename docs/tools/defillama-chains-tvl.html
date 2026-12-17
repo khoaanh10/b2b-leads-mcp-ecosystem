@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DefiLlama Blockchain TVL &amp; Chain Rankings API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens, CoinGecko/CoinMarketCap IDs, and DefiLlama chain dashboard URLs across 400+ L1 and L2 blockchains from the official DefiLlama Chains v2 REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-chains-tvl.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DefiLlama Blockchain TVL &amp; Chain Rankings API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens, CoinGecko/CoinMarketCap IDs, and DefiLlama chain dashboard URLs across 400+ L1 and L2 blockchains from the official DefiLlama Chains v2 REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-chains-tvl.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DefiLlama Blockchain TVL &amp; Chain Rankings API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens, CoinGecko/CoinMarketCap IDs, and DefiLlama chain dashboard URLs across 400+ L1 and L2 blockchains from the official DefiLlama Chains v2 REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DefiLlama Blockchain TVL & Chain Rankings API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens, CoinGecko/CoinMarketCap IDs, and DefiLlama chain dashboard URLs across 400+ L1 and L2 blockchains from the official DefiLlama Chains v2 REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-chains-tvl.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/defillama-chains-tvl"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does DefiLlama Blockchain TVL & Chain Rankings API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect DefiLlama Blockchain TVL & Chain Rankings API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-chains-tvl straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">180 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>defillama-chains-tvl</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">DefiLlama Blockchain TVL &amp; Chain Rankings API</h1>
+      <p class="hero-subtitle">Extract live Total Value Locked (TVL), global TVL rankings, EVM chain IDs, native gas tokens, CoinGecko/CoinMarketCap IDs, and DefiLlama chain dashboard URLs across 400+ L1 and L2 blockchains from the official DefiLlama Chains v2 REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-chains-tvl" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/defillama-chains-tvl</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Global tvlRank Before Filtering — Deduplicates and ranks every valid finite-TVL blockchain 1..N descending across the DefiLlama ecosystem before applying searchQuery, minTvlUsd, evmOnly, sortBy, or maxRecords.</li><li>Deterministic Filtering &amp; Multi-Mode Sorting — Filters by case-insensitive searchQuery across chainName, tokenSymbol, and geckoId, numeric minTvlUsd, and evmOnly, then sorts via TVL_DESC, TVL_ASC, or NAME_ASC.</li><li>Hardened Streaming &amp; Numeric Guards — Streams GET https://api.llama.fi/v2/chains with a 20 MiB response cap, automatic retry backoff on 429/5xx errors, and strict NaN/Inf/Decimal validation.</li><li>Normalized Fields &amp; Canonical Links — Computes tvlBillionsUsd, normalizes numeric EVM chainId and isEvmChain flags, scrubs sentinel strings, and builds canonical defillamaUrl chain dashboard links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/defillama-chains-tvl</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>tvlRank</th><th>chainName</th><th>tokenSymbol</th><th>tvlUsd</th><th>tvlBillionsUsd</th><th>chainId</th><th>isEvmChain</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="Ethereum">Ethereum</td><td class="cell-truncate" title="ETH">ETH</td><td class="cell-truncate" title="32236762224.93">32236762224.93</td><td class="cell-truncate" title="32.2368">32.2368</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Solana">Solana</td><td class="cell-truncate" title="SOL">SOL</td><td class="cell-truncate" title="4019476812.37">4019476812.37</td><td class="cell-truncate" title="4.0195">4.0195</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="False">False</td></tr>
+<tr><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="Tron">Tron</td><td class="cell-truncate" title="TRX">TRX</td><td class="cell-truncate" title="3935299349.93">3935299349.93</td><td class="cell-truncate" title="3.9353">3.9353</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="False">False</td></tr>
+<tr><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="Base">Base</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="3866606294.57">3866606294.57</td><td class="cell-truncate" title="3.8666">3.8666</td><td class="cell-truncate" title="8453">8453</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="5">5</td><td class="cell-truncate" title="BSC">BSC</td><td class="cell-truncate" title="BNB">BNB</td><td class="cell-truncate" title="3601800067.11">3601800067.11</td><td class="cell-truncate" title="3.6018">3.6018</td><td class="cell-truncate" title="56">56</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="6">6</td><td class="cell-truncate" title="Hyperliquid L1">Hyperliquid L1</td><td class="cell-truncate" title="HYPE">HYPE</td><td class="cell-truncate" title="2279134394.42">2279134394.42</td><td class="cell-truncate" title="2.2791">2.2791</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="False">False</td></tr>
+<tr><td class="cell-truncate" title="7">7</td><td class="cell-truncate" title="Arbitrum">Arbitrum</td><td class="cell-truncate" title="ARB">ARB</td><td class="cell-truncate" title="1061215160.85">1061215160.85</td><td class="cell-truncate" title="1.0612">1.0612</td><td class="cell-truncate" title="42161">42161</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="Robinhood Chain">Robinhood Chain</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="959487050.07">959487050.07</td><td class="cell-truncate" title="0.9595">0.9595</td><td class="cell-truncate" title="4663">4663</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="9">9</td><td class="cell-truncate" title="Ink">Ink</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="696989259.14">696989259.14</td><td class="cell-truncate" title="0.697">0.697</td><td class="cell-truncate" title="57073">57073</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="10">10</td><td class="cell-truncate" title="Monad">Monad</td><td class="cell-truncate" title="MON">MON</td><td class="cell-truncate" title="628744420.77">628744420.77</td><td class="cell-truncate" title="0.6287">0.6287</td><td class="cell-truncate" title="143">143</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="11">11</td><td class="cell-truncate" title="Polygon">Polygon</td><td class="cell-truncate" title="POL">POL</td><td class="cell-truncate" title="594924321.32">594924321.32</td><td class="cell-truncate" title="0.5949">0.5949</td><td class="cell-truncate" title="137">137</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="12">12</td><td class="cell-truncate" title="Arc">Arc</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="574988990.89">574988990.89</td><td class="cell-truncate" title="0.575">0.575</td><td class="cell-truncate" title="5042">5042</td><td class="cell-truncate" title="True">True</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;chainName&quot;: &quot;Ethereum&quot;,
+    &quot;tvlRank&quot;: 1,
+    &quot;tvlUsd&quot;: 32236762224.93,
+    &quot;tvlBillionsUsd&quot;: 32.2368,
+    &quot;tokenSymbol&quot;: &quot;ETH&quot;,
+    &quot;geckoId&quot;: &quot;ethereum&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;ethereum&quot;,
+    &quot;chainId&quot;: 1,
+    &quot;cmcId&quot;: &quot;1027&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Ethereum&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Solana&quot;,
+    &quot;tvlRank&quot;: 2,
+    &quot;tvlUsd&quot;: 4019476812.37,
+    &quot;tvlBillionsUsd&quot;: 4.0195,
+    &quot;tokenSymbol&quot;: &quot;SOL&quot;,
+    &quot;geckoId&quot;: &quot;solana&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;solana&quot;,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: &quot;5426&quot;,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Solana&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Tron&quot;,
+    &quot;tvlRank&quot;: 3,
+    &quot;tvlUsd&quot;: 3935299349.93,
+    &quot;tvlBillionsUsd&quot;: 3.9353,
+    &quot;tokenSymbol&quot;: &quot;TRX&quot;,
+    &quot;geckoId&quot;: &quot;tron&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;tron&quot;,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: &quot;1958&quot;,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Tron&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Base&quot;,
+    &quot;tvlRank&quot;: 4,
+    &quot;tvlUsd&quot;: 3866606294.57,
+    &quot;tvlBillionsUsd&quot;: 3.8666,
+    &quot;tokenSymbol&quot;: null,
+    &quot;geckoId&quot;: null,
+    &quot;gasTokenGeckoId&quot;: &quot;ethereum&quot;,
+    &quot;chainId&quot;: 8453,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Base&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;BSC&quot;,
+    &quot;tvlRank&quot;: 5,
+    &quot;tvlUsd&quot;: 3601800067.11,
+    &quot;tvlBillionsUsd&quot;: 3.6018,
+    &quot;tokenSymbol&quot;: &quot;BNB&quot;,
+    &quot;geckoId&quot;: &quot;binancecoin&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;binancecoin&quot;,
+    &quot;chainId&quot;: 56,
+    &quot;cmcId&quot;: &quot;1839&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/BSC&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Hyperliquid L1&quot;,
+    &quot;tvlRank&quot;: 6,
+    &quot;tvlUsd&quot;: 2279134394.42,
+    &quot;tvlBillionsUsd&quot;: 2.2791,
+    &quot;tokenSymbol&quot;: &quot;HYPE&quot;,
+    &quot;geckoId&quot;: &quot;hyperliquid&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;hyperliquid&quot;,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: &quot;32196&quot;,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Hyperliquid%20L1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Arbitrum&quot;,
+    &quot;tvlRank&quot;: 7,
+    &quot;tvlUsd&quot;: 1061215160.85,
+    &quot;tvlBillionsUsd&quot;: 1.0612,
+    &quot;tokenSymbol&quot;: &quot;ARB&quot;,
+    &quot;geckoId&quot;: &quot;arbitrum&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;ethereum&quot;,
+    &quot;chainId&quot;: 42161,
+    &quot;cmcId&quot;: &quot;11841&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Arbitrum&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Robinhood Chain&quot;,
+    &quot;tvlRank&quot;: 8,
+    &quot;tvlUsd&quot;: 959487050.07,
+    &quot;tvlBillionsUsd&quot;: 0.9595,
+    &quot;tokenSymbol&quot;: null,
+    &quot;geckoId&quot;: null,
+    &quot;gasTokenGeckoId&quot;: &quot;ethereum&quot;,
+    &quot;chainId&quot;: 4663,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Robinhood%20Chain&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Ink&quot;,
+    &quot;tvlRank&quot;: 9,
+    &quot;tvlUsd&quot;: 696989259.14,
+    &quot;tvlBillionsUsd&quot;: 0.697,
+    &quot;tokenSymbol&quot;: null,
+    &quot;geckoId&quot;: null,
+    &quot;gasTokenGeckoId&quot;: &quot;ethereum&quot;,
+    &quot;chainId&quot;: 57073,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Ink&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Monad&quot;,
+    &quot;tvlRank&quot;: 10,
+    &quot;tvlUsd&quot;: 628744420.77,
+    &quot;tvlBillionsUsd&quot;: 0.6287,
+    &quot;tokenSymbol&quot;: &quot;MON&quot;,
+    &quot;geckoId&quot;: &quot;monad&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;monad&quot;,
+    &quot;chainId&quot;: 143,
+    &quot;cmcId&quot;: &quot;30495&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Monad&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Polygon&quot;,
+    &quot;tvlRank&quot;: 11,
+    &quot;tvlUsd&quot;: 594924321.32,
+    &quot;tvlBillionsUsd&quot;: 0.5949,
+    &quot;tokenSymbol&quot;: &quot;POL&quot;,
+    &quot;geckoId&quot;: &quot;polygon-ecosystem-token&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;polygon-ecosystem-token&quot;,
+    &quot;chainId&quot;: 137,
+    &quot;cmcId&quot;: &quot;28321&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Polygon&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Arc&quot;,
+    &quot;tvlRank&quot;: 12,
+    &quot;tvlUsd&quot;: 574988990.89,
+    &quot;tvlBillionsUsd&quot;: 0.575,
+    &quot;tokenSymbol&quot;: null,
+    &quot;geckoId&quot;: null,
+    &quot;gasTokenGeckoId&quot;: null,
+    &quot;chainId&quot;: 5042,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Arc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Bitcoin&quot;,
+    &quot;tvlRank&quot;: 13,
+    &quot;tvlUsd&quot;: 541910311.79,
+    &quot;tvlBillionsUsd&quot;: 0.5419,
+    &quot;tokenSymbol&quot;: &quot;BTC&quot;,
+    &quot;geckoId&quot;: &quot;bitcoin&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;bitcoin&quot;,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: &quot;1&quot;,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Bitcoin&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Anubis&quot;,
+    &quot;tvlRank&quot;: 14,
+    &quot;tvlUsd&quot;: 447198211.68,
+    &quot;tvlBillionsUsd&quot;: 0.4472,
+    &quot;tokenSymbol&quot;: null,
+    &quot;geckoId&quot;: null,
+    &quot;gasTokenGeckoId&quot;: null,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Anubis&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Avalanche&quot;,
+    &quot;tvlRank&quot;: 15,
+    &quot;tvlUsd&quot;: 416014682.23,
+    &quot;tvlBillionsUsd&quot;: 0.416,
+    &quot;tokenSymbol&quot;: &quot;AVAX&quot;,
+    &quot;geckoId&quot;: &quot;avalanche-2&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;avalanche-2&quot;,
+    &quot;chainId&quot;: 43114,
+    &quot;cmcId&quot;: &quot;5805&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Avalanche&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Stable&quot;,
+    &quot;tvlRank&quot;: 16,
+    &quot;tvlUsd&quot;: 385201448.39,
+    &quot;tvlBillionsUsd&quot;: 0.3852,
+    &quot;tokenSymbol&quot;: &quot;STABLE&quot;,
+    &quot;geckoId&quot;: &quot;stable-2&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;usdt0&quot;,
+    &quot;chainId&quot;: 988,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Stable&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;OP Mainnet&quot;,
+    &quot;tvlRank&quot;: 17,
+    &quot;tvlUsd&quot;: 363992750.32,
+    &quot;tvlBillionsUsd&quot;: 0.364,
+    &quot;tokenSymbol&quot;: &quot;OP&quot;,
+    &quot;geckoId&quot;: &quot;optimism&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;ethereum&quot;,
+    &quot;chainId&quot;: 10,
+    &quot;cmcId&quot;: &quot;11840&quot;,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/OP%20Mainnet&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Sui&quot;,
+    &quot;tvlRank&quot;: 18,
+    &quot;tvlUsd&quot;: 345827101.88,
+    &quot;tvlBillionsUsd&quot;: 0.3458,
+    &quot;tokenSymbol&quot;: &quot;SUI&quot;,
+    &quot;geckoId&quot;: &quot;sui&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;sui&quot;,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: &quot;20947&quot;,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Sui&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;Plasma&quot;,
+    &quot;tvlRank&quot;: 19,
+    &quot;tvlUsd&quot;: 341817399.56,
+    &quot;tvlBillionsUsd&quot;: 0.3418,
+    &quot;tokenSymbol&quot;: &quot;XPL&quot;,
+    &quot;geckoId&quot;: &quot;plasma&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;plasma&quot;,
+    &quot;chainId&quot;: 9745,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: true,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/Plasma&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  },
+  {
+    &quot;chainName&quot;: &quot;X Layer&quot;,
+    &quot;tvlRank&quot;: 20,
+    &quot;tvlUsd&quot;: 337711117.8,
+    &quot;tvlBillionsUsd&quot;: 0.3377,
+    &quot;tokenSymbol&quot;: &quot;OKB&quot;,
+    &quot;geckoId&quot;: &quot;okb&quot;,
+    &quot;gasTokenGeckoId&quot;: &quot;okb&quot;,
+    &quot;chainId&quot;: null,
+    &quot;cmcId&quot;: null,
+    &quot;isEvmChain&quot;: false,
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/chain/X%20Layer&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:14:55.787382+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/defillama-chains-tvl</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-chains-tvl/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;sortBy&quot;: &quot;TVL_DESC&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;minTvlUsd&quot;: 0, &quot;evmOnly&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;sortBy&quot;: &quot;TVL_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minTvlUsd&quot;: 0,
+  &quot;evmOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/defillama-chains-tvl&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;sortBy&quot;: &quot;TVL_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minTvlUsd&quot;: 0,
+  &quot;evmOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/defillama-chains-tvl&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~defillama-chains-tvl/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;sortBy&quot;: &quot;TVL_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minTvlUsd&quot;: 0,
+  &quot;evmOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run defillama-chains-tvl&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-chains-tvl/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;sortBy&quot;: &quot;TVL_DESC&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;minTvlUsd&quot;: 0,
+      &quot;evmOnly&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/defillama-chains-tvl&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>defillama-chains-tvl</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="TVL_DESC">TVL_DESC</td><td>Sort matched blockchains descending by TVL (TVL_DESC), ascending by TVL (TVL_ASC), or alphabetically by chain name (NAME_ASC).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matching chain name, tokenSymbol, or geckoId (e.g., &#x27;Ethereum&#x27;, &#x27;Solana&#x27;, &#x27;ARB&#x27;, &#x27;Base&#x27;).</td></tr>
+<tr><td class="cell-mono">minTvlUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum Total Value Locked in USD (0 or greater). Set to 0 to include all chains including zero-TVL networks.</td></tr>
+<tr><td class="cell-mono">evmOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, returns only EVM-compatible chains that have a numeric EVM chainId.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized DefiLlama chain TVL records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does DefiLlama Blockchain TVL &amp; Chain Rankings API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect DefiLlama Blockchain TVL &amp; Chain Rankings API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-chains-tvl straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with DefiLlama Blockchain TVL &amp; Chain Rankings API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-chains-tvl" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 180 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-protocols-tvl.html">DefiLlama DeFi Protocols TVL, Chains &amp; Audits API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1h/1d/7d flows, market caps, multi-chain deployments, audit counts and links, listing dates, and Twitter handles across 9,000+ protocols via the official DefiLlama Protocols REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-protocols-tvl.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-protocols-tvl" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-fees-revenue.html">DefiLlama Protocol Fees &amp; Revenue API</a></h3>
+    <p>Extract live 24h, 7d, 30d, and all-time protocol fees, protocol revenue, 1d/7d percentage changes, categories, and multi-chain coverage across 3,400+ DeFi protocols and blockchains from the official DefiLlama Fees &amp; Revenue API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-fees-revenue.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-fees-revenue" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-dex-volumes.html">DefiLlama DEX Volumes &amp; Protocol Metrics API</a></h3>
+    <p>Extract live 24h, prior-24h, 7d, 30d, and all-time DEX trading volumes, 1d/7d/30d percentage changes, protocol types, and multi-chain deployments across 1,700+ decentralized exchanges, aggregators, and prediction venues from the official DefiLlama DEXs Overview REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-dex-volumes.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-dex-volumes" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 180 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "chainName": "Ethereum",
+    "tvlRank": 1,
+    "tvlUsd": 32236762224.93,
+    "tvlBillionsUsd": 32.2368,
+    "tokenSymbol": "ETH",
+    "geckoId": "ethereum",
+    "gasTokenGeckoId": "ethereum",
+    "chainId": 1,
+    "cmcId": "1027",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Ethereum",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Solana",
+    "tvlRank": 2,
+    "tvlUsd": 4019476812.37,
+    "tvlBillionsUsd": 4.0195,
+    "tokenSymbol": "SOL",
+    "geckoId": "solana",
+    "gasTokenGeckoId": "solana",
+    "chainId": null,
+    "cmcId": "5426",
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/Solana",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Tron",
+    "tvlRank": 3,
+    "tvlUsd": 3935299349.93,
+    "tvlBillionsUsd": 3.9353,
+    "tokenSymbol": "TRX",
+    "geckoId": "tron",
+    "gasTokenGeckoId": "tron",
+    "chainId": null,
+    "cmcId": "1958",
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/Tron",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Base",
+    "tvlRank": 4,
+    "tvlUsd": 3866606294.57,
+    "tvlBillionsUsd": 3.8666,
+    "tokenSymbol": null,
+    "geckoId": null,
+    "gasTokenGeckoId": "ethereum",
+    "chainId": 8453,
+    "cmcId": null,
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Base",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "BSC",
+    "tvlRank": 5,
+    "tvlUsd": 3601800067.11,
+    "tvlBillionsUsd": 3.6018,
+    "tokenSymbol": "BNB",
+    "geckoId": "binancecoin",
+    "gasTokenGeckoId": "binancecoin",
+    "chainId": 56,
+    "cmcId": "1839",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/BSC",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Hyperliquid L1",
+    "tvlRank": 6,
+    "tvlUsd": 2279134394.42,
+    "tvlBillionsUsd": 2.2791,
+    "tokenSymbol": "HYPE",
+    "geckoId": "hyperliquid",
+    "gasTokenGeckoId": "hyperliquid",
+    "chainId": null,
+    "cmcId": "32196",
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/Hyperliquid%20L1",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Arbitrum",
+    "tvlRank": 7,
+    "tvlUsd": 1061215160.85,
+    "tvlBillionsUsd": 1.0612,
+    "tokenSymbol": "ARB",
+    "geckoId": "arbitrum",
+    "gasTokenGeckoId": "ethereum",
+    "chainId": 42161,
+    "cmcId": "11841",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Arbitrum",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Robinhood Chain",
+    "tvlRank": 8,
+    "tvlUsd": 959487050.07,
+    "tvlBillionsUsd": 0.9595,
+    "tokenSymbol": null,
+    "geckoId": null,
+    "gasTokenGeckoId": "ethereum",
+    "chainId": 4663,
+    "cmcId": null,
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Robinhood%20Chain",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Ink",
+    "tvlRank": 9,
+    "tvlUsd": 696989259.14,
+    "tvlBillionsUsd": 0.697,
+    "tokenSymbol": null,
+    "geckoId": null,
+    "gasTokenGeckoId": "ethereum",
+    "chainId": 57073,
+    "cmcId": null,
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Ink",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Monad",
+    "tvlRank": 10,
+    "tvlUsd": 628744420.77,
+    "tvlBillionsUsd": 0.6287,
+    "tokenSymbol": "MON",
+    "geckoId": "monad",
+    "gasTokenGeckoId": "monad",
+    "chainId": 143,
+    "cmcId": "30495",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Monad",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Polygon",
+    "tvlRank": 11,
+    "tvlUsd": 594924321.32,
+    "tvlBillionsUsd": 0.5949,
+    "tokenSymbol": "POL",
+    "geckoId": "polygon-ecosystem-token",
+    "gasTokenGeckoId": "polygon-ecosystem-token",
+    "chainId": 137,
+    "cmcId": "28321",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Polygon",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Arc",
+    "tvlRank": 12,
+    "tvlUsd": 574988990.89,
+    "tvlBillionsUsd": 0.575,
+    "tokenSymbol": null,
+    "geckoId": null,
+    "gasTokenGeckoId": null,
+    "chainId": 5042,
+    "cmcId": null,
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Arc",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Bitcoin",
+    "tvlRank": 13,
+    "tvlUsd": 541910311.79,
+    "tvlBillionsUsd": 0.5419,
+    "tokenSymbol": "BTC",
+    "geckoId": "bitcoin",
+    "gasTokenGeckoId": "bitcoin",
+    "chainId": null,
+    "cmcId": "1",
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/Bitcoin",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Anubis",
+    "tvlRank": 14,
+    "tvlUsd": 447198211.68,
+    "tvlBillionsUsd": 0.4472,
+    "tokenSymbol": null,
+    "geckoId": null,
+    "gasTokenGeckoId": null,
+    "chainId": null,
+    "cmcId": null,
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/Anubis",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Avalanche",
+    "tvlRank": 15,
+    "tvlUsd": 416014682.23,
+    "tvlBillionsUsd": 0.416,
+    "tokenSymbol": "AVAX",
+    "geckoId": "avalanche-2",
+    "gasTokenGeckoId": "avalanche-2",
+    "chainId": 43114,
+    "cmcId": "5805",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Avalanche",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Stable",
+    "tvlRank": 16,
+    "tvlUsd": 385201448.39,
+    "tvlBillionsUsd": 0.3852,
+    "tokenSymbol": "STABLE",
+    "geckoId": "stable-2",
+    "gasTokenGeckoId": "usdt0",
+    "chainId": 988,
+    "cmcId": null,
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Stable",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "OP Mainnet",
+    "tvlRank": 17,
+    "tvlUsd": 363992750.32,
+    "tvlBillionsUsd": 0.364,
+    "tokenSymbol": "OP",
+    "geckoId": "optimism",
+    "gasTokenGeckoId": "ethereum",
+    "chainId": 10,
+    "cmcId": "11840",
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/OP%20Mainnet",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Sui",
+    "tvlRank": 18,
+    "tvlUsd": 345827101.88,
+    "tvlBillionsUsd": 0.3458,
+    "tokenSymbol": "SUI",
+    "geckoId": "sui",
+    "gasTokenGeckoId": "sui",
+    "chainId": null,
+    "cmcId": "20947",
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/Sui",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "Plasma",
+    "tvlRank": 19,
+    "tvlUsd": 341817399.56,
+    "tvlBillionsUsd": 0.3418,
+    "tokenSymbol": "XPL",
+    "geckoId": "plasma",
+    "gasTokenGeckoId": "plasma",
+    "chainId": 9745,
+    "cmcId": null,
+    "isEvmChain": true,
+    "defillamaUrl": "https://defillama.com/chain/Plasma",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  },
+  {
+    "chainName": "X Layer",
+    "tvlRank": 20,
+    "tvlUsd": 337711117.8,
+    "tvlBillionsUsd": 0.3377,
+    "tokenSymbol": "OKB",
+    "geckoId": "okb",
+    "gasTokenGeckoId": "okb",
+    "chainId": null,
+    "cmcId": null,
+    "isEvmChain": false,
+    "defillamaUrl": "https://defillama.com/chain/X%20Layer",
+    "scrapedAt": "2026-12-17T19:14:55.787382+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'defillama-chains-tvl-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>
