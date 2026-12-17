@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form 1-Z Reg A Exit Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Form 1-Z &amp; 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-1z-rega-exits.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form 1-Z Reg A Exit Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Form 1-Z &amp; 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-1z-rega-exits.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form 1-Z Reg A Exit Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Form 1-Z &amp; 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form 1-Z Reg A Exit Reports API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-1z-rega-exits.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-1z-rega-exits"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form 1-Z Reg A Exit Reports API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset\u2014no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form 1-Z Reg A Exit Reports API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-1z-rega-exits straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">204 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-1z-rega-exits</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form 1-Z Reg A Exit Reports API</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Form 1-Z &amp; 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-1z-rega-exits" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-1z-rega-exits</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR EFTS &amp; Form 1-Z Archives XML — Streams live US SEC Regulation A exit and Tier 2 suspension reports (Form 1-Z and 1-Z/A) and parses primary_doc.xml disclosures with .htm/SGML fallbacks.</li><li>Proceeds, Securities &amp; Price Benchmarking — Extracts qualificationDate, securitiesQualifiedSold, securitiesSold, pricePerSecurity, and issuerNetProceedsUsd with optional minNetProceedsUsd filtering.</li><li>Service-Provider Fee Transparency — Captures underwriterName, underwriterFeesUsd, auditorName, auditorFeesUsd, legalFirmName, legalFeesUsd, and approxRecordHolders on Tier 2 suspensions.</li><li>Filing Scope &amp; Full-Text Search — Supports ALL_1Z, INITIAL_1Z, and AMENDED_1ZA filters across 90d, 1y, or 3y UTC windows alongside full-text EFTS searchQuery targeting.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-1z-rega-exits</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>accessionNumber</th><th>formType</th><th>issuerName</th><th>stateOrCountry</th><th>securitiesSold</th><th>issuerNetProceedsUsd</th><th>fileDate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="0001213900-26-130204">0001213900-26-130204</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="Central RoRo, LLC">Central RoRo, LLC</td><td class="cell-truncate" title="AZ">AZ</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001099910-26-000313">0001099910-26-000313</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="Medical Care Technologies Inc.">Medical Care Technologies Inc.</td><td class="cell-truncate" title="AZ">AZ</td><td class="cell-truncate" title="1437700010">1437700010</td><td class="cell-truncate" title="245676">245676</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td></tr>
+<tr><td class="cell-truncate" title="0001213900-26-113169">0001213900-26-113169</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="A-Game Beverages, Inc.">A-Game Beverages, Inc.</td><td class="cell-truncate" title="FL">FL</td><td class="cell-truncate" title="89000">89000</td><td class="cell-truncate" title="89000">89000</td><td class="cell-truncate" title="2026-10-28">2026-10-28</td></tr>
+<tr><td class="cell-truncate" title="0001096906-26-001589">0001096906-26-001589</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="Robert Ventures Holdings LLC">Robert Ventures Holdings LLC</td><td class="cell-truncate" title="DE">DE</td><td class="cell-truncate" title="1714610">1714610</td><td class="cell-truncate" title="1561326">1561326</td><td class="cell-truncate" title="2026-10-21">2026-10-21</td></tr>
+<tr><td class="cell-truncate" title="0001104659-26-115145">0001104659-26-115145</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="Howloo, Inc.">Howloo, Inc.</td><td class="cell-truncate" title="FL">FL</td><td class="cell-truncate" title="515765">515765</td><td class="cell-truncate" title="1442437.38">1442437.38</td><td class="cell-truncate" title="2026-10-13">2026-10-13</td></tr>
+<tr><td class="cell-truncate" title="0001493152-26-045890">0001493152-26-045890</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="McQueen Labs Series, LLC">McQueen Labs Series, LLC</td><td class="cell-truncate" title="FL">FL</td><td class="cell-truncate" title="78443">78443</td><td class="cell-truncate" title="1564937.85">1564937.85</td><td class="cell-truncate" title="2026-10-06">2026-10-06</td></tr>
+<tr><td class="cell-truncate" title="0001493152-26-044094">0001493152-26-044094</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="DAKOTA REAL ESTATE INVESTMENT TRUST">DAKOTA REAL ESTATE INVESTMENT TRUST</td><td class="cell-truncate" title="ND">ND</td><td class="cell-truncate" title="6888458">6888458</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="2026-09-24">2026-09-24</td></tr>
+<tr><td class="cell-truncate" title="0001683168-26-007234">0001683168-26-007234</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="Sixty Six Oilfield Services, Inc.">Sixty Six Oilfield Services, Inc.</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-09-18">2026-09-18</td></tr>
+<tr><td class="cell-truncate" title="0001104659-26-108856">0001104659-26-108856</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="GK Investment Holdings III, LLC">GK Investment Holdings III, LLC</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="854000">854000</td><td class="cell-truncate" title="636201">636201</td><td class="cell-truncate" title="2026-09-18">2026-09-18</td></tr>
+<tr><td class="cell-truncate" title="0001477932-26-005536">0001477932-26-005536</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="Ex-Im America Ltd">Ex-Im America Ltd</td><td class="cell-truncate" title="AZ">AZ</td><td class="cell-truncate" title="70893">70893</td><td class="cell-truncate" title="77300">77300</td><td class="cell-truncate" title="2026-09-11">2026-09-11</td></tr>
+<tr><td class="cell-truncate" title="0001591615-26-000003">0001591615-26-000003</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="VirExit Technologies, Inc.">VirExit Technologies, Inc.</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="89500000">89500000</td><td class="cell-truncate" title="163600">163600</td><td class="cell-truncate" title="2026-09-10">2026-09-10</td></tr>
+<tr><td class="cell-truncate" title="0001903596-26-000349">0001903596-26-000349</td><td class="cell-truncate" title="1-Z">1-Z</td><td class="cell-truncate" title="1812 Brewing Company, Inc.">1812 Brewing Company, Inc.</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="3286940000">3286940000</td><td class="cell-truncate" title="1521516">1521516</td><td class="cell-truncate" title="2026-09-09">2026-09-09</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130204&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001991899&quot;,
+    &quot;issuerName&quot;: &quot;Central RoRo, LLC&quot;,
+    &quot;city&quot;: &quot;Phoenix&quot;,
+    &quot;stateOrCountry&quot;: &quot;AZ&quot;,
+    &quot;phone&quot;: &quot;800-617-8981&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12658&quot;,
+    &quot;qualificationDate&quot;: &quot;2025-12-10&quot;,
+    &quot;securitiesQualifiedSold&quot;: 150000,
+    &quot;securitiesSold&quot;: 0,
+    &quot;pricePerSecurity&quot;: 500,
+    &quot;issuerNetProceedsUsd&quot;: 0,
+    &quot;underwriterName&quot;: &quot;DealMaker Securities, LLC&quot;,
+    &quot;underwriterFeesUsd&quot;: 61500,
+    &quot;auditorName&quot;: &quot;Artesian CPA, LLC&quot;,
+    &quot;auditorFeesUsd&quot;: 250000,
+    &quot;legalFirmName&quot;: &quot;Bevilacqua PLLC&quot;,
+    &quot;legalFeesUsd&quot;: 250000,
+    &quot;approxRecordHolders&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1991899/000121390026130204/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001099910-26-000313&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001404593&quot;,
+    &quot;issuerName&quot;: &quot;Medical Care Technologies Inc.&quot;,
+    &quot;city&quot;: &quot;Mesa&quot;,
+    &quot;stateOrCountry&quot;: &quot;AZ&quot;,
+    &quot;phone&quot;: &quot;480-988-5847&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12484&quot;,
+    &quot;qualificationDate&quot;: &quot;2024-12-05&quot;,
+    &quot;securitiesQualifiedSold&quot;: 2000000000,
+    &quot;securitiesSold&quot;: 1437700010,
+    &quot;pricePerSecurity&quot;: 0.0001,
+    &quot;issuerNetProceedsUsd&quot;: 245676,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: &quot;Jonathan D. Leinwand, P.A&quot;,
+    &quot;legalFeesUsd&quot;: 20000,
+    &quot;approxRecordHolders&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-11-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1404593/000109991026000313/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-113169&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001838675&quot;,
+    &quot;issuerName&quot;: &quot;A-Game Beverages, Inc.&quot;,
+    &quot;city&quot;: &quot;Clermont&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phone&quot;: &quot;4692312868&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-11442&quot;,
+    &quot;qualificationDate&quot;: &quot;2021-03-17&quot;,
+    &quot;securitiesQualifiedSold&quot;: 20000000,
+    &quot;securitiesSold&quot;: 89000,
+    &quot;pricePerSecurity&quot;: 1,
+    &quot;issuerNetProceedsUsd&quot;: 89000,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: 0,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: 0,
+    &quot;legalFirmName&quot;: null,
+    &quot;legalFeesUsd&quot;: 0,
+    &quot;approxRecordHolders&quot;: 27,
+    &quot;fileDate&quot;: &quot;2026-10-28&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1838675/000121390026113169/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001096906-26-001589&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001991519&quot;,
+    &quot;issuerName&quot;: &quot;Robert Ventures Holdings LLC&quot;,
+    &quot;city&quot;: &quot;Wilmington&quot;,
+    &quot;stateOrCountry&quot;: &quot;DE&quot;,
+    &quot;phone&quot;: &quot;302-404-6341&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12331&quot;,
+    &quot;qualificationDate&quot;: &quot;2024-09-27&quot;,
+    &quot;securitiesQualifiedSold&quot;: 75000000,
+    &quot;securitiesSold&quot;: 1714610,
+    &quot;pricePerSecurity&quot;: 10,
+    &quot;issuerNetProceedsUsd&quot;: 1561326,
+    &quot;underwriterName&quot;: &quot;None (self-underwritten, best-efforts, no broker-dealer)&quot;,
+    &quot;underwriterFeesUsd&quot;: 0,
+    &quot;auditorName&quot;: &quot;Abdi Sheikh-Ali, CPA, PLLC&quot;,
+    &quot;auditorFeesUsd&quot;: 33183,
+    &quot;legalFirmName&quot;: &quot;Dodson Robinette PLLC (offering statement); Solon Law, PC (reports and amendments)&quot;,
+    &quot;legalFeesUsd&quot;: 64875,
+    &quot;approxRecordHolders&quot;: 85,
+    &quot;fileDate&quot;: &quot;2026-10-21&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1991519/000109690626001589/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-115145&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001967269&quot;,
+    &quot;issuerName&quot;: &quot;Howloo, Inc.&quot;,
+    &quot;city&quot;: &quot;Fort Pierce&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phone&quot;: &quot;941-237-0287&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12359&quot;,
+    &quot;qualificationDate&quot;: &quot;2024-03-01&quot;,
+    &quot;securitiesQualifiedSold&quot;: 2335091,
+    &quot;securitiesSold&quot;: 515765,
+    &quot;pricePerSecurity&quot;: 3.79,
+    &quot;issuerNetProceedsUsd&quot;: 1442437.38,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: &quot;SetApart FS&quot;,
+    &quot;auditorFeesUsd&quot;: 20875,
+    &quot;legalFirmName&quot;: &quot;Alliance Legal Partners, Inc.&quot;,
+    &quot;legalFeesUsd&quot;: 40000,
+    &quot;approxRecordHolders&quot;: 31,
+    &quot;fileDate&quot;: &quot;2026-10-13&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1967269/000110465926115145/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-045890&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0002025795&quot;,
+    &quot;issuerName&quot;: &quot;McQueen Labs Series, LLC&quot;,
+    &quot;city&quot;: &quot;MIAMI&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phone&quot;: &quot;786-440-8532&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12450&quot;,
+    &quot;qualificationDate&quot;: &quot;2024-10-23&quot;,
+    &quot;securitiesQualifiedSold&quot;: 148473,
+    &quot;securitiesSold&quot;: 78443,
+    &quot;pricePerSecurity&quot;: 20,
+    &quot;issuerNetProceedsUsd&quot;: 1564937.85,
+    &quot;underwriterName&quot;: &quot;Rialto Markets LLC&quot;,
+    &quot;underwriterFeesUsd&quot;: 3922.15,
+    &quot;auditorName&quot;: &quot;Smart Solutions CPA&quot;,
+    &quot;auditorFeesUsd&quot;: 7200,
+    &quot;legalFirmName&quot;: &quot;Anthony, Linder &amp; Cacomanolis, PLLC&quot;,
+    &quot;legalFeesUsd&quot;: 75000,
+    &quot;approxRecordHolders&quot;: 156,
+    &quot;fileDate&quot;: &quot;2026-10-06&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2025795/000149315226045890/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-044094&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001074922&quot;,
+    &quot;issuerName&quot;: &quot;DAKOTA REAL ESTATE INVESTMENT TRUST&quot;,
+    &quot;city&quot;: &quot;FARGO&quot;,
+    &quot;stateOrCountry&quot;: &quot;ND&quot;,
+    &quot;phone&quot;: &quot;701-239-6879&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12667&quot;,
+    &quot;qualificationDate&quot;: &quot;2025-11-18&quot;,
+    &quot;securitiesQualifiedSold&quot;: 10568275,
+    &quot;securitiesSold&quot;: 6888458,
+    &quot;pricePerSecurity&quot;: 18.05,
+    &quot;issuerNetProceedsUsd&quot;: 0,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: 0,
+    &quot;auditorName&quot;: &quot;Eide Bailly&quot;,
+    &quot;auditorFeesUsd&quot;: 5730,
+    &quot;legalFirmName&quot;: &quot;Randy Sparling&quot;,
+    &quot;legalFeesUsd&quot;: 9900,
+    &quot;approxRecordHolders&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-09-24&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1074922/000149315226044094/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-007234&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001935435&quot;,
+    &quot;issuerName&quot;: &quot;Sixty Six Oilfield Services, Inc.&quot;,
+    &quot;city&quot;: &quot;Flushing&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;1-416-428-0963&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-11923&quot;,
+    &quot;qualificationDate&quot;: &quot;2022-10-31&quot;,
+    &quot;securitiesQualifiedSold&quot;: 10000000000,
+    &quot;securitiesSold&quot;: 0,
+    &quot;pricePerSecurity&quot;: 0.001,
+    &quot;issuerNetProceedsUsd&quot;: null,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: null,
+    &quot;legalFeesUsd&quot;: null,
+    &quot;approxRecordHolders&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-09-18&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1935435/000168316826007234/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-108856&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0002072338&quot;,
+    &quot;issuerName&quot;: &quot;GK Investment Holdings III, LLC&quot;,
+    &quot;city&quot;: &quot;Barrington&quot;,
+    &quot;stateOrCountry&quot;: &quot;IL&quot;,
+    &quot;phone&quot;: &quot;847-277-9930&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12626&quot;,
+    &quot;qualificationDate&quot;: &quot;2025-08-18&quot;,
+    &quot;securitiesQualifiedSold&quot;: 75000000,
+    &quot;securitiesSold&quot;: 854000,
+    &quot;pricePerSecurity&quot;: 1000,
+    &quot;issuerNetProceedsUsd&quot;: 636201,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: &quot;Williams Mullen&quot;,
+    &quot;legalFeesUsd&quot;: 105000,
+    &quot;approxRecordHolders&quot;: 3,
+    &quot;fileDate&quot;: &quot;2026-09-18&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2072338/000110465926108856/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001477932-26-005536&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0002043188&quot;,
+    &quot;issuerName&quot;: &quot;Ex-Im America Ltd&quot;,
+    &quot;city&quot;: &quot;Scottsdale&quot;,
+    &quot;stateOrCountry&quot;: &quot;AZ&quot;,
+    &quot;phone&quot;: &quot;928-245-9049&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12542&quot;,
+    &quot;qualificationDate&quot;: &quot;2025-05-19&quot;,
+    &quot;securitiesQualifiedSold&quot;: 10000000,
+    &quot;securitiesSold&quot;: 70893,
+    &quot;pricePerSecurity&quot;: 1.5,
+    &quot;issuerNetProceedsUsd&quot;: 77300,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: 0,
+    &quot;auditorName&quot;: &quot;None. Tier 1 financial statements were unaudited.&quot;,
+    &quot;auditorFeesUsd&quot;: 0,
+    &quot;legalFirmName&quot;: &quot;Jones &amp; Haley P.C.&quot;,
+    &quot;legalFeesUsd&quot;: 0,
+    &quot;approxRecordHolders&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-09-11&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2043188/000147793226005536/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001591615-26-000003&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001591615&quot;,
+    &quot;issuerName&quot;: &quot;VirExit Technologies, Inc.&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;814-339-3182&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-11785&quot;,
+    &quot;qualificationDate&quot;: &quot;2022-05-31&quot;,
+    &quot;securitiesQualifiedSold&quot;: 2500000000,
+    &quot;securitiesSold&quot;: 89500000,
+    &quot;pricePerSecurity&quot;: 0.002,
+    &quot;issuerNetProceedsUsd&quot;: 163600,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: &quot;Sonfield &amp; Sonfield&quot;,
+    &quot;legalFeesUsd&quot;: 15400,
+    &quot;approxRecordHolders&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-09-10&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1591615/000159161526000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001903596-26-000349&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0000884380&quot;,
+    &quot;issuerName&quot;: &quot;1812 Brewing Company, Inc.&quot;,
+    &quot;city&quot;: &quot;Watertown&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;315-788-1812&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-11768&quot;,
+    &quot;qualificationDate&quot;: &quot;2022-02-22&quot;,
+    &quot;securitiesQualifiedSold&quot;: 3333333333,
+    &quot;securitiesSold&quot;: 3286940000,
+    &quot;pricePerSecurity&quot;: 0.0005,
+    &quot;issuerNetProceedsUsd&quot;: 1521516,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: &quot;Jeff Turner, Esq&quot;,
+    &quot;legalFeesUsd&quot;: 15000,
+    &quot;approxRecordHolders&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-09-09&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/884380/000190359626000349/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-040984&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0002048539&quot;,
+    &quot;issuerName&quot;: &quot;Musicow US Vol. 1 LLC&quot;,
+    &quot;city&quot;: &quot;Beverly Hills&quot;,
+    &quot;stateOrCountry&quot;: &quot;CA&quot;,
+    &quot;phone&quot;: &quot;213-566-2525&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12581&quot;,
+    &quot;qualificationDate&quot;: &quot;2025-05-30&quot;,
+    &quot;securitiesQualifiedSold&quot;: 3702,
+    &quot;securitiesSold&quot;: 533,
+    &quot;pricePerSecurity&quot;: 20,
+    &quot;issuerNetProceedsUsd&quot;: 10660,
+    &quot;underwriterName&quot;: &quot;Rialto Markets LLC&quot;,
+    &quot;underwriterFeesUsd&quot;: 106.6,
+    &quot;auditorName&quot;: &quot;Artesian CPA&quot;,
+    &quot;auditorFeesUsd&quot;: 8000,
+    &quot;legalFirmName&quot;: &quot;Anthony, Linder &amp; Cacomanolis, PLLC&quot;,
+    &quot;legalFeesUsd&quot;: 125000,
+    &quot;approxRecordHolders&quot;: 24,
+    &quot;fileDate&quot;: &quot;2026-09-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2048539/000149315226040984/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001096906-26-001302&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0002083128&quot;,
+    &quot;issuerName&quot;: &quot;Global Interchange, Inc.&quot;,
+    &quot;city&quot;: &quot;Palm Springs&quot;,
+    &quot;stateOrCountry&quot;: &quot;CA&quot;,
+    &quot;phone&quot;: &quot;760-770-6334&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12656&quot;,
+    &quot;qualificationDate&quot;: &quot;2026-01-13&quot;,
+    &quot;securitiesQualifiedSold&quot;: 5433333,
+    &quot;securitiesSold&quot;: 0,
+    &quot;pricePerSecurity&quot;: 3,
+    &quot;issuerNetProceedsUsd&quot;: 0,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: &quot;Capital Markets Law Group LLP&quot;,
+    &quot;legalFeesUsd&quot;: 15000,
+    &quot;approxRecordHolders&quot;: 24,
+    &quot;fileDate&quot;: &quot;2026-08-25&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2083128/000109690626001302/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-038844&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0000924095&quot;,
+    &quot;issuerName&quot;: &quot;Metavesco, Inc.&quot;,
+    &quot;city&quot;: &quot;Cumming&quot;,
+    &quot;stateOrCountry&quot;: &quot;GA&quot;,
+    &quot;phone&quot;: &quot;678-341-5898&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12608&quot;,
+    &quot;qualificationDate&quot;: &quot;2025-07-22&quot;,
+    &quot;securitiesQualifiedSold&quot;: 1185000000,
+    &quot;securitiesSold&quot;: 1171691667,
+    &quot;pricePerSecurity&quot;: 0.0008,
+    &quot;issuerNetProceedsUsd&quot;: 843020,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: &quot;Newlan Law Firm, PLLC&quot;,
+    &quot;legalFeesUsd&quot;: 22500,
+    &quot;approxRecordHolders&quot;: 32,
+    &quot;fileDate&quot;: &quot;2026-08-18&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/924095/000149315226038844/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001096906-26-001033&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0002000719&quot;,
+    &quot;issuerName&quot;: &quot;PARADYME FUND A II, LLC&quot;,
+    &quot;city&quot;: &quot;Lake Havasu City&quot;,
+    &quot;stateOrCountry&quot;: &quot;AZ&quot;,
+    &quot;phone&quot;: &quot;800-560-5215&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12449&quot;,
+    &quot;qualificationDate&quot;: &quot;2024-08-12&quot;,
+    &quot;securitiesQualifiedSold&quot;: 15000,
+    &quot;securitiesSold&quot;: 2382,
+    &quot;pricePerSecurity&quot;: 1000,
+    &quot;issuerNetProceedsUsd&quot;: 2382000,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: 0,
+    &quot;auditorName&quot;: &quot;IndigoSpire&quot;,
+    &quot;auditorFeesUsd&quot;: 12500,
+    &quot;legalFirmName&quot;: &quot;Dodson Robinette, PLLC&quot;,
+    &quot;legalFeesUsd&quot;: 50000,
+    &quot;approxRecordHolders&quot;: 124,
+    &quot;fileDate&quot;: &quot;2026-07-02&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2000719/000109690626001033/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-031029&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001977675&quot;,
+    &quot;issuerName&quot;: &quot;Masterworks 289, LLC&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;203-518-5172&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12281&quot;,
+    &quot;qualificationDate&quot;: null,
+    &quot;securitiesQualifiedSold&quot;: null,
+    &quot;securitiesSold&quot;: null,
+    &quot;pricePerSecurity&quot;: null,
+    &quot;issuerNetProceedsUsd&quot;: null,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: null,
+    &quot;legalFeesUsd&quot;: null,
+    &quot;approxRecordHolders&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-06-29&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1977675/000149315226031029/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-031028&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001977673&quot;,
+    &quot;issuerName&quot;: &quot;Masterworks 288, LLC&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;203-518-5172&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12275&quot;,
+    &quot;qualificationDate&quot;: null,
+    &quot;securitiesQualifiedSold&quot;: null,
+    &quot;securitiesSold&quot;: null,
+    &quot;pricePerSecurity&quot;: null,
+    &quot;issuerNetProceedsUsd&quot;: null,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: null,
+    &quot;legalFeesUsd&quot;: null,
+    &quot;approxRecordHolders&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-06-29&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1977673/000149315226031028/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-031027&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001976509&quot;,
+    &quot;issuerName&quot;: &quot;Masterworks 287, LLC&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;203-518-5172&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12265&quot;,
+    &quot;qualificationDate&quot;: null,
+    &quot;securitiesQualifiedSold&quot;: null,
+    &quot;securitiesSold&quot;: null,
+    &quot;pricePerSecurity&quot;: null,
+    &quot;issuerNetProceedsUsd&quot;: null,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: null,
+    &quot;legalFeesUsd&quot;: null,
+    &quot;approxRecordHolders&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-06-29&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1976509/000149315226031027/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-031026&quot;,
+    &quot;formType&quot;: &quot;1-Z&quot;,
+    &quot;cik&quot;: &quot;0001976545&quot;,
+    &quot;issuerName&quot;: &quot;Masterworks 286, LLC&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phone&quot;: &quot;203-518-5172&quot;,
+    &quot;commissionFileNumber&quot;: &quot;024-12261&quot;,
+    &quot;qualificationDate&quot;: null,
+    &quot;securitiesQualifiedSold&quot;: null,
+    &quot;securitiesSold&quot;: null,
+    &quot;pricePerSecurity&quot;: null,
+    &quot;issuerNetProceedsUsd&quot;: null,
+    &quot;underwriterName&quot;: null,
+    &quot;underwriterFeesUsd&quot;: null,
+    &quot;auditorName&quot;: null,
+    &quot;auditorFeesUsd&quot;: null,
+    &quot;legalFirmName&quot;: null,
+    &quot;legalFeesUsd&quot;: null,
+    &quot;approxRecordHolders&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-06-29&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1976545/000149315226031026/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:58:13.763801+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-1z-rega-exits</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-1z-rega-exits/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;formFilter&quot;: &quot;ALL_1Z&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;3y&quot;, &quot;minNetProceedsUsd&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_1Z&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;3y&quot;,
+  &quot;minNetProceedsUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-1z-rega-exits&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_1Z&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;3y&quot;,
+  &quot;minNetProceedsUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-1z-rega-exits&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-1z-rega-exits/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_1Z&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;3y&quot;,
+  &quot;minNetProceedsUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-1z-rega-exits&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-1z-rega-exits/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_1Z&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;3y&quot;,
+      &quot;minNetProceedsUsd&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-1z-rega-exits&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-1z-rega-exits</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_1Z">ALL_1Z</td><td>SEC Form 1-Z submission filter: &#x27;ALL_1Z&#x27; (both initial 1-Z and amended 1-Z/A), &#x27;INITIAL_1Z&#x27; (initial 1-Z exit filings only), or &#x27;AMENDED_1ZA&#x27; (amended 1-Z/A filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text SEC EFTS search query (e.g., &#x27;Real Estate&#x27;, &#x27;Securities&#x27;, &#x27;LLC&#x27;, &#x27;Units&#x27;). Leave blank to stream all recent filings.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="3y">3y</td><td>Lookback window from today (UTC) for SEC EDGAR Form 1-Z filing dates.</td></tr>
+<tr><td class="cell-mono">minNetProceedsUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Optional minimum issuer net proceeds in USD (&lt;issuerNetProceeds&gt;). Set to 0 to return all Form 1-Z filings including zero-proceeds terminations and suspension-only reports.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Form 1-Z Reg A exit records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form 1-Z Reg A Exit Reports API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form 1-Z Reg A Exit Reports API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-1z-rega-exits straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form 1-Z Reg A Exit Reports API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-1z-rega-exits" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 204 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-1u-rega-events.html">SEC Form 1-U Regulation A Current Events API</a></h3>
+    <p>Extract live US SEC Form 1-U and 1-U/A Regulation A current reports via official SEC EDGAR EFTS and Archives HTML, with CIK, SIC, locations, file numbers, conservative eventTopic classification (fundamental changes, distress/default, officer changes, distributions), and cover-body summaries.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-1u-rega-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-1u-rega-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-1k-rega-annuals.html">SEC Form 1-K Reg A Annual Reports API</a></h3>
+    <p>Extract live US SEC EDGAR Form 1-K &amp; 1-K/A Regulation A annual reports via official EFTS search and Archives XML/HTML: issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag, and summary excerpts.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-1k-rega-annuals.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-1k-rega-annuals" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-reg-a-offerings.html">SEC Reg A+ (Form 1-A) Offerings &amp; Financials API</a></h3>
+    <p>Query live US SEC EDGAR Form 1-A and Form 1-A/A Regulation A+ (&quot;mini-IPO&quot;) offerings via official EFTS search and primary_doc.xml parsing: Tier 1/Tier 2 classification, aggregate offering USD, net proceeds, balance sheet assets/cash, revenue, net income, employees, auditors, broker-dealers, and blue-sky jurisdictions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-reg-a-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-reg-a-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 204 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001213900-26-130204",
+    "formType": "1-Z",
+    "cik": "0001991899",
+    "issuerName": "Central RoRo, LLC",
+    "city": "Phoenix",
+    "stateOrCountry": "AZ",
+    "phone": "800-617-8981",
+    "commissionFileNumber": "024-12658",
+    "qualificationDate": "2025-12-10",
+    "securitiesQualifiedSold": 150000,
+    "securitiesSold": 0,
+    "pricePerSecurity": 500,
+    "issuerNetProceedsUsd": 0,
+    "underwriterName": "DealMaker Securities, LLC",
+    "underwriterFeesUsd": 61500,
+    "auditorName": "Artesian CPA, LLC",
+    "auditorFeesUsd": 250000,
+    "legalFirmName": "Bevilacqua PLLC",
+    "legalFeesUsd": 250000,
+    "approxRecordHolders": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1991899/000121390026130204/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001099910-26-000313",
+    "formType": "1-Z",
+    "cik": "0001404593",
+    "issuerName": "Medical Care Technologies Inc.",
+    "city": "Mesa",
+    "stateOrCountry": "AZ",
+    "phone": "480-988-5847",
+    "commissionFileNumber": "024-12484",
+    "qualificationDate": "2024-12-05",
+    "securitiesQualifiedSold": 2000000000,
+    "securitiesSold": 1437700010,
+    "pricePerSecurity": 0.0001,
+    "issuerNetProceedsUsd": 245676,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": "Jonathan D. Leinwand, P.A",
+    "legalFeesUsd": 20000,
+    "approxRecordHolders": null,
+    "fileDate": "2026-11-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1404593/000109991026000313/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-113169",
+    "formType": "1-Z",
+    "cik": "0001838675",
+    "issuerName": "A-Game Beverages, Inc.",
+    "city": "Clermont",
+    "stateOrCountry": "FL",
+    "phone": "4692312868",
+    "commissionFileNumber": "024-11442",
+    "qualificationDate": "2021-03-17",
+    "securitiesQualifiedSold": 20000000,
+    "securitiesSold": 89000,
+    "pricePerSecurity": 1,
+    "issuerNetProceedsUsd": 89000,
+    "underwriterName": null,
+    "underwriterFeesUsd": 0,
+    "auditorName": null,
+    "auditorFeesUsd": 0,
+    "legalFirmName": null,
+    "legalFeesUsd": 0,
+    "approxRecordHolders": 27,
+    "fileDate": "2026-10-28",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1838675/000121390026113169/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001096906-26-001589",
+    "formType": "1-Z",
+    "cik": "0001991519",
+    "issuerName": "Robert Ventures Holdings LLC",
+    "city": "Wilmington",
+    "stateOrCountry": "DE",
+    "phone": "302-404-6341",
+    "commissionFileNumber": "024-12331",
+    "qualificationDate": "2024-09-27",
+    "securitiesQualifiedSold": 75000000,
+    "securitiesSold": 1714610,
+    "pricePerSecurity": 10,
+    "issuerNetProceedsUsd": 1561326,
+    "underwriterName": "None (self-underwritten, best-efforts, no broker-dealer)",
+    "underwriterFeesUsd": 0,
+    "auditorName": "Abdi Sheikh-Ali, CPA, PLLC",
+    "auditorFeesUsd": 33183,
+    "legalFirmName": "Dodson Robinette PLLC (offering statement); Solon Law, PC (reports and amendments)",
+    "legalFeesUsd": 64875,
+    "approxRecordHolders": 85,
+    "fileDate": "2026-10-21",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1991519/000109690626001589/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-115145",
+    "formType": "1-Z",
+    "cik": "0001967269",
+    "issuerName": "Howloo, Inc.",
+    "city": "Fort Pierce",
+    "stateOrCountry": "FL",
+    "phone": "941-237-0287",
+    "commissionFileNumber": "024-12359",
+    "qualificationDate": "2024-03-01",
+    "securitiesQualifiedSold": 2335091,
+    "securitiesSold": 515765,
+    "pricePerSecurity": 3.79,
+    "issuerNetProceedsUsd": 1442437.38,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": "SetApart FS",
+    "auditorFeesUsd": 20875,
+    "legalFirmName": "Alliance Legal Partners, Inc.",
+    "legalFeesUsd": 40000,
+    "approxRecordHolders": 31,
+    "fileDate": "2026-10-13",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1967269/000110465926115145/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-045890",
+    "formType": "1-Z",
+    "cik": "0002025795",
+    "issuerName": "McQueen Labs Series, LLC",
+    "city": "MIAMI",
+    "stateOrCountry": "FL",
+    "phone": "786-440-8532",
+    "commissionFileNumber": "024-12450",
+    "qualificationDate": "2024-10-23",
+    "securitiesQualifiedSold": 148473,
+    "securitiesSold": 78443,
+    "pricePerSecurity": 20,
+    "issuerNetProceedsUsd": 1564937.85,
+    "underwriterName": "Rialto Markets LLC",
+    "underwriterFeesUsd": 3922.15,
+    "auditorName": "Smart Solutions CPA",
+    "auditorFeesUsd": 7200,
+    "legalFirmName": "Anthony, Linder & Cacomanolis, PLLC",
+    "legalFeesUsd": 75000,
+    "approxRecordHolders": 156,
+    "fileDate": "2026-10-06",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2025795/000149315226045890/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-044094",
+    "formType": "1-Z",
+    "cik": "0001074922",
+    "issuerName": "DAKOTA REAL ESTATE INVESTMENT TRUST",
+    "city": "FARGO",
+    "stateOrCountry": "ND",
+    "phone": "701-239-6879",
+    "commissionFileNumber": "024-12667",
+    "qualificationDate": "2025-11-18",
+    "securitiesQualifiedSold": 10568275,
+    "securitiesSold": 6888458,
+    "pricePerSecurity": 18.05,
+    "issuerNetProceedsUsd": 0,
+    "underwriterName": null,
+    "underwriterFeesUsd": 0,
+    "auditorName": "Eide Bailly",
+    "auditorFeesUsd": 5730,
+    "legalFirmName": "Randy Sparling",
+    "legalFeesUsd": 9900,
+    "approxRecordHolders": null,
+    "fileDate": "2026-09-24",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1074922/000149315226044094/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-007234",
+    "formType": "1-Z",
+    "cik": "0001935435",
+    "issuerName": "Sixty Six Oilfield Services, Inc.",
+    "city": "Flushing",
+    "stateOrCountry": "NY",
+    "phone": "1-416-428-0963",
+    "commissionFileNumber": "024-11923",
+    "qualificationDate": "2022-10-31",
+    "securitiesQualifiedSold": 10000000000,
+    "securitiesSold": 0,
+    "pricePerSecurity": 0.001,
+    "issuerNetProceedsUsd": null,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": null,
+    "legalFeesUsd": null,
+    "approxRecordHolders": null,
+    "fileDate": "2026-09-18",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1935435/000168316826007234/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-108856",
+    "formType": "1-Z",
+    "cik": "0002072338",
+    "issuerName": "GK Investment Holdings III, LLC",
+    "city": "Barrington",
+    "stateOrCountry": "IL",
+    "phone": "847-277-9930",
+    "commissionFileNumber": "024-12626",
+    "qualificationDate": "2025-08-18",
+    "securitiesQualifiedSold": 75000000,
+    "securitiesSold": 854000,
+    "pricePerSecurity": 1000,
+    "issuerNetProceedsUsd": 636201,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": "Williams Mullen",
+    "legalFeesUsd": 105000,
+    "approxRecordHolders": 3,
+    "fileDate": "2026-09-18",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2072338/000110465926108856/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001477932-26-005536",
+    "formType": "1-Z",
+    "cik": "0002043188",
+    "issuerName": "Ex-Im America Ltd",
+    "city": "Scottsdale",
+    "stateOrCountry": "AZ",
+    "phone": "928-245-9049",
+    "commissionFileNumber": "024-12542",
+    "qualificationDate": "2025-05-19",
+    "securitiesQualifiedSold": 10000000,
+    "securitiesSold": 70893,
+    "pricePerSecurity": 1.5,
+    "issuerNetProceedsUsd": 77300,
+    "underwriterName": null,
+    "underwriterFeesUsd": 0,
+    "auditorName": "None. Tier 1 financial statements were unaudited.",
+    "auditorFeesUsd": 0,
+    "legalFirmName": "Jones & Haley P.C.",
+    "legalFeesUsd": 0,
+    "approxRecordHolders": null,
+    "fileDate": "2026-09-11",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2043188/000147793226005536/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001591615-26-000003",
+    "formType": "1-Z",
+    "cik": "0001591615",
+    "issuerName": "VirExit Technologies, Inc.",
+    "city": "New York",
+    "stateOrCountry": "NY",
+    "phone": "814-339-3182",
+    "commissionFileNumber": "024-11785",
+    "qualificationDate": "2022-05-31",
+    "securitiesQualifiedSold": 2500000000,
+    "securitiesSold": 89500000,
+    "pricePerSecurity": 0.002,
+    "issuerNetProceedsUsd": 163600,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": "Sonfield & Sonfield",
+    "legalFeesUsd": 15400,
+    "approxRecordHolders": null,
+    "fileDate": "2026-09-10",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1591615/000159161526000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001903596-26-000349",
+    "formType": "1-Z",
+    "cik": "0000884380",
+    "issuerName": "1812 Brewing Company, Inc.",
+    "city": "Watertown",
+    "stateOrCountry": "NY",
+    "phone": "315-788-1812",
+    "commissionFileNumber": "024-11768",
+    "qualificationDate": "2022-02-22",
+    "securitiesQualifiedSold": 3333333333,
+    "securitiesSold": 3286940000,
+    "pricePerSecurity": 0.0005,
+    "issuerNetProceedsUsd": 1521516,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": "Jeff Turner, Esq",
+    "legalFeesUsd": 15000,
+    "approxRecordHolders": null,
+    "fileDate": "2026-09-09",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/884380/000190359626000349/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-040984",
+    "formType": "1-Z",
+    "cik": "0002048539",
+    "issuerName": "Musicow US Vol. 1 LLC",
+    "city": "Beverly Hills",
+    "stateOrCountry": "CA",
+    "phone": "213-566-2525",
+    "commissionFileNumber": "024-12581",
+    "qualificationDate": "2025-05-30",
+    "securitiesQualifiedSold": 3702,
+    "securitiesSold": 533,
+    "pricePerSecurity": 20,
+    "issuerNetProceedsUsd": 10660,
+    "underwriterName": "Rialto Markets LLC",
+    "underwriterFeesUsd": 106.6,
+    "auditorName": "Artesian CPA",
+    "auditorFeesUsd": 8000,
+    "legalFirmName": "Anthony, Linder & Cacomanolis, PLLC",
+    "legalFeesUsd": 125000,
+    "approxRecordHolders": 24,
+    "fileDate": "2026-09-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2048539/000149315226040984/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001096906-26-001302",
+    "formType": "1-Z",
+    "cik": "0002083128",
+    "issuerName": "Global Interchange, Inc.",
+    "city": "Palm Springs",
+    "stateOrCountry": "CA",
+    "phone": "760-770-6334",
+    "commissionFileNumber": "024-12656",
+    "qualificationDate": "2026-01-13",
+    "securitiesQualifiedSold": 5433333,
+    "securitiesSold": 0,
+    "pricePerSecurity": 3,
+    "issuerNetProceedsUsd": 0,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": "Capital Markets Law Group LLP",
+    "legalFeesUsd": 15000,
+    "approxRecordHolders": 24,
+    "fileDate": "2026-08-25",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2083128/000109690626001302/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-038844",
+    "formType": "1-Z",
+    "cik": "0000924095",
+    "issuerName": "Metavesco, Inc.",
+    "city": "Cumming",
+    "stateOrCountry": "GA",
+    "phone": "678-341-5898",
+    "commissionFileNumber": "024-12608",
+    "qualificationDate": "2025-07-22",
+    "securitiesQualifiedSold": 1185000000,
+    "securitiesSold": 1171691667,
+    "pricePerSecurity": 0.0008,
+    "issuerNetProceedsUsd": 843020,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": "Newlan Law Firm, PLLC",
+    "legalFeesUsd": 22500,
+    "approxRecordHolders": 32,
+    "fileDate": "2026-08-18",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/924095/000149315226038844/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001096906-26-001033",
+    "formType": "1-Z",
+    "cik": "0002000719",
+    "issuerName": "PARADYME FUND A II, LLC",
+    "city": "Lake Havasu City",
+    "stateOrCountry": "AZ",
+    "phone": "800-560-5215",
+    "commissionFileNumber": "024-12449",
+    "qualificationDate": "2024-08-12",
+    "securitiesQualifiedSold": 15000,
+    "securitiesSold": 2382,
+    "pricePerSecurity": 1000,
+    "issuerNetProceedsUsd": 2382000,
+    "underwriterName": null,
+    "underwriterFeesUsd": 0,
+    "auditorName": "IndigoSpire",
+    "auditorFeesUsd": 12500,
+    "legalFirmName": "Dodson Robinette, PLLC",
+    "legalFeesUsd": 50000,
+    "approxRecordHolders": 124,
+    "fileDate": "2026-07-02",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2000719/000109690626001033/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-031029",
+    "formType": "1-Z",
+    "cik": "0001977675",
+    "issuerName": "Masterworks 289, LLC",
+    "city": "New York",
+    "stateOrCountry": "NY",
+    "phone": "203-518-5172",
+    "commissionFileNumber": "024-12281",
+    "qualificationDate": null,
+    "securitiesQualifiedSold": null,
+    "securitiesSold": null,
+    "pricePerSecurity": null,
+    "issuerNetProceedsUsd": null,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": null,
+    "legalFeesUsd": null,
+    "approxRecordHolders": 0,
+    "fileDate": "2026-06-29",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1977675/000149315226031029/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-031028",
+    "formType": "1-Z",
+    "cik": "0001977673",
+    "issuerName": "Masterworks 288, LLC",
+    "city": "New York",
+    "stateOrCountry": "NY",
+    "phone": "203-518-5172",
+    "commissionFileNumber": "024-12275",
+    "qualificationDate": null,
+    "securitiesQualifiedSold": null,
+    "securitiesSold": null,
+    "pricePerSecurity": null,
+    "issuerNetProceedsUsd": null,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": null,
+    "legalFeesUsd": null,
+    "approxRecordHolders": 0,
+    "fileDate": "2026-06-29",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1977673/000149315226031028/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-031027",
+    "formType": "1-Z",
+    "cik": "0001976509",
+    "issuerName": "Masterworks 287, LLC",
+    "city": "New York",
+    "stateOrCountry": "NY",
+    "phone": "203-518-5172",
+    "commissionFileNumber": "024-12265",
+    "qualificationDate": null,
+    "securitiesQualifiedSold": null,
+    "securitiesSold": null,
+    "pricePerSecurity": null,
+    "issuerNetProceedsUsd": null,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": null,
+    "legalFeesUsd": null,
+    "approxRecordHolders": 0,
+    "fileDate": "2026-06-29",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1976509/000149315226031027/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-031026",
+    "formType": "1-Z",
+    "cik": "0001976545",
+    "issuerName": "Masterworks 286, LLC",
+    "city": "New York",
+    "stateOrCountry": "NY",
+    "phone": "203-518-5172",
+    "commissionFileNumber": "024-12261",
+    "qualificationDate": null,
+    "securitiesQualifiedSold": null,
+    "securitiesSold": null,
+    "pricePerSecurity": null,
+    "issuerNetProceedsUsd": null,
+    "underwriterName": null,
+    "underwriterFeesUsd": null,
+    "auditorName": null,
+    "auditorFeesUsd": null,
+    "legalFirmName": null,
+    "legalFeesUsd": null,
+    "approxRecordHolders": 0,
+    "fileDate": "2026-06-29",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1976545/000149315226031026/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:58:13.763801+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-1z-rega-exits-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

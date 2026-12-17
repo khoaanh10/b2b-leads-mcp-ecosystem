@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 198 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 204 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 198 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 204 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 198 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 204 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 198 Typed Convenience Methods ---
+    # --- 204 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -5039,9 +5039,147 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def search_openfda_substance_unii(
+        self,
+        *,
+        substance_class: str | None = None,
+        search_query: str | None = None,
+        require_formula: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-substance-unii`` for US FDA GSRS UNII chemical substance registry records."""
+        return self.run_actor(
+            "openfda-substance-unii",
+            _clean_camel_kwargs(
+                extra_input,
+                substance_class=substance_class,
+                search_query=search_query,
+                require_formula=require_formula,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_1u_rega_events(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-1u-rega-events`` for SEC EDGAR Form 1-U & 1-U/A Regulation A current events."""
+        return self.run_actor(
+            "sec-1u-rega-events",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_schedules_fed_debt(
+        self,
+        *,
+        debt_holder_type: str | None = None,
+        search_query: str | None = None,
+        lookback_months: int | None = None,
+        min_principal_mil: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-schedules-fed-debt`` for US Treasury Schedules of Federal Debt accounting records."""
+        return self.run_actor(
+            "treasury-schedules-fed-debt",
+            _clean_camel_kwargs(
+                extra_input,
+                debt_holder_type=debt_holder_type,
+                search_query=search_query,
+                lookback_months=lookback_months,
+                min_principal_mil=min_principal_mil,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_stablecoin_prices(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        usd_peg_range_only: bool | None = None,
+        min_deviation_bps: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-stablecoin-prices`` for DefiLlama stablecoin USD peg prices & depeg risk metrics."""
+        return self.run_actor(
+            "defillama-stablecoin-prices",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                usd_peg_range_only=usd_peg_range_only,
+                min_deviation_bps=min_deviation_bps,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_ma_municipal_advisors(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-ma-municipal-advisors`` for SEC EDGAR Form MA, MA/A & MA-A municipal advisor registrations."""
+        return self.run_actor(
+            "sec-ma-municipal-advisors",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                state_filter=state_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_1z_rega_exits(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        min_net_proceeds_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-1z-rega-exits`` for SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports."""
+        return self.run_actor(
+            "sec-1z-rega-exits",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                min_net_proceeds_usd=min_net_proceeds_usd,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 198 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 204 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -5134,7 +5272,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 198 Async Typed Convenience Methods ---
+    # --- 204 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -9849,6 +9987,144 @@ class AsyncB2BLeadsClient(_BaseClient):
                 min_interest_rate_pct=min_interest_rate_pct,
                 include_matured=include_matured,
                 sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_substance_unii(
+        self,
+        *,
+        substance_class: str | None = None,
+        search_query: str | None = None,
+        require_formula: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-substance-unii`` for US FDA GSRS UNII chemical substance registry records."""
+        return await self.run_actor(
+            "openfda-substance-unii",
+            _clean_camel_kwargs(
+                extra_input,
+                substance_class=substance_class,
+                search_query=search_query,
+                require_formula=require_formula,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_1u_rega_events(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-1u-rega-events`` for SEC EDGAR Form 1-U & 1-U/A Regulation A current events."""
+        return await self.run_actor(
+            "sec-1u-rega-events",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_schedules_fed_debt(
+        self,
+        *,
+        debt_holder_type: str | None = None,
+        search_query: str | None = None,
+        lookback_months: int | None = None,
+        min_principal_mil: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-schedules-fed-debt`` for US Treasury Schedules of Federal Debt accounting records."""
+        return await self.run_actor(
+            "treasury-schedules-fed-debt",
+            _clean_camel_kwargs(
+                extra_input,
+                debt_holder_type=debt_holder_type,
+                search_query=search_query,
+                lookback_months=lookback_months,
+                min_principal_mil=min_principal_mil,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_stablecoin_prices(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        usd_peg_range_only: bool | None = None,
+        min_deviation_bps: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-stablecoin-prices`` for DefiLlama stablecoin USD peg prices & depeg risk metrics."""
+        return await self.run_actor(
+            "defillama-stablecoin-prices",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                usd_peg_range_only=usd_peg_range_only,
+                min_deviation_bps=min_deviation_bps,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_ma_municipal_advisors(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-ma-municipal-advisors`` for SEC EDGAR Form MA, MA/A & MA-A municipal advisor registrations."""
+        return await self.run_actor(
+            "sec-ma-municipal-advisors",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                state_filter=state_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_1z_rega_exits(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        min_net_proceeds_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-1z-rega-exits`` for SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports."""
+        return await self.run_actor(
+            "sec-1z-rega-exits",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                min_net_proceeds_usd=min_net_proceeds_usd,
                 max_records=max_records,
             ),
         )

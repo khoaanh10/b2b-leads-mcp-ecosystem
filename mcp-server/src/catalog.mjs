@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 198 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 204 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -10363,6 +10363,300 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'openfda_substance_unii',
+    slug: 'openfda-substance-unii',
+    title: 'OpenFDA Substance & GSRS UNII Chemical Registry API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US FDA GSRS UNII substance records, preferred names, synonyms, CAS numbers, InChIKeys, molecular formulas, molecular weights, SMILES, and moiety counts via the official openFDA Substance API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        substanceClass: {
+          type: 'string',
+          description:
+            "Filter FDA GSRS substance records by classification ('ALL', 'chemical', 'protein', 'nucleicAcid', 'polymer', 'mixture', or 'structurallyDiverse').",
+          enum: ['ALL', 'chemical', 'protein', 'nucleicAcid', 'polymer', 'mixture', 'structurallyDiverse'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional substance name, UNII code, CAS Registry Number, or molecular formula (e.g., 'caffeine', '3G6A5W338E', '58-08-2', 'C8H10N4O2') or explicit openFDA Lucene query when a field colon is present (e.g., 'names.stdName:\"CAFFEINE\" AND substance_class:\"chemical\"').",
+          default: '',
+        },
+        requireFormula: {
+          type: 'boolean',
+          description:
+            'When enabled, filters results to substances that define a non-empty molecular formula (_exists_:structure.formula).',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA UNII substance records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_1u_rega_events',
+    slug: 'sec-1u-rega-events',
+    title: 'SEC Form 1-U Regulation A Current Events API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 1-U and 1-U/A Regulation A current reports via official SEC EDGAR EFTS and Archives HTML, with CIK, SIC, locations, file numbers, conservative eventTopic classification (fundamental changes, distress/default, officer changes, distributions), and cover-body summaries ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Form 1-U scope to extract: 'ALL_1U' (1-U & 1-U/A), 'INITIAL_1U' (initial Form 1-U reports only), or 'AMENDED_1UA' (amended Form 1-U/A reports only).",
+          enum: ['ALL_1U', 'INITIAL_1U', 'AMENDED_1UA'],
+          default: 'ALL_1U',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query ('q' parameter), such as 'dividend', 'default', 'distribution', 'resignation', or an issuer name. Leave blank to retrieve all recent Form 1-U filings.",
+          default: '',
+        },
+        issuerFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, co-filing entities, and EFTS display_names.',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.',
+          enum: ['30d', '90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and conservative eventTopic.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form 1-U records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_schedules_fed_debt',
+    slug: 'treasury-schedules-fed-debt',
+    title: 'US Treasury Schedules of Federal Debt API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US Treasury Schedules of Federal Debt accounting records across Debt Held by the Public and Intragovernmental Debt Holdings—including principal, accrued interest payable, and net unamortized balances—via the official Fiscal Data API v1 ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        debtHolderType: {
+          type: 'string',
+          description:
+            "Filter federal debt schedule records by holder category: 'ALL', 'Debt Held by the Public', or 'Intragovernmental Debt Holdings'.",
+          enum: ['ALL', 'Debt Held by the Public', 'Intragovernmental Debt Holdings'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matching securityClass1Desc, securityClass2Desc, or debtHolderType (e.g., 'Borrowings', 'Accrued Interest', 'Repayments', 'Balance').",
+          default: '',
+        },
+        lookbackMonths: {
+          type: 'integer',
+          description:
+            'Number of calendar months to look back from the current UTC date when filtering recordDate (1 to 240 months).',
+          minimum: 1,
+          maximum: 240,
+          default: 24,
+        },
+        minPrincipalMil: {
+          type: 'number',
+          description:
+            'Minimum absolute principal amount in millions of USD (abs(principalMilAmt or 0) >= minPrincipalMil). Set to 0 to include all schedule lines, including interest-only or null-principal items.',
+          minimum: 0,
+          maximum: 100000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Treasury Schedules of Federal Debt records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_stablecoin_prices',
+    slug: 'defillama-stablecoin-prices',
+    title: 'DefiLlama Stablecoin Peg Prices & Depeg Risk API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length, and depeg flags across 260+ stablecoins from the official DefiLlama Stablecoin Prices API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched stablecoins descending by USD peg deviation in bps (DEVIATION_DESC), 30d volatility % (VOLATILITY_DESC), historical snapshot days (HISTORY_DESC), or alphabetically by stablecoinId (ID_ASC).',
+          enum: ['DEVIATION_DESC', 'VOLATILITY_DESC', 'HISTORY_DESC', 'ID_ASC'],
+          default: 'DEVIATION_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matching stablecoinId (e.g., 'tether', 'usd-coin', 'usde', 'dai', 'eur').",
+          default: '',
+        },
+        usdPegRangeOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, returns only stablecoins whose latest price falls within the $0.75-$1.25 USD peg band (excluding non-USD pegs such as EUR, GBP, JPY, CHF, GOLD, and local fiat tokens).',
+          default: true,
+        },
+        minDeviationBps: {
+          type: 'number',
+          description:
+            'Minimum absolute deviation from $1.00 in basis points (0 to 10,000; 100 bps = 1%). Set to 50 to surface stablecoins flagged as depegged (>= $0.005 off peg).',
+          minimum: 0,
+          maximum: 10000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized stablecoin peg-price records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_ma_municipal_advisors',
+    slug: 'sec-ma-municipal-advisors',
+    title: 'SEC Form MA Municipal Advisors API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC EDGAR Form MA, MA/A, and MA-A municipal advisor registrations via official EFTS search and Archives XML: firm names, CRD numbers, EINs, MA & BD file numbers, compliance contacts, office addresses, and branch counts ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form MA filing type filter: 'ALL_MA' (initial MA, MA/A amendments, and MA-A annual updates), 'INITIAL_MA' (initial MA applications only), or 'AMENDED_MAA' (MA/A amendments and MA-A annual updates).",
+          enum: ['ALL_MA', 'INITIAL_MA', 'AMENDED_MAA'],
+          default: 'ALL_MA',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text SEC EFTS search query (e.g., 'Securities', 'Public Finance', 'Capital', 'Municipal'). Leave blank to stream all recent filings.",
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description:
+            "Optional 2-character US state or SEC country code matching principalState case-insensitively (e.g., 'TX', 'CA', 'NY', 'TN').",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) for SEC EDGAR Form MA filing dates.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC Form MA municipal advisor records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_1z_rega_exits',
+    slug: 'sec-1z-rega-exits',
+    title: 'SEC Form 1-Z Reg A Exit Reports API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form 1-Z submission filter: 'ALL_1Z' (both initial 1-Z and amended 1-Z/A), 'INITIAL_1Z' (initial 1-Z exit filings only), or 'AMENDED_1ZA' (amended 1-Z/A filings only).",
+          enum: ['ALL_1Z', 'INITIAL_1Z', 'AMENDED_1ZA'],
+          default: 'ALL_1Z',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text SEC EFTS search query (e.g., 'Real Estate', 'Securities', 'LLC', 'Units'). Leave blank to stream all recent filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) for SEC EDGAR Form 1-Z filing dates.',
+          enum: ['90d', '1y', '3y'],
+          default: '3y',
+        },
+        minNetProceedsUsd: {
+          type: 'number',
+          description:
+            'Optional minimum issuer net proceeds in USD (<issuerNetProceeds>). Set to 0 to return all Form 1-Z filings including zero-proceeds terminations and suspension-only reports.',
+          minimum: 0,
+          maximum: 10000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized SEC Form 1-Z Reg A exit records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -10407,7 +10701,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 198 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 204 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -10486,7 +10780,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 200 MCP tool definitions (2 helper meta-tools + 198 Apify Actor tools).
+ * Returns all 206 MCP tool definitions (2 helper meta-tools + 204 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

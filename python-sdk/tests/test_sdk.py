@@ -236,6 +236,12 @@ EXPECTED_SLUGS = {
     "sec-1k-rega-annuals",
     "sec-10d-abs-distributions",
     "treasury-tips-cpi",
+    "openfda-substance-unii",
+    "sec-1u-rega-events",
+    "treasury-schedules-fed-debt",
+    "defillama-stablecoin-prices",
+    "sec-ma-municipal-advisors",
+    "sec-1z-rega-exits",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -412,20 +418,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-1k-rega-annuals": 0.003,
     "sec-10d-abs-distributions": 0.003,
     "treasury-tips-cpi": 0.002,
+    "openfda-substance-unii": 0.002,
+    "sec-1u-rega-events": 0.003,
+    "treasury-schedules-fed-debt": 0.002,
+    "defillama-stablecoin-prices": 0.002,
+    "sec-ma-municipal-advisors": 0.003,
+    "sec-1z-rega-exits": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 198 Actors)
+# 1. Catalog & Client Method Coverage (All 204 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_198_actors() -> None:
-    assert len(ACTORS) == 198
+def test_catalog_contains_all_204_actors() -> None:
+    assert len(ACTORS) == 204
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 198
-    assert len(EXPECTED_SLUGS) == 198
-    assert len(HARD_PROTOCOL_PRICES) == 173
+    assert len({a.method_name for a in ACTORS}) == 204
+    assert len(EXPECTED_SLUGS) == 204
+    assert len(HARD_PROTOCOL_PRICES) == 179
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -436,7 +448,7 @@ def test_catalog_contains_all_198_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_198_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_204_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -474,11 +486,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 79
+    assert len(list_actors(category="Financial")) == 83
     assert len(list_actors(category="Healthcare")) == 24
-    assert len(list_actors(category="Government")) == 41
+    assert len(list_actors(category="Government")) == 42
     assert len(list_actors(category="B2B Enrichment")) == 12
-    assert len(list_actors(category="Web & Crypto")) == 19
+    assert len(list_actors(category="Web & Crypto")) == 20
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -553,7 +565,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_173_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_179_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1757,8 +1769,50 @@ def test_sync_client_all_173_hard_protocol_methods_mock_transport() -> None:
             sort_by="AUCTION_DESC",
             max_records=10,
         )
+        client.search_openfda_substance_unii(
+            substance_class="chemical",
+            search_query="caffeine",
+            require_formula=True,
+            max_records=10,
+        )
+        client.scrape_sec_1u_rega_events(
+            form_filter="ALL_1U",
+            search_query="distribution",
+            issuer_filter="RSE",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_treasury_schedules_fed_debt(
+            debt_holder_type="Debt Held by the Public",
+            search_query="Borrowings",
+            lookback_months=24,
+            min_principal_mil=1000,
+            max_records=10,
+        )
+        client.fetch_defillama_stablecoin_prices(
+            sort_by="DEVIATION_DESC",
+            search_query="usd",
+            usd_peg_range_only=True,
+            min_deviation_bps=50,
+            max_records=10,
+        )
+        client.scrape_sec_ma_municipal_advisors(
+            form_filter="ALL_MA",
+            search_query="Securities",
+            state_filter="NY",
+            date_range="1y",
+            max_records=10,
+        )
+        client.scrape_sec_1z_rega_exits(
+            form_filter="ALL_1Z",
+            search_query="Real Estate",
+            date_range="3y",
+            min_net_proceeds_usd=100000,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 173
+    assert len(requests_log) == 179
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3428,6 +3482,66 @@ def test_sync_client_all_173_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "openfda-substance-unii",
+            {
+                "substanceClass": "chemical",
+                "searchQuery": "caffeine",
+                "requireFormula": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-1u-rega-events",
+            {
+                "formFilter": "ALL_1U",
+                "searchQuery": "distribution",
+                "issuerFilter": "RSE",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-schedules-fed-debt",
+            {
+                "debtHolderType": "Debt Held by the Public",
+                "searchQuery": "Borrowings",
+                "lookbackMonths": 24,
+                "minPrincipalMil": 1000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-stablecoin-prices",
+            {
+                "sortBy": "DEVIATION_DESC",
+                "searchQuery": "usd",
+                "usdPegRangeOnly": True,
+                "minDeviationBps": 50,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-ma-municipal-advisors",
+            {
+                "formFilter": "ALL_MA",
+                "searchQuery": "Securities",
+                "stateFilter": "NY",
+                "dateRange": "1y",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-1z-rega-exits",
+            {
+                "formFilter": "ALL_1Z",
+                "searchQuery": "Real Estate",
+                "dateRange": "3y",
+                "minNetProceedsUsd": 100000,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4634,9 +4748,51 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 sort_by="REF_CPI_DESC",
                 max_records=5,
             )
+            await client.search_openfda_substance_unii(
+                substance_class="ALL",
+                search_query="3G6A5W338E",
+                require_formula=False,
+                max_records=5,
+            )
+            await client.scrape_sec_1u_rega_events(
+                form_filter="INITIAL_1U",
+                search_query="dividend",
+                issuer_filter="1st stREIT",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_treasury_schedules_fed_debt(
+                debt_holder_type="Intragovernmental Debt Holdings",
+                search_query="Accrued Interest",
+                lookback_months=12,
+                min_principal_mil=0,
+                max_records=5,
+            )
+            await client.fetch_defillama_stablecoin_prices(
+                sort_by="VOLATILITY_DESC",
+                search_query="tether",
+                usd_peg_range_only=False,
+                min_deviation_bps=0,
+                max_records=5,
+            )
+            await client.scrape_sec_ma_municipal_advisors(
+                form_filter="AMENDED_MAA",
+                search_query="Public Finance",
+                state_filter="TN",
+                date_range="90d",
+                max_records=5,
+            )
+            await client.scrape_sec_1z_rega_exits(
+                form_filter="INITIAL_1Z",
+                search_query="LLC",
+                date_range="1y",
+                min_net_proceeds_usd=0,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 164
+    assert len(captured) == 170
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -6124,6 +6280,66 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "openfda-substance-unii",
+            {
+                "substanceClass": "ALL",
+                "searchQuery": "3G6A5W338E",
+                "requireFormula": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-1u-rega-events",
+            {
+                "formFilter": "INITIAL_1U",
+                "searchQuery": "dividend",
+                "issuerFilter": "1st stREIT",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-schedules-fed-debt",
+            {
+                "debtHolderType": "Intragovernmental Debt Holdings",
+                "searchQuery": "Accrued Interest",
+                "lookbackMonths": 12,
+                "minPrincipalMil": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-stablecoin-prices",
+            {
+                "sortBy": "VOLATILITY_DESC",
+                "searchQuery": "tether",
+                "usdPegRangeOnly": False,
+                "minDeviationBps": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-ma-municipal-advisors",
+            {
+                "formFilter": "AMENDED_MAA",
+                "searchQuery": "Public Finance",
+                "stateFilter": "TN",
+                "dateRange": "90d",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-1z-rega-exits",
+            {
+                "formFilter": "INITIAL_1Z",
+                "searchQuery": "LLC",
+                "dateRange": "1y",
+                "minNetProceedsUsd": 0,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -6184,7 +6400,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 198
+    assert len(openai_tools) == 204
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -6193,7 +6409,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 198
+    assert len(anthropic_tools) == 204
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -6472,13 +6688,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0002163490-26-000006", "formType": "10-D", "companyName": "Ford Credit Auto Lease Trust 2026-C", "hasPoolPerformanceData": True}])
         if "treasury-tips-cpi" in str(request.url):
             return httpx.Response(200, json=[{"cusip": "91282CRE3", "series": "D-2036", "securityTerm": "10-Year", "interestRatePct": 2.375, "refCpiOnDatedDate": 333.96974}])
+        if "openfda-substance-unii" in str(request.url):
+            return httpx.Response(200, json=[{"unii": "Q2S3LRG4YH", "substanceClass": "chemical", "molecularFormula": "C11H10N2O2", "molecularWeight": 202.2097}])
+        if "sec-1u-rega-events" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001104659-26-138306", "formType": "1-U", "companyName": "1st stREIT Office Inc.", "eventTopic": "FUNDAMENTAL_CHANGE"}])
+        if "treasury-schedules-fed-debt" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-11-30:1:Held by the Public", "debtHolderType": "Held by the Public", "principalMilAmt": 32738422.0}])
+        if "defillama-stablecoin-prices" in str(request.url):
+            return httpx.Response(200, json=[{"stablecoinId": "frontier-stable-token", "latestPriceUsd": 0.752607, "absDeviationFrom1UsdBps": 2473.93, "isDepeggedFrom1Usd": True}])
+        if "sec-ma-municipal-advisors" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0000081909-26-000004", "formType": "MA-A", "firmName": "SAMUEL A. RAMIREZ & COMPANY, INC.", "firmCrdNumber": "6963", "principalState": "NY"}])
+        if "sec-1z-rega-exits" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-130204", "formType": "1-Z", "issuerName": "Central RoRo, LLC", "issuerNetProceedsUsd": 0}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 198
-        assert len(build_langchain_tools(client)) == 198
-        assert len(build_crewai_tools(client)) == 198
+        assert len(agent_tools) == 204
+        assert len(build_langchain_tools(client)) == 204
+        assert len(build_crewai_tools(client)) == 204
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -6522,8 +6750,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 198
-        assert len(registered_map) == 198
+        assert len(names) == 204
+        assert len(registered_map) == 204
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -6796,6 +7024,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_10d({"formFilter": "ALL_10D"})[0]["hasPoolPerformanceData"] is True
         _, mcp_tips = registered_map["fetch_treasury_tips_cpi"]
         assert mcp_tips({"securityTerm": "10-Year"})[0]["cusip"] == "91282CRE3"
+        _, mcp_unii = registered_map["search_openfda_substance_unii"]
+        assert mcp_unii({"substanceClass": "chemical"})[0]["unii"] == "Q2S3LRG4YH"
+        _, mcp_1u = registered_map["scrape_sec_1u_rega_events"]
+        assert mcp_1u({"formFilter": "ALL_1U"})[0]["eventTopic"] == "FUNDAMENTAL_CHANGE"
+        _, mcp_sched_debt = registered_map["fetch_treasury_schedules_fed_debt"]
+        assert mcp_sched_debt({"debtHolderType": "ALL"})[0]["principalMilAmt"] == pytest.approx(32738422.0)
+        _, mcp_stable_prices = registered_map["fetch_defillama_stablecoin_prices"]
+        assert mcp_stable_prices({"sortBy": "DEVIATION_DESC"})[0]["isDepeggedFrom1Usd"] is True
+        _, mcp_ma = registered_map["scrape_sec_ma_municipal_advisors"]
+        assert mcp_ma({"formFilter": "ALL_MA"})[0]["firmCrdNumber"] == "6963"
+        _, mcp_1z = registered_map["scrape_sec_1z_rega_exits"]
+        assert mcp_1z({"formFilter": "ALL_1Z"})[0]["issuerName"] == "Central RoRo, LLC"
 
 
 # ---------------------------------------------------------------------------
@@ -6964,12 +7204,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-1k-rega-annuals" in out
     assert "sec-10d-abs-distributions" in out
     assert "treasury-tips-cpi" in out
+    assert "openfda-substance-unii" in out
+    assert "sec-1u-rega-events" in out
+    assert "treasury-schedules-fed-debt" in out
+    assert "defillama-stablecoin-prices" in out
+    assert "sec-ma-municipal-advisors" in out
+    assert "sec-1z-rega-exits" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 198
+    assert len(catalog_json) == 204
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -7628,6 +7874,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     tips_cost_json = json.loads(capsys.readouterr().out)
     assert tips_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "openfda-substance-unii", "--items", "1000", "--json"])
+    assert rc == 0
+    unii_cost_json = json.loads(capsys.readouterr().out)
+    assert unii_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-1u-rega-events", "--items", "1000", "--json"])
+    assert rc == 0
+    u1_cost_json = json.loads(capsys.readouterr().out)
+    assert u1_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "treasury-schedules-fed-debt", "--items", "1000", "--json"])
+    assert rc == 0
+    sched_debt_cost_json = json.loads(capsys.readouterr().out)
+    assert sched_debt_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "defillama-stablecoin-prices", "--items", "1000", "--json"])
+    assert rc == 0
+    stable_prices_cost_json = json.loads(capsys.readouterr().out)
+    assert stable_prices_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-ma-municipal-advisors", "--items", "1000", "--json"])
+    assert rc == 0
+    ma_cost_json = json.loads(capsys.readouterr().out)
+    assert ma_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-1z-rega-exits", "--items", "1000", "--json"])
+    assert rc == 0
+    z1_cost_json = json.loads(capsys.readouterr().out)
+    assert z1_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

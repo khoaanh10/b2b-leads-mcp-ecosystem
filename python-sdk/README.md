@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **198 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **204 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **198 typed convenience methods:** Full autocomplete for every Actor.
+- **204 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 198 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 204 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 198 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 204 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 198 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 204 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 198 Actors in One Line)
+#### FastMCP Server (All 204 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 198 Actors with Pay-Per-Event pricing
+# List all 204 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 198 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 204 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -347,6 +347,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 196 | [`sec-1k-rega-annuals`](https://apify.com/murmuring_booth/sec-1k-rega-annuals) | `$0.0030` | `scrape_sec_1k_rega_annuals` | Live US SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports via EFTS search and Archives XML/HTML with issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag & summary excerpts |
 | 197 | [`sec-10d-abs-distributions`](https://apify.com/murmuring_booth/sec-10d-abs-distributions) | `$0.0030` | `scrape_sec_10d_abs_distributions` | Live US SEC EDGAR Form 10-D and 10-D/A asset-backed securities (ABS) distribution reports via EFTS search and Archives HTML parsing with trust CIKs, co-filing entities, reporting periods, pool performance flags & cover-page summaries |
 | 198 | [`treasury-tips-cpi`](https://apify.com/murmuring_booth/treasury-tips-cpi) | `$0.0020` | `fetch_treasury_tips_cpi` | Official US Treasury Fiscal Data TIPS CPI Summary REST API v1 for Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules & active status |
+| 199 | [`openfda-substance-unii`](https://apify.com/murmuring_booth/openfda-substance-unii) | `$0.0020` | `search_openfda_substance_unii` | Official US FDA openFDA Other/Substance GSRS UNII REST API for substance records, preferred names, synonyms, CAS numbers, InChIKeys, molecular formulas, molecular weights, SMILES & moiety counts |
+| 200 | [`sec-1u-rega-events`](https://apify.com/murmuring_booth/sec-1u-rega-events) | `$0.0030` | `scrape_sec_1u_rega_events` | Live US SEC EDGAR Form 1-U and 1-U/A Regulation A current reports via EFTS search and Archives HTML parsing with CIK, SIC, locations, file numbers, conservative eventTopic classification & cover-body summaries |
+| 201 | [`treasury-schedules-fed-debt`](https://apify.com/murmuring_booth/treasury-schedules-fed-debt) | `$0.0020` | `fetch_treasury_schedules_fed_debt` | Official US Treasury Fiscal Data Schedules of Federal Debt REST API v1 for Debt Held by the Public and Intragovernmental Debt Holdings accounting records including principal, accrued interest payable & net unamortized balances |
+| 202 | [`defillama-stablecoin-prices`](https://apify.com/murmuring_booth/defillama-stablecoin-prices) | `$0.0020` | `fetch_defillama_stablecoin_prices` | Official DefiLlama Stablecoin Prices REST API for live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length & depeg flags across 260+ stablecoins |
+| 203 | [`sec-ma-municipal-advisors`](https://apify.com/murmuring_booth/sec-ma-municipal-advisors) | `$0.0030` | `scrape_sec_ma_municipal_advisors` | Live US SEC EDGAR Form MA, MA/A, and MA-A municipal advisor registrations via EFTS search and Archives XML with firm names, CRD numbers, EINs, MA & BD file numbers, compliance contacts, office addresses & branch counts |
+| 204 | [`sec-1z-rega-exits`](https://apify.com/murmuring_booth/sec-1z-rega-exits) | `$0.0030` | `scrape_sec_1z_rega_exits` | Live US SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports via EFTS search and Archives XML with offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders & filing URLs |
 
 ---
 

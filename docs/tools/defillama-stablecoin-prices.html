@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length, and depeg flags across 260+ stablecoins from the official DefiLlama Stablecoin Prices API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-stablecoin-prices.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length, and depeg flags across 260+ stablecoins from the official DefiLlama Stablecoin Prices API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-stablecoin-prices.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length, and depeg flags across 260+ stablecoins from the official DefiLlama Stablecoin Prices API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DefiLlama Stablecoin Peg Prices & Depeg Risk API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length, and depeg flags across 260+ stablecoins from the official DefiLlama Stablecoin Prices API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-stablecoin-prices.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/defillama-stablecoin-prices"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does DefiLlama Stablecoin Peg Prices & Depeg Risk API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset\u2014no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect DefiLlama Stablecoin Peg Prices & Depeg Risk API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-stablecoin-prices straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">204 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>defillama-stablecoin-prices</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API</h1>
+      <p class="hero-subtitle">Extract live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length, and depeg flags across 260+ stablecoins from the official DefiLlama Stablecoin Prices API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-stablecoin-prices" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/defillama-stablecoin-prices</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official DefiLlama Stablecoin Prices Historical Series API — Aggregates daily USD price series across 260+ fiat-backed, crypto-collateralized, and algorithmic stablecoins from stablecoins.llama.fi.</li><li>USD Peg Band &amp; Depeg Detection — Computes absDeviationFrom1UsdBps and isDepeggedFrom1Usd (&gt;= 50 bps off $1.00) with a $0.75-$1.25 usdPegRangeOnly filter to exclude non-USD fiat or gold tokens.</li><li>7-Day &amp; 30-Day Quantitative Risk Metrics — Derives avg7dPriceUsd, min7dPriceUsd, max7dPriceUsd, min30dPriceUsd, max30dPriceUsd, sample volatility30dPct, and historyDaysCount.</li><li>Multi-Mode Risk Sorting &amp; Search — Supports DEVIATION_DESC, VOLATILITY_DESC, HISTORY_DESC, and ID_ASC sorting alongside stablecoinId searchQuery and minDeviationBps thresholds.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/defillama-stablecoin-prices</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>stablecoinId</th><th>latestDate</th><th>latestPriceUsd</th><th>absDeviationFrom1UsdBps</th><th>avg7dPriceUsd</th><th>volatility30dPct</th><th>isDepeggedFrom1Usd</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="frontier-stable-token">frontier-stable-token</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.752607">0.752607</td><td class="cell-truncate" title="2473.93">2473.93</td><td class="cell-truncate" title="0.958788">0.958788</td><td class="cell-truncate" title="5.1494">5.1494</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="hydt-protocol-hydt">hydt-protocol-hydt</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.754261">0.754261</td><td class="cell-truncate" title="2457.39">2457.39</td><td class="cell-truncate" title="0.755786">0.755786</td><td class="cell-truncate" title="6.6957">6.6957</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="xsgd">xsgd</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.767884">0.767884</td><td class="cell-truncate" title="2321.16">2321.16</td><td class="cell-truncate" title="0.769334">0.769334</td><td class="cell-truncate" title="0.3124">0.3124</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="eusd-27a558b0-8b5b-4225-a614-63539da936f4">eusd-27a558b0-8b5b-4225-a614-63539da936f4</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.227921">1.227921</td><td class="cell-truncate" title="2279.21">2279.21</td><td class="cell-truncate" title="1.227921">1.227921</td><td class="cell-truncate" title="31.4295">31.4295</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="chfu">chfu</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.200112">1.200112</td><td class="cell-truncate" title="2001.12">2001.12</td><td class="cell-truncate" title="1.186852">1.186852</td><td class="cell-truncate" title="1.0707">1.0707</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="classic-usd">classic-usd</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="0.818575">0.818575</td><td class="cell-truncate" title="1814.25">1814.25</td><td class="cell-truncate" title="0.820045">0.820045</td><td class="cell-truncate" title="7.8152">7.8152</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="metronome-synth-usd">metronome-synth-usd</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.823079">0.823079</td><td class="cell-truncate" title="1769.21">1769.21</td><td class="cell-truncate" title="0.822509">0.822509</td><td class="cell-truncate" title="1.2868">1.2868</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="vnx-swiss-franc">vnx-swiss-franc</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.172447">1.172447</td><td class="cell-truncate" title="1724.47">1724.47</td><td class="cell-truncate" title="1.172642">1.172642</td><td class="cell-truncate" title="0.7008">0.7008</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="cryptofranc">cryptofranc</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.152445">1.152445</td><td class="cell-truncate" title="1524.45">1524.45</td><td class="cell-truncate" title="1.154744">1.154744</td><td class="cell-truncate" title="1.3885">1.3885</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="frax-price-index">frax-price-index</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.149466">1.149466</td><td class="cell-truncate" title="1494.66">1494.66</td><td class="cell-truncate" title="1.146512">1.146512</td><td class="cell-truncate" title="0.2999">0.2999</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="frankencoin">frankencoin</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.14943">1.14943</td><td class="cell-truncate" title="1494.3">1494.3</td><td class="cell-truncate" title="1.154795">1.154795</td><td class="cell-truncate" title="1.3355">1.3355</td><td class="cell-truncate" title="True">True</td></tr>
+<tr><td class="cell-truncate" title="high-yield-usd-base">high-yield-usd-base</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.143756">1.143756</td><td class="cell-truncate" title="1437.56">1437.56</td><td class="cell-truncate" title="1.176383">1.176383</td><td class="cell-truncate" title="2.025">2.025</td><td class="cell-truncate" title="True">True</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;stablecoinId&quot;: &quot;frontier-stable-token&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 0.752607,
+    &quot;absDeviationFrom1UsdBps&quot;: 2473.93,
+    &quot;avg7dPriceUsd&quot;: 0.958788,
+    &quot;min7dPriceUsd&quot;: 0.752607,
+    &quot;max7dPriceUsd&quot;: 1.001181,
+    &quot;min30dPriceUsd&quot;: 0.752607,
+    &quot;max30dPriceUsd&quot;: 1.001181,
+    &quot;volatility30dPct&quot;: 5.1494,
+    &quot;historyDaysCount&quot;: 81,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;hydt-protocol-hydt&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 0.754261,
+    &quot;absDeviationFrom1UsdBps&quot;: 2457.39,
+    &quot;avg7dPriceUsd&quot;: 0.755786,
+    &quot;min7dPriceUsd&quot;: 0.739892,
+    &quot;max7dPriceUsd&quot;: 0.764815,
+    &quot;min30dPriceUsd&quot;: 0.733773,
+    &quot;max30dPriceUsd&quot;: 0.89524,
+    &quot;volatility30dPct&quot;: 6.6957,
+    &quot;historyDaysCount&quot;: 551,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;xsgd&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 0.767884,
+    &quot;absDeviationFrom1UsdBps&quot;: 2321.16,
+    &quot;avg7dPriceUsd&quot;: 0.769334,
+    &quot;min7dPriceUsd&quot;: 0.766454,
+    &quot;max7dPriceUsd&quot;: 0.771325,
+    &quot;min30dPriceUsd&quot;: 0.766454,
+    &quot;max30dPriceUsd&quot;: 0.776173,
+    &quot;volatility30dPct&quot;: 0.3124,
+    &quot;historyDaysCount&quot;: 519,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;eusd-27a558b0-8b5b-4225-a614-63539da936f4&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.227921,
+    &quot;absDeviationFrom1UsdBps&quot;: 2279.21,
+    &quot;avg7dPriceUsd&quot;: 1.227921,
+    &quot;min7dPriceUsd&quot;: 1.227921,
+    &quot;max7dPriceUsd&quot;: 1.227921,
+    &quot;min30dPriceUsd&quot;: 1.083724,
+    &quot;max30dPriceUsd&quot;: 2.141165,
+    &quot;volatility30dPct&quot;: 31.4295,
+    &quot;historyDaysCount&quot;: 500,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;chfu&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.200112,
+    &quot;absDeviationFrom1UsdBps&quot;: 2001.12,
+    &quot;avg7dPriceUsd&quot;: 1.186852,
+    &quot;min7dPriceUsd&quot;: 1.172188,
+    &quot;max7dPriceUsd&quot;: 1.202349,
+    &quot;min30dPriceUsd&quot;: 1.172188,
+    &quot;max30dPriceUsd&quot;: 1.213521,
+    &quot;volatility30dPct&quot;: 1.0707,
+    &quot;historyDaysCount&quot;: 24,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;classic-usd&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-11&quot;,
+    &quot;latestPriceUsd&quot;: 0.818575,
+    &quot;absDeviationFrom1UsdBps&quot;: 1814.25,
+    &quot;avg7dPriceUsd&quot;: 0.820045,
+    &quot;min7dPriceUsd&quot;: 0.818575,
+    &quot;max7dPriceUsd&quot;: 0.821515,
+    &quot;min30dPriceUsd&quot;: 0.649523,
+    &quot;max30dPriceUsd&quot;: 0.840797,
+    &quot;volatility30dPct&quot;: 7.8152,
+    &quot;historyDaysCount&quot;: 687,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;metronome-synth-usd&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 0.823079,
+    &quot;absDeviationFrom1UsdBps&quot;: 1769.21,
+    &quot;avg7dPriceUsd&quot;: 0.822509,
+    &quot;min7dPriceUsd&quot;: 0.799666,
+    &quot;max7dPriceUsd&quot;: 0.830637,
+    &quot;min30dPriceUsd&quot;: 0.796215,
+    &quot;max30dPriceUsd&quot;: 0.830637,
+    &quot;volatility30dPct&quot;: 1.2868,
+    &quot;historyDaysCount&quot;: 391,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;vnx-swiss-franc&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.172447,
+    &quot;absDeviationFrom1UsdBps&quot;: 1724.47,
+    &quot;avg7dPriceUsd&quot;: 1.172642,
+    &quot;min7dPriceUsd&quot;: 1.171209,
+    &quot;max7dPriceUsd&quot;: 1.174046,
+    &quot;min30dPriceUsd&quot;: 1.168889,
+    &quot;max30dPriceUsd&quot;: 1.198891,
+    &quot;volatility30dPct&quot;: 0.7008,
+    &quot;historyDaysCount&quot;: 1004,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;cryptofranc&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.152445,
+    &quot;absDeviationFrom1UsdBps&quot;: 1524.45,
+    &quot;avg7dPriceUsd&quot;: 1.154744,
+    &quot;min7dPriceUsd&quot;: 1.146526,
+    &quot;max7dPriceUsd&quot;: 1.159219,
+    &quot;min30dPriceUsd&quot;: 1.146526,
+    &quot;max30dPriceUsd&quot;: 1.204398,
+    &quot;volatility30dPct&quot;: 1.3885,
+    &quot;historyDaysCount&quot;: 40,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;frax-price-index&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.149466,
+    &quot;absDeviationFrom1UsdBps&quot;: 1494.66,
+    &quot;avg7dPriceUsd&quot;: 1.146512,
+    &quot;min7dPriceUsd&quot;: 1.140807,
+    &quot;max7dPriceUsd&quot;: 1.150255,
+    &quot;min30dPriceUsd&quot;: 1.137844,
+    &quot;max30dPriceUsd&quot;: 1.154058,
+    &quot;volatility30dPct&quot;: 0.2999,
+    &quot;historyDaysCount&quot;: 1579,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;frankencoin&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.14943,
+    &quot;absDeviationFrom1UsdBps&quot;: 1494.3,
+    &quot;avg7dPriceUsd&quot;: 1.154795,
+    &quot;min7dPriceUsd&quot;: 1.144012,
+    &quot;max7dPriceUsd&quot;: 1.160518,
+    &quot;min30dPriceUsd&quot;: 1.144012,
+    &quot;max30dPriceUsd&quot;: 1.197972,
+    &quot;volatility30dPct&quot;: 1.3355,
+    &quot;historyDaysCount&quot;: 693,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;high-yield-usd-base&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.143756,
+    &quot;absDeviationFrom1UsdBps&quot;: 1437.56,
+    &quot;avg7dPriceUsd&quot;: 1.176383,
+    &quot;min7dPriceUsd&quot;: 1.142331,
+    &quot;max7dPriceUsd&quot;: 1.189581,
+    &quot;min30dPriceUsd&quot;: 1.142331,
+    &quot;max30dPriceUsd&quot;: 1.232653,
+    &quot;volatility30dPct&quot;: 2.025,
+    &quot;historyDaysCount&quot;: 40,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;usda-3&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 0.860163,
+    &quot;absDeviationFrom1UsdBps&quot;: 1398.37,
+    &quot;avg7dPriceUsd&quot;: 0.865075,
+    &quot;min7dPriceUsd&quot;: 0.860163,
+    &quot;max7dPriceUsd&quot;: 0.867127,
+    &quot;min30dPriceUsd&quot;: 0.860163,
+    &quot;max30dPriceUsd&quot;: 0.8995,
+    &quot;volatility30dPct&quot;: 0.9994,
+    &quot;historyDaysCount&quot;: 165,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;usdtez&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 0.873387,
+    &quot;absDeviationFrom1UsdBps&quot;: 1266.13,
+    &quot;avg7dPriceUsd&quot;: 0.690978,
+    &quot;min7dPriceUsd&quot;: 0.575342,
+    &quot;max7dPriceUsd&quot;: 0.873387,
+    &quot;min30dPriceUsd&quot;: 0.499623,
+    &quot;max30dPriceUsd&quot;: 0.873387,
+    &quot;volatility30dPct&quot;: 15.2814,
+    &quot;historyDaysCount&quot;: 1433,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;euru&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.117732,
+    &quot;absDeviationFrom1UsdBps&quot;: 1177.32,
+    &quot;avg7dPriceUsd&quot;: 1.102998,
+    &quot;min7dPriceUsd&quot;: 1.089323,
+    &quot;max7dPriceUsd&quot;: 1.117732,
+    &quot;min30dPriceUsd&quot;: 1.087085,
+    &quot;max30dPriceUsd&quot;: 1.117732,
+    &quot;volatility30dPct&quot;: 0.9795,
+    &quot;historyDaysCount&quot;: 24,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;solayer-usd&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.110812,
+    &quot;absDeviationFrom1UsdBps&quot;: 1108.12,
+    &quot;avg7dPriceUsd&quot;: 1.109389,
+    &quot;min7dPriceUsd&quot;: 1.100522,
+    &quot;max7dPriceUsd&quot;: 1.111311,
+    &quot;min30dPriceUsd&quot;: 1.100522,
+    &quot;max30dPriceUsd&quot;: 1.121655,
+    &quot;volatility30dPct&quot;: 0.273,
+    &quot;historyDaysCount&quot;: 689,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;sigusd&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.087112,
+    &quot;absDeviationFrom1UsdBps&quot;: 871.12,
+    &quot;avg7dPriceUsd&quot;: 1.026395,
+    &quot;min7dPriceUsd&quot;: 0.960649,
+    &quot;max7dPriceUsd&quot;: 1.087112,
+    &quot;min30dPriceUsd&quot;: 0.960649,
+    &quot;max30dPriceUsd&quot;: 1.197226,
+    &quot;volatility30dPct&quot;: 6.0888,
+    &quot;historyDaysCount&quot;: 40,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;stasis-eurs&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.075216,
+    &quot;absDeviationFrom1UsdBps&quot;: 752.16,
+    &quot;avg7dPriceUsd&quot;: 1.07286,
+    &quot;min7dPriceUsd&quot;: 1.064211,
+    &quot;max7dPriceUsd&quot;: 1.077922,
+    &quot;min30dPriceUsd&quot;: 1.064211,
+    &quot;max30dPriceUsd&quot;: 1.100104,
+    &quot;volatility30dPct&quot;: 0.8738,
+    &quot;historyDaysCount&quot;: 1615,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;hex-dollar-coin&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.074449,
+    &quot;absDeviationFrom1UsdBps&quot;: 744.49,
+    &quot;avg7dPriceUsd&quot;: 1.083724,
+    &quot;min7dPriceUsd&quot;: 1.06751,
+    &quot;max7dPriceUsd&quot;: 1.131181,
+    &quot;min30dPriceUsd&quot;: 1.043017,
+    &quot;max30dPriceUsd&quot;: 1.132201,
+    &quot;volatility30dPct&quot;: 2.0053,
+    &quot;historyDaysCount&quot;: 881,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;monerium-eur-money&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestPriceUsd&quot;: 1.07384,
+    &quot;absDeviationFrom1UsdBps&quot;: 738.4,
+    &quot;avg7dPriceUsd&quot;: 1.075081,
+    &quot;min7dPriceUsd&quot;: 1.06879,
+    &quot;max7dPriceUsd&quot;: 1.078576,
+    &quot;min30dPriceUsd&quot;: 1.06879,
+    &quot;max30dPriceUsd&quot;: 1.099863,
+    &quot;volatility30dPct&quot;: 0.8424,
+    &quot;historyDaysCount&quot;: 1370,
+    &quot;isDepeggedFrom1Usd&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://stablecoins.llama.fi/stablecoinprices&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:47:35.617230+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/defillama-stablecoin-prices</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoin-prices/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;sortBy&quot;: &quot;DEVIATION_DESC&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;usdPegRangeOnly&quot;: true, &quot;minDeviationBps&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;sortBy&quot;: &quot;DEVIATION_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;usdPegRangeOnly&quot;: True,
+  &quot;minDeviationBps&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/defillama-stablecoin-prices&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;sortBy&quot;: &quot;DEVIATION_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;usdPegRangeOnly&quot;: true,
+  &quot;minDeviationBps&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/defillama-stablecoin-prices&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoin-prices/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;sortBy&quot;: &quot;DEVIATION_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;usdPegRangeOnly&quot;: true,
+  &quot;minDeviationBps&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run defillama-stablecoin-prices&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoin-prices/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;sortBy&quot;: &quot;DEVIATION_DESC&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;usdPegRangeOnly&quot;: true,
+      &quot;minDeviationBps&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/defillama-stablecoin-prices&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>defillama-stablecoin-prices</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="DEVIATION_DESC">DEVIATION_DESC</td><td>Sort matched stablecoins descending by USD peg deviation in bps (DEVIATION_DESC), 30d volatility % (VOLATILITY_DESC), historical snapshot days (HISTORY_DESC), or alphabetically by stablecoinId (ID_ASC).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matching stablecoinId (e.g., &#x27;tether&#x27;, &#x27;usd-coin&#x27;, &#x27;usde&#x27;, &#x27;dai&#x27;, &#x27;eur&#x27;).</td></tr>
+<tr><td class="cell-mono">usdPegRangeOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, returns only stablecoins whose latest price falls within the $0.75-$1.25 USD peg band (excluding non-USD pegs such as EUR, GBP, JPY, CHF, GOLD, and local fiat tokens).</td></tr>
+<tr><td class="cell-mono">minDeviationBps</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum absolute deviation from $1.00 in basis points (0 to 10,000; 100 bps = 1%). Set to 50 to surface stablecoins flagged as depegged (&gt;= $0.005 off peg).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized stablecoin peg-price records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-stablecoin-prices straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with DefiLlama Stablecoin Peg Prices &amp; Depeg Risk API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-stablecoin-prices" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 204 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-stablecoins-liquidity.html">DefiLlama Stablecoins, Supply &amp; Peg Deviation API</a></h3>
+    <p>Extract live stablecoin circulating supply, 7d and 30d supply changes, USD peg deviation in basis points (bps), price sources, peg mechanisms, and multi-chain deployment across 470+ stablecoins via the official DefiLlama Stablecoins API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-stablecoins-liquidity.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-stablecoins-liquidity" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-stablecoin-chains.html">DefiLlama Stablecoin Chains &amp; Dominance API</a></h3>
+    <p>Extract live circulating stablecoin supply, multi-peg USD totals, global chain dominance percentages, and 1..N rankings across 215+ blockchains directly from the official DefiLlama Stablecoins REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-stablecoin-chains.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-stablecoin-chains" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-protocols-tvl.html">DefiLlama DeFi Protocols TVL, Chains &amp; Audits API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1h/1d/7d flows, market caps, multi-chain deployments, audit counts and links, listing dates, and Twitter handles across 9,000+ protocols via the official DefiLlama Protocols REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-protocols-tvl.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-protocols-tvl" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 204 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "stablecoinId": "frontier-stable-token",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 0.752607,
+    "absDeviationFrom1UsdBps": 2473.93,
+    "avg7dPriceUsd": 0.958788,
+    "min7dPriceUsd": 0.752607,
+    "max7dPriceUsd": 1.001181,
+    "min30dPriceUsd": 0.752607,
+    "max30dPriceUsd": 1.001181,
+    "volatility30dPct": 5.1494,
+    "historyDaysCount": 81,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "hydt-protocol-hydt",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 0.754261,
+    "absDeviationFrom1UsdBps": 2457.39,
+    "avg7dPriceUsd": 0.755786,
+    "min7dPriceUsd": 0.739892,
+    "max7dPriceUsd": 0.764815,
+    "min30dPriceUsd": 0.733773,
+    "max30dPriceUsd": 0.89524,
+    "volatility30dPct": 6.6957,
+    "historyDaysCount": 551,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "xsgd",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 0.767884,
+    "absDeviationFrom1UsdBps": 2321.16,
+    "avg7dPriceUsd": 0.769334,
+    "min7dPriceUsd": 0.766454,
+    "max7dPriceUsd": 0.771325,
+    "min30dPriceUsd": 0.766454,
+    "max30dPriceUsd": 0.776173,
+    "volatility30dPct": 0.3124,
+    "historyDaysCount": 519,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "eusd-27a558b0-8b5b-4225-a614-63539da936f4",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.227921,
+    "absDeviationFrom1UsdBps": 2279.21,
+    "avg7dPriceUsd": 1.227921,
+    "min7dPriceUsd": 1.227921,
+    "max7dPriceUsd": 1.227921,
+    "min30dPriceUsd": 1.083724,
+    "max30dPriceUsd": 2.141165,
+    "volatility30dPct": 31.4295,
+    "historyDaysCount": 500,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "chfu",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.200112,
+    "absDeviationFrom1UsdBps": 2001.12,
+    "avg7dPriceUsd": 1.186852,
+    "min7dPriceUsd": 1.172188,
+    "max7dPriceUsd": 1.202349,
+    "min30dPriceUsd": 1.172188,
+    "max30dPriceUsd": 1.213521,
+    "volatility30dPct": 1.0707,
+    "historyDaysCount": 24,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "classic-usd",
+    "latestDate": "2026-12-11",
+    "latestPriceUsd": 0.818575,
+    "absDeviationFrom1UsdBps": 1814.25,
+    "avg7dPriceUsd": 0.820045,
+    "min7dPriceUsd": 0.818575,
+    "max7dPriceUsd": 0.821515,
+    "min30dPriceUsd": 0.649523,
+    "max30dPriceUsd": 0.840797,
+    "volatility30dPct": 7.8152,
+    "historyDaysCount": 687,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "metronome-synth-usd",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 0.823079,
+    "absDeviationFrom1UsdBps": 1769.21,
+    "avg7dPriceUsd": 0.822509,
+    "min7dPriceUsd": 0.799666,
+    "max7dPriceUsd": 0.830637,
+    "min30dPriceUsd": 0.796215,
+    "max30dPriceUsd": 0.830637,
+    "volatility30dPct": 1.2868,
+    "historyDaysCount": 391,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "vnx-swiss-franc",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.172447,
+    "absDeviationFrom1UsdBps": 1724.47,
+    "avg7dPriceUsd": 1.172642,
+    "min7dPriceUsd": 1.171209,
+    "max7dPriceUsd": 1.174046,
+    "min30dPriceUsd": 1.168889,
+    "max30dPriceUsd": 1.198891,
+    "volatility30dPct": 0.7008,
+    "historyDaysCount": 1004,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "cryptofranc",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.152445,
+    "absDeviationFrom1UsdBps": 1524.45,
+    "avg7dPriceUsd": 1.154744,
+    "min7dPriceUsd": 1.146526,
+    "max7dPriceUsd": 1.159219,
+    "min30dPriceUsd": 1.146526,
+    "max30dPriceUsd": 1.204398,
+    "volatility30dPct": 1.3885,
+    "historyDaysCount": 40,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "frax-price-index",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.149466,
+    "absDeviationFrom1UsdBps": 1494.66,
+    "avg7dPriceUsd": 1.146512,
+    "min7dPriceUsd": 1.140807,
+    "max7dPriceUsd": 1.150255,
+    "min30dPriceUsd": 1.137844,
+    "max30dPriceUsd": 1.154058,
+    "volatility30dPct": 0.2999,
+    "historyDaysCount": 1579,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "frankencoin",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.14943,
+    "absDeviationFrom1UsdBps": 1494.3,
+    "avg7dPriceUsd": 1.154795,
+    "min7dPriceUsd": 1.144012,
+    "max7dPriceUsd": 1.160518,
+    "min30dPriceUsd": 1.144012,
+    "max30dPriceUsd": 1.197972,
+    "volatility30dPct": 1.3355,
+    "historyDaysCount": 693,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "high-yield-usd-base",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.143756,
+    "absDeviationFrom1UsdBps": 1437.56,
+    "avg7dPriceUsd": 1.176383,
+    "min7dPriceUsd": 1.142331,
+    "max7dPriceUsd": 1.189581,
+    "min30dPriceUsd": 1.142331,
+    "max30dPriceUsd": 1.232653,
+    "volatility30dPct": 2.025,
+    "historyDaysCount": 40,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "usda-3",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 0.860163,
+    "absDeviationFrom1UsdBps": 1398.37,
+    "avg7dPriceUsd": 0.865075,
+    "min7dPriceUsd": 0.860163,
+    "max7dPriceUsd": 0.867127,
+    "min30dPriceUsd": 0.860163,
+    "max30dPriceUsd": 0.8995,
+    "volatility30dPct": 0.9994,
+    "historyDaysCount": 165,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "usdtez",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 0.873387,
+    "absDeviationFrom1UsdBps": 1266.13,
+    "avg7dPriceUsd": 0.690978,
+    "min7dPriceUsd": 0.575342,
+    "max7dPriceUsd": 0.873387,
+    "min30dPriceUsd": 0.499623,
+    "max30dPriceUsd": 0.873387,
+    "volatility30dPct": 15.2814,
+    "historyDaysCount": 1433,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "euru",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.117732,
+    "absDeviationFrom1UsdBps": 1177.32,
+    "avg7dPriceUsd": 1.102998,
+    "min7dPriceUsd": 1.089323,
+    "max7dPriceUsd": 1.117732,
+    "min30dPriceUsd": 1.087085,
+    "max30dPriceUsd": 1.117732,
+    "volatility30dPct": 0.9795,
+    "historyDaysCount": 24,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "solayer-usd",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.110812,
+    "absDeviationFrom1UsdBps": 1108.12,
+    "avg7dPriceUsd": 1.109389,
+    "min7dPriceUsd": 1.100522,
+    "max7dPriceUsd": 1.111311,
+    "min30dPriceUsd": 1.100522,
+    "max30dPriceUsd": 1.121655,
+    "volatility30dPct": 0.273,
+    "historyDaysCount": 689,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "sigusd",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.087112,
+    "absDeviationFrom1UsdBps": 871.12,
+    "avg7dPriceUsd": 1.026395,
+    "min7dPriceUsd": 0.960649,
+    "max7dPriceUsd": 1.087112,
+    "min30dPriceUsd": 0.960649,
+    "max30dPriceUsd": 1.197226,
+    "volatility30dPct": 6.0888,
+    "historyDaysCount": 40,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "stasis-eurs",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.075216,
+    "absDeviationFrom1UsdBps": 752.16,
+    "avg7dPriceUsd": 1.07286,
+    "min7dPriceUsd": 1.064211,
+    "max7dPriceUsd": 1.077922,
+    "min30dPriceUsd": 1.064211,
+    "max30dPriceUsd": 1.100104,
+    "volatility30dPct": 0.8738,
+    "historyDaysCount": 1615,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "hex-dollar-coin",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.074449,
+    "absDeviationFrom1UsdBps": 744.49,
+    "avg7dPriceUsd": 1.083724,
+    "min7dPriceUsd": 1.06751,
+    "max7dPriceUsd": 1.131181,
+    "min30dPriceUsd": 1.043017,
+    "max30dPriceUsd": 1.132201,
+    "volatility30dPct": 2.0053,
+    "historyDaysCount": 881,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  },
+  {
+    "stablecoinId": "monerium-eur-money",
+    "latestDate": "2026-12-17",
+    "latestPriceUsd": 1.07384,
+    "absDeviationFrom1UsdBps": 738.4,
+    "avg7dPriceUsd": 1.075081,
+    "min7dPriceUsd": 1.06879,
+    "max7dPriceUsd": 1.078576,
+    "min30dPriceUsd": 1.06879,
+    "max30dPriceUsd": 1.099863,
+    "volatility30dPct": 0.8424,
+    "historyDaysCount": 1370,
+    "isDepeggedFrom1Usd": true,
+    "sourceUrl": "https://stablecoins.llama.fi/stablecoinprices",
+    "scrapedAt": "2026-12-17T19:47:35.617230+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'defillama-stablecoin-prices-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>
