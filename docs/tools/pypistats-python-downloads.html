@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyPI Python Package Downloads &amp; Maintainers API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live Python package download velocity (daily, weekly, monthly), release dates, requiresPython floors, SPDX licenses, author emails, and normalized repository URLs via the official PyPI JSON &amp; PyPIStats REST APIs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/pypistats-python-downloads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PyPI Python Package Downloads &amp; Maintainers API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live Python package download velocity (daily, weekly, monthly), release dates, requiresPython floors, SPDX licenses, author emails, and normalized repository URLs via the official PyPI JSON &amp; PyPIStats REST APIs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/pypistats-python-downloads.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PyPI Python Package Downloads &amp; Maintainers API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live Python package download velocity (daily, weekly, monthly), release dates, requiresPython floors, SPDX licenses, author emails, and normalized repository URLs via the official PyPI JSON &amp; PyPIStats REST APIs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PyPI Python Package Downloads & Maintainers API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live Python package download velocity (daily, weekly, monthly), release dates, requiresPython floors, SPDX licenses, author emails, and normalized repository URLs via the official PyPI JSON & PyPIStats REST APIs.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/pypistats-python-downloads.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/pypistats-python-downloads"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does PyPI Python Package Downloads & Maintainers API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect PyPI Python Package Downloads & Maintainers API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/pypistats-python-downloads straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">76 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>pypistats-python-downloads</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Developer &amp; Research</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">PyPI Python Package Downloads &amp; Maintainers API</h1>
+      <p class="hero-subtitle">Extract live Python package download velocity (daily, weekly, monthly), release dates, requiresPython floors, SPDX licenses, author emails, and normalized repository URLs via the official PyPI JSON &amp; PyPIStats REST APIs.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/pypistats-python-downloads" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/pypistats-python-downloads</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Dual Official API Enrichment — Unifies PyPI JSON API (version, summary, PEP 639/Trove licenses, requiresPython, latestReleaseDate, author, authorEmails, repositoryUrl) with PyPIStats REST API (downloadsLastDay, downloadsLastWeek, downloadsLastMonth).</li><li>PEP 503 Normalization &amp; Deduplication — Normalizes requested package names (e.g., scikit_learn, FastAPI, zope.interface) per PEP 503 and deduplicates records case-insensitively up to 500 packages.</li><li>Bounded Concurrency &amp; Resilient Backoff — Enforces bounded asyncio concurrency (&lt;= 4 req/sec) with Retry-After exponential backoff, cleanly skipping 404 packages and degrading unavailable PyPIStats metrics to null.</li><li>Zero-Config 25 AI/Data Benchmark List — Ships with 25 flagship Python AI, data engineering, and developer packages (fastapi, pydantic, openai, anthropic, langchain, torch, polars, duckdb) out of the box.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/pypistats-python-downloads</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>packageName</th><th>version</th><th>downloadsLastMonth</th><th>downloadsLastWeek</th><th>license</th><th>authorEmails</th><th>repositoryUrl</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="fastapi">fastapi</td><td class="cell-truncate" title="0.168.2">0.168.2</td><td class="cell-truncate" title="582409258">582409258</td><td class="cell-truncate" title="139678157">139678157</td><td class="cell-truncate" title="MIT">MIT</td><td class="cell-truncate" title="tiangolo@gmail.com">tiangolo@gmail.com</td><td class="cell-truncate" title="https://github.com/fastapi/fastapi">https://github.com/fastapi/fastapi</td></tr>
+<tr><td class="cell-truncate" title="pydantic">pydantic</td><td class="cell-truncate" title="2.14.4">2.14.4</td><td class="cell-truncate" title="1292119178">1292119178</td><td class="cell-truncate" title="308911837">308911837</td><td class="cell-truncate" title="MIT">MIT</td><td class="cell-truncate" title="s@muelcolvin.com, em.jolibois@gmail.com, hasan.r67@gmail.com, 1755071+adriangb@users.noreply.github.com, terry@pydantic.dev, david@pydantic.dev, lig@countzero.co, marcelotryle@gmail.com, sydneymarierunkle@gmail.com, mail@davidhewitt.dev, alex.mojaki@gmail.com, contact@vctrn.dev">s@muelcolvin.com, em.jolibois@gmail.com, hasan.r67@gmail.com, 1755071+adriang...</td><td class="cell-truncate" title="https://github.com/pydantic/pydantic">https://github.com/pydantic/pydantic</td></tr>
+<tr><td class="cell-truncate" title="httpx">httpx</td><td class="cell-truncate" title="0.29.0">0.29.0</td><td class="cell-truncate" title="923772359">923772359</td><td class="cell-truncate" title="223467341">223467341</td><td class="cell-truncate" title="BSD-3-Clause">BSD-3-Clause</td><td class="cell-truncate" title="tom@tomchristie.com">tom@tomchristie.com</td><td class="cell-truncate" title="https://github.com/encode/httpx">https://github.com/encode/httpx</td></tr>
+<tr><td class="cell-truncate" title="openai">openai</td><td class="cell-truncate" title="3.72.0">3.72.0</td><td class="cell-truncate" title="414584942">414584942</td><td class="cell-truncate" title="98229381">98229381</td><td class="cell-truncate" title="Apache-2.0">Apache-2.0</td><td class="cell-truncate" title="support@openai.com">support@openai.com</td><td class="cell-truncate" title="https://github.com/openai/openai-python">https://github.com/openai/openai-python</td></tr>
+<tr><td class="cell-truncate" title="anthropic">anthropic</td><td class="cell-truncate" title="2.22.0">2.22.0</td><td class="cell-truncate" title="223450154">223450154</td><td class="cell-truncate" title="53799685">53799685</td><td class="cell-truncate" title="Apache-2.0">Apache-2.0</td><td class="cell-truncate" title="support@anthropic.com">support@anthropic.com</td><td class="cell-truncate" title="https://github.com/anthropics/anthropic-sdk-python">https://github.com/anthropics/anthropic-sdk-python</td></tr>
+<tr><td class="cell-truncate" title="langchain">langchain</td><td class="cell-truncate" title="1.7.0">1.7.0</td><td class="cell-truncate" title="169148218">169148218</td><td class="cell-truncate" title="43633794">43633794</td><td class="cell-truncate" title="MIT">MIT</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="https://github.com/langchain-ai/langchain">https://github.com/langchain-ai/langchain</td></tr>
+<tr><td class="cell-truncate" title="pytest">pytest</td><td class="cell-truncate" title="9.2.0">9.2.0</td><td class="cell-truncate" title="1049056469">1049056469</td><td class="cell-truncate" title="251682964">251682964</td><td class="cell-truncate" title="MIT">MIT</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="https://github.com/pytest-dev/pytest">https://github.com/pytest-dev/pytest</td></tr>
+<tr><td class="cell-truncate" title="pandas">pandas</td><td class="cell-truncate" title="3.1.2">3.1.2</td><td class="cell-truncate" title="746841266">746841266</td><td class="cell-truncate" title="179553721">179553721</td><td class="cell-truncate" title="BSD-3-Clause">BSD-3-Clause</td><td class="cell-truncate" title="pandas-dev@python.org">pandas-dev@python.org</td><td class="cell-truncate" title="https://github.com/pandas-dev/pandas">https://github.com/pandas-dev/pandas</td></tr>
+<tr><td class="cell-truncate" title="numpy">numpy</td><td class="cell-truncate" title="2.5.5">2.5.5</td><td class="cell-truncate" title="1178394679">1178394679</td><td class="cell-truncate" title="272770156">272770156</td><td class="cell-truncate" title="BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0">BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0</td><td class="cell-truncate" title="numpy-discussion@python.org">numpy-discussion@python.org</td><td class="cell-truncate" title="https://github.com/numpy/numpy">https://github.com/numpy/numpy</td></tr>
+<tr><td class="cell-truncate" title="scikit-learn">scikit-learn</td><td class="cell-truncate" title="1.10.0">1.10.0</td><td class="cell-truncate" title="242199662">242199662</td><td class="cell-truncate" title="57851897">57851897</td><td class="cell-truncate" title="BSD-3-Clause">BSD-3-Clause</td><td class="cell-truncate" title="scikit-learn@python.org">scikit-learn@python.org</td><td class="cell-truncate" title="https://github.com/scikit-learn/scikit-learn">https://github.com/scikit-learn/scikit-learn</td></tr>
+<tr><td class="cell-truncate" title="torch">torch</td><td class="cell-truncate" title="2.16.0">2.16.0</td><td class="cell-truncate" title="55085103">55085103</td><td class="cell-truncate" title="12818926">12818926</td><td class="cell-truncate" title="Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib">Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clau...</td><td class="cell-truncate" title="packages@pytorch.org">packages@pytorch.org</td><td class="cell-truncate" title="https://github.com/pytorch/pytorch">https://github.com/pytorch/pytorch</td></tr>
+<tr><td class="cell-truncate" title="transformers">transformers</td><td class="cell-truncate" title="5.27.1">5.27.1</td><td class="cell-truncate" title="118933350">118933350</td><td class="cell-truncate" title="27761511">27761511</td><td class="cell-truncate" title="Apache 2.0 License">Apache 2.0 License</td><td class="cell-truncate" title="transformers@huggingface.co">transformers@huggingface.co</td><td class="cell-truncate" title="https://github.com/huggingface/transformers">https://github.com/huggingface/transformers</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;packageName&quot;: &quot;fastapi&quot;,
+    &quot;version&quot;: &quot;0.168.2&quot;,
+    &quot;summary&quot;: &quot;FastAPI framework, high performance, easy to learn, fast to code, ready for production&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.11&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-17&quot;,
+    &quot;downloadsLastMonth&quot;: 582409258,
+    &quot;downloadsLastWeek&quot;: 139678157,
+    &quot;downloadsLastDay&quot;: 22957050,
+    &quot;author&quot;: &quot;Sebastián Ramírez&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;tiangolo@gmail.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/fastapi/fastapi&quot;,
+    &quot;homepageUrl&quot;: &quot;https://github.com/fastapi/fastapi&quot;,
+    &quot;documentationUrl&quot;: &quot;https://fastapi.tiangolo.com/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/fastapi/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;pydantic&quot;,
+    &quot;version&quot;: &quot;2.14.4&quot;,
+    &quot;summary&quot;: &quot;Data validation using Python type hints&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-11-19&quot;,
+    &quot;downloadsLastMonth&quot;: 1292119178,
+    &quot;downloadsLastWeek&quot;: 308911837,
+    &quot;downloadsLastDay&quot;: 50208314,
+    &quot;author&quot;: &quot;Samuel Colvin, Eric Jolibois, Hasan Ramezani, Adrian Garcia Badaracco, Terrence Dorsey, David Montague, Serge Matveenko, Marcelo Trylesinski, Sydney Runkle, David Hewitt, Alex Hall, Victorien Plot&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;s@muelcolvin.com&quot;,
+      &quot;em.jolibois@gmail.com&quot;,
+      &quot;hasan.r67@gmail.com&quot;,
+      &quot;1755071+adriangb@users.noreply.github.com&quot;,
+      &quot;terry@pydantic.dev&quot;,
+      &quot;david@pydantic.dev&quot;,
+      &quot;lig@countzero.co&quot;,
+      &quot;marcelotryle@gmail.com&quot;,
+      &quot;sydneymarierunkle@gmail.com&quot;,
+      &quot;mail@davidhewitt.dev&quot;,
+      &quot;alex.mojaki@gmail.com&quot;,
+      &quot;contact@vctrn.dev&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/pydantic/pydantic&quot;,
+    &quot;homepageUrl&quot;: &quot;https://github.com/pydantic/pydantic&quot;,
+    &quot;documentationUrl&quot;: &quot;https://pydantic.dev/docs/validation/latest/get-started/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/pydantic/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;httpx&quot;,
+    &quot;version&quot;: &quot;0.29.0&quot;,
+    &quot;summary&quot;: &quot;The next generation HTTP client.&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-11-26&quot;,
+    &quot;downloadsLastMonth&quot;: 923772359,
+    &quot;downloadsLastWeek&quot;: 223467341,
+    &quot;downloadsLastDay&quot;: 35800423,
+    &quot;author&quot;: &quot;Tom Christie&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;tom@tomchristie.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/encode/httpx&quot;,
+    &quot;homepageUrl&quot;: &quot;https://github.com/encode/httpx&quot;,
+    &quot;documentationUrl&quot;: &quot;https://www.python-httpx.org&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/httpx/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;openai&quot;,
+    &quot;version&quot;: &quot;3.72.0&quot;,
+    &quot;summary&quot;: &quot;The official Python library for the openai API&quot;,
+    &quot;license&quot;: &quot;Apache-2.0&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-16&quot;,
+    &quot;downloadsLastMonth&quot;: 414584942,
+    &quot;downloadsLastWeek&quot;: 98229381,
+    &quot;downloadsLastDay&quot;: 16134154,
+    &quot;author&quot;: &quot;OpenAI&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;support@openai.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/openai/openai-python&quot;,
+    &quot;homepageUrl&quot;: &quot;https://github.com/openai/openai-python&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/openai/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;anthropic&quot;,
+    &quot;version&quot;: &quot;2.22.0&quot;,
+    &quot;summary&quot;: &quot;The official Python library for the anthropic API&quot;,
+    &quot;license&quot;: &quot;Apache-2.0&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-16&quot;,
+    &quot;downloadsLastMonth&quot;: 223450154,
+    &quot;downloadsLastWeek&quot;: 53799685,
+    &quot;downloadsLastDay&quot;: 9174875,
+    &quot;author&quot;: &quot;Anthropic&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;support@anthropic.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/anthropics/anthropic-sdk-python&quot;,
+    &quot;homepageUrl&quot;: &quot;https://github.com/anthropics/anthropic-sdk-python&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/anthropic/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;langchain&quot;,
+    &quot;version&quot;: &quot;1.7.0&quot;,
+    &quot;summary&quot;: &quot;Building applications with LLMs through composability&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&lt;4.0.0,&gt;=3.11.0&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-15&quot;,
+    &quot;downloadsLastMonth&quot;: 169148218,
+    &quot;downloadsLastWeek&quot;: 43633794,
+    &quot;downloadsLastDay&quot;: 6344615,
+    &quot;author&quot;: null,
+    &quot;authorEmails&quot;: [],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/langchain-ai/langchain&quot;,
+    &quot;homepageUrl&quot;: &quot;https://docs.langchain.com/&quot;,
+    &quot;documentationUrl&quot;: &quot;https://reference.langchain.com/python/langchain/langchain/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/langchain/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;pytest&quot;,
+    &quot;version&quot;: &quot;9.2.0&quot;,
+    &quot;summary&quot;: &quot;pytest: simple powerful testing with Python&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-10-27&quot;,
+    &quot;downloadsLastMonth&quot;: 1049056469,
+    &quot;downloadsLastWeek&quot;: 251682964,
+    &quot;downloadsLastDay&quot;: 40677554,
+    &quot;author&quot;: &quot;Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt&quot;,
+    &quot;authorEmails&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;test&quot;,
+      &quot;unittest&quot;
+    ],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/pytest-dev/pytest&quot;,
+    &quot;homepageUrl&quot;: &quot;https://docs.pytest.org/en/latest/&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/pytest/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;pandas&quot;,
+    &quot;version&quot;: &quot;3.1.2&quot;,
+    &quot;summary&quot;: &quot;Powerful data structures for data analysis, time series, and statistics&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.11&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-11-30&quot;,
+    &quot;downloadsLastMonth&quot;: 746841266,
+    &quot;downloadsLastWeek&quot;: 179553721,
+    &quot;downloadsLastDay&quot;: 26834122,
+    &quot;author&quot;: &quot;The Pandas Development Team&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;pandas-dev@python.org&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/pandas-dev/pandas&quot;,
+    &quot;homepageUrl&quot;: &quot;https://pandas.pydata.org&quot;,
+    &quot;documentationUrl&quot;: &quot;https://pandas.pydata.org/docs/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/pandas/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:35.165560+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;numpy&quot;,
+    &quot;version&quot;: &quot;2.5.5&quot;,
+    &quot;summary&quot;: &quot;Fundamental package for array computing in Python&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.12&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-11-15&quot;,
+    &quot;downloadsLastMonth&quot;: 1178394679,
+    &quot;downloadsLastWeek&quot;: 272770156,
+    &quot;downloadsLastDay&quot;: 42553146,
+    &quot;author&quot;: &quot;Travis E. Oliphant et al.&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;numpy-discussion@python.org&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/numpy/numpy&quot;,
+    &quot;homepageUrl&quot;: &quot;https://numpy.org&quot;,
+    &quot;documentationUrl&quot;: &quot;https://numpy.org/doc/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/numpy/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;scikit-learn&quot;,
+    &quot;version&quot;: &quot;1.10.0&quot;,
+    &quot;summary&quot;: &quot;A set of python modules for machine learning and data mining&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.12&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-09&quot;,
+    &quot;downloadsLastMonth&quot;: 242199662,
+    &quot;downloadsLastWeek&quot;: 57851897,
+    &quot;downloadsLastDay&quot;: 8697671,
+    &quot;author&quot;: &quot;scikit-learn developers&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;scikit-learn@python.org&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/scikit-learn/scikit-learn&quot;,
+    &quot;homepageUrl&quot;: &quot;https://scikit-learn.org&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/scikit-learn/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;torch&quot;,
+    &quot;version&quot;: &quot;2.16.0&quot;,
+    &quot;summary&quot;: &quot;Tensors and Dynamic neural networks in Python with strong GPU acceleration&quot;,
+    &quot;license&quot;: &quot;Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.11&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-17&quot;,
+    &quot;downloadsLastMonth&quot;: 55085103,
+    &quot;downloadsLastWeek&quot;: 12818926,
+    &quot;downloadsLastDay&quot;: 2056153,
+    &quot;author&quot;: &quot;PyTorch Team&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;packages@pytorch.org&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;pytorch&quot;,
+      &quot;machine learning&quot;
+    ],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/pytorch/pytorch&quot;,
+    &quot;homepageUrl&quot;: &quot;https://pytorch.org&quot;,
+    &quot;documentationUrl&quot;: &quot;https://pytorch.org/docs&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/torch/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;transformers&quot;,
+    &quot;version&quot;: &quot;5.27.1&quot;,
+    &quot;summary&quot;: &quot;Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.&quot;,
+    &quot;license&quot;: &quot;Apache 2.0 License&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.11.0&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-11&quot;,
+    &quot;downloadsLastMonth&quot;: 118933350,
+    &quot;downloadsLastWeek&quot;: 27761511,
+    &quot;downloadsLastDay&quot;: 4672725,
+    &quot;author&quot;: &quot;The Hugging Face team (past and future) with the help of all our contributors (https://github.com/huggingface/transformers/graphs/contributors)&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;transformers@huggingface.co&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;machine-learning&quot;,
+      &quot;nlp&quot;,
+      &quot;python&quot;,
+      &quot;pytorch&quot;,
+      &quot;transformer&quot;,
+      &quot;llm&quot;,
+      &quot;vlm&quot;,
+      &quot;deep-learning&quot;,
+      &quot;inference&quot;,
+      &quot;training&quot;,
+      &quot;model-hub&quot;,
+      &quot;pretrained-models&quot;,
+      &quot;llama&quot;,
+      &quot;gemma&quot;,
+      &quot;qwen&quot;
+    ],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/huggingface/transformers&quot;,
+    &quot;homepageUrl&quot;: &quot;https://github.com/huggingface/transformers&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/transformers/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;requests&quot;,
+    &quot;version&quot;: &quot;2.34.2&quot;,
+    &quot;summary&quot;: &quot;Python HTTP for Humans.&quot;,
+    &quot;license&quot;: &quot;Apache-2.0&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-05-14&quot;,
+    &quot;downloadsLastMonth&quot;: 1499791296,
+    &quot;downloadsLastWeek&quot;: 352219996,
+    &quot;downloadsLastDay&quot;: 57706128,
+    &quot;author&quot;: &quot;Kenneth Reitz&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;me@kennethreitz.org&quot;,
+      &quot;graffatcolmingov@gmail.com&quot;,
+      &quot;nate.prewitt@gmail.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/psf/requests&quot;,
+    &quot;homepageUrl&quot;: null,
+    &quot;documentationUrl&quot;: &quot;https://requests.readthedocs.io&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/requests/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;beautifulsoup4&quot;,
+    &quot;version&quot;: &quot;4.15.0&quot;,
+    &quot;summary&quot;: &quot;Screen-scraping library&quot;,
+    &quot;license&quot;: &quot;MIT License&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.7.0&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-06-07&quot;,
+    &quot;downloadsLastMonth&quot;: 344188906,
+    &quot;downloadsLastWeek&quot;: 81604065,
+    &quot;downloadsLastDay&quot;: 12982608,
+    &quot;author&quot;: &quot;Leonard Richardson&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;leonardr@segfault.org&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;HTML&quot;,
+      &quot;XML&quot;,
+      &quot;parse&quot;,
+      &quot;soup&quot;
+    ],
+    &quot;repositoryUrl&quot;: null,
+    &quot;homepageUrl&quot;: &quot;https://www.crummy.com/software/BeautifulSoup/bs4/&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/beautifulsoup4/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;lxml&quot;,
+    &quot;version&quot;: &quot;6.2.1&quot;,
+    &quot;summary&quot;: &quot;Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API.&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.8&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-11-30&quot;,
+    &quot;downloadsLastMonth&quot;: 448527699,
+    &quot;downloadsLastWeek&quot;: 105996224,
+    &quot;downloadsLastDay&quot;: 16669768,
+    &quot;author&quot;: &quot;lxml dev team&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;lxml@lxml.de&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/lxml/lxml&quot;,
+    &quot;homepageUrl&quot;: &quot;https://lxml.de/&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/lxml/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;SQLAlchemy&quot;,
+    &quot;version&quot;: &quot;2.1.10&quot;,
+    &quot;summary&quot;: &quot;Database Abstraction Library&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.11&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-04&quot;,
+    &quot;downloadsLastMonth&quot;: 474048453,
+    &quot;downloadsLastWeek&quot;: 114326944,
+    &quot;downloadsLastDay&quot;: 18994499,
+    &quot;author&quot;: &quot;Mike Bayer&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;mike_mp@zzzcomputing.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/sqlalchemy/sqlalchemy&quot;,
+    &quot;homepageUrl&quot;: &quot;https://www.sqlalchemy.org&quot;,
+    &quot;documentationUrl&quot;: &quot;https://docs.sqlalchemy.org&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/SQLAlchemy/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:39.301377+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;celery&quot;,
+    &quot;version&quot;: &quot;5.7.0&quot;,
+    &quot;summary&quot;: &quot;Distributed Task Queue.&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-11-05&quot;,
+    &quot;downloadsLastMonth&quot;: 57559686,
+    &quot;downloadsLastWeek&quot;: 13674596,
+    &quot;downloadsLastDay&quot;: 2324970,
+    &quot;author&quot;: &quot;Ask Solem&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;auvipy@gmail.com&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;task&quot;,
+      &quot;job&quot;,
+      &quot;queue&quot;,
+      &quot;distributed&quot;,
+      &quot;messaging&quot;,
+      &quot;actor&quot;
+    ],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/celery/celery&quot;,
+    &quot;homepageUrl&quot;: &quot;https://docs.celeryq.dev/&quot;,
+    &quot;documentationUrl&quot;: &quot;https://docs.celeryq.dev/en/stable/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/celery/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:43.457256+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;uvicorn&quot;,
+    &quot;version&quot;: &quot;0.58.0&quot;,
+    &quot;summary&quot;: &quot;The lightning-fast ASGI server.&quot;,
+    &quot;license&quot;: &quot;BSD-3-Clause&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.11&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-16&quot;,
+    &quot;downloadsLastMonth&quot;: 777673870,
+    &quot;downloadsLastWeek&quot;: 192453713,
+    &quot;downloadsLastDay&quot;: 32416786,
+    &quot;author&quot;: &quot;Tom Christie&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;tom@tomchristie.com&quot;,
+      &quot;marcelotryle@gmail.com&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/Kludex/uvicorn&quot;,
+    &quot;homepageUrl&quot;: &quot;https://uvicorn.dev/&quot;,
+    &quot;documentationUrl&quot;: null,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/uvicorn/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:43.457256+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;ruff&quot;,
+    &quot;version&quot;: &quot;0.17.8&quot;,
+    &quot;summary&quot;: &quot;An extremely fast Python linter and code formatter, written in Rust.&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.7&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-17&quot;,
+    &quot;downloadsLastMonth&quot;: 480350976,
+    &quot;downloadsLastWeek&quot;: 118650584,
+    &quot;downloadsLastDay&quot;: 20248510,
+    &quot;author&quot;: &quot;Astral Software Inc., OpenAI&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;hey@astral.sh&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;automation&quot;,
+      &quot;flake8&quot;,
+      &quot;pycodestyle&quot;,
+      &quot;pyflakes&quot;,
+      &quot;pylint&quot;,
+      &quot;clippy&quot;
+    ],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/astral-sh/ruff&quot;,
+    &quot;homepageUrl&quot;: &quot;https://docs.astral.sh/ruff&quot;,
+    &quot;documentationUrl&quot;: &quot;https://docs.astral.sh/ruff/&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/ruff/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:43.457256+00:00&quot;
+  },
+  {
+    &quot;packageName&quot;: &quot;mypy&quot;,
+    &quot;version&quot;: &quot;2.5.0&quot;,
+    &quot;summary&quot;: &quot;Optional static typing for Python&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;requiresPython&quot;: &quot;&gt;=3.10&quot;,
+    &quot;latestReleaseDate&quot;: &quot;2026-12-16&quot;,
+    &quot;downloadsLastMonth&quot;: 205942320,
+    &quot;downloadsLastWeek&quot;: 48901262,
+    &quot;downloadsLastDay&quot;: 8537885,
+    &quot;author&quot;: &quot;Jukka Lehtosalo&quot;,
+    &quot;authorEmails&quot;: [
+      &quot;jukka.lehtosalo@iki.fi&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;repositoryUrl&quot;: &quot;https://github.com/python/mypy&quot;,
+    &quot;homepageUrl&quot;: &quot;https://www.mypy-lang.org/&quot;,
+    &quot;documentationUrl&quot;: &quot;https://mypy.readthedocs.io/en/stable/index.html&quot;,
+    &quot;pypiUrl&quot;: &quot;https://pypi.org/project/mypy/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:25:43.457256+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/pypistats-python-downloads</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~pypistats-python-downloads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;packages&quot;: [&quot;fastapi&quot;, &quot;pydantic&quot;, &quot;httpx&quot;, &quot;openai&quot;, &quot;anthropic&quot;, &quot;langchain&quot;, &quot;pytest&quot;, &quot;pandas&quot;, &quot;numpy&quot;, &quot;scikit-learn&quot;, &quot;torch&quot;, &quot;transformers&quot;, &quot;requests&quot;, &quot;beautifulsoup4&quot;, &quot;lxml&quot;, &quot;sqlalchemy&quot;, &quot;celery&quot;, &quot;uvicorn&quot;, &quot;ruff&quot;, &quot;mypy&quot;, &quot;playwright&quot;, &quot;apify-client&quot;, &quot;boto3&quot;, &quot;polars&quot;, &quot;duckdb&quot;], &quot;minMonthlyDownloads&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;packages&quot;: [
+    &quot;fastapi&quot;,
+    &quot;pydantic&quot;,
+    &quot;httpx&quot;,
+    &quot;openai&quot;,
+    &quot;anthropic&quot;,
+    &quot;langchain&quot;,
+    &quot;pytest&quot;,
+    &quot;pandas&quot;,
+    &quot;numpy&quot;,
+    &quot;scikit-learn&quot;,
+    &quot;torch&quot;,
+    &quot;transformers&quot;,
+    &quot;requests&quot;,
+    &quot;beautifulsoup4&quot;,
+    &quot;lxml&quot;,
+    &quot;sqlalchemy&quot;,
+    &quot;celery&quot;,
+    &quot;uvicorn&quot;,
+    &quot;ruff&quot;,
+    &quot;mypy&quot;,
+    &quot;playwright&quot;,
+    &quot;apify-client&quot;,
+    &quot;boto3&quot;,
+    &quot;polars&quot;,
+    &quot;duckdb&quot;
+  ],
+  &quot;minMonthlyDownloads&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/pypistats-python-downloads&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;packages&quot;: [
+    &quot;fastapi&quot;,
+    &quot;pydantic&quot;,
+    &quot;httpx&quot;,
+    &quot;openai&quot;,
+    &quot;anthropic&quot;,
+    &quot;langchain&quot;,
+    &quot;pytest&quot;,
+    &quot;pandas&quot;,
+    &quot;numpy&quot;,
+    &quot;scikit-learn&quot;,
+    &quot;torch&quot;,
+    &quot;transformers&quot;,
+    &quot;requests&quot;,
+    &quot;beautifulsoup4&quot;,
+    &quot;lxml&quot;,
+    &quot;sqlalchemy&quot;,
+    &quot;celery&quot;,
+    &quot;uvicorn&quot;,
+    &quot;ruff&quot;,
+    &quot;mypy&quot;,
+    &quot;playwright&quot;,
+    &quot;apify-client&quot;,
+    &quot;boto3&quot;,
+    &quot;polars&quot;,
+    &quot;duckdb&quot;
+  ],
+  &quot;minMonthlyDownloads&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/pypistats-python-downloads&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~pypistats-python-downloads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;packages&quot;: [
+    &quot;fastapi&quot;,
+    &quot;pydantic&quot;,
+    &quot;httpx&quot;,
+    &quot;openai&quot;,
+    &quot;anthropic&quot;,
+    &quot;langchain&quot;,
+    &quot;pytest&quot;,
+    &quot;pandas&quot;,
+    &quot;numpy&quot;,
+    &quot;scikit-learn&quot;,
+    &quot;torch&quot;,
+    &quot;transformers&quot;,
+    &quot;requests&quot;,
+    &quot;beautifulsoup4&quot;,
+    &quot;lxml&quot;,
+    &quot;sqlalchemy&quot;,
+    &quot;celery&quot;,
+    &quot;uvicorn&quot;,
+    &quot;ruff&quot;,
+    &quot;mypy&quot;,
+    &quot;playwright&quot;,
+    &quot;apify-client&quot;,
+    &quot;boto3&quot;,
+    &quot;polars&quot;,
+    &quot;duckdb&quot;
+  ],
+  &quot;minMonthlyDownloads&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run pypistats-python-downloads&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~pypistats-python-downloads/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;packages&quot;: [
+        &quot;fastapi&quot;,
+        &quot;pydantic&quot;,
+        &quot;httpx&quot;,
+        &quot;openai&quot;,
+        &quot;anthropic&quot;,
+        &quot;langchain&quot;,
+        &quot;pytest&quot;,
+        &quot;pandas&quot;,
+        &quot;numpy&quot;,
+        &quot;scikit-learn&quot;,
+        &quot;torch&quot;,
+        &quot;transformers&quot;,
+        &quot;requests&quot;,
+        &quot;beautifulsoup4&quot;,
+        &quot;lxml&quot;,
+        &quot;sqlalchemy&quot;,
+        &quot;celery&quot;,
+        &quot;uvicorn&quot;,
+        &quot;ruff&quot;,
+        &quot;mypy&quot;,
+        &quot;playwright&quot;,
+        &quot;apify-client&quot;,
+        &quot;boto3&quot;,
+        &quot;polars&quot;,
+        &quot;duckdb&quot;
+      ],
+      &quot;minMonthlyDownloads&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/pypistats-python-downloads&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>pypistats-python-downloads</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">packages</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;fastapi&quot;, &quot;pydantic&quot;, &quot;httpx&quot;, &quot;openai&quot;, &quot;anthropic&quot;, &quot;langchain&quot;, &quot;pytest&quot;, &quot;pandas&quot;, &quot;numpy&quot;, &quot;scikit-learn&quot;, &quot;torch&quot;, &quot;transformers&quot;, &quot;requests&quot;, &quot;beautifulsoup4&quot;, &quot;lxml&quot;, &quot;sqlalchemy&quot;, &quot;celery&quot;, &quot;uvicorn&quot;, &quot;ruff&quot;, &quot;mypy&quot;, &quot;playwright&quot;, &quot;apify-client&quot;, &quot;boto3&quot;, &quot;polars&quot;, &quot;duckdb&quot;]">[&quot;fastapi&quot;, &quot;pydantic&quot;, &quot;httpx&quot;, &quot;openai&quot;, &quot;anthropic&quot;, &quot;langchain&quot;, &quot;pytest&quot;, &quot;pandas&quot;, &quot;numpy&quot;, &quot;scikit-learn&quot;, &quot;torch&quot;, &quot;transformers&quot;, &quot;requests&quot;, &quot;beautifulsoup4&quot;, &quot;lxml&quot;, &quot;sqlalchemy&quot;, &quot;celery&quot;, &quot;uvicorn&quot;, &quot;ruff&quot;, &quot;mypy&quot;, &quot;playwright&quot;, &quot;apify-client&quot;, &quot;boto3&quot;, &quot;polars&quot;, &quot;duckdb&quot;]</td><td>List of PyPI package names to query (normalized per PEP 503). Defaults to 25 popular Python AI, data, and developer tooling packages when omitted or empty.</td></tr>
+<tr><td class="cell-mono">minMonthlyDownloads</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum trailing 30-day download count required for a package to be included (0 to 100,000,000,000). Set to 0 to include packages regardless of download volume or PyPIStats availability.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized PyPI package analytics records to extract and push to the dataset (1 to 500).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized PyPI package analytics &amp; maintainer record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does PyPI Python Package Downloads &amp; Maintainers API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect PyPI Python Package Downloads &amp; Maintainers API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/pypistats-python-downloads straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with PyPI Python Package Downloads &amp; Maintainers API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/pypistats-python-downloads" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 76 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="npm-registry-maintainer-leads.html">npm Registry Package Downloads &amp; Maintainer Leads</a></h3>
+    <p>Extract live JavaScript and TypeScript package leads, verified non-noreply maintainer emails, usernames, monthly/weekly downloads, dependents counts, quality/popularity scores, and normalized GitHub repository URLs directly from the official npm Registry Search API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="npm-registry-maintainer-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/npm-registry-maintainer-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="crates-io-rust-ecosystem.html">Crates.io Rust Packages &amp; Maintainer Leads</a></h3>
+    <p>Extract live Rust crates, download metrics, version history, repository/docs URLs, and GitHub maintainer/team ownership directly from the official Crates.io Registry API with strict 1 req/sec rate-limit compliance.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="crates-io-rust-ecosystem.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/crates-io-rust-ecosystem" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="osv-supply-chain-vuln-intel.html">OSV.dev Open-Source Supply Chain CVE Compliance API</a></h3>
+    <p>Extract defensive, compliance-ready open-source supply-chain vulnerability advisories from the official OSV.dev REST API across PyPI, npm, Go, crates.io, Maven, NuGet, and RubyGems with CVE aliases, CVSS vectors, CWE IDs, and fixed remediation versions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="osv-supply-chain-vuln-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/osv-supply-chain-vuln-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 76 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "packageName": "fastapi",
+    "version": "0.168.2",
+    "summary": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+    "license": "MIT",
+    "requiresPython": ">=3.11",
+    "latestReleaseDate": "2026-12-17",
+    "downloadsLastMonth": 582409258,
+    "downloadsLastWeek": 139678157,
+    "downloadsLastDay": 22957050,
+    "author": "Sebastián Ramírez",
+    "authorEmails": [
+      "tiangolo@gmail.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/fastapi/fastapi",
+    "homepageUrl": "https://github.com/fastapi/fastapi",
+    "documentationUrl": "https://fastapi.tiangolo.com/",
+    "pypiUrl": "https://pypi.org/project/fastapi/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "pydantic",
+    "version": "2.14.4",
+    "summary": "Data validation using Python type hints",
+    "license": "MIT",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-11-19",
+    "downloadsLastMonth": 1292119178,
+    "downloadsLastWeek": 308911837,
+    "downloadsLastDay": 50208314,
+    "author": "Samuel Colvin, Eric Jolibois, Hasan Ramezani, Adrian Garcia Badaracco, Terrence Dorsey, David Montague, Serge Matveenko, Marcelo Trylesinski, Sydney Runkle, David Hewitt, Alex Hall, Victorien Plot",
+    "authorEmails": [
+      "s@muelcolvin.com",
+      "em.jolibois@gmail.com",
+      "hasan.r67@gmail.com",
+      "1755071+adriangb@users.noreply.github.com",
+      "terry@pydantic.dev",
+      "david@pydantic.dev",
+      "lig@countzero.co",
+      "marcelotryle@gmail.com",
+      "sydneymarierunkle@gmail.com",
+      "mail@davidhewitt.dev",
+      "alex.mojaki@gmail.com",
+      "contact@vctrn.dev"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/pydantic/pydantic",
+    "homepageUrl": "https://github.com/pydantic/pydantic",
+    "documentationUrl": "https://pydantic.dev/docs/validation/latest/get-started/",
+    "pypiUrl": "https://pypi.org/project/pydantic/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "httpx",
+    "version": "0.29.0",
+    "summary": "The next generation HTTP client.",
+    "license": "BSD-3-Clause",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-11-26",
+    "downloadsLastMonth": 923772359,
+    "downloadsLastWeek": 223467341,
+    "downloadsLastDay": 35800423,
+    "author": "Tom Christie",
+    "authorEmails": [
+      "tom@tomchristie.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/encode/httpx",
+    "homepageUrl": "https://github.com/encode/httpx",
+    "documentationUrl": "https://www.python-httpx.org",
+    "pypiUrl": "https://pypi.org/project/httpx/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "openai",
+    "version": "3.72.0",
+    "summary": "The official Python library for the openai API",
+    "license": "Apache-2.0",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-12-16",
+    "downloadsLastMonth": 414584942,
+    "downloadsLastWeek": 98229381,
+    "downloadsLastDay": 16134154,
+    "author": "OpenAI",
+    "authorEmails": [
+      "support@openai.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/openai/openai-python",
+    "homepageUrl": "https://github.com/openai/openai-python",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/openai/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "anthropic",
+    "version": "2.22.0",
+    "summary": "The official Python library for the anthropic API",
+    "license": "Apache-2.0",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-12-16",
+    "downloadsLastMonth": 223450154,
+    "downloadsLastWeek": 53799685,
+    "downloadsLastDay": 9174875,
+    "author": "Anthropic",
+    "authorEmails": [
+      "support@anthropic.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/anthropics/anthropic-sdk-python",
+    "homepageUrl": "https://github.com/anthropics/anthropic-sdk-python",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/anthropic/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "langchain",
+    "version": "1.7.0",
+    "summary": "Building applications with LLMs through composability",
+    "license": "MIT",
+    "requiresPython": "<4.0.0,>=3.11.0",
+    "latestReleaseDate": "2026-12-15",
+    "downloadsLastMonth": 169148218,
+    "downloadsLastWeek": 43633794,
+    "downloadsLastDay": 6344615,
+    "author": null,
+    "authorEmails": [],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/langchain-ai/langchain",
+    "homepageUrl": "https://docs.langchain.com/",
+    "documentationUrl": "https://reference.langchain.com/python/langchain/langchain/",
+    "pypiUrl": "https://pypi.org/project/langchain/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "pytest",
+    "version": "9.2.0",
+    "summary": "pytest: simple powerful testing with Python",
+    "license": "MIT",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-10-27",
+    "downloadsLastMonth": 1049056469,
+    "downloadsLastWeek": 251682964,
+    "downloadsLastDay": 40677554,
+    "author": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt",
+    "authorEmails": [],
+    "keywords": [
+      "test",
+      "unittest"
+    ],
+    "repositoryUrl": "https://github.com/pytest-dev/pytest",
+    "homepageUrl": "https://docs.pytest.org/en/latest/",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/pytest/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "pandas",
+    "version": "3.1.2",
+    "summary": "Powerful data structures for data analysis, time series, and statistics",
+    "license": "BSD-3-Clause",
+    "requiresPython": ">=3.11",
+    "latestReleaseDate": "2026-11-30",
+    "downloadsLastMonth": 746841266,
+    "downloadsLastWeek": 179553721,
+    "downloadsLastDay": 26834122,
+    "author": "The Pandas Development Team",
+    "authorEmails": [
+      "pandas-dev@python.org"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/pandas-dev/pandas",
+    "homepageUrl": "https://pandas.pydata.org",
+    "documentationUrl": "https://pandas.pydata.org/docs/",
+    "pypiUrl": "https://pypi.org/project/pandas/",
+    "scrapedAt": "2026-12-17T17:25:35.165560+00:00"
+  },
+  {
+    "packageName": "numpy",
+    "version": "2.5.5",
+    "summary": "Fundamental package for array computing in Python",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "requiresPython": ">=3.12",
+    "latestReleaseDate": "2026-11-15",
+    "downloadsLastMonth": 1178394679,
+    "downloadsLastWeek": 272770156,
+    "downloadsLastDay": 42553146,
+    "author": "Travis E. Oliphant et al.",
+    "authorEmails": [
+      "numpy-discussion@python.org"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/numpy/numpy",
+    "homepageUrl": "https://numpy.org",
+    "documentationUrl": "https://numpy.org/doc/",
+    "pypiUrl": "https://pypi.org/project/numpy/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "scikit-learn",
+    "version": "1.10.0",
+    "summary": "A set of python modules for machine learning and data mining",
+    "license": "BSD-3-Clause",
+    "requiresPython": ">=3.12",
+    "latestReleaseDate": "2026-12-09",
+    "downloadsLastMonth": 242199662,
+    "downloadsLastWeek": 57851897,
+    "downloadsLastDay": 8697671,
+    "author": "scikit-learn developers",
+    "authorEmails": [
+      "scikit-learn@python.org"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/scikit-learn/scikit-learn",
+    "homepageUrl": "https://scikit-learn.org",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/scikit-learn/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "torch",
+    "version": "2.16.0",
+    "summary": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+    "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+    "requiresPython": ">=3.11",
+    "latestReleaseDate": "2026-12-17",
+    "downloadsLastMonth": 55085103,
+    "downloadsLastWeek": 12818926,
+    "downloadsLastDay": 2056153,
+    "author": "PyTorch Team",
+    "authorEmails": [
+      "packages@pytorch.org"
+    ],
+    "keywords": [
+      "pytorch",
+      "machine learning"
+    ],
+    "repositoryUrl": "https://github.com/pytorch/pytorch",
+    "homepageUrl": "https://pytorch.org",
+    "documentationUrl": "https://pytorch.org/docs",
+    "pypiUrl": "https://pypi.org/project/torch/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "transformers",
+    "version": "5.27.1",
+    "summary": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+    "license": "Apache 2.0 License",
+    "requiresPython": ">=3.11.0",
+    "latestReleaseDate": "2026-12-11",
+    "downloadsLastMonth": 118933350,
+    "downloadsLastWeek": 27761511,
+    "downloadsLastDay": 4672725,
+    "author": "The Hugging Face team (past and future) with the help of all our contributors (https://github.com/huggingface/transformers/graphs/contributors)",
+    "authorEmails": [
+      "transformers@huggingface.co"
+    ],
+    "keywords": [
+      "machine-learning",
+      "nlp",
+      "python",
+      "pytorch",
+      "transformer",
+      "llm",
+      "vlm",
+      "deep-learning",
+      "inference",
+      "training",
+      "model-hub",
+      "pretrained-models",
+      "llama",
+      "gemma",
+      "qwen"
+    ],
+    "repositoryUrl": "https://github.com/huggingface/transformers",
+    "homepageUrl": "https://github.com/huggingface/transformers",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/transformers/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "requests",
+    "version": "2.34.2",
+    "summary": "Python HTTP for Humans.",
+    "license": "Apache-2.0",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-05-14",
+    "downloadsLastMonth": 1499791296,
+    "downloadsLastWeek": 352219996,
+    "downloadsLastDay": 57706128,
+    "author": "Kenneth Reitz",
+    "authorEmails": [
+      "me@kennethreitz.org",
+      "graffatcolmingov@gmail.com",
+      "nate.prewitt@gmail.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/psf/requests",
+    "homepageUrl": null,
+    "documentationUrl": "https://requests.readthedocs.io",
+    "pypiUrl": "https://pypi.org/project/requests/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "beautifulsoup4",
+    "version": "4.15.0",
+    "summary": "Screen-scraping library",
+    "license": "MIT License",
+    "requiresPython": ">=3.7.0",
+    "latestReleaseDate": "2026-06-07",
+    "downloadsLastMonth": 344188906,
+    "downloadsLastWeek": 81604065,
+    "downloadsLastDay": 12982608,
+    "author": "Leonard Richardson",
+    "authorEmails": [
+      "leonardr@segfault.org"
+    ],
+    "keywords": [
+      "HTML",
+      "XML",
+      "parse",
+      "soup"
+    ],
+    "repositoryUrl": null,
+    "homepageUrl": "https://www.crummy.com/software/BeautifulSoup/bs4/",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/beautifulsoup4/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "lxml",
+    "version": "6.2.1",
+    "summary": "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API.",
+    "license": "BSD-3-Clause",
+    "requiresPython": ">=3.8",
+    "latestReleaseDate": "2026-11-30",
+    "downloadsLastMonth": 448527699,
+    "downloadsLastWeek": 105996224,
+    "downloadsLastDay": 16669768,
+    "author": "lxml dev team",
+    "authorEmails": [
+      "lxml@lxml.de"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/lxml/lxml",
+    "homepageUrl": "https://lxml.de/",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/lxml/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "SQLAlchemy",
+    "version": "2.1.10",
+    "summary": "Database Abstraction Library",
+    "license": "MIT",
+    "requiresPython": ">=3.11",
+    "latestReleaseDate": "2026-12-04",
+    "downloadsLastMonth": 474048453,
+    "downloadsLastWeek": 114326944,
+    "downloadsLastDay": 18994499,
+    "author": "Mike Bayer",
+    "authorEmails": [
+      "mike_mp@zzzcomputing.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/sqlalchemy/sqlalchemy",
+    "homepageUrl": "https://www.sqlalchemy.org",
+    "documentationUrl": "https://docs.sqlalchemy.org",
+    "pypiUrl": "https://pypi.org/project/SQLAlchemy/",
+    "scrapedAt": "2026-12-17T17:25:39.301377+00:00"
+  },
+  {
+    "packageName": "celery",
+    "version": "5.7.0",
+    "summary": "Distributed Task Queue.",
+    "license": "BSD-3-Clause",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-11-05",
+    "downloadsLastMonth": 57559686,
+    "downloadsLastWeek": 13674596,
+    "downloadsLastDay": 2324970,
+    "author": "Ask Solem",
+    "authorEmails": [
+      "auvipy@gmail.com"
+    ],
+    "keywords": [
+      "task",
+      "job",
+      "queue",
+      "distributed",
+      "messaging",
+      "actor"
+    ],
+    "repositoryUrl": "https://github.com/celery/celery",
+    "homepageUrl": "https://docs.celeryq.dev/",
+    "documentationUrl": "https://docs.celeryq.dev/en/stable/",
+    "pypiUrl": "https://pypi.org/project/celery/",
+    "scrapedAt": "2026-12-17T17:25:43.457256+00:00"
+  },
+  {
+    "packageName": "uvicorn",
+    "version": "0.58.0",
+    "summary": "The lightning-fast ASGI server.",
+    "license": "BSD-3-Clause",
+    "requiresPython": ">=3.11",
+    "latestReleaseDate": "2026-12-16",
+    "downloadsLastMonth": 777673870,
+    "downloadsLastWeek": 192453713,
+    "downloadsLastDay": 32416786,
+    "author": "Tom Christie",
+    "authorEmails": [
+      "tom@tomchristie.com",
+      "marcelotryle@gmail.com"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/Kludex/uvicorn",
+    "homepageUrl": "https://uvicorn.dev/",
+    "documentationUrl": null,
+    "pypiUrl": "https://pypi.org/project/uvicorn/",
+    "scrapedAt": "2026-12-17T17:25:43.457256+00:00"
+  },
+  {
+    "packageName": "ruff",
+    "version": "0.17.8",
+    "summary": "An extremely fast Python linter and code formatter, written in Rust.",
+    "license": "MIT",
+    "requiresPython": ">=3.7",
+    "latestReleaseDate": "2026-12-17",
+    "downloadsLastMonth": 480350976,
+    "downloadsLastWeek": 118650584,
+    "downloadsLastDay": 20248510,
+    "author": "Astral Software Inc., OpenAI",
+    "authorEmails": [
+      "hey@astral.sh"
+    ],
+    "keywords": [
+      "automation",
+      "flake8",
+      "pycodestyle",
+      "pyflakes",
+      "pylint",
+      "clippy"
+    ],
+    "repositoryUrl": "https://github.com/astral-sh/ruff",
+    "homepageUrl": "https://docs.astral.sh/ruff",
+    "documentationUrl": "https://docs.astral.sh/ruff/",
+    "pypiUrl": "https://pypi.org/project/ruff/",
+    "scrapedAt": "2026-12-17T17:25:43.457256+00:00"
+  },
+  {
+    "packageName": "mypy",
+    "version": "2.5.0",
+    "summary": "Optional static typing for Python",
+    "license": "MIT",
+    "requiresPython": ">=3.10",
+    "latestReleaseDate": "2026-12-16",
+    "downloadsLastMonth": 205942320,
+    "downloadsLastWeek": 48901262,
+    "downloadsLastDay": 8537885,
+    "author": "Jukka Lehtosalo",
+    "authorEmails": [
+      "jukka.lehtosalo@iki.fi"
+    ],
+    "keywords": [],
+    "repositoryUrl": "https://github.com/python/mypy",
+    "homepageUrl": "https://www.mypy-lang.org/",
+    "documentationUrl": "https://mypy.readthedocs.io/en/stable/index.html",
+    "pypiUrl": "https://pypi.org/project/mypy/",
+    "scrapedAt": "2026-12-17T17:25:43.457256+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'pypistats-python-downloads-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

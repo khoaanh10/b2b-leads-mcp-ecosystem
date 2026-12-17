@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_73_SLUGS = [
+const EXPECTED_76_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -95,9 +95,12 @@ const EXPECTED_73_SLUGS = [
   'nhtsa-vehicle-recalls',
   'wikimedia-brand-attention',
   'rubygems-maintainer-leads',
+  'pypistats-python-downloads',
+  'defillama-protocols-tvl',
+  'nasa-eonet-natural-hazards',
 ];
 
-const EXPECTED_48_HARD_PROTOCOL_TOOLS = [
+const EXPECTED_51_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
   { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
   { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
@@ -146,17 +149,20 @@ const EXPECTED_48_HARD_PROTOCOL_TOOLS = [
   { slug: 'nhtsa-vehicle-recalls', toolName: 'nhtsa_vehicle_recalls', pricePerItemUsd: 0.002 },
   { slug: 'wikimedia-brand-attention', toolName: 'wikimedia_brand_attention', pricePerItemUsd: 0.002 },
   { slug: 'rubygems-maintainer-leads', toolName: 'rubygems_maintainer_leads', pricePerItemUsd: 0.002 },
+  { slug: 'pypistats-python-downloads', toolName: 'pypistats_python_downloads', pricePerItemUsd: 0.002 },
+  { slug: 'defillama-protocols-tvl', toolName: 'defillama_protocols_tvl', pricePerItemUsd: 0.002 },
+  { slug: 'nasa-eonet-natural-hazards', toolName: 'nasa_eonet_natural_hazards', pricePerItemUsd: 0.002 },
 ];
 
 const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
 
-test('Catalog completeness: all 73 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 73, 'Expected exactly 73 Actors in catalog');
+test('Catalog completeness: all 76 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 76, 'Expected exactly 76 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 75, 'Expected 75 total MCP tools');
+  assert.equal(getAllMcpTools().length, 78, 'Expected 78 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_73_SLUGS, 'Catalog slugs must match all 73 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_76_SLUGS, 'Catalog slugs must match all 76 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -213,8 +219,8 @@ test('Catalog completeness: all 73 Actors present with unique tool names, valid 
     assert.equal(getActor(actor.actorId), actor);
   }
 
-  // Verify all 48 Hard-Protocol Actors specifically
-  for (const expected of EXPECTED_48_HARD_PROTOCOL_TOOLS) {
+  // Verify all 51 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_51_HARD_PROTOCOL_TOOLS) {
     const actor = getActor(expected.slug);
     assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
     assert.equal(actor.toolName, expected.toolName);
@@ -223,7 +229,7 @@ test('Catalog completeness: all 73 Actors present with unique tool names, valid 
   }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (75 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (78 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -263,13 +269,13 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 75);
+  assert.equal(listRes.result.tools.length, 78);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
-  for (const expected of EXPECTED_48_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_51_HARD_PROTOCOL_TOOLS) {
     assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
   }
 });
@@ -289,7 +295,7 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 73);
+  assert.equal(listData.totalAvailable, 76);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
@@ -502,6 +508,30 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
     assert.equal(estWave9Data.formattedEstimate, formattedEstimate);
   }
 
+  const wave10Tools = [
+    ['pypistats_python_downloads', 'murmuring_booth/pypistats-python-downloads', 0.002, 2, '$2.0000'],
+    ['defillama_protocols_tvl', 'murmuring_booth/defillama-protocols-tvl', 0.002, 2, '$2.0000'],
+    ['nasa_eonet_natural_hazards', 'murmuring_booth/nasa-eonet-natural-hazards', 0.002, 2, '$2.0000'],
+  ];
+  for (const [idx, [toolName, actorId, pricePerItemUsd, pricePer1000Usd, formattedEstimate]] of wave10Tools.entries()) {
+    const estWave10Call = await server.handleMessage({
+      jsonrpc: '2.0',
+      id: 34 + idx,
+      method: 'tools/call',
+      params: {
+        name: 'estimate_b2b_lead_cost',
+        arguments: { toolName, itemCount: 1000 },
+      },
+    });
+    assert.equal(estWave10Call.result.isError, false);
+    const estWave10Data = JSON.parse(estWave10Call.result.content[0].text);
+    assert.equal(estWave10Data.actorId, actorId);
+    assert.equal(estWave10Data.pricePerItemUsd, pricePerItemUsd);
+    assert.equal(estWave10Data.pricePer1000Usd, pricePer1000Usd);
+    assert.equal(estWave10Data.estimatedUsd, pricePer1000Usd);
+    assert.equal(estWave10Data.formattedEstimate, formattedEstimate);
+  }
+
   // Direct helper check
   assert.equal(estimateCost('nonexistent_tool', 100), null);
 });
@@ -562,7 +592,7 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.deepEqual(parsedOutput.items, mockItems);
 });
 
-test('MCP tools/call on all 48 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+test('MCP tools/call on all 51 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
   const samplePayloads = {
     sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
     sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
@@ -612,9 +642,12 @@ test('MCP tools/call on all 48 Hard-Protocol Actors with mocked fetch verifies e
     nhtsa_vehicle_recalls: { dataType: 'RECALLS', makes: ['TESLA'], modelYears: [2024], maxRecords: 5 },
     wikimedia_brand_attention: { mode: 'WATCHLIST', articles: ['Nvidia', 'OpenAI'], lookbackDays: 14, maxRecords: 5 },
     rubygems_maintainer_leads: { searchQuery: 'stripe', minDownloads: 1000, maxRecords: 5 },
+    pypistats_python_downloads: { packages: ['fastapi', 'pydantic'], minMonthlyDownloads: 0, maxRecords: 5 },
+    defillama_protocols_tvl: { sortBy: 'TVL_DESC', minTvlUsd: 1000000, maxRecords: 5 },
+    nasa_eonet_natural_hazards: { status: 'open', category: 'ALL', days: 180, maxRecords: 5 },
   };
 
-  for (const expected of EXPECTED_48_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_51_HARD_PROTOCOL_TOOLS) {
     const capturedCalls = [];
     const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
     const mockFetch = async (url, init) => {
@@ -719,7 +752,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const framedBody = JSON.stringify({ jsonrpc: '2.0', id: 102, method: 'ping' });
   input.write(`Content-Length: ${Buffer.byteLength(framedBody, 'utf8')}\r\n\r\n${framedBody}`);
 
-  // 3. Send newline-delimited tools/list to verify 75-tool catalog over transport
+  // 3. Send newline-delimited tools/list to verify 78-tool catalog over transport
   input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 103, method: 'tools/list' })}\n`);
 
   await transport.processing;
@@ -734,7 +767,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const idx103 = combined.indexOf('{"jsonrpc":"2.0","id":103,');
   assert.ok(idx103 !== -1, 'Expected newline-delimited tools/list response for id 103');
   const toolsListRes = JSON.parse(combined.slice(idx103).trim());
-  assert.equal(toolsListRes.result.tools.length, 75);
+  assert.equal(toolsListRes.result.tools.length, 78);
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'arxiv_ai_research_preprints'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'openfda_faers_drug_events'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'npm_registry_maintainer_leads'));
@@ -749,13 +782,16 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'nhtsa_vehicle_recalls'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'wikimedia_brand_attention'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'rubygems_maintainer_leads'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'pypistats_python_downloads'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'defillama_protocols_tvl'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'nasa_eonet_natural_hazards'));
 });
 
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 73);
-  assert.equal(listParsed.matched, 73);
+  assert.equal(listParsed.total, 76);
+  assert.equal(listParsed.matched, 76);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -860,5 +896,20 @@ test('CLI list and info commands execute cleanly', () => {
     assert.equal(wave9InfoParsed.actorId, `murmuring_booth/${slug}`);
     assert.equal(wave9InfoParsed.pricePerItemUsd, expectedPrice);
     assert.deepEqual(wave9InfoParsed.inputSchema.required, []);
+  }
+
+  for (const [slug, toolName, expectedPrice] of [
+    ['pypistats-python-downloads', 'pypistats_python_downloads', 0.002],
+    ['defillama-protocols-tvl', 'defillama_protocols_tvl', 0.002],
+    ['nasa-eonet-natural-hazards', 'nasa_eonet_natural_hazards', 0.002],
+  ]) {
+    const wave10InfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', slug, '--json'], {
+      encoding: 'utf8',
+    });
+    const wave10InfoParsed = JSON.parse(wave10InfoOut);
+    assert.equal(wave10InfoParsed.toolName, toolName);
+    assert.equal(wave10InfoParsed.actorId, `murmuring_booth/${slug}`);
+    assert.equal(wave10InfoParsed.pricePerItemUsd, expectedPrice);
+    assert.deepEqual(wave10InfoParsed.inputSchema.required, []);
   }
 });

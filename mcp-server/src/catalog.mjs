@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 73 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 76 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -3907,6 +3907,174 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'pypistats_python_downloads',
+    slug: 'pypistats-python-downloads',
+    title: 'PyPI Python Package Downloads & Maintainers API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official PyPI JSON API and PyPIStats REST API for Python package download velocity, release metadata, author emails, licenses, and repository links ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        packages: {
+          type: 'array',
+          description:
+            'List of PyPI package names to query (normalized per PEP 503). Defaults to 25 popular Python AI, data, and developer tooling packages when omitted or empty.',
+          items: { type: 'string' },
+          default: [
+            'fastapi',
+            'pydantic',
+            'httpx',
+            'openai',
+            'anthropic',
+            'langchain',
+            'pytest',
+            'pandas',
+            'numpy',
+            'scikit-learn',
+            'torch',
+            'transformers',
+            'requests',
+            'beautifulsoup4',
+            'lxml',
+            'sqlalchemy',
+            'celery',
+            'uvicorn',
+            'ruff',
+            'mypy',
+            'playwright',
+            'apify-client',
+            'boto3',
+            'polars',
+            'duckdb',
+          ],
+        },
+        minMonthlyDownloads: {
+          type: 'integer',
+          description:
+            'Minimum trailing 30-day download count required for a package to be included (0 to 100,000,000,000). Set to 0 to include packages regardless of download volume or PyPIStats availability.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized PyPI package analytics records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_protocols_tvl',
+    slug: 'defillama-protocols-tvl',
+    title: 'DefiLlama DeFi Protocols TVL, Chains & Audits API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query and filter the official DefiLlama Protocols REST API across 9,000+ global DeFi protocols by search query, category, blockchain, minimum TVL, audit links, and sort metric ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort protocols descending by Total Value Locked (USD), 7-day percentage TVL change, or 24-hour percentage TVL change.',
+          enum: ['TVL_DESC', 'CHANGE_7D_DESC', 'CHANGE_1D_DESC'],
+          default: 'TVL_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive keyword filter matching protocol name, slug, symbol, category, or description (e.g., 'Aave', 'Uniswap', 'Lido', 'EigenLayer').",
+          default: '',
+        },
+        category: {
+          type: 'string',
+          description:
+            "Optional case-insensitive category filter (e.g., 'Lending', 'Dexs', 'Liquid Staking', 'Restaking', 'Bridge', 'CEX', 'RWA').",
+          default: '',
+        },
+        chain: {
+          type: 'string',
+          description:
+            "Optional case-insensitive blockchain name filter matching primaryChain or chains (e.g., 'Ethereum', 'Solana', 'Arbitrum', 'Base', 'Binance', 'Polygon').",
+          default: '',
+        },
+        minTvlUsd: {
+          type: 'number',
+          description:
+            'Minimum Total Value Locked in USD (default: 1000000 for $1M+ protocols). Set to 0 to include protocols of all TVL sizes.',
+          minimum: 0,
+          maximum: 1000000000000,
+          default: 1000000,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized DefiLlama protocol records to push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nasa_eonet_natural_hazards',
+    slug: 'nasa-eonet-natural-hazards',
+    title: 'NASA EONET Live Wildfires, Cyclones & Hazard API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official NASA Earth Observatory Natural Event Tracker (EONET) v3 API for live or historical global wildfires, tropical storms, volcanic eruptions, floods, landslides, and sea/lake ice events ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        status: {
+          type: 'string',
+          description:
+            "Filter NASA EONET events by lifecycle status: 'open' (currently active hazards), 'closed' (resolved historical events), or 'all'.",
+          enum: ['open', 'closed', 'all'],
+          default: 'open',
+        },
+        category: {
+          type: 'string',
+          description:
+            "NASA EONET hazard category filter. Select 'ALL' to include all hazard categories, or target a specific hazard category.",
+          enum: ['ALL', 'wildfires', 'severeStorms', 'volcanoes', 'floods', 'landslides', 'seaLakeIce'],
+          default: 'ALL',
+        },
+        days: {
+          type: 'integer',
+          description:
+            'Limit events to the trailing N days (1 to 3,650 days). Default 180 returns active global wildfires, tropical cyclones, and volcanic activity.',
+          minimum: 1,
+          maximum: 3650,
+          default: 180,
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter applied to event titles (e.g., 'Wildfire', 'Cyclone', 'Volcano', 'Arizona').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized NASA EONET hazard events to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -3951,7 +4119,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 73 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 76 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -4030,7 +4198,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 75 MCP tool definitions (2 helper meta-tools + 73 Apify Actor tools).
+ * Returns all 78 MCP tool definitions (2 helper meta-tools + 76 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

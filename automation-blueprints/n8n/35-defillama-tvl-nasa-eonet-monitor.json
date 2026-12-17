@@ -1,0 +1,340 @@
+{
+  "id": "f57d3021-73fc-5d90-47f0-35b8a3e7d035",
+  "name": "35 - DefiLlama Protocol TVL + NASA EONET Natural Hazards Macro Monitor",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000001",
+      "name": "Daily 06:00 DeFi & Catastrophe Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~defillama-protocols-tvl/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"sortBy\": \"TVL_DESC\", \"searchQuery\": \"\", \"category\": \"\", \"chain\": \"\", \"minTvlUsd\": 1000000, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000002",
+      "name": "Fetch DefiLlama Protocols TVL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~nasa-eonet-natural-hazards/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"status\": \"open\", \"category\": \"ALL\", \"days\": 180, \"searchQuery\": \"\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000003",
+      "name": "Fetch NASA EONET Active Hazards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000004",
+      "name": "Merge DefiLlama + NASA EONET",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.eventId) {\n    const cats = Array.isArray(d.categories) ? d.categories.join(', ') : '';\n    const sources = Array.isArray(d.sourceIds) ? d.sourceIds.join(', ') : '';\n    const mag = d.magnitudeValue !== null && d.magnitudeValue !== undefined ? `${d.magnitudeValue} ${d.magnitudeUnit || ''}`.trim() : 'N/A';\n    return {\n      json: {\n        feed: 'NASA-EONET-Hazard',\n        itemId: d.eventId,\n        nameOrTitle: d.title || '',\n        categoryOrChain: cats || 'Natural Hazard',\n        metricSummary: `Status: ${d.status || 'open'} | Coords: (${d.latitude}, ${d.longitude}) | Mag: ${mag} | Sources: ${sources}`,\n        timestamp: d.latestDate || d.scrapedAt || '',\n        referenceUrl: d.eonetUrl || (Array.isArray(d.sourceUrls) ? d.sourceUrls[0] : '') || ''\n      }\n    };\n  }\n  const chains = Array.isArray(d.chains) ? d.chains.slice(0, 5).join(', ') : '';\n  const tvl = Number(d.tvlUsd || 0);\n  return {\n    json: {\n      feed: 'DefiLlama-TVL',\n      itemId: d.protocolId || d.slug || '',\n      nameOrTitle: `${d.name || ''} (${d.symbol || d.slug || ''})`,\n      categoryOrChain: `${d.category || ''} | ${d.primaryChain || chains}`,\n      metricSummary: `TVL: $${Math.round(tvl).toLocaleString()} | 1d: ${d.change1dPct ?? 0}% | 7d: ${d.change7dPct ?? 0}% | Audits: ${d.auditsCount ?? 0}`,\n      timestamp: d.scrapedAt || '',\n      referenceUrl: d.defillamaUrl || d.websiteUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000005",
+      "name": "Normalize Macro & Catastrophe Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a35b9d01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.itemId) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000007",
+      "name": "Valid Macro or Hazard Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DefiLlama_NASA_Macro_Risk_Monitor",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000008",
+      "name": "Save Signals to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#quant-macro-catastrophe-risk",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.nameOrTitle} (${$json.categoryOrChain}) | ${$json.metricSummary} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a35b9d01-1000-5000-8000-000000000009",
+      "name": "Alert #quant-macro-catastrophe-risk",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 06:00 DeFi & Catastrophe Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch DefiLlama Protocols TVL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch NASA EONET Active Hazards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch DefiLlama Protocols TVL": {
+      "main": [
+        [
+          {
+            "node": "Merge DefiLlama + NASA EONET",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch NASA EONET Active Hazards": {
+      "main": [
+        [
+          {
+            "node": "Merge DefiLlama + NASA EONET",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge DefiLlama + NASA EONET": {
+      "main": [
+        [
+          {
+            "node": "Normalize Macro & Catastrophe Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Macro & Catastrophe Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid Macro or Hazard Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Macro or Hazard Record": {
+      "main": [
+        [
+          {
+            "node": "Save Signals to Google Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #quant-macro-catastrophe-risk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "b2c3d4e5-3502-5502-a75a-35c661e9f735",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Parallel institutional risk monitor uniting DefiLlama protocol TVL, 1d/7d flows, and audit counts with live NASA EONET v3 wildfires, tropical cyclones, and volcanic events in Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "b8c9d0e1-3502-5000-8000-000000000001",
+      "name": "DefiLlama"
+    },
+    {
+      "id": "b8c9d0e1-3502-5000-8000-000000000002",
+      "name": "NASA-EONET"
+    },
+    {
+      "id": "b8c9d0e1-3502-5000-8000-000000000003",
+      "name": "Catastrophe-Risk"
+    },
+    {
+      "id": "b8c9d0e1-3502-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

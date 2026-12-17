@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 73 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 76 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 73 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 76 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 73 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 76 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 73 Typed Convenience Methods ---
+    # --- 76 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2076,9 +2076,76 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_pypi_package_stats(
+        self,
+        *,
+        packages: Sequence[str] | None = None,
+        min_monthly_downloads: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``pypistats-python-downloads`` for PyPI Python package download velocity, licenses & author emails."""
+        return self.run_actor(
+            "pypistats-python-downloads",
+            _clean_camel_kwargs(
+                extra_input,
+                packages=packages,
+                min_monthly_downloads=min_monthly_downloads,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_protocols(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        category: str | None = None,
+        chain: str | None = None,
+        min_tvl_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-protocols-tvl`` for DefiLlama DeFi protocol TVL, chains, changes & audit counts."""
+        return self.run_actor(
+            "defillama-protocols-tvl",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                category=category,
+                chain=chain,
+                min_tvl_usd=min_tvl_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nasa_eonet_hazards(
+        self,
+        *,
+        status: str | None = None,
+        category: str | None = None,
+        days: int | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nasa-eonet-natural-hazards`` for NASA EONET live wildfires, cyclones, volcanoes & hazard feeds."""
+        return self.run_actor(
+            "nasa-eonet-natural-hazards",
+            _clean_camel_kwargs(
+                extra_input,
+                status=status,
+                category=category,
+                days=days,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 73 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 76 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2171,7 +2238,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 73 Async Typed Convenience Methods ---
+    # --- 76 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -3923,6 +3990,73 @@ class AsyncB2BLeadsClient(_BaseClient):
                 min_downloads=min_downloads,
                 include_owners=include_owners,
                 require_source_repo=require_source_repo,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_pypi_package_stats(
+        self,
+        *,
+        packages: Sequence[str] | None = None,
+        min_monthly_downloads: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``pypistats-python-downloads`` for PyPI Python package download velocity, licenses & author emails."""
+        return await self.run_actor(
+            "pypistats-python-downloads",
+            _clean_camel_kwargs(
+                extra_input,
+                packages=packages,
+                min_monthly_downloads=min_monthly_downloads,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_protocols(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        category: str | None = None,
+        chain: str | None = None,
+        min_tvl_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-protocols-tvl`` for DefiLlama DeFi protocol TVL, chains, changes & audit counts."""
+        return await self.run_actor(
+            "defillama-protocols-tvl",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                category=category,
+                chain=chain,
+                min_tvl_usd=min_tvl_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nasa_eonet_hazards(
+        self,
+        *,
+        status: str | None = None,
+        category: str | None = None,
+        days: int | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nasa-eonet-natural-hazards`` for NASA EONET live wildfires, cyclones, volcanoes & hazard feeds."""
+        return await self.run_actor(
+            "nasa-eonet-natural-hazards",
+            _clean_camel_kwargs(
+                extra_input,
+                status=status,
+                category=category,
+                days=days,
+                search_query=search_query,
                 max_records=max_records,
             ),
         )

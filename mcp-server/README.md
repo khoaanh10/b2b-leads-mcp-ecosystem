@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 73 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 76 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **73 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **76 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **75 Ready-to-Use MCP Tools**: All **73 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **78 Ready-to-Use MCP Tools**: All **76 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 73 B2B lead Actors & pricing
+# List all 76 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 73 Actors synchronously
+// Run any of the 76 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 73 Included Apify Actors & Pay-Per-Event Pricing
+## All 76 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -222,6 +222,9 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 71 | `nhtsa_vehicle_recalls` | Compliance & GovTech | \$2.00 | US DOT NHTSA vehicle safety recalls, owner complaints, component defects, remedies & OTA update flags API | [Open Actor](https://apify.com/murmuring_booth/nhtsa-vehicle-recalls) |
 | 72 | `wikimedia_brand_attention` | Financial & SEC Filings | \$2.00 | Wikipedia brand & ticker pageview momentum, daily series, Wikidata QIDs & top trending articles API | [Open Actor](https://apify.com/murmuring_booth/wikimedia-brand-attention) |
 | 73 | `rubygems_maintainer_leads` | Developer & Research | \$2.00 | RubyGems packages, download counts, MFA enforcement posture, source repos & verified maintainer handles API | [Open Actor](https://apify.com/murmuring_booth/rubygems-maintainer-leads) |
+| 74 | `pypistats_python_downloads` | Developer & Research | \$2.00 | PyPI Python package download velocity, release metadata, author emails, licenses & repository links API | [Open Actor](https://apify.com/murmuring_booth/pypistats-python-downloads) |
+| 75 | `defillama_protocols_tvl` | Web3 & Social | \$2.00 | DefiLlama DeFi protocols TVL, 1d/7d flows, multi-chain breakdown & audit links API | [Open Actor](https://apify.com/murmuring_booth/defillama-protocols-tvl) |
+| 76 | `nasa_eonet_natural_hazards` | Compliance & GovTech | \$2.00 | NASA EONET live wildfires, tropical cyclones, volcanoes, floods & hazard coordinates API | [Open Actor](https://apify.com/murmuring_booth/nasa-eonet-natural-hazards) |
 
 ---
 

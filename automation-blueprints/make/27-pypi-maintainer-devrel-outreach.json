@@ -1,0 +1,174 @@
+{
+  "name": "27 - PyPI Package Downloads & Maintainer DevRel Outreach (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~pypistats-python-downloads/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"packages\": [\"fastapi\", \"pydantic\", \"httpx\", \"openai\", \"anthropic\", \"langchain\", \"pytest\", \"pandas\", \"numpy\", \"scikit-learn\", \"torch\", \"transformers\", \"requests\", \"beautifulsoup4\", \"lxml\", \"sqlalchemy\", \"celery\", \"uvicorn\", \"ruff\", \"mypy\", \"playwright\", \"apify-client\", \"boto3\", \"polars\", \"duckdb\"], \"minMonthlyDownloads\": 0, \"maxRecords\": 20}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~pypistats-python-downloads synchronously for PyPI package download velocity, release metadata, author emails, and GitHub repositories."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized PyPI package analytics record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Routes PyPI package analytics to Google Sheets DevRel CRM and Slack outreach alerts for high-traction packages (>=10M monthly downloads) with maintainer emails."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Package Name",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.packageName}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "PyPI_Maintainer_DevRel_Leads",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized PyPI download stats, licenses, author emails, and repo links into sheet 'PyPI_Maintainer_DevRel_Leads'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "High-Traction Package (>=10M Monthly Downloads) With Email",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.downloadsLastMonth}}",
+                      "b": "10000000",
+                      "o": "number:greaterOrEqual"
+                    },
+                    {
+                      "a": "{{2.authorEmails}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#pypi-devrel-outreach",
+                "text": "PyPI Maintainer Lead: {{2.packageName}} v{{2.version}} | 30d DLs: {{2.downloadsLastMonth}} | 7d DLs: {{2.downloadsLastWeek}} | Author: {{2.author}} | Emails: {{2.authorEmails}} | Repo: {{2.repositoryUrl}} | {{2.pypiUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends DevRel outreach alerts for high-adoption Python packages (>=10M monthly downloads) with maintainer emails to Slack channel #pypi-devrel-outreach."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/pypistats-python-downloads"
+  }
+}

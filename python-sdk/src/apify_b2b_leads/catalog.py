@@ -1,4 +1,4 @@
-"""Catalog of all 73 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 76 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -3005,6 +3005,156 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 2000,
                     "description": "Maximum number of normalized RubyGems package records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="pypistats-python-downloads",
+        method_name="scrape_pypi_package_stats",
+        title="PyPI Python Package Downloads & Maintainers API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official PyPI JSON API and PyPIStats REST API Python packages with 30d/7d/1d download velocity, licenses, release dates, author emails & repository links.",
+        default_input={
+            "packages": [
+                "fastapi",
+                "pydantic",
+                "httpx",
+                "openai",
+                "anthropic",
+                "langchain",
+                "pytest",
+                "pandas",
+                "numpy",
+                "scikit-learn",
+                "torch",
+                "transformers",
+                "requests",
+                "beautifulsoup4",
+                "lxml",
+                "sqlalchemy",
+                "celery",
+                "uvicorn",
+                "ruff",
+                "mypy",
+                "playwright",
+                "apify-client",
+                "boto3",
+                "polars",
+                "duckdb",
+            ],
+            "minMonthlyDownloads": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "packages": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of PyPI package names to query (normalized per PEP 503). Defaults to 25 popular Python AI, data, and developer tooling packages when omitted or empty.",
+                },
+                "minMonthlyDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum trailing 30-day download count required for a package to be included (0 to 100,000,000,000). Set to 0 to include packages regardless of download volume or PyPIStats availability.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized PyPI package analytics records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-protocols-tvl",
+        method_name="fetch_defillama_protocols",
+        title="DefiLlama DeFi Protocols TVL, Chains & Audits API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Protocols REST API across 9,000+ DeFi protocols with TVL USD, 1h/1d/7d changes, market cap, chains, audit counts & links.",
+        default_input={
+            "sortBy": "TVL_DESC",
+            "minTvlUsd": 1000000,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["TVL_DESC", "CHANGE_7D_DESC", "CHANGE_1D_DESC"],
+                    "description": "Sort protocols descending by Total Value Locked (USD), 7-day percentage TVL change, or 24-hour percentage TVL change.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword filter matching protocol name, slug, symbol, category, or description (e.g., 'Aave', 'Uniswap', 'Lido', 'EigenLayer').",
+                },
+                "category": {
+                    "type": "string",
+                    "description": "Optional case-insensitive category filter (e.g., 'Lending', 'Dexs', 'Liquid Staking', 'Restaking', 'Bridge', 'CEX', 'RWA').",
+                },
+                "chain": {
+                    "type": "string",
+                    "description": "Optional case-insensitive blockchain name filter matching primaryChain or chains (e.g., 'Ethereum', 'Solana', 'Arbitrum', 'Base', 'Binance', 'Polygon').",
+                },
+                "minTvlUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum Total Value Locked in USD (default: 1000000 for $1M+ protocols). Set to 0 to include protocols of all TVL sizes.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized DefiLlama protocol records to push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nasa-eonet-natural-hazards",
+        method_name="fetch_nasa_eonet_hazards",
+        title="NASA EONET Live Wildfires, Cyclones & Hazard API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official NASA EONET v3 API global wildfires, severe storms, cyclones, volcanoes, floods, landslides & sea/lake ice hazards with GeoJSON coordinates & observation history.",
+        default_input={
+            "status": "open",
+            "category": "ALL",
+            "days": 180,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "status": {
+                    "type": "string",
+                    "enum": ["open", "closed", "all"],
+                    "description": "Filter NASA EONET events by lifecycle status: 'open' (currently active hazards), 'closed' (resolved historical events), or 'all'.",
+                },
+                "category": {
+                    "type": "string",
+                    "enum": ["ALL", "wildfires", "severeStorms", "volcanoes", "floods", "landslides", "seaLakeIce"],
+                    "description": "NASA EONET hazard category filter. Select 'ALL' to include all hazard categories, or target a specific hazard category.",
+                },
+                "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Limit events to the trailing N days (1 to 3,650 days). Default 180 returns active global wildfires, tropical cyclones, and volcanic activity.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter applied to event titles (e.g., 'Wildfire', 'Cyclone', 'Volcano', 'Arizona').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized NASA EONET hazard events to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

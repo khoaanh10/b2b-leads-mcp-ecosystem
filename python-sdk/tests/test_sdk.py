@@ -111,6 +111,9 @@ EXPECTED_SLUGS = {
     "nhtsa-vehicle-recalls",
     "wikimedia-brand-attention",
     "rubygems-maintainer-leads",
+    "pypistats-python-downloads",
+    "defillama-protocols-tvl",
+    "nasa-eonet-natural-hazards",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -162,20 +165,23 @@ HARD_PROTOCOL_PRICES = {
     "nhtsa-vehicle-recalls": 0.002,
     "wikimedia-brand-attention": 0.002,
     "rubygems-maintainer-leads": 0.002,
+    "pypistats-python-downloads": 0.002,
+    "defillama-protocols-tvl": 0.002,
+    "nasa-eonet-natural-hazards": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 73 Actors)
+# 1. Catalog & Client Method Coverage (All 76 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_73_actors() -> None:
-    assert len(ACTORS) == 73
+def test_catalog_contains_all_76_actors() -> None:
+    assert len(ACTORS) == 76
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 73
-    assert len(EXPECTED_SLUGS) == 73
-    assert len(HARD_PROTOCOL_PRICES) == 48
+    assert len({a.method_name for a in ACTORS}) == 76
+    assert len(EXPECTED_SLUGS) == 76
+    assert len(HARD_PROTOCOL_PRICES) == 51
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -186,7 +192,7 @@ def test_catalog_contains_all_73_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_73_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_76_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -226,9 +232,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
     assert len(list_actors(category="Startups")) == 5
     assert len(list_actors(category="Financial")) == 12
     assert len(list_actors(category="Healthcare")) == 12
-    assert len(list_actors(category="Government")) == 20
+    assert len(list_actors(category="Government")) == 22
     assert len(list_actors(category="B2B Enrichment")) == 6
-    assert len(list_actors(category="Web & Crypto")) == 3
+    assert len(list_actors(category="Web & Crypto")) == 4
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
         hard_spec = get_actor(slug)
@@ -301,7 +307,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_48_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_51_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -586,8 +592,28 @@ def test_sync_client_all_48_hard_protocol_methods_mock_transport() -> None:
             require_source_repo=True,
             max_records=10,
         )
+        client.scrape_pypi_package_stats(
+            packages=["fastapi", "pydantic"],
+            min_monthly_downloads=1000000,
+            max_records=10,
+        )
+        client.fetch_defillama_protocols(
+            sort_by="TVL_DESC",
+            search_query="lido",
+            category="Liquid Staking",
+            chain="Ethereum",
+            min_tvl_usd=10000000,
+            max_records=10,
+        )
+        client.fetch_nasa_eonet_hazards(
+            status="open",
+            category="severeStorms",
+            days=90,
+            search_query="Cyclone",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 48
+    assert len(requests_log) == 51
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -963,6 +989,35 @@ def test_sync_client_all_48_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "pypistats-python-downloads",
+            {
+                "packages": ["fastapi", "pydantic"],
+                "minMonthlyDownloads": 1000000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-protocols-tvl",
+            {
+                "sortBy": "TVL_DESC",
+                "searchQuery": "lido",
+                "category": "Liquid Staking",
+                "chain": "Ethereum",
+                "minTvlUsd": 10000000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nasa-eonet-natural-hazards",
+            {
+                "status": "open",
+                "category": "severeStorms",
+                "days": 90,
+                "searchQuery": "Cyclone",
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1252,9 +1307,28 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 require_source_repo=False,
                 max_records=5,
             )
+            await client.scrape_pypi_package_stats(
+                packages=["httpx"],
+                min_monthly_downloads=0,
+                max_records=5,
+            )
+            await client.fetch_defillama_protocols(
+                sort_by="CHANGE_7D_DESC",
+                category="CEX",
+                chain="Bitcoin",
+                min_tvl_usd=1000000,
+                max_records=5,
+            )
+            await client.fetch_nasa_eonet_hazards(
+                status="open",
+                category="wildfires",
+                days=30,
+                search_query="Wildfire",
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 39
+    assert len(captured) == 42
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1450,6 +1524,34 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "pypistats-python-downloads",
+            {
+                "packages": ["httpx"],
+                "minMonthlyDownloads": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-protocols-tvl",
+            {
+                "sortBy": "CHANGE_7D_DESC",
+                "category": "CEX",
+                "chain": "Bitcoin",
+                "minTvlUsd": 1000000,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nasa-eonet-natural-hazards",
+            {
+                "status": "open",
+                "category": "wildfires",
+                "days": 30,
+                "searchQuery": "Wildfire",
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1510,7 +1612,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 73
+    assert len(openai_tools) == 76
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1519,7 +1621,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 73
+    assert len(anthropic_tools) == 76
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1548,13 +1650,19 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"canonicalTitle": "Nvidia", "wikidataQid": "Q182477"}])
         if "rubygems-maintainer-leads" in str(request.url):
             return httpx.Response(200, json=[{"gemName": "rails", "mfaRequired": True}])
+        if "pypistats-python-downloads" in str(request.url):
+            return httpx.Response(200, json=[{"packageName": "fastapi", "downloadsLastMonth": 582409258}])
+        if "defillama-protocols-tvl" in str(request.url):
+            return httpx.Response(200, json=[{"slug": "binance-cex", "tvlUsd": 95883992427.2}])
+        if "nasa-eonet-natural-hazards" in str(request.url):
+            return httpx.Response(200, json=[{"eventId": "EONET_27088", "title": "Tropical Cyclone Yani"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 73
-        assert len(build_langchain_tools(client)) == 73
-        assert len(build_crewai_tools(client)) == 73
+        assert len(agent_tools) == 76
+        assert len(build_langchain_tools(client)) == 76
+        assert len(build_crewai_tools(client)) == 76
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1598,8 +1706,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 73
-        assert len(registered_map) == 73
+        assert len(names) == 76
+        assert len(registered_map) == 76
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1622,6 +1730,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_wiki({"articles": ["Nvidia"]})[0]["wikidataQid"] == "Q182477"
         _, mcp_ruby = registered_map["scrape_rubygems_maintainers"]
         assert mcp_ruby({"searchQuery": "rails"})[0]["mfaRequired"] is True
+        _, mcp_pypi = registered_map["scrape_pypi_package_stats"]
+        assert mcp_pypi({"packages": ["fastapi"]})[0]["downloadsLastMonth"] == 582409258
+        _, mcp_llama = registered_map["fetch_defillama_protocols"]
+        assert mcp_llama({"chain": "Ethereum"})[0]["slug"] == "binance-cex"
+        _, mcp_eonet = registered_map["fetch_nasa_eonet_hazards"]
+        assert mcp_eonet({"status": "open"})[0]["eventId"] == "EONET_27088"
 
 
 # ---------------------------------------------------------------------------
@@ -1665,12 +1779,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "nhtsa-vehicle-recalls" in out
     assert "wikimedia-brand-attention" in out
     assert "rubygems-maintainer-leads" in out
+    assert "pypistats-python-downloads" in out
+    assert "defillama-protocols-tvl" in out
+    assert "nasa-eonet-natural-hazards" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 73
+    assert len(catalog_json) == 76
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -1714,6 +1831,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     nhtsa_cost_json = json.loads(capsys.readouterr().out)
     assert nhtsa_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "pypistats-python-downloads", "--items", "1000", "--json"])
+    assert rc == 0
+    pypi_cost_json = json.loads(capsys.readouterr().out)
+    assert pypi_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"
