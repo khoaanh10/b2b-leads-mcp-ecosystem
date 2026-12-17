@@ -1,16 +1,16 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 39 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 45 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **39 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **45 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **41 Ready-to-Use MCP Tools**: All **39 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
-- **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$3.50 per 1,000 items** — no monthly platform subscriptions required.
+- **47 Ready-to-Use MCP Tools**: All **45 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
 ---
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 39 B2B lead Actors & pricing
+# List all 45 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 39 Actors synchronously
+// Run any of the 45 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 39 Included Apify Actors & Pay-Per-Event Pricing
+## All 45 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -188,6 +188,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 37 | `federal_register_reg_intel` | Compliance & GovTech | \$2.00 | US Federal Register rules, executive orders, CFR citations, RINs & comment deadlines | [Open Actor](https://apify.com/murmuring_booth/federal-register-reg-intel) |
 | 38 | `epa_echo_compliance_intel` | Compliance & GovTech | \$2.50 | US EPA ECHO Clean Water Act facility violations, enforcement actions & penalties | [Open Actor](https://apify.com/murmuring_booth/epa-echo-compliance-intel) |
 | 39 | `openfda_maude_device_events` | Compliance & GovTech | \$2.50 | OpenFDA MAUDE medical device malfunctions, injuries, deaths & manufacturer intel | [Open Actor](https://apify.com/murmuring_booth/openfda-maude-device-events) |
+| 40 | `clinicaltrials_gov_biotech` | Compliance & GovTech | \$4.00 | ClinicalTrials.gov v2 biotech pipeline trials, drug interventions, sponsors & sites | [Open Actor](https://apify.com/murmuring_booth/clinicaltrials-gov-biotech) |
+| 41 | `sec_xbrl_financial_facts` | Financial & SEC Filings | \$3.00 | SEC EDGAR XBRL 10-K/10-Q company financial facts (revenues, net income, EPS, assets) | [Open Actor](https://apify.com/murmuring_booth/sec-xbrl-financial-facts) |
+| 42 | `usaspending_gov_contracts` | Compliance & GovTech | \$3.00 | USAspending.gov v2 US federal procurement contracts, prime recipients & NAICS awards | [Open Actor](https://apify.com/murmuring_booth/usaspending-gov-contracts) |
+| 43 | `cms_open_payments_pharma` | Compliance & GovTech | \$3.00 | US CMS Open Payments Sunshine Act pharma & MedTech payments to physicians & hospitals | [Open Actor](https://apify.com/murmuring_booth/cms-open-payments-pharma) |
+| 44 | `fdic_bank_financials` | Financial & SEC Filings | \$2.00 | FDIC BankFind Suite active/failed US banks, balance sheets, deposits, ROA/ROE & charters | [Open Actor](https://apify.com/murmuring_booth/fdic-bank-financials) |
+| 45 | `treasury_fiscal_debt` | Financial & SEC Filings | \$2.00 | U.S. Treasury Fiscal Data Debt to the Penny, interest rates, auctions (CUSIPs) & MTS | [Open Actor](https://apify.com/murmuring_booth/treasury-fiscal-debt) |
 
 ---
 

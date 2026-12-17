@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 39 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 45 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 39 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 45 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 39 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 45 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 39 Typed Convenience Methods ---
+    # --- 45 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -1219,9 +1219,168 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_clinicaltrials_biotech(
+        self,
+        *,
+        search_term: str | None = None,
+        condition: str | None = None,
+        sponsor: str | None = None,
+        overall_status: str | None = None,
+        phases: Sequence[str] | None = None,
+        max_studies: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``clinicaltrials-gov-biotech`` for ClinicalTrials.gov biotech pipeline, sponsors & site countries.
+
+        Pass ``search_term=""`` to query purely by ``condition`` or ``sponsor``.
+        """
+        return self.run_actor(
+            "clinicaltrials-gov-biotech",
+            _clean_camel_kwargs(
+                extra_input,
+                search_term=search_term,
+                condition=condition,
+                sponsor=sponsor,
+                overall_status=overall_status,
+                phases=phases,
+                max_studies=max_studies,
+            ),
+        )
+
+    def fetch_sec_xbrl_facts(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        concepts: Sequence[str] | None = None,
+        forms: Sequence[str] | None = None,
+        min_fiscal_year: int | None = None,
+        max_facts: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-xbrl-financial-facts`` for SEC EDGAR XBRL company financial facts from 10-K/10-Q filings.
+
+        Pass ``concepts=[]`` to extract top core financial concepts or ``forms=[]`` for all filing forms.
+        """
+        return self.run_actor(
+            "sec-xbrl-financial-facts",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                concepts=concepts,
+                forms=forms,
+                min_fiscal_year=min_fiscal_year,
+                max_facts=max_facts,
+            ),
+        )
+
+    def search_usaspending_contracts(
+        self,
+        *,
+        days_back: int | None = None,
+        search_query: str | None = None,
+        min_award_amount_usd: float | None = None,
+        award_type_codes: Sequence[str] | None = None,
+        naics_codes: Sequence[str] | None = None,
+        max_awards: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``usaspending-gov-contracts`` for USAspending.gov federal contracts, recipients, NAICS & awards."""
+        return self.run_actor(
+            "usaspending-gov-contracts",
+            _clean_camel_kwargs(
+                extra_input,
+                days_back=days_back,
+                search_query=search_query,
+                min_award_amount_usd=min_award_amount_usd,
+                award_type_codes=award_type_codes,
+                naics_codes=naics_codes,
+                max_awards=max_awards,
+            ),
+        )
+
+    def scrape_cms_open_payments(
+        self,
+        *,
+        program_year: int | None = None,
+        payer_name: str | None = None,
+        recipient_state: str | None = None,
+        specialty: str | None = None,
+        drug_or_device_name: str | None = None,
+        min_amount_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``cms-open-payments-pharma`` for CMS Open Payments (Sunshine Act) pharma & MedTech payments.
+
+        Pass ``payer_name=""`` to query across all reporting payers.
+        """
+        return self.run_actor(
+            "cms-open-payments-pharma",
+            _clean_camel_kwargs(
+                extra_input,
+                program_year=program_year,
+                payer_name=payer_name,
+                recipient_state=recipient_state,
+                specialty=specialty,
+                drug_or_device_name=drug_or_device_name,
+                min_amount_usd=min_amount_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_fdic_bank_financials(
+        self,
+        *,
+        dataset: str | None = None,
+        state_code: str | None = None,
+        cert_number: str | None = None,
+        bank_name: str | None = None,
+        active_only: bool | None = None,
+        min_asset_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-bank-financials`` for FDIC BankFind institutions, quarterly Call Reports & bank failures."""
+        return self.run_actor(
+            "fdic-bank-financials",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                state_code=state_code,
+                cert_number=cert_number,
+                bank_name=bank_name,
+                active_only=active_only,
+                min_asset_usd=min_asset_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_fiscal_data(
+        self,
+        *,
+        dataset: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        security_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-fiscal-debt`` for U.S. Treasury Debt to the Penny, interest rates, auctions & MTS data."""
+        return self.run_actor(
+            "treasury-fiscal-debt",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                start_date=start_date,
+                end_date=end_date,
+                security_filter=security_filter,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 39 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 45 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -1314,7 +1473,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 39 Async Typed Convenience Methods ---
+    # --- 45 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -2210,5 +2369,164 @@ class AsyncB2BLeadsClient(_BaseClient):
                 date_from=date_from,
                 date_to=date_to,
                 openfda_api_key=openfda_api_key,
+            ),
+        )
+
+    async def scrape_clinicaltrials_biotech(
+        self,
+        *,
+        search_term: str | None = None,
+        condition: str | None = None,
+        sponsor: str | None = None,
+        overall_status: str | None = None,
+        phases: Sequence[str] | None = None,
+        max_studies: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``clinicaltrials-gov-biotech`` for ClinicalTrials.gov biotech pipeline, sponsors & site countries.
+
+        Pass ``search_term=""`` to query purely by ``condition`` or ``sponsor``.
+        """
+        return await self.run_actor(
+            "clinicaltrials-gov-biotech",
+            _clean_camel_kwargs(
+                extra_input,
+                search_term=search_term,
+                condition=condition,
+                sponsor=sponsor,
+                overall_status=overall_status,
+                phases=phases,
+                max_studies=max_studies,
+            ),
+        )
+
+    async def fetch_sec_xbrl_facts(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        concepts: Sequence[str] | None = None,
+        forms: Sequence[str] | None = None,
+        min_fiscal_year: int | None = None,
+        max_facts: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-xbrl-financial-facts`` for SEC EDGAR XBRL company financial facts from 10-K/10-Q filings.
+
+        Pass ``concepts=[]`` to extract top core financial concepts or ``forms=[]`` for all filing forms.
+        """
+        return await self.run_actor(
+            "sec-xbrl-financial-facts",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                concepts=concepts,
+                forms=forms,
+                min_fiscal_year=min_fiscal_year,
+                max_facts=max_facts,
+            ),
+        )
+
+    async def search_usaspending_contracts(
+        self,
+        *,
+        days_back: int | None = None,
+        search_query: str | None = None,
+        min_award_amount_usd: float | None = None,
+        award_type_codes: Sequence[str] | None = None,
+        naics_codes: Sequence[str] | None = None,
+        max_awards: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``usaspending-gov-contracts`` for USAspending.gov federal contracts, recipients, NAICS & awards."""
+        return await self.run_actor(
+            "usaspending-gov-contracts",
+            _clean_camel_kwargs(
+                extra_input,
+                days_back=days_back,
+                search_query=search_query,
+                min_award_amount_usd=min_award_amount_usd,
+                award_type_codes=award_type_codes,
+                naics_codes=naics_codes,
+                max_awards=max_awards,
+            ),
+        )
+
+    async def scrape_cms_open_payments(
+        self,
+        *,
+        program_year: int | None = None,
+        payer_name: str | None = None,
+        recipient_state: str | None = None,
+        specialty: str | None = None,
+        drug_or_device_name: str | None = None,
+        min_amount_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``cms-open-payments-pharma`` for CMS Open Payments (Sunshine Act) pharma & MedTech payments.
+
+        Pass ``payer_name=""`` to query across all reporting payers.
+        """
+        return await self.run_actor(
+            "cms-open-payments-pharma",
+            _clean_camel_kwargs(
+                extra_input,
+                program_year=program_year,
+                payer_name=payer_name,
+                recipient_state=recipient_state,
+                specialty=specialty,
+                drug_or_device_name=drug_or_device_name,
+                min_amount_usd=min_amount_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_fdic_bank_financials(
+        self,
+        *,
+        dataset: str | None = None,
+        state_code: str | None = None,
+        cert_number: str | None = None,
+        bank_name: str | None = None,
+        active_only: bool | None = None,
+        min_asset_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-bank-financials`` for FDIC BankFind institutions, quarterly Call Reports & bank failures."""
+        return await self.run_actor(
+            "fdic-bank-financials",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                state_code=state_code,
+                cert_number=cert_number,
+                bank_name=bank_name,
+                active_only=active_only,
+                min_asset_usd=min_asset_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_fiscal_data(
+        self,
+        *,
+        dataset: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        security_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-fiscal-debt`` for U.S. Treasury Debt to the Penny, interest rates, auctions & MTS data."""
+        return await self.run_actor(
+            "treasury-fiscal-debt",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                start_date=start_date,
+                end_date=end_date,
+                security_filter=security_filter,
+                max_records=max_records,
             ),
         )

@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicalTrials.gov Biotech Pipeline &amp; Sites API — $4.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live ClinicalTrials.gov v2 biotech trials, drug interventions, lead sponsors, collaborators, enrollment counts, phase filters, study URLs, investigator names, contact emails, and site countries via the official ClinicalTrials.gov REST API. Transparent $4.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/clinicaltrials-gov-biotech.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClinicalTrials.gov Biotech Pipeline &amp; Sites API — $4.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live ClinicalTrials.gov v2 biotech trials, drug interventions, lead sponsors, collaborators, enrollment counts, phase filters, study URLs, investigator names, contact emails, and site countries via the official ClinicalTrials.gov REST API. Transparent $4.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/clinicaltrials-gov-biotech.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClinicalTrials.gov Biotech Pipeline &amp; Sites API — $4.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live ClinicalTrials.gov v2 biotech trials, drug interventions, lead sponsors, collaborators, enrollment counts, phase filters, study URLs, investigator names, contact emails, and site countries via the official ClinicalTrials.gov REST API. Transparent $4.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClinicalTrials.gov Biotech Pipeline & Sites API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live ClinicalTrials.gov v2 biotech trials, drug interventions, lead sponsors, collaborators, enrollment counts, phase filters, study URLs, investigator names, contact emails, and site countries via the official ClinicalTrials.gov REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/clinicaltrials-gov-biotech.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "4.00",
+    "priceCurrency": "USD",
+    "description": "$4.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/clinicaltrials-gov-biotech"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does ClinicalTrials.gov Biotech Pipeline & Sites API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $4.00 per 1,000 results ($0.004 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect ClinicalTrials.gov Biotech Pipeline & Sites API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/clinicaltrials-gov-biotech straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">45 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>clinicaltrials-gov-biotech</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$4.00 / 1,000 results ($0.004 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">ClinicalTrials.gov Biotech Pipeline &amp; Sites API</h1>
+      <p class="hero-subtitle">Extract live ClinicalTrials.gov v2 biotech trials, drug interventions, lead sponsors, collaborators, enrollment counts, phase filters, study URLs, investigator names, contact emails, and site countries via the official ClinicalTrials.gov REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/clinicaltrials-gov-biotech" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$4.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/clinicaltrials-gov-biotech</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Targeted Pipeline Filtering — Filter directly on searchTerm (query.term), condition (query.cond), sponsor (query.spons), overallStatus (filter.overallStatus), and phases (AREA[Phase]... via filter.advanced).</li><li>Actionable Sponsor &amp; Drug Metadata — Extracts leadSponsorName, leadSponsorClass (INDUSTRY, NIH, OTHER), collaborators, conditions, deduplicated interventions ({name, type}), enrollmentCount, and enrollmentType.</li><li>Site Footprint &amp; Investigator Contacts — Aggregates unique countryList across all trial locations, deduplicated contactNames (overallOfficials + centralContacts), and validated contactEmails.</li><li>Resilient Cursor Pagination — Follows nextPageToken seamlessly across pages with bounded exponential backoff on HTTP 429/5xx and summarizes briefSummary into clean plain text.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/clinicaltrials-gov-biotech</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $4.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>nctId</th><th>overallStatus</th><th>phases</th><th>leadSponsorName</th><th>leadSponsorClass</th><th>enrollmentCount</th><th>briefTitle</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="NCT06937099">NCT06937099</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="PHASE3">PHASE3</td><td class="cell-truncate" title="Eli Lilly and Company">Eli Lilly and Company</td><td class="cell-truncate" title="INDUSTRY">INDUSTRY</td><td class="cell-truncate" title="290">290</td><td class="cell-truncate" title="Mirikizumab and Tirzepatide Administered in Adult Participants With Moderately to Severely Active Crohn&#x27;s Disease and Obesity or Overweight">Mirikizumab and Tirzepatide Administered in Adult Participants With Moderately to ...</td></tr>
+<tr><td class="cell-truncate" title="NCT06965699">NCT06965699</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="NA">NA</td><td class="cell-truncate" title="University of Exeter">University of Exeter</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="20">20</td><td class="cell-truncate" title="The Effect of a Plant-based, Protein-dense Sauce on Essential Amino Acid Concentrations and Gut Fullness in Older Adults">The Effect of a Plant-based, Protein-dense Sauce on Essential Amino Acid Concentra...</td></tr>
+<tr><td class="cell-truncate" title="NCT07423247">NCT07423247</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="PHASE4">PHASE4</td><td class="cell-truncate" title="Shahid Beheshti University of Medical Sciences">Shahid Beheshti University of Medical Sciences</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="30">30</td><td class="cell-truncate" title="Tirzepatide (Spartina) in Obese Kidney Transplant Recipients">Tirzepatide (Spartina) in Obese Kidney Transplant Recipients</td></tr>
+<tr><td class="cell-truncate" title="NCT07307235">NCT07307235</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="PHASE4">PHASE4</td><td class="cell-truncate" title="Shanghai Zhongshan Hospital">Shanghai Zhongshan Hospital</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="1316">1316</td><td class="cell-truncate" title="Efficacy and Safety of iGlarLixi Versus Standard of Care in a Real-world Adult China Population With Uncontrolled Type 2 Diabetes on Oral Agents">Efficacy and Safety of iGlarLixi Versus Standard of Care in a Real-world Adult Chi...</td></tr>
+<tr><td class="cell-truncate" title="NCT06486597">NCT06486597</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="NA">NA</td><td class="cell-truncate" title="Copenhagen University Hospital, Rigshospitalet">Copenhagen University Hospital, Rigshospitalet</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="20">20</td><td class="cell-truncate" title="Whole Body Metabolism in Children With Cerebral Palsy With Low Skeletal Muscle Mass">Whole Body Metabolism in Children With Cerebral Palsy With Low Skeletal Muscle Mass</td></tr>
+<tr><td class="cell-truncate" title="NCT07173504">NCT07173504</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="NA">NA</td><td class="cell-truncate" title="Gelderse Vallei Hospital">Gelderse Vallei Hospital</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="124">124</td><td class="cell-truncate" title="The Effect of Continuous Versus Intermittent Enteral Nutrition on Metabolic Outcomes in Critically Ill Patients">The Effect of Continuous Versus Intermittent Enteral Nutrition on Metabolic Outcom...</td></tr>
+<tr><td class="cell-truncate" title="NCT06894784">NCT06894784</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="PHASE3">PHASE3</td><td class="cell-truncate" title="McGill University Health Centre/Research Institute of the McGill University Health Centre">McGill University Health Centre/Research Institute of the McGill University Health...</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="36">36</td><td class="cell-truncate" title="A Clinical Trial to Evaluate The Effects of Semaglutide and Empagliflozin Combined to Automated Insulin Delivery on Diabetes Control in Adults Living With Type 1 Diabetes">A Clinical Trial to Evaluate The Effects of Semaglutide and Empagliflozin Combined...</td></tr>
+<tr><td class="cell-truncate" title="NCT07620587">NCT07620587</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="NA">NA</td><td class="cell-truncate" title="Wilfrid Laurier University">Wilfrid Laurier University</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="60">60</td><td class="cell-truncate" title="The Role of Estradiol and Progesterone on Appetite Regulation and Energy Balance">The Role of Estradiol and Progesterone on Appetite Regulation and Energy Balance</td></tr>
+<tr><td class="cell-truncate" title="NCT07247734">NCT07247734</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="PHASE2">PHASE2</td><td class="cell-truncate" title="Asger Lund, MD">Asger Lund, MD</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="26">26</td><td class="cell-truncate" title="The Effect of Colchicine, on Insulin Sensitivity in Individuals With Type 1 Diabetes and Systemic Low-grade Inflammation">The Effect of Colchicine, on Insulin Sensitivity in Individuals With Type 1 Diabet...</td></tr>
+<tr><td class="cell-truncate" title="NCT06896799">NCT06896799</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="NA">NA</td><td class="cell-truncate" title="Queen&#x27;s University, Belfast">Queen&#x27;s University, Belfast</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="35">35</td><td class="cell-truncate" title="Determining the Effect of Food Ordering on Blood Glucose In Gestational Diabetes Mellitus (DEFI-GDM)">Determining the Effect of Food Ordering on Blood Glucose In Gestational Diabetes M...</td></tr>
+<tr><td class="cell-truncate" title="NCT07098663">NCT07098663</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="PHASE2">PHASE2</td><td class="cell-truncate" title="Mankind Pharma Limited">Mankind Pharma Limited</td><td class="cell-truncate" title="INDUSTRY">INDUSTRY</td><td class="cell-truncate" title="92">92</td><td class="cell-truncate" title="Food Effect, Efficacy and Safety of MKP10241 in Healthy and Obese Adult Participants, With and Without Diabetes">Food Effect, Efficacy and Safety of MKP10241 in Healthy and Obese Adult Participan...</td></tr>
+<tr><td class="cell-truncate" title="NCT07480109">NCT07480109</td><td class="cell-truncate" title="RECRUITING">RECRUITING</td><td class="cell-truncate" title="NA">NA</td><td class="cell-truncate" title="University of Texas at Austin">University of Texas at Austin</td><td class="cell-truncate" title="OTHER">OTHER</td><td class="cell-truncate" title="75">75</td><td class="cell-truncate" title="Increased Dietary Protein Intake During GLP-1 Medication Use (in Middle-aged Women With Overweight/Obesity)">Increased Dietary Protein Intake During GLP-1 Medication Use (in Middle-aged Women...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;nctId&quot;: &quot;NCT06937099&quot;,
+    &quot;briefTitle&quot;: &quot;Mirikizumab and Tirzepatide Administered in Adult Participants With Moderately to Severely Active Crohn&#x27;s Disease and Obesity or Overweight&quot;,
+    &quot;officialTitle&quot;: &quot;A Phase 3b, Randomized, Multicenter, Controlled Study of Mirikizumab and Placebo or Mirikizumab Concomitantly Administered With Tirzepatide in Adult Participants With Moderately to Severely Active Crohn&#x27;s Disease and Obesity or Overweight&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE3&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Crohn&#x27;s Disease&quot;,
+      &quot;Obesity or Overweight&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Mirikizumab&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Tirzepatide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Eli Lilly and Company&quot;,
+    &quot;leadSponsorClass&quot;: &quot;INDUSTRY&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 290,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-06-26&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-05&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-12-04&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Call 1-877-CTLILLY (1-877-285-4559) or 1-317-615-4559 Mon - Fri 8 AM - 8 PM Eastern time (UTC/GMT - 5 hours, EST)&quot;,
+      &quot;Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or&quot;,
+      &quot;Physicians interested in becoming principal investigators please contact&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;lillytrials@lilly.com&quot;,
+      &quot;clinical_inquiry_hub@lilly.com&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United States&quot;,
+      &quot;Austria&quot;,
+      &quot;Belgium&quot;,
+      &quot;Brazil&quot;,
+      &quot;Bulgaria&quot;,
+      &quot;Canada&quot;,
+      &quot;Czechia&quot;,
+      &quot;Denmark&quot;,
+      &quot;France&quot;,
+      &quot;Germany&quot;,
+      &quot;Greece&quot;,
+      &quot;Hungary&quot;,
+      &quot;Israel&quot;,
+      &quot;Italy&quot;,
+      &quot;Mexico&quot;,
+      &quot;Netherlands&quot;,
+      &quot;Poland&quot;,
+      &quot;Puerto Rico&quot;,
+      &quot;Romania&quot;,
+      &quot;Slovakia&quot;,
+      &quot;Spain&quot;,
+      &quot;Turkey (Türkiye)&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The main purpose of this study is to evaluate the efficacy and safety of mirikizumab and placebo compared with mirikizumab and concomitantly administered tirzepatide in adult participants with moderately to severely active CD and obesity, or overweight. The maximum duration of this study is up to 61 weeks.&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06937099&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06965699&quot;,
+    &quot;briefTitle&quot;: &quot;The Effect of a Plant-based, Protein-dense Sauce on Essential Amino Acid Concentrations and Gut Fullness in Older Adults&quot;,
+    &quot;officialTitle&quot;: &quot;Testing the Effect of a Plant-based, Protein-dense Sauce (ProSauce) on Metabolic Availability of Essential Amino Acids and Gut Fullness and Satiety in Older Adults&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Malnutrition Elderly&quot;,
+      &quot;Protein Malnutrition&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;ProSauce&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      },
+      {
+        &quot;name&quot;: &quot;low-protein sauce&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;University of Exeter&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 20,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-07-10&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2025-10-30&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2025-09-23&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Joanna Bowtell, Prof&quot;,
+      &quot;Zhuoxiu Jin, Dr&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;z.jin3@exeter.ac.uk&quot;,
+      &quot;z.jin@lboro.ac.uk&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United Kingdom&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The goal of this clinical trial is to determine whether meals fortified with plant-based high protein sauce (ProSauce) provide better metabolic availability of essential amino acids compared to meals with standard lower-protein sauce without resulting in excessive gut fullness and satiety. The main questions it aims to answer are: Does meals with high-protein sauce deliver better metabolic...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06965699&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07423247&quot;,
+    &quot;briefTitle&quot;: &quot;Tirzepatide (Spartina) in Obese Kidney Transplant Recipients&quot;,
+    &quot;officialTitle&quot;: &quot;Safety and Efficacy of Tirzepatide (Spartina) in Obese Kidney Transplant Recipients: A Pilot Study on Weight Loss, Gastrointestinal Tolerability, and Graft Function&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE4&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Tirzepatide&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Tirzepatide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Shahid Beheshti University of Medical Sciences&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 30,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-01-01&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2026-07&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-02-20&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Nooshin Dalili&quot;,
+      &quot;Nooshin Dalili, MD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;dr.nooshindalili@gmail.com&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Iran&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;Post-transplant obesity is a common complication after kidney transplantation, largely attributed to recovery from uremia, increased appetite, sedentary lifestyle, and long-term corticosteroid exposure. Obesity in kidney transplant recipients increases the risk of cardiovascular disease, post-transplant diabetes mellitus (PTDM), and may contribute to graft injury through...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07423247&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07307235&quot;,
+    &quot;briefTitle&quot;: &quot;Efficacy and Safety of iGlarLixi Versus Standard of Care in a Real-world Adult China Population With Uncontrolled Type 2 Diabetes on Oral Agents&quot;,
+    &quot;officialTitle&quot;: &quot;Efficacy and Safety of iGlarLixi Versus Standard of Care in a Real-world Adult China Population With Uncontrolled Type 2 Diabetes on Oral Agents-a Pragmatic Randomized Controlled Trial&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE4&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Type 2 Diabetes&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;iGlarLixi (insulin glargine/lixisenatide)&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;standard of care (basal insulin or premixed insulin, excluding any GLP-1 receptor agonist-containing drugs)&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Shanghai Zhongshan Hospital&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;Sanofi (China) Investment Co., Ltd&quot;
+    ],
+    &quot;enrollmentCount&quot;: 1316,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-12-13&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-06-30&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-07-07&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Xiaoying li, Professor&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;li.xiaoying@zs-hospital.sh.cn&quot;,
+      &quot;hfww2001@163.com&quot;,
+      &quot;aynfmk@163.com&quot;,
+      &quot;chenlq1137@163.com&quot;,
+      &quot;hui-90@163.com&quot;,
+      &quot;13603603066@163.com&quot;,
+      &quot;zhouyanhong@163.com&quot;,
+      &quot;lmei2007@163.com&quot;,
+      &quot;zhangcynthia@163.com&quot;,
+      &quot;15477164@qq.com&quot;,
+      &quot;524008651@qq.com&quot;,
+      &quot;luyibing2004@126.com&quot;,
+      &quot;liujpnfm@163.com&quot;,
+      &quot;1204112563@qq.com&quot;,
+      &quot;18930173813@163.com&quot;,
+      &quot;fengbodyff@tongji.edu.cn&quot;,
+      &quot;chinallu@163.com&quot;,
+      &quot;15901838098@163.com&quot;,
+      &quot;18116016187@163.com&quot;,
+      &quot;drxhwu@163.com&quot;,
+      &quot;zhouqiang8004@163.com&quot;,
+      &quot;zhangmc1015@163.com&quot;,
+      &quot;cxyangy@126.com&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;China&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;This study is a prospective, open-label, multicenter, parallel-group, positive-controlled, and pragmatic randomized clinical trial (pRCT). It will compare the efficacy and safety of iGlarLixi versus standard of care in adult T2DM patients with poor glycemic control, who are using 1 to 3 OADs in a real-world clinical practice setting. A total of 1,316 subjects from approximately 40 research...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07307235&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06486597&quot;,
+    &quot;briefTitle&quot;: &quot;Whole Body Metabolism in Children With Cerebral Palsy With Low Skeletal Muscle Mass&quot;,
+    &quot;officialTitle&quot;: &quot;Whole Body Metabolism in Children With Cerebral Palsy With Low Skeletal Muscle Mass&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Cerebral Palsy (CP)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Meal&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Copenhagen University Hospital, Rigshospitalet&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 20,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2023-08-01&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-07-31&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2025-02-26&quot;,
+    &quot;contactNames&quot;: [],
+    &quot;contactEmails&quot;: [
+      &quot;mette.cathrine.oerngreen.01@regionh.dk&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Denmark&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;At the center of pediatrics in Copenhagen the investigators experience that the children with CP with low skeletal muscle mass have more complications and admission after for example surgery is prolonged due to these complications. In order to prevent malnutrition and energy insufficiency as well as obesity and cardiometabolic disorders in adulthood, and with the aim of defining biomarkers for...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06486597&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07173504&quot;,
+    &quot;briefTitle&quot;: &quot;The Effect of Continuous Versus Intermittent Enteral Nutrition on Metabolic Outcomes in Critically Ill Patients&quot;,
+    &quot;officialTitle&quot;: &quot;The Effect of Continuous Versus Intermittent Enteral Nutrition on Metabolic Outcomes in Critically Ill Patients&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Critical Illness&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Intermittent enteral nutrition&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Gelderse Vallei Hospital&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;ZonMw: The Netherlands Organisation for Health Research and Development&quot;,
+      &quot;Wageningen University and Research&quot;
+    ],
+    &quot;enrollmentCount&quot;: 124,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-09-30&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-06&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-03-13&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Arthur RH van Zanten&quot;,
+      &quot;Imre WK Kouw&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;zantena@zgv.nl&quot;,
+      &quot;imre.kouw@wur.nl&quot;,
+      &quot;a.gerritsen@dz.nl&quot;,
+      &quot;m.rinket@mst.nl&quot;,
+      &quot;kristine.koekkoek@mzh.nl&quot;,
+      &quot;a.e.vandenberg@hagaziekenhuis.nl&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Netherlands&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The goal of this clinical trial is to investigate the effect of continuous versus intermittent enteral nutrition on metabolic outcomes in critically ill adult patients. The aim of this study is to: • To assess the effect of a daytime intermittent tube feeding pattern compared to standard continuous tube feeding on glycaemic control, gastrointestinal function, gastrointestinal hormones, markers...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07173504&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06894784&quot;,
+    &quot;briefTitle&quot;: &quot;A Clinical Trial to Evaluate The Effects of Semaglutide and Empagliflozin Combined to Automated Insulin Delivery on Diabetes Control in Adults Living With Type 1 Diabetes&quot;,
+    &quot;officialTitle&quot;: &quot;Semaglutide And Empagliflozin Combination Therapy Added To Automated Insulin Delivery In Adults With Type 1 Diabetes (SEMPA)&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE3&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Diabetes Type 1&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Intervention Period 1: Semaglutide + Empagliflozin&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Intervention Period 2: Semaglutide + Empagliflozin Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Intervention Period 3: Semaglutide Placebo + Empagliflozin&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Intervention Period 4: Semaglutide Placebo + Empagliflozin Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;McGill University Health Centre/Research Institute of the McGill University Health Centre&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;Diabetes Canada&quot;
+    ],
+    &quot;enrollmentCount&quot;: 36,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-04&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-01&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2025-03-30&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Dr. Michael Tsoukas&quot;,
+      &quot;Dr. Melissa-Rosina Pasqua&quot;,
+      &quot;Dr. Vanessa Tardio&quot;,
+      &quot;Dr. Ahmad Haidar&quot;,
+      &quot;Keddy Moise, BScHS&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;keddy.moise@affiliate.mcgill.ca&quot;,
+      &quot;ahmad.haidar@mcgill.ca&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Canada&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The goal of this clinical trial is to learn if Empagliflozin and Semaglutide, individually and combined, added to Automated Insulin Delivery (AID) works to improve time-in-range in adults living with Type 1 Diabetes. It will also evaluate the safety of Empagliflozin and Semaglutide in this context. The primary hypothesis of this study is : \\- The combination therapy of semaglutide and...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06894784&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07620587&quot;,
+    &quot;briefTitle&quot;: &quot;The Role of Estradiol and Progesterone on Appetite Regulation and Energy Balance&quot;,
+    &quot;officialTitle&quot;: &quot;The Role of Estradiol and Progesterone on Appetite Regulation and Energy Balance&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Energy Balance&quot;,
+      &quot;Physiology - Regulation of Appetite and Food Intake&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Placebo Comparator&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Estradiol Only&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Progesterone Only&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Estradiol and Progesterone Combination&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Wilfrid Laurier University&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 60,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-06-01&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-08-31&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-06-02&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Tom J Hazell, PhD&quot;,
+      &quot;Jessica Tucker, MKin, PhD Candidate&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;tuck5010@mylaurier.ca&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Canada&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The goal of this study is to determine if estradiol and progesterone are involved in appetite regulation and energy balance. The study aims to complete a 13 day randomized controlled trial (RCT) where oral supplementation of estradiol only, progesterone only, a combination of each, or a placebo in young males will be provided. During the supplementation period, participants will complete two...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07620587&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07247734&quot;,
+    &quot;briefTitle&quot;: &quot;The Effect of Colchicine, on Insulin Sensitivity in Individuals With Type 1 Diabetes and Systemic Low-grade Inflammation&quot;,
+    &quot;officialTitle&quot;: &quot;The Effect of Colchicine, on Insulin Sensitivity in Individuals With Type 1 Diabetes and Systemic Low-grade Inflammation: A Randomized, Double-Blind, Placebo-Controlled, Investigator-Initiated Trial&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE2&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Type 1 Diabetes&quot;,
+      &quot;Chronic Inflammation&quot;,
+      &quot;Insulin Sensitivity&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Colchicin 0.5 mg once daily for two weeks, then twice daily for two weeks&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Placebo once daily for two weeks, then twice daily for two weeks&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Colchicine tablet 0.5 mg once-daily for two weeks, then twice daily for two weeks&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Asger Lund, MD&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;University of Copenhagen&quot;
+    ],
+    &quot;enrollmentCount&quot;: 26,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-12-01&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2026-12-22&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2025-12-23&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Asger B Lund, MD, PhD&quot;,
+      &quot;Askee N. Høck, MD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;aske.nicolai.hoeck@regionh.dk&quot;,
+      &quot;asger.lund.01@regionh.dk&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Denmark&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The aim for this clinical trial is to evaluate if colchicine in addition to standard of care improves insulin sensitivity in individuals with type 1 diabetes, systemic low-grade inflammaiton and reduced insulin sensitivity. The insulin sensitivity will be evaluated by a hyperinsulinemic, euglycemic clamp.&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07247734&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06896799&quot;,
+    &quot;briefTitle&quot;: &quot;Determining the Effect of Food Ordering on Blood Glucose In Gestational Diabetes Mellitus (DEFI-GDM)&quot;,
+    &quot;officialTitle&quot;: &quot;Determining the Effect of Food Ordering on Blood Glucose In Gestational Diabetes Mellitus (DEFI-GDM) - a Randomised Crossover Study&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Gestational Diabetes Mellitus (GDM)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Visit 1: Protein/fat then carbohydrate. Visit 2: Carbohydrate then protein/fat.&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Visit 1: Carbohydrate then protein/fat. Visit 2: Protein/fat then carbohydrate.&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Queen&#x27;s University, Belfast&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;Imperial College London&quot;
+    ],
+    &quot;enrollmentCount&quot;: 35,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-12-11&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2026-12-31&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-08-12&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Hannah O&#x27;Hara, MBBS BSc PhD DFSRH MRCGP&quot;,
+      &quot;Danielle Logan, PhD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;h.ohara@qub.ac.uk&quot;,
+      &quot;d.logan@qub.ac.uk&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United Kingdom&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The goal of this clinical trial is to determine whether the sequence of macronutrient consumption affects post-prandial glycaemia in women with gestational diabetes mellitus. The main questions it aims to answer are: * The difference in the magnitude of postprandial rise in blood glucose between the two test meals as measured by Flash Glucose Monitoring (FGM) sensor, alongside blood/serum...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06896799&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07098663&quot;,
+    &quot;briefTitle&quot;: &quot;Food Effect, Efficacy and Safety of MKP10241 in Healthy and Obese Adult Participants, With and Without Diabetes&quot;,
+    &quot;officialTitle&quot;: &quot;A Phase 2a, Double-blind, Randomized, Placebo-controlled, Study to Assess Food Effect, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of Single and Multiple Oral Doses of MKP10241 in Healthy and Obese Adult Participants, With and Without Type 2 Diabetes Mellitus&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE2&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Type 2 Diabetes Mellitus (T2DM)&quot;,
+      &quot;Food Effect&quot;,
+      &quot;Safety and Tolerability&quot;,
+      &quot;Obesity&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;MKP10241&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Mankind Pharma Limited&quot;,
+    &quot;leadSponsorClass&quot;: &quot;INDUSTRY&quot;,
+    &quot;collaborators&quot;: [
+      &quot;Emerald Clinical Inc.&quot;
+    ],
+    &quot;enrollmentCount&quot;: 92,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-08-12&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-02-05&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-12-07&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Rebecca Wolf&quot;,
+      &quot;Mohammad M Ahsan, B. Pharm, M.Sc&quot;,
+      &quot;Santosh Kumar Rai, MSc, PhD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;muneeb.ahsan@mankindpharma.com&quot;,
+      &quot;santosh.rai@mankindpharma.com&quot;,
+      &quot;rebeccawolf@veritusresearch.com&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Australia&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;The goal of this intervention study is to evaluate the safety, tolerability and pharmacokinetics (PK) and pharmacodynamics (PD) of multiple doses of MKP10241 in obese participants with and without T2DM in 3 parts. The main parameters it aims to answers are : 1. Does food effects the pharmacokinetic parameters following a single dose of MKP10241 in healthy participants? 2. Will multiple...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07098663&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07480109&quot;,
+    &quot;briefTitle&quot;: &quot;Increased Dietary Protein Intake During GLP-1 Medication Use (in Middle-aged Women With Overweight/Obesity)&quot;,
+    &quot;officialTitle&quot;: &quot;The &#x27;Power of Pork Protein&#x27; (From Diverse Pork Products) to Promote Health and Well-being During GLP-1 Medication Use in Middle-aged Women (With Overweight/Obesity)&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Obesity&quot;,
+      &quot;Women (Between 30 to 60 Years Old)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Protein Rich Foods&quot;,
+        &quot;type&quot;: &quot;BEHAVIORAL&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;University of Texas at Austin&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;National Pork Board&quot;
+    ],
+    &quot;enrollmentCount&quot;: 75,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-06-01&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-06-01&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-06-09&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Heather Leidy, PhD, FASN&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;heather.leidy@austin.utexas.edu&quot;,
+      &quot;leidy.lab@austin.utexas.edu&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United States&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;Middle-aged women with (overweight/)obesity who will begin or have begun GLP-1 medication use will be recruited to complete a 12-week diet intervention study. For 12-weeks, participants will continue to take their GLP-1 medication and may be provided with protein-rich foods to consume every day. Body composition, eating behavior, health, and well-being will be measured before and after the study.&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07480109&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07866846&quot;,
+    &quot;briefTitle&quot;: &quot;Managing Pasireotide-associated Hyperglycaemia in Acromegaly With Ketogenic Diet&quot;,
+    &quot;officialTitle&quot;: &quot;&#x27;Managing Pasireotide-associated Hyperglycaemia in Acromegaly With Eucaloric Very-low Carbohydrate Ketogenic Diet Versus Diabetes Medication: a Multicentre, Randomized, Open-label Proof-of-concept Study&#x27;&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Acromegaly Due to Pituitary Adenoma&quot;,
+      &quot;Hyperglycemia&quot;,
+      &quot;Ketogenic Diet&quot;,
+      &quot;Standard Care Control&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Ketogenic diet&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Diabetes Medication&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Leiden University Medical Center&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 30,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-07-29&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-12-31&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-10-08&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Nienke R. Biermasz, Prof. dr.&quot;,
+      &quot;Iris C.M. Pelsma,, MSc&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;n.r.biermasz@lumc.nl&quot;,
+      &quot;i.c.m.pelsma@lumc.nl&quot;,
+      &quot;l.c.te_nijenhuis@lumc.nl&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Netherlands&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;Rationale: Pasireotide is a second line medical treatment for acromegaly that can add value for patients with insufficient control of disease on 1st generation SRL, or 1st generation SRL + pegvisomant. A well-known advserse effect of pasireotide is development of hyperglycemia in 50-70% of cases. Eucaloric very-low carbohydrate ketogenic diet (VLCKD) improves hemoglobin a1c (HbA1c) and fasting...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07866846&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07191873&quot;,
+    &quot;briefTitle&quot;: &quot;Tirzepatide in Idiopathic Intracranial Hypertension Trial&quot;,
+    &quot;officialTitle&quot;: &quot;A Phase IV Placebo-controlled Single Center Trial for Tirzepatide in Idiopathic Intracranial Hypertension Trial (TIIHT)&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE4&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Idiopathic Intracranial Hypertension (IIH)&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Tirzepatide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Tirzepatide Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Duke University&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;Eli Lilly and Company&quot;
+    ],
+    &quot;enrollmentCount&quot;: 60,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-08-25&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-08&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-12-07&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Alexa N Bramall, MD&quot;,
+      &quot;Beth Perry, RN&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;alexa.bramall@duke.edu&quot;,
+      &quot;beth.perry@duke.edu&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United States&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;This will be a randomized, double-blind, parallel, placebo-controlled trial of 60 participants. The primary analysis will be a statistical comparison of the estimates of the mean difference in the 12-month change in intracranial pressure (ICP) between participants assigned to the tirzepatide and Placebo arms in 1:1 randomization using the intention-to-treat (ITT) population. Hypothesis testing...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07191873&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07195994&quot;,
+    &quot;briefTitle&quot;: &quot;A Clinical Trial to Examine the Efficacy and Safety of an Investigational Product With and Without Use of Semaglutide on Glycemic Response in Adults With Prediabetes or Type 2 Diabetes&quot;,
+    &quot;officialTitle&quot;: &quot;A Randomized, Single-blind, Controlled, Parallel Clinical Trial to Examine the Efficacy and Safety of an Investigational Product With and Without Use of Semaglutide on Glycemic Response in Adults With Prediabetes or Type 2 Diabetes&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Prediabetes / Type 2 Diabetes&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;AMPK Charge+®&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      },
+      {
+        &quot;name&quot;: &quot;AMPK Charge+® with semaglutide&quot;,
+        &quot;type&quot;: &quot;DIETARY_SUPPLEMENT&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;QuickSilver Scientific&quot;,
+    &quot;leadSponsorClass&quot;: &quot;INDUSTRY&quot;,
+    &quot;collaborators&quot;: [
+      &quot;KGK Science Inc.&quot;
+    ],
+    &quot;enrollmentCount&quot;: 90,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-02-05&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2026-09&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-03-16&quot;,
+    &quot;contactNames&quot;: [
+      &quot;David Crowley, MD&quot;,
+      &quot;Marc Moulin, PhD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;mmoulin@kgkscience.com&quot;,
+      &quot;bhallam@kgkscience.com&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Canada&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;This is a randomized, single-blind, controlled, parallel clinical trial to examine the efficacy and safety of AMPK Charge+® with and without use of semaglutide on glycemic response in adults with prediabetes or Type 2 Diabetes. The main question it aims to answer is: What is the difference in change in fasting blood glucose and insulin, and hemoglobin A1c (HbA1c) from baseline at Day 84...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07195994&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07775846&quot;,
+    &quot;briefTitle&quot;: &quot;QUARTET-DKD: Quadruple Therapy for Type 2 Diabetic Nephropathy&quot;,
+    &quot;officialTitle&quot;: &quot;QUAdruple Therapy With RASi, Empagliflozin, Finerenone, and Mazdutide in Type 2 Diabetes and Early Treatment of Nephropathy(QUARTET-DKD)&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE4&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Type 2 Diabetic Kidney Disease&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;empagliflozin&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Finerenone&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Mazdutide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Finerenone Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Mazdutide Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Angiotensin Receptor Blocker (ARB)&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Huijie Zhang&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 820,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-11-03&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2029-02-28&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-11-10&quot;,
+    &quot;contactNames&quot;: [
+      &quot;jingjing jiang, PhD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;jiang.jingjing@zs-hospital.sh.cn&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;China&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;This study employs a prospective, randomized, double-blind, parallel-controlled design, aiming to enroll adult participants with type 2 diabetic kidney disease (DKD) who meet the eligibility criteria. With an angiotensin receptor blocker (ARB) as the background therapy, all participants will be randomized in a 1:1:1:1 ratio into four treatment groups: Group 1 (G1): ARB + empagliflozin +...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07775846&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07573163&quot;,
+    &quot;briefTitle&quot;: &quot;Tirzepatide Following Adrenalectomy in Mild Autonomous Cortisol Secretion&quot;,
+    &quot;officialTitle&quot;: &quot;A Randomized Clinical Trial of Tirzepatide Following Adrenalectomy in Mild Autonomous Cortisol Secretion&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE2&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Mild Autonomous Cortisol Secretion (MACS)&quot;,
+      &quot;Adrenalectomy; Status&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Tirzepatide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Standard medical treatment&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Alaa Sada&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 34,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-07-27&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-07-31&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-07-30&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Alaa Sada, MD&quot;,
+      &quot;Meghan Kelley&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;hilkoml@upmc.edu&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United States&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;Mild Autonomous Cortisol Secretion (MACS) is a condition in which an adrenal gland produces excess cortisol and is associated with high blood pressure, diabetes, and weight gain. Surgical removal of the adrenal gland (adrenalectomy) is standard treatment, but some patients continue to have metabolic health problems after surgery. This randomized study will evaluate whether treatment with...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07573163&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT06424106&quot;,
+    &quot;briefTitle&quot;: &quot;Effect of Glucagon on Fasting Insulin Secretion and Glucose Metabolism in Subjects Without Type 2 Diabetes&quot;,
+    &quot;officialTitle&quot;: &quot;Effect of Glucagon on Fasting Insulin Secretion and Glucose Metabolism in Subjects Without Type 2 Diabetes&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;PreDiabetes&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Glucagon&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Glucose&quot;,
+        &quot;type&quot;: &quot;OTHER&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Mayo Clinic&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 60,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2025-04-01&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2027-07-01&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-04-20&quot;,
+    &quot;contactNames&quot;: [
+      &quot;Adrian Vella, MD&quot;,
+      &quot;Kim Osmundson, CCRP&quot;,
+      &quot;Jeanette Laugen&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;osmundson.kimberly@mayo.edu&quot;,
+      &quot;laugen.jeanette@mayo.edu&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;United States&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;Fasting hyperglycemia contributes disproportionately to nonenzymatic glycosylation and the microvascular complications of type 2 diabetes. However, little is known about the regulation of glucose concentrations in the fasting state relative to what is known about the postprandial state. The proposed experiment is part of a series of experiments designed to establish how glucagon and insulin...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT06424106&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07951658&quot;,
+    &quot;briefTitle&quot;: &quot;Study to Evaluate the Dose-Dependent Effect of Tirzepatide on Gastric Emptying in Adult Patients With Type 1 Diabetes&quot;,
+    &quot;officialTitle&quot;: &quot;Open-Label, Non-Randomized, Single-Arm, Multicenter Pilot Clinical Trial to Evaluate the Dose-Dependent Effect of Tirzepatide on Gastric Emptying in Adult Patients With Type 1 Diabetes&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;PHASE1&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Diabetes Type I&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Tirzepatide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Fundacion para la Investigacion Biomedica del Hospital Universitario Ramon y Cajal&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [
+      &quot;Hospital Universitario La Fe&quot;
+    ],
+    &quot;enrollmentCount&quot;: 12,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-09-27&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-10&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-11-20&quot;,
+    &quot;contactNames&quot;: [],
+    &quot;contactEmails&quot;: [
+      &quot;marialia.nattero@salud.madrid.org&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;Spain&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;FAITH-T1D/1, exploratory, Phase I, open-label, non-randomized, single-arm, multicenter clinical trial designed to evaluate the dose-dependent effects of tirzepatide on gastric emptying in adults with type 1 diabetes (T1D) and overweight or obesity. The study will investigate tirzepatide administered once weekly as an adjunct to participants&#x27; usual insulin therapy delivered through automated...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07951658&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  },
+  {
+    &quot;nctId&quot;: &quot;NCT07517042&quot;,
+    &quot;briefTitle&quot;: &quot;ASCEND-1: Lifestyle Intervention Plus Mazdutide for Weight Management&quot;,
+    &quot;officialTitle&quot;: &quot;Achieving Sustained Weight Control Via Exercise, Nutrition &amp; Drugs (Mazdutide) (ASCEND- 1 Trial)&quot;,
+    &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+    &quot;studyType&quot;: &quot;INTERVENTIONAL&quot;,
+    &quot;phases&quot;: [
+      &quot;NA&quot;
+    ],
+    &quot;conditions&quot;: [
+      &quot;Obesity&quot;,
+      &quot;Weight Control&quot;
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;name&quot;: &quot;Mazdutide&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Intensive Lifestyle Intervention&quot;,
+        &quot;type&quot;: &quot;BEHAVIORAL&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Mazdutide Placebo&quot;,
+        &quot;type&quot;: &quot;DRUG&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Usual Lifestyle Counseling&quot;,
+        &quot;type&quot;: &quot;BEHAVIORAL&quot;
+      }
+    ],
+    &quot;leadSponsorName&quot;: &quot;Shanghai Zhongshan Hospital&quot;,
+    &quot;leadSponsorClass&quot;: &quot;OTHER&quot;,
+    &quot;collaborators&quot;: [],
+    &quot;enrollmentCount&quot;: 420,
+    &quot;enrollmentType&quot;: &quot;ESTIMATED&quot;,
+    &quot;startDate&quot;: &quot;2026-06-10&quot;,
+    &quot;primaryCompletionDate&quot;: &quot;2028-12&quot;,
+    &quot;lastUpdatePostDate&quot;: &quot;2026-11-12&quot;,
+    &quot;contactNames&quot;: [
+      &quot;JINGJING JIANG, MD, PhD&quot;
+    ],
+    &quot;contactEmails&quot;: [
+      &quot;jiang.jingjing@zs-hospital.sh.cn&quot;,
+      &quot;junpingwen@163.com&quot;,
+      &quot;zx2001528@163.com&quot;,
+      &quot;chen.ning@zsxmhospital.com&quot;,
+      &quot;zhangmiao@gmc.edu.cn&quot;,
+      &quot;liaoxin8618@163.com&quot;,
+      &quot;daizhewhu@outlook.com&quot;,
+      &quot;mazhimin01@sina.com&quot;,
+      &quot;liujpnfm@163.com&quot;,
+      &quot;lubinfd@126.com&quot;,
+      &quot;cherry1996@live.cn&quot;,
+      &quot;yyffwang@sina.com&quot;,
+      &quot;geyingjun@hotmail.com&quot;,
+      &quot;hs1147@126.com&quot;,
+      &quot;bxl5cnfmsys@163.com&quot;,
+      &quot;liushiwei@sxbqeh.com.cn&quot;,
+      &quot;xywyll@aliyun.com&quot;,
+      &quot;wallbb_1022@163.com&quot;,
+      &quot;drxhwu@163.com&quot;,
+      &quot;li.xiaomu@zju.edu.cn&quot;,
+      &quot;zhuhong@wmn.edu.cn&quot;
+    ],
+    &quot;countryList&quot;: [
+      &quot;China&quot;
+    ],
+    &quot;briefSummary&quot;: &quot;Obesity is a chronic, progressive, and relapsing disease. Although lifestyle interventions and anti-obesity medications are effective for inducing weight loss, evidence regarding their role in long-term weight maintenance after pharmacologically induced weight reduction remains limited. In addition, the high cost and potential adverse effects of weight-loss medications restrict their prolonged...&quot;,
+    &quot;studyUrl&quot;: &quot;https://clinicaltrials.gov/study/NCT07517042&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:18:10.202016+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/clinicaltrials-gov-biotech</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~clinicaltrials-gov-biotech/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchTerm&quot;: &quot;GLP-1&quot;, &quot;condition&quot;: &quot;&quot;, &quot;sponsor&quot;: &quot;&quot;, &quot;overallStatus&quot;: &quot;RECRUITING&quot;, &quot;phases&quot;: [], &quot;maxStudies&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;searchTerm&quot;: &quot;GLP-1&quot;,
+  &quot;condition&quot;: &quot;&quot;,
+  &quot;sponsor&quot;: &quot;&quot;,
+  &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+  &quot;phases&quot;: [],
+  &quot;maxStudies&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/clinicaltrials-gov-biotech&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;searchTerm&quot;: &quot;GLP-1&quot;,
+  &quot;condition&quot;: &quot;&quot;,
+  &quot;sponsor&quot;: &quot;&quot;,
+  &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+  &quot;phases&quot;: [],
+  &quot;maxStudies&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/clinicaltrials-gov-biotech&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~clinicaltrials-gov-biotech/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;searchTerm&quot;: &quot;GLP-1&quot;,
+  &quot;condition&quot;: &quot;&quot;,
+  &quot;sponsor&quot;: &quot;&quot;,
+  &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+  &quot;phases&quot;: [],
+  &quot;maxStudies&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run clinicaltrials-gov-biotech&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~clinicaltrials-gov-biotech/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;searchTerm&quot;: &quot;GLP-1&quot;,
+      &quot;condition&quot;: &quot;&quot;,
+      &quot;sponsor&quot;: &quot;&quot;,
+      &quot;overallStatus&quot;: &quot;RECRUITING&quot;,
+      &quot;phases&quot;: [],
+      &quot;maxStudies&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/clinicaltrials-gov-biotech&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>clinicaltrials-gov-biotech</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">searchTerm</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="GLP-1">GLP-1</td><td>Keyword, drug modality, target, or therapeutic mechanism matched across ClinicalTrials.gov study records (e.g., &#x27;GLP-1&#x27;, &#x27;CRISPR&#x27;, &#x27;ADC&#x27;, &#x27;tirzepatide&#x27;). Leave empty (&quot;&quot;) to ignore.</td></tr>
+<tr><td class="cell-mono">condition</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional disease or indication filter (e.g., &#x27;Obesity&#x27;, &#x27;Non-Small Cell Lung Cancer&#x27;, &#x27;Type 2 Diabetes&#x27;, &#x27;NASH&#x27;). Leave empty (&quot;&quot;) to search all conditions.</td></tr>
+<tr><td class="cell-mono">sponsor</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional pharma, biotech, or academic sponsor filter (e.g., &#x27;Eli Lilly&#x27;, &#x27;Novo Nordisk&#x27;, &#x27;Pfizer&#x27;, &#x27;Moderna&#x27;). Leave empty (&quot;&quot;) to include all sponsors.</td></tr>
+<tr><td class="cell-mono">overallStatus</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="RECRUITING">RECRUITING</td><td>Comma-separated ClinicalTrials.gov recruitment statuses (e.g., &#x27;RECRUITING&#x27;, &#x27;RECRUITING,ACTIVE_NOT_RECRUITING&#x27;, &#x27;NOT_YET_RECRUITING&#x27;). Leave empty (&quot;&quot;) to include all statuses.</td></tr>
+<tr><td class="cell-mono">phases</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[]">[]</td><td>Optional list of trial phases to filter via ClinicalTrials.gov advanced query syntax (e.g., [&#x27;PHASE2&#x27;, &#x27;PHASE3&#x27;]). Supported values: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA. Leave empty ([]) to include all phases.</td></tr>
+<tr><td class="cell-mono">maxStudies</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of ClinicalTrials.gov study records to extract and push to the dataset (1 to 5,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized ClinicalTrials.gov v2 study record with sponsor metadata, interventions, enrollment, investigator contacts, and site countries pushed to the dataset.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does ClinicalTrials.gov Biotech Pipeline &amp; Sites API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $4.00 per 1,000 results ($0.004 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect ClinicalTrials.gov Biotech Pipeline &amp; Sites API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/clinicaltrials-gov-biotech straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with ClinicalTrials.gov Biotech Pipeline &amp; Sites API</h3>
+          <p>Run on Apify Store for $4.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/clinicaltrials-gov-biotech" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 45 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="clinical-trials-sponsor-leads.html">ClinicalTrials.gov Sponsors, PI Contacts &amp; Pipeline Leads</a></h3>
+    <p>Extract structured pharma &amp; biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator (PI) emails/phones, and recruiting site details from the official ClinicalTrials.gov v2 REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="clinical-trials-sponsor-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/clinical-trials-sponsor-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="nih-reporter-biotech-grants.html">NIH RePORTER Funded Biotech Labs &amp; PI Grants API</a></h3>
+    <p>Extract NIH RePORTER funded biotech labs, Principal Investigators (PIs), SBIR/STTR small-business awards, grant dollar amounts, abstracts, and institution locations via the official NIH RePORTER v2 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nih-reporter-biotech-grants.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nih-reporter-biotech-grants" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="cms-open-payments-pharma.html">CMS Open Payments Pharma &amp; MedTech Payments API</a></h3>
+    <p>Extract US CMS Open Payments (Sunshine Act) pharma and MedTech payments to physicians, non-physician practitioners, and teaching hospitals including NPI, specialty, payer, drug/device name, NDC, nature of payment, and exact USD amounts.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="cms-open-payments-pharma.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/cms-open-payments-pharma" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 45 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "nctId": "NCT06937099",
+    "briefTitle": "Mirikizumab and Tirzepatide Administered in Adult Participants With Moderately to Severely Active Crohn's Disease and Obesity or Overweight",
+    "officialTitle": "A Phase 3b, Randomized, Multicenter, Controlled Study of Mirikizumab and Placebo or Mirikizumab Concomitantly Administered With Tirzepatide in Adult Participants With Moderately to Severely Active Crohn's Disease and Obesity or Overweight",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "conditions": [
+      "Crohn's Disease",
+      "Obesity or Overweight"
+    ],
+    "interventions": [
+      {
+        "name": "Mirikizumab",
+        "type": "DRUG"
+      },
+      {
+        "name": "Tirzepatide",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Eli Lilly and Company",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [],
+    "enrollmentCount": 290,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-06-26",
+    "primaryCompletionDate": "2028-05",
+    "lastUpdatePostDate": "2026-12-04",
+    "contactNames": [
+      "Call 1-877-CTLILLY (1-877-285-4559) or 1-317-615-4559 Mon - Fri 8 AM - 8 PM Eastern time (UTC/GMT - 5 hours, EST)",
+      "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or",
+      "Physicians interested in becoming principal investigators please contact"
+    ],
+    "contactEmails": [
+      "lillytrials@lilly.com",
+      "clinical_inquiry_hub@lilly.com"
+    ],
+    "countryList": [
+      "United States",
+      "Austria",
+      "Belgium",
+      "Brazil",
+      "Bulgaria",
+      "Canada",
+      "Czechia",
+      "Denmark",
+      "France",
+      "Germany",
+      "Greece",
+      "Hungary",
+      "Israel",
+      "Italy",
+      "Mexico",
+      "Netherlands",
+      "Poland",
+      "Puerto Rico",
+      "Romania",
+      "Slovakia",
+      "Spain",
+      "Turkey (Türkiye)"
+    ],
+    "briefSummary": "The main purpose of this study is to evaluate the efficacy and safety of mirikizumab and placebo compared with mirikizumab and concomitantly administered tirzepatide in adult participants with moderately to severely active CD and obesity, or overweight. The maximum duration of this study is up to 61 weeks.",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06937099",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT06965699",
+    "briefTitle": "The Effect of a Plant-based, Protein-dense Sauce on Essential Amino Acid Concentrations and Gut Fullness in Older Adults",
+    "officialTitle": "Testing the Effect of a Plant-based, Protein-dense Sauce (ProSauce) on Metabolic Availability of Essential Amino Acids and Gut Fullness and Satiety in Older Adults",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Malnutrition Elderly",
+      "Protein Malnutrition"
+    ],
+    "interventions": [
+      {
+        "name": "ProSauce",
+        "type": "DIETARY_SUPPLEMENT"
+      },
+      {
+        "name": "low-protein sauce",
+        "type": "DIETARY_SUPPLEMENT"
+      }
+    ],
+    "leadSponsorName": "University of Exeter",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 20,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-07-10",
+    "primaryCompletionDate": "2025-10-30",
+    "lastUpdatePostDate": "2025-09-23",
+    "contactNames": [
+      "Joanna Bowtell, Prof",
+      "Zhuoxiu Jin, Dr"
+    ],
+    "contactEmails": [
+      "z.jin3@exeter.ac.uk",
+      "z.jin@lboro.ac.uk"
+    ],
+    "countryList": [
+      "United Kingdom"
+    ],
+    "briefSummary": "The goal of this clinical trial is to determine whether meals fortified with plant-based high protein sauce (ProSauce) provide better metabolic availability of essential amino acids compared to meals with standard lower-protein sauce without resulting in excessive gut fullness and satiety. The main questions it aims to answer are: Does meals with high-protein sauce deliver better metabolic...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06965699",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07423247",
+    "briefTitle": "Tirzepatide (Spartina) in Obese Kidney Transplant Recipients",
+    "officialTitle": "Safety and Efficacy of Tirzepatide (Spartina) in Obese Kidney Transplant Recipients: A Pilot Study on Weight Loss, Gastrointestinal Tolerability, and Graft Function",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE4"
+    ],
+    "conditions": [
+      "Tirzepatide"
+    ],
+    "interventions": [
+      {
+        "name": "Tirzepatide",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Shahid Beheshti University of Medical Sciences",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 30,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-01-01",
+    "primaryCompletionDate": "2026-07",
+    "lastUpdatePostDate": "2026-02-20",
+    "contactNames": [
+      "Nooshin Dalili",
+      "Nooshin Dalili, MD"
+    ],
+    "contactEmails": [
+      "dr.nooshindalili@gmail.com"
+    ],
+    "countryList": [
+      "Iran"
+    ],
+    "briefSummary": "Post-transplant obesity is a common complication after kidney transplantation, largely attributed to recovery from uremia, increased appetite, sedentary lifestyle, and long-term corticosteroid exposure. Obesity in kidney transplant recipients increases the risk of cardiovascular disease, post-transplant diabetes mellitus (PTDM), and may contribute to graft injury through...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07423247",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07307235",
+    "briefTitle": "Efficacy and Safety of iGlarLixi Versus Standard of Care in a Real-world Adult China Population With Uncontrolled Type 2 Diabetes on Oral Agents",
+    "officialTitle": "Efficacy and Safety of iGlarLixi Versus Standard of Care in a Real-world Adult China Population With Uncontrolled Type 2 Diabetes on Oral Agents-a Pragmatic Randomized Controlled Trial",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE4"
+    ],
+    "conditions": [
+      "Type 2 Diabetes"
+    ],
+    "interventions": [
+      {
+        "name": "iGlarLixi (insulin glargine/lixisenatide)",
+        "type": "DRUG"
+      },
+      {
+        "name": "standard of care (basal insulin or premixed insulin, excluding any GLP-1 receptor agonist-containing drugs)",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Shanghai Zhongshan Hospital",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "Sanofi (China) Investment Co., Ltd"
+    ],
+    "enrollmentCount": 1316,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-12-13",
+    "primaryCompletionDate": "2027-06-30",
+    "lastUpdatePostDate": "2026-07-07",
+    "contactNames": [
+      "Xiaoying li, Professor"
+    ],
+    "contactEmails": [
+      "li.xiaoying@zs-hospital.sh.cn",
+      "hfww2001@163.com",
+      "aynfmk@163.com",
+      "chenlq1137@163.com",
+      "hui-90@163.com",
+      "13603603066@163.com",
+      "zhouyanhong@163.com",
+      "lmei2007@163.com",
+      "zhangcynthia@163.com",
+      "15477164@qq.com",
+      "524008651@qq.com",
+      "luyibing2004@126.com",
+      "liujpnfm@163.com",
+      "1204112563@qq.com",
+      "18930173813@163.com",
+      "fengbodyff@tongji.edu.cn",
+      "chinallu@163.com",
+      "15901838098@163.com",
+      "18116016187@163.com",
+      "drxhwu@163.com",
+      "zhouqiang8004@163.com",
+      "zhangmc1015@163.com",
+      "cxyangy@126.com"
+    ],
+    "countryList": [
+      "China"
+    ],
+    "briefSummary": "This study is a prospective, open-label, multicenter, parallel-group, positive-controlled, and pragmatic randomized clinical trial (pRCT). It will compare the efficacy and safety of iGlarLixi versus standard of care in adult T2DM patients with poor glycemic control, who are using 1 to 3 OADs in a real-world clinical practice setting. A total of 1,316 subjects from approximately 40 research...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07307235",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT06486597",
+    "briefTitle": "Whole Body Metabolism in Children With Cerebral Palsy With Low Skeletal Muscle Mass",
+    "officialTitle": "Whole Body Metabolism in Children With Cerebral Palsy With Low Skeletal Muscle Mass",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Cerebral Palsy (CP)"
+    ],
+    "interventions": [
+      {
+        "name": "Meal",
+        "type": "DIETARY_SUPPLEMENT"
+      }
+    ],
+    "leadSponsorName": "Copenhagen University Hospital, Rigshospitalet",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 20,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2023-08-01",
+    "primaryCompletionDate": "2028-07-31",
+    "lastUpdatePostDate": "2025-02-26",
+    "contactNames": [],
+    "contactEmails": [
+      "mette.cathrine.oerngreen.01@regionh.dk"
+    ],
+    "countryList": [
+      "Denmark"
+    ],
+    "briefSummary": "At the center of pediatrics in Copenhagen the investigators experience that the children with CP with low skeletal muscle mass have more complications and admission after for example surgery is prolonged due to these complications. In order to prevent malnutrition and energy insufficiency as well as obesity and cardiometabolic disorders in adulthood, and with the aim of defining biomarkers for...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06486597",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07173504",
+    "briefTitle": "The Effect of Continuous Versus Intermittent Enteral Nutrition on Metabolic Outcomes in Critically Ill Patients",
+    "officialTitle": "The Effect of Continuous Versus Intermittent Enteral Nutrition on Metabolic Outcomes in Critically Ill Patients",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Critical Illness"
+    ],
+    "interventions": [
+      {
+        "name": "Intermittent enteral nutrition",
+        "type": "OTHER"
+      }
+    ],
+    "leadSponsorName": "Gelderse Vallei Hospital",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "ZonMw: The Netherlands Organisation for Health Research and Development",
+      "Wageningen University and Research"
+    ],
+    "enrollmentCount": 124,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-09-30",
+    "primaryCompletionDate": "2028-06",
+    "lastUpdatePostDate": "2026-03-13",
+    "contactNames": [
+      "Arthur RH van Zanten",
+      "Imre WK Kouw"
+    ],
+    "contactEmails": [
+      "zantena@zgv.nl",
+      "imre.kouw@wur.nl",
+      "a.gerritsen@dz.nl",
+      "m.rinket@mst.nl",
+      "kristine.koekkoek@mzh.nl",
+      "a.e.vandenberg@hagaziekenhuis.nl"
+    ],
+    "countryList": [
+      "Netherlands"
+    ],
+    "briefSummary": "The goal of this clinical trial is to investigate the effect of continuous versus intermittent enteral nutrition on metabolic outcomes in critically ill adult patients. The aim of this study is to: • To assess the effect of a daytime intermittent tube feeding pattern compared to standard continuous tube feeding on glycaemic control, gastrointestinal function, gastrointestinal hormones, markers...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07173504",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT06894784",
+    "briefTitle": "A Clinical Trial to Evaluate The Effects of Semaglutide and Empagliflozin Combined to Automated Insulin Delivery on Diabetes Control in Adults Living With Type 1 Diabetes",
+    "officialTitle": "Semaglutide And Empagliflozin Combination Therapy Added To Automated Insulin Delivery In Adults With Type 1 Diabetes (SEMPA)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE3"
+    ],
+    "conditions": [
+      "Diabetes Type 1"
+    ],
+    "interventions": [
+      {
+        "name": "Intervention Period 1: Semaglutide + Empagliflozin",
+        "type": "DRUG"
+      },
+      {
+        "name": "Intervention Period 2: Semaglutide + Empagliflozin Placebo",
+        "type": "DRUG"
+      },
+      {
+        "name": "Intervention Period 3: Semaglutide Placebo + Empagliflozin",
+        "type": "DRUG"
+      },
+      {
+        "name": "Intervention Period 4: Semaglutide Placebo + Empagliflozin Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "McGill University Health Centre/Research Institute of the McGill University Health Centre",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "Diabetes Canada"
+    ],
+    "enrollmentCount": 36,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-04",
+    "primaryCompletionDate": "2027-01",
+    "lastUpdatePostDate": "2025-03-30",
+    "contactNames": [
+      "Dr. Michael Tsoukas",
+      "Dr. Melissa-Rosina Pasqua",
+      "Dr. Vanessa Tardio",
+      "Dr. Ahmad Haidar",
+      "Keddy Moise, BScHS"
+    ],
+    "contactEmails": [
+      "keddy.moise@affiliate.mcgill.ca",
+      "ahmad.haidar@mcgill.ca"
+    ],
+    "countryList": [
+      "Canada"
+    ],
+    "briefSummary": "The goal of this clinical trial is to learn if Empagliflozin and Semaglutide, individually and combined, added to Automated Insulin Delivery (AID) works to improve time-in-range in adults living with Type 1 Diabetes. It will also evaluate the safety of Empagliflozin and Semaglutide in this context. The primary hypothesis of this study is : \\- The combination therapy of semaglutide and...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06894784",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07620587",
+    "briefTitle": "The Role of Estradiol and Progesterone on Appetite Regulation and Energy Balance",
+    "officialTitle": "The Role of Estradiol and Progesterone on Appetite Regulation and Energy Balance",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Energy Balance",
+      "Physiology - Regulation of Appetite and Food Intake"
+    ],
+    "interventions": [
+      {
+        "name": "Placebo Comparator",
+        "type": "DRUG"
+      },
+      {
+        "name": "Estradiol Only",
+        "type": "DRUG"
+      },
+      {
+        "name": "Progesterone Only",
+        "type": "DRUG"
+      },
+      {
+        "name": "Estradiol and Progesterone Combination",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Wilfrid Laurier University",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 60,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-06-01",
+    "primaryCompletionDate": "2028-08-31",
+    "lastUpdatePostDate": "2026-06-02",
+    "contactNames": [
+      "Tom J Hazell, PhD",
+      "Jessica Tucker, MKin, PhD Candidate"
+    ],
+    "contactEmails": [
+      "tuck5010@mylaurier.ca"
+    ],
+    "countryList": [
+      "Canada"
+    ],
+    "briefSummary": "The goal of this study is to determine if estradiol and progesterone are involved in appetite regulation and energy balance. The study aims to complete a 13 day randomized controlled trial (RCT) where oral supplementation of estradiol only, progesterone only, a combination of each, or a placebo in young males will be provided. During the supplementation period, participants will complete two...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07620587",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07247734",
+    "briefTitle": "The Effect of Colchicine, on Insulin Sensitivity in Individuals With Type 1 Diabetes and Systemic Low-grade Inflammation",
+    "officialTitle": "The Effect of Colchicine, on Insulin Sensitivity in Individuals With Type 1 Diabetes and Systemic Low-grade Inflammation: A Randomized, Double-Blind, Placebo-Controlled, Investigator-Initiated Trial",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "conditions": [
+      "Type 1 Diabetes",
+      "Chronic Inflammation",
+      "Insulin Sensitivity"
+    ],
+    "interventions": [
+      {
+        "name": "Colchicin 0.5 mg once daily for two weeks, then twice daily for two weeks",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo once daily for two weeks, then twice daily for two weeks",
+        "type": "DRUG"
+      },
+      {
+        "name": "Colchicine tablet 0.5 mg once-daily for two weeks, then twice daily for two weeks",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Asger Lund, MD",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "University of Copenhagen"
+    ],
+    "enrollmentCount": 26,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-12-01",
+    "primaryCompletionDate": "2026-12-22",
+    "lastUpdatePostDate": "2025-12-23",
+    "contactNames": [
+      "Asger B Lund, MD, PhD",
+      "Askee N. Høck, MD"
+    ],
+    "contactEmails": [
+      "aske.nicolai.hoeck@regionh.dk",
+      "asger.lund.01@regionh.dk"
+    ],
+    "countryList": [
+      "Denmark"
+    ],
+    "briefSummary": "The aim for this clinical trial is to evaluate if colchicine in addition to standard of care improves insulin sensitivity in individuals with type 1 diabetes, systemic low-grade inflammaiton and reduced insulin sensitivity. The insulin sensitivity will be evaluated by a hyperinsulinemic, euglycemic clamp.",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07247734",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT06896799",
+    "briefTitle": "Determining the Effect of Food Ordering on Blood Glucose In Gestational Diabetes Mellitus (DEFI-GDM)",
+    "officialTitle": "Determining the Effect of Food Ordering on Blood Glucose In Gestational Diabetes Mellitus (DEFI-GDM) - a Randomised Crossover Study",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Gestational Diabetes Mellitus (GDM)"
+    ],
+    "interventions": [
+      {
+        "name": "Visit 1: Protein/fat then carbohydrate. Visit 2: Carbohydrate then protein/fat.",
+        "type": "OTHER"
+      },
+      {
+        "name": "Visit 1: Carbohydrate then protein/fat. Visit 2: Protein/fat then carbohydrate.",
+        "type": "OTHER"
+      }
+    ],
+    "leadSponsorName": "Queen's University, Belfast",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "Imperial College London"
+    ],
+    "enrollmentCount": 35,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-12-11",
+    "primaryCompletionDate": "2026-12-31",
+    "lastUpdatePostDate": "2026-08-12",
+    "contactNames": [
+      "Hannah O'Hara, MBBS BSc PhD DFSRH MRCGP",
+      "Danielle Logan, PhD"
+    ],
+    "contactEmails": [
+      "h.ohara@qub.ac.uk",
+      "d.logan@qub.ac.uk"
+    ],
+    "countryList": [
+      "United Kingdom"
+    ],
+    "briefSummary": "The goal of this clinical trial is to determine whether the sequence of macronutrient consumption affects post-prandial glycaemia in women with gestational diabetes mellitus. The main questions it aims to answer are: * The difference in the magnitude of postprandial rise in blood glucose between the two test meals as measured by Flash Glucose Monitoring (FGM) sensor, alongside blood/serum...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06896799",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07098663",
+    "briefTitle": "Food Effect, Efficacy and Safety of MKP10241 in Healthy and Obese Adult Participants, With and Without Diabetes",
+    "officialTitle": "A Phase 2a, Double-blind, Randomized, Placebo-controlled, Study to Assess Food Effect, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of Single and Multiple Oral Doses of MKP10241 in Healthy and Obese Adult Participants, With and Without Type 2 Diabetes Mellitus",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "conditions": [
+      "Type 2 Diabetes Mellitus (T2DM)",
+      "Food Effect",
+      "Safety and Tolerability",
+      "Obesity"
+    ],
+    "interventions": [
+      {
+        "name": "MKP10241",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Mankind Pharma Limited",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [
+      "Emerald Clinical Inc."
+    ],
+    "enrollmentCount": 92,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-08-12",
+    "primaryCompletionDate": "2027-02-05",
+    "lastUpdatePostDate": "2026-12-07",
+    "contactNames": [
+      "Rebecca Wolf",
+      "Mohammad M Ahsan, B. Pharm, M.Sc",
+      "Santosh Kumar Rai, MSc, PhD"
+    ],
+    "contactEmails": [
+      "muneeb.ahsan@mankindpharma.com",
+      "santosh.rai@mankindpharma.com",
+      "rebeccawolf@veritusresearch.com"
+    ],
+    "countryList": [
+      "Australia"
+    ],
+    "briefSummary": "The goal of this intervention study is to evaluate the safety, tolerability and pharmacokinetics (PK) and pharmacodynamics (PD) of multiple doses of MKP10241 in obese participants with and without T2DM in 3 parts. The main parameters it aims to answers are : 1. Does food effects the pharmacokinetic parameters following a single dose of MKP10241 in healthy participants? 2. Will multiple...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07098663",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07480109",
+    "briefTitle": "Increased Dietary Protein Intake During GLP-1 Medication Use (in Middle-aged Women With Overweight/Obesity)",
+    "officialTitle": "The 'Power of Pork Protein' (From Diverse Pork Products) to Promote Health and Well-being During GLP-1 Medication Use in Middle-aged Women (With Overweight/Obesity)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Obesity",
+      "Women (Between 30 to 60 Years Old)"
+    ],
+    "interventions": [
+      {
+        "name": "Protein Rich Foods",
+        "type": "BEHAVIORAL"
+      }
+    ],
+    "leadSponsorName": "University of Texas at Austin",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "National Pork Board"
+    ],
+    "enrollmentCount": 75,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-06-01",
+    "primaryCompletionDate": "2027-06-01",
+    "lastUpdatePostDate": "2026-06-09",
+    "contactNames": [
+      "Heather Leidy, PhD, FASN"
+    ],
+    "contactEmails": [
+      "heather.leidy@austin.utexas.edu",
+      "leidy.lab@austin.utexas.edu"
+    ],
+    "countryList": [
+      "United States"
+    ],
+    "briefSummary": "Middle-aged women with (overweight/)obesity who will begin or have begun GLP-1 medication use will be recruited to complete a 12-week diet intervention study. For 12-weeks, participants will continue to take their GLP-1 medication and may be provided with protein-rich foods to consume every day. Body composition, eating behavior, health, and well-being will be measured before and after the study.",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07480109",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07866846",
+    "briefTitle": "Managing Pasireotide-associated Hyperglycaemia in Acromegaly With Ketogenic Diet",
+    "officialTitle": "'Managing Pasireotide-associated Hyperglycaemia in Acromegaly With Eucaloric Very-low Carbohydrate Ketogenic Diet Versus Diabetes Medication: a Multicentre, Randomized, Open-label Proof-of-concept Study'",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Acromegaly Due to Pituitary Adenoma",
+      "Hyperglycemia",
+      "Ketogenic Diet",
+      "Standard Care Control"
+    ],
+    "interventions": [
+      {
+        "name": "Ketogenic diet",
+        "type": "DIETARY_SUPPLEMENT"
+      },
+      {
+        "name": "Diabetes Medication",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Leiden University Medical Center",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 30,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-07-29",
+    "primaryCompletionDate": "2027-12-31",
+    "lastUpdatePostDate": "2026-10-08",
+    "contactNames": [
+      "Nienke R. Biermasz, Prof. dr.",
+      "Iris C.M. Pelsma,, MSc"
+    ],
+    "contactEmails": [
+      "n.r.biermasz@lumc.nl",
+      "i.c.m.pelsma@lumc.nl",
+      "l.c.te_nijenhuis@lumc.nl"
+    ],
+    "countryList": [
+      "Netherlands"
+    ],
+    "briefSummary": "Rationale: Pasireotide is a second line medical treatment for acromegaly that can add value for patients with insufficient control of disease on 1st generation SRL, or 1st generation SRL + pegvisomant. A well-known advserse effect of pasireotide is development of hyperglycemia in 50-70% of cases. Eucaloric very-low carbohydrate ketogenic diet (VLCKD) improves hemoglobin a1c (HbA1c) and fasting...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07866846",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07191873",
+    "briefTitle": "Tirzepatide in Idiopathic Intracranial Hypertension Trial",
+    "officialTitle": "A Phase IV Placebo-controlled Single Center Trial for Tirzepatide in Idiopathic Intracranial Hypertension Trial (TIIHT)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE4"
+    ],
+    "conditions": [
+      "Idiopathic Intracranial Hypertension (IIH)"
+    ],
+    "interventions": [
+      {
+        "name": "Tirzepatide",
+        "type": "DRUG"
+      },
+      {
+        "name": "Tirzepatide Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Duke University",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "Eli Lilly and Company"
+    ],
+    "enrollmentCount": 60,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-08-25",
+    "primaryCompletionDate": "2027-08",
+    "lastUpdatePostDate": "2026-12-07",
+    "contactNames": [
+      "Alexa N Bramall, MD",
+      "Beth Perry, RN"
+    ],
+    "contactEmails": [
+      "alexa.bramall@duke.edu",
+      "beth.perry@duke.edu"
+    ],
+    "countryList": [
+      "United States"
+    ],
+    "briefSummary": "This will be a randomized, double-blind, parallel, placebo-controlled trial of 60 participants. The primary analysis will be a statistical comparison of the estimates of the mean difference in the 12-month change in intracranial pressure (ICP) between participants assigned to the tirzepatide and Placebo arms in 1:1 randomization using the intention-to-treat (ITT) population. Hypothesis testing...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07191873",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07195994",
+    "briefTitle": "A Clinical Trial to Examine the Efficacy and Safety of an Investigational Product With and Without Use of Semaglutide on Glycemic Response in Adults With Prediabetes or Type 2 Diabetes",
+    "officialTitle": "A Randomized, Single-blind, Controlled, Parallel Clinical Trial to Examine the Efficacy and Safety of an Investigational Product With and Without Use of Semaglutide on Glycemic Response in Adults With Prediabetes or Type 2 Diabetes",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Prediabetes / Type 2 Diabetes"
+    ],
+    "interventions": [
+      {
+        "name": "AMPK Charge+®",
+        "type": "DIETARY_SUPPLEMENT"
+      },
+      {
+        "name": "AMPK Charge+® with semaglutide",
+        "type": "DIETARY_SUPPLEMENT"
+      }
+    ],
+    "leadSponsorName": "QuickSilver Scientific",
+    "leadSponsorClass": "INDUSTRY",
+    "collaborators": [
+      "KGK Science Inc."
+    ],
+    "enrollmentCount": 90,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-02-05",
+    "primaryCompletionDate": "2026-09",
+    "lastUpdatePostDate": "2026-03-16",
+    "contactNames": [
+      "David Crowley, MD",
+      "Marc Moulin, PhD"
+    ],
+    "contactEmails": [
+      "mmoulin@kgkscience.com",
+      "bhallam@kgkscience.com"
+    ],
+    "countryList": [
+      "Canada"
+    ],
+    "briefSummary": "This is a randomized, single-blind, controlled, parallel clinical trial to examine the efficacy and safety of AMPK Charge+® with and without use of semaglutide on glycemic response in adults with prediabetes or Type 2 Diabetes. The main question it aims to answer is: What is the difference in change in fasting blood glucose and insulin, and hemoglobin A1c (HbA1c) from baseline at Day 84...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07195994",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07775846",
+    "briefTitle": "QUARTET-DKD: Quadruple Therapy for Type 2 Diabetic Nephropathy",
+    "officialTitle": "QUAdruple Therapy With RASi, Empagliflozin, Finerenone, and Mazdutide in Type 2 Diabetes and Early Treatment of Nephropathy(QUARTET-DKD)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE4"
+    ],
+    "conditions": [
+      "Type 2 Diabetic Kidney Disease"
+    ],
+    "interventions": [
+      {
+        "name": "empagliflozin",
+        "type": "DRUG"
+      },
+      {
+        "name": "Finerenone",
+        "type": "DRUG"
+      },
+      {
+        "name": "Mazdutide",
+        "type": "DRUG"
+      },
+      {
+        "name": "Finerenone Placebo",
+        "type": "DRUG"
+      },
+      {
+        "name": "Mazdutide Placebo",
+        "type": "DRUG"
+      },
+      {
+        "name": "Angiotensin Receptor Blocker (ARB)",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Huijie Zhang",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 820,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-11-03",
+    "primaryCompletionDate": "2029-02-28",
+    "lastUpdatePostDate": "2026-11-10",
+    "contactNames": [
+      "jingjing jiang, PhD"
+    ],
+    "contactEmails": [
+      "jiang.jingjing@zs-hospital.sh.cn"
+    ],
+    "countryList": [
+      "China"
+    ],
+    "briefSummary": "This study employs a prospective, randomized, double-blind, parallel-controlled design, aiming to enroll adult participants with type 2 diabetic kidney disease (DKD) who meet the eligibility criteria. With an angiotensin receptor blocker (ARB) as the background therapy, all participants will be randomized in a 1:1:1:1 ratio into four treatment groups: Group 1 (G1): ARB + empagliflozin +...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07775846",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07573163",
+    "briefTitle": "Tirzepatide Following Adrenalectomy in Mild Autonomous Cortisol Secretion",
+    "officialTitle": "A Randomized Clinical Trial of Tirzepatide Following Adrenalectomy in Mild Autonomous Cortisol Secretion",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE2"
+    ],
+    "conditions": [
+      "Mild Autonomous Cortisol Secretion (MACS)",
+      "Adrenalectomy; Status"
+    ],
+    "interventions": [
+      {
+        "name": "Tirzepatide",
+        "type": "DRUG"
+      },
+      {
+        "name": "Standard medical treatment",
+        "type": "OTHER"
+      }
+    ],
+    "leadSponsorName": "Alaa Sada",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 34,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-07-27",
+    "primaryCompletionDate": "2028-07-31",
+    "lastUpdatePostDate": "2026-07-30",
+    "contactNames": [
+      "Alaa Sada, MD",
+      "Meghan Kelley"
+    ],
+    "contactEmails": [
+      "hilkoml@upmc.edu"
+    ],
+    "countryList": [
+      "United States"
+    ],
+    "briefSummary": "Mild Autonomous Cortisol Secretion (MACS) is a condition in which an adrenal gland produces excess cortisol and is associated with high blood pressure, diabetes, and weight gain. Surgical removal of the adrenal gland (adrenalectomy) is standard treatment, but some patients continue to have metabolic health problems after surgery. This randomized study will evaluate whether treatment with...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07573163",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT06424106",
+    "briefTitle": "Effect of Glucagon on Fasting Insulin Secretion and Glucose Metabolism in Subjects Without Type 2 Diabetes",
+    "officialTitle": "Effect of Glucagon on Fasting Insulin Secretion and Glucose Metabolism in Subjects Without Type 2 Diabetes",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "PreDiabetes"
+    ],
+    "interventions": [
+      {
+        "name": "Glucagon",
+        "type": "OTHER"
+      },
+      {
+        "name": "Glucose",
+        "type": "OTHER"
+      }
+    ],
+    "leadSponsorName": "Mayo Clinic",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 60,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2025-04-01",
+    "primaryCompletionDate": "2027-07-01",
+    "lastUpdatePostDate": "2026-04-20",
+    "contactNames": [
+      "Adrian Vella, MD",
+      "Kim Osmundson, CCRP",
+      "Jeanette Laugen"
+    ],
+    "contactEmails": [
+      "osmundson.kimberly@mayo.edu",
+      "laugen.jeanette@mayo.edu"
+    ],
+    "countryList": [
+      "United States"
+    ],
+    "briefSummary": "Fasting hyperglycemia contributes disproportionately to nonenzymatic glycosylation and the microvascular complications of type 2 diabetes. However, little is known about the regulation of glucose concentrations in the fasting state relative to what is known about the postprandial state. The proposed experiment is part of a series of experiments designed to establish how glucagon and insulin...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT06424106",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07951658",
+    "briefTitle": "Study to Evaluate the Dose-Dependent Effect of Tirzepatide on Gastric Emptying in Adult Patients With Type 1 Diabetes",
+    "officialTitle": "Open-Label, Non-Randomized, Single-Arm, Multicenter Pilot Clinical Trial to Evaluate the Dose-Dependent Effect of Tirzepatide on Gastric Emptying in Adult Patients With Type 1 Diabetes",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE1"
+    ],
+    "conditions": [
+      "Diabetes Type I"
+    ],
+    "interventions": [
+      {
+        "name": "Tirzepatide",
+        "type": "DRUG"
+      }
+    ],
+    "leadSponsorName": "Fundacion para la Investigacion Biomedica del Hospital Universitario Ramon y Cajal",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [
+      "Hospital Universitario La Fe"
+    ],
+    "enrollmentCount": 12,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-09-27",
+    "primaryCompletionDate": "2028-10",
+    "lastUpdatePostDate": "2026-11-20",
+    "contactNames": [],
+    "contactEmails": [
+      "marialia.nattero@salud.madrid.org"
+    ],
+    "countryList": [
+      "Spain"
+    ],
+    "briefSummary": "FAITH-T1D/1, exploratory, Phase I, open-label, non-randomized, single-arm, multicenter clinical trial designed to evaluate the dose-dependent effects of tirzepatide on gastric emptying in adults with type 1 diabetes (T1D) and overweight or obesity. The study will investigate tirzepatide administered once weekly as an adjunct to participants' usual insulin therapy delivered through automated...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07951658",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  },
+  {
+    "nctId": "NCT07517042",
+    "briefTitle": "ASCEND-1: Lifestyle Intervention Plus Mazdutide for Weight Management",
+    "officialTitle": "Achieving Sustained Weight Control Via Exercise, Nutrition & Drugs (Mazdutide) (ASCEND- 1 Trial)",
+    "overallStatus": "RECRUITING",
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "NA"
+    ],
+    "conditions": [
+      "Obesity",
+      "Weight Control"
+    ],
+    "interventions": [
+      {
+        "name": "Mazdutide",
+        "type": "DRUG"
+      },
+      {
+        "name": "Intensive Lifestyle Intervention",
+        "type": "BEHAVIORAL"
+      },
+      {
+        "name": "Mazdutide Placebo",
+        "type": "DRUG"
+      },
+      {
+        "name": "Usual Lifestyle Counseling",
+        "type": "BEHAVIORAL"
+      }
+    ],
+    "leadSponsorName": "Shanghai Zhongshan Hospital",
+    "leadSponsorClass": "OTHER",
+    "collaborators": [],
+    "enrollmentCount": 420,
+    "enrollmentType": "ESTIMATED",
+    "startDate": "2026-06-10",
+    "primaryCompletionDate": "2028-12",
+    "lastUpdatePostDate": "2026-11-12",
+    "contactNames": [
+      "JINGJING JIANG, MD, PhD"
+    ],
+    "contactEmails": [
+      "jiang.jingjing@zs-hospital.sh.cn",
+      "junpingwen@163.com",
+      "zx2001528@163.com",
+      "chen.ning@zsxmhospital.com",
+      "zhangmiao@gmc.edu.cn",
+      "liaoxin8618@163.com",
+      "daizhewhu@outlook.com",
+      "mazhimin01@sina.com",
+      "liujpnfm@163.com",
+      "lubinfd@126.com",
+      "cherry1996@live.cn",
+      "yyffwang@sina.com",
+      "geyingjun@hotmail.com",
+      "hs1147@126.com",
+      "bxl5cnfmsys@163.com",
+      "liushiwei@sxbqeh.com.cn",
+      "xywyll@aliyun.com",
+      "wallbb_1022@163.com",
+      "drxhwu@163.com",
+      "li.xiaomu@zju.edu.cn",
+      "zhuhong@wmn.edu.cn"
+    ],
+    "countryList": [
+      "China"
+    ],
+    "briefSummary": "Obesity is a chronic, progressive, and relapsing disease. Although lifestyle interventions and anti-obesity medications are effective for inducing weight loss, evidence regarding their role in long-term weight maintenance after pharmacologically induced weight reduction remains limited. In addition, the high cost and potential adverse effects of weight-loss medications restrict their prolonged...",
+    "studyUrl": "https://clinicaltrials.gov/study/NCT07517042",
+    "scrapedAt": "2026-12-17T14:18:10.202016+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'clinicaltrials-gov-biotech-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

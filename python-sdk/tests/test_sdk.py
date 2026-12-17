@@ -77,6 +77,12 @@ EXPECTED_SLUGS = {
     "federal-register-reg-intel",
     "epa-echo-compliance-intel",
     "openfda-maude-device-events",
+    "clinicaltrials-gov-biotech",
+    "sec-xbrl-financial-facts",
+    "usaspending-gov-contracts",
+    "cms-open-payments-pharma",
+    "fdic-bank-financials",
+    "treasury-fiscal-debt",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -94,18 +100,26 @@ HARD_PROTOCOL_PRICES = {
     "federal-register-reg-intel": 0.002,
     "epa-echo-compliance-intel": 0.0025,
     "openfda-maude-device-events": 0.0025,
+    "clinicaltrials-gov-biotech": 0.004,
+    "sec-xbrl-financial-facts": 0.003,
+    "usaspending-gov-contracts": 0.003,
+    "cms-open-payments-pharma": 0.003,
+    "fdic-bank-financials": 0.002,
+    "treasury-fiscal-debt": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 39 Actors)
+# 1. Catalog & Client Method Coverage (All 45 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_39_actors() -> None:
-    assert len(ACTORS) == 39
+def test_catalog_contains_all_45_actors() -> None:
+    assert len(ACTORS) == 45
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 39
+    assert len({a.method_name for a in ACTORS}) == 45
+    assert len(EXPECTED_SLUGS) == 45
+    assert len(HARD_PROTOCOL_PRICES) == 20
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -116,7 +130,7 @@ def test_catalog_contains_all_39_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_39_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_45_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -154,7 +168,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 3
-    assert len(list_actors(category="Financial")) == 3
+    assert len(list_actors(category="Financial")) == 6
+    assert len(list_actors(category="Healthcare")) == 6
+    assert len(list_actors(category="Government")) == 8
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
         hard_spec = get_actor(slug)
@@ -227,7 +243,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_14_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_20_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -256,8 +272,51 @@ def test_sync_client_all_14_hard_protocol_methods_mock_transport() -> None:
         client.monitor_federal_register(search_query="semiconductor", significant_only=True, open_comments_only=True)
         client.fetch_epa_echo_compliance(states=["CA"], facility_name_filter="REFINERY", sort_by="totalPenalties")
         client.monitor_openfda_maude_events(search_query="insulin pump", event_type="Injury", product_code="QFG")
+        client.scrape_clinicaltrials_biotech(
+            search_term="tirzepatide",
+            condition="Obesity",
+            sponsor="Eli Lilly",
+            phases=["PHASE3"],
+            max_studies=10,
+        )
+        client.fetch_sec_xbrl_facts(
+            tickers=["NVDA"],
+            concepts=["Revenues", "NetIncomeLoss"],
+            forms=["10-K"],
+            min_fiscal_year=2025,
+            max_facts=15,
+        )
+        client.search_usaspending_contracts(
+            days_back=180,
+            search_query="cybersecurity",
+            min_award_amount_usd=500000,
+            naics_codes=["541512"],
+            max_awards=10,
+        )
+        client.scrape_cms_open_payments(
+            program_year=2025,
+            payer_name="PFIZER",
+            recipient_state="NY",
+            specialty="Cardiology",
+            min_amount_usd=250.0,
+            max_records=10,
+        )
+        client.fetch_fdic_bank_financials(
+            dataset="failures",
+            state_code="CA",
+            cert_number="24735",
+            active_only=False,
+            min_asset_usd=0,
+            max_records=10,
+        )
+        client.fetch_treasury_fiscal_data(
+            dataset="auctions_query",
+            start_date="2026-01-01",
+            security_filter="Treasury Bills",
+            max_records=15,
+        )
 
-    assert len(requests_log) == 14
+    assert len(requests_log) == 20
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -273,6 +332,69 @@ def test_sync_client_all_14_hard_protocol_methods_mock_transport() -> None:
         ("federal-register-reg-intel", {"searchQuery": "semiconductor", "significantOnly": True, "openCommentsOnly": True}),
         ("epa-echo-compliance-intel", {"states": ["CA"], "facilityNameFilter": "REFINERY", "sortBy": "totalPenalties"}),
         ("openfda-maude-device-events", {"searchQuery": "insulin pump", "eventType": "Injury", "productCode": "QFG"}),
+        (
+            "clinicaltrials-gov-biotech",
+            {
+                "searchTerm": "tirzepatide",
+                "condition": "Obesity",
+                "sponsor": "Eli Lilly",
+                "phases": ["PHASE3"],
+                "maxStudies": 10,
+                "overallStatus": "RECRUITING",
+            },
+        ),
+        (
+            "sec-xbrl-financial-facts",
+            {
+                "tickers": ["NVDA"],
+                "concepts": ["Revenues", "NetIncomeLoss"],
+                "forms": ["10-K"],
+                "minFiscalYear": 2025,
+                "maxFacts": 15,
+            },
+        ),
+        (
+            "usaspending-gov-contracts",
+            {
+                "daysBack": 180,
+                "searchQuery": "cybersecurity",
+                "minAwardAmountUsd": 500000,
+                "naicsCodes": ["541512"],
+                "maxAwards": 10,
+                "awardTypeCodes": ["A", "B", "C", "D"],
+            },
+        ),
+        (
+            "cms-open-payments-pharma",
+            {
+                "programYear": 2025,
+                "payerName": "PFIZER",
+                "recipientState": "NY",
+                "specialty": "Cardiology",
+                "minAmountUsd": 250.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "fdic-bank-financials",
+            {
+                "dataset": "failures",
+                "stateCode": "CA",
+                "certNumber": "24735",
+                "activeOnly": False,
+                "minAssetUsd": 0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-fiscal-debt",
+            {
+                "dataset": "auctions_query",
+                "startDate": "2026-01-01",
+                "securityFilter": "Treasury Bills",
+                "maxRecords": 15,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -422,15 +544,27 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
             await client.fetch_nvd_cisa_kev_vulns(cve_id="CVE-2026-131524", include_epss=True)
             await client.find_nih_biotech_grants(search_query="mRNA", small_business_only=True)
             await client.monitor_openfda_maude_events(manufacturer_name="Tandem Diabetes Care", max_events=5)
+            await client.scrape_clinicaltrials_biotech(search_term="", condition="Obesity", max_studies=5)
+            await client.fetch_sec_xbrl_facts(tickers=["AAPL"], concepts=[], forms=["10-K"], max_facts=5)
+            await client.search_usaspending_contracts(search_query="aerospace", min_award_amount_usd=1_000_000, max_awards=5)
+            await client.scrape_cms_open_payments(payer_name="", drug_or_device_name="ELIQUIS", max_records=5)
+            await client.fetch_fdic_bank_financials(dataset="institutions", bank_name="JPMorgan Chase", max_records=5)
+            await client.fetch_treasury_fiscal_data(dataset="avg_interest_rates", security_filter="Treasury Bills", max_records=5)
 
     asyncio.run(_run())
-    assert len(captured) == 5
+    assert len(captured) == 11
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
         ("nvd-cisa-kev-vuln-intel", {"cveId": "CVE-2026-131524", "includeEpss": True}),
         ("nih-reporter-biotech-grants", {"searchQuery": "mRNA", "smallBusinessOnly": True}),
         ("openfda-maude-device-events", {"manufacturerName": "Tandem Diabetes Care", "maxEvents": 5}),
+        ("clinicaltrials-gov-biotech", {"searchTerm": "", "condition": "Obesity", "maxStudies": 5}),
+        ("sec-xbrl-financial-facts", {"tickers": ["AAPL"], "concepts": [], "forms": ["10-K"], "maxFacts": 5}),
+        ("usaspending-gov-contracts", {"searchQuery": "aerospace", "minAwardAmountUsd": 1_000_000, "maxAwards": 5}),
+        ("cms-open-payments-pharma", {"payerName": "", "drugOrDeviceName": "ELIQUIS", "maxRecords": 5}),
+        ("fdic-bank-financials", {"dataset": "institutions", "bankName": "JPMorgan Chase", "maxRecords": 5}),
+        ("treasury-fiscal-debt", {"dataset": "avg_interest_rates", "securityFilter": "Treasury Bills", "maxRecords": 5}),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -491,7 +625,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 39
+    assert len(openai_tools) == 45
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -500,7 +634,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 39
+    assert len(anthropic_tools) == 45
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -511,13 +645,15 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"ticker": "NVDA", "transactionCode": "S"}])
         if "nvd-cisa-kev-vuln-intel" in str(request.url):
             return httpx.Response(200, json=[{"cveId": "CVE-2026-131524", "isCisaKev": True}])
+        if "sec-xbrl-financial-facts" in str(request.url):
+            return httpx.Response(200, json=[{"ticker": "NVDA", "concept": "Revenues"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 39
-        assert len(build_langchain_tools(client)) == 39
-        assert len(build_crewai_tools(client)) == 39
+        assert len(agent_tools) == 45
+        assert len(build_langchain_tools(client)) == 45
+        assert len(build_crewai_tools(client)) == 45
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -554,12 +690,14 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 39
-        assert len(registered_map) == 39
+        assert len(names) == 45
+        assert len(registered_map) == 45
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
         assert mcp_sec({"tickers": ["NVDA"]})[0]["transactionCode"] == "S"
+        _, mcp_xbrl = registered_map["fetch_sec_xbrl_facts"]
+        assert mcp_xbrl({"tickers": ["NVDA"]})[0]["concept"] == "Revenues"
 
 
 # ---------------------------------------------------------------------------
@@ -580,12 +718,14 @@ def test_cli_list_info_cost_and_export_csv(
     assert "devto-author-sponsor-leads" in out
     assert "sec-form4-insider-trading" in out
     assert "openfda-maude-device-events" in out
+    assert "clinicaltrials-gov-biotech" in out
+    assert "treasury-fiscal-debt" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 39
+    assert len(catalog_json) == 45
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -604,6 +744,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     hard_cost_json = json.loads(capsys.readouterr().out)
     assert hard_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "clinicaltrials-gov-biotech", "--items", "1000", "--json"])
+    assert rc == 0
+    ct_cost_json = json.loads(capsys.readouterr().out)
+    assert ct_cost_json["estimated_cost_usd"] == pytest.approx(4.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

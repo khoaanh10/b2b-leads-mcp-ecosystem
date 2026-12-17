@@ -1,4 +1,4 @@
-"""Catalog of all 39 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 45 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -1366,6 +1366,296 @@ ACTORS: tuple[ActorSpec, ...] = (
                 "openfdaApiKey": {
                     "type": "string",
                     "description": "Optional open.fda.gov API key for higher request rate limits.",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="clinicaltrials-gov-biotech",
+        method_name="scrape_clinicaltrials_biotech",
+        title="ClinicalTrials.gov Biotech Pipeline & Sites API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.004,
+        description="Live ClinicalTrials.gov v2 biotech trials, interventions, lead sponsors, enrollment counts, investigator contacts & site countries.",
+        default_input={
+            "searchTerm": "GLP-1",
+            "overallStatus": "RECRUITING",
+            "maxStudies": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchTerm": {
+                    "type": "string",
+                    "description": "Keyword, drug modality, target, or therapeutic mechanism matched across ClinicalTrials.gov study records (e.g. GLP-1, CRISPR, ADC, tirzepatide). Leave empty (\"\") to ignore.",
+                },
+                "condition": {
+                    "type": "string",
+                    "description": "Optional disease or indication filter (e.g. Obesity, Non-Small Cell Lung Cancer, Type 2 Diabetes, NASH).",
+                },
+                "sponsor": {
+                    "type": "string",
+                    "description": "Optional pharma, biotech, or academic sponsor filter (e.g. Eli Lilly, Novo Nordisk, Pfizer, Moderna).",
+                },
+                "overallStatus": {
+                    "type": "string",
+                    "description": "Comma-separated ClinicalTrials.gov recruitment statuses (e.g. RECRUITING, RECRUITING,ACTIVE_NOT_RECRUITING, NOT_YET_RECRUITING).",
+                },
+                "phases": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list of trial phases (e.g. PHASE2, PHASE3). Supported values: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA.",
+                },
+                "maxStudies": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of ClinicalTrials.gov study records to extract (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-xbrl-financial-facts",
+        method_name="fetch_sec_xbrl_facts",
+        title="SEC EDGAR XBRL Company Facts & Financials API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Normalized SEC EDGAR XBRL company financial facts (revenue, net income, operating income, EPS, assets, cash) from 10-K/10-Q filings.",
+        default_input={
+            "tickers": ["AAPL", "NVDA"],
+            "concepts": [
+                "Revenues",
+                "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "NetIncomeLoss",
+                "OperatingIncomeLoss",
+                "Assets",
+                "CashAndCashEquivalentsAtCarryingValue",
+                "EarningsPerShareDiluted",
+            ],
+            "forms": ["10-K", "10-Q"],
+            "minFiscalYear": 2024,
+            "maxFacts": 20,
+        },
+        input_schema=_schema(
+            {
+                "tickers": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of US stock ticker symbols (e.g. AAPL, NVDA, MSFT) or 10-digit SEC CIK strings (e.g. 0000320193).",
+                },
+                "concepts": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "US-GAAP, IFRS, or DEI XBRL concept names to extract (e.g. Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted). Pass [] for top core financial concepts.",
+                },
+                "forms": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "SEC filing form types to include (e.g. 10-K, 10-Q, 10-K/A, 20-F). Pass [] for all available forms.",
+                },
+                "minFiscalYear": {
+                    "type": "integer",
+                    "minimum": 2009,
+                    "maximum": 2030,
+                    "description": "Minimum fiscal year (fy) of XBRL financial facts to return (2009 to 2030).",
+                },
+                "maxFacts": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of normalized XBRL financial fact records to extract (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="usaspending-gov-contracts",
+        method_name="search_usaspending_contracts",
+        title="USAspending.gov Federal Contracts & Awards API",
+        category="Government & Research",
+        price_per_item_usd=0.003,
+        description="US federal government contracts, prime recipients, USD award amounts, NAICS codes, awarding agencies & performance locations.",
+        default_input={
+            "daysBack": 365,
+            "minAwardAmountUsd": 100000,
+            "awardTypeCodes": ["A", "B", "C", "D"],
+            "maxAwards": 20,
+        },
+        input_schema=_schema(
+            {
+                "daysBack": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Number of calendar days back from today (UTC) for the contract action time period filter (1 to 3,650 days).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword filter matched across contract descriptions and awards (e.g. cybersecurity, AI, aerospace).",
+                },
+                "minAwardAmountUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum total contract award amount in USD (e.g. 100000 for $100k+ federal awards; 0 for all amounts).",
+                },
+                "awardTypeCodes": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "USAspending award type codes (e.g. ['A', 'B', 'C', 'D'] for contracts, IDV_A..IDV_E, or 02..11).",
+                },
+                "naicsCodes": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional 2-to-6 digit NAICS industry classification codes (e.g. 541512, 336411, 541715).",
+                },
+                "maxAwards": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of USAspending.gov award records to extract (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="cms-open-payments-pharma",
+        method_name="scrape_cms_open_payments",
+        title="CMS Open Payments Pharma & MedTech Payments API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.003,
+        description="US CMS Open Payments (Sunshine Act) pharma & MedTech payments to physicians & hospitals with NPI, drug/device, NDC & USD amounts.",
+        default_input={
+            "programYear": 2025,
+            "payerName": "PFIZER",
+            "minAmountUsd": 100,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "programYear": {
+                    "type": "integer",
+                    "minimum": 2016,
+                    "maximum": 2030,
+                    "description": "CMS Open Payments program reporting year to query (2016 to 2030).",
+                },
+                "payerName": {
+                    "type": "string",
+                    "description": "Optional pharma manufacturer or MedTech GPO name substring (e.g. PFIZER, ELI LILLY, MEDTRONIC). Pass \"\" for all payers.",
+                },
+                "recipientState": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state code filter for the covered recipient (e.g. CA, NY, MA).",
+                },
+                "specialty": {
+                    "type": "string",
+                    "description": "Optional physician or practitioner taxonomy keyword matched against primary specialty (e.g. Oncology, Cardiology, Surgery).",
+                },
+                "drugOrDeviceName": {
+                    "type": "string",
+                    "description": "Optional drug, biological, medical device, or supply name substring (e.g. ELIQUIS, VYNDAMAX, MINIMED).",
+                },
+                "minAmountUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000,
+                    "description": "Minimum payment or transfer-of-value amount in USD (0 to 100,000,000).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of normalized CMS Open Payments records to extract (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="fdic-bank-financials",
+        method_name="fetch_fdic_bank_financials",
+        title="FDIC Bank Financials, Institutions & Failures API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="US FDIC BankFind Suite institutions, quarterly Call Report balance sheets, deposits, ROA/ROE & failed bank resolutions.",
+        default_input={
+            "dataset": "institutions",
+            "activeOnly": True,
+            "minAssetUsd": 1000000000,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dataset": {
+                    "type": "string",
+                    "enum": ["institutions", "financials", "failures"],
+                    "description": "FDIC BankFind Suite endpoint: institutions, financials (quarterly Call Reports), or failures.",
+                },
+                "stateCode": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or territory code (e.g. CA, NY, TX, OH).",
+                },
+                "certNumber": {
+                    "type": "string",
+                    "description": "Optional FDIC Certificate number to target a specific bank (e.g. 628 for JPMorgan Chase Bank, 24735 for Silicon Valley Bank).",
+                },
+                "bankName": {
+                    "type": "string",
+                    "description": "Optional institution name filter (e.g. JPMorgan Chase, Wells Fargo, Silicon Valley).",
+                },
+                "activeOnly": {
+                    "type": "boolean",
+                    "description": "When enabled on the institutions dataset, returns only currently active FDIC-insured institutions.",
+                },
+                "minAssetUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000000,
+                    "description": "Minimum total assets in USD (e.g. 1000000000 for $1B+ banks; 0 for all sizes).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of normalized FDIC records to extract (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-fiscal-debt",
+        method_name="fetch_treasury_fiscal_data",
+        title="U.S. Treasury Fiscal Data, Debt & Auctions API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover) & MTS receipts/outlays.",
+        default_input={
+            "dataset": "debt_to_penny",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dataset": {
+                    "type": "string",
+                    "enum": ["debt_to_penny", "avg_interest_rates", "auctions_query", "mts_table_1"],
+                    "description": "Official U.S. Treasury Fiscal Data dataset: debt_to_penny, avg_interest_rates, auctions_query, or mts_table_1.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g. 2026-01-01).",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g. 2026-12-31).",
+                },
+                "securityFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter across security type, description, and CUSIP (e.g. Treasury Bills, Note, Bond, TIPS).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of normalized Treasury fiscal records to extract (1 to 5,000).",
                 },
             }
         ),

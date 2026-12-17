@@ -1,0 +1,205 @@
+{
+  "name": "14 - FDIC Bank Financials & U.S. Treasury Macro Intel (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~fdic-bank-financials/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dataset\": \"institutions\", \"stateCode\": \"\", \"certNumber\": \"\", \"bankName\": \"\", \"activeOnly\": true, \"minAssetUsd\": 1000000000, \"maxRecords\": 20}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~fdic-bank-financials synchronously and returns bank balance sheets."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~treasury-fiscal-debt/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dataset\": \"avg_interest_rates\", \"startDate\": \"\", \"endDate\": \"\", \"securityFilter\": \"Treasury Bills\", \"maxRecords\": 5}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 260,
+          "y": 0
+        },
+        "notes": "Fetches U.S. Treasury average interest rate benchmark via murmuring_booth~treasury-fiscal-debt."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 520,
+          "y": 0
+        },
+        "notes": "Iterates over every FDIC bank record returned in module 1."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 780,
+          "y": 0
+        },
+        "notes": "Routes $1B+ asset banks to Google Sheets CRM and Slack risk alerts."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Assets >= $1B",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.assetUsd}}",
+                      "b": "1000000000",
+                      "o": "number:greaterequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "FDIC_Bank_Financials",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{3}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": -120
+                },
+                "notes": "Appends qualified bank balance sheet items into sheet 'FDIC_Bank_Financials'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Assets >= $1B",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.assetUsd}}",
+                      "b": "1000000000",
+                      "o": "number:greaterequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#bank-macro-intel",
+                "text": "FDIC Bank Intel: {{3.institutionName}} (CERT {{3.cert}}, {{3.state}}) | Assets: ${{3.assetUsd}} | Deposits: ${{3.depositUsd}} | ROA: {{3.roaPct}}% | Treasury Bills Benchmark Rate: {{2.data[1].avgInterestRatePct}}% | {{3.fdicProfileUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": 120
+                },
+                "notes": "Sends FDIC bank + Treasury benchmark alert to Slack channel #bank-macro-intel."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/fdic-bank-financials"
+  }
+}

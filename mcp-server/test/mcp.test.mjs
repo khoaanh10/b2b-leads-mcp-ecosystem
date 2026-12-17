@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_39_SLUGS = [
+const EXPECTED_45_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -61,9 +61,15 @@ const EXPECTED_39_SLUGS = [
   'federal-register-reg-intel',
   'epa-echo-compliance-intel',
   'openfda-maude-device-events',
+  'clinicaltrials-gov-biotech',
+  'sec-xbrl-financial-facts',
+  'usaspending-gov-contracts',
+  'cms-open-payments-pharma',
+  'fdic-bank-financials',
+  'treasury-fiscal-debt',
 ];
 
-const EXPECTED_14_HARD_PROTOCOL_TOOLS = [
+const EXPECTED_20_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
   { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
   { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
@@ -78,17 +84,23 @@ const EXPECTED_14_HARD_PROTOCOL_TOOLS = [
   { slug: 'federal-register-reg-intel', toolName: 'federal_register_reg_intel', pricePerItemUsd: 0.002 },
   { slug: 'epa-echo-compliance-intel', toolName: 'epa_echo_compliance_intel', pricePerItemUsd: 0.0025 },
   { slug: 'openfda-maude-device-events', toolName: 'openfda_maude_device_events', pricePerItemUsd: 0.0025 },
+  { slug: 'clinicaltrials-gov-biotech', toolName: 'clinicaltrials_gov_biotech', pricePerItemUsd: 0.004 },
+  { slug: 'sec-xbrl-financial-facts', toolName: 'sec_xbrl_financial_facts', pricePerItemUsd: 0.003 },
+  { slug: 'usaspending-gov-contracts', toolName: 'usaspending_gov_contracts', pricePerItemUsd: 0.003 },
+  { slug: 'cms-open-payments-pharma', toolName: 'cms_open_payments_pharma', pricePerItemUsd: 0.003 },
+  { slug: 'fdic-bank-financials', toolName: 'fdic_bank_financials', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-fiscal-debt', toolName: 'treasury_fiscal_debt', pricePerItemUsd: 0.002 },
 ];
 
 const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
 
-test('Catalog completeness: all 39 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 39, 'Expected exactly 39 Actors in catalog');
+test('Catalog completeness: all 45 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 45, 'Expected exactly 45 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 41, 'Expected 41 total MCP tools');
+  assert.equal(getAllMcpTools().length, 47, 'Expected 47 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_39_SLUGS, 'Catalog slugs must match all 39 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_45_SLUGS, 'Catalog slugs must match all 45 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -145,8 +157,8 @@ test('Catalog completeness: all 39 Actors present with unique tool names, valid 
     assert.equal(getActor(actor.actorId), actor);
   }
 
-  // Verify all 14 Hard-Protocol Actors specifically
-  for (const expected of EXPECTED_14_HARD_PROTOCOL_TOOLS) {
+  // Verify all 20 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_20_HARD_PROTOCOL_TOOLS) {
     const actor = getActor(expected.slug);
     assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
     assert.equal(actor.toolName, expected.toolName);
@@ -155,7 +167,7 @@ test('Catalog completeness: all 39 Actors present with unique tool names, valid 
   }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (41 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (47 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -195,13 +207,13 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 41);
+  assert.equal(listRes.result.tools.length, 47);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
-  for (const expected of EXPECTED_14_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_20_HARD_PROTOCOL_TOOLS) {
     assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
   }
 });
@@ -221,7 +233,7 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 39);
+  assert.equal(listData.totalAvailable, 45);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
@@ -259,6 +271,23 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   assert.equal(estHardData.pricePer1000Usd, 3.5);
   assert.equal(estHardData.estimatedUsd, 3.5);
   assert.equal(estHardData.formattedEstimate, '$3.5000');
+
+  const estBiotechCall = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 13,
+    method: 'tools/call',
+    params: {
+      name: 'estimate_b2b_lead_cost',
+      arguments: { toolName: 'clinicaltrials_gov_biotech', itemCount: 1000 },
+    },
+  });
+  assert.equal(estBiotechCall.result.isError, false);
+  const estBiotechData = JSON.parse(estBiotechCall.result.content[0].text);
+  assert.equal(estBiotechData.actorId, 'murmuring_booth/clinicaltrials-gov-biotech');
+  assert.equal(estBiotechData.pricePerItemUsd, 0.004);
+  assert.equal(estBiotechData.pricePer1000Usd, 4);
+  assert.equal(estBiotechData.estimatedUsd, 4);
+  assert.equal(estBiotechData.formattedEstimate, '$4.0000');
 
   // Direct helper check
   assert.equal(estimateCost('nonexistent_tool', 100), null);
@@ -320,7 +349,7 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.deepEqual(parsedOutput.items, mockItems);
 });
 
-test('MCP tools/call on all 14 new Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+test('MCP tools/call on all 20 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
   const samplePayloads = {
     sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
     sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
@@ -336,9 +365,15 @@ test('MCP tools/call on all 14 new Hard-Protocol Actors with mocked fetch verifi
     federal_register_reg_intel: { searchQuery: 'artificial intelligence', maxDocuments: 5 },
     epa_echo_compliance_intel: { states: ['CA'], onlyWithViolations: true, maxFacilities: 5 },
     openfda_maude_device_events: { searchQuery: 'insulin pump', maxEvents: 5 },
+    clinicaltrials_gov_biotech: { searchTerm: 'GLP-1', overallStatus: 'RECRUITING', maxStudies: 5 },
+    sec_xbrl_financial_facts: { tickers: ['AAPL', 'NVDA'], minFiscalYear: 2024, maxFacts: 5 },
+    usaspending_gov_contracts: { daysBack: 365, minAwardAmountUsd: 100000, maxAwards: 5 },
+    cms_open_payments_pharma: { programYear: 2025, payerName: 'PFIZER', maxRecords: 5 },
+    fdic_bank_financials: { dataset: 'institutions', activeOnly: true, maxRecords: 5 },
+    treasury_fiscal_debt: { dataset: 'debt_to_penny', maxRecords: 5 },
   };
 
-  for (const expected of EXPECTED_14_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_20_HARD_PROTOCOL_TOOLS) {
     const capturedCalls = [];
     const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
     const mockFetch = async (url, init) => {
@@ -457,8 +492,8 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 39);
-  assert.equal(listParsed.matched, 39);
+  assert.equal(listParsed.total, 45);
+  assert.equal(listParsed.matched, 45);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -477,4 +512,13 @@ test('CLI list and info commands execute cleanly', () => {
   assert.equal(hardInfoParsed.actorId, 'murmuring_booth/sec-form4-insider-trading');
   assert.equal(hardInfoParsed.pricePerItemUsd, 0.003);
   assert.deepEqual(hardInfoParsed.inputSchema.required, []);
+
+  const newHardInfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'clinicaltrials-gov-biotech', '--json'], {
+    encoding: 'utf8',
+  });
+  const newHardInfoParsed = JSON.parse(newHardInfoOut);
+  assert.equal(newHardInfoParsed.toolName, 'clinicaltrials_gov_biotech');
+  assert.equal(newHardInfoParsed.actorId, 'murmuring_booth/clinicaltrials-gov-biotech');
+  assert.equal(newHardInfoParsed.pricePerItemUsd, 0.004);
+  assert.deepEqual(newHardInfoParsed.inputSchema.required, []);
 });

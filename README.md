@@ -1,15 +1,15 @@
-# B2B Leads & Hard-Protocol Intelligence Ecosystem — 39 Pure-HTTP Apify Actors, MCP Server, Python SDK, n8n/Make/Clay & Google Sheets Add-on
+# B2B Leads & Hard-Protocol Intelligence Ecosystem — 45 Pure-HTTP Apify Actors, MCP Server, Python SDK, n8n/Make/Clay & Google Sheets Add-on
 
-[![Live Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-39_Tool_Docs_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
-[![Apify Store 39 Actors](https://img.shields.io/badge/Apify_Store-39_Pure--HTTP_%26_Hard--Protocol_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
-[![20 Free Live Sample Packs](https://img.shields.io/badge/Free_Sample_Packs-20_Live_CSV_%26_JSON_Datasets-a855f7?style=for-the-badge)](./free-sample-packs/)
+[![Live Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-45_Tool_Docs_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
+[![Apify Store 45 Actors](https://img.shields.io/badge/Apify_Store-45_Pure--HTTP_%26_Hard--Protocol_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
+[![26 Free Live Sample Packs](https://img.shields.io/badge/Free_Sample_Packs-26_Live_CSV_%26_JSON_Datasets-a855f7?style=for-the-badge)](./free-sample-packs/)
 
-Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI (`apify-b2b-leads`)**, **30 n8n & Make.com Workflows** (`18 n8n` + `12 Make`), **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **20 Free Live Sample Packs** powered by **39 fast, pure-HTTP & Hard-Protocol Apify Store Actors** (`25 B2B Lead Actors` + `14 Quantitative Financial, Tender, Compliance & Entity-Graph APIs`) starting at **`$1.00–$3.50` per 1,000 results** — replacing `$200–$2,000/mo` B2B & financial data subscriptions.
+Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI (`apify-b2b-leads`)**, **34 n8n & Make.com Workflows** (`20 n8n` + `14 Make`), **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **26 Free Live Sample Packs** powered by **45 fast, pure-HTTP & Hard-Protocol Apify Store Actors** (`25 B2B Lead Actors` + `20 Quantitative Financial, Tender, Compliance & Entity-Graph APIs`) starting at **`$1.00–$4.00` per 1,000 results** — replacing `$200–$2,000/mo` B2B & financial data subscriptions.
 
 - **Live Interactive Portal, Live Sample Explorer & 15 Deep B2B Playbooks:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/
 - **Interactive MCP Config Generator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/mcp-config-generator.html
 - **B2B Lead ROI & Margin Calculator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/roi-calculator.html
-- **Full 39-Actor Apify Store Catalog:** https://apify.com/murmuring_booth
+- **Full 45-Actor Apify Store Catalog:** https://apify.com/murmuring_booth
 
 ---
 
@@ -17,18 +17,18 @@ Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI 
 
 | Folder | Description | Best For |
 | :--- | :--- | :--- |
-| [`mcp-server/`](./mcp-server/) | Zero-dependency Node.js/ESM MCP Server (`@murmuring-booth/b2b-leads-mcp`) exposing all **39 Actors + 2 discovery/cost tools** (`41` MCP tools) + `smithery.yaml` & `glama.json` | Claude Desktop, Cursor, Windsurf, Antigravity, AI Agents |
-| [`python-sdk/`](./python-sdk/) | Installable Python Sync/Async SDK (`apify-b2b-leads`), CLI (`b2b-leads`), 39 typed methods, CSV/JSONL exporter & OpenAI/Anthropic/LangChain/CrewAI/FastMCP tool generators | Python engineers, quants & AI agent pipelines |
-| [`automation-blueprints/n8n/`](./automation-blueprints/n8n/) | **18 ready-to-import n8n workflow JSONs** for B2B outbound, SEC quant alerts, global tender radars, CISO KEV triage & biotech grants | n8n automation builders & RevOps |
-| [`automation-blueprints/make/`](./automation-blueprints/make/) | **12 ready-to-import Make.com blueprint JSONs** (`$1.00–$3.50/1k` Pay-Per-Event triggers) | Make.com agencies & ops teams |
+| [`mcp-server/`](./mcp-server/) | Zero-dependency Node.js/ESM MCP Server (`@murmuring-booth/b2b-leads-mcp`) exposing all **45 Actors + 2 discovery/cost tools** (`47` MCP tools) + `smithery.yaml` & `glama.json` | Claude Desktop, Cursor, Windsurf, Antigravity, AI Agents |
+| [`python-sdk/`](./python-sdk/) | Installable Python Sync/Async SDK (`apify-b2b-leads`), CLI (`b2b-leads`), 45 typed methods, CSV/JSONL exporter & OpenAI/Anthropic/LangChain/CrewAI/FastMCP tool generators | Python engineers, quants & AI agent pipelines |
+| [`automation-blueprints/n8n/`](./automation-blueprints/n8n/) | **20 ready-to-import n8n workflow JSONs** for B2B outbound, SEC quant alerts, global tender radars, CISO KEV triage & biotech grants | n8n automation builders & RevOps |
+| [`automation-blueprints/make/`](./automation-blueprints/make/) | **14 ready-to-import Make.com blueprint JSONs** (`$1.00–$4.00/1k` Pay-Per-Event triggers) | Make.com agencies & ops teams |
 | [`automation-blueprints/clay/`](./automation-blueprints/clay/) | **10 Clay.com HTTP API enrichment column configs** (`$1.50/1k` vs expensive Clay credits) | Clay outbound agencies |
 | [`automation-blueprints/google-sheets/`](./automation-blueprints/google-sheets/) | 1-paste `Code.gs` Apps Script adding a **B2B Lead Suite** 12-action menu directly inside Google Sheets | Non-coder marketers, recruiters & founders |
-| [`free-sample-packs/`](./free-sample-packs/) | **20 real, live-extracted CSV + JSON sample packs** (`462` verified records across B2B leads, SEC Form 4/13F/8-K, World Bank & EU TED tenders, NVD/CISA KEV, NIH grants, Wikidata entity graphs, podcast sponsors & cross-market extensions) | Immediate data inspection & testing |
-| [`docs/`](./docs/) | Static SEO Web Portal featuring **39 Actor documentation pages** (`docs/tools/`), **15 GTM playbooks**, live daily B2B signals feed, MCP Config Generator & ROI Calculator | Self-hostable docs & interactive exploration |
+| [`free-sample-packs/`](./free-sample-packs/) | **26 real, live-extracted CSV + JSON sample packs** (`582` verified records across B2B leads, SEC Form 4/13F/8-K/XBRL, ClinicalTrials.gov, USAspending, CMS Open Payments, FDIC banks, U.S. Treasury, World Bank & EU TED tenders, NVD/CISA KEV, NIH grants, Wikidata entity graphs, podcast sponsors & cross-market extensions) | Immediate data inspection & testing |
+| [`docs/`](./docs/) | Static SEO Web Portal featuring **45 Actor documentation pages** (`docs/tools/`), **15 GTM playbooks**, live daily B2B signals feed, MCP Config Generator & ROI Calculator | Self-hostable docs & interactive exploration |
 
 ---
 
-## 14 Quantitative Financial, Tender, Compliance & Entity-Graph APIs (Hard-Protocol Suite)
+## 20 Quantitative Financial, Tender, Compliance & Entity-Graph APIs (Hard-Protocol Suite)
 
 Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, quant research, GovTech bid intelligence, CISO/SOC triage, ESG/MedTech compliance, R&D grant sourcing, and corporate entity resolution. Every Actor runs synchronously at `https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items`.
 
@@ -48,6 +48,12 @@ Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, q
 | 37 | `federal-register-reg-intel` | Compliance & GovTech | `$2.00` | US Federal Register Final Rules, Proposed Rules, Executive Orders, CFR citations, dockets, RINs & public comment deadline countdowns | [Docs](./docs/tools/federal-register-reg-intel.html) · [Apify](https://apify.com/murmuring_booth/federal-register-reg-intel) |
 | 38 | `epa-echo-compliance-intel` | Compliance & GovTech | `$2.50` | US EPA ECHO Clean Water Act facility violations, significant noncompliance flags, enforcement actions, penalties & SIC/NAICS geolocation | [Docs](./docs/tools/epa-echo-compliance-intel.html) · [Apify](https://apify.com/murmuring_booth/epa-echo-compliance-intel) |
 | 39 | `openfda-maude-device-events` | Compliance & GovTech | `$2.50` | Official OpenFDA MAUDE medical device malfunctions, injuries & deaths with manufacturer resolution, product codes & clinical narratives | [Docs](./docs/tools/openfda-maude-device-events.html) · [Apify](https://apify.com/murmuring_booth/openfda-maude-device-events) |
+| 40 | `clinicaltrials-gov-biotech` | Compliance & GovTech | `$4.00` | Official ClinicalTrials.gov v2 biotech trials, drug interventions, lead sponsors, enrollment counts, phase filters, PI contacts & site countries | [Docs](./docs/tools/clinicaltrials-gov-biotech.html) · [Apify](https://apify.com/murmuring_booth/clinicaltrials-gov-biotech) |
+| 41 | `sec-xbrl-financial-facts` | Financial & SEC Filings | `$3.00` | Normalized SEC EDGAR XBRL `10-K`/`10-Q` financials (`us-gaap`/`ifrs-full`/`dei`): revenue, net income, EPS, assets, cash & restatement deduplication | [Docs](./docs/tools/sec-xbrl-financial-facts.html) · [Apify](https://apify.com/murmuring_booth/sec-xbrl-financial-facts) |
+| 42 | `usaspending-gov-contracts` | Compliance & GovTech | `$3.00` | USAspending.gov v2 federal contracts, prime recipients, exact obligation USD amounts, NAICS codes, awarding agencies & performance locations | [Docs](./docs/tools/usaspending-gov-contracts.html) · [Apify](https://apify.com/murmuring_booth/usaspending-gov-contracts) |
+| 43 | `cms-open-payments-pharma` | Compliance & GovTech | `$3.00` | Official CMS Sunshine Act DKAN payments to physicians & teaching hospitals: NPI, specialty, pharma/MedTech payer, drug/NDC & USD amounts | [Docs](./docs/tools/cms-open-payments-pharma.html) · [Apify](https://apify.com/murmuring_booth/cms-open-payments-pharma) |
+| 44 | `fdic-bank-financials` | Financial & SEC Filings | `$2.00` | Official FDIC BankFind Suite `institutions`, quarterly Call Report `financials` & `failures`: USD assets, deposits, equity, ROA/ROE & charters | [Docs](./docs/tools/fdic-bank-financials.html) · [Apify](https://apify.com/murmuring_booth/fdic-bank-financials) |
+| 45 | `treasury-fiscal-debt` | Financial & SEC Filings | `$2.00` | Official Treasury Fiscal Data `debt_to_penny`, `avg_interest_rates`, `auctions_query` (CUSIPs/yields/bid-to-cover) & `mts_table_1` cashflows | [Docs](./docs/tools/treasury-fiscal-debt.html) · [Apify](https://apify.com/murmuring_booth/treasury-fiscal-debt) |
 
 ---
 
@@ -83,9 +89,9 @@ Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, q
 
 ---
 
-## 20 Free Live Sample Packs (`./free-sample-packs/`)
+## 26 Free Live Sample Packs (`./free-sample-packs/`)
 
-Inspect **462 live-extracted, verified CSV + JSON records** right inside the repo before spending a single Apify credit:
+Inspect **582 live-extracted, verified CSV + JSON records** right inside the repo before spending a single Apify credit:
 
 | # | Sample Pack Folder | Rows | Source Actor | Formats |
 |---:|---|---:|---|---|
@@ -109,6 +115,12 @@ Inspect **462 live-extracted, verified CSV + JSON records** right inside the rep
 | 18 | [`18-wikidata-company-entity-graph`](./free-sample-packs/18-wikidata-company-entity-graph/) | 20 | `wikidata-company-entity-graph` | CSV + JSON |
 | 19 | [`19-apple-podcasts-episode-sponsors`](./free-sample-packs/19-apple-podcasts-episode-sponsors/) | 30 | `apple-podcasts-episode-sponsors` | CSV + JSON |
 | 20 | [`20-chrome-firefox-addon-cross-market`](./free-sample-packs/20-chrome-firefox-addon-cross-market/) | 30 | `chrome-firefox-addon-cross-market` | CSV + JSON |
+| 21 | [`21-clinicaltrials-gov-biotech`](./free-sample-packs/21-clinicaltrials-gov-biotech/) | 20 | `clinicaltrials-gov-biotech` | CSV + JSON |
+| 22 | [`22-sec-xbrl-financial-facts`](./free-sample-packs/22-sec-xbrl-financial-facts/) | 20 | `sec-xbrl-financial-facts` | CSV + JSON |
+| 23 | [`23-usaspending-gov-contracts`](./free-sample-packs/23-usaspending-gov-contracts/) | 20 | `usaspending-gov-contracts` | CSV + JSON |
+| 24 | [`24-cms-open-payments-pharma`](./free-sample-packs/24-cms-open-payments-pharma/) | 20 | `cms-open-payments-pharma` | CSV + JSON |
+| 25 | [`25-fdic-bank-financials`](./free-sample-packs/25-fdic-bank-financials/) | 20 | `fdic-bank-financials` | CSV + JSON |
+| 26 | [`26-treasury-fiscal-debt`](./free-sample-packs/26-treasury-fiscal-debt/) | 20 | `treasury-fiscal-debt` | CSV + JSON |
 
 ---
 
@@ -128,4 +140,4 @@ Inspect **462 live-extracted, verified CSV + JSON records** right inside the rep
 }
 ```
 
-Get your free Apify API token (includes `$5/mo` free usage to test all 39 Actors immediately) at [console.apify.com](https://console.apify.com) and explore the live catalog at [apify.com/murmuring_booth](https://apify.com/murmuring_booth).
+Get your free Apify API token (includes `$5/mo` free usage to test all 45 Actors immediately) at [console.apify.com](https://console.apify.com) and explore the live catalog at [apify.com/murmuring_booth](https://apify.com/murmuring_booth).

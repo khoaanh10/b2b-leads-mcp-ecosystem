@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 39 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 45 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -2018,6 +2018,337 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'clinicaltrials_gov_biotech',
+    slug: 'clinicaltrials-gov-biotech',
+    title: 'ClinicalTrials.gov Biotech Pipeline & Sites API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.004,
+    description:
+      'Extract live ClinicalTrials.gov v2 biotech pipeline trials, drug interventions, lead sponsors, collaborators, enrollment counts, phase filters, study URLs, investigator contacts, and trial site countries ($4.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchTerm: {
+          type: 'string',
+          description:
+            'Keyword, drug modality, target, or therapeutic mechanism matched across ClinicalTrials.gov study records (e.g., \'GLP-1\', \'CRISPR\', \'ADC\', \'tirzepatide\'). Leave empty ("") to ignore.',
+          default: 'GLP-1',
+        },
+        condition: {
+          type: 'string',
+          description:
+            'Optional disease or indication filter (e.g., \'Obesity\', \'Non-Small Cell Lung Cancer\', \'Type 2 Diabetes\', \'NASH\'). Leave empty ("") to search all conditions.',
+          default: '',
+        },
+        sponsor: {
+          type: 'string',
+          description:
+            'Optional pharma, biotech, or academic sponsor filter (e.g., \'Eli Lilly\', \'Novo Nordisk\', \'Pfizer\', \'Moderna\'). Leave empty ("") to include all sponsors.',
+          default: '',
+        },
+        overallStatus: {
+          type: 'string',
+          description:
+            'Comma-separated ClinicalTrials.gov recruitment statuses (e.g., \'RECRUITING\', \'RECRUITING,ACTIVE_NOT_RECRUITING\', \'NOT_YET_RECRUITING\'). Leave empty ("") to include all statuses.',
+          default: 'RECRUITING',
+        },
+        phases: {
+          type: 'array',
+          description:
+            "Optional list of trial phases to filter via ClinicalTrials.gov advanced query syntax (e.g., ['PHASE2', 'PHASE3']). Supported values: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA. Leave empty ([]) to include all phases.",
+          items: { type: 'string' },
+          default: [],
+        },
+        maxStudies: {
+          type: 'integer',
+          description: 'Maximum number of ClinicalTrials.gov study records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_xbrl_financial_facts',
+    slug: 'sec-xbrl-financial-facts',
+    title: 'SEC EDGAR XBRL Company Facts & Financials API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract normalized SEC EDGAR XBRL company financial facts (revenues, net income, operating income, EPS, assets, cash) from official 10-K and 10-Q filings via data.sec.gov by ticker/CIK, XBRL concept, and fiscal year ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tickers: {
+          type: 'array',
+          description: 'List of US stock ticker symbols (e.g., AAPL, NVDA, MSFT) or 10-digit SEC CIK strings (e.g., 0000320193).',
+          items: { type: 'string' },
+          default: ['AAPL', 'NVDA'],
+        },
+        concepts: {
+          type: 'array',
+          description:
+            'US-GAAP, IFRS, or DEI XBRL concept names to extract (e.g., Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted). Leave empty ([]) to extract top core financial concepts.',
+          items: { type: 'string' },
+          default: [
+            'Revenues',
+            'RevenueFromContractWithCustomerExcludingAssessedTax',
+            'NetIncomeLoss',
+            'OperatingIncomeLoss',
+            'Assets',
+            'CashAndCashEquivalentsAtCarryingValue',
+            'EarningsPerShareDiluted',
+          ],
+        },
+        forms: {
+          type: 'array',
+          description: 'SEC filing form types to include (e.g., 10-K, 10-Q, 10-K/A, 20-F). Leave empty ([]) to include all available forms.',
+          items: { type: 'string' },
+          default: ['10-K', '10-Q'],
+        },
+        minFiscalYear: {
+          type: 'integer',
+          description: 'Minimum fiscal year (fy) of XBRL financial facts to return (2009 to 2030).',
+          default: 2024,
+          minimum: 2009,
+          maximum: 2030,
+        },
+        maxFacts: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized XBRL financial fact records to extract and push to the dataset (1 to 5,000), distributed cleanly across requested tickers.',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'usaspending_gov_contracts',
+    slug: 'usaspending-gov-contracts',
+    title: 'USAspending.gov Federal Contracts & Awards API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        daysBack: {
+          type: 'integer',
+          description: 'Number of calendar days back from today (UTC) for the contract action time period filter (1 to 3,650 days).',
+          default: 365,
+          minimum: 1,
+          maximum: 3650,
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional keyword filter matched across contract descriptions and awards (e.g., 'cybersecurity', 'AI', 'aerospace'). Leave empty to extract top federal awards matching the remaining filters.",
+          default: '',
+        },
+        minAwardAmountUsd: {
+          type: 'number',
+          description:
+            'Minimum total contract award amount in USD (e.g., 100000 for $100k+ federal awards). Set to 0 to include all award amounts.',
+          default: 100000,
+          minimum: 0,
+          maximum: 100000000000,
+        },
+        awardTypeCodes: {
+          type: 'array',
+          description:
+            "USAspending award type codes to query. Default ['A', 'B', 'C', 'D'] covers federal procurement contracts (BPA Calls, Purchase Orders, Delivery Orders, Definitive Contracts). Also supports IDV codes (IDV_A..IDV_E) or assistance codes (02..11).",
+          items: { type: 'string' },
+          default: ['A', 'B', 'C', 'D'],
+        },
+        naicsCodes: {
+          type: 'array',
+          description:
+            "Optional 2-to-6 digit NAICS industry classification codes to filter awards (e.g., '541512' for Computer Systems Design, '336411' for Aircraft Manufacturing, '541715' for R&D). Leave empty ([]) to include all industries.",
+          items: { type: 'string' },
+          default: [],
+        },
+        maxAwards: {
+          type: 'integer',
+          description: 'Maximum number of USAspending.gov award records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'cms_open_payments_pharma',
+    slug: 'cms-open-payments-pharma',
+    title: 'CMS Open Payments Pharma & MedTech Payments API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract US CMS Open Payments (Sunshine Act) pharma and MedTech payments to physicians, non-physician practitioners, and teaching hospitals including NPI, specialty, payer, drug/device name, NDC/PDI, nature of payment, and exact USD amounts ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        programYear: {
+          type: 'integer',
+          description:
+            'CMS Open Payments program reporting year to query (2016 to 2030). Automatically discovers the corresponding DKAN dataset ID via the CMS metastore.',
+          default: 2025,
+          minimum: 2016,
+          maximum: 2030,
+        },
+        payerName: {
+          type: 'string',
+          description:
+            "Optional pharma manufacturer or MedTech GPO name substring (e.g., 'PFIZER', 'ELI LILLY', 'MEDTRONIC'). Leave empty to query across all reporting payers.",
+          default: 'PFIZER',
+        },
+        recipientState: {
+          type: 'string',
+          description: "Optional 2-letter US state code filter for the covered recipient (e.g., 'CA', 'NY', 'MA'). Leave empty for all states.",
+          default: '',
+        },
+        specialty: {
+          type: 'string',
+          description:
+            "Optional physician or practitioner taxonomy keyword matched against primary specialty (e.g., 'Oncology', 'Cardiology', 'Surgery'). Leave empty for all specialties.",
+          default: '',
+        },
+        drugOrDeviceName: {
+          type: 'string',
+          description:
+            "Optional drug, biological, medical device, or supply name substring (e.g., 'ELIQUIS', 'VYNDAMAX', 'MINIMED'). Leave empty for all products.",
+          default: '',
+        },
+        minAmountUsd: {
+          type: 'number',
+          description: 'Minimum payment or transfer-of-value amount in USD (0 to 100,000,000). Set to 0 to include all payment amounts.',
+          default: 100,
+          minimum: 0,
+          maximum: 100000000,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized CMS Open Payments records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'fdic_bank_financials',
+    slug: 'fdic-bank-financials',
+    title: 'FDIC Bank Financials, Institutions & Failures API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dataset: {
+          type: 'string',
+          description:
+            "FDIC BankFind Suite endpoint to query: 'institutions' (bank directory & latest financials), 'financials' (quarterly Call Report history), or 'failures' (failed banks & FDIC resolutions).",
+          enum: ['institutions', 'financials', 'failures'],
+          default: 'institutions',
+        },
+        stateCode: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state or territory code (e.g., 'CA', 'NY', 'TX', 'OH'). Filters STALP on institutions/financials and PSTALP on failures.",
+          default: '',
+        },
+        certNumber: {
+          type: 'string',
+          description:
+            "Optional FDIC Certificate number to target a specific bank across institutions, quarterly financials, or failures (e.g., '628' for JPMorgan Chase Bank, '24735' for Silicon Valley Bank).",
+          default: '',
+        },
+        bankName: {
+          type: 'string',
+          description: "Optional institution name filter (e.g., 'JPMorgan Chase', 'Wells Fargo', 'Silicon Valley').",
+          default: '',
+        },
+        activeOnly: {
+          type: 'boolean',
+          description:
+            "When enabled on the 'institutions' dataset, returns only currently active FDIC-insured institutions (ACTIVE:1). Disable to include closed/inactive banks.",
+          default: true,
+        },
+        minAssetUsd: {
+          type: 'number',
+          description:
+            'Minimum total assets in USD (converted to thousands for FDIC ASSET / QBFASSET filters; e.g., 1000000000 for $1B+ banks). Set to 0 to include institutions of all asset sizes.',
+          default: 1000000000,
+          minimum: 0,
+          maximum: 10000000000000,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized FDIC records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_fiscal_debt',
+    slug: 'treasury-fiscal-debt',
+    title: 'U.S. Treasury Fiscal Data, Debt & Auctions API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover), and Monthly Treasury Statement receipts & outlays via the official Treasury Fiscal Data API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dataset: {
+          type: 'string',
+          description: 'Official U.S. Treasury Fiscal Data dataset to extract.',
+          enum: ['debt_to_penny', 'avg_interest_rates', 'auctions_query', 'mts_table_1'],
+          default: 'debt_to_penny',
+        },
+        startDate: {
+          type: 'string',
+          description: "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2026-01-01'). Leave empty for latest records.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description: "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., '2026-12-31'). Leave empty for no upper bound.",
+          default: '',
+        },
+        securityFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched across security type, security/classification description, and CUSIP (e.g., 'Treasury Bills', 'Note', 'Bond', 'TIPS'). Leave empty to include all records.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized Treasury fiscal records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -2062,7 +2393,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 39 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 45 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2141,7 +2472,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 41 MCP tool definitions (2 helper meta-tools + 39 Apify Actor tools).
+ * Returns all 47 MCP tool definitions (2 helper meta-tools + 45 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

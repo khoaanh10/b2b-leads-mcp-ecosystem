@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **39 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **45 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **39 typed convenience methods:** Full autocomplete for every Actor.
+- **45 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 39 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 45 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 39 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 45 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 39 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 45 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 39 Actors in One Line)
+#### FastMCP Server (All 45 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 39 Actors with Pay-Per-Event pricing
+# List all 45 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 39 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 45 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -188,6 +188,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 37 | [`federal-register-reg-intel`](https://apify.com/murmuring_booth/federal-register-reg-intel) | `$0.0020` | `monitor_federal_register` | US Federal Register Rules, Proposed Rules, Executive Orders, CFR citations, RINs & comment deadlines |
 | 38 | [`epa-echo-compliance-intel`](https://apify.com/murmuring_booth/epa-echo-compliance-intel) | `$0.0025` | `fetch_epa_echo_compliance` | US EPA ECHO Clean Water Act facility violations, enforcement actions, penalties & SIC/NAICS geolocation |
 | 39 | [`openfda-maude-device-events`](https://apify.com/murmuring_booth/openfda-maude-device-events) | `$0.0025` | `monitor_openfda_maude_events` | Official FDA MAUDE medical device malfunction, injury & death reports with manufacturers & clinical narratives |
+| 40 | [`clinicaltrials-gov-biotech`](https://apify.com/murmuring_booth/clinicaltrials-gov-biotech) | `$0.0040` | `scrape_clinicaltrials_biotech` | Live ClinicalTrials.gov v2 biotech trials, interventions, lead sponsors, enrollment counts, investigator contacts & site countries |
+| 41 | [`sec-xbrl-financial-facts`](https://apify.com/murmuring_booth/sec-xbrl-financial-facts) | `$0.0030` | `fetch_sec_xbrl_facts` | Normalized SEC EDGAR XBRL company financial facts (revenue, net income, operating income, EPS, assets, cash) from 10-K/10-Q filings |
+| 42 | [`usaspending-gov-contracts`](https://apify.com/murmuring_booth/usaspending-gov-contracts) | `$0.0030` | `search_usaspending_contracts` | US federal government contracts, prime recipients, USD award amounts, NAICS codes, awarding agencies & performance locations |
+| 43 | [`cms-open-payments-pharma`](https://apify.com/murmuring_booth/cms-open-payments-pharma) | `$0.0030` | `scrape_cms_open_payments` | US CMS Open Payments (Sunshine Act) pharma & MedTech payments to physicians & hospitals with NPI, drug/device, NDC & USD amounts |
+| 44 | [`fdic-bank-financials`](https://apify.com/murmuring_booth/fdic-bank-financials) | `$0.0020` | `fetch_fdic_bank_financials` | US FDIC BankFind Suite institutions, quarterly Call Report balance sheets, deposits, ROA/ROE & failed bank resolutions |
+| 45 | [`treasury-fiscal-debt`](https://apify.com/murmuring_booth/treasury-fiscal-debt) | `$0.0020` | `fetch_treasury_fiscal_data` | U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover) & MTS receipts/outlays |
 
 ---
 
