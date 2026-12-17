@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 45 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 55 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 20 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 14 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 23 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 16 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (20 Ready-to-Import Blueprints)
+## 1. n8n Workflows (23 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -43,10 +43,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 18 | [`18-cross-market-extension-micro-pe-sourcer.json`](./n8n/18-cross-market-extension-micro-pe-sourcer.json) | `chrome-firefox-addon-cross-market` | Stale high-traffic Firefox + Chrome cross-market browser extensions for Micro-PE deal sourcing |
 | 19 | [`19-clinicaltrials-openpayments-biotech-kol.json`](./n8n/19-clinicaltrials-openpayments-biotech-kol.json) | `clinicaltrials-gov-biotech`, `cms-open-payments-pharma` | Recruiting Phase 2/3 ClinicalTrials.gov biotech trials fused with CMS Open Payments Sunshine Act KOL spend |
 | 20 | [`20-usaspending-fdic-treasury-macro-radar.json`](./n8n/20-usaspending-fdic-treasury-macro-radar.json) | `usaspending-gov-contracts`, `fdic-bank-financials`, `treasury-fiscal-debt` | 3-feed federal & macro radar combining USAspending contracts, FDIC bank balance sheets & Treasury debt |
+| 21 | [`21-sec-form-d-gleif-investor-radar.json`](./n8n/21-sec-form-d-gleif-investor-radar.json) | `sec-form-d-reg-d-offerings`, `gleif-corporate-lei-graph` | Combines SEC EDGAR Form D/A Reg D private placement offerings (\$1M+) with GLEIF corporate LEI & parent ownership graph |
+| 22 | [`22-openfda-cpsc-recall-compliance-alert.json`](./n8n/22-openfda-cpsc-recall-compliance-alert.json) | `openfda-fda-recalls-events`, `cpsc-product-recalls` | Dual-agency product safety compliance feed merging OpenFDA Class I drug/device/food recalls & US CPSC SaferProducts recalls |
+| 23 | [`23-defillama-yields-arxiv-quant-feed.json`](./n8n/23-defillama-yields-arxiv-quant-feed.json) | `defillama-yields-tvl-intel`, `arxiv-ai-research-preprints` | Quant & crypto research feed uniting DefiLlama \$1M+ TVL yield pools (>=5% APY) with fresh arXiv AI & quant preprints |
 
 ---
 
-## 2. Make.com Blueprints (14 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (16 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -64,6 +67,8 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 12 | [`12-wikidata-company-entity-enricher.json`](./make/12-wikidata-company-entity-enricher.json) | `wikidata-company-entity-graph` | HTTP -> Iterator -> Router (Has LEI) -> Google Sheets + Slack |
 | 13 | [`13-usaspending-govcon-radar.json`](./make/13-usaspending-govcon-radar.json) | `usaspending-gov-contracts` | HTTP -> Iterator -> Router (>= \$100K Award) -> Google Sheets + Slack |
 | 14 | [`14-fdic-treasury-bank-intel.json`](./make/14-fdic-treasury-bank-intel.json) | `fdic-bank-financials`, `treasury-fiscal-debt` | FDIC HTTP -> Treasury Rate HTTP -> Iterator -> Router (>= \$1B Assets) -> Sheets + Slack |
+| 15 | [`15-gleif-lei-kyc-enrichment.json`](./make/15-gleif-lei-kyc-enrichment.json) | `gleif-corporate-lei-graph` | HTTP -> Iterator -> Router (Valid LEI) -> Google Sheets KYB + Slack |
+| 16 | [`16-sec-form-d-vc-deal-radar.json`](./make/16-sec-form-d-vc-deal-radar.json) | `sec-form-d-reg-d-offerings` | HTTP -> Iterator -> Router (>= \$1M Reg D Offering) -> Google Sheets + Slack |
 
 ---
 
@@ -85,9 +90,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (20 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (30 APIs)
 
-All 20 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 30 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -113,8 +118,18 @@ All 20 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 18 | `cms-open-payments-pharma` | `$3.00` | `{"programYear": 2025, "payerName": "PFIZER", "minAmountUsd": 100, "maxRecords": 20}` | [Docs](../docs/tools/cms-open-payments-pharma.html) · [Store](https://apify.com/murmuring_booth/cms-open-payments-pharma) |
 | 19 | `fdic-bank-financials` | `$2.00` | `{"dataset": "institutions", "activeOnly": true, "minAssetUsd": 1000000000, "maxRecords": 20}` | [Docs](../docs/tools/fdic-bank-financials.html) · [Store](https://apify.com/murmuring_booth/fdic-bank-financials) |
 | 20 | `treasury-fiscal-debt` | `$2.00` | `{"dataset": "debt_to_penny", "maxRecords": 20}` | [Docs](../docs/tools/treasury-fiscal-debt.html) · [Store](https://apify.com/murmuring_booth/treasury-fiscal-debt) |
+| 21 | `openfda-fda-recalls-events` | `$2.00` | `{"dataset": "drug_enforcement", "classification": "Class I", "maxRecords": 20}` | [Docs](../docs/tools/openfda-fda-recalls-events.html) · [Store](https://apify.com/murmuring_booth/openfda-fda-recalls-events) |
+| 22 | `nih-reporter-biomed-grants` | `$2.50` | `{"searchText": "CRISPR", "minAwardAmount": 100000, "activeOnly": true, "maxRecords": 20}` | [Docs](../docs/tools/nih-reporter-biomed-grants.html) · [Store](https://apify.com/murmuring_booth/nih-reporter-biomed-grants) |
+| 23 | `federal-register-regulations` | `$2.00` | `{"documentType": "RULE", "sortOrder": "newest", "maxRecords": 20}` | [Docs](../docs/tools/federal-register-regulations.html) · [Store](https://apify.com/murmuring_booth/federal-register-regulations) |
+| 24 | `gleif-corporate-lei-graph` | `$2.00` | `{"entityName": "Stripe", "entityStatus": "ACTIVE", "resolveParents": true, "maxRecords": 20}` | [Docs](../docs/tools/gleif-corporate-lei-graph.html) · [Store](https://apify.com/murmuring_booth/gleif-corporate-lei-graph) |
+| 25 | `propublica-nonprofit-990` | `$2.00` | `{"query": "research foundation", "fetchLatestFiling": true, "maxRecords": 20}` | [Docs](../docs/tools/propublica-nonprofit-990.html) · [Store](https://apify.com/murmuring_booth/propublica-nonprofit-990) |
+| 26 | `europepmc-biomed-publications` | `$2.00` | `{"searchQuery": "CRISPR", "pubYear": 2025, "maxRecords": 20}` | [Docs](../docs/tools/europepmc-biomed-publications.html) · [Store](https://apify.com/murmuring_booth/europepmc-biomed-publications) |
+| 27 | `sec-form-d-reg-d-offerings` | `$2.00` | `{"dateRange": "30d", "includeAmendments": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-form-d-reg-d-offerings.html) · [Store](https://apify.com/murmuring_booth/sec-form-d-reg-d-offerings) |
+| 28 | `defillama-yields-tvl-intel` | `$2.00` | `{"dataset": "protocols", "minTvlUsd": 1000000, "sortBy": "tvl", "maxRecords": 20}` | [Docs](../docs/tools/defillama-yields-tvl-intel.html) · [Store](https://apify.com/murmuring_booth/defillama-yields-tvl-intel) |
+| 29 | `cpsc-product-recalls` | `$2.00` | `{"recallDateStart": "2025-01-01", "maxRecords": 20}` | [Docs](../docs/tools/cpsc-product-recalls.html) · [Store](https://apify.com/murmuring_booth/cpsc-product-recalls) |
+| 30 | `arxiv-ai-research-preprints` | `$2.00` | `{"category": "cs.AI", "sortBy": "submittedDate", "sortOrder": "descending", "maxRecords": 20}` | [Docs](../docs/tools/arxiv-ai-research-preprints.html) · [Store](https://apify.com/murmuring_booth/arxiv-ai-research-preprints) |
 
 ---
 
-## Explore All 45 Commercial Actors
+## Explore All 55 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

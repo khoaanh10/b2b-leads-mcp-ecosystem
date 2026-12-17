@@ -1,4 +1,4 @@
-"""Catalog of all 45 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 55 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -1656,6 +1656,483 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 5000,
                     "description": "Maximum number of normalized Treasury fiscal records to extract (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-fda-recalls-events",
+        method_name="scrape_openfda_recalls_events",
+        title="OpenFDA Pharma & Device Recalls + MAUDE API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official OpenFDA drug, medical device & food enforcement recalls plus MAUDE device adverse event reports with ISO dates.",
+        default_input={
+            "dataset": "drug_enforcement",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dataset": {
+                    "type": "string",
+                    "enum": ["drug_enforcement", "device_enforcement", "food_enforcement", "device_events"],
+                    "description": "Official OpenFDA endpoint to query: drug/device/food enforcement recall reports or MAUDE medical device adverse events.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional raw OpenFDA Lucene search clause (e.g., recalling_firm:\"Pfizer\", reason_for_recall:\"contamination\", or device.manufacturer_d_name:\"Medtronic\"). Combined with AND alongside other active filters.",
+                },
+                "classification": {
+                    "type": "string",
+                    "enum": ["", "Class I", "Class II", "Class III"],
+                    "description": "Optional FDA recall hazard classification filter for enforcement datasets (drug_enforcement, device_enforcement, food_enforcement). Ignored for device_events.",
+                },
+                "status": {
+                    "type": "string",
+                    "enum": ["", "Ongoing", "Terminated", "Completed", "Pending"],
+                    "description": "Optional FDA enforcement action status filter for enforcement datasets. Ignored for device_events.",
+                },
+                "stateCode": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state postal code filter (e.g., 'CA', 'NY', 'TX', 'NJ') applied to enforcement datasets. Ignored for device_events.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized OpenFDA records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nih-reporter-biomed-grants",
+        method_name="search_nih_biomed_grants",
+        title="NIH RePORTER Biotech R&D Grants & PI Leads API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.0025,
+        description="NIH RePORTER v2 funded biomedical research grants, direct/indirect budgets, Principal Investigators, org UEIs & abstracts.",
+        default_input={
+            "fiscalYear": 0,
+            "minAwardAmount": 0,
+            "activeOnly": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchText": {
+                    "type": "string",
+                    "description": "Optional biomedical keyword, modality, target, or disease matched across project titles, abstracts, and scientific terms (e.g., 'CRISPR', 'mRNA', 'Alzheimer'). Leave empty to retrieve top grants matching the remaining filters.",
+                },
+                "fiscalYear": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2030,
+                    "description": "Federal fiscal year to query (e.g., 2025 or 2026). Set to 0 to query recent fiscal years [2025, 2026].",
+                },
+                "orgState": {
+                    "type": "string",
+                    "description": "Optional 2-letter uppercase US state or territory code for the recipient organization (e.g., 'CA', 'MA', 'NY', 'TX').",
+                },
+                "minAwardAmount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "Minimum total grant award amount in USD (0 to include awards of all sizes).",
+                },
+                "activeOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only currently active NIH projects (isActive=true). Disable to include inactive/completed projects.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized NIH RePORTER grant records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="federal-register-regulations",
+        method_name="fetch_federal_register_rules",
+        title="US Federal Register Rules & Compliance API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US Federal Register v1 final rules, proposed rules, notices & presidential documents with CFR citations, dockets & comment deadlines.",
+        default_input={
+            "documentType": "RULE",
+            "significantOnly": False,
+            "sortOrder": "newest",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "documentType": {
+                    "type": "string",
+                    "enum": ["", "RULE", "PRORULE", "NOTICE", "PRESDOCU"],
+                    "description": "Federal Register document type code to filter by: 'RULE' (Final Rules), 'PRORULE' (Proposed Rules), 'NOTICE' (Notices), 'PRESDOCU' (Presidential Documents), or '' for all document types.",
+                },
+                "searchTerm": {
+                    "type": "string",
+                    "description": "Optional full-text keyword or phrase query across Federal Register documents (e.g., 'artificial intelligence', 'cybersecurity', 'PFAS', 'capital requirements').",
+                },
+                "agencySlug": {
+                    "type": "string",
+                    "description": "Optional official Federal Register agency slug filter (e.g., 'securities-and-exchange-commission', 'food-and-drug-administration', 'environmental-protection-agency').",
+                },
+                "publishedSince": {
+                    "type": "string",
+                    "description": "Optional earliest publication date inclusive filter in YYYY-MM-DD format (e.g., '2026-01-01'). Leave empty for no start date bound.",
+                },
+                "significantOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, restricts results to regulatory actions flagged as significant under Executive Order 12866 (conditions[significant]=1).",
+                },
+                "sortOrder": {
+                    "type": "string",
+                    "enum": ["newest", "relevance", "oldest"],
+                    "description": "Result ordering returned by the Federal Register API: 'newest', 'relevance', or 'oldest'.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized Federal Register records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="gleif-corporate-lei-graph",
+        method_name="fetch_gleif_lei_records",
+        title="GLEIF Legal Entity Identifier (LEI) & Parent Graph",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official GLEIF JSON:API Legal Entity Identifier (LEI) records, addresses, BIC/MIC codes & direct/ultimate parent ownership hierarchies.",
+        default_input={
+            "entityStatus": "ACTIVE",
+            "resolveParents": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "entityName": {
+                    "type": "string",
+                    "description": "Optional legal name filter (filter[entity.legalName], e.g., 'Stripe', 'Alphabet', 'JPMorgan').",
+                },
+                "fulltextQuery": {
+                    "type": "string",
+                    "description": "Optional fulltext search across LEI entity fields (filter[fulltext]). Leave empty when filtering strictly by legal name.",
+                },
+                "country": {
+                    "type": "string",
+                    "description": "Optional 2-letter ISO country code for the entity's legal address (e.g., 'US', 'GB', 'DE', 'IE').",
+                },
+                "registrationStatus": {
+                    "type": "string",
+                    "enum": ["", "ISSUED", "LAPSED", "RETIRED"],
+                    "description": "Optional LEI registration status filter (filter[registration.status]).",
+                },
+                "entityStatus": {
+                    "type": "string",
+                    "enum": ["", "ACTIVE", "INACTIVE"],
+                    "description": "Optional legal entity operating status filter (filter[entity.status]).",
+                },
+                "resolveParents": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches linked direct-parent and ultimate-parent LEI records concurrently to populate directParentLei, directParentName, ultimateParentLei, and ultimateParentName.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized LEI records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="propublica-nonprofit-990",
+        method_name="search_propublica_990_orgs",
+        title="IRS 990 Nonprofit Financials & Foundations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="ProPublica Nonprofit Explorer v2 IRS Form 990/990-EZ/990-PF revenues, expenses, assets, liabilities, officer pay ratios & PDF links.",
+        default_input={
+            "nteeGroup": 0,
+            "subsectionCode": 0,
+            "fetchLatestFiling": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "query": {
+                    "type": "string",
+                    "description": "Keyword or organization name query to search ProPublica Nonprofit Explorer (e.g., 'research foundation', 'climate', 'hospital'). Leave empty to browse by state, NTEE group, or subsection filter.",
+                },
+                "stateCode": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or territory postal code filter (e.g., 'NY', 'CA', 'TX', 'DC'). Leave empty for all states.",
+                },
+                "nteeGroup": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10,
+                    "description": "Optional NTEE major category group (1=Arts & Culture, 2=Education, 3=Environment & Animals, 4=Health, 5=Human Services, 6=International, 7=Public & Societal Benefit, 8=Religion, 9=Mutual & Membership, 10=Unknown). Set 0 for all categories.",
+                },
+                "subsectionCode": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 92,
+                    "description": "Optional IRS tax-exempt subsection code (e.g., 3 for 501(c)(3) charities/foundations, 4 for 501(c)(4) social welfare, 6 for 501(c)(6) trade associations). Set 0 for all subsections.",
+                },
+                "fetchLatestFiling": {
+                    "type": "boolean",
+                    "description": "When enabled, enriches each organization via /organizations/{ein}.json to extract latest Form 990/990-EZ/990-PF revenue, expenses, assets, liabilities, officer compensation ratio, tax year, and PDF link.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized nonprofit records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="europepmc-biomed-publications",
+        method_name="search_europepmc_publications",
+        title="Europe PMC Biomedical Research & Grants API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="EMBL-EBI Europe PMC peer-reviewed biomedical publications, preprints, abstracts, author affiliations, grants & citation counts.",
+        default_input={
+            "searchQuery": "CRISPR",
+            "pubYear": 0,
+            "openAccessOnly": False,
+            "hasGrantOnly": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Europe PMC search query (e.g., 'CRISPR', 'mRNA vaccine', 'TITLE:\"base editing\"', or 'CRISPR OR Cas9'). Supports Europe PMC Lucene query syntax.",
+                },
+                "pubYear": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2030,
+                    "description": "Optional 4-digit publication year filter (e.g., 2025). Set to 0 to include publications from all years.",
+                },
+                "openAccessOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, restricts results to Europe PMC Open Access publications (OPEN_ACCESS:y).",
+                },
+                "hasGrantOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, restricts results to publications linked to funding agencies or grant IDs ((GRANT_ID:* OR GRANT_AGENCY:*)).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized Europe PMC publication records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-form-d-reg-d-offerings",
+        method_name="fetch_sec_form_d_offerings",
+        title="SEC Form D Private Placements & VC Fundraising",
+        category="Startups & VC",
+        price_per_item_usd=0.002,
+        description="Live SEC EDGAR Form D & D/A Reg D private placement XML filings: offering sizes, amounts sold, investors, exemptions & execs.",
+        default_input={
+            "dateRange": "30d",
+            "includeAmendments": True,
+            "minOfferingUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["1d", "7d", "30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) for SEC EDGAR Form D filing dates.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., company name, fund family, 'artificial intelligence', 'biotech', or 'venture'). Leave blank to stream all recent filings.",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional 2-character SEC issuer state or country code (e.g., 'CA', 'NY', 'TX', 'DE', 'IL').",
+                },
+                "includeAmendments": {
+                    "type": "boolean",
+                    "description": "Include Form D/A amendments alongside initial Form D filings. Disable to return only initial Form D offerings.",
+                },
+                "minOfferingUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum total offering amount in USD (e.g., 1000000 for $1M+ rounds). When > 0, Indefinite offerings are excluded. Set to 0 to include all offerings.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form D offering records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-yields-tvl-intel",
+        method_name="fetch_defillama_tvl_yields",
+        title="DefiLlama DeFi Protocols TVL & Yield Pools API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="DefiLlama public JSON APIs for DeFi protocol TVL, 1d/7d flows, audits & cross-chain yield pool APY, base/reward yields & IL risk.",
+        default_input={
+            "dataset": "protocols",
+            "stablecoinOnly": False,
+            "minTvlUsd": 1000000,
+            "minApyPct": 0,
+            "sortBy": "tvl",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dataset": {
+                    "type": "string",
+                    "enum": ["protocols", "yield_pools"],
+                    "description": "DefiLlama endpoint to query: 'protocols' (protocol TVL, chains, categories, audits) or 'yield_pools' (cross-chain DeFi yield pool APYs, base/reward breakdown, IL risk).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword search across protocol name/symbol/description (protocols mode) or pool project/symbol/meta (yield_pools mode).",
+                },
+                "chainFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive blockchain name filter (e.g., 'Ethereum', 'Arbitrum', 'Solana', 'Base', 'BSC').",
+                },
+                "categoryOrProject": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter: matches protocol category in 'protocols' mode (e.g., 'Dexs', 'Lending', 'Liquid Staking') or project slug in 'yield_pools' mode (e.g., 'aave-v3', 'lido').",
+                },
+                "stablecoinOnly": {
+                    "type": "boolean",
+                    "description": "When enabled in 'yield_pools' mode, returns only stablecoin yield pools (stablecoin == true). Ignored in 'protocols' mode.",
+                },
+                "minTvlUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum Total Value Locked (TVL) in USD (default: 1000000 for $1M+ protocols/pools). Set to 0 to include all TVL sizes.",
+                },
+                "minApyPct": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "description": "Minimum total APY percentage in 'yield_pools' mode (e.g., 5 for >= 5% APY). Ignored in 'protocols' mode.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["tvl", "apy", "change7d"],
+                    "description": "Sort direction descending by TVL (USD), total APY (%) in yield_pools mode, or 7-day percentage change.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of normalized DefiLlama records to extract and push to the dataset (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="cpsc-product-recalls",
+        method_name="search_cpsc_recalls",
+        title="US CPSC Consumer Product Safety Recalls API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US CPSC SaferProducts.gov consumer product recalls, hazards, injuries, units affected, manufacturers, importers & retailers.",
+        default_input={
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "recallDateStart": {
+                    "type": "string",
+                    "description": "Optional inclusive start date filter (YYYY-MM-DD) for CPSC RecallDate (e.g., '2025-01-01'). Leave empty to query all historical recalls.",
+                },
+                "recallDateEnd": {
+                    "type": "string",
+                    "description": "Optional inclusive end date filter (YYYY-MM-DD) for CPSC RecallDate (e.g., '2026-12-31').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive search terms matched across recall number, title, description, products, hazards, injuries, manufacturers, importers, and retailers (e.g., 'lithium-ion', 'Amazon', 'drowning').",
+                },
+                "productName": {
+                    "type": "string",
+                    "description": "Optional CPSC ProductName substring filter (e.g., 'battery', 'stroller', 'power bank').",
+                },
+                "manufacturer": {
+                    "type": "string",
+                    "description": "Optional CPSC Manufacturer substring filter (e.g., 'Bestway', 'Samsung', 'LG').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized CPSC recall records sorted newest-first to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="arxiv-ai-research-preprints",
+        method_name="search_arxiv_preprints",
+        title="arXiv AI, Quant & Scientific Preprints XML API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official arXiv Atom API AI, ML, NLP, CV & quant preprints with titles, abstracts, authors, categories, DOIs, dates & PDF links.",
+        default_input={
+            "category": "cs.AI",
+            "sortBy": "submittedDate",
+            "sortOrder": "descending",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "category": {
+                    "type": "string",
+                    "description": "arXiv subject taxonomy code to filter preprints (e.g., 'cs.AI', 'cs.LG', 'cs.CL', 'cs.CV', 'stat.ML', 'q-fin.MF'). Leave empty ('') when providing a searchQuery to search across all arXiv categories.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword or arXiv query expression (e.g., 'transformer', 'diffusion', 'multi-agent', or 'ti:attention'). Combined with category via AND when both are provided.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["submittedDate", "lastUpdatedDate", "relevance"],
+                    "description": "Field used by the arXiv API to sort matching preprints.",
+                },
+                "sortOrder": {
+                    "type": "string",
+                    "enum": ["descending", "ascending"],
+                    "description": "Sort direction for matching preprints.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized arXiv preprint records to extract and push to the dataset (1 to 2,000).",
                 },
             }
         ),

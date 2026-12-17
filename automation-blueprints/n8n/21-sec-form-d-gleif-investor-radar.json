@@ -1,0 +1,340 @@
+{
+  "id": "776b7350-c9bd-5e85-b3a3-79ba842364c9",
+  "name": "21 - SEC Form D Reg D Offerings + GLEIF Corporate LEI Investor Radar",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "dbee6adf-c452-515c-81eb-448ace307b20",
+      "name": "Daily 08:00 VC & LEI Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-reg-d-offerings/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dateRange\": \"30d\", \"searchQuery\": \"\", \"stateFilter\": \"\", \"includeAmendments\": true, \"minOfferingUsd\": 1000000, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "603d32c0-33fa-5f09-937d-c52006bf6e1d",
+      "name": "Fetch SEC Form D Reg D Offerings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~gleif-corporate-lei-graph/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"entityName\": \"Stripe\", \"fulltextQuery\": \"\", \"country\": \"\", \"registrationStatus\": \"\", \"entityStatus\": \"ACTIVE\", \"resolveParents\": true, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f6cbe4fa-e76c-56a7-b6d2-c8282a1a1c4c",
+      "name": "Fetch GLEIF LEI Parent Graph",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "17ad32c8-c0e5-5dc3-aa9e-97c7d9a1bbcc",
+      "name": "Merge Form D + GLEIF",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.accessionNumber) {\n    return {\n      json: {\n        source: 'SEC-Form-D',\n        recordId: d.accessionNumber,\n        entityName: d.entityName || '',\n        jurisdictionOrState: [d.city, d.state].filter(Boolean).join(', '),\n        industryOrCategory: d.industryGroup || d.entityType || '',\n        amountUsd: Number(d.totalOfferingUsd || d.totalAmountSoldUsd || 0),\n        executivesOrParent: (d.relatedPersons || []).slice(0, 3).join('; '),\n        eventDate: d.fileDate || '',\n        referenceUrl: d.xmlUrl || ''\n      }\n    };\n  }\n  return {\n    json: {\n      source: 'GLEIF-LEI',\n      recordId: d.lei || '',\n      entityName: d.legalName || '',\n      jurisdictionOrState: [d.legalCity, d.legalCountry].filter(Boolean).join(', '),\n      industryOrCategory: `${d.entityStatus || ''} | ${d.registrationStatus || ''}`,\n      amountUsd: 0,\n      executivesOrParent: d.ultimateParentName || d.directParentName || 'Independent / Self-Parent',\n      eventDate: String(d.lastUpdateDate || '').slice(0, 10),\n      referenceUrl: d.gleifUrl || ''\n    }\n  };\n});"
+      },
+      "id": "476e22c6-cefc-5e40-af03-74d30cb30066",
+      "name": "Normalize VC & LEI Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "463bfaf0-93f5-58a1-892f-0fb97b8d1f4e",
+              "leftValue": "={{ Boolean($json.referenceUrl) && Boolean($json.entityName) && ($json.source === 'GLEIF-LEI' || Number($json.amountUsd || 0) >= 1000000) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d11f8ab9-849a-5c16-ac9e-e5ffcb8b5878",
+      "name": "Qualified Deal or Active LEI",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "VC_FormD_GLEIF_Radar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "630c4f00-033a-5ddf-a1d7-0e3dff059c3f",
+      "name": "Save VC & LEI Radar to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#vc-lei-radar",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.source}] ${$json.entityName} (${$json.jurisdictionOrState}) | Offering: $${$json.amountUsd} | Parent/Execs: ${$json.executivesOrParent} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "998b9044-48b7-5eac-b8e1-4a7d171303ad",
+      "name": "Alert #vc-lei-radar",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 VC & LEI Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC Form D Reg D Offerings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch GLEIF LEI Parent Graph",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form D Reg D Offerings": {
+      "main": [
+        [
+          {
+            "node": "Merge Form D + GLEIF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch GLEIF LEI Parent Graph": {
+      "main": [
+        [
+          {
+            "node": "Merge Form D + GLEIF",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Form D + GLEIF": {
+      "main": [
+        [
+          {
+            "node": "Normalize VC & LEI Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize VC & LEI Signals": {
+      "main": [
+        [
+          {
+            "node": "Qualified Deal or Active LEI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualified Deal or Active LEI": {
+      "main": [
+        [
+          {
+            "node": "Save VC & LEI Radar to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #vc-lei-radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "dab99750-3963-5aa5-8f75-414e785296ae",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Combines SEC Form D/A Reg D private placement offerings ($1M+) with GLEIF corporate LEI & parent ownership graph intelligence.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "11c986f1-456e-59b1-9b6a-04d2b2c00572",
+      "name": "VentureCapital"
+    },
+    {
+      "id": "b32f2dd3-ac5e-5313-b83f-0cedc00b088b",
+      "name": "SEC-Form-D"
+    },
+    {
+      "id": "548f446d-2825-5130-bdc1-91376fe8ca2a",
+      "name": "GLEIF-LEI"
+    },
+    {
+      "id": "a6905689-2d0d-5990-88bc-0e2d47133b45",
+      "name": "Apify"
+    }
+  ]
+}

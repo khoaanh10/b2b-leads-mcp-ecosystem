@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 45 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 55 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -2349,6 +2349,565 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'openfda_fda_recalls_events',
+    slug: 'openfda-fda-recalls-events',
+    title: 'OpenFDA Pharma & Device Recalls + MAUDE API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dataset: {
+          type: 'string',
+          description:
+            'Official OpenFDA endpoint to query: drug/device/food enforcement recall reports or MAUDE medical device adverse events.',
+          enum: ['drug_enforcement', 'device_enforcement', 'food_enforcement', 'device_events'],
+          default: 'drug_enforcement',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional raw OpenFDA Lucene search clause (e.g., recalling_firm:"Pfizer", reason_for_recall:"contamination", or device.manufacturer_d_name:"Medtronic"). Combined with AND alongside other active filters.',
+          default: '',
+        },
+        classification: {
+          type: 'string',
+          description:
+            'Optional FDA recall hazard classification filter for enforcement datasets (drug_enforcement, device_enforcement, food_enforcement). Ignored for device_events.',
+          enum: ['', 'Class I', 'Class II', 'Class III'],
+          default: '',
+        },
+        status: {
+          type: 'string',
+          description:
+            'Optional FDA enforcement action status filter for enforcement datasets. Ignored for device_events.',
+          enum: ['', 'Ongoing', 'Terminated', 'Completed', 'Pending'],
+          default: '',
+        },
+        stateCode: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state postal code filter (e.g., 'CA', 'NY', 'TX', 'NJ') applied to enforcement datasets. Ignored for device_events.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized OpenFDA records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nih_reporter_biomed_grants',
+    slug: 'nih-reporter-biomed-grants',
+    title: 'NIH RePORTER Biotech R&D Grants & PI Leads API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Extract structured US NIH biomedical research grants, direct and indirect budgets, Principal Investigators, organization UEIs, and project abstracts directly from the official NIH RePORTER v2 API ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchText: {
+          type: 'string',
+          description:
+            "Optional biomedical keyword, modality, target, or disease matched across project titles, abstracts, and scientific terms (e.g., 'CRISPR', 'mRNA', 'Alzheimer'). Leave empty to retrieve top grants matching the remaining filters.",
+          default: '',
+        },
+        fiscalYear: {
+          type: 'integer',
+          description: 'Federal fiscal year to query (e.g., 2025 or 2026). Set to 0 to query recent fiscal years [2025, 2026].',
+          default: 0,
+          minimum: 0,
+          maximum: 2030,
+        },
+        orgState: {
+          type: 'string',
+          description:
+            "Optional 2-letter uppercase US state or territory code for the recipient organization (e.g., 'CA', 'MA', 'NY', 'TX').",
+          default: '',
+        },
+        minAwardAmount: {
+          type: 'integer',
+          description: 'Minimum total grant award amount in USD (0 to include awards of all sizes).',
+          default: 0,
+          minimum: 0,
+          maximum: 1000000000,
+        },
+        activeOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, returns only currently active NIH projects (isActive=true). Disable to include inactive/completed projects.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized NIH RePORTER grant records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'federal_register_regulations',
+    slug: 'federal-register-regulations',
+    title: 'US Federal Register Rules & Compliance API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US Federal Register Final Rules, Proposed Rules, Notices, and Presidential Documents via the official Federal Register API v1 with agency slugs, CFR citations, docket IDs, and significance flags ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        documentType: {
+          type: 'string',
+          description:
+            "Federal Register document type code to filter by: 'RULE' (Final Rules), 'PRORULE' (Proposed Rules), 'NOTICE' (Notices), 'PRESDOCU' (Presidential Documents), or '' for all document types.",
+          enum: ['', 'RULE', 'PRORULE', 'NOTICE', 'PRESDOCU'],
+          default: 'RULE',
+        },
+        searchTerm: {
+          type: 'string',
+          description:
+            "Optional full-text keyword or phrase query across Federal Register documents (e.g., 'artificial intelligence', 'cybersecurity', 'PFAS', 'capital requirements').",
+          default: '',
+        },
+        agencySlug: {
+          type: 'string',
+          description:
+            "Optional official Federal Register agency slug filter (e.g., 'securities-and-exchange-commission', 'food-and-drug-administration', 'environmental-protection-agency').",
+          default: '',
+        },
+        publishedSince: {
+          type: 'string',
+          description:
+            "Optional earliest publication date inclusive filter in YYYY-MM-DD format (e.g., '2026-01-01'). Leave empty for no start date bound.",
+          default: '',
+        },
+        significantOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, restricts results to regulatory actions flagged as significant under Executive Order 12866 (conditions[significant]=1).',
+          default: false,
+        },
+        sortOrder: {
+          type: 'string',
+          description: "Result ordering returned by the Federal Register API: 'newest', 'relevance', or 'oldest'.",
+          enum: ['newest', 'relevance', 'oldest'],
+          default: 'newest',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Federal Register records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'gleif_corporate_lei_graph',
+    slug: 'gleif-corporate-lei-graph',
+    title: 'GLEIF Legal Entity Identifier (LEI) & Parent Graph',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live Legal Entity Identifier (LEI) records, legal & headquarters addresses, BIC/MIC codes, and direct/ultimate parent corporate ownership hierarchies via the official public GLEIF JSON:API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        entityName: {
+          type: 'string',
+          description: "Optional legal name filter (filter[entity.legalName], e.g., 'Stripe', 'Alphabet', 'JPMorgan').",
+          default: '',
+        },
+        fulltextQuery: {
+          type: 'string',
+          description:
+            'Optional fulltext search across LEI entity fields (filter[fulltext]). Leave empty when filtering strictly by legal name.',
+          default: '',
+        },
+        country: {
+          type: 'string',
+          description:
+            "Optional 2-letter ISO country code for the entity's legal address (e.g., 'US', 'GB', 'DE', 'IE').",
+          default: '',
+        },
+        registrationStatus: {
+          type: 'string',
+          description: 'Optional LEI registration status filter (filter[registration.status]).',
+          enum: ['', 'ISSUED', 'LAPSED', 'RETIRED'],
+          default: '',
+        },
+        entityStatus: {
+          type: 'string',
+          description: 'Optional legal entity operating status filter (filter[entity.status]).',
+          enum: ['', 'ACTIVE', 'INACTIVE'],
+          default: 'ACTIVE',
+        },
+        resolveParents: {
+          type: 'boolean',
+          description:
+            'When enabled, fetches linked direct-parent and ultimate-parent LEI records concurrently to populate directParentLei, directParentName, ultimateParentLei, and ultimateParentName.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized LEI records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'propublica_nonprofit_990',
+    slug: 'propublica-nonprofit-990',
+    title: 'IRS 990 Nonprofit Financials & Foundations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Search US tax-exempt nonprofit organizations and foundations via the ProPublica Nonprofit Explorer API v2 and extract latest IRS Form 990/990-EZ/990-PF revenue, expenses, assets, liabilities, and officer compensation ratios ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          description:
+            "Keyword or organization name query to search ProPublica Nonprofit Explorer (e.g., 'research foundation', 'climate', 'hospital'). Leave empty to browse by state, NTEE group, or subsection filter.",
+          default: '',
+        },
+        stateCode: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state or territory postal code filter (e.g., 'NY', 'CA', 'TX', 'DC'). Leave empty for all states.",
+          default: '',
+        },
+        nteeGroup: {
+          type: 'integer',
+          description:
+            'Optional NTEE major category group (1=Arts & Culture, 2=Education, 3=Environment & Animals, 4=Health, 5=Human Services, 6=International, 7=Public & Societal Benefit, 8=Religion, 9=Mutual & Membership, 10=Unknown). Set 0 for all categories.',
+          default: 0,
+          minimum: 0,
+          maximum: 10,
+        },
+        subsectionCode: {
+          type: 'integer',
+          description:
+            'Optional IRS tax-exempt subsection code (e.g., 3 for 501(c)(3) charities/foundations, 4 for 501(c)(4) social welfare, 6 for 501(c)(6) trade associations). Set 0 for all subsections.',
+          default: 0,
+          minimum: 0,
+          maximum: 92,
+        },
+        fetchLatestFiling: {
+          type: 'boolean',
+          description:
+            'When enabled, enriches each organization via /organizations/{ein}.json to extract latest Form 990/990-EZ/990-PF revenue, expenses, assets, liabilities, officer compensation ratio, tax year, and PDF link.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized nonprofit records to extract and push to the dataset (1 to 1,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 1000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'europepmc_biomed_publications',
+    slug: 'europepmc-biomed-publications',
+    title: 'Europe PMC Biomedical Research & Grants API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract peer-reviewed biomedical literature, preprints, abstracts, author affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            'Europe PMC search query (e.g., \'CRISPR\', \'mRNA vaccine\', \'TITLE:"base editing"\', or \'CRISPR OR Cas9\'). Supports Europe PMC Lucene query syntax.',
+          default: 'CRISPR',
+        },
+        pubYear: {
+          type: 'integer',
+          description: 'Optional 4-digit publication year filter (e.g., 2025). Set to 0 to include publications from all years.',
+          default: 0,
+          minimum: 0,
+          maximum: 2030,
+        },
+        openAccessOnly: {
+          type: 'boolean',
+          description: 'When enabled, restricts results to Europe PMC Open Access publications (OPEN_ACCESS:y).',
+          default: false,
+        },
+        hasGrantOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, restricts results to publications linked to funding agencies or grant IDs ((GRANT_ID:* OR GRANT_AGENCY:*)).',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Europe PMC publication records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_form_d_reg_d_offerings',
+    slug: 'sec-form-d-reg-d-offerings',
+    title: 'SEC Form D Private Placements & VC Fundraising',
+    category: 'Startups & Funding',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query live US SEC EDGAR Form D and D/A Regulation D private placement filings via EFTS search and primary XML parsing for issuer details, offering amounts, amount sold, exemptions, and executives ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) for SEC EDGAR Form D filing dates.',
+          enum: ['1d', '7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., company name, fund family, 'artificial intelligence', 'biotech', or 'venture'). Leave blank to stream all recent filings.",
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description: "Optional 2-character SEC issuer state or country code (e.g., 'CA', 'NY', 'TX', 'DE', 'IL').",
+          default: '',
+        },
+        includeAmendments: {
+          type: 'boolean',
+          description:
+            'Include Form D/A amendments alongside initial Form D filings. Disable to return only initial Form D offerings.',
+          default: true,
+        },
+        minOfferingUsd: {
+          type: 'number',
+          description:
+            'Minimum total offering amount in USD (e.g., 1000000 for $1M+ rounds). When > 0, Indefinite offerings are excluded. Set to 0 to include all offerings.',
+          default: 0,
+          minimum: 0,
+          maximum: 100000000000,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC Form D offering records to push to the dataset (1 to 1,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 1000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_yields_tvl_intel',
+    slug: 'defillama-yields-tvl-intel',
+    title: 'DefiLlama DeFi Protocols TVL & Yield Pools API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live DeFi protocol TVL, 1d/7d flows, audit counts, and cross-chain yield pool APY intelligence (base/reward yields, IL risk, stablecoin filters) from official DefiLlama public JSON APIs ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dataset: {
+          type: 'string',
+          description:
+            "DefiLlama endpoint to query: 'protocols' (protocol TVL, chains, categories, audits) or 'yield_pools' (cross-chain DeFi yield pool APYs, base/reward breakdown, IL risk).",
+          enum: ['protocols', 'yield_pools'],
+          default: 'protocols',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional case-insensitive keyword search across protocol name/symbol/description (protocols mode) or pool project/symbol/meta (yield_pools mode).',
+          default: '',
+        },
+        chainFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive blockchain name filter (e.g., 'Ethereum', 'Arbitrum', 'Solana', 'Base', 'BSC').",
+          default: '',
+        },
+        categoryOrProject: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter: matches protocol category in 'protocols' mode (e.g., 'Dexs', 'Lending', 'Liquid Staking') or project slug in 'yield_pools' mode (e.g., 'aave-v3', 'lido').",
+          default: '',
+        },
+        stablecoinOnly: {
+          type: 'boolean',
+          description:
+            "When enabled in 'yield_pools' mode, returns only stablecoin yield pools (stablecoin == true). Ignored in 'protocols' mode.",
+          default: false,
+        },
+        minTvlUsd: {
+          type: 'number',
+          description:
+            'Minimum Total Value Locked (TVL) in USD (default: 1000000 for $1M+ protocols/pools). Set to 0 to include all TVL sizes.',
+          default: 1000000,
+          minimum: 0,
+          maximum: 1000000000000,
+        },
+        minApyPct: {
+          type: 'number',
+          description:
+            "Minimum total APY percentage in 'yield_pools' mode (e.g., 5 for >= 5% APY). Ignored in 'protocols' mode.",
+          default: 0,
+          minimum: 0,
+          maximum: 100000,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort direction descending by TVL (USD), total APY (%) in yield_pools mode, or 7-day percentage change.',
+          enum: ['tvl', 'apy', 'change7d'],
+          default: 'tvl',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized DefiLlama records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'cpsc_product_recalls',
+    slug: 'cpsc-product-recalls',
+    title: 'US CPSC Consumer Product Safety Recalls API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US Consumer Product Safety Commission (CPSC) recalls, hazard reports, injuries, affected unit counts, manufacturers, importers, and retailers via the official SaferProducts.gov REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        recallDateStart: {
+          type: 'string',
+          description:
+            "Optional inclusive start date filter (YYYY-MM-DD) for CPSC RecallDate (e.g., '2025-01-01'). Leave empty to query all historical recalls.",
+          default: '',
+        },
+        recallDateEnd: {
+          type: 'string',
+          description:
+            "Optional inclusive end date filter (YYYY-MM-DD) for CPSC RecallDate (e.g., '2026-12-31').",
+          default: '',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive search terms matched across recall number, title, description, products, hazards, injuries, manufacturers, importers, and retailers (e.g., 'lithium-ion', 'Amazon', 'drowning').",
+          default: '',
+        },
+        productName: {
+          type: 'string',
+          description: "Optional CPSC ProductName substring filter (e.g., 'battery', 'stroller', 'power bank').",
+          default: '',
+        },
+        manufacturer: {
+          type: 'string',
+          description: "Optional CPSC Manufacturer substring filter (e.g., 'Bestway', 'Samsung', 'LG').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized CPSC recall records sorted newest-first to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'arxiv_ai_research_preprints',
+    slug: 'arxiv-ai-research-preprints',
+    title: 'arXiv AI, Quant & Scientific Preprints XML API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live arXiv AI, ML, NLP, CV, and quantitative research preprints via the official arXiv Atom XML API with titles, abstracts, authors, categories, DOIs, journal references, and PDF links ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        category: {
+          type: 'string',
+          description:
+            "arXiv subject taxonomy code to filter preprints (e.g., 'cs.AI', 'cs.LG', 'cs.CL', 'cs.CV', 'stat.ML', 'q-fin.MF'). Leave empty ('') when providing a searchQuery to search across all arXiv categories.",
+          default: 'cs.AI',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional keyword or arXiv query expression (e.g., 'transformer', 'diffusion', 'multi-agent', or 'ti:attention'). Combined with category via AND when both are provided.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description: 'Field used by the arXiv API to sort matching preprints.',
+          enum: ['submittedDate', 'lastUpdatedDate', 'relevance'],
+          default: 'submittedDate',
+        },
+        sortOrder: {
+          type: 'string',
+          description: 'Sort direction for matching preprints.',
+          enum: ['descending', 'ascending'],
+          default: 'descending',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized arXiv preprint records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -2393,7 +2952,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 45 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 55 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2472,7 +3031,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 47 MCP tool definitions (2 helper meta-tools + 45 Apify Actor tools).
+ * Returns all 57 MCP tool definitions (2 helper meta-tools + 55 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **45 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **55 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **45 typed convenience methods:** Full autocomplete for every Actor.
+- **55 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 45 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 55 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 45 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 55 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 45 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 55 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 45 Actors in One Line)
+#### FastMCP Server (All 55 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 45 Actors with Pay-Per-Event pricing
+# List all 55 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 45 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 55 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -194,6 +194,16 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 43 | [`cms-open-payments-pharma`](https://apify.com/murmuring_booth/cms-open-payments-pharma) | `$0.0030` | `scrape_cms_open_payments` | US CMS Open Payments (Sunshine Act) pharma & MedTech payments to physicians & hospitals with NPI, drug/device, NDC & USD amounts |
 | 44 | [`fdic-bank-financials`](https://apify.com/murmuring_booth/fdic-bank-financials) | `$0.0020` | `fetch_fdic_bank_financials` | US FDIC BankFind Suite institutions, quarterly Call Report balance sheets, deposits, ROA/ROE & failed bank resolutions |
 | 45 | [`treasury-fiscal-debt`](https://apify.com/murmuring_booth/treasury-fiscal-debt) | `$0.0020` | `fetch_treasury_fiscal_data` | U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover) & MTS receipts/outlays |
+| 46 | [`openfda-fda-recalls-events`](https://apify.com/murmuring_booth/openfda-fda-recalls-events) | `$0.0020` | `scrape_openfda_recalls_events` | Official OpenFDA drug, medical device & food enforcement recalls plus MAUDE device adverse event reports with ISO dates |
+| 47 | [`nih-reporter-biomed-grants`](https://apify.com/murmuring_booth/nih-reporter-biomed-grants) | `$0.0025` | `search_nih_biomed_grants` | NIH RePORTER v2 funded biomedical research grants, direct/indirect budgets, Principal Investigators, org UEIs & abstracts |
+| 48 | [`federal-register-regulations`](https://apify.com/murmuring_booth/federal-register-regulations) | `$0.0020` | `fetch_federal_register_rules` | Official US Federal Register v1 final rules, proposed rules, notices & presidential documents with CFR citations, dockets & comment deadlines |
+| 49 | [`gleif-corporate-lei-graph`](https://apify.com/murmuring_booth/gleif-corporate-lei-graph) | `$0.0020` | `fetch_gleif_lei_records` | Official GLEIF JSON:API Legal Entity Identifier (LEI) records, addresses, BIC/MIC codes & direct/ultimate parent ownership hierarchies |
+| 50 | [`propublica-nonprofit-990`](https://apify.com/murmuring_booth/propublica-nonprofit-990) | `$0.0020` | `search_propublica_990_orgs` | ProPublica Nonprofit Explorer v2 IRS Form 990/990-EZ/990-PF revenues, expenses, assets, liabilities, officer pay ratios & PDF links |
+| 51 | [`europepmc-biomed-publications`](https://apify.com/murmuring_booth/europepmc-biomed-publications) | `$0.0020` | `search_europepmc_publications` | EMBL-EBI Europe PMC peer-reviewed biomedical publications, preprints, abstracts, author affiliations, grants & citation counts |
+| 52 | [`sec-form-d-reg-d-offerings`](https://apify.com/murmuring_booth/sec-form-d-reg-d-offerings) | `$0.0020` | `fetch_sec_form_d_offerings` | Live SEC EDGAR Form D & D/A Reg D private placement XML filings: offering sizes, amounts sold, investors, exemptions & execs |
+| 53 | [`defillama-yields-tvl-intel`](https://apify.com/murmuring_booth/defillama-yields-tvl-intel) | `$0.0020` | `fetch_defillama_tvl_yields` | DefiLlama public JSON APIs for DeFi protocol TVL, 1d/7d flows, audits & cross-chain yield pool APY, base/reward yields & IL risk |
+| 54 | [`cpsc-product-recalls`](https://apify.com/murmuring_booth/cpsc-product-recalls) | `$0.0020` | `search_cpsc_recalls` | Official US CPSC SaferProducts.gov consumer product recalls, hazards, injuries, units affected, manufacturers, importers & retailers |
+| 55 | [`arxiv-ai-research-preprints`](https://apify.com/murmuring_booth/arxiv-ai-research-preprints) | `$0.0020` | `search_arxiv_preprints` | Official arXiv Atom API AI, ML, NLP, CV & quant preprints with titles, abstracts, authors, categories, DOIs, dates & PDF links |
 
 ---
 

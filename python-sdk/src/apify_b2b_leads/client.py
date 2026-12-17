@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 45 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 55 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 45 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 55 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 45 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 55 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 45 Typed Convenience Methods ---
+    # --- 55 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -1378,9 +1378,268 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_openfda_recalls_events(
+        self,
+        *,
+        dataset: str | None = None,
+        search_query: str | None = None,
+        classification: str | None = None,
+        status: str | None = None,
+        state_code: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-fda-recalls-events`` for OpenFDA drug, device & food recalls plus MAUDE device events."""
+        return self.run_actor(
+            "openfda-fda-recalls-events",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                search_query=search_query,
+                classification=classification,
+                status=status,
+                state_code=state_code,
+                max_records=max_records,
+            ),
+        )
+
+    def search_nih_biomed_grants(
+        self,
+        *,
+        search_text: str | None = None,
+        fiscal_year: int | None = None,
+        org_state: str | None = None,
+        min_award_amount: int | None = None,
+        active_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nih-reporter-biomed-grants`` for NIH RePORTER v2 biomedical grants, PI contacts & budgets."""
+        return self.run_actor(
+            "nih-reporter-biomed-grants",
+            _clean_camel_kwargs(
+                extra_input,
+                search_text=search_text,
+                fiscal_year=fiscal_year,
+                org_state=org_state,
+                min_award_amount=min_award_amount,
+                active_only=active_only,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_federal_register_rules(
+        self,
+        *,
+        document_type: str | None = None,
+        search_term: str | None = None,
+        agency_slug: str | None = None,
+        published_since: str | None = None,
+        significant_only: bool | None = None,
+        sort_order: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``federal-register-regulations`` for US Federal Register rules, notices, CFR citations & dockets."""
+        return self.run_actor(
+            "federal-register-regulations",
+            _clean_camel_kwargs(
+                extra_input,
+                document_type=document_type,
+                search_term=search_term,
+                agency_slug=agency_slug,
+                published_since=published_since,
+                significant_only=significant_only,
+                sort_order=sort_order,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_gleif_lei_records(
+        self,
+        *,
+        entity_name: str | None = None,
+        fulltext_query: str | None = None,
+        country: str | None = None,
+        registration_status: str | None = None,
+        entity_status: str | None = None,
+        resolve_parents: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``gleif-corporate-lei-graph`` for GLEIF LEI records, BIC/MIC codes & parent ownership graphs."""
+        return self.run_actor(
+            "gleif-corporate-lei-graph",
+            _clean_camel_kwargs(
+                extra_input,
+                entity_name=entity_name,
+                fulltext_query=fulltext_query,
+                country=country,
+                registration_status=registration_status,
+                entity_status=entity_status,
+                resolve_parents=resolve_parents,
+                max_records=max_records,
+            ),
+        )
+
+    def search_propublica_990_orgs(
+        self,
+        *,
+        query: str | None = None,
+        state_code: str | None = None,
+        ntee_group: int | None = None,
+        subsection_code: int | None = None,
+        fetch_latest_filing: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``propublica-nonprofit-990`` for ProPublica IRS Form 990/990-EZ/990-PF nonprofit financials."""
+        return self.run_actor(
+            "propublica-nonprofit-990",
+            _clean_camel_kwargs(
+                extra_input,
+                query=query,
+                state_code=state_code,
+                ntee_group=ntee_group,
+                subsection_code=subsection_code,
+                fetch_latest_filing=fetch_latest_filing,
+                max_records=max_records,
+            ),
+        )
+
+    def search_europepmc_publications(
+        self,
+        *,
+        search_query: str | None = None,
+        pub_year: int | None = None,
+        open_access_only: bool | None = None,
+        has_grant_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``europepmc-biomed-publications`` for Europe PMC biomedical papers, affiliations & grants."""
+        return self.run_actor(
+            "europepmc-biomed-publications",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                pub_year=pub_year,
+                open_access_only=open_access_only,
+                has_grant_only=has_grant_only,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_sec_form_d_offerings(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        include_amendments: bool | None = None,
+        min_offering_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form-d-reg-d-offerings`` for SEC EDGAR Form D & D/A Reg D private placement XML filings."""
+        return self.run_actor(
+            "sec-form-d-reg-d-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                include_amendments=include_amendments,
+                min_offering_usd=min_offering_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_tvl_yields(
+        self,
+        *,
+        dataset: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        category_or_project: str | None = None,
+        stablecoin_only: bool | None = None,
+        min_tvl_usd: float | None = None,
+        min_apy_pct: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-yields-tvl-intel`` for DefiLlama DeFi protocol TVL & cross-chain yield pool APYs."""
+        return self.run_actor(
+            "defillama-yields-tvl-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                category_or_project=category_or_project,
+                stablecoin_only=stablecoin_only,
+                min_tvl_usd=min_tvl_usd,
+                min_apy_pct=min_apy_pct,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def search_cpsc_recalls(
+        self,
+        *,
+        recall_date_start: str | None = None,
+        recall_date_end: str | None = None,
+        search_query: str | None = None,
+        product_name: str | None = None,
+        manufacturer: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``cpsc-product-recalls`` for US CPSC SaferProducts.gov consumer product recalls & hazards."""
+        return self.run_actor(
+            "cpsc-product-recalls",
+            _clean_camel_kwargs(
+                extra_input,
+                recall_date_start=recall_date_start,
+                recall_date_end=recall_date_end,
+                search_query=search_query,
+                product_name=product_name,
+                manufacturer=manufacturer,
+                max_records=max_records,
+            ),
+        )
+
+    def search_arxiv_preprints(
+        self,
+        *,
+        category: str | None = None,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        sort_order: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``arxiv-ai-research-preprints`` for arXiv AI, ML, NLP, CV & quant research preprints.
+
+        Pass ``category=""`` alongside ``search_query`` to search across all arXiv categories.
+        """
+        return self.run_actor(
+            "arxiv-ai-research-preprints",
+            _clean_camel_kwargs(
+                extra_input,
+                category=category,
+                search_query=search_query,
+                sort_by=sort_by,
+                sort_order=sort_order,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 45 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 55 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -1473,7 +1732,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 45 Async Typed Convenience Methods ---
+    # --- 55 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -2527,6 +2786,265 @@ class AsyncB2BLeadsClient(_BaseClient):
                 start_date=start_date,
                 end_date=end_date,
                 security_filter=security_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_openfda_recalls_events(
+        self,
+        *,
+        dataset: str | None = None,
+        search_query: str | None = None,
+        classification: str | None = None,
+        status: str | None = None,
+        state_code: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-fda-recalls-events`` for OpenFDA drug, device & food recalls plus MAUDE device events."""
+        return await self.run_actor(
+            "openfda-fda-recalls-events",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                search_query=search_query,
+                classification=classification,
+                status=status,
+                state_code=state_code,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_nih_biomed_grants(
+        self,
+        *,
+        search_text: str | None = None,
+        fiscal_year: int | None = None,
+        org_state: str | None = None,
+        min_award_amount: int | None = None,
+        active_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nih-reporter-biomed-grants`` for NIH RePORTER v2 biomedical grants, PI contacts & budgets."""
+        return await self.run_actor(
+            "nih-reporter-biomed-grants",
+            _clean_camel_kwargs(
+                extra_input,
+                search_text=search_text,
+                fiscal_year=fiscal_year,
+                org_state=org_state,
+                min_award_amount=min_award_amount,
+                active_only=active_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_federal_register_rules(
+        self,
+        *,
+        document_type: str | None = None,
+        search_term: str | None = None,
+        agency_slug: str | None = None,
+        published_since: str | None = None,
+        significant_only: bool | None = None,
+        sort_order: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``federal-register-regulations`` for US Federal Register rules, notices, CFR citations & dockets."""
+        return await self.run_actor(
+            "federal-register-regulations",
+            _clean_camel_kwargs(
+                extra_input,
+                document_type=document_type,
+                search_term=search_term,
+                agency_slug=agency_slug,
+                published_since=published_since,
+                significant_only=significant_only,
+                sort_order=sort_order,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_gleif_lei_records(
+        self,
+        *,
+        entity_name: str | None = None,
+        fulltext_query: str | None = None,
+        country: str | None = None,
+        registration_status: str | None = None,
+        entity_status: str | None = None,
+        resolve_parents: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``gleif-corporate-lei-graph`` for GLEIF LEI records, BIC/MIC codes & parent ownership graphs."""
+        return await self.run_actor(
+            "gleif-corporate-lei-graph",
+            _clean_camel_kwargs(
+                extra_input,
+                entity_name=entity_name,
+                fulltext_query=fulltext_query,
+                country=country,
+                registration_status=registration_status,
+                entity_status=entity_status,
+                resolve_parents=resolve_parents,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_propublica_990_orgs(
+        self,
+        *,
+        query: str | None = None,
+        state_code: str | None = None,
+        ntee_group: int | None = None,
+        subsection_code: int | None = None,
+        fetch_latest_filing: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``propublica-nonprofit-990`` for ProPublica IRS Form 990/990-EZ/990-PF nonprofit financials."""
+        return await self.run_actor(
+            "propublica-nonprofit-990",
+            _clean_camel_kwargs(
+                extra_input,
+                query=query,
+                state_code=state_code,
+                ntee_group=ntee_group,
+                subsection_code=subsection_code,
+                fetch_latest_filing=fetch_latest_filing,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_europepmc_publications(
+        self,
+        *,
+        search_query: str | None = None,
+        pub_year: int | None = None,
+        open_access_only: bool | None = None,
+        has_grant_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``europepmc-biomed-publications`` for Europe PMC biomedical papers, affiliations & grants."""
+        return await self.run_actor(
+            "europepmc-biomed-publications",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                pub_year=pub_year,
+                open_access_only=open_access_only,
+                has_grant_only=has_grant_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_sec_form_d_offerings(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        include_amendments: bool | None = None,
+        min_offering_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-form-d-reg-d-offerings`` for SEC EDGAR Form D & D/A Reg D private placement XML filings."""
+        return await self.run_actor(
+            "sec-form-d-reg-d-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                include_amendments=include_amendments,
+                min_offering_usd=min_offering_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_tvl_yields(
+        self,
+        *,
+        dataset: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        category_or_project: str | None = None,
+        stablecoin_only: bool | None = None,
+        min_tvl_usd: float | None = None,
+        min_apy_pct: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-yields-tvl-intel`` for DefiLlama DeFi protocol TVL & cross-chain yield pool APYs."""
+        return await self.run_actor(
+            "defillama-yields-tvl-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset=dataset,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                category_or_project=category_or_project,
+                stablecoin_only=stablecoin_only,
+                min_tvl_usd=min_tvl_usd,
+                min_apy_pct=min_apy_pct,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_cpsc_recalls(
+        self,
+        *,
+        recall_date_start: str | None = None,
+        recall_date_end: str | None = None,
+        search_query: str | None = None,
+        product_name: str | None = None,
+        manufacturer: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``cpsc-product-recalls`` for US CPSC SaferProducts.gov consumer product recalls & hazards."""
+        return await self.run_actor(
+            "cpsc-product-recalls",
+            _clean_camel_kwargs(
+                extra_input,
+                recall_date_start=recall_date_start,
+                recall_date_end=recall_date_end,
+                search_query=search_query,
+                product_name=product_name,
+                manufacturer=manufacturer,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_arxiv_preprints(
+        self,
+        *,
+        category: str | None = None,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        sort_order: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``arxiv-ai-research-preprints`` for arXiv AI, ML, NLP, CV & quant research preprints.
+
+        Pass ``category=""`` alongside ``search_query`` to search across all arXiv categories.
+        """
+        return await self.run_actor(
+            "arxiv-ai-research-preprints",
+            _clean_camel_kwargs(
+                extra_input,
+                category=category,
+                search_query=search_query,
+                sort_by=sort_by,
+                sort_order=sort_order,
                 max_records=max_records,
             ),
         )

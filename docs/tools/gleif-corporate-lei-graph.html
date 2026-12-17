@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live ISO 17442 Legal Entity Identifier (LEI) records, legal &amp; headquarters addresses, SWIFT BIC/MIC codes, ISO 20275 legal forms, and direct/ultimate parent corporate ownership hierarchies via the official public GLEIF JSON:API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/gleif-corporate-lei-graph.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live ISO 17442 Legal Entity Identifier (LEI) records, legal &amp; headquarters addresses, SWIFT BIC/MIC codes, ISO 20275 legal forms, and direct/ultimate parent corporate ownership hierarchies via the official public GLEIF JSON:API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/gleif-corporate-lei-graph.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live ISO 17442 Legal Entity Identifier (LEI) records, legal &amp; headquarters addresses, SWIFT BIC/MIC codes, ISO 20275 legal forms, and direct/ultimate parent corporate ownership hierarchies via the official public GLEIF JSON:API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GLEIF Legal Entity Identifier (LEI) & Parent Graph",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live ISO 17442 Legal Entity Identifier (LEI) records, legal & headquarters addresses, SWIFT BIC/MIC codes, ISO 20275 legal forms, and direct/ultimate parent corporate ownership hierarchies via the official public GLEIF JSON:API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/gleif-corporate-lei-graph.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/gleif-corporate-lei-graph"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does GLEIF Legal Entity Identifier (LEI) & Parent Graph cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect GLEIF Legal Entity Identifier (LEI) & Parent Graph directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/gleif-corporate-lei-graph straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">55 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>gleif-corporate-lei-graph</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph</h1>
+      <p class="hero-subtitle">Extract live ISO 17442 Legal Entity Identifier (LEI) records, legal &amp; headquarters addresses, SWIFT BIC/MIC codes, ISO 20275 legal forms, and direct/ultimate parent corporate ownership hierarchies via the official public GLEIF JSON:API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/gleif-corporate-lei-graph" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/gleif-corporate-lei-graph</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Zero-Auth Official GLEIF JSON:API — Queries api.gleif.org/api/v1/lei-records with native entityName, fulltextQuery, ISO country, registrationStatus, and entityStatus filters.</li><li>Concurrent Parent Ownership Graph — When resolveParents is enabled, resolves direct-parent and ultimate-parent LEI entities concurrently with bounded Semaphore(5) caching.</li><li>Financial Identifier Crosswalks — Extracts SWIFT bicCodes, ISO 10383 exchange micCodes, legalFormId (ELF), otherNames, and legal vs. HQ addresses alongside canonical gleifUrl links.</li><li>Resilient Pagination &amp; Deduplication — Automatically follows JSON:API pagination links with bounded 429/5xx retry backoff and deterministic LEI deduplication.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/gleif-corporate-lei-graph</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>lei</th><th>legalName</th><th>entityStatus</th><th>jurisdiction</th><th>legalCity</th><th>legalCountry</th><th>registrationStatus</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="894500EDC64T52PGFL08">894500EDC64T52PGFL08</td><td class="cell-truncate" title="STRIPE">STRIPE</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="BE">BE</td><td class="cell-truncate" title="Hoeilaart">Hoeilaart</td><td class="cell-truncate" title="BE">BE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="984500WERX9B5D13CC23">984500WERX9B5D13CC23</td><td class="cell-truncate" title="Stripe 158">Stripe 158</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="984500394F5A508CB252">984500394F5A508CB252</td><td class="cell-truncate" title="Stripe 157">Stripe 157</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="98450041E7D10F76E987">98450041E7D10F76E987</td><td class="cell-truncate" title="STRIPE 156">STRIPE 156</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin 2">Dublin 2</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="635400UDCXJZGGU4GP67">635400UDCXJZGGU4GP67</td><td class="cell-truncate" title="STRIPE 151">STRIPE 151</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="LAPSED">LAPSED</td></tr>
+<tr><td class="cell-truncate" title="6354007URUVNTUBDVM56">6354007URUVNTUBDVM56</td><td class="cell-truncate" title="STRIPE 152">STRIPE 152</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="LAPSED">LAPSED</td></tr>
+<tr><td class="cell-truncate" title="635400YNWCWHTGZOJH73">635400YNWCWHTGZOJH73</td><td class="cell-truncate" title="STRIPE 138">STRIPE 138</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="635400HRTFJLAKITS212">635400HRTFJLAKITS212</td><td class="cell-truncate" title="STRIPE 133">STRIPE 133</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="635400Y6XMINOAMOV222">635400Y6XMINOAMOV222</td><td class="cell-truncate" title="STRIPE 121">STRIPE 121</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="635400KIND1SJLQZLO77">635400KIND1SJLQZLO77</td><td class="cell-truncate" title="STRIPE 109">STRIPE 109</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="635400YIRJQHHJTFYT62">635400YIRJQHHJTFYT62</td><td class="cell-truncate" title="STRIPE 130">STRIPE 130</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+<tr><td class="cell-truncate" title="635400WHVDNDK3IKHQ26">635400WHVDNDK3IKHQ26</td><td class="cell-truncate" title="STRIPE 128">STRIPE 128</td><td class="cell-truncate" title="ACTIVE">ACTIVE</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="Dublin">Dublin</td><td class="cell-truncate" title="IE">IE</td><td class="cell-truncate" title="ISSUED">ISSUED</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;lei&quot;: &quot;894500EDC64T52PGFL08&quot;,
+    &quot;legalName&quot;: &quot;STRIPE&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;GENERAL&quot;,
+    &quot;legalFormId&quot;: &quot;3W7E&quot;,
+    &quot;jurisdiction&quot;: &quot;BE&quot;,
+    &quot;legalCity&quot;: &quot;Hoeilaart&quot;,
+    &quot;legalCountry&quot;: &quot;BE&quot;,
+    &quot;legalPostalCode&quot;: &quot;1560&quot;,
+    &quot;hqCity&quot;: &quot;Hoeilaart&quot;,
+    &quot;hqCountry&quot;: &quot;BE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2018-03-21T13:04:33Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-03-07T06:03:03Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-04-02T09:27:54Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/894500EDC64T52PGFL08&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;984500WERX9B5D13CC23&quot;,
+    &quot;legalName&quot;: &quot;Stripe 158&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;D02 X576&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-05-05T14:34:36Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-06-28T14:44:58Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-05-05T14:34:39Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/984500WERX9B5D13CC23&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;984500394F5A508CB252&quot;,
+    &quot;legalName&quot;: &quot;Stripe 157&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;D02 X576&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-05-01T14:09:10Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-06-28T14:43:52Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-05-01T14:09:13Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/984500394F5A508CB252&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;98450041E7D10F76E987&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 156&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin 2&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;D02 NX59&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-02-17T09:29:04Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-05-20T06:18:42Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-02-17T09:29:06Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/98450041E7D10F76E987&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400UDCXJZGGU4GP67&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 151&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;2GV9&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: null,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;LAPSED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2025-09-28T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-09-28T23:00:00Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2026-09-28T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400UDCXJZGGU4GP67&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;6354007URUVNTUBDVM56&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 152&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;2GV9&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: null,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;LAPSED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2025-09-03T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-09-03T23:00:00Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2026-09-03T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/6354007URUVNTUBDVM56&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400YNWCWHTGZOJH73&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 138&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;D04 A4E0&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2025-05-28T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-05-28T14:24:57Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-05-28T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400YNWCWHTGZOJH73&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400HRTFJLAKITS212&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 133&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;D02 X576&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2025-01-16T00:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-10-01T12:33:24Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-01-16T00:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400HRTFJLAKITS212&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400Y6XMINOAMOV222&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 121&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: null,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-10-01T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-09-03T13:45:31Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-10-01T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400Y6XMINOAMOV222&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400KIND1SJLQZLO77&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 109&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: null,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-10-01T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-09-03T13:45:31Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-10-01T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400KIND1SJLQZLO77&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400YIRJQHHJTFYT62&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 130&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;2GV9&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;d02x576&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-09-18T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-08-10T23:00:00Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-09-18T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400YIRJQHHJTFYT62&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400WHVDNDK3IKHQ26&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 128&quot;,
+    &quot;otherNames&quot;: [
+      &quot;STRIPE 119&quot;
+    ],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;2GV9&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: null,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-09-05T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-07-07T23:00:00Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-09-05T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400WHVDNDK3IKHQ26&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;635400OL14IILLXTO155&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 126&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;d02x576&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-08-19T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-07-30T20:22:22Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-08-19T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/635400OL14IILLXTO155&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;6354005OSX2OWVO8BE36&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 127&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;d02x576&quot;,
+    &quot;hqCity&quot;: &quot;Dublin&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-08-19T23:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-07-30T20:29:01Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-08-19T23:00:00Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/6354005OSX2OWVO8BE36&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;549300CLHGIPTCYHQ143&quot;,
+    &quot;legalName&quot;: &quot;STRIPE, LLC&quot;,
+    &quot;otherNames&quot;: [
+      &quot;STRIPE, INC.&quot;
+    ],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;GENERAL&quot;,
+    &quot;legalFormId&quot;: &quot;HZEH&quot;,
+    &quot;jurisdiction&quot;: &quot;US-DE&quot;,
+    &quot;legalCity&quot;: &quot;WILMINGTON&quot;,
+    &quot;legalCountry&quot;: &quot;US&quot;,
+    &quot;legalPostalCode&quot;: &quot;19801&quot;,
+    &quot;hqCity&quot;: &quot;South San Francisco&quot;,
+    &quot;hqCountry&quot;: &quot;US&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2020-09-16T21:29:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-01-12T05:01:46Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-01-12T15:30:27Z&quot;,
+    &quot;bicCodes&quot;: [
+      &quot;SRPIUS66XXX&quot;
+    ],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: &quot;254900VYCQ4K0SLSXF22&quot;,
+    &quot;directParentName&quot;: &quot;STRIPE GLOBAL HOLDINGS INC.&quot;,
+    &quot;ultimateParentLei&quot;: &quot;254900VYCQ4K0SLSXF22&quot;,
+    &quot;ultimateParentName&quot;: &quot;STRIPE GLOBAL HOLDINGS INC.&quot;,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/549300CLHGIPTCYHQ143&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;529900PS42DHBKK96T97&quot;,
+    &quot;legalName&quot;: &quot;ProShares UltraShort Stripe&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;4FSX&quot;,
+    &quot;jurisdiction&quot;: &quot;US-DE&quot;,
+    &quot;legalCity&quot;: &quot;WILMINGTON&quot;,
+    &quot;legalCountry&quot;: &quot;US&quot;,
+    &quot;legalPostalCode&quot;: &quot;19808&quot;,
+    &quot;hqCity&quot;: &quot;BALTIMORE&quot;,
+    &quot;hqCountry&quot;: &quot;US&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-08-28T14:41:14Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-08-28T14:41:14Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-08-28T14:41:14Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/529900PS42DHBKK96T97&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;529900WT4MMBP1GOHS91&quot;,
+    &quot;legalName&quot;: &quot;2x Stripe ETF&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;4FSX&quot;,
+    &quot;jurisdiction&quot;: &quot;US-DE&quot;,
+    &quot;legalCity&quot;: &quot;WILMINGTON&quot;,
+    &quot;legalCountry&quot;: &quot;US&quot;,
+    &quot;legalPostalCode&quot;: &quot;19808&quot;,
+    &quot;hqCity&quot;: &quot;DOVER&quot;,
+    &quot;hqCountry&quot;: &quot;US&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-08-28T14:04:06Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-08-28T14:04:06Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-08-28T14:04:06Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/529900WT4MMBP1GOHS91&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;52990085AZIZAJV64796&quot;,
+    &quot;legalName&quot;: &quot;ProShares Ultra Stripe&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;4FSX&quot;,
+    &quot;jurisdiction&quot;: &quot;US-DE&quot;,
+    &quot;legalCity&quot;: &quot;WILMINGTON&quot;,
+    &quot;legalCountry&quot;: &quot;US&quot;,
+    &quot;legalPostalCode&quot;: &quot;19808&quot;,
+    &quot;hqCity&quot;: &quot;BALTIMORE&quot;,
+    &quot;hqCountry&quot;: &quot;US&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-03-26T08:26:57Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-03-26T08:26:57Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-03-26T08:26:57Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/52990085AZIZAJV64796&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;894500XJAOZKM5ACG947&quot;,
+    &quot;legalName&quot;: &quot;The Stripe B.V.&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;GENERAL&quot;,
+    &quot;legalFormId&quot;: &quot;54M6&quot;,
+    &quot;jurisdiction&quot;: &quot;NL&quot;,
+    &quot;legalCity&quot;: &quot;Jirnsum&quot;,
+    &quot;legalCountry&quot;: &quot;NL&quot;,
+    &quot;legalPostalCode&quot;: &quot;9011XM&quot;,
+    &quot;hqCity&quot;: &quot;Jirnsum&quot;,
+    &quot;hqCountry&quot;: &quot;NL&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2026-03-05T08:58:28Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-03-05T08:58:29Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-03-05T08:58:29Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/894500XJAOZKM5ACG947&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  },
+  {
+    &quot;lei&quot;: &quot;6354008T7VEFMGAE7B50&quot;,
+    &quot;legalName&quot;: &quot;STRIPE 132 (RE)&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+    &quot;entityCategory&quot;: &quot;FUND&quot;,
+    &quot;legalFormId&quot;: &quot;8888&quot;,
+    &quot;jurisdiction&quot;: &quot;IE&quot;,
+    &quot;legalCity&quot;: &quot;Dublin&quot;,
+    &quot;legalCountry&quot;: &quot;IE&quot;,
+    &quot;legalPostalCode&quot;: &quot;D02 X576&quot;,
+    &quot;hqCity&quot;: &quot;DUBLIN&quot;,
+    &quot;hqCountry&quot;: &quot;IE&quot;,
+    &quot;registrationStatus&quot;: &quot;ISSUED&quot;,
+    &quot;initialRegistrationDate&quot;: &quot;2024-12-17T00:00:00Z&quot;,
+    &quot;lastUpdateDate&quot;: &quot;2026-12-09T17:04:58Z&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-12-17T22:22:06Z&quot;,
+    &quot;bicCodes&quot;: [],
+    &quot;micCodes&quot;: [],
+    &quot;directParentLei&quot;: null,
+    &quot;directParentName&quot;: null,
+    &quot;ultimateParentLei&quot;: null,
+    &quot;ultimateParentName&quot;: null,
+    &quot;gleifUrl&quot;: &quot;https://search.gleif.org/#/record/6354008T7VEFMGAE7B50&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:47:26.336248+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/gleif-corporate-lei-graph</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~gleif-corporate-lei-graph/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;entityName&quot;: &quot;Stripe&quot;, &quot;fulltextQuery&quot;: &quot;&quot;, &quot;country&quot;: &quot;&quot;, &quot;registrationStatus&quot;: &quot;&quot;, &quot;entityStatus&quot;: &quot;ACTIVE&quot;, &quot;resolveParents&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;entityName&quot;: &quot;Stripe&quot;,
+  &quot;fulltextQuery&quot;: &quot;&quot;,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;registrationStatus&quot;: &quot;&quot;,
+  &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+  &quot;resolveParents&quot;: True,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/gleif-corporate-lei-graph&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;entityName&quot;: &quot;Stripe&quot;,
+  &quot;fulltextQuery&quot;: &quot;&quot;,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;registrationStatus&quot;: &quot;&quot;,
+  &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+  &quot;resolveParents&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/gleif-corporate-lei-graph&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~gleif-corporate-lei-graph/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;entityName&quot;: &quot;Stripe&quot;,
+  &quot;fulltextQuery&quot;: &quot;&quot;,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;registrationStatus&quot;: &quot;&quot;,
+  &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+  &quot;resolveParents&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run gleif-corporate-lei-graph&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~gleif-corporate-lei-graph/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;entityName&quot;: &quot;Stripe&quot;,
+      &quot;fulltextQuery&quot;: &quot;&quot;,
+      &quot;country&quot;: &quot;&quot;,
+      &quot;registrationStatus&quot;: &quot;&quot;,
+      &quot;entityStatus&quot;: &quot;ACTIVE&quot;,
+      &quot;resolveParents&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/gleif-corporate-lei-graph&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>gleif-corporate-lei-graph</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">entityName</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional legal name filter (filter[entity.legalName], e.g., &#x27;Stripe&#x27;, &#x27;Alphabet&#x27;, &#x27;JPMorgan&#x27;).</td></tr>
+<tr><td class="cell-mono">fulltextQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional fulltext search across LEI entity fields (filter[fulltext]). Leave empty when filtering strictly by legal name.</td></tr>
+<tr><td class="cell-mono">country</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter ISO country code for the entity&#x27;s legal address (e.g., &#x27;US&#x27;, &#x27;GB&#x27;, &#x27;DE&#x27;, &#x27;IE&#x27;).</td></tr>
+<tr><td class="cell-mono">registrationStatus</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional LEI registration status filter (filter[registration.status]).</td></tr>
+<tr><td class="cell-mono">entityStatus</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ACTIVE">ACTIVE</td><td>Optional legal entity operating status filter (filter[entity.status]).</td></tr>
+<tr><td class="cell-mono">resolveParents</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>When enabled, fetches linked direct-parent and ultimate-parent LEI records concurrently to populate directParentLei, directParentName, ultimateParentLei, and ultimateParentName.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized LEI records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/gleif-corporate-lei-graph straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with GLEIF Legal Entity Identifier (LEI) &amp; Parent Graph</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/gleif-corporate-lei-graph" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 55 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">B2B Enrichment &amp; Security</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="wikidata-company-entity-graph.html">Wikidata Corporate Entity Graph (LEI, ISIN, CIK, Ticker)</a></h3>
+    <p>Resolve corporate entity graphs via Wikidata SPARQL: LEI, SEC CIK, ISIN, stock tickers, parent &amp; subsidiary trees, headquarters, industries, and official websites with fast batched queries.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="wikidata-company-entity-graph.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/wikidata-company-entity-graph" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-form-d-reg-d-offerings.html">SEC Form D Private Placements &amp; VC Fundraising</a></h3>
+    <p>Query live US SEC EDGAR Form D and Form D/A Regulation D private placement filings via official EFTS search and primary XML parsing: issuer details, offering amounts, amount sold, minimum investment, investor count, exemptions, and executives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form-d-reg-d-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form-d-reg-d-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="fdic-bank-financials.html">FDIC Bank Financials, Institutions &amp; Failures API</a></h3>
+    <p>Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="fdic-bank-financials.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/fdic-bank-financials" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 55 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "lei": "894500EDC64T52PGFL08",
+    "legalName": "STRIPE",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "GENERAL",
+    "legalFormId": "3W7E",
+    "jurisdiction": "BE",
+    "legalCity": "Hoeilaart",
+    "legalCountry": "BE",
+    "legalPostalCode": "1560",
+    "hqCity": "Hoeilaart",
+    "hqCountry": "BE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2018-03-21T13:04:33Z",
+    "lastUpdateDate": "2026-03-07T06:03:03Z",
+    "nextRenewalDate": "2027-04-02T09:27:54Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/894500EDC64T52PGFL08",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "984500WERX9B5D13CC23",
+    "legalName": "Stripe 158",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "D02 X576",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-05-05T14:34:36Z",
+    "lastUpdateDate": "2026-06-28T14:44:58Z",
+    "nextRenewalDate": "2027-05-05T14:34:39Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/984500WERX9B5D13CC23",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "984500394F5A508CB252",
+    "legalName": "Stripe 157",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "D02 X576",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-05-01T14:09:10Z",
+    "lastUpdateDate": "2026-06-28T14:43:52Z",
+    "nextRenewalDate": "2027-05-01T14:09:13Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/984500394F5A508CB252",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "98450041E7D10F76E987",
+    "legalName": "STRIPE 156",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin 2",
+    "legalCountry": "IE",
+    "legalPostalCode": "D02 NX59",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-02-17T09:29:04Z",
+    "lastUpdateDate": "2026-05-20T06:18:42Z",
+    "nextRenewalDate": "2027-02-17T09:29:06Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/98450041E7D10F76E987",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400UDCXJZGGU4GP67",
+    "legalName": "STRIPE 151",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "2GV9",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": null,
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "LAPSED",
+    "initialRegistrationDate": "2025-09-28T23:00:00Z",
+    "lastUpdateDate": "2026-09-28T23:00:00Z",
+    "nextRenewalDate": "2026-09-28T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400UDCXJZGGU4GP67",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "6354007URUVNTUBDVM56",
+    "legalName": "STRIPE 152",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "2GV9",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": null,
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "LAPSED",
+    "initialRegistrationDate": "2025-09-03T23:00:00Z",
+    "lastUpdateDate": "2026-09-03T23:00:00Z",
+    "nextRenewalDate": "2026-09-03T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/6354007URUVNTUBDVM56",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400YNWCWHTGZOJH73",
+    "legalName": "STRIPE 138",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "D04 A4E0",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2025-05-28T23:00:00Z",
+    "lastUpdateDate": "2026-05-28T14:24:57Z",
+    "nextRenewalDate": "2027-05-28T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400YNWCWHTGZOJH73",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400HRTFJLAKITS212",
+    "legalName": "STRIPE 133",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "D02 X576",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2025-01-16T00:00:00Z",
+    "lastUpdateDate": "2026-10-01T12:33:24Z",
+    "nextRenewalDate": "2027-01-16T00:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400HRTFJLAKITS212",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400Y6XMINOAMOV222",
+    "legalName": "STRIPE 121",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": null,
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-10-01T23:00:00Z",
+    "lastUpdateDate": "2026-09-03T13:45:31Z",
+    "nextRenewalDate": "2027-10-01T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400Y6XMINOAMOV222",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400KIND1SJLQZLO77",
+    "legalName": "STRIPE 109",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": null,
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-10-01T23:00:00Z",
+    "lastUpdateDate": "2026-09-03T13:45:31Z",
+    "nextRenewalDate": "2027-10-01T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400KIND1SJLQZLO77",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400YIRJQHHJTFYT62",
+    "legalName": "STRIPE 130",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "2GV9",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "d02x576",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-09-18T23:00:00Z",
+    "lastUpdateDate": "2026-08-10T23:00:00Z",
+    "nextRenewalDate": "2027-09-18T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400YIRJQHHJTFYT62",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400WHVDNDK3IKHQ26",
+    "legalName": "STRIPE 128",
+    "otherNames": [
+      "STRIPE 119"
+    ],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "2GV9",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": null,
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-09-05T23:00:00Z",
+    "lastUpdateDate": "2026-07-07T23:00:00Z",
+    "nextRenewalDate": "2027-09-05T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400WHVDNDK3IKHQ26",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "635400OL14IILLXTO155",
+    "legalName": "STRIPE 126",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "d02x576",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-08-19T23:00:00Z",
+    "lastUpdateDate": "2026-07-30T20:22:22Z",
+    "nextRenewalDate": "2027-08-19T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/635400OL14IILLXTO155",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "6354005OSX2OWVO8BE36",
+    "legalName": "STRIPE 127",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "d02x576",
+    "hqCity": "Dublin",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-08-19T23:00:00Z",
+    "lastUpdateDate": "2026-07-30T20:29:01Z",
+    "nextRenewalDate": "2027-08-19T23:00:00Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/6354005OSX2OWVO8BE36",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "549300CLHGIPTCYHQ143",
+    "legalName": "STRIPE, LLC",
+    "otherNames": [
+      "STRIPE, INC."
+    ],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "GENERAL",
+    "legalFormId": "HZEH",
+    "jurisdiction": "US-DE",
+    "legalCity": "WILMINGTON",
+    "legalCountry": "US",
+    "legalPostalCode": "19801",
+    "hqCity": "South San Francisco",
+    "hqCountry": "US",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2020-09-16T21:29:00Z",
+    "lastUpdateDate": "2026-01-12T05:01:46Z",
+    "nextRenewalDate": "2027-01-12T15:30:27Z",
+    "bicCodes": [
+      "SRPIUS66XXX"
+    ],
+    "micCodes": [],
+    "directParentLei": "254900VYCQ4K0SLSXF22",
+    "directParentName": "STRIPE GLOBAL HOLDINGS INC.",
+    "ultimateParentLei": "254900VYCQ4K0SLSXF22",
+    "ultimateParentName": "STRIPE GLOBAL HOLDINGS INC.",
+    "gleifUrl": "https://search.gleif.org/#/record/549300CLHGIPTCYHQ143",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "529900PS42DHBKK96T97",
+    "legalName": "ProShares UltraShort Stripe",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "4FSX",
+    "jurisdiction": "US-DE",
+    "legalCity": "WILMINGTON",
+    "legalCountry": "US",
+    "legalPostalCode": "19808",
+    "hqCity": "BALTIMORE",
+    "hqCountry": "US",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-08-28T14:41:14Z",
+    "lastUpdateDate": "2026-08-28T14:41:14Z",
+    "nextRenewalDate": "2027-08-28T14:41:14Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/529900PS42DHBKK96T97",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "529900WT4MMBP1GOHS91",
+    "legalName": "2x Stripe ETF",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "4FSX",
+    "jurisdiction": "US-DE",
+    "legalCity": "WILMINGTON",
+    "legalCountry": "US",
+    "legalPostalCode": "19808",
+    "hqCity": "DOVER",
+    "hqCountry": "US",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-08-28T14:04:06Z",
+    "lastUpdateDate": "2026-08-28T14:04:06Z",
+    "nextRenewalDate": "2027-08-28T14:04:06Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/529900WT4MMBP1GOHS91",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "52990085AZIZAJV64796",
+    "legalName": "ProShares Ultra Stripe",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "4FSX",
+    "jurisdiction": "US-DE",
+    "legalCity": "WILMINGTON",
+    "legalCountry": "US",
+    "legalPostalCode": "19808",
+    "hqCity": "BALTIMORE",
+    "hqCountry": "US",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-03-26T08:26:57Z",
+    "lastUpdateDate": "2026-03-26T08:26:57Z",
+    "nextRenewalDate": "2027-03-26T08:26:57Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/52990085AZIZAJV64796",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "894500XJAOZKM5ACG947",
+    "legalName": "The Stripe B.V.",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "GENERAL",
+    "legalFormId": "54M6",
+    "jurisdiction": "NL",
+    "legalCity": "Jirnsum",
+    "legalCountry": "NL",
+    "legalPostalCode": "9011XM",
+    "hqCity": "Jirnsum",
+    "hqCountry": "NL",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2026-03-05T08:58:28Z",
+    "lastUpdateDate": "2026-03-05T08:58:29Z",
+    "nextRenewalDate": "2027-03-05T08:58:29Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/894500XJAOZKM5ACG947",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  },
+  {
+    "lei": "6354008T7VEFMGAE7B50",
+    "legalName": "STRIPE 132 (RE)",
+    "otherNames": [],
+    "entityStatus": "ACTIVE",
+    "entityCategory": "FUND",
+    "legalFormId": "8888",
+    "jurisdiction": "IE",
+    "legalCity": "Dublin",
+    "legalCountry": "IE",
+    "legalPostalCode": "D02 X576",
+    "hqCity": "DUBLIN",
+    "hqCountry": "IE",
+    "registrationStatus": "ISSUED",
+    "initialRegistrationDate": "2024-12-17T00:00:00Z",
+    "lastUpdateDate": "2026-12-09T17:04:58Z",
+    "nextRenewalDate": "2027-12-17T22:22:06Z",
+    "bicCodes": [],
+    "micCodes": [],
+    "directParentLei": null,
+    "directParentName": null,
+    "ultimateParentLei": null,
+    "ultimateParentName": null,
+    "gleifUrl": "https://search.gleif.org/#/record/6354008T7VEFMGAE7B50",
+    "scrapedAt": "2026-12-17T15:47:26.336248+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'gleif-corporate-lei-graph-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -83,6 +83,16 @@ EXPECTED_SLUGS = {
     "cms-open-payments-pharma",
     "fdic-bank-financials",
     "treasury-fiscal-debt",
+    "openfda-fda-recalls-events",
+    "nih-reporter-biomed-grants",
+    "federal-register-regulations",
+    "gleif-corporate-lei-graph",
+    "propublica-nonprofit-990",
+    "europepmc-biomed-publications",
+    "sec-form-d-reg-d-offerings",
+    "defillama-yields-tvl-intel",
+    "cpsc-product-recalls",
+    "arxiv-ai-research-preprints",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -106,20 +116,30 @@ HARD_PROTOCOL_PRICES = {
     "cms-open-payments-pharma": 0.003,
     "fdic-bank-financials": 0.002,
     "treasury-fiscal-debt": 0.002,
+    "openfda-fda-recalls-events": 0.002,
+    "nih-reporter-biomed-grants": 0.0025,
+    "federal-register-regulations": 0.002,
+    "gleif-corporate-lei-graph": 0.002,
+    "propublica-nonprofit-990": 0.002,
+    "europepmc-biomed-publications": 0.002,
+    "sec-form-d-reg-d-offerings": 0.002,
+    "defillama-yields-tvl-intel": 0.002,
+    "cpsc-product-recalls": 0.002,
+    "arxiv-ai-research-preprints": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 45 Actors)
+# 1. Catalog & Client Method Coverage (All 55 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_45_actors() -> None:
-    assert len(ACTORS) == 45
+def test_catalog_contains_all_55_actors() -> None:
+    assert len(ACTORS) == 55
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 45
-    assert len(EXPECTED_SLUGS) == 45
-    assert len(HARD_PROTOCOL_PRICES) == 20
+    assert len({a.method_name for a in ACTORS}) == 55
+    assert len(EXPECTED_SLUGS) == 55
+    assert len(HARD_PROTOCOL_PRICES) == 30
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -130,7 +150,7 @@ def test_catalog_contains_all_45_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_45_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_55_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -167,10 +187,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
     assert est.store_url == "https://apify.com/murmuring_booth/sec-form-d-startup-leads"
 
     assert len(list_actors(search="dmarc")) >= 1
-    assert len(list_actors(category="Startups")) == 3
-    assert len(list_actors(category="Financial")) == 6
-    assert len(list_actors(category="Healthcare")) == 6
-    assert len(list_actors(category="Government")) == 8
+    assert len(list_actors(category="Startups")) == 4
+    assert len(list_actors(category="Financial")) == 8
+    assert len(list_actors(category="Healthcare")) == 9
+    assert len(list_actors(category="Government")) == 11
+    assert len(list_actors(category="Web & Crypto")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
         hard_spec = get_actor(slug)
@@ -243,7 +264,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_20_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_30_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -315,8 +336,86 @@ def test_sync_client_all_20_hard_protocol_methods_mock_transport() -> None:
             security_filter="Treasury Bills",
             max_records=15,
         )
+        client.scrape_openfda_recalls_events(
+            dataset="device_enforcement",
+            classification="Class I",
+            status="Ongoing",
+            state_code="CA",
+            max_records=10,
+        )
+        client.search_nih_biomed_grants(
+            search_text="CRISPR",
+            fiscal_year=2026,
+            org_state="MA",
+            min_award_amount=100000,
+            active_only=True,
+            max_records=10,
+        )
+        client.fetch_federal_register_rules(
+            document_type="PRORULE",
+            search_term="artificial intelligence",
+            agency_slug="securities-and-exchange-commission",
+            published_since="2026-01-01",
+            significant_only=True,
+            sort_order="newest",
+            max_records=10,
+        )
+        client.fetch_gleif_lei_records(
+            entity_name="Stripe",
+            country="US",
+            registration_status="ISSUED",
+            entity_status="ACTIVE",
+            resolve_parents=True,
+            max_records=10,
+        )
+        client.search_propublica_990_orgs(
+            query="research foundation",
+            state_code="NY",
+            ntee_group=4,
+            subsection_code=3,
+            fetch_latest_filing=True,
+            max_records=10,
+        )
+        client.search_europepmc_publications(
+            search_query="mRNA vaccine",
+            pub_year=2025,
+            open_access_only=True,
+            has_grant_only=True,
+            max_records=10,
+        )
+        client.fetch_sec_form_d_offerings(
+            date_range="7d",
+            search_query="biotech",
+            state_filter="CA",
+            include_amendments=False,
+            min_offering_usd=1_000_000,
+            max_records=10,
+        )
+        client.fetch_defillama_tvl_yields(
+            dataset="yield_pools",
+            chain_filter="Ethereum",
+            category_or_project="aave-v3",
+            stablecoin_only=True,
+            min_tvl_usd=5_000_000,
+            min_apy_pct=4.5,
+            sort_by="apy",
+            max_records=15,
+        )
+        client.search_cpsc_recalls(
+            recall_date_start="2025-01-01",
+            search_query="lithium-ion",
+            product_name="battery",
+            max_records=10,
+        )
+        client.search_arxiv_preprints(
+            category="cs.LG",
+            search_query="transformer",
+            sort_by="relevance",
+            sort_order="descending",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 20
+    assert len(requests_log) == 30
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -393,6 +492,114 @@ def test_sync_client_all_20_hard_protocol_methods_mock_transport() -> None:
                 "startDate": "2026-01-01",
                 "securityFilter": "Treasury Bills",
                 "maxRecords": 15,
+            },
+        ),
+        (
+            "openfda-fda-recalls-events",
+            {
+                "dataset": "device_enforcement",
+                "classification": "Class I",
+                "status": "Ongoing",
+                "stateCode": "CA",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nih-reporter-biomed-grants",
+            {
+                "searchText": "CRISPR",
+                "fiscalYear": 2026,
+                "orgState": "MA",
+                "minAwardAmount": 100000,
+                "activeOnly": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "federal-register-regulations",
+            {
+                "documentType": "PRORULE",
+                "searchTerm": "artificial intelligence",
+                "agencySlug": "securities-and-exchange-commission",
+                "publishedSince": "2026-01-01",
+                "significantOnly": True,
+                "sortOrder": "newest",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "gleif-corporate-lei-graph",
+            {
+                "entityName": "Stripe",
+                "country": "US",
+                "registrationStatus": "ISSUED",
+                "entityStatus": "ACTIVE",
+                "resolveParents": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "propublica-nonprofit-990",
+            {
+                "query": "research foundation",
+                "stateCode": "NY",
+                "nteeGroup": 4,
+                "subsectionCode": 3,
+                "fetchLatestFiling": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "europepmc-biomed-publications",
+            {
+                "searchQuery": "mRNA vaccine",
+                "pubYear": 2025,
+                "openAccessOnly": True,
+                "hasGrantOnly": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-form-d-reg-d-offerings",
+            {
+                "dateRange": "7d",
+                "searchQuery": "biotech",
+                "stateFilter": "CA",
+                "includeAmendments": False,
+                "minOfferingUsd": 1_000_000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-yields-tvl-intel",
+            {
+                "dataset": "yield_pools",
+                "chainFilter": "Ethereum",
+                "categoryOrProject": "aave-v3",
+                "stablecoinOnly": True,
+                "minTvlUsd": 5_000_000,
+                "minApyPct": 4.5,
+                "sortBy": "apy",
+                "maxRecords": 15,
+            },
+        ),
+        (
+            "cpsc-product-recalls",
+            {
+                "recallDateStart": "2025-01-01",
+                "searchQuery": "lithium-ion",
+                "productName": "battery",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "arxiv-ai-research-preprints",
+            {
+                "category": "cs.LG",
+                "searchQuery": "transformer",
+                "sortBy": "relevance",
+                "sortOrder": "descending",
+                "maxRecords": 10,
             },
         ),
     ]
@@ -550,9 +757,19 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
             await client.scrape_cms_open_payments(payer_name="", drug_or_device_name="ELIQUIS", max_records=5)
             await client.fetch_fdic_bank_financials(dataset="institutions", bank_name="JPMorgan Chase", max_records=5)
             await client.fetch_treasury_fiscal_data(dataset="avg_interest_rates", security_filter="Treasury Bills", max_records=5)
+            await client.scrape_openfda_recalls_events(dataset="device_events", search_query="pacemaker", max_records=5)
+            await client.search_nih_biomed_grants(search_text="mRNA", org_state="CA", max_records=5)
+            await client.fetch_federal_register_rules(document_type="", search_term="PFAS", max_records=5)
+            await client.fetch_gleif_lei_records(fulltext_query="Alphabet", resolve_parents=False, max_records=5)
+            await client.search_propublica_990_orgs(query="climate", state_code="DC", max_records=5)
+            await client.search_europepmc_publications(search_query="CRISPR", pub_year=2025, max_records=5)
+            await client.fetch_sec_form_d_offerings(date_range="30d", state_filter="NY", min_offering_usd=500000, max_records=5)
+            await client.fetch_defillama_tvl_yields(dataset="protocols", search_query="lido", min_tvl_usd=0, max_records=5)
+            await client.search_cpsc_recalls(recall_date_end="2026-12-31", manufacturer="Samsung", max_records=5)
+            await client.search_arxiv_preprints(category="", search_query="diffusion", max_records=5)
 
     asyncio.run(_run())
-    assert len(captured) == 11
+    assert len(captured) == 21
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -565,6 +782,16 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
         ("cms-open-payments-pharma", {"payerName": "", "drugOrDeviceName": "ELIQUIS", "maxRecords": 5}),
         ("fdic-bank-financials", {"dataset": "institutions", "bankName": "JPMorgan Chase", "maxRecords": 5}),
         ("treasury-fiscal-debt", {"dataset": "avg_interest_rates", "securityFilter": "Treasury Bills", "maxRecords": 5}),
+        ("openfda-fda-recalls-events", {"dataset": "device_events", "searchQuery": "pacemaker", "maxRecords": 5}),
+        ("nih-reporter-biomed-grants", {"searchText": "mRNA", "orgState": "CA", "maxRecords": 5}),
+        ("federal-register-regulations", {"documentType": "", "searchTerm": "PFAS", "maxRecords": 5}),
+        ("gleif-corporate-lei-graph", {"fulltextQuery": "Alphabet", "resolveParents": False, "maxRecords": 5}),
+        ("propublica-nonprofit-990", {"query": "climate", "stateCode": "DC", "maxRecords": 5}),
+        ("europepmc-biomed-publications", {"searchQuery": "CRISPR", "pubYear": 2025, "maxRecords": 5}),
+        ("sec-form-d-reg-d-offerings", {"dateRange": "30d", "stateFilter": "NY", "minOfferingUsd": 500000, "maxRecords": 5}),
+        ("defillama-yields-tvl-intel", {"dataset": "protocols", "searchQuery": "lido", "minTvlUsd": 0, "maxRecords": 5}),
+        ("cpsc-product-recalls", {"recallDateEnd": "2026-12-31", "manufacturer": "Samsung", "maxRecords": 5}),
+        ("arxiv-ai-research-preprints", {"category": "", "searchQuery": "diffusion", "maxRecords": 5}),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -625,7 +852,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 45
+    assert len(openai_tools) == 55
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -634,7 +861,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 45
+    assert len(anthropic_tools) == 55
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -647,13 +874,15 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"cveId": "CVE-2026-131524", "isCisaKev": True}])
         if "sec-xbrl-financial-facts" in str(request.url):
             return httpx.Response(200, json=[{"ticker": "NVDA", "concept": "Revenues"}])
+        if "gleif-corporate-lei-graph" in str(request.url):
+            return httpx.Response(200, json=[{"lei": "894500EDC64T52PGFL08", "legalName": "STRIPE"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 45
-        assert len(build_langchain_tools(client)) == 45
-        assert len(build_crewai_tools(client)) == 45
+        assert len(agent_tools) == 55
+        assert len(build_langchain_tools(client)) == 55
+        assert len(build_crewai_tools(client)) == 55
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -678,6 +907,13 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         )
         assert res_nvd[0]["isCisaKev"] is True
 
+        res_gleif = dispatch_tool_call(
+            client,
+            "fetch_gleif_lei_records",
+            json.dumps({"entityName": "Stripe", "maxRecords": 5}),
+        )
+        assert res_gleif[0]["lei"] == "894500EDC64T52PGFL08"
+
         # FastMCP mock registration
         registered_map: dict[str, Any] = {}
 
@@ -690,14 +926,16 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 45
-        assert len(registered_map) == 45
+        assert len(names) == 55
+        assert len(registered_map) == 55
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
         assert mcp_sec({"tickers": ["NVDA"]})[0]["transactionCode"] == "S"
         _, mcp_xbrl = registered_map["fetch_sec_xbrl_facts"]
         assert mcp_xbrl({"tickers": ["NVDA"]})[0]["concept"] == "Revenues"
+        _, mcp_gleif = registered_map["fetch_gleif_lei_records"]
+        assert mcp_gleif({"entityName": "Stripe"})[0]["legalName"] == "STRIPE"
 
 
 # ---------------------------------------------------------------------------
@@ -720,12 +958,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "openfda-maude-device-events" in out
     assert "clinicaltrials-gov-biotech" in out
     assert "treasury-fiscal-debt" in out
+    assert "openfda-fda-recalls-events" in out
+    assert "gleif-corporate-lei-graph" in out
+    assert "arxiv-ai-research-preprints" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 45
+    assert len(catalog_json) == 55
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -749,6 +990,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     ct_cost_json = json.loads(capsys.readouterr().out)
     assert ct_cost_json["estimated_cost_usd"] == pytest.approx(4.0)
+
+    rc = cli_main(["cost", "nih-reporter-biomed-grants", "--items", "1000", "--json"])
+    assert rc == 0
+    nih_cost_json = json.loads(capsys.readouterr().out)
+    assert nih_cost_json["estimated_cost_usd"] == pytest.approx(2.5)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"
