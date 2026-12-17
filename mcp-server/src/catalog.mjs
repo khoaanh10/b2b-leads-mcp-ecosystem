@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 76 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 79 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -4075,6 +4075,163 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'dexscreener_token_pools',
+    slug: 'dexscreener-token-pools',
+    title: 'DexScreener Live DEX Liquidity, Volume & Token API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract real-time DEX token pools, liquidity, 24h volume, buys/sells, price changes, FDV, and top boosted tokens across Solana, Base, Ethereum, Arbitrum, and 50+ chains via the official DexScreener REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        mode: {
+          type: 'string',
+          description:
+            "DexScreener endpoint mode: 'SEARCH' queries DEX pools by token symbol, pair, or address; 'BOOSTED_TOP' fetches top boosted tokens and resolves their live pools.",
+          enum: ['SEARCH', 'BOOSTED_TOP'],
+          default: 'SEARCH',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Token symbol, pair, or contract address query used in 'SEARCH' mode (e.g., 'SOL USDC', 'WETH USDC', or comma-separated queries like 'SOL USDC, WETH USDC').",
+          default: 'SOL USDC',
+        },
+        chainFilter: {
+          type: 'string',
+          description:
+            "Optional DexScreener chain ID filter (e.g., 'solana', 'base', 'ethereum', 'arbitrum', 'bsc'). Leave empty to include all chains.",
+          default: '',
+        },
+        minLiquidityUsd: {
+          type: 'number',
+          description: 'Minimum pool liquidity in USD (0 to 100,000,000,000). Set to 0 to include pools of any liquidity tier.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 1000,
+        },
+        minVolume24hUsd: {
+          type: 'number',
+          description: 'Minimum 24-hour trading volume in USD (0 to 100,000,000,000). Set to 0 to include all volume tiers.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized DEX pool records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'imf_weo_macro_forecasts',
+    slug: 'imf-weo-macro-forecasts',
+    title: 'IMF World Economic Outlook Macro Forecasts API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract structured IMF World Economic Outlook (WEO) country macroeconomic forecasts (real GDP growth, CPI inflation, nominal GDP, GDP per capita, government debt, unemployment, current account) via the official IMF DataMapper API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        indicatorCode: {
+          type: 'string',
+          description: 'Official IMF World Economic Outlook indicator code to extract from the IMF DataMapper API.',
+          enum: ['NGDP_RPCH', 'PCPIPCH', 'NGDPD', 'NGDPDPC', 'GGXWDG_NGDP', 'LUR', 'BCA_NGDPD'],
+          default: 'NGDP_RPCH',
+        },
+        countryCodes: {
+          type: 'array',
+          description:
+            'Optional list of 3-letter ISO country codes (e.g., USA, CHN, DEU, JPN, IND, GBR, VNM). Leave empty ([]) to extract all available sovereign countries (or include regional aggregates when includeAggregates is enabled).',
+          items: { type: 'string' },
+          default: [],
+        },
+        startYear: {
+          type: 'integer',
+          description: "First calendar year (inclusive) to include in each country's forecast time series (1980 to 2035).",
+          minimum: 1980,
+          maximum: 2035,
+          default: 2024,
+        },
+        endYear: {
+          type: 'integer',
+          description: "Last calendar year (inclusive) to include in each country's forecast time series (1980 to 2035).",
+          minimum: 1980,
+          maximum: 2035,
+          default: 2029,
+        },
+        includeAggregates: {
+          type: 'boolean',
+          description:
+            'When enabled, includes IMF regional and analytical group aggregates (e.g., WEOWORLD, EURO, ADVEC, AFQ) alongside sovereign countries. When disabled, returns only sovereign countries.',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized IMF WEO forecast records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'hackernews_yc_hiring_launches',
+    slug: 'hackernews-yc-hiring-launches',
+    title: "Hacker News Who's Hiring & Show HN Startup Leads",
+    category: 'Hiring & Jobs',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract structured startup job postings from Ask HN: Who is hiring? threads and Show HN product launches via the official Hacker News Algolia Search API v1, including company names, roles, locations, remote flags, salaries, emails, and URLs ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        mode: {
+          type: 'string',
+          description:
+            "Hacker News data stream to extract: 'WHO_IS_HIRING' (latest monthly Ask HN: Who is hiring? top-level company job postings) or 'SHOW_HN' (recent Show HN startup and product launches).",
+          enum: ['WHO_IS_HIRING', 'SHOW_HN'],
+          default: 'WHO_IS_HIRING',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional keyword, technology stack, role, or location filter passed directly to the Hacker News Algolia API (e.g., 'Python', 'AI', 'Remote', 'San Francisco'). Leave empty to fetch all posts.",
+          default: '',
+        },
+        remoteOnly: {
+          type: 'boolean',
+          description: 'When enabled, returns only posts where remote work is mentioned (isRemote = true).',
+          default: false,
+        },
+        minPoints: {
+          type: 'integer',
+          description: 'Minimum Hacker News upvote points required in SHOW_HN mode (0 to 10,000). Set to 0 to include all Show HN launches.',
+          minimum: 0,
+          maximum: 10000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized Hacker News hiring or launch records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -4119,7 +4276,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 76 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 79 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -4198,7 +4355,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 78 MCP tool definitions (2 helper meta-tools + 76 Apify Actor tools).
+ * Returns all 81 MCP tool definitions (2 helper meta-tools + 79 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

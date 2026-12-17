@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 76 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 79 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 35 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 28 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 37 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 30 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (35 Ready-to-Import Blueprints)
+## 1. n8n Workflows (37 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -58,10 +58,12 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 33 | [`33-wikimedia-attention-quant-signal.json`](./n8n/33-wikimedia-attention-quant-signal.json) | `wikimedia-brand-attention` | Daily UTC Wikimedia REST v1 7d-vs-7d Wikipedia pageview momentum & Wikidata QID quant attention signal feed |
 | 34 | [`34-pypi-ai-sdk-growth-tracker.json`](./n8n/34-pypi-ai-sdk-growth-tracker.json) | `pypistats-python-downloads` | Weekly PyPI JSON & PyPIStats REST API Python AI/data SDK download velocity, `requiresPython` floors, licenses & author emails tracker |
 | 35 | [`35-defillama-tvl-nasa-eonet-monitor.json`](./n8n/35-defillama-tvl-nasa-eonet-monitor.json) | `defillama-protocols-tvl`, `nasa-eonet-natural-hazards` | Parallel DefiLlama protocol TVL, 1d/7d flows & audit tracker + live NASA EONET v3 wildfires, cyclones & volcanoes macro risk feed |
+| 36 | [`36-dexscreener-liquidity-momentum-radar.json`](./n8n/36-dexscreener-liquidity-momentum-radar.json) | `dexscreener-token-pools` | Every-4h DexScreener boosted token & DEX pool liquidity, 1h/24h volume, and buy/sell pressure momentum radar to Sheets & Slack |
+| 37 | [`37-hn-hiring-yc-imf-macro-tracker.json`](./n8n/37-hn-hiring-yc-imf-macro-tracker.json) | `hackernews-yc-hiring-launches`, `imf-weo-macro-forecasts` | Parallel Hacker News Who's Hiring / Show HN startup lead stream + IMF World Economic Outlook (WEO) country GDP & inflation forecasts tracker |
 
 ---
 
-## 2. Make.com Blueprints (28 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (30 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -93,6 +95,8 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 26 | [`26-rubygems-mfa-security-outreach.json`](./make/26-rubygems-mfa-security-outreach.json) | `rubygems-maintainer-leads` | HTTP -> Iterator -> Router (RubyGems MFA Security Sheet + >=100k DL No-MFA Slack Alert) |
 | 27 | [`27-pypi-maintainer-devrel-outreach.json`](./make/27-pypi-maintainer-devrel-outreach.json) | `pypistats-python-downloads` | HTTP -> Iterator -> Router (PyPI DevRel Leads Sheet + >=10M Monthly DL Email Slack Alert) |
 | 28 | [`28-nasa-eonet-catastrophe-alerts.json`](./make/28-nasa-eonet-catastrophe-alerts.json) | `nasa-eonet-natural-hazards` | HTTP -> Iterator -> Router (NASA EONET Hazard Ledger Sheet + Active Severe Hazard Slack Alert) |
+| 29 | [`29-hackernews-yc-recruiting-crm.json`](./make/29-hackernews-yc-recruiting-crm.json) | `hackernews-yc-hiring-launches` | HTTP -> Iterator -> Router (HN YC Recruiting CRM Sheet + Remote/Salary/Email Slack Alert) |
+| 30 | [`30-dexscreener-solana-base-alerts.json`](./make/30-dexscreener-solana-base-alerts.json) | `dexscreener-token-pools` | HTTP -> Iterator -> Router (DexScreener Pools Sheet + >=$25k Solana/Base Liquidity Slack Alert) |
 
 ---
 
@@ -114,9 +118,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (51 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (54 APIs)
 
-All 51 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 54 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -173,8 +177,11 @@ All 51 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 49 | `pypistats-python-downloads` | `$2.00` | `{"packages": ["fastapi", "pydantic", "openai", "anthropic", "langchain"], "minMonthlyDownloads": 0, "maxRecords": 20}` | [Docs](../docs/tools/pypistats-python-downloads.html) · [Store](https://apify.com/murmuring_booth/pypistats-python-downloads) |
 | 50 | `defillama-protocols-tvl` | `$2.00` | `{"sortBy": "TVL_DESC", "category": "Lending", "minTvlUsd": 1000000, "maxRecords": 20}` | [Docs](../docs/tools/defillama-protocols-tvl.html) · [Store](https://apify.com/murmuring_booth/defillama-protocols-tvl) |
 | 51 | `nasa-eonet-natural-hazards` | `$2.00` | `{"status": "open", "category": "ALL", "days": 180, "maxRecords": 20}` | [Docs](../docs/tools/nasa-eonet-natural-hazards.html) · [Store](https://apify.com/murmuring_booth/nasa-eonet-natural-hazards) |
+| 52 | `dexscreener-token-pools` | `$2.00` | `{"mode": "SEARCH", "searchQuery": "SOL USDC", "minLiquidityUsd": 1000, "maxRecords": 20}` | [Docs](../docs/tools/dexscreener-token-pools.html) · [Store](https://apify.com/murmuring_booth/dexscreener-token-pools) |
+| 53 | `imf-weo-macro-forecasts` | `$2.00` | `{"indicatorCode": "NGDP_RPCH", "startYear": 2024, "endYear": 2029, "includeAggregates": false, "maxRecords": 20}` | [Docs](../docs/tools/imf-weo-macro-forecasts.html) · [Store](https://apify.com/murmuring_booth/imf-weo-macro-forecasts) |
+| 54 | `hackernews-yc-hiring-launches` | `$2.00` | `{"mode": "WHO_IS_HIRING", "searchQuery": "", "remoteOnly": false, "maxRecords": 20}` | [Docs](../docs/tools/hackernews-yc-hiring-launches.html) · [Store](https://apify.com/murmuring_booth/hackernews-yc-hiring-launches) |
 
 ---
 
-## Explore All 76 Commercial Actors
+## Explore All 79 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

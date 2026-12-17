@@ -114,6 +114,9 @@ EXPECTED_SLUGS = {
     "pypistats-python-downloads",
     "defillama-protocols-tvl",
     "nasa-eonet-natural-hazards",
+    "dexscreener-token-pools",
+    "imf-weo-macro-forecasts",
+    "hackernews-yc-hiring-launches",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -168,20 +171,23 @@ HARD_PROTOCOL_PRICES = {
     "pypistats-python-downloads": 0.002,
     "defillama-protocols-tvl": 0.002,
     "nasa-eonet-natural-hazards": 0.002,
+    "dexscreener-token-pools": 0.002,
+    "imf-weo-macro-forecasts": 0.002,
+    "hackernews-yc-hiring-launches": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 76 Actors)
+# 1. Catalog & Client Method Coverage (All 79 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_76_actors() -> None:
-    assert len(ACTORS) == 76
+def test_catalog_contains_all_79_actors() -> None:
+    assert len(ACTORS) == 79
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 76
-    assert len(EXPECTED_SLUGS) == 76
-    assert len(HARD_PROTOCOL_PRICES) == 51
+    assert len({a.method_name for a in ACTORS}) == 79
+    assert len(EXPECTED_SLUGS) == 79
+    assert len(HARD_PROTOCOL_PRICES) == 54
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -192,7 +198,7 @@ def test_catalog_contains_all_76_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_76_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_79_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -230,11 +236,12 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 5
-    assert len(list_actors(category="Financial")) == 12
+    assert len(list_actors(category="Financial")) == 13
     assert len(list_actors(category="Healthcare")) == 12
     assert len(list_actors(category="Government")) == 22
     assert len(list_actors(category="B2B Enrichment")) == 6
-    assert len(list_actors(category="Web & Crypto")) == 4
+    assert len(list_actors(category="Web & Crypto")) == 5
+    assert len(list_actors(category="Jobs & Recruiting")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
         hard_spec = get_actor(slug)
@@ -307,7 +314,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_51_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_54_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -612,8 +619,31 @@ def test_sync_client_all_51_hard_protocol_methods_mock_transport() -> None:
             search_query="Cyclone",
             max_records=10,
         )
+        client.search_dexscreener_pools(
+            mode="SEARCH",
+            search_query="SOL USDC",
+            chain_filter="base",
+            min_liquidity_usd=1000,
+            min_volume_24h_usd=50000,
+            max_records=10,
+        )
+        client.fetch_imf_weo_forecasts(
+            indicator_code="NGDP_RPCH",
+            country_codes=["USA", "VNM"],
+            start_year=2024,
+            end_year=2029,
+            include_aggregates=False,
+            max_records=10,
+        )
+        client.scrape_hackernews_hiring_launches(
+            mode="WHO_IS_HIRING",
+            search_query="Python",
+            remote_only=True,
+            min_points=0,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 51
+    assert len(requests_log) == 54
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1018,6 +1048,38 @@ def test_sync_client_all_51_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "dexscreener-token-pools",
+            {
+                "mode": "SEARCH",
+                "searchQuery": "SOL USDC",
+                "chainFilter": "base",
+                "minLiquidityUsd": 1000,
+                "minVolume24hUsd": 50000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "imf-weo-macro-forecasts",
+            {
+                "indicatorCode": "NGDP_RPCH",
+                "countryCodes": ["USA", "VNM"],
+                "startYear": 2024,
+                "endYear": 2029,
+                "includeAggregates": False,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "hackernews-yc-hiring-launches",
+            {
+                "mode": "WHO_IS_HIRING",
+                "searchQuery": "Python",
+                "remoteOnly": True,
+                "minPoints": 0,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1326,9 +1388,31 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 search_query="Wildfire",
                 max_records=5,
             )
+            await client.search_dexscreener_pools(
+                mode="BOOSTED_TOP",
+                chain_filter="solana",
+                min_liquidity_usd=5000,
+                min_volume_24h_usd=10000,
+                max_records=5,
+            )
+            await client.fetch_imf_weo_forecasts(
+                indicator_code="PCPIPCH",
+                country_codes=["DEU", "JPN"],
+                start_year=2025,
+                end_year=2028,
+                include_aggregates=True,
+                max_records=5,
+            )
+            await client.scrape_hackernews_hiring_launches(
+                mode="SHOW_HN",
+                search_query="AI",
+                remote_only=False,
+                min_points=10,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 42
+    assert len(captured) == 45
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1552,6 +1636,37 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "dexscreener-token-pools",
+            {
+                "mode": "BOOSTED_TOP",
+                "chainFilter": "solana",
+                "minLiquidityUsd": 5000,
+                "minVolume24hUsd": 10000,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "imf-weo-macro-forecasts",
+            {
+                "indicatorCode": "PCPIPCH",
+                "countryCodes": ["DEU", "JPN"],
+                "startYear": 2025,
+                "endYear": 2028,
+                "includeAggregates": True,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "hackernews-yc-hiring-launches",
+            {
+                "mode": "SHOW_HN",
+                "searchQuery": "AI",
+                "remoteOnly": False,
+                "minPoints": 10,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1612,7 +1727,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 76
+    assert len(openai_tools) == 79
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1621,7 +1736,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 76
+    assert len(anthropic_tools) == 79
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1656,13 +1771,19 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"slug": "binance-cex", "tvlUsd": 95883992427.2}])
         if "nasa-eonet-natural-hazards" in str(request.url):
             return httpx.Response(200, json=[{"eventId": "EONET_27088", "title": "Tropical Cyclone Yani"}])
+        if "dexscreener-token-pools" in str(request.url):
+            return httpx.Response(200, json=[{"chainId": "base", "baseSymbol": "SOL", "liquidityUsd": 237231.47}])
+        if "imf-weo-macro-forecasts" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "NGDP_RPCH:SDN", "countryCode": "SDN", "latestValue": 8.0}])
+        if "hackernews-yc-hiring-launches" in str(request.url):
+            return httpx.Response(200, json=[{"objectId": "50916734", "companyName": "Osean Labs K.K.", "isRemote": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 76
-        assert len(build_langchain_tools(client)) == 76
-        assert len(build_crewai_tools(client)) == 76
+        assert len(agent_tools) == 79
+        assert len(build_langchain_tools(client)) == 79
+        assert len(build_crewai_tools(client)) == 79
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1706,8 +1827,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 76
-        assert len(registered_map) == 76
+        assert len(names) == 79
+        assert len(registered_map) == 79
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1736,6 +1857,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_llama({"chain": "Ethereum"})[0]["slug"] == "binance-cex"
         _, mcp_eonet = registered_map["fetch_nasa_eonet_hazards"]
         assert mcp_eonet({"status": "open"})[0]["eventId"] == "EONET_27088"
+        _, mcp_dex = registered_map["search_dexscreener_pools"]
+        assert mcp_dex({"searchQuery": "SOL USDC"})[0]["baseSymbol"] == "SOL"
+        _, mcp_imf = registered_map["fetch_imf_weo_forecasts"]
+        assert mcp_imf({"indicatorCode": "NGDP_RPCH"})[0]["countryCode"] == "SDN"
+        _, mcp_hn = registered_map["scrape_hackernews_hiring_launches"]
+        assert mcp_hn({"mode": "WHO_IS_HIRING"})[0]["companyName"] == "Osean Labs K.K."
 
 
 # ---------------------------------------------------------------------------
@@ -1782,12 +1909,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "pypistats-python-downloads" in out
     assert "defillama-protocols-tvl" in out
     assert "nasa-eonet-natural-hazards" in out
+    assert "dexscreener-token-pools" in out
+    assert "imf-weo-macro-forecasts" in out
+    assert "hackernews-yc-hiring-launches" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 76
+    assert len(catalog_json) == 79
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -1836,6 +1966,21 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     pypi_cost_json = json.loads(capsys.readouterr().out)
     assert pypi_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "dexscreener-token-pools", "--items", "1000", "--json"])
+    assert rc == 0
+    dex_cost_json = json.loads(capsys.readouterr().out)
+    assert dex_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "imf-weo-macro-forecasts", "--items", "1000", "--json"])
+    assert rc == 0
+    imf_cost_json = json.loads(capsys.readouterr().out)
+    assert imf_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "hackernews-yc-hiring-launches", "--items", "1000", "--json"])
+    assert rc == 0
+    hn_cost_json = json.loads(capsys.readouterr().out)
+    assert hn_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

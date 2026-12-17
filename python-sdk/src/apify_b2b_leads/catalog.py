@@ -1,4 +1,4 @@
-"""Catalog of all 76 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 79 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -3155,6 +3155,158 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized NASA EONET hazard events to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="dexscreener-token-pools",
+        method_name="search_dexscreener_pools",
+        title="DexScreener Live DEX Liquidity, Volume & Token API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DexScreener REST API live DEX token pools & boosted tokens with USD liquidity, 24h volume, buys/sells, price changes & FDV across 50+ chains.",
+        default_input={
+            "mode": "SEARCH",
+            "searchQuery": "SOL USDC",
+            "minLiquidityUsd": 1000,
+            "minVolume24hUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "mode": {
+                    "type": "string",
+                    "enum": ["SEARCH", "BOOSTED_TOP"],
+                    "description": "DexScreener endpoint mode: 'SEARCH' queries DEX pools by token symbol, pair, or address; 'BOOSTED_TOP' fetches top boosted tokens and resolves their live pools.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Token symbol, pair, or contract address query used in 'SEARCH' mode (e.g., 'SOL USDC', 'WETH USDC', or comma-separated queries like 'SOL USDC, WETH USDC').",
+                },
+                "chainFilter": {
+                    "type": "string",
+                    "description": "Optional DexScreener chain ID filter (e.g., 'solana', 'base', 'ethereum', 'arbitrum', 'bsc'). Leave empty to include all chains.",
+                },
+                "minLiquidityUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum pool liquidity in USD (0 to 100,000,000,000). Set to 0 to include pools of any liquidity tier.",
+                },
+                "minVolume24hUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum 24-hour trading volume in USD (0 to 100,000,000,000). Set to 0 to include all volume tiers.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized DEX pool records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="imf-weo-macro-forecasts",
+        method_name="fetch_imf_weo_forecasts",
+        title="IMF World Economic Outlook Macro Forecasts API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official IMF DataMapper REST API World Economic Outlook (WEO) country & regional macro forecasts across GDP growth, CPI inflation, debt, unemployment & current account.",
+        default_input={
+            "indicatorCode": "NGDP_RPCH",
+            "startYear": 2024,
+            "endYear": 2029,
+            "includeAggregates": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "indicatorCode": {
+                    "type": "string",
+                    "enum": [
+                        "NGDP_RPCH",
+                        "PCPIPCH",
+                        "NGDPD",
+                        "NGDPDPC",
+                        "GGXWDG_NGDP",
+                        "LUR",
+                        "BCA_NGDPD",
+                    ],
+                    "description": "Official IMF World Economic Outlook indicator code to extract from the IMF DataMapper API.",
+                },
+                "countryCodes": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list of 3-letter ISO country codes (e.g., USA, CHN, DEU, JPN, IND, GBR, VNM). Leave empty ([]) to extract all available sovereign countries (or include regional aggregates when includeAggregates is enabled).",
+                },
+                "startYear": {
+                    "type": "integer",
+                    "minimum": 1980,
+                    "maximum": 2035,
+                    "description": "First calendar year (inclusive) to include in each country's forecast time series (1980 to 2035).",
+                },
+                "endYear": {
+                    "type": "integer",
+                    "minimum": 1980,
+                    "maximum": 2035,
+                    "description": "Last calendar year (inclusive) to include in each country's forecast time series (1980 to 2035).",
+                },
+                "includeAggregates": {
+                    "type": "boolean",
+                    "description": "When enabled, includes IMF regional and analytical group aggregates (e.g., WEOWORLD, EURO, ADVEC, AFQ) alongside sovereign countries. When disabled, returns only sovereign countries.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized IMF WEO forecast records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="hackernews-yc-hiring-launches",
+        method_name="scrape_hackernews_hiring_launches",
+        title="Hacker News Who's Hiring & Show HN Startup Leads",
+        category="Jobs & Recruiting",
+        price_per_item_usd=0.002,
+        description="Official Hacker News Algolia Search API v1 Ask HN: Who is hiring? startup job postings & Show HN launches with company names, roles, locations, remote flags, salaries, emails & URLs.",
+        default_input={
+            "mode": "WHO_IS_HIRING",
+            "remoteOnly": False,
+            "minPoints": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "mode": {
+                    "type": "string",
+                    "enum": ["WHO_IS_HIRING", "SHOW_HN"],
+                    "description": "Hacker News data stream to extract: 'WHO_IS_HIRING' (latest monthly Ask HN: Who is hiring? top-level company job postings) or 'SHOW_HN' (recent Show HN startup and product launches).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword, technology stack, role, or location filter passed directly to the Hacker News Algolia API (e.g., 'Python', 'AI', 'Remote', 'San Francisco'). Leave empty to fetch all posts.",
+                },
+                "remoteOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only posts where remote work is mentioned (isRemote = true).",
+                },
+                "minPoints": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "description": "Minimum Hacker News upvote points required in SHOW_HN mode (0 to 10,000). Set to 0 to include all Show HN launches.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Hacker News hiring or launch records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

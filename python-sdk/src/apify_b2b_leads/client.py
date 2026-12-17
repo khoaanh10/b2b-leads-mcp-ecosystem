@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 76 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 79 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 76 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 79 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 76 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 79 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 76 Typed Convenience Methods ---
+    # --- 79 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2143,9 +2143,82 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def search_dexscreener_pools(
+        self,
+        *,
+        mode: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_liquidity_usd: float | None = None,
+        min_volume_24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``dexscreener-token-pools`` for live DexScreener DEX pools, liquidity, 24h volume & boosted tokens."""
+        return self.run_actor(
+            "dexscreener-token-pools",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_liquidity_usd=min_liquidity_usd,
+                min_volume_24h_usd=min_volume_24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_imf_weo_forecasts(
+        self,
+        *,
+        indicator_code: str | None = None,
+        country_codes: Sequence[str] | None = None,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        include_aggregates: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``imf-weo-macro-forecasts`` for IMF World Economic Outlook sovereign & regional macroeconomic forecasts."""
+        return self.run_actor(
+            "imf-weo-macro-forecasts",
+            _clean_camel_kwargs(
+                extra_input,
+                indicator_code=indicator_code,
+                country_codes=country_codes,
+                start_year=start_year,
+                end_year=end_year,
+                include_aggregates=include_aggregates,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_hackernews_hiring_launches(
+        self,
+        *,
+        mode: str | None = None,
+        search_query: str | None = None,
+        remote_only: bool | None = None,
+        min_points: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``hackernews-yc-hiring-launches`` for Hacker News Who's Hiring startup jobs & Show HN product launches."""
+        return self.run_actor(
+            "hackernews-yc-hiring-launches",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                search_query=search_query,
+                remote_only=remote_only,
+                min_points=min_points,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 76 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 79 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2238,7 +2311,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 76 Async Typed Convenience Methods ---
+    # --- 79 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -4057,6 +4130,79 @@ class AsyncB2BLeadsClient(_BaseClient):
                 category=category,
                 days=days,
                 search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_dexscreener_pools(
+        self,
+        *,
+        mode: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_liquidity_usd: float | None = None,
+        min_volume_24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``dexscreener-token-pools`` for live DexScreener DEX pools, liquidity, 24h volume & boosted tokens."""
+        return await self.run_actor(
+            "dexscreener-token-pools",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_liquidity_usd=min_liquidity_usd,
+                min_volume_24h_usd=min_volume_24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_imf_weo_forecasts(
+        self,
+        *,
+        indicator_code: str | None = None,
+        country_codes: Sequence[str] | None = None,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        include_aggregates: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``imf-weo-macro-forecasts`` for IMF World Economic Outlook sovereign & regional macroeconomic forecasts."""
+        return await self.run_actor(
+            "imf-weo-macro-forecasts",
+            _clean_camel_kwargs(
+                extra_input,
+                indicator_code=indicator_code,
+                country_codes=country_codes,
+                start_year=start_year,
+                end_year=end_year,
+                include_aggregates=include_aggregates,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_hackernews_hiring_launches(
+        self,
+        *,
+        mode: str | None = None,
+        search_query: str | None = None,
+        remote_only: bool | None = None,
+        min_points: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``hackernews-yc-hiring-launches`` for Hacker News Who's Hiring startup jobs & Show HN product launches."""
+        return await self.run_actor(
+            "hackernews-yc-hiring-launches",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                search_query=search_query,
+                remote_only=remote_only,
+                min_points=min_points,
                 max_records=max_records,
             ),
         )
