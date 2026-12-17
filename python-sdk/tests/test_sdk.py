@@ -254,6 +254,59 @@ EXPECTED_SLUGS = {
     "sec-f3-foreign-shelves",
     "defillama-tvl-history",
     "sec-s6-uit-trusts",
+    "sec-n54a-bdc-elections",
+    "hyperliquid-perps-funding",
+    "defillama-dex-aggregators",
+    "treasury-gold-reserves",
+    "treasury-balance-sheets",
+    "defillama-bridge-aggregators",
+    "sec-n1a-fund-registrations",
+    "sec-atsn-dark-pools",
+    "okx-perps-open-interest",
+    "sec-n8a-investment-companies",
+    "dydx-perps-markets",
+    "hyperliquid-spot-markets",
+    "openfda-historical-notices",
+    "gitlab-oss-projects",
+    "okx-spot-markets",
+    "treasury-sb-value",
+    "sec-n4-variable-annuities",
+    "fdic-branch-deposits",
+    "fdic-bank-branches",
+    "fdic-bank-mergers",
+    "worldbank-development-projects",
+    "sec-10qa-restatements",
+    "sec-n6-variable-life",
+    "nyfed-securities-lending",
+    "sec-15f12b-foreign-exits",
+    "treasury-mspd-cusips",
+    "fdic-bank-demographics",
+    "sec-posasr-shelf-amendments",
+    "defillama-lsd-staking",
+    "sec-abs15g-securitizations",
+    "treasury-mspd-debt-limit",
+    "sec-424b1-prospectuses",
+    "sec-f8-f80-canadian-ma",
+    "sec-13fnt-institutional-notices",
+    "sec-sf1-sf3-securitizations",
+    "sec-424b8-abs-prospectuses",
+    "sec-485bxt-etf-delays",
+    "treasury-mts-summary",
+    "epa-ghg-emissions-facilities",
+    "usgs-monitoring-locations",
+    "sec-497vpi-annuity-prospectuses",
+    "treasury-dts-cash-flows",
+    "treasury-mspd-strips",
+    "fdic-bank-industry-summary",
+    "sec-n23c-interval-funds",
+    "sec-40app-exemptive-relief",
+    "treasury-dts-public-debt-ops",
+    "bis-central-bank-fx",
+    "sec-pos462b-upsize-offerings",
+    "sec-40-17f2-custody-audits",
+    "nyfed-treasury-operations",
+    "ecb-euro-yield-curve",
+    "ecb-estr-benchmark",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -448,20 +501,73 @@ HARD_PROTOCOL_PRICES = {
     "sec-f3-foreign-shelves": 0.003,
     "defillama-tvl-history": 0.002,
     "sec-s6-uit-trusts": 0.003,
+    "sec-n54a-bdc-elections": 0.003,
+    "hyperliquid-perps-funding": 0.002,
+    "defillama-dex-aggregators": 0.002,
+    "treasury-gold-reserves": 0.002,
+    "treasury-balance-sheets": 0.002,
+    "defillama-bridge-aggregators": 0.002,
+    "sec-n1a-fund-registrations": 0.003,
+    "sec-atsn-dark-pools": 0.003,
+    "okx-perps-open-interest": 0.002,
+    "sec-n8a-investment-companies": 0.003,
+    "dydx-perps-markets": 0.002,
+    "hyperliquid-spot-markets": 0.002,
+    "openfda-historical-notices": 0.002,
+    "gitlab-oss-projects": 0.002,
+    "okx-spot-markets": 0.002,
+    "treasury-sb-value": 0.002,
+    "sec-n4-variable-annuities": 0.003,
+    "fdic-branch-deposits": 0.002,
+    "fdic-bank-branches": 0.002,
+    "fdic-bank-mergers": 0.002,
+    "worldbank-development-projects": 0.002,
+    "sec-10qa-restatements": 0.003,
+    "sec-n6-variable-life": 0.003,
+    "nyfed-securities-lending": 0.002,
+    "sec-15f12b-foreign-exits": 0.003,
+    "treasury-mspd-cusips": 0.002,
+    "fdic-bank-demographics": 0.002,
+    "sec-posasr-shelf-amendments": 0.003,
+    "defillama-lsd-staking": 0.002,
+    "sec-abs15g-securitizations": 0.003,
+    "treasury-mspd-debt-limit": 0.002,
+    "sec-424b1-prospectuses": 0.003,
+    "sec-f8-f80-canadian-ma": 0.003,
+    "sec-13fnt-institutional-notices": 0.003,
+    "sec-sf1-sf3-securitizations": 0.003,
+    "sec-424b8-abs-prospectuses": 0.003,
+    "sec-485bxt-etf-delays": 0.003,
+    "treasury-mts-summary": 0.002,
+    "epa-ghg-emissions-facilities": 0.002,
+    "usgs-monitoring-locations": 0.002,
+    "sec-497vpi-annuity-prospectuses": 0.003,
+    "treasury-dts-cash-flows": 0.002,
+    "treasury-mspd-strips": 0.002,
+    "fdic-bank-industry-summary": 0.002,
+    "sec-n23c-interval-funds": 0.003,
+    "sec-40app-exemptive-relief": 0.003,
+    "treasury-dts-public-debt-ops": 0.002,
+    "bis-central-bank-fx": 0.002,
+    "sec-pos462b-upsize-offerings": 0.003,
+    "sec-40-17f2-custody-audits": 0.003,
+    "nyfed-treasury-operations": 0.002,
+    "ecb-euro-yield-curve": 0.002,
+    "ecb-estr-benchmark": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 216 Actors)
+# 1. Catalog & Client Method Coverage (All 269 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_216_actors() -> None:
-    assert len(ACTORS) == 216
+def test_catalog_contains_all_269_actors() -> None:
+    assert len(ACTORS) == 269
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 216
-    assert len(EXPECTED_SLUGS) == 216
-    assert len(HARD_PROTOCOL_PRICES) == 191
+    assert len({a.method_name for a in ACTORS}) == 269
+    assert len(EXPECTED_SLUGS) == 269
+    assert len(HARD_PROTOCOL_PRICES) == 244
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -472,7 +578,7 @@ def test_catalog_contains_all_216_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_216_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_269_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -510,11 +616,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 93
+    assert len(list_actors(category="Financial")) == 133
     assert len(list_actors(category="Healthcare")) == 24
-    assert len(list_actors(category="Government")) == 42
-    assert len(list_actors(category="B2B Enrichment")) == 12
-    assert len(list_actors(category="Web & Crypto")) == 22
+    assert len(list_actors(category="Government")) == 46
+    assert len(list_actors(category="B2B Enrichment")) == 13
+    assert len(list_actors(category="Web & Crypto")) == 30
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -589,7 +695,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_191_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_244_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1922,7 +2028,61 @@ def test_sync_client_all_191_hard_protocol_methods_mock_transport() -> None:
             max_records=10,
         )
 
-    assert len(requests_log) == 191
+        client.scrape_sec_n54a_bdc_elections(form_filter='ALL_BDC', search_query='', fund_filter='', date_range='3y', include_html_summary=True, max_records=5)
+        client.fetch_hyperliquid_perps_funding(sort_by='OPEN_INTEREST_USD_DESC', search_query='', min_open_interest_usd=0, min_leverage=1, exclude_delisted=True, max_records=5)
+        client.fetch_defillama_dex_aggregators(sort_by='VOLUME_24H_DESC', search_query='', chain_filter='', min_volume24h_usd=0, max_records=5)
+        client.fetch_treasury_gold_reserves(facility_filter='ALL', location_filter='', min_troy_ounces=0, sort_by='DATE_DESC', max_records=5)
+        client.fetch_treasury_balance_sheets(account_type='ALL', fiscal_year='', search_query='', exclude_restated=False, sort_by='DATE_DESC', max_records=5)
+        client.fetch_defillama_bridge_aggregators(sort_by='VOLUME_24H_DESC', search_query='', chain_filter='', min_volume24h_usd=0, max_records=5)
+        client.scrape_sec_n1a_fund_registrations(form_filter='ALL_N1A', search_query='', trust_filter='', date_range='1y', include_html_summary=True, max_records=5)
+        client.scrape_sec_atsn_dark_pools(form_filter='ALL_ATSN', search_query='', venue_filter='', date_range='3y', max_records=5)
+        client.fetch_okx_perps_open_interest(quote_filter='ALL', search_query='', min_open_interest_usd=0, sort_by='OI_USD_DESC', max_records=5)
+        client.scrape_sec_n8a_investment_companies(form_filter='ALL_N8A', search_query='', fund_filter='', date_range='3y', include_html_summary=True, max_records=5)
+        client.fetch_dydx_perps_markets(status_filter='ACTIVE', search_query='', min_volume24h_usd=0, sort_by='VOLUME_24H_DESC', max_records=5)
+        client.fetch_hyperliquid_spot_markets(sort_by='VOLUME_24H_DESC', search_query='', min_volume24h_usd=0, canonical_only=False, max_records=5)
+        client.fetch_openfda_historical_notices(max_records=5, search_query='', year='', doc_type='')
+        client.scrape_gitlab_oss_projects(order_by='star_count', search_query='', topic_filter='', min_stars=10, exclude_archived=True, max_records=5)
+        client.fetch_okx_spot_markets(quote_filter='ALL', search_query='', min_vol_quote24h=0, sort_by='VOL_CCY_24H_DESC', max_records=5)
+        client.fetch_treasury_sb_value(series_filter='ALL', issue_year='', redemption_period='', max_records=5)
+        client.scrape_sec_n4_variable_annuities(form_filter='ALL_N4', search_query='', insurer_filter='', date_range='3y', include_html_summary=True, max_records=5)
+        client.fetch_fdic_branch_deposits(year='2026', state_filter='', bank_filter='', min_branch_deposits_mil_usd=0, sort_by='DEPOSITS_DESC', max_records=5)
+        client.fetch_fdic_bank_branches(max_records=5, state_filter='', bank_filter='', city_filter='', main_office_only=False)
+        client.fetch_fdic_bank_mergers(min_year=2020, state_filter='', institution_filter='', change_keyword='', max_records=5)
+        client.fetch_worldbank_development_projects(status_filter='ALL', search_query='', country_code='', min_commitment_usd=0, max_records=5)
+        client.scrape_sec_10qa_restatements(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+        client.scrape_sec_n6_variable_life(form_filter='ALL_N6', search_query='', insurer_filter='', date_range='3y', include_html_summary=True, max_records=5)
+        client.fetch_nyfed_securities_lending(num_operations=5, cusip_filter='', accepted_only=False, sort_by='OP_DATE_DESC', max_records=5)
+        client.scrape_sec_15f12b_foreign_exits(form_filter='ALL_15F', search_query='', company_filter='', date_range='3y', include_html_summary=True, max_records=5)
+        client.fetch_treasury_mspd_cusips(security_class='ALL', cusip_filter='', min_outstanding_mil=0, sort_by='DATE_DESC', max_records=5)
+        client.fetch_fdic_bank_demographics(report_date='20250630', territory_filter='', cbsa_search='', min_offices=0, sort_by='OFFICES_DESC', max_records=5)
+        client.scrape_sec_posasr_shelf_amendments(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+        client.fetch_defillama_lsd_staking(mechanism_type='ALL', search_query='', max_abs_peg_pct=100, sort_by='PEG_CLOSEST', max_records=5)
+        client.scrape_sec_abs15g_securitizations(date_range='90d', search_query='', issuer_filter='', include_html_summary=True, max_records=5)
+        client.fetch_treasury_mspd_debt_limit(sort_by='DATE_DESC', category_filter='', start_date='', max_records=5)
+        client.scrape_sec_424b1_prospectuses(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+        client.scrape_sec_f8_f80_canadian_ma(form_filter='ALL_CANADIAN_MJDS', search_query='', company_filter='', date_range='5y', include_html_summary=True, max_records=5)
+        client.scrape_sec_13fnt_institutional_notices(date_range='90d', search_query='', manager_filter='', include_html_summary=True, max_records=5)
+        client.scrape_sec_sf1_sf3_securitizations(form_filter='ALL_SF', search_query='', issuer_filter='', date_range='1y', include_html_summary=True, max_records=5)
+        client.scrape_sec_424b8_abs_prospectuses(form_filter='ALL_424B8_424H', search_query='', issuer_filter='', date_range='1y', include_html_summary=True, max_records=5)
+        client.scrape_sec_485bxt_etf_delays(date_range='90d', search_query='', fund_filter='', include_html_summary=True, max_records=5)
+        client.fetch_treasury_mts_summary(exclude_header_rows=True, category_filter='', start_date='', sort_by='DATE_DESC', max_records=5)
+        client.fetch_epa_ghg_emissions_facilities(year=2023, state='', search_query='', naics_prefix='', max_records=5)
+        client.fetch_usgs_monitoring_locations(site_type_code='ALL', state_name='', search_query='', max_records=5)
+        client.scrape_sec_497vpi_annuity_prospectuses(form_filter='ALL_VPI_VPU', search_query='', insurer_filter='', date_range='90d', include_html_summary=True, max_records=5)
+        client.fetch_treasury_dts_cash_flows(transaction_type='ALL', category_filter='', start_date='', sort_by='DATE_DESC', max_records=5)
+        client.fetch_treasury_mspd_strips(sort_by='DATE_DESC', security_class_filter='', cusip_filter='', min_stripped_amt=0, max_records=5)
+        client.fetch_fdic_bank_industry_summary(year_filter=2025, charter_type='ALL', state_code='', state_name_query='', sort_by='YEAR_DESC', max_records=5)
+        client.scrape_sec_n23c_interval_funds(form_filter='ALL_N23C', search_query='', fund_filter='', date_range='1y', include_html_summary=True, max_records=5)
+        client.scrape_sec_40app_exemptive_relief(form_filter='ALL_40APP', search_query='', applicant_filter='', date_range='1y', include_html_summary=True, max_records=5)
+        client.fetch_treasury_dts_public_debt_ops(transaction_type='ALL', security_market='ALL', security_type_filter='', start_date='', sort_by='DATE_DESC', max_records=5)
+        client.fetch_bis_central_bank_fx(frequency='D', currency_filter='', country_code='', last_n_observations=2, sort_by='DATE_DESC', max_records=5)
+        client.scrape_sec_pos462b_upsize_offerings(form_filter='ALL_462B', search_query='', company_filter='', date_range='1y', include_html_summary=True, max_records=5)
+        client.scrape_sec_40_17f2_custody_audits(form_filter='ALL_CUSTODY_BOND', search_query='', fund_filter='', date_range='90d', include_html_summary=True, max_records=5)
+        client.fetch_nyfed_treasury_operations(num_auctions=5, cusip_filter='', accepted_only=False, sort_by='OP_DATE_DESC', max_records=5)
+        client.fetch_ecb_euro_yield_curve(maturity='ALL', last_n_observations=5, sort_by='DATE_DESC', max_records=5)
+        client.fetch_ecb_estr_benchmark(last_n_observations=30, min_rate_pct=-10, sort_by='DATE_DESC', max_records=5)
+
+    assert len(requests_log) == 244
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3774,6 +3934,59 @@ def test_sync_client_all_191_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        ('sec-n54a-bdc-elections', {'formFilter': 'ALL_BDC', 'searchQuery': '', 'fundFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('hyperliquid-perps-funding', {'sortBy': 'OPEN_INTEREST_USD_DESC', 'searchQuery': '', 'minOpenInterestUsd': 0, 'minLeverage': 1, 'excludeDelisted': True, 'maxRecords': 5}),
+        ('defillama-dex-aggregators', {'sortBy': 'VOLUME_24H_DESC', 'searchQuery': '', 'chainFilter': '', 'minVolume24hUsd': 0, 'maxRecords': 5}),
+        ('treasury-gold-reserves', {'facilityFilter': 'ALL', 'locationFilter': '', 'minTroyOunces': 0, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('treasury-balance-sheets', {'accountType': 'ALL', 'fiscalYear': '', 'searchQuery': '', 'excludeRestated': False, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('defillama-bridge-aggregators', {'sortBy': 'VOLUME_24H_DESC', 'searchQuery': '', 'chainFilter': '', 'minVolume24hUsd': 0, 'maxRecords': 5}),
+        ('sec-n1a-fund-registrations', {'formFilter': 'ALL_N1A', 'searchQuery': '', 'trustFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-atsn-dark-pools', {'formFilter': 'ALL_ATSN', 'searchQuery': '', 'venueFilter': '', 'dateRange': '3y', 'maxRecords': 5}),
+        ('okx-perps-open-interest', {'quoteFilter': 'ALL', 'searchQuery': '', 'minOpenInterestUsd': 0, 'sortBy': 'OI_USD_DESC', 'maxRecords': 5}),
+        ('sec-n8a-investment-companies', {'formFilter': 'ALL_N8A', 'searchQuery': '', 'fundFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('dydx-perps-markets', {'statusFilter': 'ACTIVE', 'searchQuery': '', 'minVolume24hUsd': 0, 'sortBy': 'VOLUME_24H_DESC', 'maxRecords': 5}),
+        ('hyperliquid-spot-markets', {'sortBy': 'VOLUME_24H_DESC', 'searchQuery': '', 'minVolume24hUsd': 0, 'canonicalOnly': False, 'maxRecords': 5}),
+        ('openfda-historical-notices', {'maxRecords': 5, 'searchQuery': '', 'year': '', 'docType': ''}),
+        ('gitlab-oss-projects', {'orderBy': 'star_count', 'searchQuery': '', 'topicFilter': '', 'minStars': 10, 'excludeArchived': True, 'maxRecords': 5}),
+        ('okx-spot-markets', {'quoteFilter': 'ALL', 'searchQuery': '', 'minVolQuote24h': 0, 'sortBy': 'VOL_CCY_24H_DESC', 'maxRecords': 5}),
+        ('treasury-sb-value', {'seriesFilter': 'ALL', 'issueYear': '', 'redemptionPeriod': '', 'maxRecords': 5}),
+        ('sec-n4-variable-annuities', {'formFilter': 'ALL_N4', 'searchQuery': '', 'insurerFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('fdic-branch-deposits', {'year': '2026', 'stateFilter': '', 'bankFilter': '', 'minBranchDepositsMilUsd': 0, 'sortBy': 'DEPOSITS_DESC', 'maxRecords': 5}),
+        ('fdic-bank-branches', {'maxRecords': 5, 'stateFilter': '', 'bankFilter': '', 'cityFilter': '', 'mainOfficeOnly': False}),
+        ('fdic-bank-mergers', {'minYear': 2020, 'stateFilter': '', 'institutionFilter': '', 'changeKeyword': '', 'maxRecords': 5}),
+        ('worldbank-development-projects', {'statusFilter': 'ALL', 'searchQuery': '', 'countryCode': '', 'minCommitmentUsd': 0, 'maxRecords': 5}),
+        ('sec-10qa-restatements', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-n6-variable-life', {'formFilter': 'ALL_N6', 'searchQuery': '', 'insurerFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('nyfed-securities-lending', {'numOperations': 5, 'cusipFilter': '', 'acceptedOnly': False, 'sortBy': 'OP_DATE_DESC', 'maxRecords': 5}),
+        ('sec-15f12b-foreign-exits', {'formFilter': 'ALL_15F', 'searchQuery': '', 'companyFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mspd-cusips', {'securityClass': 'ALL', 'cusipFilter': '', 'minOutstandingMil': 0, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('fdic-bank-demographics', {'reportDate': '20250630', 'territoryFilter': '', 'cbsaSearch': '', 'minOffices': 0, 'sortBy': 'OFFICES_DESC', 'maxRecords': 5}),
+        ('sec-posasr-shelf-amendments', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('defillama-lsd-staking', {'mechanismType': 'ALL', 'searchQuery': '', 'maxAbsPegPct': 100, 'sortBy': 'PEG_CLOSEST', 'maxRecords': 5}),
+        ('sec-abs15g-securitizations', {'dateRange': '90d', 'searchQuery': '', 'issuerFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mspd-debt-limit', {'sortBy': 'DATE_DESC', 'categoryFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('sec-424b1-prospectuses', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-f8-f80-canadian-ma', {'formFilter': 'ALL_CANADIAN_MJDS', 'searchQuery': '', 'companyFilter': '', 'dateRange': '5y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-13fnt-institutional-notices', {'dateRange': '90d', 'searchQuery': '', 'managerFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-sf1-sf3-securitizations', {'formFilter': 'ALL_SF', 'searchQuery': '', 'issuerFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-424b8-abs-prospectuses', {'formFilter': 'ALL_424B8_424H', 'searchQuery': '', 'issuerFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-485bxt-etf-delays', {'dateRange': '90d', 'searchQuery': '', 'fundFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mts-summary', {'excludeHeaderRows': True, 'categoryFilter': '', 'startDate': '', 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('epa-ghg-emissions-facilities', {'year': 2023, 'state': '', 'searchQuery': '', 'naicsPrefix': '', 'maxRecords': 5}),
+        ('usgs-monitoring-locations', {'siteTypeCode': 'ALL', 'stateName': '', 'searchQuery': '', 'maxRecords': 5}),
+        ('sec-497vpi-annuity-prospectuses', {'formFilter': 'ALL_VPI_VPU', 'searchQuery': '', 'insurerFilter': '', 'dateRange': '90d', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-dts-cash-flows', {'transactionType': 'ALL', 'categoryFilter': '', 'startDate': '', 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('treasury-mspd-strips', {'sortBy': 'DATE_DESC', 'securityClassFilter': '', 'cusipFilter': '', 'minStrippedAmt': 0, 'maxRecords': 5}),
+        ('fdic-bank-industry-summary', {'yearFilter': 2025, 'charterType': 'ALL', 'stateCode': '', 'stateNameQuery': '', 'sortBy': 'YEAR_DESC', 'maxRecords': 5}),
+        ('sec-n23c-interval-funds', {'formFilter': 'ALL_N23C', 'searchQuery': '', 'fundFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-40app-exemptive-relief', {'formFilter': 'ALL_40APP', 'searchQuery': '', 'applicantFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-dts-public-debt-ops', {'transactionType': 'ALL', 'securityMarket': 'ALL', 'securityTypeFilter': '', 'startDate': '', 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('bis-central-bank-fx', {'frequency': 'D', 'currencyFilter': '', 'countryCode': '', 'lastNObservations': 2, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('sec-pos462b-upsize-offerings', {'formFilter': 'ALL_462B', 'searchQuery': '', 'companyFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-40-17f2-custody-audits', {'formFilter': 'ALL_CUSTODY_BOND', 'searchQuery': '', 'fundFilter': '', 'dateRange': '90d', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('nyfed-treasury-operations', {'numAuctions': 5, 'cusipFilter': '', 'acceptedOnly': False, 'sortBy': 'OP_DATE_DESC', 'maxRecords': 5}),
+        ('ecb-euro-yield-curve', {'maturity': 'ALL', 'lastNObservations': 5, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('ecb-estr-benchmark', {'lastNObservations': 30, 'minRatePct': -10, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -5108,9 +5321,63 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_html_summary=False,
                 max_records=5,
             )
+            await client.scrape_sec_n54a_bdc_elections(form_filter='ALL_BDC', search_query='', fund_filter='', date_range='3y', include_html_summary=True, max_records=5)
+            await client.fetch_hyperliquid_perps_funding(sort_by='OPEN_INTEREST_USD_DESC', search_query='', min_open_interest_usd=0, min_leverage=1, exclude_delisted=True, max_records=5)
+            await client.fetch_defillama_dex_aggregators(sort_by='VOLUME_24H_DESC', search_query='', chain_filter='', min_volume24h_usd=0, max_records=5)
+            await client.fetch_treasury_gold_reserves(facility_filter='ALL', location_filter='', min_troy_ounces=0, sort_by='DATE_DESC', max_records=5)
+            await client.fetch_treasury_balance_sheets(account_type='ALL', fiscal_year='', search_query='', exclude_restated=False, sort_by='DATE_DESC', max_records=5)
+            await client.fetch_defillama_bridge_aggregators(sort_by='VOLUME_24H_DESC', search_query='', chain_filter='', min_volume24h_usd=0, max_records=5)
+            await client.scrape_sec_n1a_fund_registrations(form_filter='ALL_N1A', search_query='', trust_filter='', date_range='1y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_atsn_dark_pools(form_filter='ALL_ATSN', search_query='', venue_filter='', date_range='3y', max_records=5)
+            await client.fetch_okx_perps_open_interest(quote_filter='ALL', search_query='', min_open_interest_usd=0, sort_by='OI_USD_DESC', max_records=5)
+            await client.scrape_sec_n8a_investment_companies(form_filter='ALL_N8A', search_query='', fund_filter='', date_range='3y', include_html_summary=True, max_records=5)
+            await client.fetch_dydx_perps_markets(status_filter='ACTIVE', search_query='', min_volume24h_usd=0, sort_by='VOLUME_24H_DESC', max_records=5)
+            await client.fetch_hyperliquid_spot_markets(sort_by='VOLUME_24H_DESC', search_query='', min_volume24h_usd=0, canonical_only=False, max_records=5)
+            await client.fetch_openfda_historical_notices(max_records=5, search_query='', year='', doc_type='')
+            await client.scrape_gitlab_oss_projects(order_by='star_count', search_query='', topic_filter='', min_stars=10, exclude_archived=True, max_records=5)
+            await client.fetch_okx_spot_markets(quote_filter='ALL', search_query='', min_vol_quote24h=0, sort_by='VOL_CCY_24H_DESC', max_records=5)
+            await client.fetch_treasury_sb_value(series_filter='ALL', issue_year='', redemption_period='', max_records=5)
+            await client.scrape_sec_n4_variable_annuities(form_filter='ALL_N4', search_query='', insurer_filter='', date_range='3y', include_html_summary=True, max_records=5)
+            await client.fetch_fdic_branch_deposits(year='2026', state_filter='', bank_filter='', min_branch_deposits_mil_usd=0, sort_by='DEPOSITS_DESC', max_records=5)
+            await client.fetch_fdic_bank_branches(max_records=5, state_filter='', bank_filter='', city_filter='', main_office_only=False)
+            await client.fetch_fdic_bank_mergers(min_year=2020, state_filter='', institution_filter='', change_keyword='', max_records=5)
+            await client.fetch_worldbank_development_projects(status_filter='ALL', search_query='', country_code='', min_commitment_usd=0, max_records=5)
+            await client.scrape_sec_10qa_restatements(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+            await client.scrape_sec_n6_variable_life(form_filter='ALL_N6', search_query='', insurer_filter='', date_range='3y', include_html_summary=True, max_records=5)
+            await client.fetch_nyfed_securities_lending(num_operations=5, cusip_filter='', accepted_only=False, sort_by='OP_DATE_DESC', max_records=5)
+            await client.scrape_sec_15f12b_foreign_exits(form_filter='ALL_15F', search_query='', company_filter='', date_range='3y', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_mspd_cusips(security_class='ALL', cusip_filter='', min_outstanding_mil=0, sort_by='DATE_DESC', max_records=5)
+            await client.fetch_fdic_bank_demographics(report_date='20250630', territory_filter='', cbsa_search='', min_offices=0, sort_by='OFFICES_DESC', max_records=5)
+            await client.scrape_sec_posasr_shelf_amendments(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+            await client.fetch_defillama_lsd_staking(mechanism_type='ALL', search_query='', max_abs_peg_pct=100, sort_by='PEG_CLOSEST', max_records=5)
+            await client.scrape_sec_abs15g_securitizations(date_range='90d', search_query='', issuer_filter='', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_mspd_debt_limit(sort_by='DATE_DESC', category_filter='', start_date='', max_records=5)
+            await client.scrape_sec_424b1_prospectuses(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+            await client.scrape_sec_f8_f80_canadian_ma(form_filter='ALL_CANADIAN_MJDS', search_query='', company_filter='', date_range='5y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_13fnt_institutional_notices(date_range='90d', search_query='', manager_filter='', include_html_summary=True, max_records=5)
+            await client.scrape_sec_sf1_sf3_securitizations(form_filter='ALL_SF', search_query='', issuer_filter='', date_range='1y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_424b8_abs_prospectuses(form_filter='ALL_424B8_424H', search_query='', issuer_filter='', date_range='1y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_485bxt_etf_delays(date_range='90d', search_query='', fund_filter='', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_mts_summary(exclude_header_rows=True, category_filter='', start_date='', sort_by='DATE_DESC', max_records=5)
+            await client.fetch_epa_ghg_emissions_facilities(year=2023, state='', search_query='', naics_prefix='', max_records=5)
+            await client.fetch_usgs_monitoring_locations(site_type_code='ALL', state_name='', search_query='', max_records=5)
+            await client.scrape_sec_497vpi_annuity_prospectuses(form_filter='ALL_VPI_VPU', search_query='', insurer_filter='', date_range='90d', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_dts_cash_flows(transaction_type='ALL', category_filter='', start_date='', sort_by='DATE_DESC', max_records=5)
+            await client.fetch_treasury_mspd_strips(sort_by='DATE_DESC', security_class_filter='', cusip_filter='', min_stripped_amt=0, max_records=5)
+            await client.fetch_fdic_bank_industry_summary(year_filter=2025, charter_type='ALL', state_code='', state_name_query='', sort_by='YEAR_DESC', max_records=5)
+            await client.scrape_sec_n23c_interval_funds(form_filter='ALL_N23C', search_query='', fund_filter='', date_range='1y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_40app_exemptive_relief(form_filter='ALL_40APP', search_query='', applicant_filter='', date_range='1y', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_dts_public_debt_ops(transaction_type='ALL', security_market='ALL', security_type_filter='', start_date='', sort_by='DATE_DESC', max_records=5)
+            await client.fetch_bis_central_bank_fx(frequency='D', currency_filter='', country_code='', last_n_observations=2, sort_by='DATE_DESC', max_records=5)
+            await client.scrape_sec_pos462b_upsize_offerings(form_filter='ALL_462B', search_query='', company_filter='', date_range='1y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_40_17f2_custody_audits(form_filter='ALL_CUSTODY_BOND', search_query='', fund_filter='', date_range='90d', include_html_summary=True, max_records=5)
+            await client.fetch_nyfed_treasury_operations(num_auctions=5, cusip_filter='', accepted_only=False, sort_by='OP_DATE_DESC', max_records=5)
+            await client.fetch_ecb_euro_yield_curve(maturity='ALL', last_n_observations=5, sort_by='DATE_DESC', max_records=5)
+            await client.fetch_ecb_estr_benchmark(last_n_observations=30, min_rate_pct=-10, sort_by='DATE_DESC', max_records=5)
+
 
     asyncio.run(_run())
-    assert len(captured) == 182
+    assert len(captured) == 235
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -6780,6 +7047,59 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        ('sec-n54a-bdc-elections', {'formFilter': 'ALL_BDC', 'searchQuery': '', 'fundFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('hyperliquid-perps-funding', {'sortBy': 'OPEN_INTEREST_USD_DESC', 'searchQuery': '', 'minOpenInterestUsd': 0, 'minLeverage': 1, 'excludeDelisted': True, 'maxRecords': 5}),
+        ('defillama-dex-aggregators', {'sortBy': 'VOLUME_24H_DESC', 'searchQuery': '', 'chainFilter': '', 'minVolume24hUsd': 0, 'maxRecords': 5}),
+        ('treasury-gold-reserves', {'facilityFilter': 'ALL', 'locationFilter': '', 'minTroyOunces': 0, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('treasury-balance-sheets', {'accountType': 'ALL', 'fiscalYear': '', 'searchQuery': '', 'excludeRestated': False, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('defillama-bridge-aggregators', {'sortBy': 'VOLUME_24H_DESC', 'searchQuery': '', 'chainFilter': '', 'minVolume24hUsd': 0, 'maxRecords': 5}),
+        ('sec-n1a-fund-registrations', {'formFilter': 'ALL_N1A', 'searchQuery': '', 'trustFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-atsn-dark-pools', {'formFilter': 'ALL_ATSN', 'searchQuery': '', 'venueFilter': '', 'dateRange': '3y', 'maxRecords': 5}),
+        ('okx-perps-open-interest', {'quoteFilter': 'ALL', 'searchQuery': '', 'minOpenInterestUsd': 0, 'sortBy': 'OI_USD_DESC', 'maxRecords': 5}),
+        ('sec-n8a-investment-companies', {'formFilter': 'ALL_N8A', 'searchQuery': '', 'fundFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('dydx-perps-markets', {'statusFilter': 'ACTIVE', 'searchQuery': '', 'minVolume24hUsd': 0, 'sortBy': 'VOLUME_24H_DESC', 'maxRecords': 5}),
+        ('hyperliquid-spot-markets', {'sortBy': 'VOLUME_24H_DESC', 'searchQuery': '', 'minVolume24hUsd': 0, 'canonicalOnly': False, 'maxRecords': 5}),
+        ('openfda-historical-notices', {'maxRecords': 5, 'searchQuery': '', 'year': '', 'docType': ''}),
+        ('gitlab-oss-projects', {'orderBy': 'star_count', 'searchQuery': '', 'topicFilter': '', 'minStars': 10, 'excludeArchived': True, 'maxRecords': 5}),
+        ('okx-spot-markets', {'quoteFilter': 'ALL', 'searchQuery': '', 'minVolQuote24h': 0, 'sortBy': 'VOL_CCY_24H_DESC', 'maxRecords': 5}),
+        ('treasury-sb-value', {'seriesFilter': 'ALL', 'issueYear': '', 'redemptionPeriod': '', 'maxRecords': 5}),
+        ('sec-n4-variable-annuities', {'formFilter': 'ALL_N4', 'searchQuery': '', 'insurerFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('fdic-branch-deposits', {'year': '2026', 'stateFilter': '', 'bankFilter': '', 'minBranchDepositsMilUsd': 0, 'sortBy': 'DEPOSITS_DESC', 'maxRecords': 5}),
+        ('fdic-bank-branches', {'maxRecords': 5, 'stateFilter': '', 'bankFilter': '', 'cityFilter': '', 'mainOfficeOnly': False}),
+        ('fdic-bank-mergers', {'minYear': 2020, 'stateFilter': '', 'institutionFilter': '', 'changeKeyword': '', 'maxRecords': 5}),
+        ('worldbank-development-projects', {'statusFilter': 'ALL', 'searchQuery': '', 'countryCode': '', 'minCommitmentUsd': 0, 'maxRecords': 5}),
+        ('sec-10qa-restatements', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-n6-variable-life', {'formFilter': 'ALL_N6', 'searchQuery': '', 'insurerFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('nyfed-securities-lending', {'numOperations': 5, 'cusipFilter': '', 'acceptedOnly': False, 'sortBy': 'OP_DATE_DESC', 'maxRecords': 5}),
+        ('sec-15f12b-foreign-exits', {'formFilter': 'ALL_15F', 'searchQuery': '', 'companyFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mspd-cusips', {'securityClass': 'ALL', 'cusipFilter': '', 'minOutstandingMil': 0, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('fdic-bank-demographics', {'reportDate': '20250630', 'territoryFilter': '', 'cbsaSearch': '', 'minOffices': 0, 'sortBy': 'OFFICES_DESC', 'maxRecords': 5}),
+        ('sec-posasr-shelf-amendments', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('defillama-lsd-staking', {'mechanismType': 'ALL', 'searchQuery': '', 'maxAbsPegPct': 100, 'sortBy': 'PEG_CLOSEST', 'maxRecords': 5}),
+        ('sec-abs15g-securitizations', {'dateRange': '90d', 'searchQuery': '', 'issuerFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mspd-debt-limit', {'sortBy': 'DATE_DESC', 'categoryFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('sec-424b1-prospectuses', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-f8-f80-canadian-ma', {'formFilter': 'ALL_CANADIAN_MJDS', 'searchQuery': '', 'companyFilter': '', 'dateRange': '5y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-13fnt-institutional-notices', {'dateRange': '90d', 'searchQuery': '', 'managerFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-sf1-sf3-securitizations', {'formFilter': 'ALL_SF', 'searchQuery': '', 'issuerFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-424b8-abs-prospectuses', {'formFilter': 'ALL_424B8_424H', 'searchQuery': '', 'issuerFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-485bxt-etf-delays', {'dateRange': '90d', 'searchQuery': '', 'fundFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mts-summary', {'excludeHeaderRows': True, 'categoryFilter': '', 'startDate': '', 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('epa-ghg-emissions-facilities', {'year': 2023, 'state': '', 'searchQuery': '', 'naicsPrefix': '', 'maxRecords': 5}),
+        ('usgs-monitoring-locations', {'siteTypeCode': 'ALL', 'stateName': '', 'searchQuery': '', 'maxRecords': 5}),
+        ('sec-497vpi-annuity-prospectuses', {'formFilter': 'ALL_VPI_VPU', 'searchQuery': '', 'insurerFilter': '', 'dateRange': '90d', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-dts-cash-flows', {'transactionType': 'ALL', 'categoryFilter': '', 'startDate': '', 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('treasury-mspd-strips', {'sortBy': 'DATE_DESC', 'securityClassFilter': '', 'cusipFilter': '', 'minStrippedAmt': 0, 'maxRecords': 5}),
+        ('fdic-bank-industry-summary', {'yearFilter': 2025, 'charterType': 'ALL', 'stateCode': '', 'stateNameQuery': '', 'sortBy': 'YEAR_DESC', 'maxRecords': 5}),
+        ('sec-n23c-interval-funds', {'formFilter': 'ALL_N23C', 'searchQuery': '', 'fundFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-40app-exemptive-relief', {'formFilter': 'ALL_40APP', 'searchQuery': '', 'applicantFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-dts-public-debt-ops', {'transactionType': 'ALL', 'securityMarket': 'ALL', 'securityTypeFilter': '', 'startDate': '', 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('bis-central-bank-fx', {'frequency': 'D', 'currencyFilter': '', 'countryCode': '', 'lastNObservations': 2, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('sec-pos462b-upsize-offerings', {'formFilter': 'ALL_462B', 'searchQuery': '', 'companyFilter': '', 'dateRange': '1y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-40-17f2-custody-audits', {'formFilter': 'ALL_CUSTODY_BOND', 'searchQuery': '', 'fundFilter': '', 'dateRange': '90d', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('nyfed-treasury-operations', {'numAuctions': 5, 'cusipFilter': '', 'acceptedOnly': False, 'sortBy': 'OP_DATE_DESC', 'maxRecords': 5}),
+        ('ecb-euro-yield-curve', {'maturity': 'ALL', 'lastNObservations': 5, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
+        ('ecb-estr-benchmark', {'lastNObservations': 30, 'minRatePct': -10, 'sortBy': 'DATE_DESC', 'maxRecords': 5}),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -6840,7 +7160,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 216
+    assert len(openai_tools) == 269
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -6849,7 +7169,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 216
+    assert len(anthropic_tools) == 269
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -7168,9 +7488,9 @@ def test_agent_tool_schemas_and_dispatch() -> None:
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 216
-        assert len(build_langchain_tools(client)) == 216
-        assert len(build_crewai_tools(client)) == 216
+        assert len(agent_tools) == 269
+        assert len(build_langchain_tools(client)) == 269
+        assert len(build_crewai_tools(client)) == 269
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -7214,8 +7534,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 216
-        assert len(registered_map) == 216
+        assert len(names) == 269
+        assert len(registered_map) == 269
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -7715,7 +8035,7 @@ def test_cli_list_info_cost_and_export_csv(
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 216
+    assert len(catalog_json) == 269
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -8464,6 +8784,272 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     s6_cost_json = json.loads(capsys.readouterr().out)
     assert s6_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+
+    rc = cli_main(["cost", 'sec-n54a-bdc-elections', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_n54a_bdc_elections_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_n54a_bdc_elections_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'hyperliquid-perps-funding', "--items", "1000", "--json"])
+    assert rc == 0
+    hyperliquid_perps_funding_cost_json = json.loads(capsys.readouterr().out)
+    assert hyperliquid_perps_funding_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'defillama-dex-aggregators', "--items", "1000", "--json"])
+    assert rc == 0
+    defillama_dex_aggregators_cost_json = json.loads(capsys.readouterr().out)
+    assert defillama_dex_aggregators_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'treasury-gold-reserves', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_gold_reserves_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_gold_reserves_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'treasury-balance-sheets', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_balance_sheets_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_balance_sheets_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'defillama-bridge-aggregators', "--items", "1000", "--json"])
+    assert rc == 0
+    defillama_bridge_aggregators_cost_json = json.loads(capsys.readouterr().out)
+    assert defillama_bridge_aggregators_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-n1a-fund-registrations', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_n1a_fund_registrations_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_n1a_fund_registrations_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-atsn-dark-pools', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_atsn_dark_pools_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_atsn_dark_pools_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'okx-perps-open-interest', "--items", "1000", "--json"])
+    assert rc == 0
+    okx_perps_open_interest_cost_json = json.loads(capsys.readouterr().out)
+    assert okx_perps_open_interest_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-n8a-investment-companies', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_n8a_investment_companies_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_n8a_investment_companies_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'dydx-perps-markets', "--items", "1000", "--json"])
+    assert rc == 0
+    dydx_perps_markets_cost_json = json.loads(capsys.readouterr().out)
+    assert dydx_perps_markets_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'hyperliquid-spot-markets', "--items", "1000", "--json"])
+    assert rc == 0
+    hyperliquid_spot_markets_cost_json = json.loads(capsys.readouterr().out)
+    assert hyperliquid_spot_markets_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'openfda-historical-notices', "--items", "1000", "--json"])
+    assert rc == 0
+    openfda_historical_notices_cost_json = json.loads(capsys.readouterr().out)
+    assert openfda_historical_notices_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'gitlab-oss-projects', "--items", "1000", "--json"])
+    assert rc == 0
+    gitlab_oss_projects_cost_json = json.loads(capsys.readouterr().out)
+    assert gitlab_oss_projects_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'okx-spot-markets', "--items", "1000", "--json"])
+    assert rc == 0
+    okx_spot_markets_cost_json = json.loads(capsys.readouterr().out)
+    assert okx_spot_markets_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'treasury-sb-value', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_sb_value_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_sb_value_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-n4-variable-annuities', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_n4_variable_annuities_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_n4_variable_annuities_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'fdic-branch-deposits', "--items", "1000", "--json"])
+    assert rc == 0
+    fdic_branch_deposits_cost_json = json.loads(capsys.readouterr().out)
+    assert fdic_branch_deposits_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'fdic-bank-branches', "--items", "1000", "--json"])
+    assert rc == 0
+    fdic_bank_branches_cost_json = json.loads(capsys.readouterr().out)
+    assert fdic_bank_branches_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'fdic-bank-mergers', "--items", "1000", "--json"])
+    assert rc == 0
+    fdic_bank_mergers_cost_json = json.loads(capsys.readouterr().out)
+    assert fdic_bank_mergers_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'worldbank-development-projects', "--items", "1000", "--json"])
+    assert rc == 0
+    worldbank_development_projects_cost_json = json.loads(capsys.readouterr().out)
+    assert worldbank_development_projects_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-10qa-restatements', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_10qa_restatements_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_10qa_restatements_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-n6-variable-life', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_n6_variable_life_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_n6_variable_life_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'nyfed-securities-lending', "--items", "1000", "--json"])
+    assert rc == 0
+    nyfed_securities_lending_cost_json = json.loads(capsys.readouterr().out)
+    assert nyfed_securities_lending_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-15f12b-foreign-exits', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_15f12b_foreign_exits_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_15f12b_foreign_exits_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-mspd-cusips', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_mspd_cusips_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_mspd_cusips_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'fdic-bank-demographics', "--items", "1000", "--json"])
+    assert rc == 0
+    fdic_bank_demographics_cost_json = json.loads(capsys.readouterr().out)
+    assert fdic_bank_demographics_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-posasr-shelf-amendments', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_posasr_shelf_amendments_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_posasr_shelf_amendments_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'defillama-lsd-staking', "--items", "1000", "--json"])
+    assert rc == 0
+    defillama_lsd_staking_cost_json = json.loads(capsys.readouterr().out)
+    assert defillama_lsd_staking_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-abs15g-securitizations', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_abs15g_securitizations_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_abs15g_securitizations_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-mspd-debt-limit', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_mspd_debt_limit_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_mspd_debt_limit_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-424b1-prospectuses', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_424b1_prospectuses_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_424b1_prospectuses_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-f8-f80-canadian-ma', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_f8_f80_canadian_ma_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_f8_f80_canadian_ma_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-13fnt-institutional-notices', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_13fnt_institutional_notices_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_13fnt_institutional_notices_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-sf1-sf3-securitizations', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_sf1_sf3_securitizations_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_sf1_sf3_securitizations_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-424b8-abs-prospectuses', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_424b8_abs_prospectuses_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_424b8_abs_prospectuses_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-485bxt-etf-delays', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_485bxt_etf_delays_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_485bxt_etf_delays_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-mts-summary', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_mts_summary_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_mts_summary_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'epa-ghg-emissions-facilities', "--items", "1000", "--json"])
+    assert rc == 0
+    epa_ghg_emissions_facilities_cost_json = json.loads(capsys.readouterr().out)
+    assert epa_ghg_emissions_facilities_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'usgs-monitoring-locations', "--items", "1000", "--json"])
+    assert rc == 0
+    usgs_monitoring_locations_cost_json = json.loads(capsys.readouterr().out)
+    assert usgs_monitoring_locations_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-497vpi-annuity-prospectuses', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_497vpi_annuity_prospectuses_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_497vpi_annuity_prospectuses_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-dts-cash-flows', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_dts_cash_flows_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_dts_cash_flows_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'treasury-mspd-strips', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_mspd_strips_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_mspd_strips_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'fdic-bank-industry-summary', "--items", "1000", "--json"])
+    assert rc == 0
+    fdic_bank_industry_summary_cost_json = json.loads(capsys.readouterr().out)
+    assert fdic_bank_industry_summary_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-n23c-interval-funds', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_n23c_interval_funds_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_n23c_interval_funds_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-40app-exemptive-relief', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_40app_exemptive_relief_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_40app_exemptive_relief_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-dts-public-debt-ops', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_dts_public_debt_ops_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_dts_public_debt_ops_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'bis-central-bank-fx', "--items", "1000", "--json"])
+    assert rc == 0
+    bis_central_bank_fx_cost_json = json.loads(capsys.readouterr().out)
+    assert bis_central_bank_fx_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-pos462b-upsize-offerings', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_pos462b_upsize_offerings_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_pos462b_upsize_offerings_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-40-17f2-custody-audits', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_40_17f2_custody_audits_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_40_17f2_custody_audits_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'nyfed-treasury-operations', "--items", "1000", "--json"])
+    assert rc == 0
+    nyfed_treasury_operations_cost_json = json.loads(capsys.readouterr().out)
+    assert nyfed_treasury_operations_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'ecb-euro-yield-curve', "--items", "1000", "--json"])
+    assert rc == 0
+    ecb_euro_yield_curve_cost_json = json.loads(capsys.readouterr().out)
+    assert ecb_euro_yield_curve_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'ecb-estr-benchmark', "--items", "1000", "--json"])
+    assert rc == 0
+    ecb_estr_benchmark_cost_json = json.loads(capsys.readouterr().out)
+    assert ecb_estr_benchmark_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

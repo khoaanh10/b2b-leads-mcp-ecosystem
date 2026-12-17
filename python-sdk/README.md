@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **216 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **269 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **216 typed convenience methods:** Full autocomplete for every Actor.
+- **269 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 216 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 269 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 216 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 269 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 216 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 269 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 216 Actors in One Line)
+#### FastMCP Server (All 269 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 216 Actors with Pay-Per-Event pricing
+# List all 269 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 216 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 269 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -365,6 +365,59 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 214 | [`sec-f3-foreign-shelves`](https://apify.com/murmuring_booth/sec-f3-foreign-shelves) | `$0.0030` | `scrape_sec_f3_foreign_shelves` | Live US SEC EDGAR Form F-3, F-3ASR (WKSI automatic shelf) & F-3/A foreign private issuer shelf registrations via EFTS search and Archives HTML parsing with tickers, co-filing guarantors, WKSI flags & cover excerpts |
 | 215 | [`defillama-tvl-history`](https://apify.com/murmuring_booth/defillama-tvl-history) | `$0.0020` | `fetch_defillama_tvl_history` | Official DefiLlama Historical Chain TVL v2 REST API for daily Total Value Locked (TVL) time-series globally or per blockchain with rolling 1D/7D/30D percentage returns & running ATH drawdown |
 | 216 | [`sec-s6-uit-trusts`](https://apify.com/murmuring_booth/sec-s6-uit-trusts) | `$0.0030` | `scrape_sec_s6_uit_trusts` | Live US SEC EDGAR Form S-6 & S-6/A Unit Investment Trust (UIT) registration filings via EFTS search and Archives HTML parsing with accession numbers, CIKs, trust names, co-filing entities, file numbers, sponsor hints & cover excerpts |
+| 217 | [`sec-n54a-bdc-elections`](https://apify.com/murmuring_booth/sec-n54a-bdc-elections) | `scrape_sec_n54a_bdc_elections` | Financial & SEC Filings | `$3.00` |
+| 218 | [`hyperliquid-perps-funding`](https://apify.com/murmuring_booth/hyperliquid-perps-funding) | `fetch_hyperliquid_perps_funding` | Web & Crypto | `$2.00` |
+| 219 | [`defillama-dex-aggregators`](https://apify.com/murmuring_booth/defillama-dex-aggregators) | `fetch_defillama_dex_aggregators` | Web & Crypto | `$2.00` |
+| 220 | [`treasury-gold-reserves`](https://apify.com/murmuring_booth/treasury-gold-reserves) | `fetch_treasury_gold_reserves` | Financial & SEC Filings | `$2.00` |
+| 221 | [`treasury-balance-sheets`](https://apify.com/murmuring_booth/treasury-balance-sheets) | `fetch_treasury_balance_sheets` | Financial & SEC Filings | `$2.00` |
+| 222 | [`defillama-bridge-aggregators`](https://apify.com/murmuring_booth/defillama-bridge-aggregators) | `fetch_defillama_bridge_aggregators` | Web & Crypto | `$2.00` |
+| 223 | [`sec-n1a-fund-registrations`](https://apify.com/murmuring_booth/sec-n1a-fund-registrations) | `scrape_sec_n1a_fund_registrations` | Financial & SEC Filings | `$3.00` |
+| 224 | [`sec-atsn-dark-pools`](https://apify.com/murmuring_booth/sec-atsn-dark-pools) | `scrape_sec_atsn_dark_pools` | Financial & SEC Filings | `$3.00` |
+| 225 | [`okx-perps-open-interest`](https://apify.com/murmuring_booth/okx-perps-open-interest) | `fetch_okx_perps_open_interest` | Web & Crypto | `$2.00` |
+| 226 | [`sec-n8a-investment-companies`](https://apify.com/murmuring_booth/sec-n8a-investment-companies) | `scrape_sec_n8a_investment_companies` | Financial & SEC Filings | `$3.00` |
+| 227 | [`dydx-perps-markets`](https://apify.com/murmuring_booth/dydx-perps-markets) | `fetch_dydx_perps_markets` | Web & Crypto | `$2.00` |
+| 228 | [`hyperliquid-spot-markets`](https://apify.com/murmuring_booth/hyperliquid-spot-markets) | `fetch_hyperliquid_spot_markets` | Web & Crypto | `$2.00` |
+| 229 | [`openfda-historical-notices`](https://apify.com/murmuring_booth/openfda-historical-notices) | `fetch_openfda_historical_notices` | Government & Research | `$2.00` |
+| 230 | [`gitlab-oss-projects`](https://apify.com/murmuring_booth/gitlab-oss-projects) | `scrape_gitlab_oss_projects` | B2B Enrichment & Security | `$2.00` |
+| 231 | [`okx-spot-markets`](https://apify.com/murmuring_booth/okx-spot-markets) | `fetch_okx_spot_markets` | Web & Crypto | `$2.00` |
+| 232 | [`treasury-sb-value`](https://apify.com/murmuring_booth/treasury-sb-value) | `fetch_treasury_sb_value` | Financial & SEC Filings | `$2.00` |
+| 233 | [`sec-n4-variable-annuities`](https://apify.com/murmuring_booth/sec-n4-variable-annuities) | `scrape_sec_n4_variable_annuities` | Financial & SEC Filings | `$3.00` |
+| 234 | [`fdic-branch-deposits`](https://apify.com/murmuring_booth/fdic-branch-deposits) | `fetch_fdic_branch_deposits` | Financial & SEC Filings | `$2.00` |
+| 235 | [`fdic-bank-branches`](https://apify.com/murmuring_booth/fdic-bank-branches) | `fetch_fdic_bank_branches` | Financial & SEC Filings | `$2.00` |
+| 236 | [`fdic-bank-mergers`](https://apify.com/murmuring_booth/fdic-bank-mergers) | `fetch_fdic_bank_mergers` | Financial & SEC Filings | `$2.00` |
+| 237 | [`worldbank-development-projects`](https://apify.com/murmuring_booth/worldbank-development-projects) | `fetch_worldbank_development_projects` | Government & Research | `$2.00` |
+| 238 | [`sec-10qa-restatements`](https://apify.com/murmuring_booth/sec-10qa-restatements) | `scrape_sec_10qa_restatements` | Financial & SEC Filings | `$3.00` |
+| 239 | [`sec-n6-variable-life`](https://apify.com/murmuring_booth/sec-n6-variable-life) | `scrape_sec_n6_variable_life` | Financial & SEC Filings | `$3.00` |
+| 240 | [`nyfed-securities-lending`](https://apify.com/murmuring_booth/nyfed-securities-lending) | `fetch_nyfed_securities_lending` | Financial & SEC Filings | `$2.00` |
+| 241 | [`sec-15f12b-foreign-exits`](https://apify.com/murmuring_booth/sec-15f12b-foreign-exits) | `scrape_sec_15f12b_foreign_exits` | Financial & SEC Filings | `$3.00` |
+| 242 | [`treasury-mspd-cusips`](https://apify.com/murmuring_booth/treasury-mspd-cusips) | `fetch_treasury_mspd_cusips` | Financial & SEC Filings | `$2.00` |
+| 243 | [`fdic-bank-demographics`](https://apify.com/murmuring_booth/fdic-bank-demographics) | `fetch_fdic_bank_demographics` | Financial & SEC Filings | `$2.00` |
+| 244 | [`sec-posasr-shelf-amendments`](https://apify.com/murmuring_booth/sec-posasr-shelf-amendments) | `scrape_sec_posasr_shelf_amendments` | Financial & SEC Filings | `$3.00` |
+| 245 | [`defillama-lsd-staking`](https://apify.com/murmuring_booth/defillama-lsd-staking) | `fetch_defillama_lsd_staking` | Web & Crypto | `$2.00` |
+| 246 | [`sec-abs15g-securitizations`](https://apify.com/murmuring_booth/sec-abs15g-securitizations) | `scrape_sec_abs15g_securitizations` | Financial & SEC Filings | `$3.00` |
+| 247 | [`treasury-mspd-debt-limit`](https://apify.com/murmuring_booth/treasury-mspd-debt-limit) | `fetch_treasury_mspd_debt_limit` | Financial & SEC Filings | `$2.00` |
+| 248 | [`sec-424b1-prospectuses`](https://apify.com/murmuring_booth/sec-424b1-prospectuses) | `scrape_sec_424b1_prospectuses` | Financial & SEC Filings | `$3.00` |
+| 249 | [`sec-f8-f80-canadian-ma`](https://apify.com/murmuring_booth/sec-f8-f80-canadian-ma) | `scrape_sec_f8_f80_canadian_ma` | Financial & SEC Filings | `$3.00` |
+| 250 | [`sec-13fnt-institutional-notices`](https://apify.com/murmuring_booth/sec-13fnt-institutional-notices) | `scrape_sec_13fnt_institutional_notices` | Financial & SEC Filings | `$3.00` |
+| 251 | [`sec-sf1-sf3-securitizations`](https://apify.com/murmuring_booth/sec-sf1-sf3-securitizations) | `scrape_sec_sf1_sf3_securitizations` | Financial & SEC Filings | `$3.00` |
+| 252 | [`sec-424b8-abs-prospectuses`](https://apify.com/murmuring_booth/sec-424b8-abs-prospectuses) | `scrape_sec_424b8_abs_prospectuses` | Financial & SEC Filings | `$3.00` |
+| 253 | [`sec-485bxt-etf-delays`](https://apify.com/murmuring_booth/sec-485bxt-etf-delays) | `scrape_sec_485bxt_etf_delays` | Financial & SEC Filings | `$3.00` |
+| 254 | [`treasury-mts-summary`](https://apify.com/murmuring_booth/treasury-mts-summary) | `fetch_treasury_mts_summary` | Financial & SEC Filings | `$2.00` |
+| 255 | [`epa-ghg-emissions-facilities`](https://apify.com/murmuring_booth/epa-ghg-emissions-facilities) | `fetch_epa_ghg_emissions_facilities` | Government & Research | `$2.00` |
+| 256 | [`usgs-monitoring-locations`](https://apify.com/murmuring_booth/usgs-monitoring-locations) | `fetch_usgs_monitoring_locations` | Government & Research | `$2.00` |
+| 257 | [`sec-497vpi-annuity-prospectuses`](https://apify.com/murmuring_booth/sec-497vpi-annuity-prospectuses) | `scrape_sec_497vpi_annuity_prospectuses` | Financial & SEC Filings | `$3.00` |
+| 258 | [`treasury-dts-cash-flows`](https://apify.com/murmuring_booth/treasury-dts-cash-flows) | `fetch_treasury_dts_cash_flows` | Financial & SEC Filings | `$2.00` |
+| 259 | [`treasury-mspd-strips`](https://apify.com/murmuring_booth/treasury-mspd-strips) | `fetch_treasury_mspd_strips` | Financial & SEC Filings | `$2.00` |
+| 260 | [`fdic-bank-industry-summary`](https://apify.com/murmuring_booth/fdic-bank-industry-summary) | `fetch_fdic_bank_industry_summary` | Financial & SEC Filings | `$2.00` |
+| 261 | [`sec-n23c-interval-funds`](https://apify.com/murmuring_booth/sec-n23c-interval-funds) | `scrape_sec_n23c_interval_funds` | Financial & SEC Filings | `$3.00` |
+| 262 | [`sec-40app-exemptive-relief`](https://apify.com/murmuring_booth/sec-40app-exemptive-relief) | `scrape_sec_40app_exemptive_relief` | Financial & SEC Filings | `$3.00` |
+| 263 | [`treasury-dts-public-debt-ops`](https://apify.com/murmuring_booth/treasury-dts-public-debt-ops) | `fetch_treasury_dts_public_debt_ops` | Financial & SEC Filings | `$2.00` |
+| 264 | [`bis-central-bank-fx`](https://apify.com/murmuring_booth/bis-central-bank-fx) | `fetch_bis_central_bank_fx` | Financial & SEC Filings | `$2.00` |
+| 265 | [`sec-pos462b-upsize-offerings`](https://apify.com/murmuring_booth/sec-pos462b-upsize-offerings) | `scrape_sec_pos462b_upsize_offerings` | Financial & SEC Filings | `$3.00` |
+| 266 | [`sec-40-17f2-custody-audits`](https://apify.com/murmuring_booth/sec-40-17f2-custody-audits) | `scrape_sec_40_17f2_custody_audits` | Financial & SEC Filings | `$3.00` |
+| 267 | [`nyfed-treasury-operations`](https://apify.com/murmuring_booth/nyfed-treasury-operations) | `fetch_nyfed_treasury_operations` | Financial & SEC Filings | `$2.00` |
+| 268 | [`ecb-euro-yield-curve`](https://apify.com/murmuring_booth/ecb-euro-yield-curve) | `fetch_ecb_euro_yield_curve` | Financial & SEC Filings | `$2.00` |
+| 269 | [`ecb-estr-benchmark`](https://apify.com/murmuring_booth/ecb-estr-benchmark) | `fetch_ecb_estr_benchmark` | Financial & SEC Filings | `$2.00` |
 
 ---
 

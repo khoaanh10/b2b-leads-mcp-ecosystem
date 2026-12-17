@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_216_SLUGS = [
+const EXPECTED_269_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -238,9 +238,62 @@ const EXPECTED_216_SLUGS = [
   'sec-f3-foreign-shelves',
   'defillama-tvl-history',
   'sec-s6-uit-trusts',
+  'sec-n54a-bdc-elections',
+  'hyperliquid-perps-funding',
+  'defillama-dex-aggregators',
+  'treasury-gold-reserves',
+  'treasury-balance-sheets',
+  'defillama-bridge-aggregators',
+  'sec-n1a-fund-registrations',
+  'sec-atsn-dark-pools',
+  'okx-perps-open-interest',
+  'sec-n8a-investment-companies',
+  'dydx-perps-markets',
+  'hyperliquid-spot-markets',
+  'openfda-historical-notices',
+  'gitlab-oss-projects',
+  'okx-spot-markets',
+  'treasury-sb-value',
+  'sec-n4-variable-annuities',
+  'fdic-branch-deposits',
+  'fdic-bank-branches',
+  'fdic-bank-mergers',
+  'worldbank-development-projects',
+  'sec-10qa-restatements',
+  'sec-n6-variable-life',
+  'nyfed-securities-lending',
+  'sec-15f12b-foreign-exits',
+  'treasury-mspd-cusips',
+  'fdic-bank-demographics',
+  'sec-posasr-shelf-amendments',
+  'defillama-lsd-staking',
+  'sec-abs15g-securitizations',
+  'treasury-mspd-debt-limit',
+  'sec-424b1-prospectuses',
+  'sec-f8-f80-canadian-ma',
+  'sec-13fnt-institutional-notices',
+  'sec-sf1-sf3-securitizations',
+  'sec-424b8-abs-prospectuses',
+  'sec-485bxt-etf-delays',
+  'treasury-mts-summary',
+  'epa-ghg-emissions-facilities',
+  'usgs-monitoring-locations',
+  'sec-497vpi-annuity-prospectuses',
+  'treasury-dts-cash-flows',
+  'treasury-mspd-strips',
+  'fdic-bank-industry-summary',
+  'sec-n23c-interval-funds',
+  'sec-40app-exemptive-relief',
+  'treasury-dts-public-debt-ops',
+  'bis-central-bank-fx',
+  'sec-pos462b-upsize-offerings',
+  'sec-40-17f2-custody-audits',
+  'nyfed-treasury-operations',
+  'ecb-euro-yield-curve',
+  'ecb-estr-benchmark',
 ];
 
-const EXPECTED_191_HARD_PROTOCOL_TOOLS = [
+const EXPECTED_244_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
   { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
   { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
@@ -432,17 +485,70 @@ const EXPECTED_191_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-f3-foreign-shelves', toolName: 'sec_f3_foreign_shelves', pricePerItemUsd: 0.003 },
   { slug: 'defillama-tvl-history', toolName: 'defillama_tvl_history', pricePerItemUsd: 0.002 },
   { slug: 'sec-s6-uit-trusts', toolName: 'sec_s6_uit_trusts', pricePerItemUsd: 0.003 },
+  { slug: 'sec-n54a-bdc-elections', toolName: 'sec_n54a_bdc_elections', pricePerItemUsd: 0.003 },
+  { slug: 'hyperliquid-perps-funding', toolName: 'hyperliquid_perps_funding', pricePerItemUsd: 0.002 },
+  { slug: 'defillama-dex-aggregators', toolName: 'defillama_dex_aggregators', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-gold-reserves', toolName: 'treasury_gold_reserves', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-balance-sheets', toolName: 'treasury_balance_sheets', pricePerItemUsd: 0.002 },
+  { slug: 'defillama-bridge-aggregators', toolName: 'defillama_bridge_aggregators', pricePerItemUsd: 0.002 },
+  { slug: 'sec-n1a-fund-registrations', toolName: 'sec_n1a_fund_registrations', pricePerItemUsd: 0.003 },
+  { slug: 'sec-atsn-dark-pools', toolName: 'sec_atsn_dark_pools', pricePerItemUsd: 0.003 },
+  { slug: 'okx-perps-open-interest', toolName: 'okx_perps_open_interest', pricePerItemUsd: 0.002 },
+  { slug: 'sec-n8a-investment-companies', toolName: 'sec_n8a_investment_companies', pricePerItemUsd: 0.003 },
+  { slug: 'dydx-perps-markets', toolName: 'dydx_perps_markets', pricePerItemUsd: 0.002 },
+  { slug: 'hyperliquid-spot-markets', toolName: 'hyperliquid_spot_markets', pricePerItemUsd: 0.002 },
+  { slug: 'openfda-historical-notices', toolName: 'openfda_historical_notices', pricePerItemUsd: 0.002 },
+  { slug: 'gitlab-oss-projects', toolName: 'gitlab_oss_projects', pricePerItemUsd: 0.002 },
+  { slug: 'okx-spot-markets', toolName: 'okx_spot_markets', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-sb-value', toolName: 'treasury_sb_value', pricePerItemUsd: 0.002 },
+  { slug: 'sec-n4-variable-annuities', toolName: 'sec_n4_variable_annuities', pricePerItemUsd: 0.003 },
+  { slug: 'fdic-branch-deposits', toolName: 'fdic_branch_deposits', pricePerItemUsd: 0.002 },
+  { slug: 'fdic-bank-branches', toolName: 'fdic_bank_branches', pricePerItemUsd: 0.002 },
+  { slug: 'fdic-bank-mergers', toolName: 'fdic_bank_mergers', pricePerItemUsd: 0.002 },
+  { slug: 'worldbank-development-projects', toolName: 'worldbank_development_projects', pricePerItemUsd: 0.002 },
+  { slug: 'sec-10qa-restatements', toolName: 'sec_10qa_restatements', pricePerItemUsd: 0.003 },
+  { slug: 'sec-n6-variable-life', toolName: 'sec_n6_variable_life', pricePerItemUsd: 0.003 },
+  { slug: 'nyfed-securities-lending', toolName: 'nyfed_securities_lending', pricePerItemUsd: 0.002 },
+  { slug: 'sec-15f12b-foreign-exits', toolName: 'sec_15f12b_foreign_exits', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-mspd-cusips', toolName: 'treasury_mspd_cusips', pricePerItemUsd: 0.002 },
+  { slug: 'fdic-bank-demographics', toolName: 'fdic_bank_demographics', pricePerItemUsd: 0.002 },
+  { slug: 'sec-posasr-shelf-amendments', toolName: 'sec_posasr_shelf_amendments', pricePerItemUsd: 0.003 },
+  { slug: 'defillama-lsd-staking', toolName: 'defillama_lsd_staking', pricePerItemUsd: 0.002 },
+  { slug: 'sec-abs15g-securitizations', toolName: 'sec_abs15g_securitizations', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-mspd-debt-limit', toolName: 'treasury_mspd_debt_limit', pricePerItemUsd: 0.002 },
+  { slug: 'sec-424b1-prospectuses', toolName: 'sec_424b1_prospectuses', pricePerItemUsd: 0.003 },
+  { slug: 'sec-f8-f80-canadian-ma', toolName: 'sec_f8_f80_canadian_ma', pricePerItemUsd: 0.003 },
+  { slug: 'sec-13fnt-institutional-notices', toolName: 'sec_13fnt_institutional_notices', pricePerItemUsd: 0.003 },
+  { slug: 'sec-sf1-sf3-securitizations', toolName: 'sec_sf1_sf3_securitizations', pricePerItemUsd: 0.003 },
+  { slug: 'sec-424b8-abs-prospectuses', toolName: 'sec_424b8_abs_prospectuses', pricePerItemUsd: 0.003 },
+  { slug: 'sec-485bxt-etf-delays', toolName: 'sec_485bxt_etf_delays', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-mts-summary', toolName: 'treasury_mts_summary', pricePerItemUsd: 0.002 },
+  { slug: 'epa-ghg-emissions-facilities', toolName: 'epa_ghg_emissions_facilities', pricePerItemUsd: 0.002 },
+  { slug: 'usgs-monitoring-locations', toolName: 'usgs_monitoring_locations', pricePerItemUsd: 0.002 },
+  { slug: 'sec-497vpi-annuity-prospectuses', toolName: 'sec_497vpi_annuity_prospectuses', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-dts-cash-flows', toolName: 'treasury_dts_cash_flows', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-mspd-strips', toolName: 'treasury_mspd_strips', pricePerItemUsd: 0.002 },
+  { slug: 'fdic-bank-industry-summary', toolName: 'fdic_bank_industry_summary', pricePerItemUsd: 0.002 },
+  { slug: 'sec-n23c-interval-funds', toolName: 'sec_n23c_interval_funds', pricePerItemUsd: 0.003 },
+  { slug: 'sec-40app-exemptive-relief', toolName: 'sec_40app_exemptive_relief', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-dts-public-debt-ops', toolName: 'treasury_dts_public_debt_ops', pricePerItemUsd: 0.002 },
+  { slug: 'bis-central-bank-fx', toolName: 'bis_central_bank_fx', pricePerItemUsd: 0.002 },
+  { slug: 'sec-pos462b-upsize-offerings', toolName: 'sec_pos462b_upsize_offerings', pricePerItemUsd: 0.003 },
+  { slug: 'sec-40-17f2-custody-audits', toolName: 'sec_40_17f2_custody_audits', pricePerItemUsd: 0.003 },
+  { slug: 'nyfed-treasury-operations', toolName: 'nyfed_treasury_operations', pricePerItemUsd: 0.002 },
+  { slug: 'ecb-euro-yield-curve', toolName: 'ecb_euro_yield_curve', pricePerItemUsd: 0.002 },
+  { slug: 'ecb-estr-benchmark', toolName: 'ecb_estr_benchmark', pricePerItemUsd: 0.002 },
 ];
 
 const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
 
-test('Catalog completeness: all 216 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 216, 'Expected exactly 216 Actors in catalog');
+test('Catalog completeness: all 269 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 269, 'Expected exactly 269 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 218, 'Expected 218 total MCP tools');
+  assert.equal(getAllMcpTools().length, 271, 'Expected 271 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_216_SLUGS, 'Catalog slugs must match all 216 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_269_SLUGS, 'Catalog slugs must match all 269 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -499,8 +605,8 @@ test('Catalog completeness: all 216 Actors present with unique tool names, valid
     assert.equal(getActor(actor.actorId), actor);
   }
 
-  // Verify all 191 Hard-Protocol Actors specifically
-  for (const expected of EXPECTED_191_HARD_PROTOCOL_TOOLS) {
+  // Verify all 244 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_244_HARD_PROTOCOL_TOOLS) {
     const actor = getActor(expected.slug);
     assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
     assert.equal(actor.toolName, expected.toolName);
@@ -509,7 +615,7 @@ test('Catalog completeness: all 216 Actors present with unique tool names, valid
   }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (218 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (271 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -549,13 +655,13 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 218);
+  assert.equal(listRes.result.tools.length, 271);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
-  for (const expected of EXPECTED_191_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_244_HARD_PROTOCOL_TOOLS) {
     assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
   }
 });
@@ -575,7 +681,7 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 216);
+  assert.equal(listData.totalAvailable, 269);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
@@ -1537,7 +1643,7 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.deepEqual(parsedOutput.items, mockItems);
 });
 
-test('MCP tools/call on all 191 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+test('MCP tools/call on all 244 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
   const samplePayloads = {
     sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
     sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
@@ -1730,9 +1836,62 @@ test('MCP tools/call on all 191 Hard-Protocol Actors with mocked fetch verifies 
     sec_f3_foreign_shelves: { formFilter: 'ALL_F3', dateRange: '1y', includeHtmlSummary: true, maxRecords: 5 },
     defillama_tvl_history: { chain: 'ALL', lookbackDays: 90, sortBy: 'DATE_DESC', maxRecords: 5 },
     sec_s6_uit_trusts: { formFilter: 'ALL_S6', dateRange: '90d', includeHtmlSummary: true, maxRecords: 5 },
+    sec_n54a_bdc_elections: {"formFilter": "ALL_BDC", "searchQuery": "", "fundFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 5},
+    hyperliquid_perps_funding: {"sortBy": "OPEN_INTEREST_USD_DESC", "searchQuery": "", "minOpenInterestUsd": 0, "minLeverage": 1, "excludeDelisted": true, "maxRecords": 5},
+    defillama_dex_aggregators: {"sortBy": "VOLUME_24H_DESC", "searchQuery": "", "chainFilter": "", "minVolume24hUsd": 0, "maxRecords": 5},
+    treasury_gold_reserves: {"facilityFilter": "ALL", "locationFilter": "", "minTroyOunces": 0, "sortBy": "DATE_DESC", "maxRecords": 5},
+    treasury_balance_sheets: {"accountType": "ALL", "fiscalYear": "", "searchQuery": "", "excludeRestated": false, "sortBy": "DATE_DESC", "maxRecords": 5},
+    defillama_bridge_aggregators: {"sortBy": "VOLUME_24H_DESC", "searchQuery": "", "chainFilter": "", "minVolume24hUsd": 0, "maxRecords": 5},
+    sec_n1a_fund_registrations: {"formFilter": "ALL_N1A", "searchQuery": "", "trustFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_atsn_dark_pools: {"formFilter": "ALL_ATSN", "searchQuery": "", "venueFilter": "", "dateRange": "3y", "maxRecords": 5},
+    okx_perps_open_interest: {"quoteFilter": "ALL", "searchQuery": "", "minOpenInterestUsd": 0, "sortBy": "OI_USD_DESC", "maxRecords": 5},
+    sec_n8a_investment_companies: {"formFilter": "ALL_N8A", "searchQuery": "", "fundFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 5},
+    dydx_perps_markets: {"statusFilter": "ACTIVE", "searchQuery": "", "minVolume24hUsd": 0, "sortBy": "VOLUME_24H_DESC", "maxRecords": 5},
+    hyperliquid_spot_markets: {"sortBy": "VOLUME_24H_DESC", "searchQuery": "", "minVolume24hUsd": 0, "canonicalOnly": false, "maxRecords": 5},
+    openfda_historical_notices: {"maxRecords": 5, "searchQuery": "", "year": "", "docType": ""},
+    gitlab_oss_projects: {"orderBy": "star_count", "searchQuery": "", "topicFilter": "", "minStars": 10, "excludeArchived": true, "maxRecords": 5},
+    okx_spot_markets: {"quoteFilter": "ALL", "searchQuery": "", "minVolQuote24h": 0, "sortBy": "VOL_CCY_24H_DESC", "maxRecords": 5},
+    treasury_sb_value: {"seriesFilter": "ALL", "issueYear": "", "redemptionPeriod": "", "maxRecords": 5},
+    sec_n4_variable_annuities: {"formFilter": "ALL_N4", "searchQuery": "", "insurerFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 5},
+    fdic_branch_deposits: {"year": "2026", "stateFilter": "", "bankFilter": "", "minBranchDepositsMilUsd": 0, "sortBy": "DEPOSITS_DESC", "maxRecords": 5},
+    fdic_bank_branches: {"maxRecords": 5, "stateFilter": "", "bankFilter": "", "cityFilter": "", "mainOfficeOnly": false},
+    fdic_bank_mergers: {"minYear": 2020, "stateFilter": "", "institutionFilter": "", "changeKeyword": "", "maxRecords": 5},
+    worldbank_development_projects: {"statusFilter": "ALL", "searchQuery": "", "countryCode": "", "minCommitmentUsd": 0, "maxRecords": 5},
+    sec_10qa_restatements: {"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_n6_variable_life: {"formFilter": "ALL_N6", "searchQuery": "", "insurerFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 5},
+    nyfed_securities_lending: {"numOperations": 5, "cusipFilter": "", "acceptedOnly": false, "sortBy": "OP_DATE_DESC", "maxRecords": 5},
+    sec_15f12b_foreign_exits: {"formFilter": "ALL_15F", "searchQuery": "", "companyFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_mspd_cusips: {"securityClass": "ALL", "cusipFilter": "", "minOutstandingMil": 0, "sortBy": "DATE_DESC", "maxRecords": 5},
+    fdic_bank_demographics: {"reportDate": "20250630", "territoryFilter": "", "cbsaSearch": "", "minOffices": 0, "sortBy": "OFFICES_DESC", "maxRecords": 5},
+    sec_posasr_shelf_amendments: {"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    defillama_lsd_staking: {"mechanismType": "ALL", "searchQuery": "", "maxAbsPegPct": 100, "sortBy": "PEG_CLOSEST", "maxRecords": 5},
+    sec_abs15g_securitizations: {"dateRange": "90d", "searchQuery": "", "issuerFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_mspd_debt_limit: {"sortBy": "DATE_DESC", "categoryFilter": "", "startDate": "", "maxRecords": 5},
+    sec_424b1_prospectuses: {"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_f8_f80_canadian_ma: {"formFilter": "ALL_CANADIAN_MJDS", "searchQuery": "", "companyFilter": "", "dateRange": "5y", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_13fnt_institutional_notices: {"dateRange": "90d", "searchQuery": "", "managerFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_sf1_sf3_securitizations: {"formFilter": "ALL_SF", "searchQuery": "", "issuerFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_424b8_abs_prospectuses: {"formFilter": "ALL_424B8_424H", "searchQuery": "", "issuerFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_485bxt_etf_delays: {"dateRange": "90d", "searchQuery": "", "fundFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_mts_summary: {"excludeHeaderRows": true, "categoryFilter": "", "startDate": "", "sortBy": "DATE_DESC", "maxRecords": 5},
+    epa_ghg_emissions_facilities: {"year": 2023, "state": "", "searchQuery": "", "naicsPrefix": "", "maxRecords": 5},
+    usgs_monitoring_locations: {"siteTypeCode": "ALL", "stateName": "", "searchQuery": "", "maxRecords": 5},
+    sec_497vpi_annuity_prospectuses: {"formFilter": "ALL_VPI_VPU", "searchQuery": "", "insurerFilter": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_dts_cash_flows: {"transactionType": "ALL", "categoryFilter": "", "startDate": "", "sortBy": "DATE_DESC", "maxRecords": 5},
+    treasury_mspd_strips: {"sortBy": "DATE_DESC", "securityClassFilter": "", "cusipFilter": "", "minStrippedAmt": 0, "maxRecords": 5},
+    fdic_bank_industry_summary: {"yearFilter": 2025, "charterType": "ALL", "stateCode": "", "stateNameQuery": "", "sortBy": "YEAR_DESC", "maxRecords": 5},
+    sec_n23c_interval_funds: {"formFilter": "ALL_N23C", "searchQuery": "", "fundFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_40app_exemptive_relief: {"formFilter": "ALL_40APP", "searchQuery": "", "applicantFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_dts_public_debt_ops: {"transactionType": "ALL", "securityMarket": "ALL", "securityTypeFilter": "", "startDate": "", "sortBy": "DATE_DESC", "maxRecords": 5},
+    bis_central_bank_fx: {"frequency": "D", "currencyFilter": "", "countryCode": "", "lastNObservations": 2, "sortBy": "DATE_DESC", "maxRecords": 5},
+    sec_pos462b_upsize_offerings: {"formFilter": "ALL_462B", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_40_17f2_custody_audits: {"formFilter": "ALL_CUSTODY_BOND", "searchQuery": "", "fundFilter": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 5},
+    nyfed_treasury_operations: {"numAuctions": 5, "cusipFilter": "", "acceptedOnly": false, "sortBy": "OP_DATE_DESC", "maxRecords": 5},
+    ecb_euro_yield_curve: {"maturity": "ALL", "lastNObservations": 5, "sortBy": "DATE_DESC", "maxRecords": 5},
+    ecb_estr_benchmark: {"lastNObservations": 30, "minRatePct": -10, "sortBy": "DATE_DESC", "maxRecords": 5},
   };
 
-  for (const expected of EXPECTED_191_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_244_HARD_PROTOCOL_TOOLS) {
     const capturedCalls = [];
     const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
     const mockFetch = async (url, init) => {
@@ -1837,7 +1996,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const framedBody = JSON.stringify({ jsonrpc: '2.0', id: 102, method: 'ping' });
   input.write(`Content-Length: ${Buffer.byteLength(framedBody, 'utf8')}\r\n\r\n${framedBody}`);
 
-  // 3. Send newline-delimited tools/list to verify 218-tool catalog over transport
+  // 3. Send newline-delimited tools/list to verify 271-tool catalog over transport
   input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 103, method: 'tools/list' })}\n`);
 
   await transport.processing;
@@ -1852,7 +2011,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const idx103 = combined.indexOf('{"jsonrpc":"2.0","id":103,');
   assert.ok(idx103 !== -1, 'Expected newline-delimited tools/list response for id 103');
   const toolsListRes = JSON.parse(combined.slice(idx103).trim());
-  assert.equal(toolsListRes.result.tools.length, 218);
+  assert.equal(toolsListRes.result.tools.length, 271);
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'arxiv_ai_research_preprints'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'openfda_faers_drug_events'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'npm_registry_maintainer_leads'));
@@ -2015,8 +2174,8 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 216);
-  assert.equal(listParsed.matched, 216);
+  assert.equal(listParsed.total, 269);
+  assert.equal(listParsed.matched, 269);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -2576,5 +2735,70 @@ test('CLI list and info commands execute cleanly', () => {
     assert.equal(wave35InfoParsed.actorId, `murmuring_booth/${slug}`);
     assert.equal(wave35InfoParsed.pricePerItemUsd, expectedPrice);
     assert.deepEqual(wave35InfoParsed.inputSchema.required, []);
+  }
+
+  for (const [slug, toolName, expectedPrice] of [
+    ['sec-n54a-bdc-elections', 'sec_n54a_bdc_elections', 0.003],
+    ['hyperliquid-perps-funding', 'hyperliquid_perps_funding', 0.002],
+    ['defillama-dex-aggregators', 'defillama_dex_aggregators', 0.002],
+    ['treasury-gold-reserves', 'treasury_gold_reserves', 0.002],
+    ['treasury-balance-sheets', 'treasury_balance_sheets', 0.002],
+    ['defillama-bridge-aggregators', 'defillama_bridge_aggregators', 0.002],
+    ['sec-n1a-fund-registrations', 'sec_n1a_fund_registrations', 0.003],
+    ['sec-atsn-dark-pools', 'sec_atsn_dark_pools', 0.003],
+    ['okx-perps-open-interest', 'okx_perps_open_interest', 0.002],
+    ['sec-n8a-investment-companies', 'sec_n8a_investment_companies', 0.003],
+    ['dydx-perps-markets', 'dydx_perps_markets', 0.002],
+    ['hyperliquid-spot-markets', 'hyperliquid_spot_markets', 0.002],
+    ['openfda-historical-notices', 'openfda_historical_notices', 0.002],
+    ['gitlab-oss-projects', 'gitlab_oss_projects', 0.002],
+    ['okx-spot-markets', 'okx_spot_markets', 0.002],
+    ['treasury-sb-value', 'treasury_sb_value', 0.002],
+    ['sec-n4-variable-annuities', 'sec_n4_variable_annuities', 0.003],
+    ['fdic-branch-deposits', 'fdic_branch_deposits', 0.002],
+    ['fdic-bank-branches', 'fdic_bank_branches', 0.002],
+    ['fdic-bank-mergers', 'fdic_bank_mergers', 0.002],
+    ['worldbank-development-projects', 'worldbank_development_projects', 0.002],
+    ['sec-10qa-restatements', 'sec_10qa_restatements', 0.003],
+    ['sec-n6-variable-life', 'sec_n6_variable_life', 0.003],
+    ['nyfed-securities-lending', 'nyfed_securities_lending', 0.002],
+    ['sec-15f12b-foreign-exits', 'sec_15f12b_foreign_exits', 0.003],
+    ['treasury-mspd-cusips', 'treasury_mspd_cusips', 0.002],
+    ['fdic-bank-demographics', 'fdic_bank_demographics', 0.002],
+    ['sec-posasr-shelf-amendments', 'sec_posasr_shelf_amendments', 0.003],
+    ['defillama-lsd-staking', 'defillama_lsd_staking', 0.002],
+    ['sec-abs15g-securitizations', 'sec_abs15g_securitizations', 0.003],
+    ['treasury-mspd-debt-limit', 'treasury_mspd_debt_limit', 0.002],
+    ['sec-424b1-prospectuses', 'sec_424b1_prospectuses', 0.003],
+    ['sec-f8-f80-canadian-ma', 'sec_f8_f80_canadian_ma', 0.003],
+    ['sec-13fnt-institutional-notices', 'sec_13fnt_institutional_notices', 0.003],
+    ['sec-sf1-sf3-securitizations', 'sec_sf1_sf3_securitizations', 0.003],
+    ['sec-424b8-abs-prospectuses', 'sec_424b8_abs_prospectuses', 0.003],
+    ['sec-485bxt-etf-delays', 'sec_485bxt_etf_delays', 0.003],
+    ['treasury-mts-summary', 'treasury_mts_summary', 0.002],
+    ['epa-ghg-emissions-facilities', 'epa_ghg_emissions_facilities', 0.002],
+    ['usgs-monitoring-locations', 'usgs_monitoring_locations', 0.002],
+    ['sec-497vpi-annuity-prospectuses', 'sec_497vpi_annuity_prospectuses', 0.003],
+    ['treasury-dts-cash-flows', 'treasury_dts_cash_flows', 0.002],
+    ['treasury-mspd-strips', 'treasury_mspd_strips', 0.002],
+    ['fdic-bank-industry-summary', 'fdic_bank_industry_summary', 0.002],
+    ['sec-n23c-interval-funds', 'sec_n23c_interval_funds', 0.003],
+    ['sec-40app-exemptive-relief', 'sec_40app_exemptive_relief', 0.003],
+    ['treasury-dts-public-debt-ops', 'treasury_dts_public_debt_ops', 0.002],
+    ['bis-central-bank-fx', 'bis_central_bank_fx', 0.002],
+    ['sec-pos462b-upsize-offerings', 'sec_pos462b_upsize_offerings', 0.003],
+    ['sec-40-17f2-custody-audits', 'sec_40_17f2_custody_audits', 0.003],
+    ['nyfed-treasury-operations', 'nyfed_treasury_operations', 0.002],
+    ['ecb-euro-yield-curve', 'ecb_euro_yield_curve', 0.002],
+    ['ecb-estr-benchmark', 'ecb_estr_benchmark', 0.002],
+  ]) {
+    const syncInfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', slug, '--json'], {
+      encoding: 'utf8',
+    });
+    const syncInfoParsed = JSON.parse(syncInfoOut);
+    assert.equal(syncInfoParsed.toolName, toolName);
+    assert.equal(syncInfoParsed.actorId, `murmuring_booth/${slug}`);
+    assert.equal(syncInfoParsed.pricePerItemUsd, expectedPrice);
+    assert.deepEqual(syncInfoParsed.inputSchema.required, []);
   }
 });

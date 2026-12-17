@@ -5457,6 +5457,1257 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_n54a_bdc_elections(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n54a-bdc-elections`` (SEC Form N-54A & N-54C BDC Elections API)."""
+        return self.run_actor(
+            'sec-n54a-bdc-elections',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_hyperliquid_perps_funding(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_open_interest_usd: float | None = None,
+        min_leverage: int | None = None,
+        exclude_delisted: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``hyperliquid-perps-funding`` (Hyperliquid Perpetuals Funding Rates, OI & Volume API)."""
+        return self.run_actor(
+            'hyperliquid-perps-funding',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_open_interest_usd=min_open_interest_usd,
+                min_leverage=min_leverage,
+                exclude_delisted=exclude_delisted,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_dex_aggregators(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_volume24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-dex-aggregators`` (DefiLlama DEX Aggregators Volume & Routing Metrics API)."""
+        return self.run_actor(
+            'defillama-dex-aggregators',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_volume24h_usd=min_volume24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_gold_reserves(
+        self,
+        *,
+        facility_filter: str | None = None,
+        location_filter: str | None = None,
+        min_troy_ounces: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-gold-reserves`` (US Treasury Gold Reserves API (Fort Knox, Mint & Fed))."""
+        return self.run_actor(
+            'treasury-gold-reserves',
+            _clean_camel_kwargs(
+                extra_input,
+                facility_filter=facility_filter,
+                location_filter=location_filter,
+                min_troy_ounces=min_troy_ounces,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_balance_sheets(
+        self,
+        *,
+        account_type: str | None = None,
+        fiscal_year: str | None = None,
+        search_query: str | None = None,
+        exclude_restated: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-balance-sheets`` (US Treasury Balance Sheets & Fiscal Position API)."""
+        return self.run_actor(
+            'treasury-balance-sheets',
+            _clean_camel_kwargs(
+                extra_input,
+                account_type=account_type,
+                fiscal_year=fiscal_year,
+                search_query=search_query,
+                exclude_restated=exclude_restated,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_bridge_aggregators(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_volume24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-bridge-aggregators`` (DefiLlama Bridge Aggregators Volume & Chain API)."""
+        return self.run_actor(
+            'defillama-bridge-aggregators',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_volume24h_usd=min_volume24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n1a_fund_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n1a-fund-registrations`` (SEC Form N-1A Mutual Fund & ETF Registrations API)."""
+        return self.run_actor(
+            'sec-n1a-fund-registrations',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_atsn_dark_pools(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        venue_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-atsn-dark-pools`` (SEC Form ATS-N Dark Pool & ATS Filings API)."""
+        return self.run_actor(
+            'sec-atsn-dark-pools',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                venue_filter=venue_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_okx_perps_open_interest(
+        self,
+        *,
+        quote_filter: str | None = None,
+        search_query: str | None = None,
+        min_open_interest_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``okx-perps-open-interest`` (OKX Perpetual Swaps Open Interest & Market Telemetry API)."""
+        return self.run_actor(
+            'okx-perps-open-interest',
+            _clean_camel_kwargs(
+                extra_input,
+                quote_filter=quote_filter,
+                search_query=search_query,
+                min_open_interest_usd=min_open_interest_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n8a_investment_companies(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n8a-investment-companies`` (SEC Form N-8A Investment Companies API)."""
+        return self.run_actor(
+            'sec-n8a-investment-companies',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_dydx_perps_markets(
+        self,
+        *,
+        status_filter: str | None = None,
+        search_query: str | None = None,
+        min_volume24h_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``dydx-perps-markets`` (dYdX v4 Perpetual Markets, Funding & Open Interest API)."""
+        return self.run_actor(
+            'dydx-perps-markets',
+            _clean_camel_kwargs(
+                extra_input,
+                status_filter=status_filter,
+                search_query=search_query,
+                min_volume24h_usd=min_volume24h_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_hyperliquid_spot_markets(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_volume24h_usd: float | None = None,
+        canonical_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``hyperliquid-spot-markets`` (Hyperliquid Spot Markets & Token Liquidity API)."""
+        return self.run_actor(
+            'hyperliquid-spot-markets',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_volume24h_usd=min_volume24h_usd,
+                canonical_only=canonical_only,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_openfda_historical_notices(
+        self,
+        *,
+        max_records: int | None = None,
+        search_query: str | None = None,
+        year: str | None = None,
+        doc_type: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-historical-notices`` (OpenFDA Historical FDA Notices & Press Releases API)."""
+        return self.run_actor(
+            'openfda-historical-notices',
+            _clean_camel_kwargs(
+                extra_input,
+                max_records=max_records,
+                search_query=search_query,
+                year=year,
+                doc_type=doc_type,
+            ),
+        )
+
+    def scrape_gitlab_oss_projects(
+        self,
+        *,
+        order_by: str | None = None,
+        search_query: str | None = None,
+        topic_filter: str | None = None,
+        min_stars: int | None = None,
+        exclude_archived: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``gitlab-oss-projects`` (GitLab Open-Source Projects & Repository Intelligence API)."""
+        return self.run_actor(
+            'gitlab-oss-projects',
+            _clean_camel_kwargs(
+                extra_input,
+                order_by=order_by,
+                search_query=search_query,
+                topic_filter=topic_filter,
+                min_stars=min_stars,
+                exclude_archived=exclude_archived,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_okx_spot_markets(
+        self,
+        *,
+        quote_filter: str | None = None,
+        search_query: str | None = None,
+        min_vol_quote24h: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``okx-spot-markets`` (OKX Spot Markets, Orderbook Spread & Volume API)."""
+        return self.run_actor(
+            'okx-spot-markets',
+            _clean_camel_kwargs(
+                extra_input,
+                quote_filter=quote_filter,
+                search_query=search_query,
+                min_vol_quote24h=min_vol_quote24h,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_sb_value(
+        self,
+        *,
+        series_filter: str | None = None,
+        issue_year: str | None = None,
+        redemption_period: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-sb-value`` (US Treasury Savings Bonds Value API)."""
+        return self.run_actor(
+            'treasury-sb-value',
+            _clean_camel_kwargs(
+                extra_input,
+                series_filter=series_filter,
+                issue_year=issue_year,
+                redemption_period=redemption_period,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n4_variable_annuities(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        insurer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n4-variable-annuities`` (SEC Form N-4 Variable Annuities & RILA Filings API)."""
+        return self.run_actor(
+            'sec-n4-variable-annuities',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                insurer_filter=insurer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_fdic_branch_deposits(
+        self,
+        *,
+        year: str | None = None,
+        state_filter: str | None = None,
+        bank_filter: str | None = None,
+        min_branch_deposits_mil_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-branch-deposits`` (FDIC Bank Branch Deposits & Market Share API)."""
+        return self.run_actor(
+            'fdic-branch-deposits',
+            _clean_camel_kwargs(
+                extra_input,
+                year=year,
+                state_filter=state_filter,
+                bank_filter=bank_filter,
+                min_branch_deposits_mil_usd=min_branch_deposits_mil_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_fdic_bank_branches(
+        self,
+        *,
+        max_records: int | None = None,
+        state_filter: str | None = None,
+        bank_filter: str | None = None,
+        city_filter: str | None = None,
+        main_office_only: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-bank-branches`` (FDIC Bank Branches & Locations Directory API)."""
+        return self.run_actor(
+            'fdic-bank-branches',
+            _clean_camel_kwargs(
+                extra_input,
+                max_records=max_records,
+                state_filter=state_filter,
+                bank_filter=bank_filter,
+                city_filter=city_filter,
+                main_office_only=main_office_only,
+            ),
+        )
+
+    def fetch_fdic_bank_mergers(
+        self,
+        *,
+        min_year: int | None = None,
+        state_filter: str | None = None,
+        institution_filter: str | None = None,
+        change_keyword: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-bank-mergers`` (FDIC Bank Mergers, Charters & Branches API)."""
+        return self.run_actor(
+            'fdic-bank-mergers',
+            _clean_camel_kwargs(
+                extra_input,
+                min_year=min_year,
+                state_filter=state_filter,
+                institution_filter=institution_filter,
+                change_keyword=change_keyword,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_worldbank_development_projects(
+        self,
+        *,
+        status_filter: str | None = None,
+        search_query: str | None = None,
+        country_code: str | None = None,
+        min_commitment_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``worldbank-development-projects`` (World Bank Global Development Projects & Financing API)."""
+        return self.run_actor(
+            'worldbank-development-projects',
+            _clean_camel_kwargs(
+                extra_input,
+                status_filter=status_filter,
+                search_query=search_query,
+                country_code=country_code,
+                min_commitment_usd=min_commitment_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_10qa_restatements(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-10qa-restatements`` (SEC Form 10-Q/A Restatements & Amendments API)."""
+        return self.run_actor(
+            'sec-10qa-restatements',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n6_variable_life(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        insurer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n6-variable-life`` (SEC Form N-6 Variable Life Insurance Filings API)."""
+        return self.run_actor(
+            'sec-n6-variable-life',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                insurer_filter=insurer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nyfed_securities_lending(
+        self,
+        *,
+        num_operations: int | None = None,
+        cusip_filter: str | None = None,
+        accepted_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nyfed-securities-lending`` (NY Fed Securities Lending Operations & CUSIP API)."""
+        return self.run_actor(
+            'nyfed-securities-lending',
+            _clean_camel_kwargs(
+                extra_input,
+                num_operations=num_operations,
+                cusip_filter=cusip_filter,
+                accepted_only=accepted_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_15f12b_foreign_exits(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-15f12b-foreign-exits`` (SEC Form 15F Foreign Issuer Delistings & Exits API)."""
+        return self.run_actor(
+            'sec-15f12b-foreign-exits',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mspd_cusips(
+        self,
+        *,
+        security_class: str | None = None,
+        cusip_filter: str | None = None,
+        min_outstanding_mil: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mspd-cusips`` (US Treasury MSPD CUSIPs & Outstanding Securities API)."""
+        return self.run_actor(
+            'treasury-mspd-cusips',
+            _clean_camel_kwargs(
+                extra_input,
+                security_class=security_class,
+                cusip_filter=cusip_filter,
+                min_outstanding_mil=min_outstanding_mil,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_fdic_bank_demographics(
+        self,
+        *,
+        report_date: str | None = None,
+        territory_filter: str | None = None,
+        cbsa_search: str | None = None,
+        min_offices: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-bank-demographics`` (FDIC Bank Demographics & Office Network API)."""
+        return self.run_actor(
+            'fdic-bank-demographics',
+            _clean_camel_kwargs(
+                extra_input,
+                report_date=report_date,
+                territory_filter=territory_filter,
+                cbsa_search=cbsa_search,
+                min_offices=min_offices,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_posasr_shelf_amendments(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-posasr-shelf-amendments`` (SEC Form POSASR Shelf Amendments API)."""
+        return self.run_actor(
+            'sec-posasr-shelf-amendments',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_lsd_staking(
+        self,
+        *,
+        mechanism_type: str | None = None,
+        search_query: str | None = None,
+        max_abs_peg_pct: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-lsd-staking`` (DefiLlama LSD Staking Rates & ETH Peg API)."""
+        return self.run_actor(
+            'defillama-lsd-staking',
+            _clean_camel_kwargs(
+                extra_input,
+                mechanism_type=mechanism_type,
+                search_query=search_query,
+                max_abs_peg_pct=max_abs_peg_pct,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_abs15g_securitizations(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-abs15g-securitizations`` (SEC Form ABS-15G Securitizations & ABS API)."""
+        return self.run_actor(
+            'sec-abs15g-securitizations',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mspd_debt_limit(
+        self,
+        *,
+        sort_by: str | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mspd-debt-limit`` (US Treasury MSPD Statutory Debt Limit API)."""
+        return self.run_actor(
+            'treasury-mspd-debt-limit',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                category_filter=category_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_424b1_prospectuses(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-424b1-prospectuses`` (SEC Form 424B1 Prospectuses & Offerings API)."""
+        return self.run_actor(
+            'sec-424b1-prospectuses',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_f8_f80_canadian_ma(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-f8-f80-canadian-ma`` (SEC Form F-8/F-9/F-80 Canadian M&A API)."""
+        return self.run_actor(
+            'sec-f8-f80-canadian-ma',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_13fnt_institutional_notices(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        manager_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-13fnt-institutional-notices`` (SEC Form 13F-NT Institutional Notices API)."""
+        return self.run_actor(
+            'sec-13fnt-institutional-notices',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                manager_filter=manager_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_sf1_sf3_securitizations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-sf1-sf3-securitizations`` (SEC Form SF-1 & SF-3 Securitizations API)."""
+        return self.run_actor(
+            'sec-sf1-sf3-securitizations',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_424b8_abs_prospectuses(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-424b8-abs-prospectuses`` (SEC Form 424B8 & 424H ABS Prospectuses API)."""
+        return self.run_actor(
+            'sec-424b8-abs-prospectuses',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_485bxt_etf_delays(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-485bxt-etf-delays`` (SEC Form 485BXT ETF Delay Filings API)."""
+        return self.run_actor(
+            'sec-485bxt-etf-delays',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mts_summary(
+        self,
+        *,
+        exclude_header_rows: bool | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mts-summary`` (US Treasury MTS Table 9 Summary Receipts & Outlays API)."""
+        return self.run_actor(
+            'treasury-mts-summary',
+            _clean_camel_kwargs(
+                extra_input,
+                exclude_header_rows=exclude_header_rows,
+                category_filter=category_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_epa_ghg_emissions_facilities(
+        self,
+        *,
+        year: int | None = None,
+        state: str | None = None,
+        search_query: str | None = None,
+        naics_prefix: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``epa-ghg-emissions-facilities`` (US EPA GHG Emissions Facilities (GHGRP) API)."""
+        return self.run_actor(
+            'epa-ghg-emissions-facilities',
+            _clean_camel_kwargs(
+                extra_input,
+                year=year,
+                state=state,
+                search_query=search_query,
+                naics_prefix=naics_prefix,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_usgs_monitoring_locations(
+        self,
+        *,
+        site_type_code: str | None = None,
+        state_name: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``usgs-monitoring-locations`` (USGS Water Monitoring Locations & Gauge Directory API)."""
+        return self.run_actor(
+            'usgs-monitoring-locations',
+            _clean_camel_kwargs(
+                extra_input,
+                site_type_code=site_type_code,
+                state_name=state_name,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_497vpi_annuity_prospectuses(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        insurer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-497vpi-annuity-prospectuses`` (SEC Form 497VPI/VPU Annuity & Life Prospectuses API)."""
+        return self.run_actor(
+            'sec-497vpi-annuity-prospectuses',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                insurer_filter=insurer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_dts_cash_flows(
+        self,
+        *,
+        transaction_type: str | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-dts-cash-flows`` (US Treasury DTS Daily Cash Flows API)."""
+        return self.run_actor(
+            'treasury-dts-cash-flows',
+            _clean_camel_kwargs(
+                extra_input,
+                transaction_type=transaction_type,
+                category_filter=category_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mspd_strips(
+        self,
+        *,
+        sort_by: str | None = None,
+        security_class_filter: str | None = None,
+        cusip_filter: str | None = None,
+        min_stripped_amt: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mspd-strips`` (US Treasury MSPD STRIPS Holdings API)."""
+        return self.run_actor(
+            'treasury-mspd-strips',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                security_class_filter=security_class_filter,
+                cusip_filter=cusip_filter,
+                min_stripped_amt=min_stripped_amt,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_fdic_bank_industry_summary(
+        self,
+        *,
+        year_filter: int | None = None,
+        charter_type: str | None = None,
+        state_code: str | None = None,
+        state_name_query: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-bank-industry-summary`` (FDIC Bank Industry Historical Summary API)."""
+        return self.run_actor(
+            'fdic-bank-industry-summary',
+            _clean_camel_kwargs(
+                extra_input,
+                year_filter=year_filter,
+                charter_type=charter_type,
+                state_code=state_code,
+                state_name_query=state_name_query,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n23c_interval_funds(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n23c-interval-funds`` (SEC Form N-23C Interval Funds & Repurchase API)."""
+        return self.run_actor(
+            'sec-n23c-interval-funds',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_40app_exemptive_relief(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        applicant_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-40app-exemptive-relief`` (SEC Form 40-APP Exemptive Relief API)."""
+        return self.run_actor(
+            'sec-40app-exemptive-relief',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                applicant_filter=applicant_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_dts_public_debt_ops(
+        self,
+        *,
+        transaction_type: str | None = None,
+        security_market: str | None = None,
+        security_type_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-dts-public-debt-ops`` (US Treasury DTS Public Debt Operations API)."""
+        return self.run_actor(
+            'treasury-dts-public-debt-ops',
+            _clean_camel_kwargs(
+                extra_input,
+                transaction_type=transaction_type,
+                security_market=security_market,
+                security_type_filter=security_type_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_bis_central_bank_fx(
+        self,
+        *,
+        frequency: str | None = None,
+        currency_filter: str | None = None,
+        country_code: str | None = None,
+        last_n_observations: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``bis-central-bank-fx`` (BIS Central Bank Foreign Exchange Rates API)."""
+        return self.run_actor(
+            'bis-central-bank-fx',
+            _clean_camel_kwargs(
+                extra_input,
+                frequency=frequency,
+                currency_filter=currency_filter,
+                country_code=country_code,
+                last_n_observations=last_n_observations,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_pos462b_upsize_offerings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-pos462b-upsize-offerings`` (SEC Rule 462(b) Upsize Offerings API)."""
+        return self.run_actor(
+            'sec-pos462b-upsize-offerings',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_40_17f2_custody_audits(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-40-17f2-custody-audits`` (SEC 40-17F2 Custody Audits & 40-17G Bonds API)."""
+        return self.run_actor(
+            'sec-40-17f2-custody-audits',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nyfed_treasury_operations(
+        self,
+        *,
+        num_auctions: int | None = None,
+        cusip_filter: str | None = None,
+        accepted_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nyfed-treasury-operations`` (NY Fed Treasury Securities Operations & Auctions API)."""
+        return self.run_actor(
+            'nyfed-treasury-operations',
+            _clean_camel_kwargs(
+                extra_input,
+                num_auctions=num_auctions,
+                cusip_filter=cusip_filter,
+                accepted_only=accepted_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_ecb_euro_yield_curve(
+        self,
+        *,
+        maturity: str | None = None,
+        last_n_observations: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``ecb-euro-yield-curve`` (ECB Euro Area Yield Curve Spot Rates API)."""
+        return self.run_actor(
+            'ecb-euro-yield-curve',
+            _clean_camel_kwargs(
+                extra_input,
+                maturity=maturity,
+                last_n_observations=last_n_observations,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_ecb_estr_benchmark(
+        self,
+        *,
+        last_n_observations: int | None = None,
+        min_rate_pct: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``ecb-estr-benchmark`` (ECB ESTR Daily Benchmark, Volume & Percentile API)."""
+        return self.run_actor(
+            'ecb-estr-benchmark',
+            _clean_camel_kwargs(
+                extra_input,
+                last_n_observations=last_n_observations,
+                min_rate_pct=min_rate_pct,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
     """Asynchronous Python SDK client for all 216 ``murmuring_booth`` Apify Actors."""
@@ -10685,6 +11936,1257 @@ class AsyncB2BLeadsClient(_BaseClient):
                 trust_filter=trust_filter,
                 date_range=date_range,
                 include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n54a_bdc_elections(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n54a-bdc-elections`` (SEC Form N-54A & N-54C BDC Elections API)."""
+        return await self.run_actor(
+            'sec-n54a-bdc-elections',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_hyperliquid_perps_funding(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_open_interest_usd: float | None = None,
+        min_leverage: int | None = None,
+        exclude_delisted: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``hyperliquid-perps-funding`` (Hyperliquid Perpetuals Funding Rates, OI & Volume API)."""
+        return await self.run_actor(
+            'hyperliquid-perps-funding',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_open_interest_usd=min_open_interest_usd,
+                min_leverage=min_leverage,
+                exclude_delisted=exclude_delisted,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_dex_aggregators(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_volume24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-dex-aggregators`` (DefiLlama DEX Aggregators Volume & Routing Metrics API)."""
+        return await self.run_actor(
+            'defillama-dex-aggregators',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_volume24h_usd=min_volume24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_gold_reserves(
+        self,
+        *,
+        facility_filter: str | None = None,
+        location_filter: str | None = None,
+        min_troy_ounces: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-gold-reserves`` (US Treasury Gold Reserves API (Fort Knox, Mint & Fed))."""
+        return await self.run_actor(
+            'treasury-gold-reserves',
+            _clean_camel_kwargs(
+                extra_input,
+                facility_filter=facility_filter,
+                location_filter=location_filter,
+                min_troy_ounces=min_troy_ounces,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_balance_sheets(
+        self,
+        *,
+        account_type: str | None = None,
+        fiscal_year: str | None = None,
+        search_query: str | None = None,
+        exclude_restated: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-balance-sheets`` (US Treasury Balance Sheets & Fiscal Position API)."""
+        return await self.run_actor(
+            'treasury-balance-sheets',
+            _clean_camel_kwargs(
+                extra_input,
+                account_type=account_type,
+                fiscal_year=fiscal_year,
+                search_query=search_query,
+                exclude_restated=exclude_restated,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_bridge_aggregators(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_volume24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-bridge-aggregators`` (DefiLlama Bridge Aggregators Volume & Chain API)."""
+        return await self.run_actor(
+            'defillama-bridge-aggregators',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_volume24h_usd=min_volume24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n1a_fund_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n1a-fund-registrations`` (SEC Form N-1A Mutual Fund & ETF Registrations API)."""
+        return await self.run_actor(
+            'sec-n1a-fund-registrations',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_atsn_dark_pools(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        venue_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-atsn-dark-pools`` (SEC Form ATS-N Dark Pool & ATS Filings API)."""
+        return await self.run_actor(
+            'sec-atsn-dark-pools',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                venue_filter=venue_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_okx_perps_open_interest(
+        self,
+        *,
+        quote_filter: str | None = None,
+        search_query: str | None = None,
+        min_open_interest_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``okx-perps-open-interest`` (OKX Perpetual Swaps Open Interest & Market Telemetry API)."""
+        return await self.run_actor(
+            'okx-perps-open-interest',
+            _clean_camel_kwargs(
+                extra_input,
+                quote_filter=quote_filter,
+                search_query=search_query,
+                min_open_interest_usd=min_open_interest_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n8a_investment_companies(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n8a-investment-companies`` (SEC Form N-8A Investment Companies API)."""
+        return await self.run_actor(
+            'sec-n8a-investment-companies',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_dydx_perps_markets(
+        self,
+        *,
+        status_filter: str | None = None,
+        search_query: str | None = None,
+        min_volume24h_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``dydx-perps-markets`` (dYdX v4 Perpetual Markets, Funding & Open Interest API)."""
+        return await self.run_actor(
+            'dydx-perps-markets',
+            _clean_camel_kwargs(
+                extra_input,
+                status_filter=status_filter,
+                search_query=search_query,
+                min_volume24h_usd=min_volume24h_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_hyperliquid_spot_markets(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_volume24h_usd: float | None = None,
+        canonical_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``hyperliquid-spot-markets`` (Hyperliquid Spot Markets & Token Liquidity API)."""
+        return await self.run_actor(
+            'hyperliquid-spot-markets',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_volume24h_usd=min_volume24h_usd,
+                canonical_only=canonical_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_openfda_historical_notices(
+        self,
+        *,
+        max_records: int | None = None,
+        search_query: str | None = None,
+        year: str | None = None,
+        doc_type: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-historical-notices`` (OpenFDA Historical FDA Notices & Press Releases API)."""
+        return await self.run_actor(
+            'openfda-historical-notices',
+            _clean_camel_kwargs(
+                extra_input,
+                max_records=max_records,
+                search_query=search_query,
+                year=year,
+                doc_type=doc_type,
+            ),
+        )
+
+    async def scrape_gitlab_oss_projects(
+        self,
+        *,
+        order_by: str | None = None,
+        search_query: str | None = None,
+        topic_filter: str | None = None,
+        min_stars: int | None = None,
+        exclude_archived: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``gitlab-oss-projects`` (GitLab Open-Source Projects & Repository Intelligence API)."""
+        return await self.run_actor(
+            'gitlab-oss-projects',
+            _clean_camel_kwargs(
+                extra_input,
+                order_by=order_by,
+                search_query=search_query,
+                topic_filter=topic_filter,
+                min_stars=min_stars,
+                exclude_archived=exclude_archived,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_okx_spot_markets(
+        self,
+        *,
+        quote_filter: str | None = None,
+        search_query: str | None = None,
+        min_vol_quote24h: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``okx-spot-markets`` (OKX Spot Markets, Orderbook Spread & Volume API)."""
+        return await self.run_actor(
+            'okx-spot-markets',
+            _clean_camel_kwargs(
+                extra_input,
+                quote_filter=quote_filter,
+                search_query=search_query,
+                min_vol_quote24h=min_vol_quote24h,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_sb_value(
+        self,
+        *,
+        series_filter: str | None = None,
+        issue_year: str | None = None,
+        redemption_period: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-sb-value`` (US Treasury Savings Bonds Value API)."""
+        return await self.run_actor(
+            'treasury-sb-value',
+            _clean_camel_kwargs(
+                extra_input,
+                series_filter=series_filter,
+                issue_year=issue_year,
+                redemption_period=redemption_period,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n4_variable_annuities(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        insurer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n4-variable-annuities`` (SEC Form N-4 Variable Annuities & RILA Filings API)."""
+        return await self.run_actor(
+            'sec-n4-variable-annuities',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                insurer_filter=insurer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_fdic_branch_deposits(
+        self,
+        *,
+        year: str | None = None,
+        state_filter: str | None = None,
+        bank_filter: str | None = None,
+        min_branch_deposits_mil_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-branch-deposits`` (FDIC Bank Branch Deposits & Market Share API)."""
+        return await self.run_actor(
+            'fdic-branch-deposits',
+            _clean_camel_kwargs(
+                extra_input,
+                year=year,
+                state_filter=state_filter,
+                bank_filter=bank_filter,
+                min_branch_deposits_mil_usd=min_branch_deposits_mil_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_fdic_bank_branches(
+        self,
+        *,
+        max_records: int | None = None,
+        state_filter: str | None = None,
+        bank_filter: str | None = None,
+        city_filter: str | None = None,
+        main_office_only: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-bank-branches`` (FDIC Bank Branches & Locations Directory API)."""
+        return await self.run_actor(
+            'fdic-bank-branches',
+            _clean_camel_kwargs(
+                extra_input,
+                max_records=max_records,
+                state_filter=state_filter,
+                bank_filter=bank_filter,
+                city_filter=city_filter,
+                main_office_only=main_office_only,
+            ),
+        )
+
+    async def fetch_fdic_bank_mergers(
+        self,
+        *,
+        min_year: int | None = None,
+        state_filter: str | None = None,
+        institution_filter: str | None = None,
+        change_keyword: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-bank-mergers`` (FDIC Bank Mergers, Charters & Branches API)."""
+        return await self.run_actor(
+            'fdic-bank-mergers',
+            _clean_camel_kwargs(
+                extra_input,
+                min_year=min_year,
+                state_filter=state_filter,
+                institution_filter=institution_filter,
+                change_keyword=change_keyword,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_worldbank_development_projects(
+        self,
+        *,
+        status_filter: str | None = None,
+        search_query: str | None = None,
+        country_code: str | None = None,
+        min_commitment_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``worldbank-development-projects`` (World Bank Global Development Projects & Financing API)."""
+        return await self.run_actor(
+            'worldbank-development-projects',
+            _clean_camel_kwargs(
+                extra_input,
+                status_filter=status_filter,
+                search_query=search_query,
+                country_code=country_code,
+                min_commitment_usd=min_commitment_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_10qa_restatements(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-10qa-restatements`` (SEC Form 10-Q/A Restatements & Amendments API)."""
+        return await self.run_actor(
+            'sec-10qa-restatements',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n6_variable_life(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        insurer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n6-variable-life`` (SEC Form N-6 Variable Life Insurance Filings API)."""
+        return await self.run_actor(
+            'sec-n6-variable-life',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                insurer_filter=insurer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nyfed_securities_lending(
+        self,
+        *,
+        num_operations: int | None = None,
+        cusip_filter: str | None = None,
+        accepted_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nyfed-securities-lending`` (NY Fed Securities Lending Operations & CUSIP API)."""
+        return await self.run_actor(
+            'nyfed-securities-lending',
+            _clean_camel_kwargs(
+                extra_input,
+                num_operations=num_operations,
+                cusip_filter=cusip_filter,
+                accepted_only=accepted_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_15f12b_foreign_exits(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-15f12b-foreign-exits`` (SEC Form 15F Foreign Issuer Delistings & Exits API)."""
+        return await self.run_actor(
+            'sec-15f12b-foreign-exits',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mspd_cusips(
+        self,
+        *,
+        security_class: str | None = None,
+        cusip_filter: str | None = None,
+        min_outstanding_mil: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mspd-cusips`` (US Treasury MSPD CUSIPs & Outstanding Securities API)."""
+        return await self.run_actor(
+            'treasury-mspd-cusips',
+            _clean_camel_kwargs(
+                extra_input,
+                security_class=security_class,
+                cusip_filter=cusip_filter,
+                min_outstanding_mil=min_outstanding_mil,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_fdic_bank_demographics(
+        self,
+        *,
+        report_date: str | None = None,
+        territory_filter: str | None = None,
+        cbsa_search: str | None = None,
+        min_offices: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-bank-demographics`` (FDIC Bank Demographics & Office Network API)."""
+        return await self.run_actor(
+            'fdic-bank-demographics',
+            _clean_camel_kwargs(
+                extra_input,
+                report_date=report_date,
+                territory_filter=territory_filter,
+                cbsa_search=cbsa_search,
+                min_offices=min_offices,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_posasr_shelf_amendments(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-posasr-shelf-amendments`` (SEC Form POSASR Shelf Amendments API)."""
+        return await self.run_actor(
+            'sec-posasr-shelf-amendments',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_lsd_staking(
+        self,
+        *,
+        mechanism_type: str | None = None,
+        search_query: str | None = None,
+        max_abs_peg_pct: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-lsd-staking`` (DefiLlama LSD Staking Rates & ETH Peg API)."""
+        return await self.run_actor(
+            'defillama-lsd-staking',
+            _clean_camel_kwargs(
+                extra_input,
+                mechanism_type=mechanism_type,
+                search_query=search_query,
+                max_abs_peg_pct=max_abs_peg_pct,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_abs15g_securitizations(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-abs15g-securitizations`` (SEC Form ABS-15G Securitizations & ABS API)."""
+        return await self.run_actor(
+            'sec-abs15g-securitizations',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mspd_debt_limit(
+        self,
+        *,
+        sort_by: str | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mspd-debt-limit`` (US Treasury MSPD Statutory Debt Limit API)."""
+        return await self.run_actor(
+            'treasury-mspd-debt-limit',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                category_filter=category_filter,
+                start_date=start_date,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_424b1_prospectuses(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-424b1-prospectuses`` (SEC Form 424B1 Prospectuses & Offerings API)."""
+        return await self.run_actor(
+            'sec-424b1-prospectuses',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                company_filter=company_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_f8_f80_canadian_ma(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-f8-f80-canadian-ma`` (SEC Form F-8/F-9/F-80 Canadian M&A API)."""
+        return await self.run_actor(
+            'sec-f8-f80-canadian-ma',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_13fnt_institutional_notices(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        manager_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-13fnt-institutional-notices`` (SEC Form 13F-NT Institutional Notices API)."""
+        return await self.run_actor(
+            'sec-13fnt-institutional-notices',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                manager_filter=manager_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_sf1_sf3_securitizations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-sf1-sf3-securitizations`` (SEC Form SF-1 & SF-3 Securitizations API)."""
+        return await self.run_actor(
+            'sec-sf1-sf3-securitizations',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_424b8_abs_prospectuses(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-424b8-abs-prospectuses`` (SEC Form 424B8 & 424H ABS Prospectuses API)."""
+        return await self.run_actor(
+            'sec-424b8-abs-prospectuses',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_485bxt_etf_delays(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-485bxt-etf-delays`` (SEC Form 485BXT ETF Delay Filings API)."""
+        return await self.run_actor(
+            'sec-485bxt-etf-delays',
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mts_summary(
+        self,
+        *,
+        exclude_header_rows: bool | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mts-summary`` (US Treasury MTS Table 9 Summary Receipts & Outlays API)."""
+        return await self.run_actor(
+            'treasury-mts-summary',
+            _clean_camel_kwargs(
+                extra_input,
+                exclude_header_rows=exclude_header_rows,
+                category_filter=category_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_epa_ghg_emissions_facilities(
+        self,
+        *,
+        year: int | None = None,
+        state: str | None = None,
+        search_query: str | None = None,
+        naics_prefix: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``epa-ghg-emissions-facilities`` (US EPA GHG Emissions Facilities (GHGRP) API)."""
+        return await self.run_actor(
+            'epa-ghg-emissions-facilities',
+            _clean_camel_kwargs(
+                extra_input,
+                year=year,
+                state=state,
+                search_query=search_query,
+                naics_prefix=naics_prefix,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_usgs_monitoring_locations(
+        self,
+        *,
+        site_type_code: str | None = None,
+        state_name: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``usgs-monitoring-locations`` (USGS Water Monitoring Locations & Gauge Directory API)."""
+        return await self.run_actor(
+            'usgs-monitoring-locations',
+            _clean_camel_kwargs(
+                extra_input,
+                site_type_code=site_type_code,
+                state_name=state_name,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_497vpi_annuity_prospectuses(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        insurer_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-497vpi-annuity-prospectuses`` (SEC Form 497VPI/VPU Annuity & Life Prospectuses API)."""
+        return await self.run_actor(
+            'sec-497vpi-annuity-prospectuses',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                insurer_filter=insurer_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_dts_cash_flows(
+        self,
+        *,
+        transaction_type: str | None = None,
+        category_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-dts-cash-flows`` (US Treasury DTS Daily Cash Flows API)."""
+        return await self.run_actor(
+            'treasury-dts-cash-flows',
+            _clean_camel_kwargs(
+                extra_input,
+                transaction_type=transaction_type,
+                category_filter=category_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mspd_strips(
+        self,
+        *,
+        sort_by: str | None = None,
+        security_class_filter: str | None = None,
+        cusip_filter: str | None = None,
+        min_stripped_amt: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mspd-strips`` (US Treasury MSPD STRIPS Holdings API)."""
+        return await self.run_actor(
+            'treasury-mspd-strips',
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                security_class_filter=security_class_filter,
+                cusip_filter=cusip_filter,
+                min_stripped_amt=min_stripped_amt,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_fdic_bank_industry_summary(
+        self,
+        *,
+        year_filter: int | None = None,
+        charter_type: str | None = None,
+        state_code: str | None = None,
+        state_name_query: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-bank-industry-summary`` (FDIC Bank Industry Historical Summary API)."""
+        return await self.run_actor(
+            'fdic-bank-industry-summary',
+            _clean_camel_kwargs(
+                extra_input,
+                year_filter=year_filter,
+                charter_type=charter_type,
+                state_code=state_code,
+                state_name_query=state_name_query,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n23c_interval_funds(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n23c-interval-funds`` (SEC Form N-23C Interval Funds & Repurchase API)."""
+        return await self.run_actor(
+            'sec-n23c-interval-funds',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_40app_exemptive_relief(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        applicant_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-40app-exemptive-relief`` (SEC Form 40-APP Exemptive Relief API)."""
+        return await self.run_actor(
+            'sec-40app-exemptive-relief',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                applicant_filter=applicant_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_dts_public_debt_ops(
+        self,
+        *,
+        transaction_type: str | None = None,
+        security_market: str | None = None,
+        security_type_filter: str | None = None,
+        start_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-dts-public-debt-ops`` (US Treasury DTS Public Debt Operations API)."""
+        return await self.run_actor(
+            'treasury-dts-public-debt-ops',
+            _clean_camel_kwargs(
+                extra_input,
+                transaction_type=transaction_type,
+                security_market=security_market,
+                security_type_filter=security_type_filter,
+                start_date=start_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_bis_central_bank_fx(
+        self,
+        *,
+        frequency: str | None = None,
+        currency_filter: str | None = None,
+        country_code: str | None = None,
+        last_n_observations: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``bis-central-bank-fx`` (BIS Central Bank Foreign Exchange Rates API)."""
+        return await self.run_actor(
+            'bis-central-bank-fx',
+            _clean_camel_kwargs(
+                extra_input,
+                frequency=frequency,
+                currency_filter=currency_filter,
+                country_code=country_code,
+                last_n_observations=last_n_observations,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_pos462b_upsize_offerings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-pos462b-upsize-offerings`` (SEC Rule 462(b) Upsize Offerings API)."""
+        return await self.run_actor(
+            'sec-pos462b-upsize-offerings',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_40_17f2_custody_audits(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-40-17f2-custody-audits`` (SEC 40-17F2 Custody Audits & 40-17G Bonds API)."""
+        return await self.run_actor(
+            'sec-40-17f2-custody-audits',
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nyfed_treasury_operations(
+        self,
+        *,
+        num_auctions: int | None = None,
+        cusip_filter: str | None = None,
+        accepted_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nyfed-treasury-operations`` (NY Fed Treasury Securities Operations & Auctions API)."""
+        return await self.run_actor(
+            'nyfed-treasury-operations',
+            _clean_camel_kwargs(
+                extra_input,
+                num_auctions=num_auctions,
+                cusip_filter=cusip_filter,
+                accepted_only=accepted_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_ecb_euro_yield_curve(
+        self,
+        *,
+        maturity: str | None = None,
+        last_n_observations: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``ecb-euro-yield-curve`` (ECB Euro Area Yield Curve Spot Rates API)."""
+        return await self.run_actor(
+            'ecb-euro-yield-curve',
+            _clean_camel_kwargs(
+                extra_input,
+                maturity=maturity,
+                last_n_observations=last_n_observations,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_ecb_estr_benchmark(
+        self,
+        *,
+        last_n_observations: int | None = None,
+        min_rate_pct: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``ecb-estr-benchmark`` (ECB ESTR Daily Benchmark, Volume & Percentile API)."""
+        return await self.run_actor(
+            'ecb-estr-benchmark',
+            _clean_camel_kwargs(
+                extra_input,
+                last_n_observations=last_n_observations,
+                min_rate_pct=min_rate_pct,
+                sort_by=sort_by,
                 max_records=max_records,
             ),
         )
