@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 70 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 73 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -3740,6 +3740,173 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'nhtsa_vehicle_recalls',
+    slug: 'nhtsa-vehicle-recalls',
+    title: 'NHTSA Vehicle Recalls & Safety Complaints API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract official US DOT NHTSA vehicle safety recalls, owner complaints, component defects, remedies, crash/fire/injury counts, park-outside warnings, and OTA update flags via the live NHTSA API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dataType: {
+          type: 'string',
+          description:
+            "NHTSA safety data to extract: 'RECALLS' (official NHTSA recall campaigns), 'COMPLAINTS' (owner safety complaints & ODI reports), or 'BOTH' (interleaved recalls and complaints).",
+          enum: ['RECALLS', 'COMPLAINTS', 'BOTH'],
+          default: 'RECALLS',
+        },
+        makes: {
+          type: 'array',
+          description: "List of vehicle manufacturer makes to query (e.g., 'TESLA', 'FORD', 'TOYOTA', 'HONDA').",
+          items: { type: 'string' },
+          default: ['TESLA', 'FORD', 'TOYOTA'],
+        },
+        models: {
+          type: 'array',
+          description:
+            "Optional list of vehicle models to query for each make/year (e.g., 'MODEL 3', 'CYBERTRUCK', 'BRONCO SPORT'). Leave empty ([]) to auto-discover models from NHTSA per make and model year.",
+          items: { type: 'string' },
+          default: [],
+        },
+        modelYears: {
+          type: 'array',
+          description: 'List of vehicle model years to inspect (e.g., [2024, 2023]).',
+          items: { type: 'integer' },
+          default: [2024, 2023],
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated NHTSA safety recall/complaint records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'wikimedia_brand_attention',
+    slug: 'wikimedia-brand-attention',
+    title: 'Wikipedia Brand & Quant Ticker Attention Signal API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract institutional Wikipedia pageview attention signals, 7d-vs-7d momentum percentages, daily traffic time-series, peak attention dates, Wikidata QIDs, and daily top-trending articles via the official Wikimedia REST v1 API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        mode: {
+          type: 'string',
+          description:
+            "Choose 'WATCHLIST' to compute daily pageview time-series and momentum metrics for a custom list of brands/entities, or 'TOP_TRENDING' to extract the most-viewed Wikipedia pages for the latest finalized UTC day.",
+          enum: ['WATCHLIST', 'TOP_TRENDING'],
+          default: 'WATCHLIST',
+        },
+        articles: {
+          type: 'array',
+          description:
+            "Wikipedia article titles or brand/company names to track in 'WATCHLIST' mode. Canonical titles and casing (e.g., 'NVIDIA' -> 'Nvidia') are resolved automatically via Wikipedia Page Summary.",
+          items: { type: 'string' },
+          default: [
+            'Nvidia',
+            'OpenAI',
+            'Anthropic',
+            'Apple Inc.',
+            'Microsoft',
+            'Eli Lilly and Company',
+            'Novo Nordisk',
+            'Palantir Technologies',
+            'Tesla, Inc.',
+            'Alphabet Inc.',
+            'Amazon (company)',
+            'Meta Platforms',
+            'Taiwan Semiconductor Manufacturing Company',
+            'Broadcom',
+            'AMD',
+            'SpaceX',
+            'Stripe, Inc.',
+            'Databricks',
+            'Cloudflare',
+            'Snowflake Inc.',
+          ],
+        },
+        project: {
+          type: 'string',
+          description:
+            "Target Wikimedia project domain without protocol (e.g., 'en.wikipedia', 'de.wikipedia', 'ja.wikipedia', 'fr.wikipedia').",
+          default: 'en.wikipedia',
+        },
+        lookbackDays: {
+          type: 'integer',
+          description:
+            "Number of finalized UTC days (ending yesterday UTC) to include in each 'WATCHLIST' daily pageview time-series and momentum calculation (2 to 90).",
+          minimum: 2,
+          maximum: 90,
+          default: 14,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized Wikipedia attention records to emit to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'rubygems_maintainer_leads',
+    slug: 'rubygems-maintainer-leads',
+    title: 'RubyGems Packages, MFA Security & Maintainer API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official RubyGems.org REST API v1 to extract package metadata, download counts, MFA enforcement posture, source code repositories, and verified maintainer handles ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description: "Keyword or gem name to search on RubyGems.org (e.g., 'stripe', 'rails', 'oauth', 'graphql').",
+          default: 'stripe',
+        },
+        minDownloads: {
+          type: 'integer',
+          description:
+            'Minimum cumulative RubyGems download count required to retain a package record (0 to 100,000,000,000). Set to 0 to include all packages.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 1000,
+        },
+        includeOwners: {
+          type: 'boolean',
+          description:
+            'When enabled, fetches /api/v1/gems/{name}/owners.json with bounded concurrency and rate limiting to populate ownerHandles and ownerCount.',
+          default: true,
+        },
+        requireSourceRepo: {
+          type: 'boolean',
+          description:
+            'When enabled, excludes gems that lack a valid normalized sourceCodeUrl (e.g., GitHub, GitLab, or Bitbucket repository link).',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized RubyGems package records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -3784,7 +3951,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 70 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 73 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -3863,7 +4030,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 72 MCP tool definitions (2 helper meta-tools + 70 Apify Actor tools).
+ * Returns all 75 MCP tool definitions (2 helper meta-tools + 73 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

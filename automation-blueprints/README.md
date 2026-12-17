@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 70 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 73 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 31 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 24 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 33 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 26 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (31 Ready-to-Import Blueprints)
+## 1. n8n Workflows (33 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -54,10 +54,12 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 29 | [`29-crates-io-ror-enterprise-enrichment.json`](./n8n/29-crates-io-ror-enterprise-enrichment.json) | `crates-io-rust-ecosystem`, `ror-research-org-graph` | Weekly Rust Crates.io maintainer leads & Research Organization Registry (ROR) v2 enterprise entity-graph enrichment |
 | 30 | [`30-sec-def14a-proxy-merger-tracker.json`](./n8n/30-sec-def14a-proxy-merger-tracker.json) | `sec-def14a-proxy-comp` | Daily SEC EDGAR DEF 14A executive compensation, DEFM14A merger vote & DFAN14A contested activist proxy tracker to Sheets & Slack |
 | 31 | [`31-dockerhub-nuget-devtool-cve-radar.json`](./n8n/31-dockerhub-nuget-devtool-cve-radar.json) | `dockerhub-container-intel`, `nuget-dotnet-packages` | Weekly Docker Hub container adoption velocity + NuGet .NET package downloads, owners & CVE vulnerability radar |
+| 32 | [`32-nhtsa-recall-alerts-insurance.json`](./n8n/32-nhtsa-recall-alerts-insurance.json) | `nhtsa-vehicle-recalls` | Daily US DOT NHTSA vehicle safety recalls & owner ODI complaints hazard-scoring feed for insurtech & fleet underwriting |
+| 33 | [`33-wikimedia-attention-quant-signal.json`](./n8n/33-wikimedia-attention-quant-signal.json) | `wikimedia-brand-attention` | Daily UTC Wikimedia REST v1 7d-vs-7d Wikipedia pageview momentum & Wikidata QID quant attention signal feed |
 
 ---
 
-## 2. Make.com Blueprints (24 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (26 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -85,6 +87,8 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 22 | [`22-crates-io-rust-maintainer-crm.json`](./make/22-crates-io-rust-maintainer-crm.json) | `crates-io-rust-ecosystem` | HTTP -> Iterator -> Router (Crates.io Maintainer CRM Sheet + >=100k Recent DL Slack Alert) |
 | 23 | [`23-sec-def14a-activist-proxy-alerts.json`](./make/23-sec-def14a-activist-proxy-alerts.json) | `sec-def14a-proxy-comp` | HTTP -> Iterator -> Router (SEC DEF 14A Sheet + Activist DFAN14A / Merger DEFM14A Slack Alert) |
 | 24 | [`24-dockerhub-mlops-adoption-crm.json`](./make/24-dockerhub-mlops-adoption-crm.json) | `dockerhub-container-intel` | HTTP -> Iterator -> Router (Docker Hub MLOps CRM Sheet + >=100k Pulls Slack Alert) |
+| 25 | [`25-nhtsa-recall-legal-pipeline.json`](./make/25-nhtsa-recall-legal-pipeline.json) | `nhtsa-vehicle-recalls` | HTTP -> Iterator -> Router (NHTSA Legal Docket Sheet + ParkIt/ParkOutside/Fire/Crash/Injury Slack Alert) |
+| 26 | [`26-rubygems-mfa-security-outreach.json`](./make/26-rubygems-mfa-security-outreach.json) | `rubygems-maintainer-leads` | HTTP -> Iterator -> Router (RubyGems MFA Security Sheet + >=100k DL No-MFA Slack Alert) |
 
 ---
 
@@ -106,9 +110,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (45 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (48 APIs)
 
-All 45 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 48 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -159,8 +163,11 @@ All 45 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 43 | `sec-def14a-proxy-comp` | `$2.00` | `{"formFilter": "ALL_PROXY", "dateRange": "90d", "maxRecords": 20}` | [Docs](../docs/tools/sec-def14a-proxy-comp.html) · [Store](https://apify.com/murmuring_booth/sec-def14a-proxy-comp) |
 | 44 | `dockerhub-container-intel` | `$2.00` | `{"searchQuery": "vllm", "minPullCount": 100, "enrichDetails": true, "maxRecords": 20}` | [Docs](../docs/tools/dockerhub-container-intel.html) · [Store](https://apify.com/murmuring_booth/dockerhub-container-intel) |
 | 45 | `nuget-dotnet-packages` | `$2.00` | `{"searchQuery": "mcp", "minDownloads": 100, "maxRecords": 20}` | [Docs](../docs/tools/nuget-dotnet-packages.html) · [Store](https://apify.com/murmuring_booth/nuget-dotnet-packages) |
+| 46 | `nhtsa-vehicle-recalls` | `$2.00` | `{"dataType": "RECALLS", "makes": ["TESLA", "FORD", "TOYOTA"], "modelYears": [2024, 2023], "maxRecords": 20}` | [Docs](../docs/tools/nhtsa-vehicle-recalls.html) · [Store](https://apify.com/murmuring_booth/nhtsa-vehicle-recalls) |
+| 47 | `wikimedia-brand-attention` | `$2.00` | `{"mode": "WATCHLIST", "articles": ["Nvidia", "OpenAI", "Anthropic"], "lookbackDays": 14, "maxRecords": 20}` | [Docs](../docs/tools/wikimedia-brand-attention.html) · [Store](https://apify.com/murmuring_booth/wikimedia-brand-attention) |
+| 48 | `rubygems-maintainer-leads` | `$2.00` | `{"searchQuery": "stripe", "minDownloads": 1000, "includeOwners": true, "maxRecords": 20}` | [Docs](../docs/tools/rubygems-maintainer-leads.html) · [Store](https://apify.com/murmuring_booth/rubygems-maintainer-leads) |
 
 ---
 
-## Explore All 70 Commercial Actors
+## Explore All 73 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

@@ -108,6 +108,9 @@ EXPECTED_SLUGS = {
     "sec-def14a-proxy-comp",
     "dockerhub-container-intel",
     "nuget-dotnet-packages",
+    "nhtsa-vehicle-recalls",
+    "wikimedia-brand-attention",
+    "rubygems-maintainer-leads",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -156,20 +159,23 @@ HARD_PROTOCOL_PRICES = {
     "sec-def14a-proxy-comp": 0.002,
     "dockerhub-container-intel": 0.002,
     "nuget-dotnet-packages": 0.002,
+    "nhtsa-vehicle-recalls": 0.002,
+    "wikimedia-brand-attention": 0.002,
+    "rubygems-maintainer-leads": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 70 Actors)
+# 1. Catalog & Client Method Coverage (All 73 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_70_actors() -> None:
-    assert len(ACTORS) == 70
+def test_catalog_contains_all_73_actors() -> None:
+    assert len(ACTORS) == 73
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 70
-    assert len(EXPECTED_SLUGS) == 70
-    assert len(HARD_PROTOCOL_PRICES) == 45
+    assert len({a.method_name for a in ACTORS}) == 73
+    assert len(EXPECTED_SLUGS) == 73
+    assert len(HARD_PROTOCOL_PRICES) == 48
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -180,7 +186,7 @@ def test_catalog_contains_all_70_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_70_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_73_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -218,9 +224,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 5
-    assert len(list_actors(category="Financial")) == 11
+    assert len(list_actors(category="Financial")) == 12
     assert len(list_actors(category="Healthcare")) == 12
-    assert len(list_actors(category="Government")) == 18
+    assert len(list_actors(category="Government")) == 20
     assert len(list_actors(category="B2B Enrichment")) == 6
     assert len(list_actors(category="Web & Crypto")) == 3
 
@@ -295,7 +301,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_45_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_48_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -559,8 +565,29 @@ def test_sync_client_all_45_hard_protocol_methods_mock_transport() -> None:
             vulnerable_only=False,
             max_records=10,
         )
+        client.fetch_nhtsa_vehicle_recalls(
+            data_type="RECALLS",
+            makes=["TESLA"],
+            models=["MODEL 3"],
+            model_years=[2024],
+            max_records=10,
+        )
+        client.fetch_wikimedia_brand_attention(
+            mode="WATCHLIST",
+            articles=["Nvidia", "OpenAI"],
+            project="en.wikipedia",
+            lookback_days=14,
+            max_records=10,
+        )
+        client.scrape_rubygems_maintainers(
+            search_query="rails",
+            min_downloads=10000,
+            include_owners=True,
+            require_source_repo=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 45
+    assert len(requests_log) == 48
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -906,6 +933,36 @@ def test_sync_client_all_45_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "nhtsa-vehicle-recalls",
+            {
+                "dataType": "RECALLS",
+                "makes": ["TESLA"],
+                "models": ["MODEL 3"],
+                "modelYears": [2024],
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "wikimedia-brand-attention",
+            {
+                "mode": "WATCHLIST",
+                "articles": ["Nvidia", "OpenAI"],
+                "project": "en.wikipedia",
+                "lookbackDays": 14,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "rubygems-maintainer-leads",
+            {
+                "searchQuery": "rails",
+                "minDownloads": 10000,
+                "includeOwners": True,
+                "requireSourceRepo": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1174,9 +1231,30 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 vulnerable_only=False,
                 max_records=5,
             )
+            await client.fetch_nhtsa_vehicle_recalls(
+                data_type="BOTH",
+                makes=["FORD"],
+                models=[],
+                model_years=[2023],
+                max_records=5,
+            )
+            await client.fetch_wikimedia_brand_attention(
+                mode="TOP_TRENDING",
+                articles=[],
+                project="en.wikipedia",
+                lookback_days=7,
+                max_records=5,
+            )
+            await client.scrape_rubygems_maintainers(
+                search_query="stripe",
+                min_downloads=1000,
+                include_owners=False,
+                require_source_repo=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 36
+    assert len(captured) == 39
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1342,6 +1420,36 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "nhtsa-vehicle-recalls",
+            {
+                "dataType": "BOTH",
+                "makes": ["FORD"],
+                "models": [],
+                "modelYears": [2023],
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "wikimedia-brand-attention",
+            {
+                "mode": "TOP_TRENDING",
+                "articles": [],
+                "project": "en.wikipedia",
+                "lookbackDays": 7,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "rubygems-maintainer-leads",
+            {
+                "searchQuery": "stripe",
+                "minDownloads": 1000,
+                "includeOwners": False,
+                "requireSourceRepo": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1402,7 +1510,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 70
+    assert len(openai_tools) == 73
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1411,7 +1519,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 70
+    assert len(anthropic_tools) == 73
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1434,13 +1542,19 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"repoName": "vllm/vllm-openai", "pullCount": 49769795}])
         if "nuget-dotnet-packages" in str(request.url):
             return httpx.Response(200, json=[{"packageId": "ModelContextProtocol.Core", "verified": True}])
+        if "nhtsa-vehicle-recalls" in str(request.url):
+            return httpx.Response(200, json=[{"campaignOrOdiNumber": "24V284000", "make": "TESLA"}])
+        if "wikimedia-brand-attention" in str(request.url):
+            return httpx.Response(200, json=[{"canonicalTitle": "Nvidia", "wikidataQid": "Q182477"}])
+        if "rubygems-maintainer-leads" in str(request.url):
+            return httpx.Response(200, json=[{"gemName": "rails", "mfaRequired": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 70
-        assert len(build_langchain_tools(client)) == 70
-        assert len(build_crewai_tools(client)) == 70
+        assert len(agent_tools) == 73
+        assert len(build_langchain_tools(client)) == 73
+        assert len(build_crewai_tools(client)) == 73
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1484,8 +1598,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 70
-        assert len(registered_map) == 70
+        assert len(names) == 73
+        assert len(registered_map) == 73
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1502,6 +1616,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_docker({"searchQuery": "vllm"})[0]["repoName"] == "vllm/vllm-openai"
         _, mcp_nuget = registered_map["search_nuget_packages"]
         assert mcp_nuget({"searchQuery": "mcp"})[0]["verified"] is True
+        _, mcp_nhtsa = registered_map["fetch_nhtsa_vehicle_recalls"]
+        assert mcp_nhtsa({"makes": ["TESLA"]})[0]["campaignOrOdiNumber"] == "24V284000"
+        _, mcp_wiki = registered_map["fetch_wikimedia_brand_attention"]
+        assert mcp_wiki({"articles": ["Nvidia"]})[0]["wikidataQid"] == "Q182477"
+        _, mcp_ruby = registered_map["scrape_rubygems_maintainers"]
+        assert mcp_ruby({"searchQuery": "rails"})[0]["mfaRequired"] is True
 
 
 # ---------------------------------------------------------------------------
@@ -1542,12 +1662,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-def14a-proxy-comp" in out
     assert "dockerhub-container-intel" in out
     assert "nuget-dotnet-packages" in out
+    assert "nhtsa-vehicle-recalls" in out
+    assert "wikimedia-brand-attention" in out
+    assert "rubygems-maintainer-leads" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 70
+    assert len(catalog_json) == 73
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -1586,6 +1709,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     sec_def14a_cost_json = json.loads(capsys.readouterr().out)
     assert sec_def14a_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "nhtsa-vehicle-recalls", "--items", "1000", "--json"])
+    assert rc == 0
+    nhtsa_cost_json = json.loads(capsys.readouterr().out)
+    assert nhtsa_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

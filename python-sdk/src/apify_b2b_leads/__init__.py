@@ -1,4 +1,4 @@
-"""Official Python SDK, CLI & AI Agent Tool Kit for ``murmuring_booth``'s 70 Apify Actors."""
+"""Official Python SDK, CLI & AI Agent Tool Kit for ``murmuring_booth``'s 73 Apify Actors."""
 
 from __future__ import annotations
 

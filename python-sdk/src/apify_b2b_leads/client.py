@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 70 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 73 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 70 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 73 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 70 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 73 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 70 Typed Convenience Methods ---
+    # --- 73 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2007,9 +2007,78 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_nhtsa_vehicle_recalls(
+        self,
+        *,
+        data_type: str | None = None,
+        makes: Sequence[str] | None = None,
+        models: Sequence[str] | None = None,
+        model_years: Sequence[int] | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nhtsa-vehicle-recalls`` for US DOT NHTSA vehicle safety recalls & owner complaints."""
+        return self.run_actor(
+            "nhtsa-vehicle-recalls",
+            _clean_camel_kwargs(
+                extra_input,
+                data_type=data_type,
+                makes=makes,
+                models=models,
+                model_years=model_years,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_wikimedia_brand_attention(
+        self,
+        *,
+        mode: str | None = None,
+        articles: Sequence[str] | None = None,
+        project: str | None = None,
+        lookback_days: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``wikimedia-brand-attention`` for Wikipedia brand pageview momentum, Wikidata QIDs & top trending pages."""
+        return self.run_actor(
+            "wikimedia-brand-attention",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                articles=articles,
+                project=project,
+                lookback_days=lookback_days,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_rubygems_maintainers(
+        self,
+        *,
+        search_query: str | None = None,
+        min_downloads: int | None = None,
+        include_owners: bool | None = None,
+        require_source_repo: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``rubygems-maintainer-leads`` for RubyGems package metadata, MFA posture & maintainer handles."""
+        return self.run_actor(
+            "rubygems-maintainer-leads",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                min_downloads=min_downloads,
+                include_owners=include_owners,
+                require_source_repo=require_source_repo,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 70 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 73 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2102,7 +2171,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 70 Async Typed Convenience Methods ---
+    # --- 73 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -3785,6 +3854,75 @@ class AsyncB2BLeadsClient(_BaseClient):
                 min_downloads=min_downloads,
                 verified_only=verified_only,
                 vulnerable_only=vulnerable_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nhtsa_vehicle_recalls(
+        self,
+        *,
+        data_type: str | None = None,
+        makes: Sequence[str] | None = None,
+        models: Sequence[str] | None = None,
+        model_years: Sequence[int] | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nhtsa-vehicle-recalls`` for US DOT NHTSA vehicle safety recalls & owner complaints."""
+        return await self.run_actor(
+            "nhtsa-vehicle-recalls",
+            _clean_camel_kwargs(
+                extra_input,
+                data_type=data_type,
+                makes=makes,
+                models=models,
+                model_years=model_years,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_wikimedia_brand_attention(
+        self,
+        *,
+        mode: str | None = None,
+        articles: Sequence[str] | None = None,
+        project: str | None = None,
+        lookback_days: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``wikimedia-brand-attention`` for Wikipedia brand pageview momentum, Wikidata QIDs & top trending pages."""
+        return await self.run_actor(
+            "wikimedia-brand-attention",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                articles=articles,
+                project=project,
+                lookback_days=lookback_days,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_rubygems_maintainers(
+        self,
+        *,
+        search_query: str | None = None,
+        min_downloads: int | None = None,
+        include_owners: bool | None = None,
+        require_source_repo: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``rubygems-maintainer-leads`` for RubyGems package metadata, MFA posture & maintainer handles."""
+        return await self.run_actor(
+            "rubygems-maintainer-leads",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                min_downloads=min_downloads,
+                include_owners=include_owners,
+                require_source_repo=require_source_repo,
                 max_records=max_records,
             ),
         )
