@@ -1,0 +1,183 @@
+{
+  "name": "77 - SEC Schedule 14D-9 Takeover Defense & Hostile Bid CRM (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-sc14d9-takeover-defense/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"formFilter\": \"ALL_14D9\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"dateRange\": \"1y\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-sc14d9-takeover-defense synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Schedule 14D-9 & 14D-9/A takeover defense filing returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs Schedule 14D-9 filings to Google Sheets CRM and routes hostile rejections, acceptances, and initial 14D-9 responses to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Accession Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.accessionNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_14D9_Takeover_Defense_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized accessionNumber, formType, cik, companyName, primaryTicker, tickers, coFilingEntities, sic, bizLocation, fileDate, fileNumber, boardRecommendation, and filingUrl into sheet 'SEC_14D9_Takeover_Defense_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Board Recommendation Reject/Accept or Initial SC 14D9",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.boardRecommendation}}",
+                      "b": "RECOMMEND_REJECT",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.boardRecommendation}}",
+                      "b": "RECOMMEND_ACCEPT",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.formType}}",
+                      "b": "SC 14D9",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-14d9-takeover-defense",
+                "text": "SEC {{2.formType}} [{{2.primaryTicker}}] {{2.companyName}} (CIK: {{2.cik}}) | Stance: {{2.boardRecommendation}} | File #: {{2.fileNumber}} | Loc: {{2.bizLocation}} | Filed: {{2.fileDate}} | {{2.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches Schedule 14D-9 tender offer board stance alerts to Slack channel #sec-14d9-takeover-defense."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense"
+  }
+}

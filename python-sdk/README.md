@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **168 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **174 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **168 typed convenience methods:** Full autocomplete for every Actor.
+- **174 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 168 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 174 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 168 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 174 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 168 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 174 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 168 Actors in One Line)
+#### FastMCP Server (All 174 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 168 Actors with Pay-Per-Event pricing
+# List all 174 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 168 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 174 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -317,6 +317,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 166 | [`sec-s8-employee-equity-plans`](https://apify.com/murmuring_booth/sec-s8-employee-equity-plans) | `$0.0030` | `scrape_sec_s8_employee_equity_plans` | Live US SEC EDGAR Form S-8 & S-8 POS employee equity incentive, stock option, RSU and ESPP registration filings via EFTS search and Archives HTML parsing with CIKs, multi-tickers, SICs, plan flags & cover excerpts |
 | 167 | [`aviationweather-sigmet-hazards`](https://apify.com/murmuring_booth/aviationweather-sigmet-hazards) | `$0.0020` | `fetch_aviationweather_sigmet_hazards` | Official US NOAA/FAA Aviation Weather Center API for live international SIGMETs and domestic US SIGMET/AIRMET flight hazards (volcanic ash, thunderstorms, turbulence, icing) with altitudes, polygon centroids & raw WMO bulletins |
 | 168 | [`sec-11k-benefit-plan-reports`](https://apify.com/murmuring_booth/sec-11k-benefit-plan-reports) | `$0.0030` | `scrape_sec_11k_benefit_plan_reports` | Live US SEC EDGAR Form 11-K & 11-K/A annual employee benefit, 401(k), savings and ESOP plan filings via EFTS search and Archives HTML parsing with CIKs, tickers, SICs, report periods, 401(k) flags & cover excerpts |
+| 169 | [`openfda-device-classification`](https://apify.com/murmuring_booth/openfda-device-classification) | `$0.0020` | `search_openfda_device_classification` | Official US FDA openFDA Device Classification REST API for medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions & linked 510(k) numbers |
+| 170 | [`sec-pre14a-proxy-contests`](https://apify.com/murmuring_booth/sec-pre14a-proxy-contests) | `$0.0030` | `scrape_sec_pre14a_proxy_contests` | Live US SEC EDGAR Form PRE 14A, PREC14A, PREN14A & PREM14A preliminary proxy statements, activist proxy contests, and M&A merger proxies via EFTS search and Archives HTML parsing with tickers, co-filing entities, cover summaries & contested/merger flags |
+| 171 | [`sec-form3-initial-insiders`](https://apify.com/murmuring_booth/sec-form3-initial-insiders) | `$0.0035` | `scrape_sec_form3_initial_insiders` | Live US SEC EDGAR Form 3 & 3/A initial beneficial ownership filings for new corporate officers, directors & 10% owners via EFTS search and Ownership XML parsing with holdings, share counts & security titles |
+| 172 | [`treasury-mspd-debt-summary`](https://apify.com/murmuring_booth/treasury-mspd-debt-summary) | `$0.0020` | `fetch_treasury_mspd_debt_summary` | Official US Treasury Fiscal Data REST API v1 for Monthly Statement of the Public Debt (MSPD Table 1) summary records across Marketable & Nonmarketable securities, debt held by the public, intragovernmental holdings & total debt outstanding |
+| 173 | [`sec-sc14d9-takeover-defense`](https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense) | `$0.0030` | `scrape_sec_sc14d9_takeover_defense` | Live US SEC EDGAR Schedule 14D-9 & 14D-9/A takeover defense and board recommendation filings via EFTS search and Archives HTML cover parsing with target tickers, co-filers & conservative board stance classification |
+| 174 | [`treasury-debt-to-penny`](https://apify.com/murmuring_booth/treasury-debt-to-penny) | `$0.0020` | `fetch_treasury_debt_to_penny` | Official US Treasury Fiscal Data REST API v2 for daily US national debt outstanding to the penny with debt held by the public, intragovernmental holdings, trillions normalization, public share % & fiscal period tags |
 
 ---
 

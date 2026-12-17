@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 168 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 174 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 168 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 174 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 168 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 174 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 168 Typed Convenience Methods ---
+    # --- 174 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -4321,9 +4321,155 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def search_openfda_device_classification(
+        self,
+        *,
+        device_class_filter: str | None = None,
+        search_query: str | None = None,
+        implant_only: bool | None = None,
+        medical_specialty: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-device-classification`` for US FDA medical device product codes, classes (I/II/III), implant flags, specialty panels & 21 CFR regulations."""
+        return self.run_actor(
+            "openfda-device-classification",
+            _clean_camel_kwargs(
+                extra_input,
+                device_class_filter=device_class_filter,
+                search_query=search_query,
+                implant_only=implant_only,
+                medical_specialty=medical_specialty,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_pre14a_proxy_contests(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-pre14a-proxy-contests`` for SEC EDGAR Form PRE 14A, PREC14A, PREN14A & PREM14A preliminary proxy statements, activist contests & M&A proxies."""
+        return self.run_actor(
+            "sec-pre14a-proxy-contests",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_form3_initial_insiders(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        role_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form3-initial-insiders`` for SEC EDGAR Form 3 & 3/A initial beneficial ownership filings for corporate officers, directors & 10% owners."""
+        return self.run_actor(
+            "sec-form3-initial-insiders",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                role_filter=role_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mspd_debt_summary(
+        self,
+        *,
+        security_type_filter: str | None = None,
+        search_query: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mspd-debt-summary`` for US Treasury Monthly Statement of the Public Debt (MSPD Table 1) summary records across Marketable & Nonmarketable securities."""
+        return self.run_actor(
+            "treasury-mspd-debt-summary",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type_filter=security_type_filter,
+                search_query=search_query,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_sc14d9_takeover_defense(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-sc14d9-takeover-defense`` for SEC EDGAR Schedule 14D-9 & 14D-9/A takeover defense and board recommendation filings."""
+        return self.run_actor(
+            "sec-sc14d9-takeover-defense",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_debt_to_penny(
+        self,
+        *,
+        sort_by: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        min_total_trillions: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-debt-to-penny`` for official daily US national debt outstanding to the penny from US Treasury Fiscal Data API v2."""
+        return self.run_actor(
+            "treasury-debt-to-penny",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                start_date=start_date,
+                end_date=end_date,
+                min_total_trillions=min_total_trillions,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 168 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 174 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -4416,7 +4562,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 168 Async Typed Convenience Methods ---
+    # --- 174 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -8413,6 +8559,152 @@ class AsyncB2BLeadsClient(_BaseClient):
                 company_filter=company_filter,
                 date_range=date_range,
                 include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_device_classification(
+        self,
+        *,
+        device_class_filter: str | None = None,
+        search_query: str | None = None,
+        implant_only: bool | None = None,
+        medical_specialty: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-device-classification`` for US FDA medical device product codes, classes (I/II/III), implant flags, specialty panels & 21 CFR regulations."""
+        return await self.run_actor(
+            "openfda-device-classification",
+            _clean_camel_kwargs(
+                extra_input,
+                device_class_filter=device_class_filter,
+                search_query=search_query,
+                implant_only=implant_only,
+                medical_specialty=medical_specialty,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_pre14a_proxy_contests(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-pre14a-proxy-contests`` for SEC EDGAR Form PRE 14A, PREC14A, PREN14A & PREM14A preliminary proxy statements, activist contests & M&A proxies."""
+        return await self.run_actor(
+            "sec-pre14a-proxy-contests",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_form3_initial_insiders(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        role_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-form3-initial-insiders`` for SEC EDGAR Form 3 & 3/A initial beneficial ownership filings for corporate officers, directors & 10% owners."""
+        return await self.run_actor(
+            "sec-form3-initial-insiders",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                role_filter=role_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mspd_debt_summary(
+        self,
+        *,
+        security_type_filter: str | None = None,
+        search_query: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mspd-debt-summary`` for US Treasury Monthly Statement of the Public Debt (MSPD Table 1) summary records across Marketable & Nonmarketable securities."""
+        return await self.run_actor(
+            "treasury-mspd-debt-summary",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type_filter=security_type_filter,
+                search_query=search_query,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_sc14d9_takeover_defense(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-sc14d9-takeover-defense`` for SEC EDGAR Schedule 14D-9 & 14D-9/A takeover defense and board recommendation filings."""
+        return await self.run_actor(
+            "sec-sc14d9-takeover-defense",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_debt_to_penny(
+        self,
+        *,
+        sort_by: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        min_total_trillions: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-debt-to-penny`` for official daily US national debt outstanding to the penny from US Treasury Fiscal Data API v2."""
+        return await self.run_actor(
+            "treasury-debt-to-penny",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                start_date=start_date,
+                end_date=end_date,
+                min_total_trillions=min_total_trillions,
                 max_records=max_records,
             ),
         )

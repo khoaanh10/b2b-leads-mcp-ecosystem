@@ -1,4 +1,4 @@
-"""Catalog of all 168 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 174 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -7309,6 +7309,272 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of deduplicated SEC Form 11-K records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-device-classification",
+        method_name="search_openfda_device_classification",
+        title="OpenFDA Medical Device Classification API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US FDA openFDA Device Classification REST API for medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions & linked 510(k) numbers.",
+        default_input={
+            "deviceClassFilter": "ALL",
+            "implantOnly": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "deviceClassFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "1", "2", "3"],
+                    "description": "Filter by FDA medical device regulatory class: 'ALL' (all classes), '1' (Class I), '2' (Class II), or '3' (Class III).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional device keyword, product code, or CFR regulation (e.g., 'stent', 'catheter', '870.4290') matching device_name, definition, product_code, and regulation_number, or raw openFDA Lucene syntax when a field colon is present (e.g., 'product_code:\"NAC\" OR review_panel:\"CV\"').",
+                },
+                "implantOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only implantable medical devices (implant_flag:\"Y\").",
+                },
+                "medicalSpecialty": {
+                    "type": "string",
+                    "description": "Optional FDA medical specialty code or description substring (e.g., 'CV', 'Cardiovascular', 'Orthopedic', 'Radiology', 'General Hospital'). Leave empty for all specialties.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized FDA device classification records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-pre14a-proxy-contests",
+        method_name="scrape_sec_pre14a_proxy_contests",
+        title="SEC Form PRE 14A Preliminary Proxy & Contest Filings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form PRE 14A, PREC14A, PREN14A & PREM14A preliminary proxy statements, activist proxy contests, and M&A merger proxies via EFTS search and Archives HTML parsing with tickers, co-filing entities, cover summaries & contested/merger flags.",
+        default_input={
+            "formFilter": "ALL_PRE14A",
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_PRE14A", "STANDARD_PRE_14A", "CONTESTED_PREC14A", "MERGER_PREM14A"],
+                    "description": "Preliminary proxy scope: 'ALL_PRE14A' (PRE 14A, PREC14A, PREN14A, and PREM14A), 'STANDARD_PRE_14A' (standard PRE 14A), 'CONTESTED_PREC14A' (contested PREC14A and dissident PREN14A), or 'MERGER_PREM14A' (merger proxy PREM14A).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'merger', 'board', 'activist', 'white proxy card'). Leave empty to retrieve all matching preliminary proxy filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against joined SEC EFTS display_names and parsed companyName (matches issuer, activist/dissident co-filer, or ticker).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and isContestedOrMerger.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form PRE 14A preliminary proxy records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-form3-initial-insiders",
+        method_name="scrape_sec_form3_initial_insiders",
+        title="SEC Form 3 Initial Insider Ownership API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.0035,
+        description="Live US SEC EDGAR Form 3 & 3/A initial beneficial ownership filings for new corporate officers, directors & 10% owners via EFTS search and Ownership XML parsing with holdings, share counts & security titles.",
+        default_input={
+            "formFilter": "ALL_FORM3",
+            "roleFilter": "ALL",
+            "dateRange": "7d",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_FORM3", "INITIAL_3", "AMENDED_3A"],
+                    "description": "Form 3 filing scope: 'ALL_FORM3' (both 3 & 3/A amendments), 'INITIAL_3' (initial Form 3 filings only), or 'AMENDED_3A' (Form 3/A amendments only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EFTS full-text search query (e.g., 'Chief Executive Officer', 'Director', 'NVDA', or 'Funds'). Leave empty to retrieve all recent Form 3 filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against issuer company name, issuer ticker, and EFTS display_names.",
+                },
+                "roleFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "OFFICER", "DIRECTOR", "TEN_PERCENT_OWNER"],
+                    "description": "Filter extracted Form 3 records by parsed XML reporting owner relationship: 'ALL', 'OFFICER', 'DIRECTOR', or 'TEN_PERCENT_OWNER'.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["1d", "7d", "30d"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form 3 filing dates.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 3 records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-mspd-debt-summary",
+        method_name="fetch_treasury_mspd_debt_summary",
+        title="US Treasury MSPD Public Debt Summary API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data REST API v1 for Monthly Statement of the Public Debt (MSPD Table 1) summary records across Marketable & Nonmarketable securities, debt held by the public, intragovernmental holdings & total debt outstanding.",
+        default_input={
+            "securityTypeFilter": "ALL",
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "securityTypeFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "MARKETABLE", "NONMARKETABLE", "TOTAL"],
+                    "description": "Filter MSPD Table 1 rows by security type: 'ALL' (all rows), 'MARKETABLE' (Bills, Notes, Bonds, TIPS, FRNs, FFB), 'NONMARKETABLE' (Domestic, SLGS, Savings, Govt Account, Other), or 'TOTAL' (Total Marketable, Total Nonmarketable & Total Public Debt Outstanding).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against securityTypeDesc, securityClassDesc, fiscalPeriod, and recordDate (e.g., 'Bills', 'Notes', 'Inflation-Protected', 'Savings', 'Public Debt', 'FY2027 Q1'). Leave blank for all rows.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive minimum record_date in YYYY-MM-DD format (e.g., '2024-01-01'). Leave blank for no lower date bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive maximum record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC", "TOTAL_DESC"],
+                    "description": "Server-side Fiscal Data sort order: 'DATE_DESC' (newest record_date first), 'DATE_ASC' (oldest record_date first), or 'TOTAL_DESC' (largest total_mil_amt first).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized Treasury MSPD debt summary records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-sc14d9-takeover-defense",
+        method_name="scrape_sec_sc14d9_takeover_defense",
+        title="SEC Schedule 14D-9 Takeover Defense & M&A API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Schedule 14D-9 & 14D-9/A takeover defense and board recommendation filings via EFTS search and Archives HTML cover parsing with target tickers, co-filers & conservative board stance classification.",
+        default_input={
+            "formFilter": "ALL_14D9",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_14D9", "INITIAL_14D9", "AMENDED_14D9A"],
+                    "description": "Filter by Schedule 14D-9 submission type: 'ALL_14D9' (both SC 14D9 and SC 14D9/A), 'INITIAL_14D9' (initial SC 14D9 statements only), or 'AMENDED_14D9A' (amended SC 14D9/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR EFTS full-text query passed via the q parameter (e.g., 'tender offer', 'fairness opinion', 'recommend', or 'reject'). Leave empty to retrieve all matching Schedule 14D-9 filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names and parsed companyName (matches target company name, co-filing entity, or ticker symbol).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML/XML document (with multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and classify boardRecommendation.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of unique accession Schedule 14D-9 records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-debt-to-penny",
+        method_name="fetch_treasury_debt_to_penny",
+        title="US Treasury Debt to the Penny Daily National Debt API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data REST API v2 for daily US national debt outstanding to the penny with debt held by the public, intragovernmental holdings, trillions normalization, public share % & fiscal period tags.",
+        default_input={
+            "sortBy": "DATE_DESC",
+            "minTotalTrillions": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC", "TOTAL_DESC"],
+                    "description": "Sort order for returned records: 'DATE_DESC' (most recent date first), 'DATE_ASC' (oldest date first), or 'TOTAL_DESC' (highest total public debt first).",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2026-01-01'). Leave empty for no lower bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., '2026-12-31'). Leave empty for no upper bound.",
+                },
+                "minTotalTrillions": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "Optional minimum total public debt outstanding in trillions of USD (e.g., 35 or 40.5). Set to 0 to include all historical amounts.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized US Treasury Debt to the Penny records to extract and push to the dataset (1 to 2,000).",
                 },
             }
         ),

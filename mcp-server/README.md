@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 168 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 174 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **168 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **174 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **170 Ready-to-Use MCP Tools**: All **168 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **176 Ready-to-Use MCP Tools**: All **174 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 168 B2B lead Actors & pricing
+# List all 174 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 168 Actors synchronously
+// Run any of the 174 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 168 Included Apify Actors & Pay-Per-Event Pricing
+## All 174 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -317,6 +317,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 166 | `sec_s8_employee_equity_plans` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form S-8 & S-8 POS employee equity incentive, stock option, RSU & ESPP registrations API | [Open Actor](https://apify.com/murmuring_booth/sec-s8-employee-equity-plans) |
 | 167 | `aviationweather_sigmet_hazards` | Compliance & GovTech | \$2.00 | NOAA Aviation Weather live international SIGMETs & US domestic SIGMET/AIRMET flight hazards API | [Open Actor](https://apify.com/murmuring_booth/aviationweather-sigmet-hazards) |
 | 168 | `sec_11k_benefit_plan_reports` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 11-K & 11-K/A employee benefit, 401(k), savings & ESOP plan annual filings API | [Open Actor](https://apify.com/murmuring_booth/sec-11k-benefit-plan-reports) |
+| 169 | `openfda_device_classification` | Compliance & GovTech | \$2.00 | US FDA openFDA medical device product codes, classes (I/II/III), implant flags, 21 CFR regulations & 510(k) links API | [Open Actor](https://apify.com/murmuring_booth/openfda-device-classification) |
+| 170 | `sec_pre14a_proxy_contests` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form PRE 14A, PREC14A, PREN14A & PREM14A preliminary proxy statements, activist contests & M&A proxies API | [Open Actor](https://apify.com/murmuring_booth/sec-pre14a-proxy-contests) |
+| 171 | `sec_form3_initial_insiders` | Financial & SEC Filings | \$3.50 | SEC EDGAR Form 3 & 3/A initial insider beneficial ownership filings, parsed XML holdings & share counts API | [Open Actor](https://apify.com/murmuring_booth/sec-form3-initial-insiders) |
+| 172 | `treasury_mspd_debt_summary` | Financial & SEC Filings | \$2.00 | US Treasury MSPD Table 1 monthly public debt summary across Marketable & Nonmarketable securities API | [Open Actor](https://apify.com/murmuring_booth/treasury-mspd-debt-summary) |
+| 173 | `sec_sc14d9_takeover_defense` | Financial & SEC Filings | \$3.00 | SEC EDGAR Schedule 14D-9 & 14D-9/A takeover defense & board recommendation filings API | [Open Actor](https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense) |
+| 174 | `treasury_debt_to_penny` | Financial & SEC Filings | \$2.00 | US Treasury Debt to the Penny daily national debt outstanding, public vs intragovernmental holdings & trillions API | [Open Actor](https://apify.com/murmuring_booth/treasury-debt-to-penny) |
 
 ---
 

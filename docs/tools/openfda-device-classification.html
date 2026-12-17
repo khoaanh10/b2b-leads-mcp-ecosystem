@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFDA Medical Device Classification API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-classification.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenFDA Medical Device Classification API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-classification.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFDA Medical Device Classification API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenFDA Medical Device Classification API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-classification.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-device-classification"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenFDA Medical Device Classification API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect OpenFDA Medical Device Classification API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-classification straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">174 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-device-classification</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">OpenFDA Medical Device Classification API</h1>
+      <p class="hero-subtitle">Extract US FDA medical device product codes, classes (I/II/III), implant/life-support flags, GMP exemptions, specialty panels, 21 CFR regulations, definitions, and linked 510(k) numbers via the official openFDA Device Classification API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-classification" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-device-classification</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official openFDA Device Classification Search — Queries the US FDA openFDA Device Classification REST API (/device/classification.json) across 7,100+ CDRH device product codes with zero API keys.</li><li>Keyword &amp; Sanitized Lucene Queries — Expands plain-text searchQuery across device_name, definition, product_code, and regulation_number, or runs sanitized field-colon openFDA Lucene queries.</li><li>Regulatory Class, Implant &amp; Specialty Filters — Filters by FDA deviceClassFilter (ALL, 1, 2, 3), implantable device flag (implantOnly), and medicalSpecialty code or description (e.g., CV, Cardiovascular, Orthopedic).</li><li>Normalized Flags &amp; Linked 510(k) Numbers — Converts Y/N regulatory flags into typed booleans (implantFlag, lifeSustainSupportFlag, gmpExemptFlag, thirdPartyFlag), extracts up to 10 linkedKNumbers, and generates canonical fdaUrl links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-device-classification</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>productCode</th><th>deviceName</th><th>deviceClass</th><th>medicalSpecialtyDesc</th><th>regulationNumber</th><th>implantFlag</th><th>summaryMalfunctionReporting</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="NAC">NAC</td><td class="cell-truncate" title="Dressing, Wound, Hydrophilic">Dressing, Wound, Hydrophilic</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="General, Plastic Surgery">General, Plastic Surgery</td><td class="cell-truncate" title="878.4018">878.4018</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="DTL">DTL</td><td class="cell-truncate" title="Adaptor, Stopcock, Manifold, Fitting, Cardiopulmonary Bypass">Adaptor, Stopcock, Manifold, Fitting, Cardiopulmonary Bypass</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Cardiovascular">Cardiovascular</td><td class="cell-truncate" title="870.4290">870.4290</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="KJT">KJT</td><td class="cell-truncate" title="Indigocarmine">Indigocarmine</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="Hematology">Hematology</td><td class="cell-truncate" title="864.1850">864.1850</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="SIR">SIR</td><td class="cell-truncate" title="Integrated Operating Table-Electromechanical Surgical System">Integrated Operating Table-Electromechanical Surgical System</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="General, Plastic Surgery">General, Plastic Surgery</td><td class="cell-truncate" title="878.4966">878.4966</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Ineligible">Ineligible</td></tr>
+<tr><td class="cell-truncate" title="HEI">HEI</td><td class="cell-truncate" title="Monitor, Heart-Valve Movement, Fetal, Ultrasonic">Monitor, Heart-Valve Movement, Fetal, Ultrasonic</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Obstetrics/Gynecology">Obstetrics/Gynecology</td><td class="cell-truncate" title="884.2660">884.2660</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Ineligible">Ineligible</td></tr>
+<tr><td class="cell-truncate" title="MEA">MEA</td><td class="cell-truncate" title="Pump, Infusion, Pca">Pump, Infusion, Pca</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="General Hospital">General Hospital</td><td class="cell-truncate" title="880.5725">880.5725</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Ineligible">Ineligible</td></tr>
+<tr><td class="cell-truncate" title="LFP">LFP</td><td class="cell-truncate" title="Conductivity Rate, Urea Nitrogen">Conductivity Rate, Urea Nitrogen</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Clinical Chemistry">Clinical Chemistry</td><td class="cell-truncate" title="862.1770">862.1770</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="FBP">FBP</td><td class="cell-truncate" title="Telescope, Rigid, Endoscopic">Telescope, Rigid, Endoscopic</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Gastroenterology, Urology">Gastroenterology, Urology</td><td class="cell-truncate" title="876.1500">876.1500</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Ineligible">Ineligible</td></tr>
+<tr><td class="cell-truncate" title="OHS">OHS</td><td class="cell-truncate" title="Light Based Over The Counter Wrinkle Reduction">Light Based Over The Counter Wrinkle Reduction</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="General, Plastic Surgery">General, Plastic Surgery</td><td class="cell-truncate" title="878.4810">878.4810</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="CGX">CGX</td><td class="cell-truncate" title="Alkaline Picrate, Colorimetry, Creatinine">Alkaline Picrate, Colorimetry, Creatinine</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Clinical Chemistry">Clinical Chemistry</td><td class="cell-truncate" title="862.1225">862.1225</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="JRW">JRW</td><td class="cell-truncate" title="Antisera, Fluorescent, B. Parapertussis">Antisera, Fluorescent, B. Parapertussis</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="Microbiology">Microbiology</td><td class="cell-truncate" title="866.3065">866.3065</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+<tr><td class="cell-truncate" title="IEX">IEX</td><td class="cell-truncate" title="Gelatin">Gelatin</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="Pathology">Pathology</td><td class="cell-truncate" title="864.4010">864.4010</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="Eligible">Eligible</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;productCode&quot;: &quot;NAC&quot;,
+    &quot;deviceName&quot;: &quot;Dressing, Wound, Hydrophilic&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;SU&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;General, Plastic Surgery&quot;,
+    &quot;reviewPanel&quot;: &quot;SU&quot;,
+    &quot;regulationNumber&quot;: &quot;878.4018&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K082208&quot;,
+      &quot;K914779&quot;,
+      &quot;K925841&quot;,
+      &quot;K914575&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=NAC&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;DTL&quot;,
+    &quot;deviceName&quot;: &quot;Adaptor, Stopcock, Manifold, Fitting, Cardiopulmonary Bypass&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;CV&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;reviewPanel&quot;: &quot;CV&quot;,
+    &quot;regulationNumber&quot;: &quot;870.4290&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K914987&quot;,
+      &quot;K041697&quot;,
+      &quot;K915301&quot;,
+      &quot;K922840&quot;,
+      &quot;K122301&quot;,
+      &quot;K820297&quot;,
+      &quot;K052381&quot;,
+      &quot;K813141&quot;,
+      &quot;K072556&quot;,
+      &quot;K933084&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=DTL&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;KJT&quot;,
+    &quot;deviceName&quot;: &quot;Indigocarmine&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;HE&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Hematology&quot;,
+    &quot;reviewPanel&quot;: &quot;PA&quot;,
+    &quot;regulationNumber&quot;: &quot;864.1850&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: true,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=KJT&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;SIR&quot;,
+    &quot;deviceName&quot;: &quot;Integrated Operating Table-Electromechanical Surgical System&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;SU&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;General, Plastic Surgery&quot;,
+    &quot;reviewPanel&quot;: &quot;SU&quot;,
+    &quot;regulationNumber&quot;: &quot;878.4966&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;DEN250068&quot;
+    ],
+    &quot;definition&quot;: &quot;An integrated operating table-electromechanical surgical system is a software-controlled electromechanical platform, consisting of a surgical table with integrated robotic arms and table motion capability, that enables a qualified user to perform surgical techniques during minimally invasive and laparoscopic surgical procedures. The surgical table can be used for open surgical procedures independent of the robotic platform.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=SIR&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;HEI&quot;,
+    &quot;deviceName&quot;: &quot;Monitor, Heart-Valve Movement, Fetal, Ultrasonic&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;OB&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Obstetrics/Gynecology&quot;,
+    &quot;reviewPanel&quot;: &quot;OB&quot;,
+    &quot;regulationNumber&quot;: &quot;884.2660&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: true,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K920985&quot;,
+      &quot;K012003&quot;,
+      &quot;K910982&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=HEI&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;MEA&quot;,
+    &quot;deviceName&quot;: &quot;Pump, Infusion, Pca&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;HO&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;General Hospital&quot;,
+    &quot;reviewPanel&quot;: &quot;HO&quot;,
+    &quot;regulationNumber&quot;: &quot;880.5725&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K915063&quot;,
+      &quot;K910257&quot;,
+      &quot;K030661&quot;,
+      &quot;K092313&quot;,
+      &quot;K072144&quot;,
+      &quot;K051253&quot;,
+      &quot;K914502&quot;,
+      &quot;K915270&quot;,
+      &quot;K170982&quot;,
+      &quot;K162165&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=MEA&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;LFP&quot;,
+    &quot;deviceName&quot;: &quot;Conductivity Rate, Urea Nitrogen&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;CH&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Clinical Chemistry&quot;,
+    &quot;reviewPanel&quot;: &quot;CH&quot;,
+    &quot;regulationNumber&quot;: &quot;862.1770&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: true,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K990039&quot;,
+      &quot;K873132&quot;,
+      &quot;K933679&quot;,
+      &quot;K812945&quot;,
+      &quot;K992847&quot;,
+      &quot;K963537&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=LFP&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;FBP&quot;,
+    &quot;deviceName&quot;: &quot;Telescope, Rigid, Endoscopic&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;GU&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;reviewPanel&quot;: &quot;GU&quot;,
+    &quot;regulationNumber&quot;: &quot;876.1500&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K151191&quot;,
+      &quot;K760177&quot;,
+      &quot;K984607&quot;,
+      &quot;K113062&quot;,
+      &quot;K031758&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=FBP&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;OHS&quot;,
+    &quot;deviceName&quot;: &quot;Light Based Over The Counter Wrinkle Reduction&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;SU&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;General, Plastic Surgery&quot;,
+    &quot;reviewPanel&quot;: &quot;SU&quot;,
+    &quot;regulationNumber&quot;: &quot;878.4810&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K180875&quot;,
+      &quot;K222685&quot;,
+      &quot;K262922&quot;,
+      &quot;K133896&quot;,
+      &quot;K230124&quot;,
+      &quot;K261482&quot;,
+      &quot;K163329&quot;,
+      &quot;K213024&quot;,
+      &quot;K262984&quot;,
+      &quot;K241947&quot;
+    ],
+    &quot;definition&quot;: &quot;Use of light based treatment to reduce wrinkles on the body in general or specific anatomical locations depending on the information provided.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=OHS&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;CGX&quot;,
+    &quot;deviceName&quot;: &quot;Alkaline Picrate, Colorimetry, Creatinine&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;CH&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Clinical Chemistry&quot;,
+    &quot;reviewPanel&quot;: &quot;CH&quot;,
+    &quot;regulationNumber&quot;: &quot;862.1225&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: true,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K771365&quot;,
+      &quot;K931939&quot;,
+      &quot;K901298&quot;,
+      &quot;K934361&quot;,
+      &quot;K840872&quot;,
+      &quot;K872310&quot;,
+      &quot;K933697&quot;,
+      &quot;K832439&quot;,
+      &quot;K811664&quot;,
+      &quot;K831628&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=CGX&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;JRW&quot;,
+    &quot;deviceName&quot;: &quot;Antisera, Fluorescent, B. Parapertussis&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;MI&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Microbiology&quot;,
+    &quot;reviewPanel&quot;: &quot;MI&quot;,
+    &quot;regulationNumber&quot;: &quot;866.3065&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K780713&quot;,
+      &quot;K761019&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=JRW&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;IEX&quot;,
+    &quot;deviceName&quot;: &quot;Gelatin&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;PA&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Pathology&quot;,
+    &quot;reviewPanel&quot;: &quot;PA&quot;,
+    &quot;regulationNumber&quot;: &quot;864.4010&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: true,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=IEX&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;QPQ&quot;,
+    &quot;deviceName&quot;: &quot;Shoulder Spacer For Massive Irreparable Rotator Cuff Tear, Resorbable, Inflatable, Non-Fixed&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;OR&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Orthopedic&quot;,
+    &quot;reviewPanel&quot;: &quot;OR&quot;,
+    &quot;regulationNumber&quot;: &quot;888.3630&quot;,
+    &quot;implantFlag&quot;: true,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;DEN200039&quot;
+    ],
+    &quot;definition&quot;: &quot;A resorbable shoulder spacer is intended to act as a temporary spacer, creating a physical barrier between tissues in the shoulder, for the treatment of massive irreparable rotator cuff tears.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=QPQ&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;SII&quot;,
+    &quot;deviceName&quot;: &quot;Aortic Stenosis Machine Learning-Based Notification Software&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;CV&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Cardiovascular&quot;,
+    &quot;reviewPanel&quot;: &quot;CV&quot;,
+    &quot;regulationNumber&quot;: &quot;870.2380&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [],
+    &quot;definition&quot;: &quot;Aortic Stenosis machine learning-based notification software employs machine learning techniques to suggest the likelihood of aortic stenosis for further referral or diagnostic follow-up.&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=SII&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;HPL&quot;,
+    &quot;deviceName&quot;: &quot;Device, Fixation, Ac-Powered, Ophthalmic&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;OP&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Ophthalmic&quot;,
+    &quot;reviewPanel&quot;: &quot;OP&quot;,
+    &quot;regulationNumber&quot;: &quot;886.1290&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K931731&quot;,
+      &quot;K781313&quot;,
+      &quot;K800112&quot;,
+      &quot;K933739&quot;,
+      &quot;K873914&quot;,
+      &quot;K854383&quot;,
+      &quot;K801381&quot;
+    ],
+    &quot;definition&quot;: &quot;A fixation device is an AC-powered device intended for use as a fixation target for the patient during ophthalmologic examination. The patient directs his or her gaze so that the visual image of the object falls on the fovea centralis (the center of the macular retina of the eye.)&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=HPL&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;DNX&quot;,
+    &quot;deviceName&quot;: &quot;Lead, Protoporphyrin Zinc Method, Fluorometric&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;TX&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Clinical Toxicology&quot;,
+    &quot;reviewPanel&quot;: &quot;TX&quot;,
+    &quot;regulationNumber&quot;: &quot;862.3550&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=DNX&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;KOC&quot;,
+    &quot;deviceName&quot;: &quot;Accessories, Blood Circuit, Hemodialysis&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;GU&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;reviewPanel&quot;: &quot;GU&quot;,
+    &quot;regulationNumber&quot;: &quot;876.5820&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: true,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Ineligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K760639&quot;,
+      &quot;K952572&quot;,
+      &quot;K760628&quot;,
+      &quot;K832925&quot;,
+      &quot;K971860&quot;,
+      &quot;K831433&quot;,
+      &quot;K761078&quot;,
+      &quot;K760042&quot;,
+      &quot;K900306&quot;,
+      &quot;K830905&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=KOC&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;FWC&quot;,
+    &quot;deviceName&quot;: &quot;Camera, Television, Surgical, With Audio&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;SU&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;General, Plastic Surgery&quot;,
+    &quot;reviewPanel&quot;: &quot;SU&quot;,
+    &quot;regulationNumber&quot;: &quot;878.4160&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K864381&quot;,
+      &quot;K854988&quot;,
+      &quot;K890119&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=FWC&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;JFL&quot;,
+    &quot;deviceName&quot;: &quot;Ph Rate Measurement, Carbon-Dioxide&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;medicalSpecialty&quot;: &quot;CH&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Clinical Chemistry&quot;,
+    &quot;reviewPanel&quot;: &quot;CH&quot;,
+    &quot;regulationNumber&quot;: &quot;862.1160&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: true,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K014034&quot;,
+      &quot;K900185&quot;,
+      &quot;K900420&quot;,
+      &quot;K873129&quot;,
+      &quot;K800586&quot;,
+      &quot;K963005&quot;,
+      &quot;K191298&quot;,
+      &quot;K822117&quot;,
+      &quot;K897183&quot;,
+      &quot;K933692&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=JFL&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  },
+  {
+    &quot;productCode&quot;: &quot;EMN&quot;,
+    &quot;deviceName&quot;: &quot;Scaler, Periodontic&quot;,
+    &quot;deviceClass&quot;: &quot;1&quot;,
+    &quot;medicalSpecialty&quot;: &quot;DE&quot;,
+    &quot;medicalSpecialtyDesc&quot;: &quot;Dental&quot;,
+    &quot;reviewPanel&quot;: &quot;DE&quot;,
+    &quot;regulationNumber&quot;: &quot;872.4565&quot;,
+    &quot;implantFlag&quot;: false,
+    &quot;lifeSustainSupportFlag&quot;: false,
+    &quot;gmpExemptFlag&quot;: false,
+    &quot;thirdPartyFlag&quot;: false,
+    &quot;summaryMalfunctionReporting&quot;: &quot;Eligible&quot;,
+    &quot;linkedKNumbers&quot;: [
+      &quot;K851721&quot;,
+      &quot;K781035&quot;,
+      &quot;K821786&quot;,
+      &quot;K070127&quot;,
+      &quot;K931330&quot;
+    ],
+    &quot;definition&quot;: null,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=EMN&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:07:47.210962+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-device-classification</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-classification/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;deviceClassFilter&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;implantOnly&quot;: false, &quot;medicalSpecialty&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;deviceClassFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;implantOnly&quot;: False,
+  &quot;medicalSpecialty&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-device-classification&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;deviceClassFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;implantOnly&quot;: false,
+  &quot;medicalSpecialty&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-device-classification&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-device-classification/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;deviceClassFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;implantOnly&quot;: false,
+  &quot;medicalSpecialty&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-device-classification&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-classification/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;deviceClassFilter&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;implantOnly&quot;: false,
+      &quot;medicalSpecialty&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-device-classification&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-device-classification</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">deviceClassFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter by FDA medical device regulatory class: &#x27;ALL&#x27; (all classes), &#x27;1&#x27; (Class I), &#x27;2&#x27; (Class II), or &#x27;3&#x27; (Class III).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional device keyword, product code, or CFR regulation (e.g., &#x27;stent&#x27;, &#x27;catheter&#x27;, &#x27;870.4290&#x27;) matching device_name, definition, product_code, and regulation_number, or raw openFDA Lucene syntax when a field colon is present (e.g., &#x27;product_code:&quot;NAC&quot; OR review_panel:&quot;CV&quot;&#x27;).</td></tr>
+<tr><td class="cell-mono">implantOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, returns only implantable medical devices (implant_flag:&quot;Y&quot;).</td></tr>
+<tr><td class="cell-mono">medicalSpecialty</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional FDA medical specialty code or description substring (e.g., &#x27;CV&#x27;, &#x27;Cardiovascular&#x27;, &#x27;Orthopedic&#x27;, &#x27;Radiology&#x27;, &#x27;General Hospital&#x27;). Leave empty for all specialties.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDA device classification records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does OpenFDA Medical Device Classification API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect OpenFDA Medical Device Classification API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-classification straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with OpenFDA Medical Device Classification API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-classification" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 174 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-510k.html">FDA 510(k) Medical Device Clearances &amp; Applicant API</a></h3>
+    <p>Extract live US FDA 510(k) premarket medical device clearances via the official openFDA Device 510(k) API. Filter by keyword, Lucene query, FDA advisory committee panel, or country code with decision dates, product codes, applicants, contacts, and CDRH PMN links.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-510k.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-510k" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-recalls.html">FDA Medical Device Recalls &amp; Enforcement API</a></h3>
+    <p>Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-recalls.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-recalls" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="openfda-maude-device-events.html">OpenFDA MAUDE Medical Device Adverse Events &amp; Manufacturers</a></h3>
+    <p>MedTech regulatory QA &amp; legal intelligence Actor powered by the official FDA MAUDE API. Extracts medical device malfunction, injury &amp; death reports with manufacturer names, product codes, device class, medical specialty, and cleaned clinical narratives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-maude-device-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-maude-device-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 174 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "productCode": "NAC",
+    "deviceName": "Dressing, Wound, Hydrophilic",
+    "deviceClass": "1",
+    "medicalSpecialty": "SU",
+    "medicalSpecialtyDesc": "General, Plastic Surgery",
+    "reviewPanel": "SU",
+    "regulationNumber": "878.4018",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K082208",
+      "K914779",
+      "K925841",
+      "K914575"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=NAC",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "DTL",
+    "deviceName": "Adaptor, Stopcock, Manifold, Fitting, Cardiopulmonary Bypass",
+    "deviceClass": "2",
+    "medicalSpecialty": "CV",
+    "medicalSpecialtyDesc": "Cardiovascular",
+    "reviewPanel": "CV",
+    "regulationNumber": "870.4290",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K914987",
+      "K041697",
+      "K915301",
+      "K922840",
+      "K122301",
+      "K820297",
+      "K052381",
+      "K813141",
+      "K072556",
+      "K933084"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=DTL",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "KJT",
+    "deviceName": "Indigocarmine",
+    "deviceClass": "1",
+    "medicalSpecialty": "HE",
+    "medicalSpecialtyDesc": "Hematology",
+    "reviewPanel": "PA",
+    "regulationNumber": "864.1850",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": true,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=KJT",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "SIR",
+    "deviceName": "Integrated Operating Table-Electromechanical Surgical System",
+    "deviceClass": "2",
+    "medicalSpecialty": "SU",
+    "medicalSpecialtyDesc": "General, Plastic Surgery",
+    "reviewPanel": "SU",
+    "regulationNumber": "878.4966",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [
+      "DEN250068"
+    ],
+    "definition": "An integrated operating table-electromechanical surgical system is a software-controlled electromechanical platform, consisting of a surgical table with integrated robotic arms and table motion capability, that enables a qualified user to perform surgical techniques during minimally invasive and laparoscopic surgical procedures. The surgical table can be used for open surgical procedures independent of the robotic platform.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=SIR",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "HEI",
+    "deviceName": "Monitor, Heart-Valve Movement, Fetal, Ultrasonic",
+    "deviceClass": "2",
+    "medicalSpecialty": "OB",
+    "medicalSpecialtyDesc": "Obstetrics/Gynecology",
+    "reviewPanel": "OB",
+    "regulationNumber": "884.2660",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": true,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [
+      "K920985",
+      "K012003",
+      "K910982"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=HEI",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "MEA",
+    "deviceName": "Pump, Infusion, Pca",
+    "deviceClass": "2",
+    "medicalSpecialty": "HO",
+    "medicalSpecialtyDesc": "General Hospital",
+    "reviewPanel": "HO",
+    "regulationNumber": "880.5725",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [
+      "K915063",
+      "K910257",
+      "K030661",
+      "K092313",
+      "K072144",
+      "K051253",
+      "K914502",
+      "K915270",
+      "K170982",
+      "K162165"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=MEA",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "LFP",
+    "deviceName": "Conductivity Rate, Urea Nitrogen",
+    "deviceClass": "2",
+    "medicalSpecialty": "CH",
+    "medicalSpecialtyDesc": "Clinical Chemistry",
+    "reviewPanel": "CH",
+    "regulationNumber": "862.1770",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": true,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K990039",
+      "K873132",
+      "K933679",
+      "K812945",
+      "K992847",
+      "K963537"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=LFP",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "FBP",
+    "deviceName": "Telescope, Rigid, Endoscopic",
+    "deviceClass": "2",
+    "medicalSpecialty": "GU",
+    "medicalSpecialtyDesc": "Gastroenterology, Urology",
+    "reviewPanel": "GU",
+    "regulationNumber": "876.1500",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [
+      "K151191",
+      "K760177",
+      "K984607",
+      "K113062",
+      "K031758"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=FBP",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "OHS",
+    "deviceName": "Light Based Over The Counter Wrinkle Reduction",
+    "deviceClass": "2",
+    "medicalSpecialty": "SU",
+    "medicalSpecialtyDesc": "General, Plastic Surgery",
+    "reviewPanel": "SU",
+    "regulationNumber": "878.4810",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K180875",
+      "K222685",
+      "K262922",
+      "K133896",
+      "K230124",
+      "K261482",
+      "K163329",
+      "K213024",
+      "K262984",
+      "K241947"
+    ],
+    "definition": "Use of light based treatment to reduce wrinkles on the body in general or specific anatomical locations depending on the information provided.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=OHS",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "CGX",
+    "deviceName": "Alkaline Picrate, Colorimetry, Creatinine",
+    "deviceClass": "2",
+    "medicalSpecialty": "CH",
+    "medicalSpecialtyDesc": "Clinical Chemistry",
+    "reviewPanel": "CH",
+    "regulationNumber": "862.1225",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": true,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K771365",
+      "K931939",
+      "K901298",
+      "K934361",
+      "K840872",
+      "K872310",
+      "K933697",
+      "K832439",
+      "K811664",
+      "K831628"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=CGX",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "JRW",
+    "deviceName": "Antisera, Fluorescent, B. Parapertussis",
+    "deviceClass": "1",
+    "medicalSpecialty": "MI",
+    "medicalSpecialtyDesc": "Microbiology",
+    "reviewPanel": "MI",
+    "regulationNumber": "866.3065",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K780713",
+      "K761019"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=JRW",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "IEX",
+    "deviceName": "Gelatin",
+    "deviceClass": "1",
+    "medicalSpecialty": "PA",
+    "medicalSpecialtyDesc": "Pathology",
+    "reviewPanel": "PA",
+    "regulationNumber": "864.4010",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": true,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=IEX",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "QPQ",
+    "deviceName": "Shoulder Spacer For Massive Irreparable Rotator Cuff Tear, Resorbable, Inflatable, Non-Fixed",
+    "deviceClass": "2",
+    "medicalSpecialty": "OR",
+    "medicalSpecialtyDesc": "Orthopedic",
+    "reviewPanel": "OR",
+    "regulationNumber": "888.3630",
+    "implantFlag": true,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [
+      "DEN200039"
+    ],
+    "definition": "A resorbable shoulder spacer is intended to act as a temporary spacer, creating a physical barrier between tissues in the shoulder, for the treatment of massive irreparable rotator cuff tears.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=QPQ",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "SII",
+    "deviceName": "Aortic Stenosis Machine Learning-Based Notification Software",
+    "deviceClass": "2",
+    "medicalSpecialty": "CV",
+    "medicalSpecialtyDesc": "Cardiovascular",
+    "reviewPanel": "CV",
+    "regulationNumber": "870.2380",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [],
+    "definition": "Aortic Stenosis machine learning-based notification software employs machine learning techniques to suggest the likelihood of aortic stenosis for further referral or diagnostic follow-up.",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=SII",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "HPL",
+    "deviceName": "Device, Fixation, Ac-Powered, Ophthalmic",
+    "deviceClass": "1",
+    "medicalSpecialty": "OP",
+    "medicalSpecialtyDesc": "Ophthalmic",
+    "reviewPanel": "OP",
+    "regulationNumber": "886.1290",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K931731",
+      "K781313",
+      "K800112",
+      "K933739",
+      "K873914",
+      "K854383",
+      "K801381"
+    ],
+    "definition": "A fixation device is an AC-powered device intended for use as a fixation target for the patient during ophthalmologic examination. The patient directs his or her gaze so that the visual image of the object falls on the fovea centralis (the center of the macular retina of the eye.)",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=HPL",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "DNX",
+    "deviceName": "Lead, Protoporphyrin Zinc Method, Fluorometric",
+    "deviceClass": "2",
+    "medicalSpecialty": "TX",
+    "medicalSpecialtyDesc": "Clinical Toxicology",
+    "reviewPanel": "TX",
+    "regulationNumber": "862.3550",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=DNX",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "KOC",
+    "deviceName": "Accessories, Blood Circuit, Hemodialysis",
+    "deviceClass": "2",
+    "medicalSpecialty": "GU",
+    "medicalSpecialtyDesc": "Gastroenterology, Urology",
+    "reviewPanel": "GU",
+    "regulationNumber": "876.5820",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": true,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Ineligible",
+    "linkedKNumbers": [
+      "K760639",
+      "K952572",
+      "K760628",
+      "K832925",
+      "K971860",
+      "K831433",
+      "K761078",
+      "K760042",
+      "K900306",
+      "K830905"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=KOC",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "FWC",
+    "deviceName": "Camera, Television, Surgical, With Audio",
+    "deviceClass": "1",
+    "medicalSpecialty": "SU",
+    "medicalSpecialtyDesc": "General, Plastic Surgery",
+    "reviewPanel": "SU",
+    "regulationNumber": "878.4160",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K864381",
+      "K854988",
+      "K890119"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=FWC",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "JFL",
+    "deviceName": "Ph Rate Measurement, Carbon-Dioxide",
+    "deviceClass": "2",
+    "medicalSpecialty": "CH",
+    "medicalSpecialtyDesc": "Clinical Chemistry",
+    "reviewPanel": "CH",
+    "regulationNumber": "862.1160",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": true,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K014034",
+      "K900185",
+      "K900420",
+      "K873129",
+      "K800586",
+      "K963005",
+      "K191298",
+      "K822117",
+      "K897183",
+      "K933692"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=JFL",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  },
+  {
+    "productCode": "EMN",
+    "deviceName": "Scaler, Periodontic",
+    "deviceClass": "1",
+    "medicalSpecialty": "DE",
+    "medicalSpecialtyDesc": "Dental",
+    "reviewPanel": "DE",
+    "regulationNumber": "872.4565",
+    "implantFlag": false,
+    "lifeSustainSupportFlag": false,
+    "gmpExemptFlag": false,
+    "thirdPartyFlag": false,
+    "summaryMalfunctionReporting": "Eligible",
+    "linkedKNumbers": [
+      "K851721",
+      "K781035",
+      "K821786",
+      "K070127",
+      "K931330"
+    ],
+    "definition": null,
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=EMN",
+    "scrapedAt": "2026-12-17T19:07:47.210962+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-device-classification-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>
