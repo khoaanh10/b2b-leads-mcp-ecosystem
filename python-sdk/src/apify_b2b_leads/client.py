@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 108 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 114 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 108 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 114 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 108 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 114 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 108 Typed Convenience Methods ---
+    # --- 114 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2891,9 +2891,149 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_polymarket_prediction_markets(
+        self,
+        *,
+        market_status: str | None = None,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_volume_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``polymarket-prediction-markets`` for Polymarket Gamma prediction market odds, volume & liquidity."""
+        return self.run_actor(
+            "polymarket-prediction-markets",
+            _clean_camel_kwargs(
+                extra_input,
+                market_status=market_status,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_volume_usd=min_volume_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_kalshi_prediction_markets(
+        self,
+        *,
+        status: str | None = None,
+        search_query: str | None = None,
+        event_ticker: str | None = None,
+        exclude_parlays: bool | None = None,
+        min_volume_contracts: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``kalshi-prediction-markets`` for Kalshi CFTC prediction market contracts, probabilities & volumes."""
+        return self.run_actor(
+            "kalshi-prediction-markets",
+            _clean_camel_kwargs(
+                extra_input,
+                status=status,
+                search_query=search_query,
+                event_ticker=event_ticker,
+                exclude_parlays=exclude_parlays,
+                min_volume_contracts=min_volume_contracts,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_25_nse_delistings(
+        self,
+        *,
+        form_filter: str | None = None,
+        exchange_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-25-nse-delistings`` for SEC EDGAR Form 25 & 25-NSE exchange stock delisting XML filings."""
+        return self.run_actor(
+            "sec-25-nse-delistings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                exchange_filter=exchange_filter,
+                search_query=search_query,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_drug_enforcement(
+        self,
+        *,
+        classification: str | None = None,
+        status: str | None = None,
+        search_query: str | None = None,
+        state: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-drug-enforcement`` for FDA drug enforcement & pharma recall records."""
+        return self.run_actor(
+            "openfda-drug-enforcement",
+            _clean_camel_kwargs(
+                extra_input,
+                classification=classification,
+                status=status,
+                search_query=search_query,
+                state=state,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_tga_liquidity(
+        self,
+        *,
+        account_filter: str | None = None,
+        lookback_days: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-tga-liquidity`` for US Treasury TGA daily operating cash balances, deposits & withdrawals."""
+        return self.run_actor(
+            "treasury-tga-liquidity",
+            _clean_camel_kwargs(
+                extra_input,
+                account_filter=account_filter,
+                lookback_days=lookback_days,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_s3_shelf_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        sic_code: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-s3-shelf-registrations`` for SEC EDGAR Form S-3/S-3ASR shelf registrations & ATM dilution."""
+        return self.run_actor(
+            "sec-s3-shelf-registrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                sic_code=sic_code,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 108 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 114 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2986,7 +3126,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 108 Async Typed Convenience Methods ---
+    # --- 114 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -5553,6 +5693,146 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 min_total_downloads=min_total_downloads,
                 exclude_retired=exclude_retired,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_polymarket_prediction_markets(
+        self,
+        *,
+        market_status: str | None = None,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_volume_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``polymarket-prediction-markets`` for Polymarket Gamma prediction market odds, volume & liquidity."""
+        return await self.run_actor(
+            "polymarket-prediction-markets",
+            _clean_camel_kwargs(
+                extra_input,
+                market_status=market_status,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_volume_usd=min_volume_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_kalshi_prediction_markets(
+        self,
+        *,
+        status: str | None = None,
+        search_query: str | None = None,
+        event_ticker: str | None = None,
+        exclude_parlays: bool | None = None,
+        min_volume_contracts: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``kalshi-prediction-markets`` for Kalshi CFTC prediction market contracts, probabilities & volumes."""
+        return await self.run_actor(
+            "kalshi-prediction-markets",
+            _clean_camel_kwargs(
+                extra_input,
+                status=status,
+                search_query=search_query,
+                event_ticker=event_ticker,
+                exclude_parlays=exclude_parlays,
+                min_volume_contracts=min_volume_contracts,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_25_nse_delistings(
+        self,
+        *,
+        form_filter: str | None = None,
+        exchange_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-25-nse-delistings`` for SEC EDGAR Form 25 & 25-NSE exchange stock delisting XML filings."""
+        return await self.run_actor(
+            "sec-25-nse-delistings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                exchange_filter=exchange_filter,
+                search_query=search_query,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_drug_enforcement(
+        self,
+        *,
+        classification: str | None = None,
+        status: str | None = None,
+        search_query: str | None = None,
+        state: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-drug-enforcement`` for FDA drug enforcement & pharma recall records."""
+        return await self.run_actor(
+            "openfda-drug-enforcement",
+            _clean_camel_kwargs(
+                extra_input,
+                classification=classification,
+                status=status,
+                search_query=search_query,
+                state=state,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_tga_liquidity(
+        self,
+        *,
+        account_filter: str | None = None,
+        lookback_days: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-tga-liquidity`` for US Treasury TGA daily operating cash balances, deposits & withdrawals."""
+        return await self.run_actor(
+            "treasury-tga-liquidity",
+            _clean_camel_kwargs(
+                extra_input,
+                account_filter=account_filter,
+                lookback_days=lookback_days,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_s3_shelf_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        sic_code: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-s3-shelf-registrations`` for SEC EDGAR Form S-3/S-3ASR shelf registrations & ATM dilution."""
+        return await self.run_actor(
+            "sec-s3-shelf-registrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                sic_code=sic_code,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
                 max_records=max_records,
             ),
         )

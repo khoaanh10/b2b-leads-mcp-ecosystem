@@ -1,0 +1,212 @@
+{
+  "name": "47 - Polymarket & Kalshi Macro Prediction Markets Odds Sync (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~polymarket-prediction-markets/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"marketStatus\": \"ACTIVE\", \"sortBy\": \"VOLUME_24H_DESC\", \"searchQuery\": \"\", \"minVolumeUsd\": 10000, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~polymarket-prediction-markets synchronously via Polymarket Gamma Markets API for active odds, spreads, and liquidity."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~kalshi-prediction-markets/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"status\": \"open\", \"searchQuery\": \"\", \"eventTicker\": \"\", \"excludeParlays\": true, \"minVolumeContracts\": 10, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 260,
+          "y": 0
+        },
+        "notes": "Fetches live CFTC-regulated Kalshi prediction market event contracts via murmuring_booth~kalshi-prediction-markets."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 520,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized Polymarket market record returned in module 1."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 780,
+          "y": 0
+        },
+        "notes": "Logs active Polymarket markets to Google Sheets and routes high-volume/high-liquidity macro odds alerts enriched with top Kalshi contract telemetry to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Market ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.marketId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "Polymarket_Kalshi_Macro_Odds",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{3}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": -120
+                },
+                "notes": "Appends normalized marketId, question, eventTitle, impliedYesProbPct, bestBid, bestAsk, spread, volume24hUsd, liquidityUsd, and polymarketUrl into sheet 'Polymarket_Kalshi_Macro_Odds'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "High 24h Volume (>= $50K) or Liquidity (>= $100K)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.volume24hUsd}}",
+                      "b": "50000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.liquidityUsd}}",
+                      "b": "100000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#prediction-macro-odds",
+                "text": "Polymarket [{{3.marketId}}] {{3.question}} | YES: {{3.impliedYesProbPct}}% (Bid {{3.bestBid}} / Ask {{3.bestAsk}}) | 24h Vol: ${{3.volume24hUsd}} | Liq: ${{3.liquidityUsd}} | Kalshi Lead: {{2.data[1].ticker}} ({{2.data[1].title}} @ {{2.data[1].impliedMidProbPct}}%) | {{3.polymarketUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": 120
+                },
+                "notes": "Sends high-volume Polymarket + Kalshi macro prediction odds digest to Slack channel #prediction-macro-odds."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/polymarket-prediction-markets"
+  }
+}

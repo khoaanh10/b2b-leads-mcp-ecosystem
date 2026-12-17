@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 108 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 114 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **108 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **114 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **110 Ready-to-Use MCP Tools**: All **108 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **116 Ready-to-Use MCP Tools**: All **114 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 108 B2B lead Actors & pricing
+# List all 114 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 108 Actors synchronously
+// Run any of the 114 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 108 Included Apify Actors & Pay-Per-Event Pricing
+## All 114 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -257,6 +257,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 106 | `fdic_bank_failures` | Financial & SEC Filings | \$2.00 | US FDIC BankFind failed banks, acquiring institutions, resolution types, deposits, assets & estimated costs API | [Open Actor](https://apify.com/murmuring_booth/fdic-bank-failures) |
 | 107 | `sec_nt_late_filings` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form NT 10-K & NT 10-Q (Rule 12b-25) late filing notices & Part III narrative delay explanations API | [Open Actor](https://apify.com/murmuring_booth/sec-nt-late-filings) |
 | 108 | `hex_elixir_packages` | Developer & Research | \$2.00 | Hex.pm Elixir & Erlang packages registry, download velocity, semantic versions, licenses & GitHub links API | [Open Actor](https://apify.com/murmuring_booth/hex-elixir-packages) |
+| 109 | `polymarket_prediction_markets` | Web3 & Social | \$2.00 | Polymarket Gamma prediction markets, implied Yes/No probabilities, orderbook spreads, 24h/total USD volume & liquidity API | [Open Actor](https://apify.com/murmuring_booth/polymarket-prediction-markets) |
+| 110 | `kalshi_prediction_markets` | Financial & SEC Filings | \$2.00 | Kalshi CFTC prediction market contracts, binary YES/NO bid-ask prices, implied probability %, volume & open interest API | [Open Actor](https://apify.com/murmuring_booth/kalshi-prediction-markets) |
+| 111 | `sec_25_nse_delistings` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 25 & 25-NSE exchange stock delisting notices, issuer CIKs, security classes & rule provisions XML API | [Open Actor](https://apify.com/murmuring_booth/sec-25-nse-delistings) |
+| 112 | `openfda_drug_enforcement` | Compliance & GovTech | \$2.00 | US FDA openFDA drug recalls, Class I/II/III hazards, enforcement status, brand/generic names & state filters API | [Open Actor](https://apify.com/murmuring_booth/openfda-drug-enforcement) |
+| 113 | `treasury_tga_liquidity` | Financial & SEC Filings | \$2.00 | US Treasury Daily Treasury Statement (DTS) TGA opening/closing cash balances, deposits & withdrawals API | [Open Actor](https://apify.com/murmuring_booth/treasury-tga-liquidity) |
+| 114 | `sec_s3_shelf_registrations` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form S-3, S-3ASR (WKSI) & S-3D shelf registrations, cover offering amounts & ATM dilution flags API | [Open Actor](https://apify.com/murmuring_booth/sec-s3-shelf-registrations) |
 
 ---
 

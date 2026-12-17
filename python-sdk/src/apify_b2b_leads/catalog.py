@@ -1,4 +1,4 @@
-"""Catalog of all 108 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 114 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -4633,6 +4633,267 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized Hex.pm package records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="polymarket-prediction-markets",
+        method_name="fetch_polymarket_prediction_markets",
+        title="Polymarket Prediction Markets, Odds & Liquidity API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official Polymarket Gamma Markets API live prediction markets with implied Yes/No probabilities, orderbook bid/ask spreads, 24h & total USD volumes, liquidity, end dates & event URLs.",
+        default_input={
+            "marketStatus": "ACTIVE",
+            "sortBy": "VOLUME_24H_DESC",
+            "minVolumeUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "marketStatus": {
+                    "type": "string",
+                    "enum": ["ACTIVE", "CLOSED", "ALL"],
+                    "description": "Filter markets by lifecycle status: 'ACTIVE' (open for trading), 'CLOSED' (resolved/closed markets), or 'ALL' (unfiltered across statuses).",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["VOLUME_24H_DESC", "VOLUME_TOTAL_DESC", "LIQUIDITY_DESC", "NEWEST"],
+                    "description": "Server-side ranking order from Polymarket Gamma API (descending).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword filter matched against market question, slug, and event title (e.g., 'Bitcoin', 'Fed', 'Election', 'AI').",
+                },
+                "minVolumeUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "description": "Minimum cumulative USD trading volume required per market (0 to 10,000,000,000). Set to 0 to include markets of all sizes.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Polymarket market records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="kalshi-prediction-markets",
+        method_name="fetch_kalshi_prediction_markets",
+        title="Kalshi CFTC Prediction Markets & Contracts API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official Kalshi Trade API v2 CFTC-regulated prediction market event contracts with Yes/No bid/ask prices, implied mid probabilities, contract volumes, open interest & close times.",
+        default_input={
+            "status": "open",
+            "excludeParlays": True,
+            "minVolumeContracts": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "status": {
+                    "type": "string",
+                    "enum": ["open", "closed", "settled", "ALL"],
+                    "description": "Filter Kalshi markets by lifecycle status: 'open' (actively trading), 'closed' (awaiting settlement), 'settled' (finalized), or 'ALL' (omit status filter).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter applied across ticker, eventTicker, title, yesSubtitle, and noSubtitle (e.g., 'Fed', 'Bitcoin', 'Inflation', 'Mars').",
+                },
+                "eventTicker": {
+                    "type": "string",
+                    "description": "Optional Kalshi event ticker to retrieve all contracts belonging to a specific event (e.g., 'KXELONMARS-99', 'KXCPI-26DEC').",
+                },
+                "excludeParlays": {
+                    "type": "boolean",
+                    "description": "When enabled, passes mve_filter=exclude to exclude multivariate sports/cross-category combo parlays and return clean standalone event contracts.",
+                },
+                "minVolumeContracts": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "Minimum total traded contract volume required to include a market (0 to 1,000,000,000). Set to 0 to include newly listed or zero-volume contracts.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Kalshi market contract records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-25-nse-delistings",
+        method_name="scrape_sec_25_nse_delistings",
+        title="SEC Form 25-NSE Exchange Delistings XML API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 25 & 25-NSE exchange and issuer stock delisting notifications via EFTS search and XML parsing with exchange CIK, issuer CIK, security class, CFR rule provisions & signatures.",
+        default_input={
+            "formFilter": "ALL_25",
+            "exchangeFilter": "ALL",
+            "dateRange": "30d",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_25", "25_NSE_ONLY", "25_ISSUER_ONLY"],
+                    "description": "Filter by SEC Form 25 filing type: 'ALL_25' (exchange-initiated 25-NSE, issuer-initiated 25, and /A amendments), '25_NSE_ONLY' (exchange-filed Form 25-NSE & 25-NSE/A), or '25_ISSUER_ONLY' (issuer-filed voluntary Form 25 & 25/A).",
+                },
+                "exchangeFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "NASDAQ", "NYSE", "CBOE"],
+                    "description": "Optional exchange filter matched case-insensitively against the parsed exchangeName ('ALL', 'NASDAQ', 'NYSE', or 'CBOE').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., issuer name, ticker symbol, exchange name, or CFR rule provision). Leave blank to stream all recent Form 25 delistings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) mapped to custom SEC EFTS startdt/enddt dates.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form 25 delisting records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-drug-enforcement",
+        method_name="search_openfda_drug_enforcement",
+        title="FDA Drug Enforcement & Pharma Recalls API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official US FDA openFDA Drug Enforcement Recall API with hazard classifications (Class I/II/III), status, recalling firms, brand/generic names, NDCs, distribution patterns, reasons for recall & ISO dates.",
+        default_input={
+            "classification": "ALL",
+            "status": "ALL",
+            "sortBy": "REPORT_DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "classification": {
+                    "type": "string",
+                    "enum": ["ALL", "Class I", "Class II", "Class III"],
+                    "description": "Filter by FDA drug recall hazard classification ('Class I', 'Class II', 'Class III') or select 'ALL' to include every classification.",
+                },
+                "status": {
+                    "type": "string",
+                    "enum": ["ALL", "Ongoing", "Terminated", "Completed", "Pending"],
+                    "description": "Filter by FDA drug recall enforcement status ('Ongoing', 'Terminated', 'Completed', 'Pending') or select 'ALL' to include every status.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional drug recall keyword or phrase matching recalling firm, product description, and reason for recall (e.g., 'pantoprazole', 'impurity', 'sterility') or explicit openFDA Lucene syntax when a field colon is present (e.g., 'openfda.brand_name:\"LIPITOR\" AND state:NY').",
+                },
+                "state": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or territory postal code of the recalling firm (e.g., 'NJ', 'NY', 'CA', 'IL').",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["REPORT_DATE_DESC", "INITIATION_DATE_DESC"],
+                    "description": "Sort drug recall records by FDA enforcement report publication date or recall initiation date (descending).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized FDA drug recall records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-tga-liquidity",
+        method_name="fetch_treasury_tga_liquidity",
+        title="US Treasury TGA Daily Liquidity & Deposits API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data Daily Treasury Statement (DTS) Operating Cash Balance API for daily Treasury General Account (TGA) opening/closing balances, deposits & withdrawals in millions USD.",
+        default_input={
+            "accountFilter": "ALL",
+            "lookbackDays": 60,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "accountFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "TGA_CLOSING_ONLY", "TGA_OPENING_ONLY", "DEPOSITS_WITHDRAWALS"],
+                    "description": "Filter Daily Treasury Statement Operating Cash Balance rows by account category: 'ALL' (all rows), 'TGA_CLOSING_ONLY' (TGA Closing Balance), 'TGA_OPENING_ONLY' (TGA Opening Balance), or 'DEPOSITS_WITHDRAWALS' (Total TGA Deposits & Withdrawals).",
+                },
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Number of calendar days prior to today (UTC) to include via record_date:gte:{start_date} (1 to 3,650 days).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized Treasury TGA liquidity records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-s3-shelf-registrations",
+        method_name="scrape_sec_s3_shelf_registrations",
+        title="SEC Form S-3 & F-3 Shelf Registrations & Dilution API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form S-3, S-3ASR (WKSI), S-3/A & S-3D shelf registration filings via EFTS search and Archives HTML parsing with tickers, SIC codes, cover offering amounts & ATM dilution detection.",
+        default_input={
+            "formFilter": "ALL_S3",
+            "dateRange": "30d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_S3", "S3_ONLY", "S3ASR_WKSI_ONLY"],
+                    "description": "SEC Form S-3 shelf registration subset to query: 'ALL_S3' (S-3, S-3ASR, S-3/A, S-3D), 'S3_ONLY' (S-3 and S-3/A), or 'S3ASR_WKSI_ONLY' (automatic S-3ASR WKSI shelves only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query (e.g., 'at-the-market', 'Biotech', 'Therapeutics', company name, or ticker). Leave empty for all matching S-3 shelf filings.",
+                },
+                "sicCode": {
+                    "type": "string",
+                    "description": "Optional 1-to-4-digit SIC prefix or substring filter (e.g., '2834' for Pharmaceutical Preparations, '283' for Drugs/Biotech, or '6798' for REITs). Leave empty for all industries.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form S-3 filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, downloads each primary S-3 HTML filing from SEC Archives to extract coverOfferingAmountText, mentionsAtmOffering, and a 500-char summaryExcerpt.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form S-3 shelf registration records to extract and push (1 to 1,000).",
                 },
             }
         ),

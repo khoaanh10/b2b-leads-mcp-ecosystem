@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 108 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 114 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 53 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 46 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 56 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 49 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (53 Ready-to-Import Blueprints)
+## 1. n8n Workflows (56 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -76,10 +76,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 51 | [`51-sec-ncen-treasury-auctions-desk.json`](./n8n/51-sec-ncen-treasury-auctions-desk.json) | `sec-n-cen-fund-census`, `treasury-debt-auctions` | Daily parallel SEC Form N-CEN mutual fund & ETF trust/series census + US Treasury debt auction yields & bid-to-cover ratios institutional desk feed to Sheets & Slack |
 | 52 | [`52-fdic-failures-sec-nt-distress-alert.json`](./n8n/52-fdic-failures-sec-nt-distress-alert.json) | `fdic-bank-failures`, `sec-nt-late-filings` | Daily parallel FDIC bank failures & resolution transactions + SEC Form NT 10-K/NT 10-Q late filing alerts with Part III narratives to Sheets & Slack |
 | 53 | [`53-epa-tri-esg-compliance-outreach.json`](./n8n/53-epa-tri-esg-compliance-outreach.json) | `epa-tri-facilities` | Weekly US EPA Toxics Release Inventory (TRI) active industrial facilities with parent DUNS & public/technical EHS contacts outreach pipeline to Sheets & Slack |
+| 54 | [`54-polymarket-kalshi-arb-odds-sync.json`](./n8n/54-polymarket-kalshi-arb-odds-sync.json) | `polymarket-prediction-markets`, `kalshi-prediction-markets` | Hourly parallel Polymarket Gamma active odds & CLOB liquidity + CFTC Kalshi binary event contracts cross-venue odds monitor to Sheets & Slack |
+| 55 | [`55-sec-s3-25nse-equity-events-alert.json`](./n8n/55-sec-s3-25nse-equity-events-alert.json) | `sec-s3-shelf-registrations`, `sec-25-nse-delistings` | Daily parallel SEC Form S-3 shelf registrations & ATM dilution flags + SEC Form 25 / 25-NSE exchange delisting notices equity events alert to Sheets & Slack |
+| 56 | [`56-tga-liquidity-macro-desk.json`](./n8n/56-tga-liquidity-macro-desk.json) | `treasury-tga-liquidity` | Daily US Treasury General Account (TGA) opening/closing cash balances, deposits & withdrawals in billions/millions USD macro liquidity desk to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (46 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (49 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -129,6 +132,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 44 | [`44-sec-ncen-fund-trust-crm.json`](./make/44-sec-ncen-fund-trust-crm.json) | `sec-n-cen-fund-census` | HTTP -> Iterator -> Router (SEC N-CEN Fund Trust CRM Sheet + >=10 Series Trust Slack Alert) |
 | 45 | [`45-sec-nt-short-distress-slack.json`](./make/45-sec-nt-short-distress-slack.json) | `sec-nt-late-filings` | HTTP -> Iterator -> Router (SEC Form NT Late Filings Sheet + Ticker / NT 10-K Distress Slack Alert) |
 | 46 | [`46-epa-tri-environmental-leads.json`](./make/46-epa-tri-environmental-leads.json) | `epa-tri-facilities` | HTTP -> Iterator -> Router (EPA TRI Environmental Leads Sheet + Active Facility Contact Slack Alert) |
+| 47 | [`47-polymarket-kalshi-macro-odds.json`](./make/47-polymarket-kalshi-macro-odds.json) | `polymarket-prediction-markets`, `kalshi-prediction-markets` | Polymarket HTTP -> Kalshi HTTP -> Iterator -> Router (Macro Odds Sheet + >=$50k Vol / >=$100k Liq + Kalshi Lead Slack Alert) |
+| 48 | [`48-sec-25nse-delisting-risk-crm.json`](./make/48-sec-25nse-delisting-risk-crm.json) | `sec-25-nse-delistings` | HTTP -> Iterator -> Router (SEC Form 25-NSE Delisting CRM Sheet + Rule 12d2-2(b) / 25-NSE Slack Alert) |
+| 49 | [`49-openfda-drug-recall-compliance.json`](./make/49-openfda-drug-recall-compliance.json) | `openfda-drug-enforcement` | HTTP -> Iterator -> Router (OpenFDA Drug Recall Sheet + Class I / Ongoing Recall Slack Alert) |
 
 ---
 
@@ -150,9 +156,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (83 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (89 APIs)
 
-All 83 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 89 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -241,8 +247,14 @@ All 83 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 81 | `fdic-bank-failures` | `$2.00` | `{"minFailYear": 2000, "state": "", "searchQuery": "", "maxRecords": 20}` | [Docs](../docs/tools/fdic-bank-failures.html) · [Store](https://apify.com/murmuring_booth/fdic-bank-failures) |
 | 82 | `sec-nt-late-filings` | `$3.00` | `{"formFilter": "ALL_NT", "searchQuery": "", "dateRange": "90d", "includeNarrative": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-nt-late-filings.html) · [Store](https://apify.com/murmuring_booth/sec-nt-late-filings) |
 | 83 | `hex-elixir-packages` | `$2.00` | `{"sortBy": "RECENT_DOWNLOADS", "searchQuery": "", "minTotalDownloads": 0, "excludeRetired": true, "maxRecords": 20}` | [Docs](../docs/tools/hex-elixir-packages.html) · [Store](https://apify.com/murmuring_booth/hex-elixir-packages) |
+| 84 | `polymarket-prediction-markets` | `$2.00` | `{"marketStatus": "ACTIVE", "sortBy": "VOLUME_24H_DESC", "searchQuery": "", "minVolumeUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/polymarket-prediction-markets.html) · [Store](https://apify.com/murmuring_booth/polymarket-prediction-markets) |
+| 85 | `kalshi-prediction-markets` | `$2.00` | `{"status": "open", "searchQuery": "", "eventTicker": "", "excludeParlays": true, "minVolumeContracts": 0, "maxRecords": 20}` | [Docs](../docs/tools/kalshi-prediction-markets.html) · [Store](https://apify.com/murmuring_booth/kalshi-prediction-markets) |
+| 86 | `sec-25-nse-delistings` | `$3.00` | `{"formFilter": "ALL_25", "exchangeFilter": "ALL", "searchQuery": "", "dateRange": "30d", "maxRecords": 20}` | [Docs](../docs/tools/sec-25-nse-delistings.html) · [Store](https://apify.com/murmuring_booth/sec-25-nse-delistings) |
+| 87 | `openfda-drug-enforcement` | `$2.00` | `{"classification": "ALL", "status": "ALL", "searchQuery": "", "state": "", "sortBy": "REPORT_DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/openfda-drug-enforcement.html) · [Store](https://apify.com/murmuring_booth/openfda-drug-enforcement) |
+| 88 | `treasury-tga-liquidity` | `$2.00` | `{"accountFilter": "ALL", "lookbackDays": 60, "maxRecords": 20}` | [Docs](../docs/tools/treasury-tga-liquidity.html) · [Store](https://apify.com/murmuring_booth/treasury-tga-liquidity) |
+| 89 | `sec-s3-shelf-registrations` | `$3.00` | `{"formFilter": "ALL_S3", "searchQuery": "", "sicCode": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-s3-shelf-registrations.html) · [Store](https://apify.com/murmuring_booth/sec-s3-shelf-registrations) |
 
 ---
 
-## Explore All 108 Commercial Actors
+## Explore All 114 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

@@ -146,6 +146,12 @@ EXPECTED_SLUGS = {
     "fdic-bank-failures",
     "sec-nt-late-filings",
     "hex-elixir-packages",
+    "polymarket-prediction-markets",
+    "kalshi-prediction-markets",
+    "sec-25-nse-delistings",
+    "openfda-drug-enforcement",
+    "treasury-tga-liquidity",
+    "sec-s3-shelf-registrations",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -232,20 +238,26 @@ HARD_PROTOCOL_PRICES = {
     "fdic-bank-failures": 0.002,
     "sec-nt-late-filings": 0.003,
     "hex-elixir-packages": 0.002,
+    "polymarket-prediction-markets": 0.002,
+    "kalshi-prediction-markets": 0.002,
+    "sec-25-nse-delistings": 0.003,
+    "openfda-drug-enforcement": 0.002,
+    "treasury-tga-liquidity": 0.002,
+    "sec-s3-shelf-registrations": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 108 Actors)
+# 1. Catalog & Client Method Coverage (All 114 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_108_actors() -> None:
-    assert len(ACTORS) == 108
+def test_catalog_contains_all_114_actors() -> None:
+    assert len(ACTORS) == 114
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 108
-    assert len(EXPECTED_SLUGS) == 108
-    assert len(HARD_PROTOCOL_PRICES) == 83
+    assert len({a.method_name for a in ACTORS}) == 114
+    assert len(EXPECTED_SLUGS) == 114
+    assert len(HARD_PROTOCOL_PRICES) == 89
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -256,7 +268,7 @@ def test_catalog_contains_all_108_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_108_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_114_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -294,11 +306,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 22
-    assert len(list_actors(category="Healthcare")) == 16
+    assert len(list_actors(category="Financial")) == 26
+    assert len(list_actors(category="Healthcare")) == 17
     assert len(list_actors(category="Government")) == 28
     assert len(list_actors(category="B2B Enrichment")) == 9
-    assert len(list_actors(category="Web & Crypto")) == 10
+    assert len(list_actors(category="Web & Crypto")) == 11
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -373,7 +385,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_83_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_89_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -908,8 +920,51 @@ def test_sync_client_all_83_hard_protocol_methods_mock_transport() -> None:
             exclude_retired=True,
             max_records=10,
         )
+        client.fetch_polymarket_prediction_markets(
+            market_status="ACTIVE",
+            sort_by="VOLUME_24H_DESC",
+            search_query="Fed",
+            min_volume_usd=100000.0,
+            max_records=10,
+        )
+        client.fetch_kalshi_prediction_markets(
+            status="open",
+            search_query="gold",
+            event_ticker="KXGOLDH-26DEC1714",
+            exclude_parlays=True,
+            min_volume_contracts=50.0,
+            max_records=10,
+        )
+        client.scrape_sec_25_nse_delistings(
+            form_filter="25_NSE_ONLY",
+            exchange_filter="NASDAQ",
+            search_query="Iridium",
+            date_range="30d",
+            max_records=10,
+        )
+        client.search_openfda_drug_enforcement(
+            classification="Class II",
+            status="Ongoing",
+            search_query="pantoprazole",
+            state="NY",
+            sort_by="REPORT_DATE_DESC",
+            max_records=10,
+        )
+        client.fetch_treasury_tga_liquidity(
+            account_filter="TGA_CLOSING_ONLY",
+            lookback_days=60,
+            max_records=10,
+        )
+        client.scrape_sec_s3_shelf_registrations(
+            form_filter="ALL_S3",
+            search_query="Avere",
+            sic_code="2834",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 83
+    assert len(requests_log) == 89
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1640,6 +1695,67 @@ def test_sync_client_all_83_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "polymarket-prediction-markets",
+            {
+                "marketStatus": "ACTIVE",
+                "sortBy": "VOLUME_24H_DESC",
+                "searchQuery": "Fed",
+                "minVolumeUsd": 100000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "kalshi-prediction-markets",
+            {
+                "status": "open",
+                "searchQuery": "gold",
+                "eventTicker": "KXGOLDH-26DEC1714",
+                "excludeParlays": True,
+                "minVolumeContracts": 50.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-25-nse-delistings",
+            {
+                "formFilter": "25_NSE_ONLY",
+                "exchangeFilter": "NASDAQ",
+                "searchQuery": "Iridium",
+                "dateRange": "30d",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-drug-enforcement",
+            {
+                "classification": "Class II",
+                "status": "Ongoing",
+                "searchQuery": "pantoprazole",
+                "state": "NY",
+                "sortBy": "REPORT_DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-tga-liquidity",
+            {
+                "accountFilter": "TGA_CLOSING_ONLY",
+                "lookbackDays": 60,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-s3-shelf-registrations",
+            {
+                "formFilter": "ALL_S3",
+                "searchQuery": "Avere",
+                "sicCode": "2834",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2177,9 +2293,52 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 exclude_retired=False,
                 max_records=5,
             )
+            await client.fetch_polymarket_prediction_markets(
+                market_status="ALL",
+                sort_by="LIQUIDITY_DESC",
+                search_query="Bitcoin",
+                min_volume_usd=0.0,
+                max_records=5,
+            )
+            await client.fetch_kalshi_prediction_markets(
+                status="ALL",
+                search_query="",
+                event_ticker="",
+                exclude_parlays=False,
+                min_volume_contracts=0.0,
+                max_records=5,
+            )
+            await client.scrape_sec_25_nse_delistings(
+                form_filter="ALL_25",
+                exchange_filter="NYSE",
+                search_query="UBS",
+                date_range="90d",
+                max_records=5,
+            )
+            await client.search_openfda_drug_enforcement(
+                classification="Class I",
+                status="ALL",
+                search_query="sildenafil",
+                state="FL",
+                sort_by="INITIATION_DATE_DESC",
+                max_records=5,
+            )
+            await client.fetch_treasury_tga_liquidity(
+                account_filter="DEPOSITS_WITHDRAWALS",
+                lookback_days=30,
+                max_records=5,
+            )
+            await client.scrape_sec_s3_shelf_registrations(
+                form_filter="S3ASR_WKSI_ONLY",
+                search_query="Therapeutics",
+                sic_code="283",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 74
+    assert len(captured) == 80
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -2728,6 +2887,67 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "polymarket-prediction-markets",
+            {
+                "marketStatus": "ALL",
+                "sortBy": "LIQUIDITY_DESC",
+                "searchQuery": "Bitcoin",
+                "minVolumeUsd": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "kalshi-prediction-markets",
+            {
+                "status": "ALL",
+                "searchQuery": "",
+                "eventTicker": "",
+                "excludeParlays": False,
+                "minVolumeContracts": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-25-nse-delistings",
+            {
+                "formFilter": "ALL_25",
+                "exchangeFilter": "NYSE",
+                "searchQuery": "UBS",
+                "dateRange": "90d",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-drug-enforcement",
+            {
+                "classification": "Class I",
+                "status": "ALL",
+                "searchQuery": "sildenafil",
+                "state": "FL",
+                "sortBy": "INITIATION_DATE_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-tga-liquidity",
+            {
+                "accountFilter": "DEPOSITS_WITHDRAWALS",
+                "lookbackDays": 30,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-s3-shelf-registrations",
+            {
+                "formFilter": "S3ASR_WKSI_ONLY",
+                "searchQuery": "Therapeutics",
+                "sicCode": "283",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2788,7 +3008,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 108
+    assert len(openai_tools) == 114
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -2797,7 +3017,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 108
+    assert len(anthropic_tools) == 114
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -2896,13 +3116,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001493152-26-057078", "formType": "NT 10-Q", "companyName": "INNSUITES HOSPITALITY TRUST", "ticker": "IHT"}])
         if "hex-elixir-packages" in str(request.url):
             return httpx.Response(200, json=[{"packageName": "jason", "latestStableVersion": "1.4.5", "totalDownloads": 222004702, "retired": False}])
+        if "polymarket-prediction-markets" in str(request.url):
+            return httpx.Response(200, json=[{"marketId": "3215013", "eventTitle": "Fed Decision in January?", "impliedYesProbPct": 82.5, "volume24hUsd": 686549.87}])
+        if "kalshi-prediction-markets" in str(request.url):
+            return httpx.Response(200, json=[{"ticker": "KXGOLDH-26DEC1714-T3715.99", "eventTicker": "KXGOLDH-26DEC1714", "impliedMidProbPct": 47.5, "volumeContracts": 101.55}])
+        if "sec-25-nse-delistings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001354457-26-001208", "formType": "25-NSE", "exchangeName": "Nasdaq Stock Market LLC", "issuerName": "Iridium Communications Inc."}])
+        if "openfda-drug-enforcement" in str(request.url):
+            return httpx.Response(200, json=[{"recallNumber": "D-0197-2027", "classification": "Class II", "recallingFirm": "Evaric Pharmaceuticals Inc.", "state": "NY"}])
+        if "treasury-tga-liquidity" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-12-15:4:Treasury General Account (TGA) Closing Balance", "recordDate": "2026-12-15", "openTodayMillionsUsd": 935705}])
+        if "sec-s3-shelf-registrations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001193125-26-500444", "formType": "S-3ASR", "companyName": "Avere Therapeutics, Inc.", "ticker": "AVRX"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 108
-        assert len(build_langchain_tools(client)) == 108
-        assert len(build_crewai_tools(client)) == 108
+        assert len(agent_tools) == 114
+        assert len(build_langchain_tools(client)) == 114
+        assert len(build_crewai_tools(client)) == 114
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -2946,8 +3178,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 108
-        assert len(registered_map) == 108
+        assert len(names) == 114
+        assert len(registered_map) == 114
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -3040,6 +3272,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_nt({"formFilter": "ALL_NT"})[0]["ticker"] == "IHT"
         _, mcp_hex = registered_map["search_hex_elixir_packages"]
         assert mcp_hex({"sortBy": "RECENT_DOWNLOADS"})[0]["packageName"] == "jason"
+        _, mcp_poly = registered_map["fetch_polymarket_prediction_markets"]
+        assert mcp_poly({"marketStatus": "ACTIVE"})[0]["impliedYesProbPct"] == 82.5
+        _, mcp_kalshi = registered_map["fetch_kalshi_prediction_markets"]
+        assert mcp_kalshi({"status": "open"})[0]["ticker"] == "KXGOLDH-26DEC1714-T3715.99"
+        _, mcp_25nse = registered_map["scrape_sec_25_nse_delistings"]
+        assert mcp_25nse({"formFilter": "ALL_25"})[0]["issuerName"] == "Iridium Communications Inc."
+        _, mcp_fda_drug = registered_map["search_openfda_drug_enforcement"]
+        assert mcp_fda_drug({"classification": "Class II"})[0]["recallNumber"] == "D-0197-2027"
+        _, mcp_tga = registered_map["fetch_treasury_tga_liquidity"]
+        assert mcp_tga({"accountFilter": "TGA_CLOSING_ONLY"})[0]["openTodayMillionsUsd"] == 935705
+        _, mcp_s3 = registered_map["scrape_sec_s3_shelf_registrations"]
+        assert mcp_s3({"formFilter": "ALL_S3"})[0]["ticker"] == "AVRX"
 
 
 # ---------------------------------------------------------------------------
@@ -3118,12 +3362,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "fdic-bank-failures" in out
     assert "sec-nt-late-filings" in out
     assert "hex-elixir-packages" in out
+    assert "polymarket-prediction-markets" in out
+    assert "kalshi-prediction-markets" in out
+    assert "sec-25-nse-delistings" in out
+    assert "openfda-drug-enforcement" in out
+    assert "treasury-tga-liquidity" in out
+    assert "sec-s3-shelf-registrations" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 108
+    assert len(catalog_json) == 114
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -3332,6 +3582,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     hex_cost_json = json.loads(capsys.readouterr().out)
     assert hex_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "polymarket-prediction-markets", "--items", "1000", "--json"])
+    assert rc == 0
+    poly_cost_json = json.loads(capsys.readouterr().out)
+    assert poly_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "kalshi-prediction-markets", "--items", "1000", "--json"])
+    assert rc == 0
+    kalshi_cost_json = json.loads(capsys.readouterr().out)
+    assert kalshi_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-25-nse-delistings", "--items", "1000", "--json"])
+    assert rc == 0
+    nse25_cost_json = json.loads(capsys.readouterr().out)
+    assert nse25_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openfda-drug-enforcement", "--items", "1000", "--json"])
+    assert rc == 0
+    fda_drug_cost_json = json.loads(capsys.readouterr().out)
+    assert fda_drug_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-tga-liquidity", "--items", "1000", "--json"])
+    assert rc == 0
+    tga_cost_json = json.loads(capsys.readouterr().out)
+    assert tga_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-s3-shelf-registrations", "--items", "1000", "--json"])
+    assert rc == 0
+    s3_cost_json = json.loads(capsys.readouterr().out)
+    assert s3_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

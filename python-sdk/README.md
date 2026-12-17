@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **108 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **114 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **108 typed convenience methods:** Full autocomplete for every Actor.
+- **114 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 108 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 114 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 108 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 114 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 108 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 114 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 108 Actors in One Line)
+#### FastMCP Server (All 114 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 108 Actors with Pay-Per-Event pricing
+# List all 114 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 108 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 114 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -257,6 +257,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 106 | [`fdic-bank-failures`](https://apify.com/murmuring_booth/fdic-bank-failures) | `$0.0020` | `search_fdic_bank_failures` | Official US FDIC BankFind Suite Failures API historical & recent US bank failure records with acquiring institutions, resolution types, deposits, total assets & FDIC estimated resolution costs |
 | 107 | [`sec-nt-late-filings`](https://apify.com/murmuring_booth/sec-nt-late-filings) | `$0.0030` | `scrape_sec_nt_late_filings` | Live US SEC EDGAR Form NT 10-K & NT 10-Q (Rule 12b-25) late filing notifications via EFTS search and Archives HTML parsing with registrant CIK, ticker, SIC, locations, filing dates & Part III narrative delay explanations |
 | 108 | [`hex-elixir-packages`](https://apify.com/murmuring_booth/hex-elixir-packages) | `$0.0020` | `search_hex_elixir_packages` | Official Hex.pm Registry REST API Elixir & Erlang packages with semantic versions, total/recent/weekly/daily download metrics, licenses, GitHub/HexDocs links & retirement flags |
+| 109 | [`polymarket-prediction-markets`](https://apify.com/murmuring_booth/polymarket-prediction-markets) | `$0.0020` | `fetch_polymarket_prediction_markets` | Official Polymarket Gamma Markets API live prediction markets with implied Yes/No probabilities, orderbook bid/ask spreads, 24h & total USD volumes, liquidity, end dates & event URLs |
+| 110 | [`kalshi-prediction-markets`](https://apify.com/murmuring_booth/kalshi-prediction-markets) | `$0.0020` | `fetch_kalshi_prediction_markets` | Official Kalshi Trade API v2 CFTC-regulated prediction market event contracts with Yes/No bid/ask prices, implied mid probabilities, contract volumes, open interest & close times |
+| 111 | [`sec-25-nse-delistings`](https://apify.com/murmuring_booth/sec-25-nse-delistings) | `$0.0030` | `scrape_sec_25_nse_delistings` | Live US SEC EDGAR Form 25 & 25-NSE exchange and issuer stock delisting notifications via EFTS search and XML parsing with exchange CIK, issuer CIK, security class, CFR rule provisions & signatures |
+| 112 | [`openfda-drug-enforcement`](https://apify.com/murmuring_booth/openfda-drug-enforcement) | `$0.0020` | `search_openfda_drug_enforcement` | Official US FDA openFDA Drug Enforcement Recall API with hazard classifications (Class I/II/III), status, recalling firms, brand/generic names, NDCs, distribution patterns, reasons for recall & ISO dates |
+| 113 | [`treasury-tga-liquidity`](https://apify.com/murmuring_booth/treasury-tga-liquidity) | `$0.0020` | `fetch_treasury_tga_liquidity` | Official US Treasury Fiscal Data Daily Treasury Statement (DTS) Operating Cash Balance API for daily Treasury General Account (TGA) opening/closing balances, deposits & withdrawals in millions USD |
+| 114 | [`sec-s3-shelf-registrations`](https://apify.com/murmuring_booth/sec-s3-shelf-registrations) | `$0.0030` | `scrape_sec_s3_shelf_registrations` | Live US SEC EDGAR Form S-3, S-3ASR (WKSI), S-3/A & S-3D shelf registration filings via EFTS search and Archives HTML parsing with tickers, SIC codes, cover offering amounts & ATM dilution detection |
 
 ---
 

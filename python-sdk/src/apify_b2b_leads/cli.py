@@ -212,13 +212,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="b2b-leads",
         description=(
-            "CLI for murmuring_booth's 108 Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors "
+            "CLI for murmuring_booth's 114 Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors "
             f"({APIFY_STORE_PROFILE_URL})."
         ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_list = sub.add_parser("list", help="List all 108 Apify Actors with pricing and descriptions.")
+    p_list = sub.add_parser("list", help="List all 114 Apify Actors with pricing and descriptions.")
     p_list.add_argument("--category", help="Filter by category substring.")
     p_list.add_argument("--search", help="Search slug, title, or description.")
     p_list.add_argument("--json", action="store_true", help="Output catalog as JSON.")

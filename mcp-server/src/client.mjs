@@ -103,7 +103,7 @@ export class ApifyB2BClient {
   }
 
   /**
-   * Execute one of the 108 murmuring_booth Apify Actors synchronously and return its dataset items.
+   * Execute one of the 114 murmuring_booth Apify Actors synchronously and return its dataset items.
    *
    * @param {string} toolNameOrSlug Tool name (e.g. 'shopify_leads_catalog') or slug ('shopify-leads-catalog')
    * @param {object} [input] Actor input JSON payload
@@ -118,7 +118,7 @@ export class ApifyB2BClient {
     const actor = getActor(toolNameOrSlug);
     if (!actor) {
       throw new ApifyClientError(
-        `Unknown Actor or tool "${toolNameOrSlug}". Call list_b2b_lead_tools to see all 108 available tools.`,
+        `Unknown Actor or tool "${toolNameOrSlug}". Call list_b2b_lead_tools to see all 114 available tools.`,
         { code: 'UNKNOWN_ACTOR' }
       );
     }
