@@ -1,0 +1,344 @@
+{
+  "id": "5401c4a4-00dd-5b6f-8a45-ebdb3ab49ae7",
+  "name": "14 - World Bank & EU TED Global Public Tender Radar",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "b55621f1-1ca7-595e-a678-097c22737c33",
+      "name": "Daily 07:00 Global Tender Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~worldbank-procurement-tenders/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQuery\": \"software\", \"noticeTypes\": [], \"countryFilter\": \"\", \"procurementGroups\": [], \"maxNotices\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f1fceff7-4e43-5001-88e3-d546c24d4c51",
+      "name": "Fetch World Bank Tenders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~eu-ted-public-tenders/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQuery\": \"software\", \"countryCode\": \"\", \"cpvCodes\": [], \"activeOnly\": true, \"daysBack\": 30, \"maxNotices\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "fd665c3e-b0c8-5985-ad7c-1d58842c617a",
+      "name": "Fetch EU TED Public Tenders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "b1b70c66-9e77-5fe7-9fe1-4c42e102cbc2",
+      "name": "Merge WorldBank + EU TED",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.publicationNumber) {\n    const emails = (d.buyerEmails || (d.buyerEmail ? [d.buyerEmail] : [])).filter(Boolean);\n    return {\n      json: {\n        source: 'EU-TED',\n        tenderId: d.publicationNumber,\n        title: d.title || d.procedureTitle || '',\n        country: d.buyerCountry || (d.buyerCountries || [])[0] || '',\n        buyerAgency: d.buyerName || '',\n        estimatedBudget: Number(d.estimatedValue || d.awardTotalValue || 0),\n        currency: d.currency || 'EUR',\n        deadline: d.deadline || '',\n        buyerEmails: emails.join(', '),\n        tenderUrl: d.tedUrl || d.submissionUrl || ''\n      }\n    };\n  }\n  return {\n    json: {\n      source: 'WorldBank',\n      tenderId: d.noticeId || '',\n      title: d.title || d.projectName || '',\n      country: d.country || '',\n      buyerAgency: d.agencyText || d.contactName || '',\n      estimatedBudget: Number(d.estimatedBudget || d.awardedContractValue || 0),\n      currency: d.currencyCode || 'USD',\n      deadline: d.submissionDeadlineDate || '',\n      buyerEmails: (d.contactEmails || []).join(', '),\n      tenderUrl: d.noticeUrl || ''\n    }\n  };\n});"
+      },
+      "id": "b5debfbf-e117-5099-a142-f6e93776bb36",
+      "name": "Normalize Global Tender Feed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "8b27db94-3397-554b-bdab-4c73dc477148",
+              "leftValue": "={{ Boolean($json.buyerEmails) || Number($json.estimatedBudget || 0) >= 100000 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f0449a1f-19ac-58ce-afb9-3171169ebd7f",
+      "name": "Has Buyer Email or >= $100k Budget",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Global_Public_Tenders",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "e11509c5-dce8-5fce-b218-20fa2cebcff7",
+      "name": "Save Global Tenders",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#gov-tenders",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.source}] ${$json.country} | ${$json.title} | Budget: ${$json.estimatedBudget} ${$json.currency} | Contact: ${$json.buyerEmails || 'see portal'} | ${$json.tenderUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "02acd1cd-d58d-5218-8d8e-4a894232fb7f",
+      "name": "Alert #gov-tenders",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 07:00 Global Tender Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch World Bank Tenders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch EU TED Public Tenders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch World Bank Tenders": {
+      "main": [
+        [
+          {
+            "node": "Merge WorldBank + EU TED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch EU TED Public Tenders": {
+      "main": [
+        [
+          {
+            "node": "Merge WorldBank + EU TED",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge WorldBank + EU TED": {
+      "main": [
+        [
+          {
+            "node": "Normalize Global Tender Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Global Tender Feed": {
+      "main": [
+        [
+          {
+            "node": "Has Buyer Email or >= $100k Budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Buyer Email or >= $100k Budget": {
+      "main": [
+        [
+          {
+            "node": "Save Global Tenders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #gov-tenders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a8665790-2816-5f51-9084-dd3ad9fd9734",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Monitors World Bank international procurement notices and EU TED public tenders in parallel, normalizes buyer emails & budgets, and routes qualified RFPs to Sheets & Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "a3a6d5de-0e6b-56ed-ba8d-c6b45962c114",
+      "name": "GovCon"
+    },
+    {
+      "id": "f917af1d-e42e-53c2-ac97-1ed15f6079fc",
+      "name": "WorldBank"
+    },
+    {
+      "id": "159e1bc2-6268-5067-b6cb-557346df5c33",
+      "name": "EU-TED"
+    },
+    {
+      "id": "5445d164-2fc3-547b-9e94-dc7a0d61c2eb",
+      "name": "Tenders"
+    },
+    {
+      "id": "93711390-a807-5455-ab87-03ead61c0dac",
+      "name": "Apify"
+    }
+  ]
+}

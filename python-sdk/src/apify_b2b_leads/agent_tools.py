@@ -26,7 +26,7 @@ def _tool_description(spec: ActorSpec) -> str:
 def get_openai_tools(actors: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Generate OpenAI Function Calling / Assistants / Agents SDK tool definitions.
 
-    Returns a list of ``{"type": "function", "function": {...}}`` dicts for all 25 Actors
+    Returns a list of ``{"type": "function", "function": {...}}`` dicts for all 39 Actors
     (or a filtered subset).
     """
     tools: list[dict[str, Any]] = []
@@ -45,7 +45,7 @@ def get_openai_tools(actors: Iterable[str] | None = None) -> list[dict[str, Any]
 
 
 def get_anthropic_tools(actors: Iterable[str] | None = None) -> list[dict[str, Any]]:
-    """Generate Anthropic Claude Tool Use schemas for all 25 Actors."""
+    """Generate Anthropic Claude Tool Use schemas for all 39 Actors."""
     return [
         {
             "name": spec.tool_name,
@@ -169,7 +169,7 @@ def register_fastmcp_tools(
     client: B2BLeadsClient | None = None,
     actors: Iterable[str] | None = None,
 ) -> list[str]:
-    """Register all 25 (or selected) Apify Actor tools on a FastMCP server instance.
+    """Register all 39 (or selected) Apify Actor tools on a FastMCP server instance.
 
     Expects ``mcp_server.tool(name=..., description=...)`` decorator support.
     Returns the list of registered tool names.

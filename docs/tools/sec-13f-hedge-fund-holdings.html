@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API — $3.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority. Transparent $3.50/1,000 Pay-Per-Event pricing, 36 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-13f-hedge-fund-holdings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority. Transparent $3.50/1,000 Pay-Per-Event pricing, 36 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-13f-hedge-fund-holdings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority. Transparent $3.50/1,000 Pay-Per-Event pricing, 36 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC 13F Hedge Fund & Institutional Portfolio Holdings API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-13f-hedge-fund-holdings.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.50",
+    "priceCurrency": "USD",
+    "description": "$3.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC 13F Hedge Fund & Institutional Portfolio Holdings API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC 13F Hedge Fund & Institutional Portfolio Holdings API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-13f-hedge-fund-holdings straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">39 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-13f-hedge-fund-holdings</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.50 / 1,000 results ($0.0035 / item)</span>
+        <span class="badge badge-cyan">36 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</h1>
+      <p class="hero-subtitle">Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (36)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">36</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">8</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-13f-hedge-fund-holdings</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Dual Discovery Engine (Manager CIK + EFTS Search) — Queries data.sec.gov/submissions/CIK{cik10}.json across multiple institutional managers (round-robin interleaved) or searches via SEC EDGAR EFTS for fund names, tickers, or issuers.</li><li>Reliable primary_doc.xml &amp; &lt;informationTable&gt; Resolution — Inspects filing index.json directories and root XML tags to locate holdings tables even when filers use opaque XML filenames such as 60471.xml.</li><li>Automatic X0202+ USD Normalization — Distinguishes post-2023 exact USD values from legacy $1,000s reporting via schemaVersion, emitting reportedValueRaw, valueUnit, normalized valueUsd, and impliedSharePriceUsd.</li><li>Complete CUSIP, Put/Call &amp; Voting Authority Coverage — Extracts cusip, titleOfClass, shareType (SH/PRN), putCall (Put/Call/null), investmentDiscretion, otherManager, and votingSole/votingShared/votingNone.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-13f-hedge-fund-holdings</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (36 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 36)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (36 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>managerName</th><th>filingDate</th><th>formType</th><th>issuerName</th><th>cusip</th><th>valueUsd</th><th>sharesOrPrincipal</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="AMERICAN EXPRESS CO">AMERICAN EXPRESS CO</td><td class="cell-truncate" title="025816109">025816109</td><td class="cell-truncate" title="45329463785">45329463785</td><td class="cell-truncate" title="149061045">149061045</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="APPLE INC">APPLE INC</td><td class="cell-truncate" title="037833100">037833100</td><td class="cell-truncate" title="26862998356">26862998356</td><td class="cell-truncate" title="80664820">80664820</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="COCA COLA CO">COCA COLA CO</td><td class="cell-truncate" title="191216100">191216100</td><td class="cell-truncate" title="24336772512">24336772512</td><td class="cell-truncate" title="282722729">282722729</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="ALPHABET INC">ALPHABET INC</td><td class="cell-truncate" title="02079K305">02079K305</td><td class="cell-truncate" title="22648882605">22648882605</td><td class="cell-truncate" title="65824467">65824467</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="APPLE INC">APPLE INC</td><td class="cell-truncate" title="037833100">037833100</td><td class="cell-truncate" title="20495045864">20495045864</td><td class="cell-truncate" title="61542988">61542988</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="BANK OF AMER CORP">BANK OF AMER CORP</td><td class="cell-truncate" title="060505104">060505104</td><td class="cell-truncate" title="15309820457">15309820457</td><td class="cell-truncate" title="281275408">281275408</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="OCCIDENTAL PETE CORP">OCCIDENTAL PETE CORP</td><td class="cell-truncate" title="674599105">674599105</td><td class="cell-truncate" title="14656559963">14656559963</td><td class="cell-truncate" title="264941431">264941431</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="CHEVRON CORPORATION">CHEVRON CORPORATION</td><td class="cell-truncate" title="166764100">166764100</td><td class="cell-truncate" title="11895589663">11895589663</td><td class="cell-truncate" title="58251749">58251749</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="APPLE INC">APPLE INC</td><td class="cell-truncate" title="037833100">037833100</td><td class="cell-truncate" title="11563786480">11563786480</td><td class="cell-truncate" title="34724000">34724000</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="CHUBB LIMITED">CHUBB LIMITED</td><td class="cell-truncate" title="H1467J104">H1467J104</td><td class="cell-truncate" title="11139546771">11139546771</td><td class="cell-truncate" title="34249183">34249183</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="ALPHABET INC">ALPHABET INC</td><td class="cell-truncate" title="02079K107">02079K107</td><td class="cell-truncate" title="9264186660">9264186660</td><td class="cell-truncate" title="27188433">27188433</td></tr>
+<tr><td class="cell-truncate" title="Berkshire Hathaway Inc">Berkshire Hathaway Inc</td><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="13F-HR">13F-HR</td><td class="cell-truncate" title="KRAFT HEINZ CO">KRAFT HEINZ CO</td><td class="cell-truncate" title="500754106">500754106</td><td class="cell-truncate" title="7398423065">7398423065</td><td class="cell-truncate" title="325634818">325634818</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;AMERICAN EXPRESS CO&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;025816109&quot;,
+    &quot;reportedValueRaw&quot;: 45329463785,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 45329463785,
+    &quot;impliedSharePriceUsd&quot;: 304.1,
+    &quot;sharesOrPrincipal&quot;: 149061045,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 149061045,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;APPLE INC&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;037833100&quot;,
+    &quot;reportedValueRaw&quot;: 26862998356,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 26862998356,
+    &quot;impliedSharePriceUsd&quot;: 333.02,
+    &quot;sharesOrPrincipal&quot;: 80664820,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 80664820,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;COCA COLA CO&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;191216100&quot;,
+    &quot;reportedValueRaw&quot;: 24336772512,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 24336772512,
+    &quot;impliedSharePriceUsd&quot;: 86.08,
+    &quot;sharesOrPrincipal&quot;: 282722729,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 282722729,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;ALPHABET INC&quot;,
+    &quot;titleOfClass&quot;: &quot;CAP STK CL A&quot;,
+    &quot;cusip&quot;: &quot;02079K305&quot;,
+    &quot;reportedValueRaw&quot;: 22648882605,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 22648882605,
+    &quot;impliedSharePriceUsd&quot;: 344.08,
+    &quot;sharesOrPrincipal&quot;: 65824467,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 65824467,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;APPLE INC&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;037833100&quot;,
+    &quot;reportedValueRaw&quot;: 20495045864,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 20495045864,
+    &quot;impliedSharePriceUsd&quot;: 333.02,
+    &quot;sharesOrPrincipal&quot;: 61542988,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,8,11&quot;,
+    &quot;votingSole&quot;: 61542988,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;BANK OF AMER CORP&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;060505104&quot;,
+    &quot;reportedValueRaw&quot;: 15309820457,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 15309820457,
+    &quot;impliedSharePriceUsd&quot;: 54.43,
+    &quot;sharesOrPrincipal&quot;: 281275408,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,8,11&quot;,
+    &quot;votingSole&quot;: 281275408,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;OCCIDENTAL PETE CORP&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;674599105&quot;,
+    &quot;reportedValueRaw&quot;: 14656559963,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 14656559963,
+    &quot;impliedSharePriceUsd&quot;: 55.32,
+    &quot;sharesOrPrincipal&quot;: 264941431,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 264941431,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;CHEVRON CORPORATION&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;166764100&quot;,
+    &quot;reportedValueRaw&quot;: 11895589663,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 11895589663,
+    &quot;impliedSharePriceUsd&quot;: 204.21,
+    &quot;sharesOrPrincipal&quot;: 58251749,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 58251749,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;APPLE INC&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;037833100&quot;,
+    &quot;reportedValueRaw&quot;: 11563786480,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 11563786480,
+    &quot;impliedSharePriceUsd&quot;: 333.02,
+    &quot;sharesOrPrincipal&quot;: 34724000,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,5&quot;,
+    &quot;votingSole&quot;: 34724000,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  },
+  {
+    &quot;managerCik&quot;: &quot;0001067983&quot;,
+    &quot;managerName&quot;: &quot;Berkshire Hathaway Inc&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-463399&quot;,
+    &quot;filingDate&quot;: &quot;2026-11-16&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;reportCalendarOrQuarter&quot;: &quot;2026-09-30&quot;,
+    &quot;formType&quot;: &quot;13F-HR&quot;,
+    &quot;schemaVersion&quot;: &quot;X0202&quot;,
+    &quot;issuerName&quot;: &quot;CHUBB LIMITED&quot;,
+    &quot;titleOfClass&quot;: &quot;COM&quot;,
+    &quot;cusip&quot;: &quot;H1467J104&quot;,
+    &quot;reportedValueRaw&quot;: 11139546771,
+    &quot;valueUnit&quot;: &quot;USD&quot;,
+    &quot;valueUsd&quot;: 11139546771,
+    &quot;impliedSharePriceUsd&quot;: 325.25,
+    &quot;sharesOrPrincipal&quot;: 34249183,
+    &quot;shareType&quot;: &quot;SH&quot;,
+    &quot;putCall&quot;: null,
+    &quot;investmentDiscretion&quot;: &quot;DFND&quot;,
+    &quot;otherManager&quot;: &quot;4,11&quot;,
+    &quot;votingSole&quot;: 34249183,
+    &quot;votingShared&quot;: 0,
+    &quot;votingNone&quot;: 0,
+    &quot;secFilingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm&quot;,
+    &quot;infoTableXmlUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T13:01:42.390005+00:00&quot;
+  }
+]</code></pre>
+          <p class="text-muted mt-1 mb-0" style="font-size:0.82rem;">Showing first 10 of 36 verified records in viewer. Click <strong>Copy Raw JSON</strong> or <strong>Download Sample CSV</strong> above for all 36 records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Copy-Paste Integration Tabs -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Copy-Paste Integrations</h2>
+          <p>Drop this Actor directly into your backend, Clay enrichment table, n8n workflow, or AI agent MCP server.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../mcp-config-generator.html">Multi-Actor MCP Builder &rarr;</a>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-13f-hedge-fund-holdings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;managerCiks&quot;: [&quot;0001067983&quot;, &quot;0001336528&quot;], &quot;searchQuery&quot;: &quot;&quot;, &quot;issuerFilter&quot;: &quot;&quot;, &quot;maxHoldingsPerFiling&quot;: 25, &quot;maxFilings&quot;: 2, &quot;minPositionValueUsd&quot;: 0, &quot;includeAmendments&quot;: true, &quot;maxConcurrency&quot;: 3}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;managerCiks&quot;: [
+    &quot;0001067983&quot;,
+    &quot;0001336528&quot;
+  ],
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;maxHoldingsPerFiling&quot;: 25,
+  &quot;maxFilings&quot;: 2,
+  &quot;minPositionValueUsd&quot;: 0,
+  &quot;includeAmendments&quot;: True,
+  &quot;maxConcurrency&quot;: 3
+}
+
+run = client.actor(&quot;murmuring_booth/sec-13f-hedge-fund-holdings&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;managerCiks&quot;: [
+    &quot;0001067983&quot;,
+    &quot;0001336528&quot;
+  ],
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;maxHoldingsPerFiling&quot;: 25,
+  &quot;maxFilings&quot;: 2,
+  &quot;minPositionValueUsd&quot;: 0,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxConcurrency&quot;: 3
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-13f-hedge-fund-holdings&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-13f-hedge-fund-holdings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;managerCiks&quot;: [
+    &quot;0001067983&quot;,
+    &quot;0001336528&quot;
+  ],
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;maxHoldingsPerFiling&quot;: 25,
+  &quot;maxFilings&quot;: 2,
+  &quot;minPositionValueUsd&quot;: 0,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxConcurrency&quot;: 3
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-13f-hedge-fund-holdings&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-13f-hedge-fund-holdings/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;managerCiks&quot;: [
+        &quot;0001067983&quot;,
+        &quot;0001336528&quot;
+      ],
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;issuerFilter&quot;: &quot;&quot;,
+      &quot;maxHoldingsPerFiling&quot;: 25,
+      &quot;maxFilings&quot;: 2,
+      &quot;minPositionValueUsd&quot;: 0,
+      &quot;includeAmendments&quot;: true,
+      &quot;maxConcurrency&quot;: 3
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-13f-hedge-fund-holdings&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-13f-hedge-fund-holdings</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">managerCiks</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;0001067983&quot;, &quot;0001336528&quot;]">[&quot;0001067983&quot;, &quot;0001336528&quot;]</td><td>List of 10-digit SEC Central Index Keys (CIKs) for institutional investment managers (e.g. &#x27;0001067983&#x27; for Berkshire Hathaway, &#x27;0001336528&#x27; for Pershing Square, &#x27;0001649339&#x27; for Scion Asset Management).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Keyword, fund name, or security/issuer term searched via SEC EDGAR EFTS full-text index across Form 13F-HR and 13F-HR/A filings (e.g. &#x27;Bridgewater&#x27;, &#x27;Citadel&#x27;, &#x27;NVIDIA&#x27;). When set, EFTS discovery runs alongside or instead of managerCiks.</td></tr>
+<tr><td class="cell-mono">issuerFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="&quot;&quot;">&quot;&quot;</td><td>Case-insensitive substring filter applied to issuerName or CUSIP (e.g. &#x27;APPLE&#x27;, &#x27;NVIDIA&#x27;, &#x27;037833100&#x27;). Leave empty to include all holdings.</td></tr>
+<tr><td class="cell-mono">maxHoldingsPerFiling</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="25">25</td><td>Maximum number of holding rows to extract per 13F filing, sorted largest USD position first.</td></tr>
+<tr><td class="cell-mono">maxFilings</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="2">2</td><td>Maximum number of Form 13F-HR / 13F-HR/A filings to inspect across the specified manager CIKs or EFTS search results.</td></tr>
+<tr><td class="cell-mono">minPositionValueUsd</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Only return holdings with normalized market value &gt;= this exact USD amount (e.g. 1000000 for $1M+ positions, or 0 for all holdings).</td></tr>
+<tr><td class="cell-mono">includeAmendments</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>Include Form 13F-HR/A amendment filings alongside original 13F-HR holdings reports.</td></tr>
+<tr><td class="cell-mono">maxConcurrency</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="3">3</td><td>Maximum concurrent SEC EDGAR HTTP requests (1-5, globally throttled below 5 requests/second for SEC fair-access compliance).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged per verified SEC Form 13F-HR or 13F-HR/A institutional portfolio holding record extracted with normalized USD market value, CUSIP, shares/principal, Put/Call status, and voting authority.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-13f-hedge-fund-holdings straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</h3>
+          <p>Run on Apify Store for $3.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 39 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-form4-insider-trading.html">SEC Form 4 Insider Trading &amp; Executive Transactions API</a></h3>
+    <p>Real-time SEC EDGAR Form 4 XML parser extracting executive buy/sell insider transactions, share prices, USD values, post-trade holdings, and 10b5-1 plan flags by ticker or full-text EFTS search.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form4-insider-trading.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form4-insider-trading" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-8k-material-events.html">SEC Form 8-K Material Events, M&amp;A &amp; Exec Changes API</a></h3>
+    <p>Real-time SEC EDGAR Form 8-K extractor for material corporate events, M&amp;A agreements (Item 1.01/2.01), cybersecurity incidents (Item 1.05), executive changes (Item 5.02), and clean filing snippets by ticker or EFTS search.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-8k-material-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-8k-material-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">B2B Enrichment &amp; Security</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="wikidata-company-entity-graph.html">Wikidata Corporate Entity Graph (LEI, ISIN, CIK, Ticker)</a></h3>
+    <p>Resolve corporate entity graphs via Wikidata SPARQL: LEI, SEC CIK, ISIN, stock tickers, parent &amp; subsidiary trees, headquarters, industries, and official websites with fast batched queries.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="wikidata-company-entity-graph.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/wikidata-company-entity-graph" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 39 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "AMERICAN EXPRESS CO",
+    "titleOfClass": "COM",
+    "cusip": "025816109",
+    "reportedValueRaw": 45329463785,
+    "valueUnit": "USD",
+    "valueUsd": 45329463785,
+    "impliedSharePriceUsd": 304.1,
+    "sharesOrPrincipal": 149061045,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 149061045,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "APPLE INC",
+    "titleOfClass": "COM",
+    "cusip": "037833100",
+    "reportedValueRaw": 26862998356,
+    "valueUnit": "USD",
+    "valueUsd": 26862998356,
+    "impliedSharePriceUsd": 333.02,
+    "sharesOrPrincipal": 80664820,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 80664820,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "COCA COLA CO",
+    "titleOfClass": "COM",
+    "cusip": "191216100",
+    "reportedValueRaw": 24336772512,
+    "valueUnit": "USD",
+    "valueUsd": 24336772512,
+    "impliedSharePriceUsd": 86.08,
+    "sharesOrPrincipal": 282722729,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 282722729,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "ALPHABET INC",
+    "titleOfClass": "CAP STK CL A",
+    "cusip": "02079K305",
+    "reportedValueRaw": 22648882605,
+    "valueUnit": "USD",
+    "valueUsd": 22648882605,
+    "impliedSharePriceUsd": 344.08,
+    "sharesOrPrincipal": 65824467,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 65824467,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "APPLE INC",
+    "titleOfClass": "COM",
+    "cusip": "037833100",
+    "reportedValueRaw": 20495045864,
+    "valueUnit": "USD",
+    "valueUsd": 20495045864,
+    "impliedSharePriceUsd": 333.02,
+    "sharesOrPrincipal": 61542988,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,8,11",
+    "votingSole": 61542988,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "BANK OF AMER CORP",
+    "titleOfClass": "COM",
+    "cusip": "060505104",
+    "reportedValueRaw": 15309820457,
+    "valueUnit": "USD",
+    "valueUsd": 15309820457,
+    "impliedSharePriceUsd": 54.43,
+    "sharesOrPrincipal": 281275408,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,8,11",
+    "votingSole": 281275408,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "OCCIDENTAL PETE CORP",
+    "titleOfClass": "COM",
+    "cusip": "674599105",
+    "reportedValueRaw": 14656559963,
+    "valueUnit": "USD",
+    "valueUsd": 14656559963,
+    "impliedSharePriceUsd": 55.32,
+    "sharesOrPrincipal": 264941431,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 264941431,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "CHEVRON CORPORATION",
+    "titleOfClass": "COM",
+    "cusip": "166764100",
+    "reportedValueRaw": 11895589663,
+    "valueUnit": "USD",
+    "valueUsd": 11895589663,
+    "impliedSharePriceUsd": 204.21,
+    "sharesOrPrincipal": 58251749,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 58251749,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "APPLE INC",
+    "titleOfClass": "COM",
+    "cusip": "037833100",
+    "reportedValueRaw": 11563786480,
+    "valueUnit": "USD",
+    "valueUsd": 11563786480,
+    "impliedSharePriceUsd": 333.02,
+    "sharesOrPrincipal": 34724000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,5",
+    "votingSole": 34724000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "CHUBB LIMITED",
+    "titleOfClass": "COM",
+    "cusip": "H1467J104",
+    "reportedValueRaw": 11139546771,
+    "valueUnit": "USD",
+    "valueUsd": 11139546771,
+    "impliedSharePriceUsd": 325.25,
+    "sharesOrPrincipal": 34249183,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 34249183,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "ALPHABET INC",
+    "titleOfClass": "CAP STK CL C",
+    "cusip": "02079K107",
+    "reportedValueRaw": 9264186660,
+    "valueUnit": "USD",
+    "valueUsd": 9264186660,
+    "impliedSharePriceUsd": 340.74,
+    "sharesOrPrincipal": 27188433,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 27188433,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "KRAFT HEINZ CO",
+    "titleOfClass": "COM",
+    "cusip": "500754106",
+    "reportedValueRaw": 7398423065,
+    "valueUnit": "USD",
+    "valueUsd": 7398423065,
+    "impliedSharePriceUsd": 22.72,
+    "sharesOrPrincipal": 325634818,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4",
+    "votingSole": 325634818,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "COCA COLA CO",
+    "titleOfClass": "COM",
+    "cusip": "191216100",
+    "reportedValueRaw": 6910777856,
+    "valueUnit": "USD",
+    "valueUsd": 6910777856,
+    "impliedSharePriceUsd": 86.08,
+    "sharesOrPrincipal": 80283200,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,5",
+    "votingSole": 80283200,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "BANK OF AMER CORP",
+    "titleOfClass": "COM",
+    "cusip": "060505104",
+    "reportedValueRaw": 6842939600,
+    "valueUnit": "USD",
+    "valueUsd": 6842939600,
+    "impliedSharePriceUsd": 54.43,
+    "sharesOrPrincipal": 125720000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 125720000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "MOODYS CORP",
+    "titleOfClass": "COM",
+    "cusip": "615369105",
+    "reportedValueRaw": 5732823588,
+    "valueUnit": "USD",
+    "valueUsd": 5732823588,
+    "impliedSharePriceUsd": 454.13,
+    "sharesOrPrincipal": 12623750,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 12623750,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "MOODYS CORP",
+    "titleOfClass": "COM",
+    "cusip": "615369105",
+    "reportedValueRaw": 5437719923,
+    "valueUnit": "USD",
+    "valueUsd": 5437719923,
+    "impliedSharePriceUsd": 454.13,
+    "sharesOrPrincipal": 11973928,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,8,11",
+    "votingSole": 11973928,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "DELTA AIR LINES INC",
+    "titleOfClass": "COM NEW",
+    "cusip": "247361702",
+    "reportedValueRaw": 5378997000,
+    "valueUnit": "USD",
+    "valueUsd": 5378997000,
+    "impliedSharePriceUsd": 83.46,
+    "sharesOrPrincipal": 64450000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,11",
+    "votingSole": 64450000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "APPLE INC",
+    "titleOfClass": "COM",
+    "cusip": "037833100",
+    "reportedValueRaw": 5172466640,
+    "valueUnit": "USD",
+    "valueUsd": 5172466640,
+    "impliedSharePriceUsd": 333.02,
+    "sharesOrPrincipal": 15532000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,7",
+    "votingSole": 15532000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "APPLE INC",
+    "titleOfClass": "COM",
+    "cusip": "037833100",
+    "reportedValueRaw": 4819465440,
+    "valueUnit": "USD",
+    "valueUsd": 4819465440,
+    "impliedSharePriceUsd": 333.02,
+    "sharesOrPrincipal": 14472000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,10",
+    "votingSole": 14472000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "SIRIUSXM HOLDINGS INC",
+    "titleOfClass": "COMMON STOCK",
+    "cusip": "829933100",
+    "reportedValueRaw": 2816319235,
+    "valueUnit": "USD",
+    "valueUsd": 2816319235,
+    "impliedSharePriceUsd": 25.88,
+    "sharesOrPrincipal": 108822227,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,8,11",
+    "votingSole": 108822227,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "CHEVRON CORPORATION",
+    "titleOfClass": "COM",
+    "cusip": "166764100",
+    "reportedValueRaw": 2752276624,
+    "valueUnit": "USD",
+    "valueUsd": 2752276624,
+    "impliedSharePriceUsd": 204.21,
+    "sharesOrPrincipal": 13477678,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,8,11",
+    "votingSole": 13477678,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "DAVITA INC",
+    "titleOfClass": "COM",
+    "cusip": "23918K108",
+    "reportedValueRaw": 2619183511,
+    "valueUnit": "USD",
+    "valueUsd": 2619183511,
+    "impliedSharePriceUsd": 174.92,
+    "sharesOrPrincipal": 14973608,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4",
+    "votingSole": 14973608,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "DAVITA INC",
+    "titleOfClass": "COM",
+    "cusip": "23918K108",
+    "reportedValueRaw": 2400535785,
+    "valueUnit": "USD",
+    "valueUsd": 2400535785,
+    "impliedSharePriceUsd": 174.92,
+    "sharesOrPrincipal": 13723621,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,8,11",
+    "votingSole": 13723621,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "APPLE INC",
+    "titleOfClass": "COM",
+    "cusip": "037833100",
+    "reportedValueRaw": 2399076080,
+    "valueUnit": "USD",
+    "valueUsd": 2399076080,
+    "impliedSharePriceUsd": 333.02,
+    "sharesOrPrincipal": 7204000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,5,9",
+    "votingSole": 7204000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001067983",
+    "managerName": "Berkshire Hathaway Inc",
+    "accessionNumber": "0001193125-26-463399",
+    "filingDate": "2026-11-16",
+    "periodOfReport": "2026-09-30",
+    "reportCalendarOrQuarter": "2026-09-30",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "ALPHABET INC",
+    "titleOfClass": "CAP STK CL A",
+    "cusip": "02079K305",
+    "reportedValueRaw": 2305336000,
+    "valueUnit": "USD",
+    "valueUsd": 2305336000,
+    "impliedSharePriceUsd": 344.08,
+    "sharesOrPrincipal": 6700000,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "DFND",
+    "otherManager": "4,5",
+    "votingSole": 6700000,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+    "scrapedAt": "2026-12-17T13:01:42.390005+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "BROOKFIELD CORP",
+    "titleOfClass": "CL A LTD VT SH",
+    "cusip": "11271J107",
+    "reportedValueRaw": 2415946008,
+    "valueUnit": "USD",
+    "valueUsd": 2415946008,
+    "impliedSharePriceUsd": 40.47,
+    "sharesOrPrincipal": 59697208,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 59697208,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "AMAZON COM INC",
+    "titleOfClass": "COM",
+    "cusip": "023135106",
+    "reportedValueRaw": 2385104083,
+    "valueUnit": "USD",
+    "valueUsd": 2385104083,
+    "impliedSharePriceUsd": 208.27,
+    "sharesOrPrincipal": 11451981,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 11451981,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "UBER TECHNOLOGIES INC",
+    "titleOfClass": "COM",
+    "cusip": "90353T100",
+    "reportedValueRaw": 2154934398,
+    "valueUnit": "USD",
+    "valueUsd": 2154934398,
+    "impliedSharePriceUsd": 71.93,
+    "sharesOrPrincipal": 29958771,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 29958771,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "MICROSOFT CORP",
+    "titleOfClass": "COM",
+    "cusip": "594918104",
+    "reportedValueRaw": 2092970053,
+    "valueUnit": "USD",
+    "valueUsd": 2092970053,
+    "impliedSharePriceUsd": 370.17,
+    "sharesOrPrincipal": 5654078,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 5654078,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "RESTAURANT BRANDS INTL INC",
+    "titleOfClass": "COM",
+    "cusip": "76131D103",
+    "reportedValueRaw": 1673501194,
+    "valueUnit": "USD",
+    "valueUsd": 1673501194,
+    "impliedSharePriceUsd": 73.9,
+    "sharesOrPrincipal": 22645483,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 22645483,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "META PLATFORMS INC",
+    "titleOfClass": "CL A",
+    "cusip": "30303M102",
+    "reportedValueRaw": 1522358404,
+    "valueUnit": "USD",
+    "valueUsd": 1522358404,
+    "impliedSharePriceUsd": 572.13,
+    "sharesOrPrincipal": 2660861,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 2660861,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "HOWARD HUGHES HOLDINGS INC",
+    "titleOfClass": "COM",
+    "cusip": "44267T102",
+    "reportedValueRaw": 1192581569,
+    "valueUnit": "USD",
+    "valueUsd": 1192581569,
+    "impliedSharePriceUsd": 63.26,
+    "sharesOrPrincipal": 18852064,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 18852064,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "SEAPORT ENTMT GROUP INC",
+    "titleOfClass": "COMMON STOCK",
+    "cusip": "812215200",
+    "reportedValueRaw": 107910794,
+    "valueUnit": "USD",
+    "valueUsd": 107910794,
+    "impliedSharePriceUsd": 21.48,
+    "sharesOrPrincipal": 5023780,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 5023780,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "ALPHABET INC",
+    "titleOfClass": "CAP STK CL C",
+    "cusip": "02079K107",
+    "reportedValueRaw": 89421720,
+    "valueUnit": "USD",
+    "valueUsd": 89421720,
+    "impliedSharePriceUsd": 286.86,
+    "sharesOrPrincipal": 311726,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 311726,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "HERTZ GLOBAL HLDGS INC",
+    "titleOfClass": "COM NEW",
+    "cusip": "42806J700",
+    "reportedValueRaw": 70261595,
+    "valueUnit": "USD",
+    "valueUsd": 70261595,
+    "impliedSharePriceUsd": 4.61,
+    "sharesOrPrincipal": 15241127,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 15241127,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  },
+  {
+    "managerCik": "0001336528",
+    "managerName": "Pershing Square Capital Management, L.P.",
+    "accessionNumber": "0001172661-26-002336",
+    "filingDate": "2026-05-15",
+    "periodOfReport": "2026-03-31",
+    "reportCalendarOrQuarter": "2026-03-31",
+    "formType": "13F-HR",
+    "schemaVersion": "X0202",
+    "issuerName": "ALPHABET INC",
+    "titleOfClass": "CAP STK CL A",
+    "cusip": "02079K305",
+    "reportedValueRaw": 9310043,
+    "valueUnit": "USD",
+    "valueUsd": 9310043,
+    "impliedSharePriceUsd": 287.56,
+    "sharesOrPrincipal": 32376,
+    "shareType": "SH",
+    "putCall": null,
+    "investmentDiscretion": "SOLE",
+    "otherManager": null,
+    "votingSole": 32376,
+    "votingShared": 0,
+    "votingNone": 0,
+    "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/0001172661-26-002336-index.htm",
+    "infoTableXmlUrl": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/infotable.xml",
+    "scrapedAt": "2026-12-17T13:01:42.616969+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-13f-hedge-fund-holdings-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

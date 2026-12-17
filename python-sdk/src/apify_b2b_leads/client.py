@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 25 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 39 Apify Actors."""
 
 from __future__ import annotations
 
@@ -134,6 +134,28 @@ def _clean_kwargs(values: dict[str, Any], extra: dict[str, Any]) -> dict[str, An
     return merged
 
 
+def _snake_to_camel(name: str) -> str:
+    parts = name.split("_")
+    return parts[0] + "".join(part.capitalize() for part in parts[1:] if part)
+
+
+def _clean_camel_kwargs(extra: dict[str, Any], **values: Any) -> dict[str, Any]:
+    """Convert non-None snake_case kwargs to camelCase Actor input keys."""
+    mapped: dict[str, Any] = {}
+    for key, value in values.items():
+        if value is None:
+            continue
+        camel_key = _snake_to_camel(key)
+        if isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray)):
+            mapped[camel_key] = list(value)
+        else:
+            mapped[camel_key] = value
+    for key, value in extra.items():
+        if value is not None:
+            mapped[key] = value
+    return mapped
+
+
 class _BaseClient:
     """Shared configuration and helpers for sync and async SDK clients."""
 
@@ -151,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 25 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 39 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -180,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 25 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 39 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -273,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 25 Typed Convenience Methods ---
+    # --- 39 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -820,9 +842,386 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_sec_form4_insider_trades(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        search_query: str | None = None,
+        transaction_codes: Sequence[str] | None = None,
+        days_back: int | None = None,
+        max_transactions: int | None = None,
+        min_transaction_value_usd: float | None = None,
+        include_derivatives: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form4-insider-trading`` for SEC EDGAR Form 4 executive insider transactions."""
+        return self.run_actor(
+            "sec-form4-insider-trading",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                search_query=search_query,
+                transaction_codes=transaction_codes,
+                days_back=days_back,
+                max_transactions=max_transactions,
+                min_transaction_value_usd=min_transaction_value_usd,
+                include_derivatives=include_derivatives,
+            ),
+        )
+
+    def fetch_sec_13f_holdings(
+        self,
+        *,
+        manager_ciks: Sequence[str] | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        max_holdings_per_filing: int | None = None,
+        max_filings: int | None = None,
+        min_position_value_usd: int | None = None,
+        include_amendments: bool | None = None,
+        max_concurrency: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-13f-hedge-fund-holdings`` for Form 13F-HR institutional portfolio holdings.
+
+        Pass ``manager_ciks=[]`` alongside ``search_query`` to discover filings purely via EFTS search.
+        """
+        return self.run_actor(
+            "sec-13f-hedge-fund-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                manager_ciks=manager_ciks,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                max_holdings_per_filing=max_holdings_per_filing,
+                max_filings=max_filings,
+                min_position_value_usd=min_position_value_usd,
+                include_amendments=include_amendments,
+                max_concurrency=max_concurrency,
+            ),
+        )
+
+    def fetch_sec_8k_material_events(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        search_query: str | None = None,
+        item_filter: Sequence[str] | None = None,
+        days_back: int | None = None,
+        max_filings: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-8k-material-events`` for Form 8-K M&A, cyber & executive events.
+
+        Pass ``tickers=[]`` alongside ``search_query`` to run a market-wide EFTS search.
+        """
+        return self.run_actor(
+            "sec-8k-material-events",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                search_query=search_query,
+                item_filter=item_filter,
+                days_back=days_back,
+                max_filings=max_filings,
+            ),
+        )
+
+    def find_worldbank_tenders(
+        self,
+        *,
+        search_query: str | None = None,
+        notice_types: Sequence[str] | None = None,
+        country_filter: str | None = None,
+        procurement_groups: Sequence[str] | None = None,
+        max_notices: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``worldbank-procurement-tenders`` for World Bank tenders, RFPs & contract awards."""
+        return self.run_actor(
+            "worldbank-procurement-tenders",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                notice_types=notice_types,
+                country_filter=country_filter,
+                procurement_groups=procurement_groups,
+                max_notices=max_notices,
+            ),
+        )
+
+    def find_eu_ted_tenders(
+        self,
+        *,
+        search_query: str | None = None,
+        country_code: str | None = None,
+        cpv_codes: Sequence[str] | None = None,
+        active_only: bool | None = None,
+        days_back: int | None = None,
+        max_notices: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``eu-ted-public-tenders`` for EU TED v3 public procurement tenders & awards."""
+        return self.run_actor(
+            "eu-ted-public-tenders",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                country_code=country_code,
+                cpv_codes=cpv_codes,
+                active_only=active_only,
+                days_back=days_back,
+                max_notices=max_notices,
+            ),
+        )
+
+    def fetch_nvd_cisa_kev_vulns(
+        self,
+        *,
+        only_cisa_kev: bool | None = None,
+        min_cvss_score: float | None = None,
+        max_results: int | None = None,
+        keyword_search: str | None = None,
+        include_epss: bool | None = None,
+        cvss_v3_severity: str | None = None,
+        cve_id: str | None = None,
+        nvd_api_key: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nvd-cisa-kev-vuln-intel`` for NIST NVD CVE 2.0, CISA KEV & EPSS compliance data."""
+        return self.run_actor(
+            "nvd-cisa-kev-vuln-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                only_cisa_kev=only_cisa_kev,
+                min_cvss_score=min_cvss_score,
+                max_results=max_results,
+                keyword_search=keyword_search,
+                include_epss=include_epss,
+                cvss_v3_severity=cvss_v3_severity,
+                cve_id=cve_id,
+                nvd_api_key=nvd_api_key,
+            ),
+        )
+
+    def find_crossref_grant_labs(
+        self,
+        *,
+        search_query: str | None = None,
+        funder_doi: str | None = None,
+        from_pub_date: str | None = None,
+        require_affiliation: bool | None = None,
+        max_works: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``crossref-grant-funded-labs`` for grant-funded R&D labs, PIs, ORCIDs & funder DOIs."""
+        return self.run_actor(
+            "crossref-grant-funded-labs",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                funder_doi=funder_doi,
+                from_pub_date=from_pub_date,
+                require_affiliation=require_affiliation,
+                max_works=max_works,
+            ),
+        )
+
+    def resolve_wikidata_entities(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        company_names: Sequence[str] | None = None,
+        discover_mode: bool | None = None,
+        max_companies: int | None = None,
+        require_lei_and_cik: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``wikidata-company-entity-graph`` for LEI, SEC CIK, ISIN & corporate parent trees."""
+        return self.run_actor(
+            "wikidata-company-entity-graph",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                company_names=company_names,
+                discover_mode=discover_mode,
+                max_companies=max_companies,
+                require_lei_and_cik=require_lei_and_cik,
+            ),
+        )
+
+    def extract_podcast_episode_sponsors(
+        self,
+        *,
+        search_terms: Sequence[str] | None = None,
+        rss_feed_urls: Sequence[str] | None = None,
+        country: str | None = None,
+        max_podcasts_per_term: int | None = None,
+        max_episodes_per_podcast: int | None = None,
+        only_sponsored_episodes: bool | None = None,
+        resolve_sponsor_redirects: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``apple-podcasts-episode-sponsors`` for podcast sponsors, promo codes & host emails.
+
+        Pass ``search_terms=[]`` when querying solely via ``rss_feed_urls``.
+        """
+        return self.run_actor(
+            "apple-podcasts-episode-sponsors",
+            _clean_camel_kwargs(
+                extra_input,
+                search_terms=search_terms,
+                rss_feed_urls=rss_feed_urls,
+                country=country,
+                max_podcasts_per_term=max_podcasts_per_term,
+                max_episodes_per_podcast=max_episodes_per_podcast,
+                only_sponsored_episodes=only_sponsored_episodes,
+                resolve_sponsor_redirects=resolve_sponsor_redirects,
+            ),
+        )
+
+    def scrape_firefox_cross_market_addons(
+        self,
+        *,
+        search_queries: Sequence[str] | None = None,
+        category: str | None = None,
+        sort_by: str | None = None,
+        min_daily_users: int | None = None,
+        max_addons_per_query: int | None = None,
+        check_chrome_store: bool | None = None,
+        stale_only: bool | None = None,
+        stale_min_users: int | None = None,
+        stale_days_threshold: int | None = None,
+        locale: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``chrome-firefox-addon-cross-market`` for Firefox Add-ons & Chrome cross-market deal intel."""
+        return self.run_actor(
+            "chrome-firefox-addon-cross-market",
+            _clean_camel_kwargs(
+                extra_input,
+                search_queries=search_queries,
+                category=category,
+                sort_by=sort_by,
+                min_daily_users=min_daily_users,
+                max_addons_per_query=max_addons_per_query,
+                check_chrome_store=check_chrome_store,
+                stale_only=stale_only,
+                stale_min_users=stale_min_users,
+                stale_days_threshold=stale_days_threshold,
+                locale=locale,
+            ),
+        )
+
+    def find_nih_biotech_grants(
+        self,
+        *,
+        search_query: str | None = None,
+        fiscal_years: Sequence[int] | None = None,
+        min_award_amount_usd: int | None = None,
+        small_business_only: bool | None = None,
+        max_projects: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nih-reporter-biotech-grants`` for NIH RePORTER funded biotech labs, PIs & SBIR/STTR awards."""
+        return self.run_actor(
+            "nih-reporter-biotech-grants",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                fiscal_years=fiscal_years,
+                min_award_amount_usd=min_award_amount_usd,
+                small_business_only=small_business_only,
+                max_projects=max_projects,
+            ),
+        )
+
+    def monitor_federal_register(
+        self,
+        *,
+        search_query: str | None = None,
+        document_types: Sequence[str] | None = None,
+        days_back: int | None = None,
+        max_documents: int | None = None,
+        agencies: Sequence[str] | None = None,
+        cfr_title: str | None = None,
+        significant_only: bool | None = None,
+        open_comments_only: bool | None = None,
+        sort_order: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``federal-register-reg-intel`` for US Federal Register rules, EOs, CFR citations & dockets."""
+        return self.run_actor(
+            "federal-register-reg-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                document_types=document_types,
+                days_back=days_back,
+                max_documents=max_documents,
+                agencies=agencies,
+                cfr_title=cfr_title,
+                significant_only=significant_only,
+                open_comments_only=open_comments_only,
+                sort_order=sort_order,
+            ),
+        )
+
+    def fetch_epa_echo_compliance(
+        self,
+        *,
+        states: Sequence[str] | None = None,
+        only_with_violations: bool | None = None,
+        facility_name_filter: str | None = None,
+        max_facilities: int | None = None,
+        sort_by: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``epa-echo-compliance-intel`` for US EPA ECHO facility violations, penalties & enforcement."""
+        return self.run_actor(
+            "epa-echo-compliance-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                states=states,
+                only_with_violations=only_with_violations,
+                facility_name_filter=facility_name_filter,
+                max_facilities=max_facilities,
+                sort_by=sort_by,
+            ),
+        )
+
+    def monitor_openfda_maude_events(
+        self,
+        *,
+        search_query: str | None = None,
+        event_type: str | None = None,
+        max_events: int | None = None,
+        manufacturer_name: str | None = None,
+        product_code: str | None = None,
+        date_from: str | None = None,
+        date_to: str | None = None,
+        openfda_api_key: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-maude-device-events`` for FDA MAUDE medical device malfunctions, injuries & deaths."""
+        return self.run_actor(
+            "openfda-maude-device-events",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                event_type=event_type,
+                max_events=max_events,
+                manufacturer_name=manufacturer_name,
+                product_code=product_code,
+                date_from=date_from,
+                date_to=date_to,
+                openfda_api_key=openfda_api_key,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 25 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 39 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -915,7 +1314,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 25 Async Typed Convenience Methods ---
+    # --- 39 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -1434,5 +1833,382 @@ class AsyncB2BLeadsClient(_BaseClient):
                     "maxItems": max_items,
                 },
                 extra_input,
+            ),
+        )
+
+    async def fetch_sec_form4_insider_trades(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        search_query: str | None = None,
+        transaction_codes: Sequence[str] | None = None,
+        days_back: int | None = None,
+        max_transactions: int | None = None,
+        min_transaction_value_usd: float | None = None,
+        include_derivatives: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-form4-insider-trading`` for SEC EDGAR Form 4 executive insider transactions."""
+        return await self.run_actor(
+            "sec-form4-insider-trading",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                search_query=search_query,
+                transaction_codes=transaction_codes,
+                days_back=days_back,
+                max_transactions=max_transactions,
+                min_transaction_value_usd=min_transaction_value_usd,
+                include_derivatives=include_derivatives,
+            ),
+        )
+
+    async def fetch_sec_13f_holdings(
+        self,
+        *,
+        manager_ciks: Sequence[str] | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        max_holdings_per_filing: int | None = None,
+        max_filings: int | None = None,
+        min_position_value_usd: int | None = None,
+        include_amendments: bool | None = None,
+        max_concurrency: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-13f-hedge-fund-holdings`` for Form 13F-HR institutional portfolio holdings.
+
+        Pass ``manager_ciks=[]`` alongside ``search_query`` to discover filings purely via EFTS search.
+        """
+        return await self.run_actor(
+            "sec-13f-hedge-fund-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                manager_ciks=manager_ciks,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                max_holdings_per_filing=max_holdings_per_filing,
+                max_filings=max_filings,
+                min_position_value_usd=min_position_value_usd,
+                include_amendments=include_amendments,
+                max_concurrency=max_concurrency,
+            ),
+        )
+
+    async def fetch_sec_8k_material_events(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        search_query: str | None = None,
+        item_filter: Sequence[str] | None = None,
+        days_back: int | None = None,
+        max_filings: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-8k-material-events`` for Form 8-K M&A, cyber & executive events.
+
+        Pass ``tickers=[]`` alongside ``search_query`` to run a market-wide EFTS search.
+        """
+        return await self.run_actor(
+            "sec-8k-material-events",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                search_query=search_query,
+                item_filter=item_filter,
+                days_back=days_back,
+                max_filings=max_filings,
+            ),
+        )
+
+    async def find_worldbank_tenders(
+        self,
+        *,
+        search_query: str | None = None,
+        notice_types: Sequence[str] | None = None,
+        country_filter: str | None = None,
+        procurement_groups: Sequence[str] | None = None,
+        max_notices: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``worldbank-procurement-tenders`` for World Bank tenders, RFPs & contract awards."""
+        return await self.run_actor(
+            "worldbank-procurement-tenders",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                notice_types=notice_types,
+                country_filter=country_filter,
+                procurement_groups=procurement_groups,
+                max_notices=max_notices,
+            ),
+        )
+
+    async def find_eu_ted_tenders(
+        self,
+        *,
+        search_query: str | None = None,
+        country_code: str | None = None,
+        cpv_codes: Sequence[str] | None = None,
+        active_only: bool | None = None,
+        days_back: int | None = None,
+        max_notices: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``eu-ted-public-tenders`` for EU TED v3 public procurement tenders & awards."""
+        return await self.run_actor(
+            "eu-ted-public-tenders",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                country_code=country_code,
+                cpv_codes=cpv_codes,
+                active_only=active_only,
+                days_back=days_back,
+                max_notices=max_notices,
+            ),
+        )
+
+    async def fetch_nvd_cisa_kev_vulns(
+        self,
+        *,
+        only_cisa_kev: bool | None = None,
+        min_cvss_score: float | None = None,
+        max_results: int | None = None,
+        keyword_search: str | None = None,
+        include_epss: bool | None = None,
+        cvss_v3_severity: str | None = None,
+        cve_id: str | None = None,
+        nvd_api_key: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nvd-cisa-kev-vuln-intel`` for NIST NVD CVE 2.0, CISA KEV & EPSS compliance data."""
+        return await self.run_actor(
+            "nvd-cisa-kev-vuln-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                only_cisa_kev=only_cisa_kev,
+                min_cvss_score=min_cvss_score,
+                max_results=max_results,
+                keyword_search=keyword_search,
+                include_epss=include_epss,
+                cvss_v3_severity=cvss_v3_severity,
+                cve_id=cve_id,
+                nvd_api_key=nvd_api_key,
+            ),
+        )
+
+    async def find_crossref_grant_labs(
+        self,
+        *,
+        search_query: str | None = None,
+        funder_doi: str | None = None,
+        from_pub_date: str | None = None,
+        require_affiliation: bool | None = None,
+        max_works: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``crossref-grant-funded-labs`` for grant-funded R&D labs, PIs, ORCIDs & funder DOIs."""
+        return await self.run_actor(
+            "crossref-grant-funded-labs",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                funder_doi=funder_doi,
+                from_pub_date=from_pub_date,
+                require_affiliation=require_affiliation,
+                max_works=max_works,
+            ),
+        )
+
+    async def resolve_wikidata_entities(
+        self,
+        *,
+        tickers: Sequence[str] | None = None,
+        company_names: Sequence[str] | None = None,
+        discover_mode: bool | None = None,
+        max_companies: int | None = None,
+        require_lei_and_cik: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``wikidata-company-entity-graph`` for LEI, SEC CIK, ISIN & corporate parent trees."""
+        return await self.run_actor(
+            "wikidata-company-entity-graph",
+            _clean_camel_kwargs(
+                extra_input,
+                tickers=tickers,
+                company_names=company_names,
+                discover_mode=discover_mode,
+                max_companies=max_companies,
+                require_lei_and_cik=require_lei_and_cik,
+            ),
+        )
+
+    async def extract_podcast_episode_sponsors(
+        self,
+        *,
+        search_terms: Sequence[str] | None = None,
+        rss_feed_urls: Sequence[str] | None = None,
+        country: str | None = None,
+        max_podcasts_per_term: int | None = None,
+        max_episodes_per_podcast: int | None = None,
+        only_sponsored_episodes: bool | None = None,
+        resolve_sponsor_redirects: bool | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``apple-podcasts-episode-sponsors`` for podcast sponsors, promo codes & host emails.
+
+        Pass ``search_terms=[]`` when querying solely via ``rss_feed_urls``.
+        """
+        return await self.run_actor(
+            "apple-podcasts-episode-sponsors",
+            _clean_camel_kwargs(
+                extra_input,
+                search_terms=search_terms,
+                rss_feed_urls=rss_feed_urls,
+                country=country,
+                max_podcasts_per_term=max_podcasts_per_term,
+                max_episodes_per_podcast=max_episodes_per_podcast,
+                only_sponsored_episodes=only_sponsored_episodes,
+                resolve_sponsor_redirects=resolve_sponsor_redirects,
+            ),
+        )
+
+    async def scrape_firefox_cross_market_addons(
+        self,
+        *,
+        search_queries: Sequence[str] | None = None,
+        category: str | None = None,
+        sort_by: str | None = None,
+        min_daily_users: int | None = None,
+        max_addons_per_query: int | None = None,
+        check_chrome_store: bool | None = None,
+        stale_only: bool | None = None,
+        stale_min_users: int | None = None,
+        stale_days_threshold: int | None = None,
+        locale: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``chrome-firefox-addon-cross-market`` for Firefox Add-ons & Chrome cross-market deal intel."""
+        return await self.run_actor(
+            "chrome-firefox-addon-cross-market",
+            _clean_camel_kwargs(
+                extra_input,
+                search_queries=search_queries,
+                category=category,
+                sort_by=sort_by,
+                min_daily_users=min_daily_users,
+                max_addons_per_query=max_addons_per_query,
+                check_chrome_store=check_chrome_store,
+                stale_only=stale_only,
+                stale_min_users=stale_min_users,
+                stale_days_threshold=stale_days_threshold,
+                locale=locale,
+            ),
+        )
+
+    async def find_nih_biotech_grants(
+        self,
+        *,
+        search_query: str | None = None,
+        fiscal_years: Sequence[int] | None = None,
+        min_award_amount_usd: int | None = None,
+        small_business_only: bool | None = None,
+        max_projects: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nih-reporter-biotech-grants`` for NIH RePORTER funded biotech labs, PIs & SBIR/STTR awards."""
+        return await self.run_actor(
+            "nih-reporter-biotech-grants",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                fiscal_years=fiscal_years,
+                min_award_amount_usd=min_award_amount_usd,
+                small_business_only=small_business_only,
+                max_projects=max_projects,
+            ),
+        )
+
+    async def monitor_federal_register(
+        self,
+        *,
+        search_query: str | None = None,
+        document_types: Sequence[str] | None = None,
+        days_back: int | None = None,
+        max_documents: int | None = None,
+        agencies: Sequence[str] | None = None,
+        cfr_title: str | None = None,
+        significant_only: bool | None = None,
+        open_comments_only: bool | None = None,
+        sort_order: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``federal-register-reg-intel`` for US Federal Register rules, EOs, CFR citations & dockets."""
+        return await self.run_actor(
+            "federal-register-reg-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                document_types=document_types,
+                days_back=days_back,
+                max_documents=max_documents,
+                agencies=agencies,
+                cfr_title=cfr_title,
+                significant_only=significant_only,
+                open_comments_only=open_comments_only,
+                sort_order=sort_order,
+            ),
+        )
+
+    async def fetch_epa_echo_compliance(
+        self,
+        *,
+        states: Sequence[str] | None = None,
+        only_with_violations: bool | None = None,
+        facility_name_filter: str | None = None,
+        max_facilities: int | None = None,
+        sort_by: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``epa-echo-compliance-intel`` for US EPA ECHO facility violations, penalties & enforcement."""
+        return await self.run_actor(
+            "epa-echo-compliance-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                states=states,
+                only_with_violations=only_with_violations,
+                facility_name_filter=facility_name_filter,
+                max_facilities=max_facilities,
+                sort_by=sort_by,
+            ),
+        )
+
+    async def monitor_openfda_maude_events(
+        self,
+        *,
+        search_query: str | None = None,
+        event_type: str | None = None,
+        max_events: int | None = None,
+        manufacturer_name: str | None = None,
+        product_code: str | None = None,
+        date_from: str | None = None,
+        date_to: str | None = None,
+        openfda_api_key: str | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-maude-device-events`` for FDA MAUDE medical device malfunctions, injuries & deaths."""
+        return await self.run_actor(
+            "openfda-maude-device-events",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                event_type=event_type,
+                max_events=max_events,
+                manufacturer_name=manufacturer_name,
+                product_code=product_code,
+                date_from=date_from,
+                date_to=date_to,
+                openfda_api_key=openfda_api_key,
             ),
         )

@@ -63,18 +63,49 @@ EXPECTED_SLUGS = {
     "mastodon-fediverse-leads",
     "sitemap-jsonld-extractor",
     "devto-author-sponsor-leads",
+    "sec-form4-insider-trading",
+    "sec-13f-hedge-fund-holdings",
+    "sec-8k-material-events",
+    "worldbank-procurement-tenders",
+    "eu-ted-public-tenders",
+    "nvd-cisa-kev-vuln-intel",
+    "crossref-grant-funded-labs",
+    "wikidata-company-entity-graph",
+    "apple-podcasts-episode-sponsors",
+    "chrome-firefox-addon-cross-market",
+    "nih-reporter-biotech-grants",
+    "federal-register-reg-intel",
+    "epa-echo-compliance-intel",
+    "openfda-maude-device-events",
+}
+
+HARD_PROTOCOL_PRICES = {
+    "sec-form4-insider-trading": 0.003,
+    "sec-13f-hedge-fund-holdings": 0.0035,
+    "sec-8k-material-events": 0.003,
+    "worldbank-procurement-tenders": 0.002,
+    "eu-ted-public-tenders": 0.0025,
+    "nvd-cisa-kev-vuln-intel": 0.0025,
+    "crossref-grant-funded-labs": 0.0022,
+    "wikidata-company-entity-graph": 0.0025,
+    "apple-podcasts-episode-sponsors": 0.0025,
+    "chrome-firefox-addon-cross-market": 0.002,
+    "nih-reporter-biotech-grants": 0.003,
+    "federal-register-reg-intel": 0.002,
+    "epa-echo-compliance-intel": 0.0025,
+    "openfda-maude-device-events": 0.0025,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 25 Actors)
+# 1. Catalog & Client Method Coverage (All 39 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_25_actors() -> None:
-    assert len(ACTORS) == 25
+def test_catalog_contains_all_39_actors() -> None:
+    assert len(ACTORS) == 39
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 25
+    assert len({a.method_name for a in ACTORS}) == 39
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -85,13 +116,31 @@ def test_catalog_contains_all_25_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_25_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_39_typed_methods_exist_on_sync_and_async_clients() -> None:
+    import inspect
+
     for actor in ACTORS:
         sync_fn = getattr(B2BLeadsClient, actor.method_name, None)
         async_fn = getattr(AsyncB2BLeadsClient, actor.method_name, None)
         assert callable(sync_fn), f"Missing sync method {actor.method_name}"
         assert callable(async_fn), f"Missing async method {actor.method_name}"
         assert asyncio.iscoroutinefunction(async_fn), f"{actor.method_name} must be async"
+        if actor.slug in HARD_PROTOCOL_PRICES:
+            assert sync_fn.__doc__ and actor.slug in sync_fn.__doc__
+            assert async_fn.__doc__ and actor.slug in async_fn.__doc__
+            sync_params = [
+                p for p in inspect.signature(sync_fn).parameters if p not in ("self", "extra_input")
+            ]
+            async_params = [
+                p for p in inspect.signature(async_fn).parameters if p not in ("self", "extra_input")
+            ]
+            assert sync_params == async_params
+            schema_props = set(actor.input_schema.get("properties", {}).keys())
+            camel_params = {
+                p.split("_")[0] + "".join(part.capitalize() for part in p.split("_")[1:])
+                for p in sync_params
+            }
+            assert camel_params == schema_props
 
 
 def test_catalog_lookup_and_cost_estimation() -> None:
@@ -105,6 +154,16 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 3
+    assert len(list_actors(category="Financial")) == 3
+
+    for slug, expected_price in HARD_PROTOCOL_PRICES.items():
+        hard_spec = get_actor(slug)
+        assert get_actor(f"{APIFY_USERNAME}~{slug}") == hard_spec
+        assert get_actor(hard_spec.method_name) == hard_spec
+        assert hard_spec.price_per_item_usd == pytest.approx(expected_price)
+        hard_est = estimate_actor_cost(slug, 1000)
+        assert hard_est.estimated_cost_usd == pytest.approx(expected_price * 1000)
+        assert hard_est.store_url == f"https://apify.com/{APIFY_USERNAME}/{slug}"
 
 
 # ---------------------------------------------------------------------------
@@ -166,6 +225,60 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
         "https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items",
         "https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items",
     ]
+
+
+def test_sync_client_all_14_hard_protocol_methods_mock_transport() -> None:
+    requests_log: list[tuple[str, dict[str, Any], str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests_log.append(
+            (
+                str(request.url),
+                json.loads(request.content.decode("utf-8")),
+                request.headers.get("Authorization", ""),
+            )
+        )
+        return httpx.Response(200, json=[{"verified": True}])
+
+    transport = httpx.MockTransport(handler)
+    with B2BLeadsClient(token="tok_hard_protocol", transport=transport) as client:
+        client.fetch_sec_form4_insider_trades(tickers=["NVDA"], min_transaction_value_usd=100000)
+        client.fetch_sec_13f_holdings(manager_ciks=["0001067983"], issuer_filter="APPLE", max_filings=1)
+        client.fetch_sec_8k_material_events(tickers=[], search_query="cybersecurity", item_filter=["1.05"])
+        client.find_worldbank_tenders(search_query="cybersecurity", country_filter="Rwanda", max_notices=10)
+        client.find_eu_ted_tenders(country_code="DEU", cpv_codes=["48000000"], active_only=True)
+        client.fetch_nvd_cisa_kev_vulns(keyword_search="cisco", min_cvss_score=9.0, cvss_v3_severity="CRITICAL")
+        client.find_crossref_grant_labs(search_query="CRISPR", require_affiliation=True, max_works=15)
+        client.resolve_wikidata_entities(tickers=["AAPL"], company_names=["Stripe"], require_lei_and_cik=True)
+        client.extract_podcast_episode_sponsors(search_terms=["My First Million"], only_sponsored_episodes=True)
+        client.scrape_firefox_cross_market_addons(search_queries=["seo"], check_chrome_store=True, stale_only=True)
+        client.find_nih_biotech_grants(search_query="CAR-T", fiscal_years=[2026], small_business_only=True)
+        client.monitor_federal_register(search_query="semiconductor", significant_only=True, open_comments_only=True)
+        client.fetch_epa_echo_compliance(states=["CA"], facility_name_filter="REFINERY", sort_by="totalPenalties")
+        client.monitor_openfda_maude_events(search_query="insulin pump", event_type="Injury", product_code="QFG")
+
+    assert len(requests_log) == 14
+    expected_calls = [
+        ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
+        ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
+        ("sec-8k-material-events", {"tickers": [], "searchQuery": "cybersecurity", "itemFilter": ["1.05"]}),
+        ("worldbank-procurement-tenders", {"searchQuery": "cybersecurity", "countryFilter": "Rwanda", "maxNotices": 10}),
+        ("eu-ted-public-tenders", {"countryCode": "DEU", "cpvCodes": ["48000000"], "activeOnly": True}),
+        ("nvd-cisa-kev-vuln-intel", {"keywordSearch": "cisco", "minCvssScore": 9.0, "cvssV3Severity": "CRITICAL"}),
+        ("crossref-grant-funded-labs", {"searchQuery": "CRISPR", "requireAffiliation": True, "maxWorks": 15}),
+        ("wikidata-company-entity-graph", {"tickers": ["AAPL"], "companyNames": ["Stripe"], "requireLeiAndCik": True}),
+        ("apple-podcasts-episode-sponsors", {"searchTerms": ["My First Million"], "onlySponsoredEpisodes": True}),
+        ("chrome-firefox-addon-cross-market", {"searchQueries": ["seo"], "checkChromeStore": True, "staleOnly": True}),
+        ("nih-reporter-biotech-grants", {"searchQuery": "CAR-T", "fiscalYears": [2026], "smallBusinessOnly": True}),
+        ("federal-register-reg-intel", {"searchQuery": "semiconductor", "significantOnly": True, "openCommentsOnly": True}),
+        ("epa-echo-compliance-intel", {"states": ["CA"], "facilityNameFilter": "REFINERY", "sortBy": "totalPenalties"}),
+        ("openfda-maude-device-events", {"searchQuery": "insulin pump", "eventType": "Injury", "productCode": "QFG"}),
+    ]
+    for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
+        assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
+        assert auth == "Bearer tok_hard_protocol"
+        for key, val in expected_subset.items():
+            assert payload[key] == val
 
 
 def test_sync_client_error_handling_and_retries(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -288,6 +401,44 @@ def test_async_client_request_bearer_auth_and_retry() -> None:
     assert body["includeWhois"] is True
 
 
+def test_async_client_hard_protocol_methods_mock_transport() -> None:
+    captured: list[tuple[str, dict[str, Any], str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.append(
+            (
+                str(request.url),
+                json.loads(request.content.decode("utf-8")),
+                request.headers.get("Authorization", ""),
+            )
+        )
+        return httpx.Response(200, json=[{"ok": True}])
+
+    async def _run() -> None:
+        transport = httpx.MockTransport(handler)
+        async with AsyncB2BLeadsClient(token="apify_async_hard", transport=transport) as client:
+            await client.fetch_sec_form4_insider_trades(search_query="10b5-1", max_transactions=10)
+            await client.find_eu_ted_tenders(country_code="FRA", days_back=30)
+            await client.fetch_nvd_cisa_kev_vulns(cve_id="CVE-2026-131524", include_epss=True)
+            await client.find_nih_biotech_grants(search_query="mRNA", small_business_only=True)
+            await client.monitor_openfda_maude_events(manufacturer_name="Tandem Diabetes Care", max_events=5)
+
+    asyncio.run(_run())
+    assert len(captured) == 5
+    expected = [
+        ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
+        ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
+        ("nvd-cisa-kev-vuln-intel", {"cveId": "CVE-2026-131524", "includeEpss": True}),
+        ("nih-reporter-biotech-grants", {"searchQuery": "mRNA", "smallBusinessOnly": True}),
+        ("openfda-maude-device-events", {"manufacturerName": "Tandem Diabetes Care", "maxEvents": 5}),
+    ]
+    for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
+        assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
+        assert auth == "Bearer apify_async_hard"
+        for key, val in expected_subset.items():
+            assert payload[key] == val
+
+
 # ---------------------------------------------------------------------------
 # 4. CSV & JSONL Exporters (Nested Dicts & Lists Flattening)
 # ---------------------------------------------------------------------------
@@ -340,7 +491,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 25
+    assert len(openai_tools) == 39
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -349,17 +500,24 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 25
+    assert len(anthropic_tools) == 39
     assert all("input_schema" in t for t in anthropic_tools)
 
+    dispatched_urls: list[str] = []
+
     def handler(request: httpx.Request) -> httpx.Response:
+        dispatched_urls.append(str(request.url))
+        if "sec-form4-insider-trading" in str(request.url):
+            return httpx.Response(200, json=[{"ticker": "NVDA", "transactionCode": "S"}])
+        if "nvd-cisa-kev-vuln-intel" in str(request.url):
+            return httpx.Response(200, json=[{"cveId": "CVE-2026-131524", "isCisaKev": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 25
-        assert len(build_langchain_tools(client)) == 25
-        assert len(build_crewai_tools(client)) == 25
+        assert len(agent_tools) == 39
+        assert len(build_langchain_tools(client)) == 39
+        assert len(build_crewai_tools(client)) == 39
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -368,6 +526,21 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             json.dumps({"queries": ["b2b saas"], "requireEmail": True}),
         )
         assert res[0]["email"] == "host@saasweekly.fm"
+
+        # Dispatch Hard-Protocol tools
+        res_sec = dispatch_tool_call(
+            client,
+            "fetch_sec_form4_insider_trades",
+            json.dumps({"tickers": ["NVDA"], "maxTransactions": 5}),
+        )
+        assert res_sec[0]["ticker"] == "NVDA"
+
+        res_nvd = dispatch_tool_call(
+            client,
+            "fetch_nvd_cisa_kev_vulns",
+            {"onlyCisaKev": True, "minCvssScore": 9.0},
+        )
+        assert res_nvd[0]["isCisaKev"] is True
 
         # FastMCP mock registration
         registered_map: dict[str, Any] = {}
@@ -381,10 +554,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 25
-        assert len(registered_map) == 25
+        assert len(names) == 39
+        assert len(registered_map) == 39
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
+        _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
+        assert mcp_sec({"tickers": ["NVDA"]})[0]["transactionCode"] == "S"
 
 
 # ---------------------------------------------------------------------------
@@ -403,12 +578,14 @@ def test_cli_list_info_cost_and_export_csv(
     assert APIFY_STORE_PROFILE_URL in out
     assert "sec-form-d-startup-leads" in out
     assert "devto-author-sponsor-leads" in out
+    assert "sec-form4-insider-trading" in out
+    assert "openfda-maude-device-events" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 25
+    assert len(catalog_json) == 39
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -422,6 +599,11 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     cost_json = json.loads(capsys.readouterr().out)
     assert cost_json["estimated_cost_usd"] == pytest.approx(5.0)
+
+    rc = cli_main(["cost", "sec-13f-hedge-fund-holdings", "--items", "1000", "--json"])
+    assert rc == 0
+    hard_cost_json = json.loads(capsys.readouterr().out)
+    assert hard_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

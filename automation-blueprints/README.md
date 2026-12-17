@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 25 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 39 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 12 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 8 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 18 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 12 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (12 Ready-to-Import Blueprints)
+## 1. n8n Workflows (18 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -35,10 +35,16 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 10 | [`10-appstore-playstore-1star-churn-monitor.json`](./n8n/10-appstore-playstore-1star-churn-monitor.json) | `appstore-aso-reviews`, `google-play-reviews-intel` | Parallel iOS & Android 1–2 star churn review monitor alerting Slack & Sheets |
 | 11 | [`11-openfda-recall-compliance-alert.json`](./n8n/11-openfda-recall-compliance-alert.json) | `openfda-recalls-intel` | Daily OpenFDA Class I drug/device/food recall compliance alert pipeline |
 | 12 | [`12-devtools-oss-maintainer-outreach.json`](./n8n/12-devtools-oss-maintainer-outreach.json) | `devtools-maintainer-leads` | npm, PyPI & Docker Hub open-source maintainer email sourcing for DevRel & sponsorships |
+| 13 | [`13-sec-form4-8k-13f-quant-event-alerts.json`](./n8n/13-sec-form4-8k-13f-quant-event-alerts.json) | `sec-form4-insider-trading`, `sec-8k-material-events`, `sec-13f-hedge-fund-holdings` | 3-feed SEC EDGAR quant stream combining insider buys/sells, 8-K M&A/cyber events & 13F whale positions |
+| 14 | [`14-worldbank-eu-ted-global-tender-radar.json`](./n8n/14-worldbank-eu-ted-global-tender-radar.json) | `worldbank-procurement-tenders`, `eu-ted-public-tenders` | Parallel World Bank & EU TED procurement radar normalizing buyer emails & budgets |
+| 15 | [`15-nvd-cisa-kev-epss-ciso-alert.json`](./n8n/15-nvd-cisa-kev-epss-ciso-alert.json) | `nvd-cisa-kev-vuln-intel` | NVD CVE 2.0 + CISA KEV remediation deadlines + EPSS exploit probability CISO alerts |
+| 16 | [`16-nih-crossref-biotech-lab-outbound.json`](./n8n/16-nih-crossref-biotech-lab-outbound.json) | `nih-reporter-biotech-grants`, `crossref-grant-funded-labs` | Grant-funded biotech lab & PI outbound fusing NIH RePORTER awards & Crossref papers |
+| 17 | [`17-apple-podcasts-sponsor-adtech-prospecting.json`](./n8n/17-apple-podcasts-sponsor-adtech-prospecting.json) | `apple-podcasts-episode-sponsors` | Extracts active podcast sponsor domains, promo codes & landing URLs for Ad-Tech sales |
+| 18 | [`18-cross-market-extension-micro-pe-sourcer.json`](./n8n/18-cross-market-extension-micro-pe-sourcer.json) | `chrome-firefox-addon-cross-market` | Stale high-traffic Firefox + Chrome cross-market browser extensions for Micro-PE deal sourcing |
 
 ---
 
-## 2. Make.com Blueprints (8 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (12 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -50,6 +56,10 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 06 | [`06-unified-ats-jobs-monitor.json`](./make/06-unified-ats-jobs-monitor.json) | `unified-ats-jobs-scraper` | HTTP -> Iterator -> Router -> Google Sheets + Slack |
 | 07 | [`07-google-news-pr-alerts.json`](./make/07-google-news-pr-alerts.json) | `google-news-pr-monitor` | HTTP -> Iterator -> Router -> Google Sheets + Slack |
 | 08 | [`08-dexscreener-new-token-socials.json`](./make/08-dexscreener-new-token-socials.json) | `dexscreener-token-intel` | HTTP -> Iterator -> Router (>= \$5K Liq) -> Google Sheets + Slack |
+| 09 | [`09-sec-form4-insider-alerts.json`](./make/09-sec-form4-insider-alerts.json) | `sec-form4-insider-trading` | HTTP -> Iterator -> Router (>= \$100K Trade) -> Google Sheets + Slack |
+| 10 | [`10-nvd-cisa-kev-ciso-alerts.json`](./make/10-nvd-cisa-kev-ciso-alerts.json) | `nvd-cisa-kev-vuln-intel` | HTTP -> Iterator -> Router (CVSS >= 7.0) -> Google Sheets + Slack |
+| 11 | [`11-eu-ted-public-tenders-radar.json`](./make/11-eu-ted-public-tenders-radar.json) | `eu-ted-public-tenders` | HTTP -> Iterator -> Router (Has Buyer Email) -> Google Sheets + Slack |
+| 12 | [`12-wikidata-company-entity-enricher.json`](./make/12-wikidata-company-entity-enricher.json) | `wikidata-company-entity-graph` | HTTP -> Iterator -> Router (Has LEI) -> Google Sheets + Slack |
 
 ---
 
@@ -71,5 +81,30 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## Explore All 25 Commercial Actors
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (14 New APIs)
+
+All 14 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+
+`POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
+
+| # | Actor Slug | Price / 1k | Minimal Trigger Payload | Docs & Apify Store |
+|---:|---|---:|---|---|
+| 01 | `sec-form4-insider-trading` | `$3.00` | `{"tickers": ["NVDA", "AAPL"], "transactionCodes": ["P", "S"], "maxTransactions": 20}` | [Docs](../docs/tools/sec-form4-insider-trading.html) · [Store](https://apify.com/murmuring_booth/sec-form4-insider-trading) |
+| 02 | `sec-13f-hedge-fund-holdings` | `$3.50` | `{"managerCiks": ["0001067983", "0001336528"], "maxHoldingsPerFiling": 25}` | [Docs](../docs/tools/sec-13f-hedge-fund-holdings.html) · [Store](https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings) |
+| 03 | `sec-8k-material-events` | `$3.00` | `{"tickers": ["NVDA", "MSFT", "AAPL"], "daysBack": 60, "maxFilings": 20}` | [Docs](../docs/tools/sec-8k-material-events.html) · [Store](https://apify.com/murmuring_booth/sec-8k-material-events) |
+| 04 | `worldbank-procurement-tenders` | `$2.00` | `{"searchQuery": "software", "maxNotices": 20}` | [Docs](../docs/tools/worldbank-procurement-tenders.html) · [Store](https://apify.com/murmuring_booth/worldbank-procurement-tenders) |
+| 05 | `eu-ted-public-tenders` | `$2.50` | `{"searchQuery": "software", "activeOnly": true, "daysBack": 60, "maxNotices": 20}` | [Docs](../docs/tools/eu-ted-public-tenders.html) · [Store](https://apify.com/murmuring_booth/eu-ted-public-tenders) |
+| 06 | `nvd-cisa-kev-vuln-intel` | `$2.50` | `{"onlyCisaKev": true, "minCvssScore": 7.0, "includeEpss": true, "maxResults": 20}` | [Docs](../docs/tools/nvd-cisa-kev-vuln-intel.html) · [Store](https://apify.com/murmuring_booth/nvd-cisa-kev-vuln-intel) |
+| 07 | `crossref-grant-funded-labs` | `$2.20` | `{"searchQuery": "CRISPR", "fromPubDate": "2025-01-01", "maxWorks": 20}` | [Docs](../docs/tools/crossref-grant-funded-labs.html) · [Store](https://apify.com/murmuring_booth/crossref-grant-funded-labs) |
+| 08 | `wikidata-company-entity-graph` | `$2.50` | `{"tickers": ["AAPL", "MSFT", "NVDA"], "discoverMode": true, "maxCompanies": 20}` | [Docs](../docs/tools/wikidata-company-entity-graph.html) · [Store](https://apify.com/murmuring_booth/wikidata-company-entity-graph) |
+| 09 | `apple-podcasts-episode-sponsors` | `$2.50` | `{"searchTerms": ["My First Million"], "onlySponsoredEpisodes": true, "maxEpisodesPerPodcast": 15}` | [Docs](../docs/tools/apple-podcasts-episode-sponsors.html) · [Store](https://apify.com/murmuring_booth/apple-podcasts-episode-sponsors) |
+| 10 | `chrome-firefox-addon-cross-market` | `$2.00` | `{"searchQueries": ["productivity", "seo"], "minDailyUsers": 1000, "maxAddonsPerQuery": 15}` | [Docs](../docs/tools/chrome-firefox-addon-cross-market.html) · [Store](https://apify.com/murmuring_booth/chrome-firefox-addon-cross-market) |
+| 11 | `nih-reporter-biotech-grants` | `$3.00` | `{"searchQuery": "CRISPR", "fiscalYears": [2025, 2026], "minAwardAmountUsd": 100000, "maxProjects": 20}` | [Docs](../docs/tools/nih-reporter-biotech-grants.html) · [Store](https://apify.com/murmuring_booth/nih-reporter-biotech-grants) |
+| 12 | `federal-register-reg-intel` | `$2.00` | `{"searchQuery": "artificial intelligence", "documentTypes": ["RULE", "PRORULE"], "daysBack": 180, "maxDocuments": 20}` | [Docs](../docs/tools/federal-register-reg-intel.html) · [Store](https://apify.com/murmuring_booth/federal-register-reg-intel) |
+| 13 | `epa-echo-compliance-intel` | `$2.50` | `{"states": ["CA", "TX"], "onlyWithViolations": true, "sortBy": "totalPenalties", "maxFacilities": 20}` | [Docs](../docs/tools/epa-echo-compliance-intel.html) · [Store](https://apify.com/murmuring_booth/epa-echo-compliance-intel) |
+| 14 | `openfda-maude-device-events` | `$2.50` | `{"searchQuery": "insulin pump", "maxEvents": 20}` | [Docs](../docs/tools/openfda-maude-device-events.html) · [Store](https://apify.com/murmuring_booth/openfda-maude-device-events) |
+
+---
+
+## Explore All 39 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

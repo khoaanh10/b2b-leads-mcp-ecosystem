@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **25 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **39 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **25 typed convenience methods:** Full autocomplete for every Actor.
+- **39 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 25 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 39 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 25 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 39 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 25 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 39 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 25 Actors in One Line)
+#### FastMCP Server (All 39 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 25 Actors with Pay-Per-Event pricing
+# List all 39 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 25 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 39 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -174,6 +174,20 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 23 | [`mastodon-fediverse-leads`](https://apify.com/murmuring_booth/mastodon-fediverse-leads) | `$0.0012` | `find_mastodon_fediverse_leads` | Mastodon hashtag monitor & creator verified `rel=me` websites |
 | 24 | [`sitemap-jsonld-extractor`](https://apify.com/murmuring_booth/sitemap-jsonld-extractor) | `$0.0014` | `extract_sitemap_jsonld` | Universal `robots.txt`/`sitemap.xml` & Schema.org JSON-LD product/article extractor |
 | 25 | [`devto-author-sponsor-leads`](https://apify.com/murmuring_booth/devto-author-sponsor-leads) | `$0.0015` | `find_devto_author_leads` | Dev.to top technical writers with GitHub, Twitter/X & website links |
+| 26 | [`sec-form4-insider-trading`](https://apify.com/murmuring_booth/sec-form4-insider-trading) | `$0.0030` | `fetch_sec_form4_insider_trades` | SEC EDGAR Form 4 executive buy/sell insider transactions, share prices, USD values & 10b5-1 plan flags |
+| 27 | [`sec-13f-hedge-fund-holdings`](https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings) | `$0.0035` | `fetch_sec_13f_holdings` | SEC EDGAR Form 13F-HR institutional holdings with normalized USD values, CUSIPs, Put/Call & voting authority |
+| 28 | [`sec-8k-material-events`](https://apify.com/murmuring_booth/sec-8k-material-events) | `$0.0030` | `fetch_sec_8k_material_events` | SEC EDGAR Form 8-K material events: M&A deals (1.01/2.01), cyber incidents (1.05) & exec changes (5.02) |
+| 29 | [`worldbank-procurement-tenders`](https://apify.com/murmuring_booth/worldbank-procurement-tenders) | `$0.0020` | `find_worldbank_tenders` | World Bank public procurement tenders, RFPs & contract awards with agency contacts, emails, budgets & winners |
+| 30 | [`eu-ted-public-tenders`](https://apify.com/murmuring_booth/eu-ted-public-tenders) | `$0.0025` | `find_eu_ted_tenders` | Official EU TED v3 public procurement tenders & awards with buyer emails, CPV codes, budgets & winners |
+| 31 | [`nvd-cisa-kev-vuln-intel`](https://apify.com/murmuring_booth/nvd-cisa-kev-vuln-intel) | `$0.0025` | `fetch_nvd_cisa_kev_vulns` | NIST NVD CVE 2.0 CVSS/CPE/CWE, CISA KEV deadlines & ransomware flags, plus FIRST.org EPSS probabilities |
+| 32 | [`crossref-grant-funded-labs`](https://apify.com/murmuring_booth/crossref-grant-funded-labs) | `$0.0022` | `find_crossref_grant_labs` | Crossref grant-funded R&D labs, Principal Investigators, ORCID URLs, award numbers & funder DOIs |
+| 33 | [`wikidata-company-entity-graph`](https://apify.com/murmuring_booth/wikidata-company-entity-graph) | `$0.0025` | `resolve_wikidata_entities` | Wikidata SPARQL corporate entity graph: LEI, SEC CIK, ISIN, tickers, parent/subsidiary trees & websites |
+| 34 | [`apple-podcasts-episode-sponsors`](https://apify.com/murmuring_booth/apple-podcasts-episode-sponsors) | `$0.0025` | `extract_podcast_episode_sponsors` | Podcast episode sponsors, clean advertiser domains, promo codes, tracking URLs & host emails via RSS |
+| 35 | [`chrome-firefox-addon-cross-market`](https://apify.com/murmuring_booth/chrome-firefox-addon-cross-market) | `$0.0020` | `scrape_firefox_cross_market_addons` | Mozilla AMO v5 Firefox Add-ons intel with Chrome Web Store cross-market checks & Micro-PE staleness flags |
+| 36 | [`nih-reporter-biotech-grants`](https://apify.com/murmuring_booth/nih-reporter-biotech-grants) | `$0.0030` | `find_nih_biotech_grants` | NIH RePORTER v2 funded biotech labs, Principal Investigators, SBIR/STTR awards & grant amounts |
+| 37 | [`federal-register-reg-intel`](https://apify.com/murmuring_booth/federal-register-reg-intel) | `$0.0020` | `monitor_federal_register` | US Federal Register Rules, Proposed Rules, Executive Orders, CFR citations, RINs & comment deadlines |
+| 38 | [`epa-echo-compliance-intel`](https://apify.com/murmuring_booth/epa-echo-compliance-intel) | `$0.0025` | `fetch_epa_echo_compliance` | US EPA ECHO Clean Water Act facility violations, enforcement actions, penalties & SIC/NAICS geolocation |
+| 39 | [`openfda-maude-device-events`](https://apify.com/murmuring_booth/openfda-maude-device-events) | `$0.0025` | `monitor_openfda_maude_events` | Official FDA MAUDE medical device malfunction, injury & death reports with manufacturers & clinical narratives |
 
 ---
 

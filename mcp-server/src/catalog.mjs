@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 25 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 39 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -1229,6 +1229,795 @@ const rawActors = [
       required: ['tags'],
     },
   },
+  {
+    toolName: 'sec_form4_insider_trading',
+    slug: 'sec-form4-insider-trading',
+    title: 'SEC Form 4 Insider Trading & Executive Transactions API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract real-time SEC EDGAR Form 4 executive buy/sell insider transactions, share prices, USD values, post-trade holdings, and 10b5-1 plan flags by ticker or EFTS search ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tickers: {
+          type: 'array',
+          description:
+            'Optional list of US stock ticker symbols (e.g. NVDA, AAPL). When empty, the Actor uses SEC EDGAR EFTS full-text Form 4 search across all issuers.',
+          items: { type: 'string' },
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query for SEC EDGAR EFTS search (e.g. company name, insider name, or '10b5-1'). Runs market-wide EFTS search when tickers is empty, or filters filings when tickers is provided.",
+          default: '',
+        },
+        transactionCodes: {
+          type: 'array',
+          description:
+            'SEC Form 4 transaction codes to include: P (Open-Market Purchase), S (Open-Market Sale), A (Award/Grant), M (Exercise), F (Tax Withholding), G (Gift). Leave empty to return all codes.',
+          items: { type: 'string' },
+          default: ['P', 'S'],
+        },
+        daysBack: {
+          type: 'integer',
+          description: 'Lookback window in calendar days from today (UTC) based on SEC filing date.',
+          default: 45,
+          minimum: 1,
+          maximum: 3650,
+        },
+        maxTransactions: {
+          type: 'integer',
+          description: 'Maximum number of insider transaction records to extract and charge.',
+          default: 20,
+          minimum: 1,
+          maximum: 1000,
+        },
+        minTransactionValueUsd: {
+          type: 'number',
+          description:
+            'Exclude transactions whose total USD value (shares * pricePerShare) is below this threshold. Set to 0 to include all transactions.',
+          default: 0,
+          minimum: 0,
+        },
+        includeDerivatives: {
+          type: 'boolean',
+          description:
+            'Include Form 4 Table II derivative transactions (options, RSUs, warrants) alongside Table I non-derivative equity transactions.',
+          default: true,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_13f_hedge_fund_holdings',
+    slug: 'sec-13f-hedge-fund-holdings',
+    title: 'SEC 13F Hedge Fund & Institutional Portfolio Holdings API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Extract verified SEC EDGAR Form 13F-HR and 13F-HR/A institutional portfolio holdings by manager CIK or keyword search with USD values, CUSIPs, Put/Call options, and voting authority ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        managerCiks: {
+          type: 'array',
+          description:
+            "List of 10-digit SEC Central Index Keys (CIKs) for institutional investment managers (e.g. '0001067983' for Berkshire Hathaway, '0001336528' for Pershing Square, '0001649339' for Scion Asset Management).",
+          items: { type: 'string' },
+          default: ['0001067983', '0001336528'],
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Keyword, fund name, or security/issuer term searched via SEC EDGAR EFTS full-text index across Form 13F-HR and 13F-HR/A filings (e.g. 'Bridgewater', 'Citadel', 'NVIDIA'). When set, EFTS discovery runs alongside or instead of managerCiks.",
+          default: '',
+        },
+        issuerFilter: {
+          type: 'string',
+          description:
+            "Case-insensitive substring filter applied to issuerName or CUSIP (e.g. 'APPLE', 'NVIDIA', '037833100'). Leave empty to include all holdings.",
+          default: '',
+        },
+        maxHoldingsPerFiling: {
+          type: 'integer',
+          description: 'Maximum number of holding rows to extract per 13F filing, sorted largest USD position first.',
+          default: 25,
+          minimum: 1,
+          maximum: 5000,
+        },
+        maxFilings: {
+          type: 'integer',
+          description: 'Maximum number of Form 13F-HR / 13F-HR/A filings to inspect across the specified manager CIKs or EFTS search results.',
+          default: 2,
+          minimum: 1,
+          maximum: 100,
+        },
+        minPositionValueUsd: {
+          type: 'integer',
+          description:
+            'Only return holdings with normalized market value >= this exact USD amount (e.g. 1000000 for $1M+ positions, or 0 for all holdings).',
+          default: 0,
+          minimum: 0,
+        },
+        includeAmendments: {
+          type: 'boolean',
+          description: 'Include Form 13F-HR/A amendment filings alongside original 13F-HR holdings reports.',
+          default: true,
+        },
+        maxConcurrency: {
+          type: 'integer',
+          description: 'Maximum concurrent SEC EDGAR HTTP requests (1-5, globally throttled below 5 requests/second for SEC fair-access compliance).',
+          default: 3,
+          minimum: 1,
+          maximum: 5,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_8k_material_events',
+    slug: 'sec-8k-material-events',
+    title: 'SEC Form 8-K Material Events, M&A & Exec Changes API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract real-time SEC EDGAR Form 8-K material corporate events including M&A agreements (Item 1.01/2.01), cybersecurity incidents (Item 1.05), and executive changes (Item 5.02) by ticker or EFTS search ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tickers: {
+          type: 'array',
+          description:
+            'List of US stock ticker symbols (e.g. NVDA, MSFT, AAPL) or 10-digit CIKs. Leave empty ([]) to run a market-wide SEC EDGAR EFTS search across all filers.',
+          items: { type: 'string' },
+          default: ['NVDA', 'MSFT', 'AAPL'],
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query for SEC EDGAR EFTS search (e.g. 'cybersecurity', 'merger', or 'credit agreement'). Empty string fetches latest 8-K filings.",
+          default: '',
+        },
+        itemFilter: {
+          type: 'array',
+          description:
+            'Optional list of SEC Form 8-K Item codes to keep (e.g. 1.01, 1.05, 2.01, 2.02, 5.02, 7.01, 8.01). Leave empty ([]) to return all 8-K items.',
+          items: { type: 'string' },
+          default: [],
+        },
+        daysBack: {
+          type: 'integer',
+          description: 'Lookback window in calendar days from today (UTC) based on SEC filing date.',
+          default: 60,
+          minimum: 1,
+          maximum: 3650,
+        },
+        maxFilings: {
+          type: 'integer',
+          description: 'Maximum number of SEC Form 8-K filing records to extract and charge.',
+          default: 20,
+          minimum: 1,
+          maximum: 1000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'worldbank_procurement_tenders',
+    slug: 'worldbank-procurement-tenders',
+    title: 'World Bank Global Procurement Tenders & Contract Awards API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live World Bank public procurement tenders, RFPs, expressions of interest, and contract awards with parsed agency emails, phones, budgets, deadlines, and awarded bidders ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Keyword query to search across World Bank procurement notices, project titles, bid descriptions, and tender documents (e.g. 'software', 'cybersecurity', 'solar', 'bridge'). Leave empty to retrieve the latest notices globally.",
+          default: 'software',
+        },
+        noticeTypes: {
+          type: 'array',
+          description:
+            "Optional filter by notice type(s). Supported values: 'Invitation for Bids', 'Request for Expression of Interest', 'Contract Award', 'General Procurement Notice', 'Invitation for Prequalification'. Leave empty to include all notice types.",
+          items: { type: 'string' },
+          default: [],
+        },
+        countryFilter: {
+          type: 'string',
+          description:
+            "Optional World Bank project country or region name filter (e.g. 'India', 'Rwanda', 'Indonesia', 'Brazil', 'Kenya'). Leave empty to search all countries.",
+          default: '',
+        },
+        procurementGroups: {
+          type: 'array',
+          description:
+            "Optional filter by procurement group code(s): 'GO' (Goods), 'CW' (Works), 'CS' (Consulting Services), 'NC' (Non-consulting Services). Leave empty for all groups.",
+          items: { type: 'string' },
+          default: [],
+        },
+        maxNotices: {
+          type: 'integer',
+          description: 'Maximum number of procurement notices to extract and push to the dataset.',
+          default: 20,
+          minimum: 1,
+          maximum: 1000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'eu_ted_public_tenders',
+    slug: 'eu-ted-public-tenders',
+    title: 'EU TED Public Procurement Tenders & Contracts API (v3)',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Search official EU Tenders Electronic Daily (TED API v3) public procurement notices and contract awards with buyer emails, submission URLs, CPV codes, contract values, deadlines, and winner intelligence ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Plain keyword/phrase (automatically wrapped into TED v3 expert syntax, e.g. 'software', 'cloud computing', 'cybersecurity') OR a raw TED Expert Search query containing operators like '~', '=', '>=', '<=', 'IN', 'AND', or 'OR' (e.g. 'FT~software AND CY=DEU'). Leave empty to pull latest notices matching your filters.",
+          default: 'software',
+        },
+        countryCode: {
+          type: 'string',
+          description:
+            "Optional ISO 3166-1 alpha-3 buyer country code (e.g. 'DEU', 'FRA', 'POL', 'ESP', 'NLD') or comma-separated list (e.g. 'DEU,FRA'). Common 2-letter EU codes like 'DE' or 'FR' are also automatically mapped.",
+          default: '',
+        },
+        cpvCodes: {
+          type: 'array',
+          description:
+            "Optional Common Procurement Vocabulary (CPV) 8-digit classification codes to filter by (e.g. '48000000' for software packages, '72000000' for IT services).",
+          items: { type: 'string' },
+          default: [],
+        },
+        activeOnly: {
+          type: 'boolean',
+          description:
+            "When enabled, searches TED's ACTIVE scope and filters to open competition tenders (form-type=competition) unless overridden by your raw expert query. Disable to search all notices including historical tenders and contract award notices with winners.",
+          default: true,
+        },
+        daysBack: {
+          type: 'integer',
+          description:
+            'Lookback window in calendar days from today for the notice publication date (PD>=YYYYMMDD). Ignored if your raw expert query already specifies a PD date filter.',
+          default: 60,
+          minimum: 1,
+          maximum: 3650,
+        },
+        maxNotices: {
+          type: 'integer',
+          description: 'Maximum number of EU TED notices to extract and push to the dataset.',
+          default: 20,
+          minimum: 1,
+          maximum: 1000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nvd_cisa_kev_vuln_intel',
+    slug: 'nvd-cisa-kev-vuln-intel',
+    title: 'NVD CVE 2.0, CISA KEV & EPSS Vulnerability Compliance API',
+    category: 'B2B Enrichment & Security',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Defensive CISO/SOC/GRC vulnerability compliance feed uniting NIST NVD CVE 2.0 CVSS/CPE/CWE metadata, CISA KEV remediation deadlines & ransomware flags, and FIRST.org EPSS probabilities ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        onlyCisaKev: {
+          type: 'boolean',
+          description: "Restrict results to vulnerabilities listed in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+          default: true,
+        },
+        minCvssScore: {
+          type: 'number',
+          description: 'Filter vulnerabilities with CVSS base score greater than or equal to this threshold (0.0 to 10.0).',
+          default: 7.0,
+          minimum: 0,
+          maximum: 10,
+        },
+        maxResults: {
+          type: 'integer',
+          description: 'Maximum number of enriched defensive vulnerability records to return.',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+        keywordSearch: {
+          type: 'string',
+          description:
+            "Optional NVD keyword query (e.g., vendor, product, or technology such as 'openssl', 'microsoft', 'fortinet'). Leave empty for latest vulnerabilities.",
+          default: '',
+        },
+        includeEpss: {
+          type: 'boolean',
+          description: 'Enrich matched CVEs with live Exploit Prediction Scoring System (EPSS) probabilities and percentiles from FIRST.org.',
+          default: true,
+        },
+        cvssV3Severity: {
+          type: 'string',
+          description: 'Optional NIST NVD CVSS v3 severity filter. Keep ALL to filter purely by Minimum CVSS Base Score.',
+          enum: ['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'],
+          default: 'ALL',
+        },
+        cveId: {
+          type: 'string',
+          description: 'Optional exact CVE identifier to inspect (e.g., CVE-2022-32793). Overrides keyword pagination when provided.',
+          default: '',
+        },
+        nvdApiKey: {
+          type: 'string',
+          description: 'Optional NIST NVD API key for higher request throughput on large exports.',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'crossref_grant_funded_labs',
+    slug: 'crossref-grant-funded-labs',
+    title: 'Crossref Grant-Funded R&D Labs & Principal Investigators API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.0022,
+    description:
+      'Extract grant-funded research labs, Principal Investigators (PIs), ORCID profiles, grant award numbers, funder DOIs, and institutional affiliations from the Crossref Works API ($2.20 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Research topic, technology, target, or disease query matched across Crossref works (e.g. 'CRISPR', 'genomics', 'machine learning', 'mRNA'). Leave empty only when filtering solely by Funder DOI.",
+          default: 'CRISPR',
+        },
+        funderDoi: {
+          type: 'string',
+          description:
+            "Optional Crossref Funder Registry DOI to filter works backed by a specific grant agency (e.g. '10.13039/100000002' for NIH, '10.13039/100000001' for NSF, '10.13039/501100000781' for ERC, '10.13039/100010269' for Wellcome Trust).",
+          default: '',
+        },
+        fromPubDate: {
+          type: 'string',
+          description:
+            "Earliest publication date filter in YYYY-MM-DD, YYYY-MM, or YYYY format (Crossref from-pub-date filter, e.g. '2025-01-01').",
+          default: '2025-01-01',
+        },
+        requireAffiliation: {
+          type: 'boolean',
+          description:
+            'When enabled, adds Crossref filter has-affiliation:true so every returned record includes institutional/lab affiliation metadata.',
+          default: false,
+        },
+        maxWorks: {
+          type: 'integer',
+          description: 'Maximum number of grant-funded publication and lab records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'wikidata_company_entity_graph',
+    slug: 'wikidata-company-entity-graph',
+    title: 'Wikidata Corporate Entity Graph (LEI, ISIN, CIK, Ticker)',
+    category: 'B2B Enrichment & Security',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Resolve corporate entity graphs via Wikidata SPARQL including LEI, SEC CIK, ISIN, stock tickers, parent & subsidiary trees, headquarters, industries, and official websites ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tickers: {
+          type: 'array',
+          description: 'Stock ticker symbols to resolve via Wikidata P249 and exchange qualifiers P414/P249 (e.g., AAPL, MSFT, NVDA).',
+          items: { type: 'string' },
+          default: [],
+        },
+        companyNames: {
+          type: 'array',
+          description: 'Company names to search via Wikidata wbsearchentities with corporate disambiguation (e.g., Stripe, SpaceX, TSMC).',
+          items: { type: 'string' },
+          default: [],
+        },
+        discoverMode: {
+          type: 'boolean',
+          description:
+            'If resolved entity count is below maxCompanies, supplement with top Wikidata corporations carrying both SEC CIK (P5531) and LEI (P1278).',
+          default: true,
+        },
+        maxCompanies: {
+          type: 'integer',
+          description: 'Maximum number of enriched corporate entity records to emit.',
+          default: 20,
+          minimum: 1,
+          maximum: 500,
+        },
+        requireLeiAndCik: {
+          type: 'boolean',
+          description: 'Filter output records to include only entities with both a Legal Entity Identifier (P1278) and an SEC CIK (P5531).',
+          default: false,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'apple_podcasts_episode_sponsors',
+    slug: 'apple-podcasts-episode-sponsors',
+    title: 'Apple Podcasts Episode Sponsor, Promo Code & URL Extractor',
+    category: 'Creators & Media',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Extract podcast episode sponsors, clean sponsor domains, promo codes, tracking URLs, host emails, and ad-read snippets from Apple Podcasts and live RSS XML feeds ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchTerms: {
+          type: 'array',
+          description:
+            "List of podcast names or topics to search via the iTunes Podcast Search API (e.g., 'My First Million', 'The Tim Ferriss Show', 'Acquired', 'Lex Fridman').",
+          items: { type: 'string' },
+          default: ['My First Million', 'The Tim Ferriss Show'],
+        },
+        rssFeedUrls: {
+          type: 'array',
+          description: 'Optional list of direct podcast RSS XML feed URLs to parse alongside or instead of iTunes search results.',
+          items: { type: 'string' },
+          default: [],
+        },
+        country: {
+          type: 'string',
+          description: "Two-letter ISO country code for Apple Podcasts search (e.g., 'us', 'gb', 'ca', 'au').",
+          default: 'us',
+        },
+        maxPodcastsPerTerm: {
+          type: 'integer',
+          description: 'Maximum number of unique podcasts to resolve per search term from Apple Podcasts.',
+          default: 2,
+          minimum: 1,
+          maximum: 50,
+        },
+        maxEpisodesPerPodcast: {
+          type: 'integer',
+          description: 'Maximum number of most recent RSS episodes to inspect per podcast feed.',
+          default: 15,
+          minimum: 1,
+          maximum: 200,
+        },
+        onlySponsoredEpisodes: {
+          type: 'boolean',
+          description: 'When enabled, only episodes with detected sponsor URLs, sponsor domains, or promo codes are emitted.',
+          default: true,
+        },
+        resolveSponsorRedirects: {
+          type: 'boolean',
+          description:
+            'When enabled, resolves 1-hop HTTP redirect headers for podcast-owned sponsor shortlinks (such as link.<host>/...) to uncover the underlying advertiser domain.',
+          default: true,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'chrome_firefox_addon_cross_market',
+    slug: 'chrome-firefox-addon-cross-market',
+    title: 'Firefox & Cross-Market Browser Extension Deal Sourcing API',
+    category: 'App Store & Mobile',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract Firefox Add-ons intelligence from Mozilla AMO v5 with optional Chrome Web Store cross-market availability checks, Micro-PE staleness & permission flags, and developer leads ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQueries: {
+          type: 'array',
+          description:
+            'Keywords to search on Mozilla Add-ons (e.g. \'productivity\', \'seo\', \'privacy\'). Pass an empty string ("") inside the list to fetch top Firefox extensions globally.',
+          items: { type: 'string' },
+          default: ['productivity', 'seo'],
+        },
+        category: {
+          type: 'string',
+          description:
+            "Optional Mozilla Add-ons category slug to narrow results (e.g. 'web-development', 'privacy-security', 'search-tools', 'shopping').",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description: 'Mozilla Add-ons API v5 sort order.',
+          enum: ['users', 'rating', 'updated', 'hotness'],
+          default: 'users',
+        },
+        minDailyUsers: {
+          type: 'integer',
+          description: 'Only emit extensions with averageDailyUsers >= minDailyUsers.',
+          default: 1000,
+          minimum: 0,
+        },
+        maxAddonsPerQuery: {
+          type: 'integer',
+          description: 'Maximum number of matching Firefox extensions to collect per search query.',
+          default: 15,
+          minimum: 1,
+          maximum: 100,
+        },
+        checkChromeStore: {
+          type: 'boolean',
+          description:
+            'When enabled, performs a gently rate-limited lookup on Chrome Web Store public search to detect whether a matching Chrome extension exists.',
+          default: false,
+        },
+        staleOnly: {
+          type: 'boolean',
+          description: 'When enabled, output only extensions flagged with staleHighTrafficFlag=true.',
+          default: false,
+        },
+        staleMinUsers: {
+          type: 'integer',
+          description: 'Minimum averageDailyUsers threshold used to compute staleHighTrafficFlag.',
+          default: 10000,
+          minimum: 0,
+        },
+        staleDaysThreshold: {
+          type: 'integer',
+          description: 'Minimum daysSinceLastUpdate threshold used to compute staleHighTrafficFlag.',
+          default: 180,
+          minimum: 1,
+        },
+        locale: {
+          type: 'string',
+          description:
+            'Preferred locale code for localized extension names, summaries, and support URLs (falls back to default_locale or first available).',
+          default: 'en-US',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nih_reporter_biotech_grants',
+    slug: 'nih-reporter-biotech-grants',
+    title: 'NIH RePORTER Funded Biotech Labs & PI Grants API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract NIH RePORTER funded biotech labs, Principal Investigators (PIs), SBIR/STTR small-business awards, grant dollar amounts, abstracts, and institution locations via the official NIH RePORTER v2 API ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Research keyword, modality, target, or therapeutic area matched across NIH RePORTER titles, abstracts, and terms (e.g., 'CRISPR', 'mRNA', 'CAR-T', 'monoclonal antibody'). Leave empty to retrieve latest grants matching the remaining filters.",
+          default: 'CRISPR',
+        },
+        fiscalYears: {
+          type: 'array',
+          description: 'List of federal fiscal years to include (e.g., [2025, 2026]). Leave empty ([]) to search across all available fiscal years.',
+          items: { type: 'integer' },
+          default: [2025, 2026],
+        },
+        minAwardAmountUsd: {
+          type: 'integer',
+          description:
+            'Minimum total annual NIH grant award amount in USD (e.g., 100000 for $100k+ funded labs). Set to 0 to include all award amounts.',
+          default: 100000,
+          minimum: 0,
+          maximum: 2000000000,
+        },
+        smallBusinessOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, restricts results exclusively to SBIR/STTR commercial biotech grants (activity codes R41, R42, R43, and R44).',
+          default: false,
+        },
+        maxProjects: {
+          type: 'integer',
+          description: 'Maximum number of NIH RePORTER grant records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'federal_register_reg_intel',
+    slug: 'federal-register-reg-intel',
+    title: 'US Federal Register Rules, Executive Orders & Dockets API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract US Federal Register Final Rules, Proposed Rules, Executive Orders, Notices, CFR citations, agency slugs, dockets, RINs, and public comment deadlines ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Full-text search query across US Federal Register documents (e.g., 'artificial intelligence', 'semiconductor', 'cybersecurity', 'PFAS'). Leave empty to retrieve all recent documents matching your filters.",
+          default: 'artificial intelligence',
+        },
+        documentTypes: {
+          type: 'array',
+          description:
+            'Federal Register document type codes to include: RULE (Final Rules), PRORULE (Proposed Rules), PRESDOCU (Presidential Documents / Executive Orders), NOTICE (Notices). Leave empty to include all document types.',
+          items: { type: 'string' },
+          default: ['RULE', 'PRORULE'],
+        },
+        daysBack: {
+          type: 'integer',
+          description: 'Include Federal Register documents published within the last N days.',
+          default: 180,
+          minimum: 1,
+          maximum: 3650,
+        },
+        maxDocuments: {
+          type: 'integer',
+          description: 'Maximum number of normalized regulatory intelligence records to return (1 to 2000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+        agencies: {
+          type: 'array',
+          description:
+            "Optional list of Federal Register agency slugs to filter by (e.g., 'food-and-drug-administration', 'securities-and-exchange-commission', 'environmental-protection-agency').",
+          items: { type: 'string' },
+          default: [],
+        },
+        cfrTitle: {
+          type: 'string',
+          description:
+            "Optional Code of Federal Regulations title number (1-50, e.g., '15', '17', '21', '45'). Leave blank for all CFR titles.",
+          default: '',
+        },
+        significantOnly: {
+          type: 'boolean',
+          description: 'Restrict results to rules flagged as significant under Executive Order 12866.',
+          default: false,
+        },
+        openCommentsOnly: {
+          type: 'boolean',
+          description: 'Restrict results to documents whose public comment deadline has not yet closed (daysUntilCommentsClose >= 0).',
+          default: false,
+        },
+        sortOrder: {
+          type: 'string',
+          description: 'Sort order returned by the Federal Register API.',
+          enum: ['newest', 'relevance', 'oldest'],
+          default: 'newest',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'epa_echo_compliance_intel',
+    slug: 'epa-echo-compliance-intel',
+    title: 'US EPA ECHO Facility Violations & Enforcement Intel API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Query live US EPA ECHO Clean Water Act (ICIS-NPDES) facility violations, significant noncompliance flags, formal enforcement actions, penalties, SIC/NAICS codes, and geolocation ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        states: {
+          type: 'array',
+          description:
+            "Two-letter USPS state or territory abbreviations to query (e.g., 'CA', 'TX', 'NY', 'LA', 'OH'). Multiple states are queried cleanly and interleaved up to maxFacilities.",
+          items: { type: 'string' },
+          default: ['CA', 'TX'],
+        },
+        onlyWithViolations: {
+          type: 'boolean',
+          description: 'Restrict results to facilities with at least 1 quarter in noncompliance over the past 3 years (EPA ECHO p_qiv=GE1).',
+          default: true,
+        },
+        facilityNameFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive facility name filter (EPA ECHO p_fn, e.g., 'REFINERY', 'CHEVRON', 'WWTP'). Leave empty for all matching facilities.",
+          default: '',
+        },
+        maxFacilities: {
+          type: 'integer',
+          description: 'Maximum number of facility compliance records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+        sortBy: {
+          type: 'string',
+          description: 'EPA ECHO server-side sort criterion when retrieving paginated facility rows.',
+          enum: ['totalPenalties', 'quartersInNoncompliance', 'formalEnforcementActions', 'facilityName'],
+          default: 'totalPenalties',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_maude_device_events',
+    slug: 'openfda-maude-device-events',
+    title: 'OpenFDA MAUDE Medical Device Adverse Events & Manufacturers',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.0025,
+    description:
+      'Query the official OpenFDA MAUDE database for medical device malfunctions, injuries, deaths, manufacturers, CDRH product codes, device class, and clinical problem narratives ($2.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Keyword, device brand/generic name, manufacturer, or OpenFDA Lucene query (e.g., 'insulin pump', 'pacemaker', 'Omnipod'). Leave empty to retrieve latest reports across all devices.",
+          default: 'insulin pump',
+        },
+        eventType: {
+          type: 'string',
+          description:
+            'Optional FDA MAUDE event classification filter: Malfunction, Injury, Death, or Other. Leave empty to include all event types.',
+          default: '',
+        },
+        maxEvents: {
+          type: 'integer',
+          description: 'Maximum number of normalized MAUDE device adverse event records to extract and charge.',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+        manufacturerName: {
+          type: 'string',
+          description:
+            "Optional device manufacturer name filter (e.g., 'Tandem Diabetes Care', 'Insulet Corporation', 'Boston Scientific Corporation').",
+          default: '',
+        },
+        productCode: {
+          type: 'string',
+          description: "Optional 3-letter FDA CDRH device product code filter (e.g., 'QFG', 'OZO', 'LWS').",
+          default: '',
+        },
+        dateFrom: {
+          type: 'string',
+          description: 'Optional inclusive start date for FDA report receipt (YYYY-MM-DD or YYYYMMDD).',
+          default: '',
+        },
+        dateTo: {
+          type: 'string',
+          description: 'Optional inclusive end date for FDA report receipt (YYYY-MM-DD or YYYYMMDD).',
+          default: '',
+        },
+        openfdaApiKey: {
+          type: 'string',
+          description: 'Optional open.fda.gov API key for higher request rate limits on large regulatory exports.',
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -1260,7 +2049,7 @@ export const META_TOOLS = Object.freeze([
         category: {
           type: 'string',
           description:
-            'Optional category filter (e.g. "Hiring & Jobs", "Ecommerce & Catalogs", "Startups & Funding", "B2B Enrichment & Security", "Compliance & GovTech", "Creators & Media", "App Store & Mobile", "Developer & Research", "Web3 & Social").',
+            'Optional category filter (e.g. "Hiring & Jobs", "Ecommerce & Catalogs", "Startups & Funding", "B2B Enrichment & Security", "Compliance & GovTech", "Financial & SEC Filings", "Creators & Media", "App Store & Mobile", "Developer & Research", "Web3 & Social").',
         },
         query: {
           type: 'string',
@@ -1273,7 +2062,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 25 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 39 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1352,7 +2141,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 27 MCP tool definitions (2 helper meta-tools + 25 Apify Actor tools).
+ * Returns all 41 MCP tool definitions (2 helper meta-tools + 39 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_25_SLUGS = [
+const EXPECTED_39_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -47,15 +47,48 @@ const EXPECTED_25_SLUGS = [
   'mastodon-fediverse-leads',
   'sitemap-jsonld-extractor',
   'devto-author-sponsor-leads',
+  'sec-form4-insider-trading',
+  'sec-13f-hedge-fund-holdings',
+  'sec-8k-material-events',
+  'worldbank-procurement-tenders',
+  'eu-ted-public-tenders',
+  'nvd-cisa-kev-vuln-intel',
+  'crossref-grant-funded-labs',
+  'wikidata-company-entity-graph',
+  'apple-podcasts-episode-sponsors',
+  'chrome-firefox-addon-cross-market',
+  'nih-reporter-biotech-grants',
+  'federal-register-reg-intel',
+  'epa-echo-compliance-intel',
+  'openfda-maude-device-events',
 ];
 
-test('Catalog completeness: all 25 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 25, 'Expected exactly 25 Actors in catalog');
+const EXPECTED_14_HARD_PROTOCOL_TOOLS = [
+  { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
+  { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
+  { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
+  { slug: 'worldbank-procurement-tenders', toolName: 'worldbank_procurement_tenders', pricePerItemUsd: 0.002 },
+  { slug: 'eu-ted-public-tenders', toolName: 'eu_ted_public_tenders', pricePerItemUsd: 0.0025 },
+  { slug: 'nvd-cisa-kev-vuln-intel', toolName: 'nvd_cisa_kev_vuln_intel', pricePerItemUsd: 0.0025 },
+  { slug: 'crossref-grant-funded-labs', toolName: 'crossref_grant_funded_labs', pricePerItemUsd: 0.0022 },
+  { slug: 'wikidata-company-entity-graph', toolName: 'wikidata_company_entity_graph', pricePerItemUsd: 0.0025 },
+  { slug: 'apple-podcasts-episode-sponsors', toolName: 'apple_podcasts_episode_sponsors', pricePerItemUsd: 0.0025 },
+  { slug: 'chrome-firefox-addon-cross-market', toolName: 'chrome_firefox_addon_cross_market', pricePerItemUsd: 0.002 },
+  { slug: 'nih-reporter-biotech-grants', toolName: 'nih_reporter_biotech_grants', pricePerItemUsd: 0.003 },
+  { slug: 'federal-register-reg-intel', toolName: 'federal_register_reg_intel', pricePerItemUsd: 0.002 },
+  { slug: 'epa-echo-compliance-intel', toolName: 'epa_echo_compliance_intel', pricePerItemUsd: 0.0025 },
+  { slug: 'openfda-maude-device-events', toolName: 'openfda_maude_device_events', pricePerItemUsd: 0.0025 },
+];
+
+const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
+
+test('Catalog completeness: all 39 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 39, 'Expected exactly 39 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 27, 'Expected 27 total MCP tools');
+  assert.equal(getAllMcpTools().length, 41, 'Expected 41 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_25_SLUGS, 'Catalog slugs must match all 25 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_39_SLUGS, 'Catalog slugs must match all 39 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -69,10 +102,35 @@ test('Catalog completeness: all 25 Actors present with unique tool names, valid 
     assert.ok(actor.pricePerItemUsd > 0 && actor.pricePerItemUsd < 0.01);
     assert.equal(actor.pricePer1000Usd, Number((actor.pricePerItemUsd * 1000).toFixed(4)));
 
-    // Validate JSON Schema structure
+    // Validate JSON Schema structure and ensure no Apify-only UI keys leak into MCP tool schemas
     assert.equal(actor.inputSchema.type, 'object');
+    for (const forbidden of APIFY_ONLY_SCHEMA_KEYS) {
+      assert.equal(
+        Object.prototype.hasOwnProperty.call(actor.inputSchema, forbidden),
+        false,
+        `Top-level inputSchema of ${actor.toolName} must not contain Apify-only key "${forbidden}"`
+      );
+    }
     assert.equal(typeof actor.inputSchema.properties, 'object');
     assert.ok(Object.keys(actor.inputSchema.properties).length > 0);
+    for (const [propName, propSchema] of Object.entries(actor.inputSchema.properties)) {
+      assert.ok(typeof propSchema.type === 'string' && propSchema.type.length > 0, `Missing type on ${actor.toolName}.${propName}`);
+      assert.ok(typeof propSchema.description === 'string' && propSchema.description.length > 0, `Missing description on ${actor.toolName}.${propName}`);
+      for (const forbidden of APIFY_ONLY_SCHEMA_KEYS) {
+        assert.equal(
+          Object.prototype.hasOwnProperty.call(propSchema, forbidden),
+          false,
+          `Property ${actor.toolName}.${propName} must not contain Apify-only key "${forbidden}"`
+        );
+      }
+      if (propSchema.type === 'array') {
+        assert.equal(typeof propSchema.items, 'object', `Array property ${actor.toolName}.${propName} must define items`);
+      }
+      if (propSchema.enum !== undefined) {
+        assert.equal(propSchema.type, 'string', `enum on ${actor.toolName}.${propName} should only be on string fields`);
+        assert.ok(Array.isArray(propSchema.enum) && propSchema.enum.length > 0);
+      }
+    }
     assert.ok(Array.isArray(actor.inputSchema.required));
     for (const reqField of actor.inputSchema.required) {
       assert.ok(
@@ -86,9 +144,18 @@ test('Catalog completeness: all 25 Actors present with unique tool names, valid 
     assert.equal(getActor(actor.slug), actor);
     assert.equal(getActor(actor.actorId), actor);
   }
+
+  // Verify all 14 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_14_HARD_PROTOCOL_TOOLS) {
+    const actor = getActor(expected.slug);
+    assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
+    assert.equal(actor.toolName, expected.toolName);
+    assert.equal(actor.pricePerItemUsd, expected.pricePerItemUsd);
+    assert.deepEqual(actor.inputSchema.required, []);
+  }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (27 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (41 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -128,12 +195,15 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 27);
+  assert.equal(listRes.result.tools.length, 41);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
+  for (const expected of EXPECTED_14_HARD_PROTOCOL_TOOLS) {
+    assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
+  }
 });
 
 test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () => {
@@ -151,11 +221,11 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 25);
+  assert.equal(listData.totalAvailable, 39);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
-  // 2. estimate_b2b_lead_cost
+  // 2. estimate_b2b_lead_cost (existing + new Hard-Protocol tool)
   const estCall = await server.handleMessage({
     jsonrpc: '2.0',
     id: 11,
@@ -172,6 +242,23 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   assert.equal(estData.pricePer1000Usd, 2.5);
   assert.equal(estData.estimatedUsd, 5);
   assert.equal(estData.formattedEstimate, '$5.0000');
+
+  const estHardCall = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 12,
+    method: 'tools/call',
+    params: {
+      name: 'estimate_b2b_lead_cost',
+      arguments: { toolName: 'sec_13f_hedge_fund_holdings', itemCount: 1000 },
+    },
+  });
+  assert.equal(estHardCall.result.isError, false);
+  const estHardData = JSON.parse(estHardCall.result.content[0].text);
+  assert.equal(estHardData.actorId, 'murmuring_booth/sec-13f-hedge-fund-holdings');
+  assert.equal(estHardData.pricePerItemUsd, 0.0035);
+  assert.equal(estHardData.pricePer1000Usd, 3.5);
+  assert.equal(estHardData.estimatedUsd, 3.5);
+  assert.equal(estHardData.formattedEstimate, '$3.5000');
 
   // Direct helper check
   assert.equal(estimateCost('nonexistent_tool', 100), null);
@@ -231,6 +318,71 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.equal(parsedOutput.estimatedCostUsd, 0.003);
   assert.equal(parsedOutput.apifyStoreUrl, 'https://apify.com/murmuring_booth/domain-contact-tech-leads');
   assert.deepEqual(parsedOutput.items, mockItems);
+});
+
+test('MCP tools/call on all 14 new Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+  const samplePayloads = {
+    sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
+    sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
+    sec_8k_material_events: { tickers: ['MSFT'], itemFilter: ['1.05'], maxFilings: 5 },
+    worldbank_procurement_tenders: { searchQuery: 'software', maxNotices: 5 },
+    eu_ted_public_tenders: { searchQuery: 'software', countryCode: 'DEU', maxNotices: 5 },
+    nvd_cisa_kev_vuln_intel: { onlyCisaKev: true, minCvssScore: 7.0, maxResults: 5 },
+    crossref_grant_funded_labs: { searchQuery: 'CRISPR', maxWorks: 5 },
+    wikidata_company_entity_graph: { tickers: ['AAPL'], maxCompanies: 5 },
+    apple_podcasts_episode_sponsors: { searchTerms: ['My First Million'], maxEpisodesPerPodcast: 5 },
+    chrome_firefox_addon_cross_market: { searchQueries: ['productivity'], maxAddonsPerQuery: 5 },
+    nih_reporter_biotech_grants: { searchQuery: 'CRISPR', fiscalYears: [2025, 2026], maxProjects: 5 },
+    federal_register_reg_intel: { searchQuery: 'artificial intelligence', maxDocuments: 5 },
+    epa_echo_compliance_intel: { states: ['CA'], onlyWithViolations: true, maxFacilities: 5 },
+    openfda_maude_device_events: { searchQuery: 'insulin pump', maxEvents: 5 },
+  };
+
+  for (const expected of EXPECTED_14_HARD_PROTOCOL_TOOLS) {
+    const capturedCalls = [];
+    const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
+    const mockFetch = async (url, init) => {
+      capturedCalls.push({ url, init });
+      return new Response(JSON.stringify(mockItems), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    };
+
+    const server = new B2BLeadsMcpServer({
+      token: 'apify_api_hard_protocol_test',
+      fetchImpl: mockFetch,
+    });
+
+    const args = samplePayloads[expected.toolName];
+    const callRes = await server.handleMessage({
+      jsonrpc: '2.0',
+      id: 200,
+      method: 'tools/call',
+      params: {
+        name: expected.toolName,
+        arguments: args,
+      },
+    });
+
+    assert.equal(capturedCalls.length, 1, `Expected 1 fetch call for ${expected.toolName}`);
+    assert.equal(
+      capturedCalls[0].url,
+      `https://api.apify.com/v2/acts/murmuring_booth~${expected.slug}/run-sync-get-dataset-items`
+    );
+    assert.equal(capturedCalls[0].init.method, 'POST');
+    assert.equal(capturedCalls[0].init.headers.Authorization, 'Bearer apify_api_hard_protocol_test');
+    assert.deepEqual(JSON.parse(capturedCalls[0].init.body), args);
+
+    assert.equal(callRes.result.isError, false);
+    const parsedOutput = JSON.parse(callRes.result.content[0].text);
+    assert.equal(parsedOutput.actorId, `murmuring_booth/${expected.slug}`);
+    assert.equal(parsedOutput.toolName, expected.toolName);
+    assert.equal(parsedOutput.itemCount, 2);
+    assert.equal(parsedOutput.estimatedCostUsd, Number((2 * expected.pricePerItemUsd).toFixed(6)));
+    assert.equal(parsedOutput.apifyStoreUrl, `https://apify.com/murmuring_booth/${expected.slug}`);
+    assert.deepEqual(parsedOutput.items, mockItems);
+  }
 });
 
 test('ApifyB2BClient retries transient 503 and validates missing APIFY_TOKEN', async () => {
@@ -305,8 +457,8 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 25);
-  assert.equal(listParsed.matched, 25);
+  assert.equal(listParsed.total, 39);
+  assert.equal(listParsed.matched, 39);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -316,4 +468,13 @@ test('CLI list and info commands execute cleanly', () => {
   assert.equal(infoParsed.actorId, 'murmuring_booth/podcast-host-email-leads');
   assert.equal(infoParsed.apifyStoreUrl, 'https://apify.com/murmuring_booth/podcast-host-email-leads');
   assert.deepEqual(infoParsed.inputSchema.required, ['searchTerms']);
+
+  const hardInfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'sec-form4-insider-trading', '--json'], {
+    encoding: 'utf8',
+  });
+  const hardInfoParsed = JSON.parse(hardInfoOut);
+  assert.equal(hardInfoParsed.toolName, 'sec_form4_insider_trading');
+  assert.equal(hardInfoParsed.actorId, 'murmuring_booth/sec-form4-insider-trading');
+  assert.equal(hardInfoParsed.pricePerItemUsd, 0.003);
+  assert.deepEqual(hardInfoParsed.inputSchema.required, []);
 });

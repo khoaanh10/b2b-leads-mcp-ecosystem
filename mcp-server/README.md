@@ -1,16 +1,16 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 25 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 39 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **25 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **39 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **27 Ready-to-Use MCP Tools**: All **25 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
-- **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$2.50 per 1,000 items** — no monthly platform subscriptions required.
+- **41 Ready-to-Use MCP Tools**: All **39 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$3.50 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
 ---
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 25 B2B lead Actors & pricing
+# List all 39 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 25 Actors synchronously
+// Run any of the 39 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 25 Included Apify Actors & Pay-Per-Event Pricing
+## All 39 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -174,6 +174,20 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 23 | `mastodon_fediverse_leads` | Web3 & Social | \$1.20 | Mastodon hashtag monitor & creator verified `rel=me` websites | [Open Actor](https://apify.com/murmuring_booth/mastodon-fediverse-leads) |
 | 24 | `sitemap_jsonld_extractor` | Ecommerce & Catalogs | \$1.40 | Universal `robots.txt`/`sitemap.xml` & Schema.org JSON-LD product/article extractor | [Open Actor](https://apify.com/murmuring_booth/sitemap-jsonld-extractor) |
 | 25 | `devto_author_sponsor_leads` | Developer & Research | \$1.50 | Dev.to top technical writers with GitHub, Twitter/X & website links | [Open Actor](https://apify.com/murmuring_booth/devto-author-sponsor-leads) |
+| 26 | `sec_form4_insider_trading` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 4 executive buy/sell insider transactions, prices & 10b5-1 flags | [Open Actor](https://apify.com/murmuring_booth/sec-form4-insider-trading) |
+| 27 | `sec_13f_hedge_fund_holdings` | Financial & SEC Filings | \$3.50 | SEC EDGAR Form 13F-HR institutional hedge fund holdings, USD values, CUSIPs & Put/Call | [Open Actor](https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings) |
+| 28 | `sec_8k_material_events` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 8-K M&A deals, cyber incidents (Item 1.05) & executive changes | [Open Actor](https://apify.com/murmuring_booth/sec-8k-material-events) |
+| 29 | `worldbank_procurement_tenders` | Compliance & GovTech | \$2.00 | World Bank global procurement tenders, RFPs & awards with buyer contacts & budgets | [Open Actor](https://apify.com/murmuring_booth/worldbank-procurement-tenders) |
+| 30 | `eu_ted_public_tenders` | Compliance & GovTech | \$2.50 | EU TED API v3 public procurement tenders & awards, CPV codes & buyer emails | [Open Actor](https://apify.com/murmuring_booth/eu-ted-public-tenders) |
+| 31 | `nvd_cisa_kev_vuln_intel` | B2B Enrichment & Security | \$2.50 | NIST NVD CVE 2.0, CISA KEV deadlines & ransomware flags + FIRST.org EPSS scores | [Open Actor](https://apify.com/murmuring_booth/nvd-cisa-kev-vuln-intel) |
+| 32 | `crossref_grant_funded_labs` | Developer & Research | \$2.20 | Crossref grant-funded research labs, PIs, ORCID URLs, grant numbers & funder DOIs | [Open Actor](https://apify.com/murmuring_booth/crossref-grant-funded-labs) |
+| 33 | `wikidata_company_entity_graph` | B2B Enrichment & Security | \$2.50 | Wikidata SPARQL corporate entity graph (LEI, SEC CIK, ISIN, tickers & parent/sub trees) | [Open Actor](https://apify.com/murmuring_booth/wikidata-company-entity-graph) |
+| 34 | `apple_podcasts_episode_sponsors` | Creators & Media | \$2.50 | Apple Podcasts & RSS episode sponsors, clean sponsor domains, promo codes & URLs | [Open Actor](https://apify.com/murmuring_booth/apple-podcasts-episode-sponsors) |
+| 35 | `chrome_firefox_addon_cross_market` | App Store & Mobile | \$2.00 | Mozilla AMO v5 Firefox extensions + Chrome Web Store cross-market & Micro-PE signals | [Open Actor](https://apify.com/murmuring_booth/chrome-firefox-addon-cross-market) |
+| 36 | `nih_reporter_biotech_grants` | Developer & Research | \$3.00 | NIH RePORTER v2 funded biotech labs, PIs, SBIR/STTR small-business awards & budgets | [Open Actor](https://apify.com/murmuring_booth/nih-reporter-biotech-grants) |
+| 37 | `federal_register_reg_intel` | Compliance & GovTech | \$2.00 | US Federal Register rules, executive orders, CFR citations, RINs & comment deadlines | [Open Actor](https://apify.com/murmuring_booth/federal-register-reg-intel) |
+| 38 | `epa_echo_compliance_intel` | Compliance & GovTech | \$2.50 | US EPA ECHO Clean Water Act facility violations, enforcement actions & penalties | [Open Actor](https://apify.com/murmuring_booth/epa-echo-compliance-intel) |
+| 39 | `openfda_maude_device_events` | Compliance & GovTech | \$2.50 | OpenFDA MAUDE medical device malfunctions, injuries, deaths & manufacturer intel | [Open Actor](https://apify.com/murmuring_booth/openfda-maude-device-events) |
 
 ---
 
