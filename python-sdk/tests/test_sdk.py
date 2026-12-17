@@ -117,6 +117,9 @@ EXPECTED_SLUGS = {
     "dexscreener-token-pools",
     "imf-weo-macro-forecasts",
     "hackernews-yc-hiring-launches",
+    "sec-form-c-crowdfunding",
+    "openfda-device-510k",
+    "geckoterminal-dex-pools",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -174,20 +177,23 @@ HARD_PROTOCOL_PRICES = {
     "dexscreener-token-pools": 0.002,
     "imf-weo-macro-forecasts": 0.002,
     "hackernews-yc-hiring-launches": 0.002,
+    "sec-form-c-crowdfunding": 0.0035,
+    "openfda-device-510k": 0.002,
+    "geckoterminal-dex-pools": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 79 Actors)
+# 1. Catalog & Client Method Coverage (All 82 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_79_actors() -> None:
-    assert len(ACTORS) == 79
+def test_catalog_contains_all_82_actors() -> None:
+    assert len(ACTORS) == 82
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 79
-    assert len(EXPECTED_SLUGS) == 79
-    assert len(HARD_PROTOCOL_PRICES) == 54
+    assert len({a.method_name for a in ACTORS}) == 82
+    assert len(EXPECTED_SLUGS) == 82
+    assert len(HARD_PROTOCOL_PRICES) == 57
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -198,7 +204,7 @@ def test_catalog_contains_all_79_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_79_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_82_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -235,12 +241,12 @@ def test_catalog_lookup_and_cost_estimation() -> None:
     assert est.store_url == "https://apify.com/murmuring_booth/sec-form-d-startup-leads"
 
     assert len(list_actors(search="dmarc")) >= 1
-    assert len(list_actors(category="Startups")) == 5
+    assert len(list_actors(category="Startups")) == 6
     assert len(list_actors(category="Financial")) == 13
-    assert len(list_actors(category="Healthcare")) == 12
+    assert len(list_actors(category="Healthcare")) == 13
     assert len(list_actors(category="Government")) == 22
     assert len(list_actors(category="B2B Enrichment")) == 6
-    assert len(list_actors(category="Web & Crypto")) == 5
+    assert len(list_actors(category="Web & Crypto")) == 6
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
@@ -314,7 +320,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_54_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_57_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -642,8 +648,29 @@ def test_sync_client_all_54_hard_protocol_methods_mock_transport() -> None:
             min_points=0,
             max_records=10,
         )
+        client.scrape_sec_form_c_crowdfunding(
+            form_filter="FORM_C_INITIAL",
+            date_range="30d",
+            search_query="Wefunder",
+            state_filter="CA",
+            parse_xml_details=True,
+            max_records=10,
+        )
+        client.search_openfda_device_510k(
+            search_query="surgical",
+            advisory_committee="CV",
+            country_code="US",
+            max_records=10,
+        )
+        client.fetch_geckoterminal_dex_pools(
+            mode="TOP_POOLS",
+            network="solana",
+            min_liquidity_usd=50000,
+            min_volume_24h_usd=10000,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 54
+    assert len(requests_log) == 57
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1080,6 +1107,36 @@ def test_sync_client_all_54_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-form-c-crowdfunding",
+            {
+                "formFilter": "FORM_C_INITIAL",
+                "dateRange": "30d",
+                "searchQuery": "Wefunder",
+                "stateFilter": "CA",
+                "parseXmlDetails": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-device-510k",
+            {
+                "searchQuery": "surgical",
+                "advisoryCommittee": "CV",
+                "countryCode": "US",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "geckoterminal-dex-pools",
+            {
+                "mode": "TOP_POOLS",
+                "network": "solana",
+                "minLiquidityUsd": 50000,
+                "minVolume24hUsd": 10000,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1410,9 +1467,30 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_points=10,
                 max_records=5,
             )
+            await client.scrape_sec_form_c_crowdfunding(
+                form_filter="ALL_CROWDFUNDING",
+                date_range="90d",
+                search_query="robotics",
+                state_filter="NY",
+                parse_xml_details=False,
+                max_records=5,
+            )
+            await client.search_openfda_device_510k(
+                search_query='device_name:"MRI" AND decision_code:SESE',
+                advisory_committee="RA",
+                country_code="CN",
+                max_records=5,
+            )
+            await client.fetch_geckoterminal_dex_pools(
+                mode="NEW_POOLS",
+                network="eth",
+                min_liquidity_usd=1000,
+                min_volume_24h_usd=0,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 45
+    assert len(captured) == 48
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1667,6 +1745,36 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-form-c-crowdfunding",
+            {
+                "formFilter": "ALL_CROWDFUNDING",
+                "dateRange": "90d",
+                "searchQuery": "robotics",
+                "stateFilter": "NY",
+                "parseXmlDetails": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-device-510k",
+            {
+                "searchQuery": 'device_name:"MRI" AND decision_code:SESE',
+                "advisoryCommittee": "RA",
+                "countryCode": "CN",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "geckoterminal-dex-pools",
+            {
+                "mode": "NEW_POOLS",
+                "network": "eth",
+                "minLiquidityUsd": 1000,
+                "minVolume24hUsd": 0,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1727,7 +1835,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 79
+    assert len(openai_tools) == 82
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1736,7 +1844,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 79
+    assert len(anthropic_tools) == 82
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1777,13 +1885,19 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"recordId": "NGDP_RPCH:SDN", "countryCode": "SDN", "latestValue": 8.0}])
         if "hackernews-yc-hiring-launches" in str(request.url):
             return httpx.Response(200, json=[{"objectId": "50916734", "companyName": "Osean Labs K.K.", "isRemote": True}])
+        if "sec-form-c-crowdfunding" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0002143343-26-000003", "issuerName": "Sherpa Healthy Inc.", "offeringAmountUsd": 75000}])
+        if "openfda-device-510k" in str(request.url):
+            return httpx.Response(200, json=[{"kNumber": "K260821", "deviceName": "IGNIS Coagulation Forceps", "countryCode": "CN"}])
+        if "geckoterminal-dex-pools" in str(request.url):
+            return httpx.Response(200, json=[{"poolId": "eth_0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2", "baseSymbol": "BROK", "liquidityUsd": 308225.2425}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 79
-        assert len(build_langchain_tools(client)) == 79
-        assert len(build_crewai_tools(client)) == 79
+        assert len(agent_tools) == 82
+        assert len(build_langchain_tools(client)) == 82
+        assert len(build_crewai_tools(client)) == 82
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1827,8 +1941,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 79
-        assert len(registered_map) == 79
+        assert len(names) == 82
+        assert len(registered_map) == 82
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1863,6 +1977,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_imf({"indicatorCode": "NGDP_RPCH"})[0]["countryCode"] == "SDN"
         _, mcp_hn = registered_map["scrape_hackernews_hiring_launches"]
         assert mcp_hn({"mode": "WHO_IS_HIRING"})[0]["companyName"] == "Osean Labs K.K."
+        _, mcp_formc = registered_map["scrape_sec_form_c_crowdfunding"]
+        assert mcp_formc({"formFilter": "ALL_CROWDFUNDING"})[0]["issuerName"] == "Sherpa Healthy Inc."
+        _, mcp_510k = registered_map["search_openfda_device_510k"]
+        assert mcp_510k({"countryCode": "CN"})[0]["kNumber"] == "K260821"
+        _, mcp_gecko = registered_map["fetch_geckoterminal_dex_pools"]
+        assert mcp_gecko({"mode": "TRENDING"})[0]["baseSymbol"] == "BROK"
 
 
 # ---------------------------------------------------------------------------
@@ -1912,12 +2032,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "dexscreener-token-pools" in out
     assert "imf-weo-macro-forecasts" in out
     assert "hackernews-yc-hiring-launches" in out
+    assert "sec-form-c-crowdfunding" in out
+    assert "openfda-device-510k" in out
+    assert "geckoterminal-dex-pools" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 79
+    assert len(catalog_json) == 82
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -1981,6 +2104,21 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     hn_cost_json = json.loads(capsys.readouterr().out)
     assert hn_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-form-c-crowdfunding", "--items", "1000", "--json"])
+    assert rc == 0
+    formc_cost_json = json.loads(capsys.readouterr().out)
+    assert formc_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "openfda-device-510k", "--items", "1000", "--json"])
+    assert rc == 0
+    fda510k_cost_json = json.loads(capsys.readouterr().out)
+    assert fda510k_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "geckoterminal-dex-pools", "--items", "1000", "--json"])
+    assert rc == 0
+    gecko_cost_json = json.loads(capsys.readouterr().out)
+    assert gecko_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

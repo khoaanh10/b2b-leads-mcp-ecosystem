@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 79 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 82 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -4232,6 +4232,147 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_form_c_crowdfunding',
+    slug: 'sec-form-c-crowdfunding',
+    title: 'SEC Form C Startup Crowdfunding & Financials XML',
+    category: 'Startups & Funding',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Extract live US SEC EDGAR Form C, C/A, C-U & C-AR Reg CF startup crowdfunding filings via official EFTS search and Archives XML: target and max offering amounts, funding portals, revenue, cash, net income, employees, deadlines, websites, and CEO signers ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Regulation Crowdfunding form filter: 'ALL_CROWDFUNDING' (C, C/A, C-U, C-AR), 'FORM_C_INITIAL' (initial Form C offerings only), 'FORM_C_PROGRESS' (Form C-U progress updates), or 'FORM_C_ANNUAL' (Form C-AR annual reports).",
+          enum: ['ALL_CROWDFUNDING', 'FORM_C_INITIAL', 'FORM_C_PROGRESS', 'FORM_C_ANNUAL'],
+          default: 'ALL_CROWDFUNDING',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) for SEC EDGAR Form C filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., startup name, funding portal such as 'Wefunder' or 'StartEngine', or sector keyword like 'robotics' or 'biotech'). Leave blank to stream all recent filings.",
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description: "Optional 2-character SEC issuer state or country code (e.g., 'CA', 'NY', 'TX', 'DE').",
+          default: '',
+        },
+        parseXmlDetails: {
+          type: 'boolean',
+          description:
+            "Fetch and parse each filing's primary_doc.xml from SEC EDGAR Archives for target/max offering amounts, intermediary portal, security type, revenue, cash, net income, employees, website, and CEO signer. Disable for faster EFTS-only metadata mode.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized SEC Form C crowdfunding records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_device_510k',
+    slug: 'openfda-device-510k',
+    title: 'FDA 510(k) Medical Device Clearances & Applicant API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US FDA 510(k) premarket medical device clearances via the official openFDA 510(k) API, filtering by keyword, Lucene query, FDA advisory committee panel, or country code with decision dates, product codes, applicants, and CDRH PMN links ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized FDA 510(k) device clearance records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional device name or applicant keyword (e.g., \'ai\', \'surgical\', \'imaging\') or raw openFDA Lucene syntax when a field colon is present (e.g., \'product_code:QAS\' or \'device_name:"MRI" AND decision_code:SESE\'). Leave empty for latest clearances.',
+          default: '',
+        },
+        advisoryCommittee: {
+          type: 'string',
+          description:
+            "Optional 2-letter FDA advisory committee panel code (e.g., 'RA' for Radiology, 'CV' for Cardiovascular, 'SU' for General & Plastic Surgery, 'OR' for Orthopedic).",
+          default: '',
+        },
+        countryCode: {
+          type: 'string',
+          description: "Optional 2-letter ISO applicant country code (e.g., 'US', 'DE', 'JP', 'GB', 'CN').",
+          default: '',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'geckoterminal_dex_pools',
+    slug: 'geckoterminal-dex-pools',
+    title: 'GeckoTerminal Multi-Chain DEX Trending Pools API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live DEX trending pools, top liquidity pools, and newly launched pairs across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui, and TON via the official GeckoTerminal REST API v2 with USD volume, 24h transactions, FDV, and token/DEX metadata ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        mode: {
+          type: 'string',
+          description:
+            "GeckoTerminal API v2 pool endpoint mode: 'TRENDING' fetches trending DEX pools, 'TOP_POOLS' extracts top liquidity/volume pools, and 'NEW_POOLS' captures newly created on-chain pools.",
+          enum: ['TRENDING', 'TOP_POOLS', 'NEW_POOLS'],
+          default: 'TRENDING',
+        },
+        network: {
+          type: 'string',
+          description:
+            "Target GeckoTerminal blockchain network slug or 'ALL' to query cross-network trending/new pools (and Solana, Ethereum, Base for TOP_POOLS).",
+          enum: ['ALL', 'solana', 'eth', 'base', 'arbitrum', 'bsc', 'polygon_pos', 'avax', 'sui-network', 'ton'],
+          default: 'ALL',
+        },
+        minLiquidityUsd: {
+          type: 'number',
+          description: 'Minimum pool reserve liquidity in USD (0 to 100,000,000,000). Set to 0 to include newly launched pools of any liquidity tier.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 1000,
+        },
+        minVolume24hUsd: {
+          type: 'number',
+          description: 'Minimum 24-hour trading volume in USD (0 to 100,000,000,000). Set to 0 to include all volume tiers.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized GeckoTerminal DEX pool records to extract and push to the dataset (1 to 200).',
+          minimum: 1,
+          maximum: 200,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -4276,7 +4417,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 79 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 82 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -4355,7 +4496,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 81 MCP tool definitions (2 helper meta-tools + 79 Apify Actor tools).
+ * Returns all 84 MCP tool definitions (2 helper meta-tools + 82 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

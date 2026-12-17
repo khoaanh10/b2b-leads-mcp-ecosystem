@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **79 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **82 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **79 typed convenience methods:** Full autocomplete for every Actor.
+- **82 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 79 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 82 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 79 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 82 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 79 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 82 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 79 Actors in One Line)
+#### FastMCP Server (All 82 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 79 Actors with Pay-Per-Event pricing
+# List all 82 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 79 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 82 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -228,6 +228,9 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 77 | [`dexscreener-token-pools`](https://apify.com/murmuring_booth/dexscreener-token-pools) | `$0.0020` | `search_dexscreener_pools` | Official DexScreener REST API live DEX token pools & boosted tokens with USD liquidity, 24h volume, buys/sells, price changes & FDV across 50+ chains |
 | 78 | [`imf-weo-macro-forecasts`](https://apify.com/murmuring_booth/imf-weo-macro-forecasts) | `$0.0020` | `fetch_imf_weo_forecasts` | Official IMF DataMapper REST API World Economic Outlook (WEO) country & regional macro forecasts across GDP growth, CPI inflation, debt, unemployment & current account |
 | 79 | [`hackernews-yc-hiring-launches`](https://apify.com/murmuring_booth/hackernews-yc-hiring-launches) | `$0.0020` | `scrape_hackernews_hiring_launches` | Official Hacker News Algolia Search API v1 Ask HN: Who is hiring? startup job postings & Show HN launches with company names, roles, locations, remote flags, salaries, emails & URLs |
+| 80 | [`sec-form-c-crowdfunding`](https://apify.com/murmuring_booth/sec-form-c-crowdfunding) | `$0.0035` | `scrape_sec_form_c_crowdfunding` | Live SEC EDGAR Form C, C/A, C-U & C-AR Reg CF startup crowdfunding XML filings with target/max offerings, funding portals, revenue, cash, net income, employees & CEO signers |
+| 81 | [`openfda-device-510k`](https://apify.com/murmuring_booth/openfda-device-510k) | `$0.0020` | `search_openfda_device_510k` | Official OpenFDA Medical Device 510(k) premarket clearances with K-numbers, applicants, contacts, product codes, advisory panels, decision dates & CDRH PMN links |
+| 82 | [`geckoterminal-dex-pools`](https://apify.com/murmuring_booth/geckoterminal-dex-pools) | `$0.0020` | `fetch_geckoterminal_dex_pools` | Official GeckoTerminal REST API v2 trending, top liquidity & newly created on-chain DEX pools across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui & TON |
 
 ---
 

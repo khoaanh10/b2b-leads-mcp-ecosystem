@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 79 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 82 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 79 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 82 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 79 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 82 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 79 Typed Convenience Methods ---
+    # --- 82 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2216,9 +2216,78 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_form_c_crowdfunding(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        parse_xml_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form-c-crowdfunding`` for SEC EDGAR Form C startup crowdfunding & financials XML filings."""
+        return self.run_actor(
+            "sec-form-c-crowdfunding",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                parse_xml_details=parse_xml_details,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_device_510k(
+        self,
+        *,
+        search_query: str | None = None,
+        advisory_committee: str | None = None,
+        country_code: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-device-510k`` for OpenFDA 510(k) medical device clearances & applicant contacts."""
+        return self.run_actor(
+            "openfda-device-510k",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                advisory_committee=advisory_committee,
+                country_code=country_code,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_geckoterminal_dex_pools(
+        self,
+        *,
+        mode: str | None = None,
+        network: str | None = None,
+        min_liquidity_usd: float | None = None,
+        min_volume_24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``geckoterminal-dex-pools`` for GeckoTerminal trending, top & new multi-chain DEX liquidity pools."""
+        return self.run_actor(
+            "geckoterminal-dex-pools",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                network=network,
+                min_liquidity_usd=min_liquidity_usd,
+                min_volume_24h_usd=min_volume_24h_usd,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 79 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 82 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2311,7 +2380,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 79 Async Typed Convenience Methods ---
+    # --- 82 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -4203,6 +4272,75 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 remote_only=remote_only,
                 min_points=min_points,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_form_c_crowdfunding(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        parse_xml_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-form-c-crowdfunding`` for SEC EDGAR Form C startup crowdfunding & financials XML filings."""
+        return await self.run_actor(
+            "sec-form-c-crowdfunding",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                parse_xml_details=parse_xml_details,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_device_510k(
+        self,
+        *,
+        search_query: str | None = None,
+        advisory_committee: str | None = None,
+        country_code: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-device-510k`` for OpenFDA 510(k) medical device clearances & applicant contacts."""
+        return await self.run_actor(
+            "openfda-device-510k",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                advisory_committee=advisory_committee,
+                country_code=country_code,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_geckoterminal_dex_pools(
+        self,
+        *,
+        mode: str | None = None,
+        network: str | None = None,
+        min_liquidity_usd: float | None = None,
+        min_volume_24h_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``geckoterminal-dex-pools`` for GeckoTerminal trending, top & new multi-chain DEX liquidity pools."""
+        return await self.run_actor(
+            "geckoterminal-dex-pools",
+            _clean_camel_kwargs(
+                extra_input,
+                mode=mode,
+                network=network,
+                min_liquidity_usd=min_liquidity_usd,
+                min_volume_24h_usd=min_volume_24h_usd,
                 max_records=max_records,
             ),
         )
