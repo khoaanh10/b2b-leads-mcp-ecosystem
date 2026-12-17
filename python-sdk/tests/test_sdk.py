@@ -176,6 +176,12 @@ EXPECTED_SLUGS = {
     "sec-10-12b-corporate-spinoffs",
     "openfda-drug-shortages",
     "github-security-advisories",
+    "sec-n-px-proxy-votes",
+    "openfda-cosmetic-events",
+    "worldbank-macro-indicators",
+    "sec-n-mfp-money-market",
+    "defillama-protocol-incidents",
+    "openfda-tobacco-problems",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -292,20 +298,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-10-12b-corporate-spinoffs": 0.003,
     "openfda-drug-shortages": 0.002,
     "github-security-advisories": 0.002,
+    "sec-n-px-proxy-votes": 0.003,
+    "openfda-cosmetic-events": 0.002,
+    "worldbank-macro-indicators": 0.002,
+    "sec-n-mfp-money-market": 0.0035,
+    "defillama-protocol-incidents": 0.002,
+    "openfda-tobacco-problems": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 138 Actors)
+# 1. Catalog & Client Method Coverage (All 144 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_138_actors() -> None:
-    assert len(ACTORS) == 138
+def test_catalog_contains_all_144_actors() -> None:
+    assert len(ACTORS) == 144
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 138
-    assert len(EXPECTED_SLUGS) == 138
-    assert len(HARD_PROTOCOL_PRICES) == 113
+    assert len({a.method_name for a in ACTORS}) == 144
+    assert len(EXPECTED_SLUGS) == 144
+    assert len(HARD_PROTOCOL_PRICES) == 119
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -316,7 +328,7 @@ def test_catalog_contains_all_138_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_138_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_144_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -354,11 +366,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 37
-    assert len(list_actors(category="Healthcare")) == 22
-    assert len(list_actors(category="Government")) == 32
+    assert len(list_actors(category="Financial")) == 39
+    assert len(list_actors(category="Healthcare")) == 24
+    assert len(list_actors(category="Government")) == 33
     assert len(list_actors(category="B2B Enrichment")) == 11
-    assert len(list_actors(category="Web & Crypto")) == 13
+    assert len(list_actors(category="Web & Crypto")) == 14
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -433,7 +445,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_113_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_119_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1186,8 +1198,56 @@ def test_sync_client_all_113_hard_protocol_methods_mock_transport() -> None:
             min_epss_score=0.1,
             max_records=10,
         )
+        client.scrape_sec_npx_proxy_votes(
+            form_filter="INITIAL_N_PX",
+            search_query="BlackRock",
+            manager_filter="Aubrey",
+            date_range="1y",
+            include_document_summary=True,
+            max_records=10,
+        )
+        client.search_openfda_cosmetic_events(
+            outcome_filter="Hospitalization",
+            search_query="Baby Powder",
+            product_role_filter="Suspect",
+            date_range="5y",
+            max_records=10,
+        )
+        client.fetch_worldbank_macro_indicators(
+            indicator_preset="GDP_USD",
+            custom_indicator_code="",
+            country_codes="USA;CHN;DEU",
+            start_year=2020,
+            end_year=2025,
+            drop_null_values=True,
+            max_records=10,
+        )
+        client.scrape_sec_nmfp_money_market(
+            form_filter="N_MFP3",
+            search_query="Treasury",
+            series_filter="MFS",
+            date_range="90d",
+            parse_xml_summary=True,
+            max_records=10,
+        )
+        client.fetch_defillama_protocol_incidents(
+            sort_by="DATE_DESC",
+            search_query="Initia",
+            classification_filter="Access Control",
+            chain_filter="Ethereum",
+            bridge_only=False,
+            min_loss_usd=100_000.0,
+            max_records=10,
+        )
+        client.search_openfda_tobacco_problems(
+            nonuser_affected_filter="No",
+            search_query="vaping",
+            product_keyword="Electronic cigarette",
+            min_health_problems=1,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 113
+    assert len(requests_log) == 119
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -2226,6 +2286,72 @@ def test_sync_client_all_113_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-n-px-proxy-votes",
+            {
+                "formFilter": "INITIAL_N_PX",
+                "searchQuery": "BlackRock",
+                "managerFilter": "Aubrey",
+                "dateRange": "1y",
+                "includeDocumentSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-cosmetic-events",
+            {
+                "outcomeFilter": "Hospitalization",
+                "searchQuery": "Baby Powder",
+                "productRoleFilter": "Suspect",
+                "dateRange": "5y",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "worldbank-macro-indicators",
+            {
+                "indicatorPreset": "GDP_USD",
+                "customIndicatorCode": "",
+                "countryCodes": "USA;CHN;DEU",
+                "startYear": 2020,
+                "endYear": 2025,
+                "dropNullValues": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-n-mfp-money-market",
+            {
+                "formFilter": "N_MFP3",
+                "searchQuery": "Treasury",
+                "seriesFilter": "MFS",
+                "dateRange": "90d",
+                "parseXmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-protocol-incidents",
+            {
+                "sortBy": "DATE_DESC",
+                "searchQuery": "Initia",
+                "classificationFilter": "Access Control",
+                "chainFilter": "Ethereum",
+                "bridgeOnly": False,
+                "minLossUsd": 100_000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-tobacco-problems",
+            {
+                "nonuserAffectedFilter": "No",
+                "searchQuery": "vaping",
+                "productKeyword": "Electronic cigarette",
+                "minHealthProblems": 1,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2981,9 +3107,57 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_epss_score=0.0,
                 max_records=5,
             )
+            await client.scrape_sec_npx_proxy_votes(
+                form_filter="AMENDED_N_PX_A",
+                search_query="Vanguard",
+                manager_filter="CenterStar",
+                date_range="90d",
+                include_document_summary=False,
+                max_records=5,
+            )
+            await client.search_openfda_cosmetic_events(
+                outcome_filter="Death",
+                search_query="Shampoo",
+                product_role_filter="ALL",
+                date_range="1y",
+                max_records=5,
+            )
+            await client.fetch_worldbank_macro_indicators(
+                indicator_preset="CUSTOM",
+                custom_indicator_code="SP.POP.TOTL",
+                country_codes="USA;JPN",
+                start_year=2022,
+                end_year=2025,
+                drop_null_values=False,
+                max_records=5,
+            )
+            await client.scrape_sec_nmfp_money_market(
+                form_filter="ALL_NMFP",
+                search_query="Fidelity",
+                series_filter="Franklin",
+                date_range="30d",
+                parse_xml_summary=False,
+                max_records=5,
+            )
+            await client.fetch_defillama_protocol_incidents(
+                sort_by="LOSS_DESC",
+                search_query="Bridge",
+                classification_filter="Bridge",
+                chain_filter="Solana",
+                bridge_only=True,
+                min_loss_usd=0.0,
+                max_records=5,
+            )
+            await client.search_openfda_tobacco_problems(
+                nonuser_affected_filter="Yes",
+                search_query="burn",
+                product_keyword="Cigarette",
+                min_health_problems=0,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 104
+    assert len(captured) == 110
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -3840,6 +4014,72 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-n-px-proxy-votes",
+            {
+                "formFilter": "AMENDED_N_PX_A",
+                "searchQuery": "Vanguard",
+                "managerFilter": "CenterStar",
+                "dateRange": "90d",
+                "includeDocumentSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-cosmetic-events",
+            {
+                "outcomeFilter": "Death",
+                "searchQuery": "Shampoo",
+                "productRoleFilter": "ALL",
+                "dateRange": "1y",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "worldbank-macro-indicators",
+            {
+                "indicatorPreset": "CUSTOM",
+                "customIndicatorCode": "SP.POP.TOTL",
+                "countryCodes": "USA;JPN",
+                "startYear": 2022,
+                "endYear": 2025,
+                "dropNullValues": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-n-mfp-money-market",
+            {
+                "formFilter": "ALL_NMFP",
+                "searchQuery": "Fidelity",
+                "seriesFilter": "Franklin",
+                "dateRange": "30d",
+                "parseXmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-protocol-incidents",
+            {
+                "sortBy": "LOSS_DESC",
+                "searchQuery": "Bridge",
+                "classificationFilter": "Bridge",
+                "chainFilter": "Solana",
+                "bridgeOnly": True,
+                "minLossUsd": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-tobacco-problems",
+            {
+                "nonuserAffectedFilter": "Yes",
+                "searchQuery": "burn",
+                "productKeyword": "Cigarette",
+                "minHealthProblems": 0,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3900,7 +4140,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 138
+    assert len(openai_tools) == 144
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -3909,7 +4149,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 138
+    assert len(anthropic_tools) == 144
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -4068,13 +4308,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"recordId": "shortage-0406-8891-01_2026-12-16", "packageNdc": "0406-8891-01", "companyName": "SpecGx LLC", "status": "Current"}])
         if "github-security-advisories" in str(request.url):
             return httpx.Response(200, json=[{"ghsaId": "GHSA-qc22-rmgc-vg94", "cveId": "CVE-2026-133968", "severity": "critical", "cvssScore": 9.3, "epssScore": 0.78206}])
+        if "sec-n-px-proxy-votes" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001730754-26-000011", "formType": "N-PX", "managerName": "Aubrey Capital Management Ltd", "reportType": "INSTITUTIONAL MANAGER VOTING REPORT"}])
+        if "openfda-cosmetic-events" in str(request.url):
+            return httpx.Response(200, json=[{"reportNumber": "25739956", "reportType": "Expedited (15-Day)", "outcomes": ["Hospitalization"], "suspectProducts": ["J And J Baby Powder"]}])
+        if "worldbank-macro-indicators" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "NY.GDP.MKTP.CD:USA:2025", "indicatorId": "NY.GDP.MKTP.CD", "countryIso3Code": "USA", "year": 2025, "value": 30769700000000}])
+        if "sec-n-mfp-money-market" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001410368-26-133038", "formType": "N-MFP3/A", "seriesName": "MFS U.S. Government Money Market Fund", "fundCategory": "Government", "totalNetAssetsUsd": 341042495.33}])
+        if "defillama-protocol-incidents" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "initia-20261216-f997129b", "protocolName": "Initia", "incidentDate": "2026-12-16", "classification": "Access Control", "lossUsd": 3500000}])
+        if "openfda-tobacco-problems" in str(request.url):
+            return httpx.Response(200, json=[{"reportId": "2203777", "dateSubmitted": "2026-06-21", "nonuserAffected": "No", "numberTobaccoProducts": 1, "numberHealthProblems": 0}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 138
-        assert len(build_langchain_tools(client)) == 138
-        assert len(build_crewai_tools(client)) == 138
+        assert len(agent_tools) == 144
+        assert len(build_langchain_tools(client)) == 144
+        assert len(build_crewai_tools(client)) == 144
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -4118,8 +4370,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 138
-        assert len(registered_map) == 138
+        assert len(names) == 144
+        assert len(registered_map) == 144
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -4272,6 +4524,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_shortages({"statusFilter": "Current"})[0]["packageNdc"] == "0406-8891-01"
         _, mcp_ghsa = registered_map["search_github_security_advisories"]
         assert mcp_ghsa({"severity": "critical"})[0]["ghsaId"] == "GHSA-qc22-rmgc-vg94"
+        _, mcp_npx = registered_map["scrape_sec_npx_proxy_votes"]
+        assert mcp_npx({"formFilter": "ALL_NPX"})[0]["managerName"] == "Aubrey Capital Management Ltd"
+        _, mcp_cosmetic = registered_map["search_openfda_cosmetic_events"]
+        assert mcp_cosmetic({"outcomeFilter": "Hospitalization"})[0]["reportNumber"] == "25739956"
+        _, mcp_wb = registered_map["fetch_worldbank_macro_indicators"]
+        assert mcp_wb({"indicatorPreset": "GDP_USD"})[0]["countryIso3Code"] == "USA"
+        _, mcp_nmfp = registered_map["scrape_sec_nmfp_money_market"]
+        assert mcp_nmfp({"formFilter": "ALL_NMFP"})[0]["fundCategory"] == "Government"
+        _, mcp_incidents = registered_map["fetch_defillama_protocol_incidents"]
+        assert mcp_incidents({"sortBy": "DATE_DESC"})[0]["protocolName"] == "Initia"
+        _, mcp_tobacco = registered_map["search_openfda_tobacco_problems"]
+        assert mcp_tobacco({"nonuserAffectedFilter": "No"})[0]["reportId"] == "2203777"
 
 
 # ---------------------------------------------------------------------------
@@ -4380,12 +4644,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-10-12b-corporate-spinoffs" in out
     assert "openfda-drug-shortages" in out
     assert "github-security-advisories" in out
+    assert "sec-n-px-proxy-votes" in out
+    assert "openfda-cosmetic-events" in out
+    assert "worldbank-macro-indicators" in out
+    assert "sec-n-mfp-money-market" in out
+    assert "defillama-protocol-incidents" in out
+    assert "openfda-tobacco-problems" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 138
+    assert len(catalog_json) == 144
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -4744,6 +5014,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     ghsa_cost_json = json.loads(capsys.readouterr().out)
     assert ghsa_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-n-px-proxy-votes", "--items", "1000", "--json"])
+    assert rc == 0
+    npx_cost_json = json.loads(capsys.readouterr().out)
+    assert npx_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openfda-cosmetic-events", "--items", "1000", "--json"])
+    assert rc == 0
+    cosmetic_cost_json = json.loads(capsys.readouterr().out)
+    assert cosmetic_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "worldbank-macro-indicators", "--items", "1000", "--json"])
+    assert rc == 0
+    wb_cost_json = json.loads(capsys.readouterr().out)
+    assert wb_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-n-mfp-money-market", "--items", "1000", "--json"])
+    assert rc == 0
+    nmfp_cost_json = json.loads(capsys.readouterr().out)
+    assert nmfp_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "defillama-protocol-incidents", "--items", "1000", "--json"])
+    assert rc == 0
+    incidents_cost_json = json.loads(capsys.readouterr().out)
+    assert incidents_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "openfda-tobacco-problems", "--items", "1000", "--json"])
+    assert rc == 0
+    tobacco_cost_json = json.loads(capsys.readouterr().out)
+    assert tobacco_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

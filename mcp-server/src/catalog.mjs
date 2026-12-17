@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 138 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 144 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -7246,6 +7246,360 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_n_px_proxy_votes',
+    slug: 'sec-n-px-proxy-votes',
+    title: 'SEC Form N-PX Proxy Votes & Fund Voting API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Search and extract live US SEC Form N-PX & N-PX/A mutual fund, ETF, and institutional investment manager proxy voting filings with CIKs, file numbers, filing dates, report types, vote counts, and XML/HTML summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Filter Form N-PX filings by submission type: 'ALL_NPX' (all N-PX, N-PX/A, and N-PXCR filings), 'INITIAL_N_PX' (exact initial 'N-PX' filings only), or 'AMENDED_N_PX_A' (amended '/A' filings only).",
+          enum: ['ALL_NPX', 'INITIAL_N_PX', 'AMENDED_N_PX_A'],
+          default: 'ALL_NPX',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR EFTS full-text query (e.g., 'BlackRock', 'Vanguard', 'say-on-pay', 'Apple'). Leave empty for all matching Form N-PX filings.",
+          default: '',
+        },
+        managerFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against EFTS display_names and normalized managerName (e.g., 'Vanguard', 'BlackRock', 'Fidelity').",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt/enddt parameters.',
+          enum: ['30d', '90d', '1y'],
+          default: '1y',
+        },
+        includeDocumentSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 2 MB of the primary XML or HTML filing from SEC Archives to extract reportType, confidential omission metadata, sampled <proxyTable>/<proxyVotingRecord> row count, and a clean summaryExcerpt (up to 450 characters).',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form N-PX proxy vote filing records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_cosmetic_events',
+    slug: 'openfda-cosmetic-events',
+    title: 'OpenFDA Cosmetic Adverse Events & MoCRA Reports API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query official US FDA openFDA Cosmetic Adverse Events REST API (MoCRA & CFSAN) reports with clinical outcomes, suspect/concomitant product roles, MedDRA reactions, patient demographics, and received date ranges ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        outcomeFilter: {
+          type: 'string',
+          description:
+            'Filter cosmetic adverse event reports by clinical outcome (outcomes:"<val>"), or choose \'ALL\' to include all reported outcomes.',
+          enum: [
+            'ALL',
+            'Death',
+            'Hospitalization',
+            'Life Threatening',
+            'Other Serious or Important Medical Event',
+            'Disability',
+            'Visited a Health Care Provider',
+            'Visited an ER',
+          ],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional cosmetic product, reaction, outcome, or report type keyword/phrase (e.g., 'Shampoo', 'Baby Powder', 'Rash', 'Ovarian Cancer'), or explicit openFDA Lucene syntax when a field colon is present.",
+          default: '',
+        },
+        productRoleFilter: {
+          type: 'string',
+          description:
+            'Filter reports by cosmetic product role (products.role:"<val>"): \'Suspect\', \'Concomitant\', or \'ALL\' for any role.',
+          enum: ['ALL', 'Suspect', 'Concomitant'],
+          default: 'ALL',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            "Filter reports by latest_received_date window ('all', '5y', or '1y' via latest_received_date:[YYYYMMDD TO YYYYMMDD]).",
+          enum: ['all', '5y', '1y'],
+          default: 'all',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA cosmetic adverse event records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'worldbank_macro_indicators',
+    slug: 'worldbank-macro-indicators',
+    title: 'World Bank WDI Macro & Economic Indicators API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract structured macroeconomic and sovereign country time-series indicators (GDP, GDP growth, CPI inflation, unemployment, FDI, renewable energy, central government debt, or any custom WDI indicator code) from the official World Bank WDI REST API v2 ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        indicatorPreset: {
+          type: 'string',
+          description:
+            "Pre-configured World Bank WDI macroeconomic indicator preset, or choose 'CUSTOM' and provide customIndicatorCode.",
+          enum: [
+            'GDP_USD',
+            'GDP_GROWTH_PCT',
+            'CPI_INFLATION_PCT',
+            'UNEMPLOYMENT_PCT',
+            'FDI_NET_INFLOWS_PCT_GDP',
+            'RENEWABLE_ENERGY_PCT',
+            'CENTRAL_GOV_DEBT_PCT_GDP',
+            'CUSTOM',
+          ],
+          default: 'GDP_USD',
+        },
+        customIndicatorCode: {
+          type: 'string',
+          description:
+            "Optional World Bank WDI indicator code (e.g., 'SP.POP.TOTL', 'NY.GDP.PCAP.CD', 'NE.EXP.GNFS.ZS'). When non-empty (or when indicatorPreset is 'CUSTOM'), overrides indicatorPreset.",
+          default: '',
+        },
+        countryCodes: {
+          type: 'string',
+          description:
+            "Semicolon-delimited ISO-2/ISO-3 country or aggregate codes (e.g., 'USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS') or 'all' for every country and region.",
+          default: 'USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS',
+        },
+        startYear: {
+          type: 'integer',
+          description:
+            'First calendar year (inclusive) to request from the World Bank WDI API (1960 to 2030).',
+          minimum: 1960,
+          maximum: 2030,
+          default: 2020,
+        },
+        endYear: {
+          type: 'integer',
+          description:
+            'Last calendar year (inclusive) to request from the World Bank WDI API (1960 to 2030).',
+          minimum: 1960,
+          maximum: 2030,
+          default: 2026,
+        },
+        dropNullValues: {
+          type: 'boolean',
+          description:
+            'When enabled, skips country-year rows whose reported value is null (such as unpublished latest-year estimates). Disable to keep null rows.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized World Bank macro indicator records to return and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_n_mfp_money_market',
+    slug: 'sec-n-mfp-money-market',
+    title: 'SEC Form N-MFP3 & N-MFP2 Money Market Funds API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Extract live US SEC Form N-MFP3 & N-MFP2 money market fund filings, series names, fund categories, total net assets (USD), WAM/WAL maturity days, daily & weekly liquidity ratios, and portfolio holding counts via official SEC EDGAR EFTS & Archives XML ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form N-MFP scope: 'ALL_NMFP' (N-MFP3, N-MFP2 & /A amendments), 'N_MFP3' (Form N-MFP3 & N-MFP3/A), or 'N_MFP2' (historical Form N-MFP2 & N-MFP2/A).",
+          enum: ['ALL_NMFP', 'N_MFP3', 'N_MFP2'],
+          default: 'ALL_NMFP',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., 'Treasury', 'Fidelity', 'BlackRock', 'JPMorgan'). Leave empty to retrieve all recent money market fund filings.",
+          default: '',
+        },
+        seriesFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, EFTS display_names, and XML seriesName.',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to SEC EFTS startdt/enddt bounds.',
+          enum: ['30d', '90d', '1y'],
+          default: '90d',
+        },
+        parseXmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 3 MB of each filing's primary SEC Archives XML to extract seriesName, fundCategory, totalNetAssetsUsd, wamDays, walDays, dailyLiquidAssetsPct, weeklyLiquidAssetsPct, and portfolioHoldingsCount.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form N-MFP records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_protocol_incidents',
+    slug: 'defillama-protocol-incidents',
+    title: 'DefiLlama DeFi Protocol Incidents & Hacks Risk API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract historical DeFi protocol security incidents, bridge exploits, rugpulls, gross/net USD loss & returned funds, smart contract languages, affected chains, and post-mortem summaries from the official DefiLlama Hacks Registry API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort incidents descending by incident date (newest first) or gross USD loss (highest first).',
+          enum: ['DATE_DESC', 'LOSS_DESC'],
+          default: 'DATE_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive keyword filter matching protocol name, classification, technique, or post-mortem description (e.g., 'Euler', 'Flash Loan', 'Poly Network', 'Multisig').",
+          default: '',
+        },
+        classificationFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter on incident classification (e.g., 'Access Control', 'Bridge', 'Oracle', 'Reentrancy', 'Rugpull').",
+          default: '',
+        },
+        chainFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive blockchain name filter matching affected chains (e.g., 'Ethereum', 'BSC', 'Solana', 'Arbitrum').",
+          default: '',
+        },
+        bridgeOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, returns only cross-chain bridge security incidents (bridgeHack == true).',
+          default: false,
+        },
+        minLossUsd: {
+          type: 'number',
+          description:
+            'Minimum gross USD loss threshold (>= 0). Set to 0 to include incidents of all sizes, including unquantified incidents.',
+          minimum: 0,
+          maximum: 1000000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized DeFi incident records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_tobacco_problems',
+    slug: 'openfda-tobacco-problems',
+    title: 'OpenFDA Tobacco Product Problems & Reports API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract US FDA Center for Tobacco Products (CTP) problem reports, e-cigarette/vaping adverse events, reported health problems, product defects, and non-user exposure flags via the official openFDA Tobacco Problem Reports REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        nonuserAffectedFilter: {
+          type: 'string',
+          description:
+            'Filter tobacco problem reports by whether a non-user / bystander was affected (nonuser_affected:"Yes" or nonuser_affected:"No"), or select \'ALL\' to include all reports.',
+          enum: ['ALL', 'Yes', 'No'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional keyword or phrase matched across tobacco_products, reported_health_problems, reported_product_problems, and report_id (e.g., \'burn\', \'vaping\', \'fire\', \'Seizures\'), or explicit openFDA Lucene syntax when a field colon is present (e.g., \'tobacco_products:"Cigarette" AND number_health_problems:[2 TO *]\').',
+          default: '',
+        },
+        productKeyword: {
+          type: 'string',
+          description:
+            "Optional tobacco product keyword or phrase filter applied to tobacco_products (e.g., 'Electronic cigarette', 'Cigarette', 'Oral nicotine', 'Cigar'). Leave empty for all tobacco products.",
+          default: '',
+        },
+        minHealthProblems: {
+          type: 'integer',
+          description:
+            'Minimum number of reported health problems per report (number_health_problems:[N TO *], from 0 to 100). Set to 0 to include reports with zero or unreported health problems.',
+          minimum: 0,
+          maximum: 100,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA tobacco problem records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -7290,7 +7644,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 138 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 144 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -7369,7 +7723,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 140 MCP tool definitions (2 helper meta-tools + 138 Apify Actor tools).
+ * Returns all 146 MCP tool definitions (2 helper meta-tools + 144 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

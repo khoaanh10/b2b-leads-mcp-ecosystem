@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 138 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 144 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 68 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 61 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 71 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 64 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (68 Ready-to-Import Blueprints)
+## 1. n8n Workflows (71 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -91,10 +91,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 66 | [`66-sec-s4-1012b-ma-spinoff-desk.json`](./n8n/66-sec-s4-1012b-ma-spinoff-desk.json) | `sec-s4-merger-registrations`, `sec-10-12b-corporate-spinoffs` | Daily parallel SEC EDGAR Form S-4/F-4 M&A merger registrations + Form 10-12B/10-12G corporate spin-off filings synced to Sheets & Slack |
 | 67 | [`67-stablecoins-treasury-macro-liquidity.json`](./n8n/67-stablecoins-treasury-macro-liquidity.json) | `defillama-stablecoins-liquidity`, `treasury-avg-interest-rates` | Daily parallel DefiLlama stablecoins circulating supply & peg deviation + US Treasury average interest rates across marketable and non-marketable securities synced to Sheets & Slack |
 | 68 | [`68-ghsa-epss-drug-shortage-risk.json`](./n8n/68-ghsa-epss-drug-shortage-risk.json) | `github-security-advisories`, `openfda-drug-shortages` | Daily parallel GitHub Global Security Advisories (CVSS v4/v3, EPSS, affected packages) + US FDA openFDA Drug Shortages supply-chain risk feed synced to Sheets & Slack |
+| 69 | [`69-sec-npx-proxy-votes-esg-desk.json`](./n8n/69-sec-npx-proxy-votes-esg-desk.json) | `sec-n-px-proxy-votes` | Daily SEC EDGAR Form N-PX & N-PX/A proxy voting, say-on-pay, and institutional manager governance filings synced to Sheets & Slack |
+| 70 | [`70-sec-nmfp-money-market-liquidity.json`](./n8n/70-sec-nmfp-money-market-liquidity.json) | `sec-n-mfp-money-market` | Daily SEC EDGAR Form N-MFP3 & N-MFP2 money market fund AUM, WAM/WAL maturity days, and Rule 2a-7 liquidity ratios synced to Sheets & Slack |
+| 71 | [`71-openfda-mocra-tobacco-worldbank.json`](./n8n/71-openfda-mocra-tobacco-worldbank.json) | `openfda-cosmetic-events`, `openfda-tobacco-problems`, `worldbank-macro-indicators` | Daily 3-feed US FDA openFDA MoCRA cosmetic adverse events + openFDA CTP tobacco problem reports + World Bank WDI macroeconomic indicators synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (61 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (64 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -159,6 +162,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 59 | [`59-sec-spinoff-merger-slack-crm.json`](./make/59-sec-spinoff-merger-slack-crm.json) | `sec-10-12b-corporate-spinoffs`, `sec-s4-merger-registrations` | Form 10 HTTP -> S-4/F-4 HTTP -> Iterator -> Router (SEC Spin-Off & Merger CRM Sheet + Spin-Off Flag / 10-12B / Ticker Slack Alert) |
 | 60 | [`60-defillama-stablecoin-depeg-alerts.json`](./make/60-defillama-stablecoin-depeg-alerts.json) | `defillama-stablecoins-liquidity` | HTTP -> Iterator -> Router (DefiLlama Stablecoins Sheet + Peg Deviation >=25 bps or Supply >=$1B Slack Alert) |
 | 61 | [`61-github-ghsa-critical-soc-sync.json`](./make/61-github-ghsa-critical-soc-sync.json) | `github-security-advisories` | HTTP -> Iterator -> Router (GitHub GHSA SOC Sheet + Critical / CVSS >=9.0 / EPSS >=0.5 Slack Alert) |
+| 62 | [`62-sec-npx-activist-proxy-crm.json`](./make/62-sec-npx-activist-proxy-crm.json) | `sec-n-px-proxy-votes` | HTTP -> Iterator -> Router (SEC N-PX Proxy CRM Sheet + N-PX/A / Voting Report / Sample Votes >=1 Slack Alert) |
+| 63 | [`63-defillama-incident-underwriting.json`](./make/63-defillama-incident-underwriting.json) | `defillama-protocol-incidents` | HTTP -> Iterator -> Router (DefiLlama Incidents Sheet + >=$1M Net Loss or Bridge Incident Slack Alert) |
+| 64 | [`64-openfda-cosmetic-mocra-alerts.json`](./make/64-openfda-cosmetic-mocra-alerts.json) | `openfda-cosmetic-events` | HTTP -> Iterator -> Router (OpenFDA Cosmetic MoCRA Sheet + Death/Hospitalization/Life Threatening Slack Alert) |
 
 ---
 
@@ -180,9 +186,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (113 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (119 APIs)
 
-All 113 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 119 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -301,8 +307,14 @@ All 113 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 111 | `sec-10-12b-corporate-spinoffs` | `$3.00` | `{"formFilter": "ALL_FORM10", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-10-12b-corporate-spinoffs.html) · [Store](https://apify.com/murmuring_booth/sec-10-12b-corporate-spinoffs) |
 | 112 | `openfda-drug-shortages` | `$2.00` | `{"statusFilter": "ALL", "updateTypeFilter": "ALL", "searchQuery": "", "therapeuticCategory": "", "maxRecords": 20}` | [Docs](../docs/tools/openfda-drug-shortages.html) · [Store](https://apify.com/murmuring_booth/openfda-drug-shortages) |
 | 113 | `github-security-advisories` | `$2.00` | `{"advisoryType": "reviewed", "severity": "ALL", "ecosystem": "ALL", "searchQuery": "", "minEpssScore": 0, "maxRecords": 20}` | [Docs](../docs/tools/github-security-advisories.html) · [Store](https://apify.com/murmuring_booth/github-security-advisories) |
+| 114 | `sec-n-px-proxy-votes` | `$3.00` | `{"formFilter": "ALL_NPX", "searchQuery": "", "managerFilter": "", "dateRange": "1y", "includeDocumentSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n-px-proxy-votes.html) · [Store](https://apify.com/murmuring_booth/sec-n-px-proxy-votes) |
+| 115 | `openfda-cosmetic-events` | `$2.00` | `{"outcomeFilter": "ALL", "searchQuery": "", "productRoleFilter": "ALL", "dateRange": "all", "maxRecords": 20}` | [Docs](../docs/tools/openfda-cosmetic-events.html) · [Store](https://apify.com/murmuring_booth/openfda-cosmetic-events) |
+| 116 | `worldbank-macro-indicators` | `$2.00` | `{"indicatorPreset": "GDP_USD", "customIndicatorCode": "", "countryCodes": "USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS", "startYear": 2020, "endYear": 2026, "dropNullValues": true, "maxRecords": 20}` | [Docs](../docs/tools/worldbank-macro-indicators.html) · [Store](https://apify.com/murmuring_booth/worldbank-macro-indicators) |
+| 117 | `sec-n-mfp-money-market` | `$3.50` | `{"formFilter": "ALL_NMFP", "searchQuery": "", "seriesFilter": "", "dateRange": "90d", "parseXmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n-mfp-money-market.html) · [Store](https://apify.com/murmuring_booth/sec-n-mfp-money-market) |
+| 118 | `defillama-protocol-incidents` | `$2.00` | `{"sortBy": "DATE_DESC", "searchQuery": "", "classificationFilter": "", "chainFilter": "", "bridgeOnly": false, "minLossUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/defillama-protocol-incidents.html) · [Store](https://apify.com/murmuring_booth/defillama-protocol-incidents) |
+| 119 | `openfda-tobacco-problems` | `$2.00` | `{"nonuserAffectedFilter": "ALL", "searchQuery": "", "productKeyword": "", "minHealthProblems": 0, "maxRecords": 20}` | [Docs](../docs/tools/openfda-tobacco-problems.html) · [Store](https://apify.com/murmuring_booth/openfda-tobacco-problems) |
 
 ---
 
-## Explore All 138 Commercial Actors
+## Explore All 144 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

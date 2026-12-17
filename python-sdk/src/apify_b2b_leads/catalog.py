@@ -1,4 +1,4 @@
-"""Catalog of all 138 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 144 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -5957,6 +5957,307 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 500,
                     "description": "Maximum number of normalized GitHub security advisory records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-n-px-proxy-votes",
+        method_name="scrape_sec_npx_proxy_votes",
+        title="SEC Form N-PX Proxy Votes & Fund Voting API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form N-PX & N-PX/A institutional investment manager and fund proxy voting filings via EFTS search and Archives XML/HTML parsing with CIKs, report types, vote counts & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_NPX",
+            "dateRange": "1y",
+            "includeDocumentSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_NPX", "INITIAL_N_PX", "AMENDED_N_PX_A"],
+                    "description": "Filter Form N-PX filings by submission type: 'ALL_NPX' (all N-PX, N-PX/A, and N-PXCR filings), 'INITIAL_N_PX' (exact initial 'N-PX' filings only), or 'AMENDED_N_PX_A' (amended '/A' filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR EFTS full-text query (e.g., 'BlackRock', 'Vanguard', 'say-on-pay', 'Apple'). Leave empty for all matching Form N-PX filings.",
+                },
+                "managerFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names and normalized managerName (e.g., 'Vanguard', 'BlackRock', 'Fidelity').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt/enddt parameters.",
+                },
+                "includeDocumentSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 2 MB of the primary XML or HTML filing from SEC Archives to extract reportType, confidential omission metadata, sampled <proxyTable>/<proxyVotingRecord> row count, and a clean summaryExcerpt (up to 450 characters).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form N-PX proxy vote filing records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-cosmetic-events",
+        method_name="search_openfda_cosmetic_events",
+        title="OpenFDA Cosmetic Adverse Events & MoCRA Reports API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official US FDA openFDA Cosmetic Adverse Events (MoCRA & CFSAN) REST API with clinical outcomes, MedDRA reactions, suspect & concomitant product roles, demographics & ISO dates.",
+        default_input={
+            "outcomeFilter": "ALL",
+            "productRoleFilter": "ALL",
+            "dateRange": "all",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "outcomeFilter": {
+                    "type": "string",
+                    "enum": [
+                        "ALL",
+                        "Death",
+                        "Hospitalization",
+                        "Life Threatening",
+                        "Other Serious or Important Medical Event",
+                        "Disability",
+                        "Visited a Health Care Provider",
+                        "Visited an ER",
+                    ],
+                    "description": "Filter cosmetic adverse event reports by clinical outcome (outcomes:\"<val>\"), or choose 'ALL' to include all reported outcomes.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional cosmetic product, reaction, outcome, or report type keyword/phrase (e.g., 'Shampoo', 'Baby Powder', 'Rash', 'Ovarian Cancer'), or explicit openFDA Lucene syntax when a field colon is present.",
+                },
+                "productRoleFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "Suspect", "Concomitant"],
+                    "description": "Filter reports by cosmetic product role (products.role:\"<val>\"): 'Suspect', 'Concomitant', or 'ALL' for any role.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["all", "5y", "1y"],
+                    "description": "Filter reports by latest_received_date window ('all', '5y', or '1y' via latest_received_date:[YYYYMMDD TO YYYYMMDD]).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized FDA cosmetic adverse event records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="worldbank-macro-indicators",
+        method_name="fetch_worldbank_macro_indicators",
+        title="World Bank WDI Macro & Economic Indicators API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official World Bank World Development Indicators (WDI) REST API v2 macroeconomic & sovereign time-series across GDP, growth, CPI inflation, unemployment, FDI, renewable energy & government debt.",
+        default_input={
+            "indicatorPreset": "GDP_USD",
+            "countryCodes": "USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS",
+            "startYear": 2020,
+            "endYear": 2026,
+            "dropNullValues": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "indicatorPreset": {
+                    "type": "string",
+                    "enum": [
+                        "GDP_USD",
+                        "GDP_GROWTH_PCT",
+                        "CPI_INFLATION_PCT",
+                        "UNEMPLOYMENT_PCT",
+                        "FDI_NET_INFLOWS_PCT_GDP",
+                        "RENEWABLE_ENERGY_PCT",
+                        "CENTRAL_GOV_DEBT_PCT_GDP",
+                        "CUSTOM",
+                    ],
+                    "description": "Pre-configured World Bank WDI macroeconomic indicator preset, or choose 'CUSTOM' and provide customIndicatorCode.",
+                },
+                "customIndicatorCode": {
+                    "type": "string",
+                    "description": "Optional World Bank WDI indicator code (e.g., 'SP.POP.TOTL', 'NY.GDP.PCAP.CD', 'NE.EXP.GNFS.ZS'). When non-empty (or when indicatorPreset is 'CUSTOM'), overrides indicatorPreset.",
+                },
+                "countryCodes": {
+                    "type": "string",
+                    "description": "Semicolon-delimited ISO-2/ISO-3 country or aggregate codes (e.g., 'USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS') or 'all' for every country and region.",
+                },
+                "startYear": {
+                    "type": "integer",
+                    "minimum": 1960,
+                    "maximum": 2030,
+                    "description": "First calendar year (inclusive) to request from the World Bank WDI API (1960 to 2030).",
+                },
+                "endYear": {
+                    "type": "integer",
+                    "minimum": 1960,
+                    "maximum": 2030,
+                    "description": "Last calendar year (inclusive) to request from the World Bank WDI API (1960 to 2030).",
+                },
+                "dropNullValues": {
+                    "type": "boolean",
+                    "description": "When enabled, skips country-year rows whose reported value is null (such as unpublished latest-year estimates). Disable to keep null rows.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized World Bank macro indicator records to return and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-n-mfp-money-market",
+        method_name="scrape_sec_nmfp_money_market",
+        title="SEC Form N-MFP3 & N-MFP2 Money Market Funds API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.0035,
+        description="Live US SEC EDGAR Form N-MFP3 & N-MFP2 monthly money market fund filings via EFTS search and Archives XML parsing with series names, categories, net assets USD, WAM/WAL days & liquidity ratios.",
+        default_input={
+            "formFilter": "ALL_NMFP",
+            "dateRange": "90d",
+            "parseXmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_NMFP", "N_MFP3", "N_MFP2"],
+                    "description": "SEC Form N-MFP scope: 'ALL_NMFP' (N-MFP3, N-MFP2 & /A amendments), 'N_MFP3' (Form N-MFP3 & N-MFP3/A), or 'N_MFP2' (historical Form N-MFP2 & N-MFP2/A).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., 'Treasury', 'Fidelity', 'BlackRock', 'JPMorgan'). Leave empty to retrieve all recent money market fund filings.",
+                },
+                "seriesFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against registrant companyName, EFTS display_names, and XML seriesName.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS startdt/enddt bounds.",
+                },
+                "parseXmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 3 MB of each filing's primary SEC Archives XML to extract seriesName, fundCategory, totalNetAssetsUsd, wamDays, walDays, dailyLiquidAssetsPct, weeklyLiquidAssetsPct, and portfolioHoldingsCount.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form N-MFP records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-protocol-incidents",
+        method_name="fetch_defillama_protocol_incidents",
+        title="DefiLlama DeFi Protocol Incidents & Hacks Risk API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Hacks Registry REST API for DeFi protocol security incidents, bridge exploits & rugpulls with USD loss, returned funds, net loss, chains, smart contract languages & post-mortems.",
+        default_input={
+            "sortBy": "DATE_DESC",
+            "bridgeOnly": False,
+            "minLossUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "LOSS_DESC"],
+                    "description": "Sort incidents descending by incident date (newest first) or gross USD loss (highest first).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword filter matching protocol name, classification, technique, or post-mortem description (e.g., 'Euler', 'Flash Loan', 'Poly Network', 'Multisig').",
+                },
+                "classificationFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter on incident classification (e.g., 'Access Control', 'Bridge', 'Oracle', 'Reentrancy', 'Rugpull').",
+                },
+                "chainFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive blockchain name filter matching affected chains (e.g., 'Ethereum', 'BSC', 'Solana', 'Arbitrum').",
+                },
+                "bridgeOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only cross-chain bridge security incidents (bridgeHack == true).",
+                },
+                "minLossUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum gross USD loss threshold (>= 0). Set to 0 to include incidents of all sizes, including unquantified incidents.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized DeFi incident records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-tobacco-problems",
+        method_name="search_openfda_tobacco_problems",
+        title="OpenFDA Tobacco Product Problems & Reports API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official US FDA openFDA Tobacco Problem Reports REST API for CTP e-cigarette/vaping & tobacco defects, reported health problems, product issues & non-user exposure flags.",
+        default_input={
+            "nonuserAffectedFilter": "ALL",
+            "minHealthProblems": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "nonuserAffectedFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "Yes", "No"],
+                    "description": "Filter tobacco problem reports by whether a non-user / bystander was affected (nonuser_affected:\"Yes\" or nonuser_affected:\"No\"), or select 'ALL' to include all reports.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword or phrase matched across tobacco_products, reported_health_problems, reported_product_problems, and report_id (e.g., 'burn', 'vaping', 'fire', 'Seizures'), or explicit openFDA Lucene syntax when a field colon is present (e.g., 'tobacco_products:\"Cigarette\" AND number_health_problems:[2 TO *]').",
+                },
+                "productKeyword": {
+                    "type": "string",
+                    "description": "Optional tobacco product keyword or phrase filter applied to tobacco_products (e.g., 'Electronic cigarette', 'Cigarette', 'Oral nicotine', 'Cigar'). Leave empty for all tobacco products.",
+                },
+                "minHealthProblems": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Minimum number of reported health problems per report (number_health_problems:[N TO *], from 0 to 100). Set to 0 to include reports with zero or unreported health problems.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized FDA tobacco problem records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

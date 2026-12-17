@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 138 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 144 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **138 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **144 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **140 Ready-to-Use MCP Tools**: All **138 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **146 Ready-to-Use MCP Tools**: All **144 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 138 B2B lead Actors & pricing
+# List all 144 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 138 Actors synchronously
+// Run any of the 144 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 138 Included Apify Actors & Pay-Per-Event Pricing
+## All 144 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -287,6 +287,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 136 | `sec_10_12b_corporate_spinoffs` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 10-12B & 10-12G corporate spin-offs & Section 12 registrations API | [Open Actor](https://apify.com/murmuring_booth/sec-10-12b-corporate-spinoffs) |
 | 137 | `openfda_drug_shortages` | Compliance & GovTech | \$2.00 | US FDA openFDA drug shortages, NDCs, generic/brand names, manufacturers & supply status API | [Open Actor](https://apify.com/murmuring_booth/openfda-drug-shortages) |
 | 138 | `github_security_advisories` | B2B Enrichment & Security | \$2.00 | GitHub Global Security Advisories (reviewed/unreviewed/malware), CVSS, EPSS & CWE intel API | [Open Actor](https://apify.com/murmuring_booth/github-security-advisories) |
+| 139 | `sec_n_px_proxy_votes` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form N-PX & N-PX/A institutional manager, mutual fund & ETF proxy voting filings API | [Open Actor](https://apify.com/murmuring_booth/sec-n-px-proxy-votes) |
+| 140 | `openfda_cosmetic_events` | Compliance & GovTech | \$2.00 | US FDA openFDA Cosmetic Adverse Events (MoCRA & CFSAN) clinical outcomes & product roles API | [Open Actor](https://apify.com/murmuring_booth/openfda-cosmetic-events) |
+| 141 | `worldbank_macro_indicators` | Compliance & GovTech | \$2.00 | World Bank WDI macroeconomic & sovereign indicators (GDP, inflation, unemployment, FDI, debt) API | [Open Actor](https://apify.com/murmuring_booth/worldbank-macro-indicators) |
+| 142 | `sec_n_mfp_money_market` | Financial & SEC Filings | \$3.50 | SEC EDGAR Form N-MFP3 & N-MFP2 money market funds, AUM, WAM/WAL & daily/weekly liquidity XML API | [Open Actor](https://apify.com/murmuring_booth/sec-n-mfp-money-market) |
+| 143 | `defillama_protocol_incidents` | Web3 & Social | \$2.00 | DefiLlama DeFi protocol security incidents, bridge exploits, USD losses & post-mortem risk API | [Open Actor](https://apify.com/murmuring_booth/defillama-protocol-incidents) |
+| 144 | `openfda_tobacco_problems` | Compliance & GovTech | \$2.00 | US FDA openFDA Tobacco Product Problems, e-cigarette/vaping reports & non-user exposure flags API | [Open Actor](https://apify.com/murmuring_booth/openfda-tobacco-problems) |
 
 ---
 

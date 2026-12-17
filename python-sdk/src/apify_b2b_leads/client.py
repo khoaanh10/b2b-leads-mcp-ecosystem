@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 138 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 144 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 138 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 144 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 138 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 144 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 138 Typed Convenience Methods ---
+    # --- 144 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3597,9 +3597,159 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_npx_proxy_votes(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        manager_filter: str | None = None,
+        date_range: str | None = None,
+        include_document_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n-px-proxy-votes`` for SEC EDGAR Form N-PX & N-PX/A institutional manager and fund proxy voting records."""
+        return self.run_actor(
+            "sec-n-px-proxy-votes",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                manager_filter=manager_filter,
+                date_range=date_range,
+                include_document_summary=include_document_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_cosmetic_events(
+        self,
+        *,
+        outcome_filter: str | None = None,
+        search_query: str | None = None,
+        product_role_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-cosmetic-events`` for US FDA openFDA MoCRA & CFSAN cosmetic adverse event reports."""
+        return self.run_actor(
+            "openfda-cosmetic-events",
+            _clean_camel_kwargs(
+                extra_input,
+                outcome_filter=outcome_filter,
+                search_query=search_query,
+                product_role_filter=product_role_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_worldbank_macro_indicators(
+        self,
+        *,
+        indicator_preset: str | None = None,
+        custom_indicator_code: str | None = None,
+        country_codes: str | None = None,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        drop_null_values: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``worldbank-macro-indicators`` for World Bank WDI REST API v2 macroeconomic & sovereign country time-series."""
+        return self.run_actor(
+            "worldbank-macro-indicators",
+            _clean_camel_kwargs(
+                extra_input,
+                indicator_preset=indicator_preset,
+                custom_indicator_code=custom_indicator_code,
+                country_codes=country_codes,
+                start_year=start_year,
+                end_year=end_year,
+                drop_null_values=drop_null_values,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_nmfp_money_market(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        series_filter: str | None = None,
+        date_range: str | None = None,
+        parse_xml_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n-mfp-money-market`` for SEC EDGAR Form N-MFP3 & N-MFP2 monthly money market fund filings & metrics."""
+        return self.run_actor(
+            "sec-n-mfp-money-market",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                series_filter=series_filter,
+                date_range=date_range,
+                parse_xml_summary=parse_xml_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_protocol_incidents(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        classification_filter: str | None = None,
+        chain_filter: str | None = None,
+        bridge_only: bool | None = None,
+        min_loss_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-protocol-incidents`` for DefiLlama Hacks Registry DeFi protocol exploits, USD losses & post-mortems."""
+        return self.run_actor(
+            "defillama-protocol-incidents",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                classification_filter=classification_filter,
+                chain_filter=chain_filter,
+                bridge_only=bridge_only,
+                min_loss_usd=min_loss_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_tobacco_problems(
+        self,
+        *,
+        nonuser_affected_filter: str | None = None,
+        search_query: str | None = None,
+        product_keyword: str | None = None,
+        min_health_problems: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-tobacco-problems`` for US FDA openFDA Tobacco Problem Reports & e-cigarette adverse events."""
+        return self.run_actor(
+            "openfda-tobacco-problems",
+            _clean_camel_kwargs(
+                extra_input,
+                nonuser_affected_filter=nonuser_affected_filter,
+                search_query=search_query,
+                product_keyword=product_keyword,
+                min_health_problems=min_health_problems,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 138 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 144 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3692,7 +3842,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 138 Async Typed Convenience Methods ---
+    # --- 144 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -6965,6 +7115,156 @@ class AsyncB2BLeadsClient(_BaseClient):
                 ecosystem=ecosystem,
                 search_query=search_query,
                 min_epss_score=min_epss_score,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_npx_proxy_votes(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        manager_filter: str | None = None,
+        date_range: str | None = None,
+        include_document_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n-px-proxy-votes`` for SEC EDGAR Form N-PX & N-PX/A institutional manager and fund proxy voting records."""
+        return await self.run_actor(
+            "sec-n-px-proxy-votes",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                manager_filter=manager_filter,
+                date_range=date_range,
+                include_document_summary=include_document_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_cosmetic_events(
+        self,
+        *,
+        outcome_filter: str | None = None,
+        search_query: str | None = None,
+        product_role_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-cosmetic-events`` for US FDA openFDA MoCRA & CFSAN cosmetic adverse event reports."""
+        return await self.run_actor(
+            "openfda-cosmetic-events",
+            _clean_camel_kwargs(
+                extra_input,
+                outcome_filter=outcome_filter,
+                search_query=search_query,
+                product_role_filter=product_role_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_worldbank_macro_indicators(
+        self,
+        *,
+        indicator_preset: str | None = None,
+        custom_indicator_code: str | None = None,
+        country_codes: str | None = None,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        drop_null_values: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``worldbank-macro-indicators`` for World Bank WDI REST API v2 macroeconomic & sovereign country time-series."""
+        return await self.run_actor(
+            "worldbank-macro-indicators",
+            _clean_camel_kwargs(
+                extra_input,
+                indicator_preset=indicator_preset,
+                custom_indicator_code=custom_indicator_code,
+                country_codes=country_codes,
+                start_year=start_year,
+                end_year=end_year,
+                drop_null_values=drop_null_values,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_nmfp_money_market(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        series_filter: str | None = None,
+        date_range: str | None = None,
+        parse_xml_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n-mfp-money-market`` for SEC EDGAR Form N-MFP3 & N-MFP2 monthly money market fund filings & metrics."""
+        return await self.run_actor(
+            "sec-n-mfp-money-market",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                series_filter=series_filter,
+                date_range=date_range,
+                parse_xml_summary=parse_xml_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_protocol_incidents(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        classification_filter: str | None = None,
+        chain_filter: str | None = None,
+        bridge_only: bool | None = None,
+        min_loss_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-protocol-incidents`` for DefiLlama Hacks Registry DeFi protocol exploits, USD losses & post-mortems."""
+        return await self.run_actor(
+            "defillama-protocol-incidents",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                classification_filter=classification_filter,
+                chain_filter=chain_filter,
+                bridge_only=bridge_only,
+                min_loss_usd=min_loss_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_tobacco_problems(
+        self,
+        *,
+        nonuser_affected_filter: str | None = None,
+        search_query: str | None = None,
+        product_keyword: str | None = None,
+        min_health_problems: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-tobacco-problems`` for US FDA openFDA Tobacco Problem Reports & e-cigarette adverse events."""
+        return await self.run_actor(
+            "openfda-tobacco-problems",
+            _clean_camel_kwargs(
+                extra_input,
+                nonuser_affected_filter=nonuser_affected_filter,
+                search_query=search_query,
+                product_keyword=product_keyword,
+                min_health_problems=min_health_problems,
                 max_records=max_records,
             ),
         )
