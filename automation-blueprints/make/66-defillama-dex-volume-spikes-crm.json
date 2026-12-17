@@ -1,0 +1,176 @@
+{
+  "name": "66 - DefiLlama DEX Volume Spikes & Multi-Chain CRM (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~defillama-dex-volumes/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"sortBy\": \"VOLUME_24H_DESC\", \"searchQuery\": \"\", \"chainFilter\": \"\", \"categoryFilter\": \"\", \"minVolume24h\": 0, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~defillama-dex-volumes synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized DefiLlama DEX volume protocol record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs DEX protocol metrics to Google Sheets CRM and routes >=$100M 24h volume or >=25% 7d volume surge protocols to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Protocol Slug",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.protocolSlug}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "DefiLlama_DEX_Volumes_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized protocolSlug, displayName, category, volume24hUsd, volume7dUsd, volume30dUsd, change1dPct, change7dPct, chainCount, chains, and defillamaUrl into sheet 'DefiLlama_DEX_Volumes_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "24h Volume >= $100M USD or 7d Change >= 25%",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.volume24hUsd}}",
+                      "b": "100000000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.change7dPct}}",
+                      "b": "25",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#defillama-dex-spikes",
+                "text": "DEX Volume [{{2.displayName}} | {{2.category}}] 24h: ${{2.volume24hUsd}} ({{2.change1dPct}}%) | 7d: ${{2.volume7dUsd}} ({{2.change7dPct}}%) | Chains ({{2.chainCount}}): {{2.chains}} | {{2.defillamaUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches high-volume and surging DEX protocol alerts to Slack channel #defillama-dex-spikes."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/defillama-dex-volumes"
+  }
+}

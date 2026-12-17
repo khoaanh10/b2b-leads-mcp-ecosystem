@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **144 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **150 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **144 typed convenience methods:** Full autocomplete for every Actor.
+- **150 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 144 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 150 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 144 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 150 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 144 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 150 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 144 Actors in One Line)
+#### FastMCP Server (All 150 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 144 Actors with Pay-Per-Event pricing
+# List all 150 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 144 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 150 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -293,6 +293,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 142 | [`sec-n-mfp-money-market`](https://apify.com/murmuring_booth/sec-n-mfp-money-market) | `$0.0035` | `scrape_sec_nmfp_money_market` | Live US SEC EDGAR Form N-MFP3 & N-MFP2 monthly money market fund filings via EFTS search and Archives XML parsing with series names, categories, net assets USD, WAM/WAL days & liquidity ratios |
 | 143 | [`defillama-protocol-incidents`](https://apify.com/murmuring_booth/defillama-protocol-incidents) | `$0.0020` | `fetch_defillama_protocol_incidents` | Official DefiLlama Hacks Registry REST API for DeFi protocol security incidents, bridge exploits & rugpulls with USD loss, returned funds, net loss, chains, smart contract languages & post-mortems |
 | 144 | [`openfda-tobacco-problems`](https://apify.com/murmuring_booth/openfda-tobacco-problems) | `$0.0020` | `search_openfda_tobacco_problems` | Official US FDA openFDA Tobacco Product Problem Reports REST API for CTP e-cigarette/vaping & tobacco defects, reported health problems, product issues & non-user exposure flags |
+| 145 | [`treasury-daily-yield-curve`](https://apify.com/murmuring_booth/treasury-daily-yield-curve) | `$0.0020` | `fetch_treasury_daily_yield_curve` | Official US Department of the Treasury Daily Par Yield Curve rates (1 Mo through 30 Yr) with automatic multi-year walking, date filtering, sorting & 10Y-2Y / 10Y-3M spread calculation |
+| 146 | [`defillama-dex-volumes`](https://apify.com/murmuring_booth/defillama-dex-volumes) | `$0.0020` | `fetch_defillama_dex_volumes` | Official DefiLlama DEXs Overview REST API across 1,700+ decentralized exchanges, aggregators & trading venues with 24h/7d/30d/all-time USD volumes, % changes & multi-chain breakdowns |
+| 147 | [`sec-abs-ee-securitizations`](https://apify.com/murmuring_booth/sec-abs-ee-securitizations) | `$0.0030` | `scrape_sec_absee_securitizations` | Live US SEC EDGAR Form ABS-EE & ABS-EE/A asset-backed securitization filings via EFTS search and Archives parsing with trust names, co-filing entities, reporting periods, asset-class detection & cover excerpts |
+| 148 | [`sec-n-2-closed-end-funds`](https://apify.com/murmuring_booth/sec-n-2-closed-end-funds) | `$0.0030` | `scrape_sec_n2_closed_end_funds` | Live US SEC EDGAR Form N-2, N-2/A, N-2ASR & N-2 POSASR closed-end fund, interval fund and BDC registration filings via EFTS search and Archives HTML parsing with tickers, interval/BDC flags & cover excerpts |
+| 149 | [`noaa-space-weather-alerts`](https://apify.com/murmuring_booth/noaa-space-weather-alerts) | `$0.0020` | `fetch_noaa_space_weather_alerts` | Official US NOAA Space Weather Prediction Center (SWPC) alerts, warnings, watches & summaries with alert kinds, G/S/R severity scales, UTC timestamps, impact summaries & message excerpts |
+| 150 | [`cran-r-packages-analytics`](https://apify.com/murmuring_booth/cran-r-packages-analytics) | `$0.0020` | `search_cran_r_packages_analytics` | Official R-Hub cranlogs & crandb REST APIs for CRAN R package download rankings, maintainer names & emails, Author ORCID IDs, licenses, publication dates & homepage links |
 
 ---
 

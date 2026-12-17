@@ -182,6 +182,12 @@ EXPECTED_SLUGS = {
     "sec-n-mfp-money-market",
     "defillama-protocol-incidents",
     "openfda-tobacco-problems",
+    "treasury-daily-yield-curve",
+    "defillama-dex-volumes",
+    "sec-abs-ee-securitizations",
+    "sec-n-2-closed-end-funds",
+    "noaa-space-weather-alerts",
+    "cran-r-packages-analytics",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -304,20 +310,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-n-mfp-money-market": 0.0035,
     "defillama-protocol-incidents": 0.002,
     "openfda-tobacco-problems": 0.002,
+    "treasury-daily-yield-curve": 0.002,
+    "defillama-dex-volumes": 0.002,
+    "sec-abs-ee-securitizations": 0.003,
+    "sec-n-2-closed-end-funds": 0.003,
+    "noaa-space-weather-alerts": 0.002,
+    "cran-r-packages-analytics": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 144 Actors)
+# 1. Catalog & Client Method Coverage (All 150 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_144_actors() -> None:
-    assert len(ACTORS) == 144
+def test_catalog_contains_all_150_actors() -> None:
+    assert len(ACTORS) == 150
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 144
-    assert len(EXPECTED_SLUGS) == 144
-    assert len(HARD_PROTOCOL_PRICES) == 119
+    assert len({a.method_name for a in ACTORS}) == 150
+    assert len(EXPECTED_SLUGS) == 150
+    assert len(HARD_PROTOCOL_PRICES) == 125
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -328,7 +340,7 @@ def test_catalog_contains_all_144_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_144_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_150_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -366,11 +378,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 39
+    assert len(list_actors(category="Financial")) == 42
     assert len(list_actors(category="Healthcare")) == 24
-    assert len(list_actors(category="Government")) == 33
-    assert len(list_actors(category="B2B Enrichment")) == 11
-    assert len(list_actors(category="Web & Crypto")) == 14
+    assert len(list_actors(category="Government")) == 34
+    assert len(list_actors(category="B2B Enrichment")) == 12
+    assert len(list_actors(category="Web & Crypto")) == 15
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -445,7 +457,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_119_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_125_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1246,8 +1258,51 @@ def test_sync_client_all_119_hard_protocol_methods_mock_transport() -> None:
             min_health_problems=1,
             max_records=10,
         )
+        client.fetch_treasury_daily_yield_curve(
+            year=2026,
+            start_date="2026-12-01",
+            end_date="2026-12-16",
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.fetch_defillama_dex_volumes(
+            sort_by="VOLUME_24H_DESC",
+            search_query="Uniswap",
+            chain_filter="Ethereum",
+            category_filter="Dexs",
+            min_volume_24h=1_000_000.0,
+            max_records=10,
+        )
+        client.scrape_sec_absee_securitizations(
+            form_filter="INITIAL_ABS_EE",
+            search_query="Auto",
+            trust_filter="Ally",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_n2_closed_end_funds(
+            form_filter="ALL_N2",
+            search_query="interval",
+            fund_filter="Madara",
+            date_range="90d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_noaa_space_weather_alerts(
+            alert_kind_filter="WATCH",
+            scale_category="GEOMAGNETIC_G",
+            search_query="Geomagnetic",
+            max_records=10,
+        )
+        client.search_cran_r_packages_analytics(
+            period="last-week",
+            search_query="ggplot2",
+            min_downloads=10_000,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 119
+    assert len(requests_log) == 125
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -2352,6 +2407,67 @@ def test_sync_client_all_119_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "treasury-daily-yield-curve",
+            {
+                "year": 2026,
+                "startDate": "2026-12-01",
+                "endDate": "2026-12-16",
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-dex-volumes",
+            {
+                "sortBy": "VOLUME_24H_DESC",
+                "searchQuery": "Uniswap",
+                "chainFilter": "Ethereum",
+                "categoryFilter": "Dexs",
+                "minVolume24h": 1_000_000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-abs-ee-securitizations",
+            {
+                "formFilter": "INITIAL_ABS_EE",
+                "searchQuery": "Auto",
+                "trustFilter": "Ally",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-n-2-closed-end-funds",
+            {
+                "formFilter": "ALL_N2",
+                "searchQuery": "interval",
+                "fundFilter": "Madara",
+                "dateRange": "90d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "noaa-space-weather-alerts",
+            {
+                "alertKindFilter": "WATCH",
+                "scaleCategory": "GEOMAGNETIC_G",
+                "searchQuery": "Geomagnetic",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "cran-r-packages-analytics",
+            {
+                "period": "last-week",
+                "searchQuery": "ggplot2",
+                "minDownloads": 10_000,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3155,9 +3271,52 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_health_problems=0,
                 max_records=5,
             )
+            await client.fetch_treasury_daily_yield_curve(
+                year=0,
+                start_date="2026-12-10",
+                end_date="2026-12-16",
+                sort_by="DATE_ASC",
+                max_records=5,
+            )
+            await client.fetch_defillama_dex_volumes(
+                sort_by="VOLUME_7D_DESC",
+                search_query="Aero",
+                chain_filter="Base",
+                category_filter="",
+                min_volume_24h=0.0,
+                max_records=5,
+            )
+            await client.scrape_sec_absee_securitizations(
+                form_filter="AMENDED_ABS_EE_A",
+                search_query="Ford",
+                trust_filter="Ford",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_n2_closed_end_funds(
+                form_filter="INITIAL_N2",
+                search_query="private credit",
+                fund_filter="UNIC",
+                date_range="1y",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_noaa_space_weather_alerts(
+                alert_kind_filter="ALERT",
+                scale_category="ALL",
+                search_query="K-index",
+                max_records=5,
+            )
+            await client.search_cran_r_packages_analytics(
+                period="last-month",
+                search_query="rlang, jsonlite",
+                min_downloads=0,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 110
+    assert len(captured) == 116
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -4080,6 +4239,67 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "treasury-daily-yield-curve",
+            {
+                "year": 0,
+                "startDate": "2026-12-10",
+                "endDate": "2026-12-16",
+                "sortBy": "DATE_ASC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-dex-volumes",
+            {
+                "sortBy": "VOLUME_7D_DESC",
+                "searchQuery": "Aero",
+                "chainFilter": "Base",
+                "categoryFilter": "",
+                "minVolume24h": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-abs-ee-securitizations",
+            {
+                "formFilter": "AMENDED_ABS_EE_A",
+                "searchQuery": "Ford",
+                "trustFilter": "Ford",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-n-2-closed-end-funds",
+            {
+                "formFilter": "INITIAL_N2",
+                "searchQuery": "private credit",
+                "fundFilter": "UNIC",
+                "dateRange": "1y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "noaa-space-weather-alerts",
+            {
+                "alertKindFilter": "ALERT",
+                "scaleCategory": "ALL",
+                "searchQuery": "K-index",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "cran-r-packages-analytics",
+            {
+                "period": "last-month",
+                "searchQuery": "rlang, jsonlite",
+                "minDownloads": 0,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4140,7 +4360,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 144
+    assert len(openai_tools) == 150
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -4149,7 +4369,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 144
+    assert len(anthropic_tools) == 150
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -4320,13 +4540,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"recordId": "initia-20261216-f997129b", "protocolName": "Initia", "incidentDate": "2026-12-16", "classification": "Access Control", "lossUsd": 3500000}])
         if "openfda-tobacco-problems" in str(request.url):
             return httpx.Response(200, json=[{"reportId": "2203777", "dateSubmitted": "2026-06-21", "nonuserAffected": "No", "numberTobaccoProducts": 1, "numberHealthProblems": 0}])
+        if "treasury-daily-yield-curve" in str(request.url):
+            return httpx.Response(200, json=[{"recordDate": "2026-12-16", "rate10Yr": 4.9, "spread10Y2YBps": 19.0, "spread10Y3MBps": 51.0}])
+        if "defillama-dex-volumes" in str(request.url):
+            return httpx.Response(200, json=[{"protocolSlug": "aero-slipstream", "name": "Aero Slipstream", "category": "Dexs", "volume24hUsd": 903505180.0}])
+        if "sec-abs-ee-securitizations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0002111835-26-000049", "formType": "ABS-EE", "entityName": "Ally Auto Receivables Trust 2026-1", "detectedAssetClass": "Auto Loans/Leases"}])
+        if "sec-n-2-closed-end-funds" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0002160391-26-000008", "formType": "N-2/A", "fundName": "Madara AI & Frontier Technologies Fund", "mentionsIntervalOrBdc": True}])
+        if "noaa-space-weather-alerts" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "A20F:1143", "messageCode": "WATA20", "alertKind": "WATCH", "severityScale": "G1", "headline": "Geomagnetic Storm Category G1 Predicted"}])
+        if "cran-r-packages-analytics" in str(request.url):
+            return httpx.Response(200, json=[{"packageName": "rlang", "version": "1.3.0", "downloads": 489935, "maintainerEmail": "lionel@posit.co"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 144
-        assert len(build_langchain_tools(client)) == 144
-        assert len(build_crewai_tools(client)) == 144
+        assert len(agent_tools) == 150
+        assert len(build_langchain_tools(client)) == 150
+        assert len(build_crewai_tools(client)) == 150
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -4370,8 +4602,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 144
-        assert len(registered_map) == 144
+        assert len(names) == 150
+        assert len(registered_map) == 150
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -4536,6 +4768,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_incidents({"sortBy": "DATE_DESC"})[0]["protocolName"] == "Initia"
         _, mcp_tobacco = registered_map["search_openfda_tobacco_problems"]
         assert mcp_tobacco({"nonuserAffectedFilter": "No"})[0]["reportId"] == "2203777"
+        _, mcp_yield_curve = registered_map["fetch_treasury_daily_yield_curve"]
+        assert mcp_yield_curve({"sortBy": "DATE_DESC"})[0]["spread10Y2YBps"] == 19.0
+        _, mcp_dex_vol = registered_map["fetch_defillama_dex_volumes"]
+        assert mcp_dex_vol({"sortBy": "VOLUME_24H_DESC"})[0]["protocolSlug"] == "aero-slipstream"
+        _, mcp_absee = registered_map["scrape_sec_absee_securitizations"]
+        assert mcp_absee({"formFilter": "ALL_ABSEE"})[0]["detectedAssetClass"] == "Auto Loans/Leases"
+        _, mcp_n2 = registered_map["scrape_sec_n2_closed_end_funds"]
+        assert mcp_n2({"formFilter": "ALL_N2"})[0]["mentionsIntervalOrBdc"] is True
+        _, mcp_swpc = registered_map["fetch_noaa_space_weather_alerts"]
+        assert mcp_swpc({"alertKindFilter": "ALL"})[0]["severityScale"] == "G1"
+        _, mcp_cran = registered_map["search_cran_r_packages_analytics"]
+        assert mcp_cran({"period": "last-week"})[0]["packageName"] == "rlang"
 
 
 # ---------------------------------------------------------------------------
@@ -4650,12 +4894,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-n-mfp-money-market" in out
     assert "defillama-protocol-incidents" in out
     assert "openfda-tobacco-problems" in out
+    assert "treasury-daily-yield-curve" in out
+    assert "defillama-dex-volumes" in out
+    assert "sec-abs-ee-securitizations" in out
+    assert "sec-n-2-closed-end-funds" in out
+    assert "noaa-space-weather-alerts" in out
+    assert "cran-r-packages-analytics" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 144
+    assert len(catalog_json) == 150
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -5044,6 +5294,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     tobacco_cost_json = json.loads(capsys.readouterr().out)
     assert tobacco_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-daily-yield-curve", "--items", "1000", "--json"])
+    assert rc == 0
+    yc_cost_json = json.loads(capsys.readouterr().out)
+    assert yc_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "defillama-dex-volumes", "--items", "1000", "--json"])
+    assert rc == 0
+    dex_vol_cost_json = json.loads(capsys.readouterr().out)
+    assert dex_vol_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-abs-ee-securitizations", "--items", "1000", "--json"])
+    assert rc == 0
+    absee_cost_json = json.loads(capsys.readouterr().out)
+    assert absee_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-n-2-closed-end-funds", "--items", "1000", "--json"])
+    assert rc == 0
+    n2_cost_json = json.loads(capsys.readouterr().out)
+    assert n2_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "noaa-space-weather-alerts", "--items", "1000", "--json"])
+    assert rc == 0
+    swpc_cost_json = json.loads(capsys.readouterr().out)
+    assert swpc_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "cran-r-packages-analytics", "--items", "1000", "--json"])
+    assert rc == 0
+    cran_cost_json = json.loads(capsys.readouterr().out)
+    assert cran_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

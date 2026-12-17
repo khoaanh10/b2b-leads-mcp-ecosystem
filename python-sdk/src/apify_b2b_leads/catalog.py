@@ -1,4 +1,4 @@
-"""Catalog of all 144 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 150 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -6258,6 +6258,261 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized FDA tobacco problem records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-daily-yield-curve",
+        method_name="fetch_treasury_daily_yield_curve",
+        title="US Treasury Daily Par Yield Curve & Spreads API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Department of the Treasury Daily Par Yield Curve rates (1 Mo through 30 Yr) with automatic multi-year walking, date filtering, sorting & 10Y-2Y / 10Y-3M spread calculation.",
+        default_input={
+            "year": 0,
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "year": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2030,
+                    "description": "Target calendar year (1990 to 2030), or 0 to auto-walk backwards from the current UTC year across preceding years until maxRecords or startDate is satisfied.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive minimum observation date in YYYY-MM-DD format (e.g., '2025-12-15'). Leave blank for no lower date bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive maximum observation date in YYYY-MM-DD format (e.g., '2026-12-16'). Leave blank for no upper date bound.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC"],
+                    "description": "Chronological output order: 'DATE_DESC' (newest trading day first) or 'DATE_ASC' (oldest trading day first).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized daily yield curve records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-dex-volumes",
+        method_name="fetch_defillama_dex_volumes",
+        title="DefiLlama DEX Volumes & Protocol Metrics API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama DEXs Overview REST API across 1,700+ decentralized exchanges, aggregators & trading venues with 24h/7d/30d/all-time USD volumes, % changes & multi-chain breakdowns.",
+        default_input={
+            "sortBy": "VOLUME_24H_DESC",
+            "minVolume24h": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["VOLUME_24H_DESC", "VOLUME_7D_DESC", "VOLUME_30D_DESC", "CHANGE_7D_DESC"],
+                    "description": "Sort matched DEX protocols descending by 24h volume, 7d volume, 30d volume, or 7d percentage change (nulls placed last).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword filter matching protocol name, displayName, slug, module, or category (e.g., 'Uniswap', 'Curve', 'Aero', 'Orca').",
+                },
+                "chainFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive blockchain filter matching the protocol's chains list (e.g., 'Solana', 'Ethereum', 'Base', 'Arbitrum', 'BSC').",
+                },
+                "categoryFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive protocol category filter (e.g., 'Dexs', 'DEX Aggregator', 'Derivatives', 'Prediction Market').",
+                },
+                "minVolume24h": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum 24-hour trading volume in USD (0 or greater). Set to 0 to include protocols of all volume sizes.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized DefiLlama DEX volume records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-abs-ee-securitizations",
+        method_name="scrape_sec_absee_securitizations",
+        title="SEC Form ABS-EE Asset-Backed Securitizations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form ABS-EE & ABS-EE/A asset-backed securitization filings via EFTS search and Archives parsing with trust names, co-filing entities, reporting periods, asset-class detection & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_ABSEE",
+            "dateRange": "30d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_ABSEE", "INITIAL_ABS_EE", "AMENDED_ABS_EE_A"],
+                    "description": "SEC Form ABS-EE submission filter: all ABS-EE filings (initial and /A amendments), initial ABS-EE filings only, or amended ABS-EE/A filings only.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed to EFTS 'q' (e.g., 'Auto', 'Mortgage', 'Ford', 'Santander', 'Ally'). Leave empty for all ABS-EE securitization filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against entityName, coFilingEntities, and EFTS display_names (e.g., 'Ford', 'CarMax', 'Santander', 'GM Financial', 'Ally', 'BMO').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form ABS-EE filings, mapped to custom startdt/enddt.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 500 KB of only the primary cover .htm/.xml filing document (never downloading 50MB+ EX-102 loan tapes) to extract summaryExcerpt (up to 450 chars) and detectedAssetClass.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form ABS-EE securitization records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-n-2-closed-end-funds",
+        method_name="scrape_sec_n2_closed_end_funds",
+        title="SEC Form N-2 Closed-End Funds & BDC Filings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form N-2, N-2/A, N-2ASR & N-2 POSASR closed-end fund, interval fund and BDC registration filings via EFTS search and Archives HTML parsing with tickers, interval/BDC flags & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_N2",
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_N2", "INITIAL_N2", "AUTOMATIC_SHELF_N2ASR"],
+                    "description": "SEC Form N-2 registration scope: 'ALL_N2' (N-2, N-2/A, N-2ASR, and N-2 POSASR), 'INITIAL_N2' (initial Form N-2 filings only), or 'AUTOMATIC_SHELF_N2ASR' (WKSI automatic shelf N-2ASR and N-2 POSASR filings).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., 'private credit', 'interval', 'AI', 'CLO', or advisor name). Leave empty to retrieve all recent Form N-2 filings.",
+                },
+                "fundFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against fundName and EFTS display_names (including stock tickers).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form N-2 filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 2 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect interval fund / closed-end / BDC / tender offer structure keywords (mentionsIntervalOrBdc).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form N-2 records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="noaa-space-weather-alerts",
+        method_name="fetch_noaa_space_weather_alerts",
+        title="NOAA Space Weather Alerts, Solar Storms & G/S/R Scales",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US NOAA Space Weather Prediction Center (SWPC) alerts, warnings, watches & summaries with alert kinds, G/S/R severity scales, UTC timestamps, impact summaries & message excerpts.",
+        default_input={
+            "alertKindFilter": "ALL",
+            "scaleCategory": "ALL",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "alertKindFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "ALERT", "WARNING", "WATCH", "SUMMARY"],
+                    "description": "Filter SWPC bulletins by message type: 'ALL', 'ALERT' (threshold reached), 'WARNING' (imminent event), 'WATCH' (predicted storm), or 'SUMMARY'.",
+                },
+                "scaleCategory": {
+                    "type": "string",
+                    "enum": ["ALL", "GEOMAGNETIC_G", "SOLAR_RADIATION_S", "RADIO_BLACKOUT_R"],
+                    "description": "Optional NOAA Space Weather Scale category filter: 'ALL', 'GEOMAGNETIC_G' (G1-G5), 'SOLAR_RADIATION_S' (S1-S5), or 'RADIO_BLACKOUT_R' (R1-R5).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matching headline, messageCode, productId, or messageExcerpt (e.g., 'Geomagnetic', 'WATA20', 'Electron', 'GOES').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Maximum number of normalized NOAA space weather alert records to extract and push to the dataset (1 to 200).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="cran-r-packages-analytics",
+        method_name="search_cran_r_packages_analytics",
+        title="CRAN R Packages & Maintainers Analytics API",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.002,
+        description="Official R-Hub cranlogs & crandb REST APIs for CRAN R package download rankings, maintainer names & emails, Author ORCID IDs, licenses, publication dates & homepage links.",
+        default_input={
+            "period": "last-week",
+            "minDownloads": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "period": {
+                    "type": "string",
+                    "enum": ["last-day", "last-week", "last-month"],
+                    "description": "Download aggregation window for cranlogs metrics ('last-day', 'last-week', or 'last-month').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional exact CRAN package slug (e.g., 'ggplot2'), comma-separated exact package names (e.g., 'ggplot2, dplyr, data.table'), or keyword substring matched against top 100 CRAN packages. Leave empty for top downloaded CRAN packages.",
+                },
+                "minDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000,
+                    "description": "Minimum download count required for the selected period (0 to 100,000,000). Set to 0 to include all matching packages.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Maximum number of normalized CRAN R package records to extract and push to the dataset (1 to 100).",
                 },
             }
         ),

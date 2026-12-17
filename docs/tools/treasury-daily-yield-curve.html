@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury Daily Par Yield Curve &amp; Spreads API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-daily-yield-curve.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury Daily Par Yield Curve &amp; Spreads API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-daily-yield-curve.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury Daily Par Yield Curve &amp; Spreads API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury Daily Par Yield Curve & Spreads API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-daily-yield-curve.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-daily-yield-curve"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury Daily Par Yield Curve & Spreads API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury Daily Par Yield Curve & Spreads API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-daily-yield-curve straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">150 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-daily-yield-curve</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury Daily Par Yield Curve &amp; Spreads API</h1>
+      <p class="hero-subtitle">Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-daily-yield-curve" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-daily-yield-curve</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official US Treasury Daily Par Yield Curve CSV API — Extracts all 14 Constant Maturity Treasury (CMT) par tenors from 1 Mo, 1.5 Month, and 3 Mo out to 10 Yr, 20 Yr, and 30 Yr back to 1990 with zero API keys.</li><li>Precomputed 10Y-2Y &amp; 10Y-3M Recession Spreads — Automatically calculates spread10Y2YBps and spread10Y3MBps in basis points while returning null safely when a tenor is absent.</li><li>Automatic Multi-Year Walking (year = 0) — Seamlessly walks backwards across calendar years until maxRecords or startDate is satisfied, spanning January year boundaries cleanly.</li><li>Strict Date Filtering &amp; Deterministic Ordering — Normalizes MM/DD/YYYY dates to ISO YYYY-MM-DD, deduplicates by recordDate, and sorts DATE_DESC or DATE_ASC with bounded retry backoff.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-daily-yield-curve</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordDate</th><th>rate3Mo</th><th>rate2Yr</th><th>rate5Yr</th><th>rate10Yr</th><th>rate30Yr</th><th>spread10Y2YBps</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="4.39">4.39</td><td class="cell-truncate" title="4.71">4.71</td><td class="cell-truncate" title="4.73">4.73</td><td class="cell-truncate" title="4.9">4.9</td><td class="cell-truncate" title="5.3">5.3</td><td class="cell-truncate" title="19.0">19.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="4.39">4.39</td><td class="cell-truncate" title="4.67">4.67</td><td class="cell-truncate" title="4.66">4.66</td><td class="cell-truncate" title="4.84">4.84</td><td class="cell-truncate" title="5.24">5.24</td><td class="cell-truncate" title="17.0">17.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="4.39">4.39</td><td class="cell-truncate" title="4.72">4.72</td><td class="cell-truncate" title="4.7">4.7</td><td class="cell-truncate" title="4.86">4.86</td><td class="cell-truncate" title="5.24">5.24</td><td class="cell-truncate" title="14.0">14.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="4.37">4.37</td><td class="cell-truncate" title="4.74">4.74</td><td class="cell-truncate" title="4.73">4.73</td><td class="cell-truncate" title="4.88">4.88</td><td class="cell-truncate" title="5.26">5.26</td><td class="cell-truncate" title="14.0">14.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-10">2026-12-10</td><td class="cell-truncate" title="4.36">4.36</td><td class="cell-truncate" title="4.78">4.78</td><td class="cell-truncate" title="4.78">4.78</td><td class="cell-truncate" title="4.93">4.93</td><td class="cell-truncate" title="5.3">5.3</td><td class="cell-truncate" title="15.0">15.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="4.38">4.38</td><td class="cell-truncate" title="4.78">4.78</td><td class="cell-truncate" title="4.78">4.78</td><td class="cell-truncate" title="4.92">4.92</td><td class="cell-truncate" title="5.31">5.31</td><td class="cell-truncate" title="14.0">14.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-08">2026-12-08</td><td class="cell-truncate" title="4.37">4.37</td><td class="cell-truncate" title="4.83">4.83</td><td class="cell-truncate" title="4.85">4.85</td><td class="cell-truncate" title="5.01">5.01</td><td class="cell-truncate" title="5.38">5.38</td><td class="cell-truncate" title="18.0">18.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-07">2026-12-07</td><td class="cell-truncate" title="4.37">4.37</td><td class="cell-truncate" title="4.79">4.79</td><td class="cell-truncate" title="4.84">4.84</td><td class="cell-truncate" title="5.01">5.01</td><td class="cell-truncate" title="5.37">5.37</td><td class="cell-truncate" title="22.0">22.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="4.34">4.34</td><td class="cell-truncate" title="4.79">4.79</td><td class="cell-truncate" title="4.85">4.85</td><td class="cell-truncate" title="5.01">5.01</td><td class="cell-truncate" title="5.37">5.37</td><td class="cell-truncate" title="22.0">22.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-03">2026-12-03</td><td class="cell-truncate" title="4.34">4.34</td><td class="cell-truncate" title="4.86">4.86</td><td class="cell-truncate" title="4.92">4.92</td><td class="cell-truncate" title="5.08">5.08</td><td class="cell-truncate" title="5.42">5.42</td><td class="cell-truncate" title="22.0">22.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-02">2026-12-02</td><td class="cell-truncate" title="4.33">4.33</td><td class="cell-truncate" title="4.86">4.86</td><td class="cell-truncate" title="4.91">4.91</td><td class="cell-truncate" title="5.07">5.07</td><td class="cell-truncate" title="5.42">5.42</td><td class="cell-truncate" title="21.0">21.0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-01">2026-12-01</td><td class="cell-truncate" title="4.32">4.32</td><td class="cell-truncate" title="4.84">4.84</td><td class="cell-truncate" title="4.89">4.89</td><td class="cell-truncate" title="5.06">5.06</td><td class="cell-truncate" title="5.41">5.41</td><td class="cell-truncate" title="22.0">22.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rate1Mo&quot;: 4.3,
+    &quot;rate1_5Mo&quot;: 4.34,
+    &quot;rate2Mo&quot;: 4.4,
+    &quot;rate3Mo&quot;: 4.39,
+    &quot;rate4Mo&quot;: 4.5,
+    &quot;rate6Mo&quot;: 4.58,
+    &quot;rate1Yr&quot;: 4.69,
+    &quot;rate2Yr&quot;: 4.71,
+    &quot;rate3Yr&quot;: 4.7,
+    &quot;rate5Yr&quot;: 4.73,
+    &quot;rate7Yr&quot;: 4.8,
+    &quot;rate10Yr&quot;: 4.9,
+    &quot;rate20Yr&quot;: 5.33,
+    &quot;rate30Yr&quot;: 5.3,
+    &quot;spread10Y2YBps&quot;: 19.0,
+    &quot;spread10Y3MBps&quot;: 51.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rate1Mo&quot;: 4.3,
+    &quot;rate1_5Mo&quot;: 4.34,
+    &quot;rate2Mo&quot;: 4.39,
+    &quot;rate3Mo&quot;: 4.39,
+    &quot;rate4Mo&quot;: 4.49,
+    &quot;rate6Mo&quot;: 4.58,
+    &quot;rate1Yr&quot;: 4.67,
+    &quot;rate2Yr&quot;: 4.67,
+    &quot;rate3Yr&quot;: 4.66,
+    &quot;rate5Yr&quot;: 4.66,
+    &quot;rate7Yr&quot;: 4.73,
+    &quot;rate10Yr&quot;: 4.84,
+    &quot;rate20Yr&quot;: 5.27,
+    &quot;rate30Yr&quot;: 5.24,
+    &quot;spread10Y2YBps&quot;: 17.0,
+    &quot;spread10Y3MBps&quot;: 45.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rate1Mo&quot;: 4.29,
+    &quot;rate1_5Mo&quot;: 4.34,
+    &quot;rate2Mo&quot;: 4.39,
+    &quot;rate3Mo&quot;: 4.39,
+    &quot;rate4Mo&quot;: 4.5,
+    &quot;rate6Mo&quot;: 4.58,
+    &quot;rate1Yr&quot;: 4.69,
+    &quot;rate2Yr&quot;: 4.72,
+    &quot;rate3Yr&quot;: 4.7,
+    &quot;rate5Yr&quot;: 4.7,
+    &quot;rate7Yr&quot;: 4.76,
+    &quot;rate10Yr&quot;: 4.86,
+    &quot;rate20Yr&quot;: 5.28,
+    &quot;rate30Yr&quot;: 5.24,
+    &quot;spread10Y2YBps&quot;: 14.0,
+    &quot;spread10Y3MBps&quot;: 47.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-11&quot;,
+    &quot;rate1Mo&quot;: 4.29,
+    &quot;rate1_5Mo&quot;: 4.32,
+    &quot;rate2Mo&quot;: 4.38,
+    &quot;rate3Mo&quot;: 4.37,
+    &quot;rate4Mo&quot;: 4.47,
+    &quot;rate6Mo&quot;: 4.55,
+    &quot;rate1Yr&quot;: 4.69,
+    &quot;rate2Yr&quot;: 4.74,
+    &quot;rate3Yr&quot;: 4.72,
+    &quot;rate5Yr&quot;: 4.73,
+    &quot;rate7Yr&quot;: 4.8,
+    &quot;rate10Yr&quot;: 4.88,
+    &quot;rate20Yr&quot;: 5.3,
+    &quot;rate30Yr&quot;: 5.26,
+    &quot;spread10Y2YBps&quot;: 14.0,
+    &quot;spread10Y3MBps&quot;: 51.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-10&quot;,
+    &quot;rate1Mo&quot;: 4.29,
+    &quot;rate1_5Mo&quot;: 4.32,
+    &quot;rate2Mo&quot;: 4.38,
+    &quot;rate3Mo&quot;: 4.36,
+    &quot;rate4Mo&quot;: 4.47,
+    &quot;rate6Mo&quot;: 4.54,
+    &quot;rate1Yr&quot;: 4.7,
+    &quot;rate2Yr&quot;: 4.78,
+    &quot;rate3Yr&quot;: 4.75,
+    &quot;rate5Yr&quot;: 4.78,
+    &quot;rate7Yr&quot;: 4.84,
+    &quot;rate10Yr&quot;: 4.93,
+    &quot;rate20Yr&quot;: 5.35,
+    &quot;rate30Yr&quot;: 5.3,
+    &quot;spread10Y2YBps&quot;: 15.0,
+    &quot;spread10Y3MBps&quot;: 57.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-09&quot;,
+    &quot;rate1Mo&quot;: 4.3,
+    &quot;rate1_5Mo&quot;: 4.33,
+    &quot;rate2Mo&quot;: 4.35,
+    &quot;rate3Mo&quot;: 4.38,
+    &quot;rate4Mo&quot;: 4.48,
+    &quot;rate6Mo&quot;: 4.54,
+    &quot;rate1Yr&quot;: 4.7,
+    &quot;rate2Yr&quot;: 4.78,
+    &quot;rate3Yr&quot;: 4.74,
+    &quot;rate5Yr&quot;: 4.78,
+    &quot;rate7Yr&quot;: 4.84,
+    &quot;rate10Yr&quot;: 4.92,
+    &quot;rate20Yr&quot;: 5.35,
+    &quot;rate30Yr&quot;: 5.31,
+    &quot;spread10Y2YBps&quot;: 14.0,
+    &quot;spread10Y3MBps&quot;: 54.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-08&quot;,
+    &quot;rate1Mo&quot;: 4.29,
+    &quot;rate1_5Mo&quot;: 4.32,
+    &quot;rate2Mo&quot;: 4.36,
+    &quot;rate3Mo&quot;: 4.37,
+    &quot;rate4Mo&quot;: 4.47,
+    &quot;rate6Mo&quot;: 4.54,
+    &quot;rate1Yr&quot;: 4.71,
+    &quot;rate2Yr&quot;: 4.83,
+    &quot;rate3Yr&quot;: 4.81,
+    &quot;rate5Yr&quot;: 4.85,
+    &quot;rate7Yr&quot;: 4.92,
+    &quot;rate10Yr&quot;: 5.01,
+    &quot;rate20Yr&quot;: 5.42,
+    &quot;rate30Yr&quot;: 5.38,
+    &quot;spread10Y2YBps&quot;: 18.0,
+    &quot;spread10Y3MBps&quot;: 64.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-07&quot;,
+    &quot;rate1Mo&quot;: 4.28,
+    &quot;rate1_5Mo&quot;: 4.32,
+    &quot;rate2Mo&quot;: 4.36,
+    &quot;rate3Mo&quot;: 4.37,
+    &quot;rate4Mo&quot;: 4.46,
+    &quot;rate6Mo&quot;: 4.54,
+    &quot;rate1Yr&quot;: 4.68,
+    &quot;rate2Yr&quot;: 4.79,
+    &quot;rate3Yr&quot;: 4.78,
+    &quot;rate5Yr&quot;: 4.84,
+    &quot;rate7Yr&quot;: 4.91,
+    &quot;rate10Yr&quot;: 5.01,
+    &quot;rate20Yr&quot;: 5.41,
+    &quot;rate30Yr&quot;: 5.37,
+    &quot;spread10Y2YBps&quot;: 22.0,
+    &quot;spread10Y3MBps&quot;: 64.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-04&quot;,
+    &quot;rate1Mo&quot;: 4.28,
+    &quot;rate1_5Mo&quot;: 4.3,
+    &quot;rate2Mo&quot;: 4.34,
+    &quot;rate3Mo&quot;: 4.34,
+    &quot;rate4Mo&quot;: 4.44,
+    &quot;rate6Mo&quot;: 4.51,
+    &quot;rate1Yr&quot;: 4.67,
+    &quot;rate2Yr&quot;: 4.79,
+    &quot;rate3Yr&quot;: 4.81,
+    &quot;rate5Yr&quot;: 4.85,
+    &quot;rate7Yr&quot;: 4.91,
+    &quot;rate10Yr&quot;: 5.01,
+    &quot;rate20Yr&quot;: 5.42,
+    &quot;rate30Yr&quot;: 5.37,
+    &quot;spread10Y2YBps&quot;: 22.0,
+    &quot;spread10Y3MBps&quot;: 67.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-03&quot;,
+    &quot;rate1Mo&quot;: 4.29,
+    &quot;rate1_5Mo&quot;: 4.3,
+    &quot;rate2Mo&quot;: 4.35,
+    &quot;rate3Mo&quot;: 4.34,
+    &quot;rate4Mo&quot;: 4.45,
+    &quot;rate6Mo&quot;: 4.52,
+    &quot;rate1Yr&quot;: 4.71,
+    &quot;rate2Yr&quot;: 4.86,
+    &quot;rate3Yr&quot;: 4.89,
+    &quot;rate5Yr&quot;: 4.92,
+    &quot;rate7Yr&quot;: 4.99,
+    &quot;rate10Yr&quot;: 5.08,
+    &quot;rate20Yr&quot;: 5.47,
+    &quot;rate30Yr&quot;: 5.42,
+    &quot;spread10Y2YBps&quot;: 22.0,
+    &quot;spread10Y3MBps&quot;: 74.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-02&quot;,
+    &quot;rate1Mo&quot;: 4.29,
+    &quot;rate1_5Mo&quot;: 4.31,
+    &quot;rate2Mo&quot;: 4.3,
+    &quot;rate3Mo&quot;: 4.33,
+    &quot;rate4Mo&quot;: 4.45,
+    &quot;rate6Mo&quot;: 4.52,
+    &quot;rate1Yr&quot;: 4.72,
+    &quot;rate2Yr&quot;: 4.86,
+    &quot;rate3Yr&quot;: 4.88,
+    &quot;rate5Yr&quot;: 4.91,
+    &quot;rate7Yr&quot;: 4.98,
+    &quot;rate10Yr&quot;: 5.07,
+    &quot;rate20Yr&quot;: 5.46,
+    &quot;rate30Yr&quot;: 5.42,
+    &quot;spread10Y2YBps&quot;: 21.0,
+    &quot;spread10Y3MBps&quot;: 74.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-12-01&quot;,
+    &quot;rate1Mo&quot;: 4.3,
+    &quot;rate1_5Mo&quot;: 4.32,
+    &quot;rate2Mo&quot;: 4.3,
+    &quot;rate3Mo&quot;: 4.32,
+    &quot;rate4Mo&quot;: 4.41,
+    &quot;rate6Mo&quot;: 4.52,
+    &quot;rate1Yr&quot;: 4.69,
+    &quot;rate2Yr&quot;: 4.84,
+    &quot;rate3Yr&quot;: 4.85,
+    &quot;rate5Yr&quot;: 4.89,
+    &quot;rate7Yr&quot;: 4.96,
+    &quot;rate10Yr&quot;: 5.06,
+    &quot;rate20Yr&quot;: 5.46,
+    &quot;rate30Yr&quot;: 5.41,
+    &quot;spread10Y2YBps&quot;: 22.0,
+    &quot;spread10Y3MBps&quot;: 74.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;rate1Mo&quot;: 4.28,
+    &quot;rate1_5Mo&quot;: 4.29,
+    &quot;rate2Mo&quot;: 4.31,
+    &quot;rate3Mo&quot;: 4.32,
+    &quot;rate4Mo&quot;: 4.4,
+    &quot;rate6Mo&quot;: 4.5,
+    &quot;rate1Yr&quot;: 4.64,
+    &quot;rate2Yr&quot;: 4.74,
+    &quot;rate3Yr&quot;: 4.74,
+    &quot;rate5Yr&quot;: 4.76,
+    &quot;rate7Yr&quot;: 4.83,
+    &quot;rate10Yr&quot;: 4.93,
+    &quot;rate20Yr&quot;: 5.35,
+    &quot;rate30Yr&quot;: 5.31,
+    &quot;spread10Y2YBps&quot;: 19.0,
+    &quot;spread10Y3MBps&quot;: 61.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-27&quot;,
+    &quot;rate1Mo&quot;: 4.27,
+    &quot;rate1_5Mo&quot;: 4.28,
+    &quot;rate2Mo&quot;: 4.3,
+    &quot;rate3Mo&quot;: 4.35,
+    &quot;rate4Mo&quot;: 4.38,
+    &quot;rate6Mo&quot;: 4.46,
+    &quot;rate1Yr&quot;: 4.61,
+    &quot;rate2Yr&quot;: 4.69,
+    &quot;rate3Yr&quot;: 4.72,
+    &quot;rate5Yr&quot;: 4.74,
+    &quot;rate7Yr&quot;: 4.82,
+    &quot;rate10Yr&quot;: 4.94,
+    &quot;rate20Yr&quot;: 5.36,
+    &quot;rate30Yr&quot;: 5.33,
+    &quot;spread10Y2YBps&quot;: 25.0,
+    &quot;spread10Y3MBps&quot;: 59.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-25&quot;,
+    &quot;rate1Mo&quot;: 4.27,
+    &quot;rate1_5Mo&quot;: 4.27,
+    &quot;rate2Mo&quot;: 4.3,
+    &quot;rate3Mo&quot;: 4.34,
+    &quot;rate4Mo&quot;: 4.37,
+    &quot;rate6Mo&quot;: 4.44,
+    &quot;rate1Yr&quot;: 4.56,
+    &quot;rate2Yr&quot;: 4.61,
+    &quot;rate3Yr&quot;: 4.64,
+    &quot;rate5Yr&quot;: 4.65,
+    &quot;rate7Yr&quot;: 4.74,
+    &quot;rate10Yr&quot;: 4.85,
+    &quot;rate20Yr&quot;: 5.28,
+    &quot;rate30Yr&quot;: 5.24,
+    &quot;spread10Y2YBps&quot;: 24.0,
+    &quot;spread10Y3MBps&quot;: 51.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-24&quot;,
+    &quot;rate1Mo&quot;: 4.21,
+    &quot;rate1_5Mo&quot;: 4.27,
+    &quot;rate2Mo&quot;: 4.28,
+    &quot;rate3Mo&quot;: 4.36,
+    &quot;rate4Mo&quot;: 4.36,
+    &quot;rate6Mo&quot;: 4.46,
+    &quot;rate1Yr&quot;: 4.59,
+    &quot;rate2Yr&quot;: 4.63,
+    &quot;rate3Yr&quot;: 4.67,
+    &quot;rate5Yr&quot;: 4.69,
+    &quot;rate7Yr&quot;: 4.79,
+    &quot;rate10Yr&quot;: 4.91,
+    &quot;rate20Yr&quot;: 5.33,
+    &quot;rate30Yr&quot;: 5.3,
+    &quot;spread10Y2YBps&quot;: 28.0,
+    &quot;spread10Y3MBps&quot;: 55.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-23&quot;,
+    &quot;rate1Mo&quot;: 4.2,
+    &quot;rate1_5Mo&quot;: 4.27,
+    &quot;rate2Mo&quot;: 4.3,
+    &quot;rate3Mo&quot;: 4.37,
+    &quot;rate4Mo&quot;: 4.36,
+    &quot;rate6Mo&quot;: 4.45,
+    &quot;rate1Yr&quot;: 4.57,
+    &quot;rate2Yr&quot;: 4.63,
+    &quot;rate3Yr&quot;: 4.69,
+    &quot;rate5Yr&quot;: 4.74,
+    &quot;rate7Yr&quot;: 4.81,
+    &quot;rate10Yr&quot;: 4.92,
+    &quot;rate20Yr&quot;: 5.33,
+    &quot;rate30Yr&quot;: 5.29,
+    &quot;spread10Y2YBps&quot;: 29.0,
+    &quot;spread10Y3MBps&quot;: 55.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-20&quot;,
+    &quot;rate1Mo&quot;: 4.19,
+    &quot;rate1_5Mo&quot;: 4.26,
+    &quot;rate2Mo&quot;: 4.28,
+    &quot;rate3Mo&quot;: 4.32,
+    &quot;rate4Mo&quot;: 4.32,
+    &quot;rate6Mo&quot;: 4.38,
+    &quot;rate1Yr&quot;: 4.51,
+    &quot;rate2Yr&quot;: 4.63,
+    &quot;rate3Yr&quot;: 4.65,
+    &quot;rate5Yr&quot;: 4.71,
+    &quot;rate7Yr&quot;: 4.8,
+    &quot;rate10Yr&quot;: 4.92,
+    &quot;rate20Yr&quot;: 5.34,
+    &quot;rate30Yr&quot;: 5.31,
+    &quot;spread10Y2YBps&quot;: 29.0,
+    &quot;spread10Y3MBps&quot;: 60.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-19&quot;,
+    &quot;rate1Mo&quot;: 4.2,
+    &quot;rate1_5Mo&quot;: 4.27,
+    &quot;rate2Mo&quot;: 4.29,
+    &quot;rate3Mo&quot;: 4.34,
+    &quot;rate4Mo&quot;: 4.35,
+    &quot;rate6Mo&quot;: 4.42,
+    &quot;rate1Yr&quot;: 4.62,
+    &quot;rate2Yr&quot;: 4.76,
+    &quot;rate3Yr&quot;: 4.81,
+    &quot;rate5Yr&quot;: 4.86,
+    &quot;rate7Yr&quot;: 4.94,
+    &quot;rate10Yr&quot;: 5.04,
+    &quot;rate20Yr&quot;: 5.43,
+    &quot;rate30Yr&quot;: 5.4,
+    &quot;spread10Y2YBps&quot;: 28.0,
+    &quot;spread10Y3MBps&quot;: 70.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2026-11-18&quot;,
+    &quot;rate1Mo&quot;: 4.1,
+    &quot;rate1_5Mo&quot;: 4.24,
+    &quot;rate2Mo&quot;: 4.27,
+    &quot;rate3Mo&quot;: 4.34,
+    &quot;rate4Mo&quot;: 4.35,
+    &quot;rate6Mo&quot;: 4.43,
+    &quot;rate1Yr&quot;: 4.62,
+    &quot;rate2Yr&quot;: 4.8,
+    &quot;rate3Yr&quot;: 4.84,
+    &quot;rate5Yr&quot;: 4.89,
+    &quot;rate7Yr&quot;: 4.96,
+    &quot;rate10Yr&quot;: 5.07,
+    &quot;rate20Yr&quot;: 5.44,
+    &quot;rate30Yr&quot;: 5.41,
+    &quot;spread10Y2YBps&quot;: 27.0,
+    &quot;spread10Y3MBps&quot;: 73.0,
+    &quot;sourceUrl&quot;: &quot;https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;page&amp;_format=csv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:51:45.965544+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-daily-yield-curve</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-daily-yield-curve/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;year&quot;: 0, &quot;startDate&quot;: &quot;&quot;, &quot;endDate&quot;: &quot;&quot;, &quot;sortBy&quot;: &quot;DATE_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;year&quot;: 0,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-daily-yield-curve&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;year&quot;: 0,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-daily-yield-curve&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-daily-yield-curve/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;year&quot;: 0,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-daily-yield-curve&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-daily-yield-curve/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;year&quot;: 0,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;,
+      &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-daily-yield-curve&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-daily-yield-curve</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">year</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Target calendar year (1990 to 2030), or 0 to auto-walk backwards from the current UTC year across preceding years until maxRecords or startDate is satisfied.</td></tr>
+<tr><td class="cell-mono">startDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional inclusive minimum observation date in YYYY-MM-DD format (e.g., &#x27;2025-12-15&#x27;). Leave blank for no lower date bound.</td></tr>
+<tr><td class="cell-mono">endDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional inclusive maximum observation date in YYYY-MM-DD format (e.g., &#x27;2026-12-16&#x27;). Leave blank for no upper date bound.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="DATE_DESC">DATE_DESC</td><td>Chronological output order: &#x27;DATE_DESC&#x27; (newest trading day first) or &#x27;DATE_ASC&#x27; (oldest trading day first).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized daily yield curve records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury Daily Par Yield Curve &amp; Spreads API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury Daily Par Yield Curve &amp; Spreads API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-daily-yield-curve straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury Daily Par Yield Curve &amp; Spreads API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-daily-yield-curve" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 150 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-avg-interest-rates.html">US Treasury Average Interest Rates on Securities API</a></h3>
+    <p>Extract live US Treasury monthly average interest rates across Marketable and Non-marketable securities (Bills, Notes, Bonds, TIPS, FRNs, Savings, SLGS) from the official US Treasury Fiscal Data REST API v2 with date range filtering, sorting, and numeric normalization.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-avg-interest-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-avg-interest-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-debt-auctions.html">US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API</a></h3>
+    <p>Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-debt-auctions.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-debt-auctions" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nyfed-reference-rates.html">NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</a></h3>
+    <p>Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nyfed-reference-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 150 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordDate": "2026-12-16",
+    "rate1Mo": 4.3,
+    "rate1_5Mo": 4.34,
+    "rate2Mo": 4.4,
+    "rate3Mo": 4.39,
+    "rate4Mo": 4.5,
+    "rate6Mo": 4.58,
+    "rate1Yr": 4.69,
+    "rate2Yr": 4.71,
+    "rate3Yr": 4.7,
+    "rate5Yr": 4.73,
+    "rate7Yr": 4.8,
+    "rate10Yr": 4.9,
+    "rate20Yr": 5.33,
+    "rate30Yr": 5.3,
+    "spread10Y2YBps": 19.0,
+    "spread10Y3MBps": 51.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-15",
+    "rate1Mo": 4.3,
+    "rate1_5Mo": 4.34,
+    "rate2Mo": 4.39,
+    "rate3Mo": 4.39,
+    "rate4Mo": 4.49,
+    "rate6Mo": 4.58,
+    "rate1Yr": 4.67,
+    "rate2Yr": 4.67,
+    "rate3Yr": 4.66,
+    "rate5Yr": 4.66,
+    "rate7Yr": 4.73,
+    "rate10Yr": 4.84,
+    "rate20Yr": 5.27,
+    "rate30Yr": 5.24,
+    "spread10Y2YBps": 17.0,
+    "spread10Y3MBps": 45.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-14",
+    "rate1Mo": 4.29,
+    "rate1_5Mo": 4.34,
+    "rate2Mo": 4.39,
+    "rate3Mo": 4.39,
+    "rate4Mo": 4.5,
+    "rate6Mo": 4.58,
+    "rate1Yr": 4.69,
+    "rate2Yr": 4.72,
+    "rate3Yr": 4.7,
+    "rate5Yr": 4.7,
+    "rate7Yr": 4.76,
+    "rate10Yr": 4.86,
+    "rate20Yr": 5.28,
+    "rate30Yr": 5.24,
+    "spread10Y2YBps": 14.0,
+    "spread10Y3MBps": 47.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-11",
+    "rate1Mo": 4.29,
+    "rate1_5Mo": 4.32,
+    "rate2Mo": 4.38,
+    "rate3Mo": 4.37,
+    "rate4Mo": 4.47,
+    "rate6Mo": 4.55,
+    "rate1Yr": 4.69,
+    "rate2Yr": 4.74,
+    "rate3Yr": 4.72,
+    "rate5Yr": 4.73,
+    "rate7Yr": 4.8,
+    "rate10Yr": 4.88,
+    "rate20Yr": 5.3,
+    "rate30Yr": 5.26,
+    "spread10Y2YBps": 14.0,
+    "spread10Y3MBps": 51.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-10",
+    "rate1Mo": 4.29,
+    "rate1_5Mo": 4.32,
+    "rate2Mo": 4.38,
+    "rate3Mo": 4.36,
+    "rate4Mo": 4.47,
+    "rate6Mo": 4.54,
+    "rate1Yr": 4.7,
+    "rate2Yr": 4.78,
+    "rate3Yr": 4.75,
+    "rate5Yr": 4.78,
+    "rate7Yr": 4.84,
+    "rate10Yr": 4.93,
+    "rate20Yr": 5.35,
+    "rate30Yr": 5.3,
+    "spread10Y2YBps": 15.0,
+    "spread10Y3MBps": 57.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-09",
+    "rate1Mo": 4.3,
+    "rate1_5Mo": 4.33,
+    "rate2Mo": 4.35,
+    "rate3Mo": 4.38,
+    "rate4Mo": 4.48,
+    "rate6Mo": 4.54,
+    "rate1Yr": 4.7,
+    "rate2Yr": 4.78,
+    "rate3Yr": 4.74,
+    "rate5Yr": 4.78,
+    "rate7Yr": 4.84,
+    "rate10Yr": 4.92,
+    "rate20Yr": 5.35,
+    "rate30Yr": 5.31,
+    "spread10Y2YBps": 14.0,
+    "spread10Y3MBps": 54.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-08",
+    "rate1Mo": 4.29,
+    "rate1_5Mo": 4.32,
+    "rate2Mo": 4.36,
+    "rate3Mo": 4.37,
+    "rate4Mo": 4.47,
+    "rate6Mo": 4.54,
+    "rate1Yr": 4.71,
+    "rate2Yr": 4.83,
+    "rate3Yr": 4.81,
+    "rate5Yr": 4.85,
+    "rate7Yr": 4.92,
+    "rate10Yr": 5.01,
+    "rate20Yr": 5.42,
+    "rate30Yr": 5.38,
+    "spread10Y2YBps": 18.0,
+    "spread10Y3MBps": 64.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-07",
+    "rate1Mo": 4.28,
+    "rate1_5Mo": 4.32,
+    "rate2Mo": 4.36,
+    "rate3Mo": 4.37,
+    "rate4Mo": 4.46,
+    "rate6Mo": 4.54,
+    "rate1Yr": 4.68,
+    "rate2Yr": 4.79,
+    "rate3Yr": 4.78,
+    "rate5Yr": 4.84,
+    "rate7Yr": 4.91,
+    "rate10Yr": 5.01,
+    "rate20Yr": 5.41,
+    "rate30Yr": 5.37,
+    "spread10Y2YBps": 22.0,
+    "spread10Y3MBps": 64.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-04",
+    "rate1Mo": 4.28,
+    "rate1_5Mo": 4.3,
+    "rate2Mo": 4.34,
+    "rate3Mo": 4.34,
+    "rate4Mo": 4.44,
+    "rate6Mo": 4.51,
+    "rate1Yr": 4.67,
+    "rate2Yr": 4.79,
+    "rate3Yr": 4.81,
+    "rate5Yr": 4.85,
+    "rate7Yr": 4.91,
+    "rate10Yr": 5.01,
+    "rate20Yr": 5.42,
+    "rate30Yr": 5.37,
+    "spread10Y2YBps": 22.0,
+    "spread10Y3MBps": 67.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-03",
+    "rate1Mo": 4.29,
+    "rate1_5Mo": 4.3,
+    "rate2Mo": 4.35,
+    "rate3Mo": 4.34,
+    "rate4Mo": 4.45,
+    "rate6Mo": 4.52,
+    "rate1Yr": 4.71,
+    "rate2Yr": 4.86,
+    "rate3Yr": 4.89,
+    "rate5Yr": 4.92,
+    "rate7Yr": 4.99,
+    "rate10Yr": 5.08,
+    "rate20Yr": 5.47,
+    "rate30Yr": 5.42,
+    "spread10Y2YBps": 22.0,
+    "spread10Y3MBps": 74.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-02",
+    "rate1Mo": 4.29,
+    "rate1_5Mo": 4.31,
+    "rate2Mo": 4.3,
+    "rate3Mo": 4.33,
+    "rate4Mo": 4.45,
+    "rate6Mo": 4.52,
+    "rate1Yr": 4.72,
+    "rate2Yr": 4.86,
+    "rate3Yr": 4.88,
+    "rate5Yr": 4.91,
+    "rate7Yr": 4.98,
+    "rate10Yr": 5.07,
+    "rate20Yr": 5.46,
+    "rate30Yr": 5.42,
+    "spread10Y2YBps": 21.0,
+    "spread10Y3MBps": 74.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-12-01",
+    "rate1Mo": 4.3,
+    "rate1_5Mo": 4.32,
+    "rate2Mo": 4.3,
+    "rate3Mo": 4.32,
+    "rate4Mo": 4.41,
+    "rate6Mo": 4.52,
+    "rate1Yr": 4.69,
+    "rate2Yr": 4.84,
+    "rate3Yr": 4.85,
+    "rate5Yr": 4.89,
+    "rate7Yr": 4.96,
+    "rate10Yr": 5.06,
+    "rate20Yr": 5.46,
+    "rate30Yr": 5.41,
+    "spread10Y2YBps": 22.0,
+    "spread10Y3MBps": 74.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-30",
+    "rate1Mo": 4.28,
+    "rate1_5Mo": 4.29,
+    "rate2Mo": 4.31,
+    "rate3Mo": 4.32,
+    "rate4Mo": 4.4,
+    "rate6Mo": 4.5,
+    "rate1Yr": 4.64,
+    "rate2Yr": 4.74,
+    "rate3Yr": 4.74,
+    "rate5Yr": 4.76,
+    "rate7Yr": 4.83,
+    "rate10Yr": 4.93,
+    "rate20Yr": 5.35,
+    "rate30Yr": 5.31,
+    "spread10Y2YBps": 19.0,
+    "spread10Y3MBps": 61.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-27",
+    "rate1Mo": 4.27,
+    "rate1_5Mo": 4.28,
+    "rate2Mo": 4.3,
+    "rate3Mo": 4.35,
+    "rate4Mo": 4.38,
+    "rate6Mo": 4.46,
+    "rate1Yr": 4.61,
+    "rate2Yr": 4.69,
+    "rate3Yr": 4.72,
+    "rate5Yr": 4.74,
+    "rate7Yr": 4.82,
+    "rate10Yr": 4.94,
+    "rate20Yr": 5.36,
+    "rate30Yr": 5.33,
+    "spread10Y2YBps": 25.0,
+    "spread10Y3MBps": 59.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-25",
+    "rate1Mo": 4.27,
+    "rate1_5Mo": 4.27,
+    "rate2Mo": 4.3,
+    "rate3Mo": 4.34,
+    "rate4Mo": 4.37,
+    "rate6Mo": 4.44,
+    "rate1Yr": 4.56,
+    "rate2Yr": 4.61,
+    "rate3Yr": 4.64,
+    "rate5Yr": 4.65,
+    "rate7Yr": 4.74,
+    "rate10Yr": 4.85,
+    "rate20Yr": 5.28,
+    "rate30Yr": 5.24,
+    "spread10Y2YBps": 24.0,
+    "spread10Y3MBps": 51.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-24",
+    "rate1Mo": 4.21,
+    "rate1_5Mo": 4.27,
+    "rate2Mo": 4.28,
+    "rate3Mo": 4.36,
+    "rate4Mo": 4.36,
+    "rate6Mo": 4.46,
+    "rate1Yr": 4.59,
+    "rate2Yr": 4.63,
+    "rate3Yr": 4.67,
+    "rate5Yr": 4.69,
+    "rate7Yr": 4.79,
+    "rate10Yr": 4.91,
+    "rate20Yr": 5.33,
+    "rate30Yr": 5.3,
+    "spread10Y2YBps": 28.0,
+    "spread10Y3MBps": 55.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-23",
+    "rate1Mo": 4.2,
+    "rate1_5Mo": 4.27,
+    "rate2Mo": 4.3,
+    "rate3Mo": 4.37,
+    "rate4Mo": 4.36,
+    "rate6Mo": 4.45,
+    "rate1Yr": 4.57,
+    "rate2Yr": 4.63,
+    "rate3Yr": 4.69,
+    "rate5Yr": 4.74,
+    "rate7Yr": 4.81,
+    "rate10Yr": 4.92,
+    "rate20Yr": 5.33,
+    "rate30Yr": 5.29,
+    "spread10Y2YBps": 29.0,
+    "spread10Y3MBps": 55.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-20",
+    "rate1Mo": 4.19,
+    "rate1_5Mo": 4.26,
+    "rate2Mo": 4.28,
+    "rate3Mo": 4.32,
+    "rate4Mo": 4.32,
+    "rate6Mo": 4.38,
+    "rate1Yr": 4.51,
+    "rate2Yr": 4.63,
+    "rate3Yr": 4.65,
+    "rate5Yr": 4.71,
+    "rate7Yr": 4.8,
+    "rate10Yr": 4.92,
+    "rate20Yr": 5.34,
+    "rate30Yr": 5.31,
+    "spread10Y2YBps": 29.0,
+    "spread10Y3MBps": 60.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-19",
+    "rate1Mo": 4.2,
+    "rate1_5Mo": 4.27,
+    "rate2Mo": 4.29,
+    "rate3Mo": 4.34,
+    "rate4Mo": 4.35,
+    "rate6Mo": 4.42,
+    "rate1Yr": 4.62,
+    "rate2Yr": 4.76,
+    "rate3Yr": 4.81,
+    "rate5Yr": 4.86,
+    "rate7Yr": 4.94,
+    "rate10Yr": 5.04,
+    "rate20Yr": 5.43,
+    "rate30Yr": 5.4,
+    "spread10Y2YBps": 28.0,
+    "spread10Y3MBps": 70.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  },
+  {
+    "recordDate": "2026-11-18",
+    "rate1Mo": 4.1,
+    "rate1_5Mo": 4.24,
+    "rate2Mo": 4.27,
+    "rate3Mo": 4.34,
+    "rate4Mo": 4.35,
+    "rate6Mo": 4.43,
+    "rate1Yr": 4.62,
+    "rate2Yr": 4.8,
+    "rate3Yr": 4.84,
+    "rate5Yr": 4.89,
+    "rate7Yr": 4.96,
+    "rate10Yr": 5.07,
+    "rate20Yr": 5.44,
+    "rate30Yr": 5.41,
+    "spread10Y2YBps": 27.0,
+    "spread10Y3MBps": 73.0,
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&page&_format=csv",
+    "scrapedAt": "2026-12-17T18:51:45.965544+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-daily-yield-curve-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

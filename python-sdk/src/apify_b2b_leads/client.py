@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 144 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 150 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 144 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 150 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 144 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 150 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 144 Typed Convenience Methods ---
+    # --- 150 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3747,9 +3747,149 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_treasury_daily_yield_curve(
+        self,
+        *,
+        year: int | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-daily-yield-curve`` for US Department of the Treasury Daily Par Yield Curve rates & 10Y-2Y / 10Y-3M spreads."""
+        return self.run_actor(
+            "treasury-daily-yield-curve",
+            _clean_camel_kwargs(
+                extra_input,
+                year=year,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_dex_volumes(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        category_filter: str | None = None,
+        min_volume_24h: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-dex-volumes`` for DefiLlama DEXs Overview 24h/7d/30d trading volumes & protocol metrics."""
+        return self.run_actor(
+            "defillama-dex-volumes",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                category_filter=category_filter,
+                min_volume_24h=min_volume_24h,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_absee_securitizations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-abs-ee-securitizations`` for SEC EDGAR Form ABS-EE & ABS-EE/A asset-backed securitization filings."""
+        return self.run_actor(
+            "sec-abs-ee-securitizations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n2_closed_end_funds(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n-2-closed-end-funds`` for SEC EDGAR Form N-2, N-2/A & N-2ASR closed-end fund, interval fund and BDC filings."""
+        return self.run_actor(
+            "sec-n-2-closed-end-funds",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_noaa_space_weather_alerts(
+        self,
+        *,
+        alert_kind_filter: str | None = None,
+        scale_category: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``noaa-space-weather-alerts`` for NOAA SWPC space weather alerts, solar storms & G/S/R severity scales."""
+        return self.run_actor(
+            "noaa-space-weather-alerts",
+            _clean_camel_kwargs(
+                extra_input,
+                alert_kind_filter=alert_kind_filter,
+                scale_category=scale_category,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    def search_cran_r_packages_analytics(
+        self,
+        *,
+        period: str | None = None,
+        search_query: str | None = None,
+        min_downloads: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``cran-r-packages-analytics`` for R-Hub cranlogs & crandb CRAN R package downloads, maintainers & ORCIDs."""
+        return self.run_actor(
+            "cran-r-packages-analytics",
+            _clean_camel_kwargs(
+                extra_input,
+                period=period,
+                search_query=search_query,
+                min_downloads=min_downloads,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 144 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 150 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3842,7 +3982,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 144 Async Typed Convenience Methods ---
+    # --- 150 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -7265,6 +7405,146 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 product_keyword=product_keyword,
                 min_health_problems=min_health_problems,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_daily_yield_curve(
+        self,
+        *,
+        year: int | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-daily-yield-curve`` for US Department of the Treasury Daily Par Yield Curve rates & 10Y-2Y / 10Y-3M spreads."""
+        return await self.run_actor(
+            "treasury-daily-yield-curve",
+            _clean_camel_kwargs(
+                extra_input,
+                year=year,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_dex_volumes(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        category_filter: str | None = None,
+        min_volume_24h: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-dex-volumes`` for DefiLlama DEXs Overview 24h/7d/30d trading volumes & protocol metrics."""
+        return await self.run_actor(
+            "defillama-dex-volumes",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                category_filter=category_filter,
+                min_volume_24h=min_volume_24h,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_absee_securitizations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-abs-ee-securitizations`` for SEC EDGAR Form ABS-EE & ABS-EE/A asset-backed securitization filings."""
+        return await self.run_actor(
+            "sec-abs-ee-securitizations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n2_closed_end_funds(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n-2-closed-end-funds`` for SEC EDGAR Form N-2, N-2/A & N-2ASR closed-end fund, interval fund and BDC filings."""
+        return await self.run_actor(
+            "sec-n-2-closed-end-funds",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_noaa_space_weather_alerts(
+        self,
+        *,
+        alert_kind_filter: str | None = None,
+        scale_category: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``noaa-space-weather-alerts`` for NOAA SWPC space weather alerts, solar storms & G/S/R severity scales."""
+        return await self.run_actor(
+            "noaa-space-weather-alerts",
+            _clean_camel_kwargs(
+                extra_input,
+                alert_kind_filter=alert_kind_filter,
+                scale_category=scale_category,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_cran_r_packages_analytics(
+        self,
+        *,
+        period: str | None = None,
+        search_query: str | None = None,
+        min_downloads: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``cran-r-packages-analytics`` for R-Hub cranlogs & crandb CRAN R package downloads, maintainers & ORCIDs."""
+        return await self.run_actor(
+            "cran-r-packages-analytics",
+            _clean_camel_kwargs(
+                extra_input,
+                period=period,
+                search_query=search_query,
+                min_downloads=min_downloads,
                 max_records=max_records,
             ),
         )

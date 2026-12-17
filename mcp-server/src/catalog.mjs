@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 144 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 150 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -7600,6 +7600,308 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'treasury_daily_yield_curve',
+    slug: 'treasury-daily-yield-curve',
+    title: 'US Treasury Daily Par Yield Curve & Spreads API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query official US Department of the Treasury Daily Par Yield Curve rates (1 Mo through 30 Yr) with automatic multi-year walking, date filtering, sorting, and 10Y-2Y / 10Y-3M spread calculation ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        year: {
+          type: 'integer',
+          description:
+            'Target calendar year (1990 to 2030), or 0 to auto-walk backwards from the current UTC year across preceding years until maxRecords or startDate is satisfied.',
+          minimum: 0,
+          maximum: 2030,
+          default: 0,
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive minimum observation date in YYYY-MM-DD format (e.g., '2025-12-15'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive maximum observation date in YYYY-MM-DD format (e.g., '2026-12-16'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Chronological output order: 'DATE_DESC' (newest trading day first) or 'DATE_ASC' (oldest trading day first).",
+          enum: ['DATE_DESC', 'DATE_ASC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized daily yield curve records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_dex_volumes',
+    slug: 'defillama-dex-volumes',
+    title: 'DefiLlama DEX Volumes & Protocol Metrics API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query and filter the official DefiLlama DEXs Overview REST API across 1,700+ decentralized exchanges, aggregators, and trading venues by search query, blockchain, category, minimum 24h volume, and sort metric ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched DEX protocols descending by 24h volume, 7d volume, 30d volume, or 7d percentage change (nulls placed last).',
+          enum: ['VOLUME_24H_DESC', 'VOLUME_7D_DESC', 'VOLUME_30D_DESC', 'CHANGE_7D_DESC'],
+          default: 'VOLUME_24H_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive keyword filter matching protocol name, displayName, slug, module, or category (e.g., 'Uniswap', 'Curve', 'Aero', 'Orca').",
+          default: '',
+        },
+        chainFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive blockchain filter matching the protocol's chains list (e.g., 'Solana', 'Ethereum', 'Base', 'Arbitrum', 'BSC').",
+          default: '',
+        },
+        categoryFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive protocol category filter (e.g., 'Dexs', 'DEX Aggregator', 'Derivatives', 'Prediction Market').",
+          default: '',
+        },
+        minVolume24h: {
+          type: 'number',
+          description:
+            'Minimum 24-hour trading volume in USD (0 or greater). Set to 0 to include protocols of all volume sizes.',
+          minimum: 0,
+          maximum: 1000000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized DefiLlama DEX volume records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_abs_ee_securitizations',
+    slug: 'sec-abs-ee-securitizations',
+    title: 'SEC Form ABS-EE Asset-Backed Securitizations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Search and extract live US SEC Form ABS-EE and ABS-EE/A asset-backed securitization filings with trust filtering, co-filing entity extraction, reporting periods, asset-class inference, and bounded cover-page summaries via SEC EDGAR EFTS and Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            'SEC Form ABS-EE submission filter: all ABS-EE filings (initial and /A amendments), initial ABS-EE filings only, or amended ABS-EE/A filings only.',
+          enum: ['ALL_ABSEE', 'INITIAL_ABS_EE', 'AMENDED_ABS_EE_A'],
+          default: 'ALL_ABSEE',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed to EFTS 'q' (e.g., 'Auto', 'Mortgage', 'Ford', 'Santander', 'Ally'). Leave empty for all ABS-EE securitization filings.",
+          default: '',
+        },
+        trustFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against entityName, coFilingEntities, and EFTS display_names (e.g., 'Ford', 'CarMax', 'Santander', 'GM Financial', 'Ally', 'BMO').",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) for SEC Form ABS-EE filings, mapped to custom startdt/enddt.',
+          enum: ['7d', '30d', '90d'],
+          default: '30d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 500 KB of only the primary cover .htm/.xml filing document (never downloading 50MB+ EX-102 loan tapes) to extract summaryExcerpt (up to 450 chars) and detectedAssetClass.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form ABS-EE securitization records to extract and push (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_n_2_closed_end_funds',
+    slug: 'sec-n-2-closed-end-funds',
+    title: 'SEC Form N-2 Closed-End Funds & BDC Filings API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Search and extract live SEC Form N-2, N-2/A, N-2ASR, and N-2 POSASR closed-end fund, interval fund, and BDC registration filings directly from the official US SEC EDGAR EFTS and Archives APIs ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form N-2 registration scope: 'ALL_N2' (N-2, N-2/A, N-2ASR, and N-2 POSASR), 'INITIAL_N2' (initial Form N-2 filings only), or 'AUTOMATIC_SHELF_N2ASR' (WKSI automatic shelf N-2ASR and N-2 POSASR filings).",
+          enum: ['ALL_N2', 'INITIAL_N2', 'AUTOMATIC_SHELF_N2ASR'],
+          default: 'ALL_N2',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., 'private credit', 'interval', 'AI', 'CLO', or advisor name). Leave empty to retrieve all recent Form N-2 filings.",
+          default: '',
+        },
+        fundFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against fundName and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form N-2 filing dates.',
+          enum: ['30d', '90d', '1y'],
+          default: '90d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 2 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect interval fund / closed-end / BDC / tender offer structure keywords (mentionsIntervalOrBdc).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form N-2 records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'noaa_space_weather_alerts',
+    slug: 'noaa-space-weather-alerts',
+    title: 'NOAA Space Weather Alerts, Solar Storms & G/S/R Scales',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query live official NOAA Space Weather Prediction Center (SWPC) alerts, warnings, watches, and summaries with alert kind, G/S/R severity scale category, keyword search, and record limit filters ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        alertKindFilter: {
+          type: 'string',
+          description:
+            "Filter SWPC bulletins by message type: 'ALL', 'ALERT' (threshold reached), 'WARNING' (imminent event), 'WATCH' (predicted storm), or 'SUMMARY'.",
+          enum: ['ALL', 'ALERT', 'WARNING', 'WATCH', 'SUMMARY'],
+          default: 'ALL',
+        },
+        scaleCategory: {
+          type: 'string',
+          description:
+            "Optional NOAA Space Weather Scale category filter: 'ALL', 'GEOMAGNETIC_G' (G1-G5), 'SOLAR_RADIATION_S' (S1-S5), or 'RADIO_BLACKOUT_R' (R1-R5).",
+          enum: ['ALL', 'GEOMAGNETIC_G', 'SOLAR_RADIATION_S', 'RADIO_BLACKOUT_R'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matching headline, messageCode, productId, or messageExcerpt (e.g., 'Geomagnetic', 'WATA20', 'Electron', 'GOES').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized NOAA space weather alert records to extract and push to the dataset (1 to 200).',
+          minimum: 1,
+          maximum: 200,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'cran_r_packages_analytics',
+    slug: 'cran-r-packages-analytics',
+    title: 'CRAN R Packages & Maintainers Analytics API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query official R-Hub cranlogs and crandb REST APIs for CRAN R package download rankings, maintainer emails, Author ORCID IDs, licenses, and publication dates ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        period: {
+          type: 'string',
+          description:
+            "Download aggregation window for cranlogs metrics ('last-day', 'last-week', or 'last-month').",
+          enum: ['last-day', 'last-week', 'last-month'],
+          default: 'last-week',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional exact CRAN package slug (e.g., 'ggplot2'), comma-separated exact package names (e.g., 'ggplot2, dplyr, data.table'), or keyword substring matched against top 100 CRAN packages. Leave empty for top downloaded CRAN packages.",
+          default: '',
+        },
+        minDownloads: {
+          type: 'integer',
+          description:
+            'Minimum download count required for the selected period (0 to 100,000,000). Set to 0 to include all matching packages.',
+          minimum: 0,
+          maximum: 100000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized CRAN R package records to extract and push to the dataset (1 to 100).',
+          minimum: 1,
+          maximum: 100,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -7644,7 +7946,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 144 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 150 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -7723,7 +8025,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 146 MCP tool definitions (2 helper meta-tools + 144 Apify Actor tools).
+ * Returns all 152 MCP tool definitions (2 helper meta-tools + 150 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

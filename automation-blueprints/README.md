@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 144 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 150 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 71 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 64 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 74 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 67 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (71 Ready-to-Import Blueprints)
+## 1. n8n Workflows (74 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -94,10 +94,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 69 | [`69-sec-npx-proxy-votes-esg-desk.json`](./n8n/69-sec-npx-proxy-votes-esg-desk.json) | `sec-n-px-proxy-votes` | Daily SEC EDGAR Form N-PX & N-PX/A proxy voting, say-on-pay, and institutional manager governance filings synced to Sheets & Slack |
 | 70 | [`70-sec-nmfp-money-market-liquidity.json`](./n8n/70-sec-nmfp-money-market-liquidity.json) | `sec-n-mfp-money-market` | Daily SEC EDGAR Form N-MFP3 & N-MFP2 money market fund AUM, WAM/WAL maturity days, and Rule 2a-7 liquidity ratios synced to Sheets & Slack |
 | 71 | [`71-openfda-mocra-tobacco-worldbank.json`](./n8n/71-openfda-mocra-tobacco-worldbank.json) | `openfda-cosmetic-events`, `openfda-tobacco-problems`, `worldbank-macro-indicators` | Daily 3-feed US FDA openFDA MoCRA cosmetic adverse events + openFDA CTP tobacco problem reports + World Bank WDI macroeconomic indicators synced to Sheets & Slack |
+| 72 | [`72-treasury-yield-curve-absee-rates.json`](./n8n/72-treasury-yield-curve-absee-rates.json) | `treasury-daily-yield-curve`, `sec-abs-ee-securitizations` | Daily parallel US Treasury Daily Par Yield Curve (1 Mo–30 Yr & 10Y-2Y/10Y-3M spreads) + SEC Form ABS-EE asset-backed securitization filings synced to Sheets & Slack |
+| 73 | [`73-defillama-dex-sec-n2-crypto-credit.json`](./n8n/73-defillama-dex-sec-n2-crypto-credit.json) | `defillama-dex-volumes`, `sec-n-2-closed-end-funds` | Daily parallel DefiLlama DEX trading volumes & multi-chain momentum + SEC Form N-2 closed-end fund, interval fund & BDC filings synced to Sheets & Slack |
+| 74 | [`74-noaa-space-weather-cran-r-ops.json`](./n8n/74-noaa-space-weather-cran-r-ops.json) | `noaa-space-weather-alerts`, `cran-r-packages-analytics` | Daily parallel NOAA SWPC G/S/R solar storm alerts + CRAN R packages download velocity & maintainer leads synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (64 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (67 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -165,6 +168,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 62 | [`62-sec-npx-activist-proxy-crm.json`](./make/62-sec-npx-activist-proxy-crm.json) | `sec-n-px-proxy-votes` | HTTP -> Iterator -> Router (SEC N-PX Proxy CRM Sheet + N-PX/A / Voting Report / Sample Votes >=1 Slack Alert) |
 | 63 | [`63-defillama-incident-underwriting.json`](./make/63-defillama-incident-underwriting.json) | `defillama-protocol-incidents` | HTTP -> Iterator -> Router (DefiLlama Incidents Sheet + >=$1M Net Loss or Bridge Incident Slack Alert) |
 | 64 | [`64-openfda-cosmetic-mocra-alerts.json`](./make/64-openfda-cosmetic-mocra-alerts.json) | `openfda-cosmetic-events` | HTTP -> Iterator -> Router (OpenFDA Cosmetic MoCRA Sheet + Death/Hospitalization/Life Threatening Slack Alert) |
+| 65 | [`65-treasury-10y2y-inversion-alerts.json`](./make/65-treasury-10y2y-inversion-alerts.json) | `treasury-daily-yield-curve` | HTTP -> Iterator -> Router (Treasury Yield Curve Sheet + 10Y-2Y/10Y-3M Inversion or 10Y >=4.75% Slack Alert) |
+| 66 | [`66-defillama-dex-volume-spikes-crm.json`](./make/66-defillama-dex-volume-spikes-crm.json) | `defillama-dex-volumes` | HTTP -> Iterator -> Router (DefiLlama DEX CRM Sheet + >=$100M 24h Volume or >=25% 7d Surge Slack Alert) |
+| 67 | [`67-noaa-swpc-g3-satellite-ops.json`](./make/67-noaa-swpc-g3-satellite-ops.json) | `noaa-space-weather-alerts` | HTTP -> Iterator -> Router (NOAA SWPC Space Weather Sheet + G/S/R Storm Scale or WARNING Slack Alert) |
 
 ---
 
@@ -186,9 +192,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (119 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (125 APIs)
 
-All 119 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 125 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -313,8 +319,14 @@ All 119 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 117 | `sec-n-mfp-money-market` | `$3.50` | `{"formFilter": "ALL_NMFP", "searchQuery": "", "seriesFilter": "", "dateRange": "90d", "parseXmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n-mfp-money-market.html) · [Store](https://apify.com/murmuring_booth/sec-n-mfp-money-market) |
 | 118 | `defillama-protocol-incidents` | `$2.00` | `{"sortBy": "DATE_DESC", "searchQuery": "", "classificationFilter": "", "chainFilter": "", "bridgeOnly": false, "minLossUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/defillama-protocol-incidents.html) · [Store](https://apify.com/murmuring_booth/defillama-protocol-incidents) |
 | 119 | `openfda-tobacco-problems` | `$2.00` | `{"nonuserAffectedFilter": "ALL", "searchQuery": "", "productKeyword": "", "minHealthProblems": 0, "maxRecords": 20}` | [Docs](../docs/tools/openfda-tobacco-problems.html) · [Store](https://apify.com/murmuring_booth/openfda-tobacco-problems) |
+| 120 | `treasury-daily-yield-curve` | `$2.00` | `{"year": 0, "startDate": "", "endDate": "", "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-daily-yield-curve.html) · [Store](https://apify.com/murmuring_booth/treasury-daily-yield-curve) |
+| 121 | `defillama-dex-volumes` | `$2.00` | `{"sortBy": "VOLUME_24H_DESC", "searchQuery": "", "chainFilter": "", "categoryFilter": "", "minVolume24h": 0, "maxRecords": 20}` | [Docs](../docs/tools/defillama-dex-volumes.html) · [Store](https://apify.com/murmuring_booth/defillama-dex-volumes) |
+| 122 | `sec-abs-ee-securitizations` | `$3.00` | `{"formFilter": "ALL_ABSEE", "searchQuery": "", "trustFilter": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-abs-ee-securitizations.html) · [Store](https://apify.com/murmuring_booth/sec-abs-ee-securitizations) |
+| 123 | `sec-n-2-closed-end-funds` | `$3.00` | `{"formFilter": "ALL_N2", "searchQuery": "", "fundFilter": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n-2-closed-end-funds.html) · [Store](https://apify.com/murmuring_booth/sec-n-2-closed-end-funds) |
+| 124 | `noaa-space-weather-alerts` | `$2.00` | `{"alertKindFilter": "ALL", "scaleCategory": "ALL", "searchQuery": "", "maxRecords": 20}` | [Docs](../docs/tools/noaa-space-weather-alerts.html) · [Store](https://apify.com/murmuring_booth/noaa-space-weather-alerts) |
+| 125 | `cran-r-packages-analytics` | `$2.00` | `{"period": "last-week", "searchQuery": "", "minDownloads": 0, "maxRecords": 20}` | [Docs](../docs/tools/cran-r-packages-analytics.html) · [Store](https://apify.com/murmuring_booth/cran-r-packages-analytics) |
 
 ---
 
-## Explore All 144 Commercial Actors
+## Explore All 150 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
