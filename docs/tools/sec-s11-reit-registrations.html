@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form S-11 REIT &amp; Real Estate Registrations API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form S-11 and S-11/A REIT and real estate registration statements with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints, and streamed HTML cover summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-s11-reit-registrations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form S-11 REIT &amp; Real Estate Registrations API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form S-11 and S-11/A REIT and real estate registration statements with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints, and streamed HTML cover summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-s11-reit-registrations.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form S-11 REIT &amp; Real Estate Registrations API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form S-11 and S-11/A REIT and real estate registration statements with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints, and streamed HTML cover summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form S-11 REIT & Real Estate Registrations API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form S-11 and S-11/A REIT and real estate registration statements with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints, and streamed HTML cover summaries via official SEC EDGAR EFTS and Archives.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-s11-reit-registrations.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-s11-reit-registrations"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form S-11 REIT & Real Estate Registrations API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form S-11 REIT & Real Estate Registrations API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-s11-reit-registrations straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">192 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-s11-reit-registrations</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form S-11 REIT &amp; Real Estate Registrations API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form S-11 and S-11/A REIT and real estate registration statements with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints, and streamed HTML cover summaries via official SEC EDGAR EFTS and Archives.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-s11-reit-registrations" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-s11-reit-registrations</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR Form S-11 &amp; S-11/A Search — Queries ALL_S11, INITIAL_S11 (S-11 only), or AMENDED_S11A (S-11/A pre-effective amendments) across 90d, 1y, or 3y UTC lookback windows via official SEC EDGAR EFTS.</li><li>Full-Text &amp; Registrant / Ticker Filtering — Combines optional SEC EFTS full-text searchQuery (REIT, mortgage, industrial, public offering) with case-insensitive companyFilter matching across companyName, coFilingEntities, and EFTS display_names.</li><li>Accession Deduplication &amp; Multi-Class Ticker Parsing — Deduplicates hits by accessionNumber, ranking primary .htm registration filings above exhibits while extracting multi-class tickers, 10-digit CIK, SIC, and canonical filingUrl.</li><li>Streamed Cover Summaries &amp; REIT Strategy Hint — Streams up to 1.5 MB of each primary Form S-11 HTML filing (&lt;= 5 req/sec) to extract 450-character summaryExcerpt snippets and classify reitStrategyHint (MORTGAGE_OR_DEBT, COMMERCIAL_OR_NET_LEASE, RESIDENTIAL_OR_MULTIFAMILY, REAL_ESTATE_TRUST).</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-s11-reit-registrations</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>primaryTicker</th><th>companyName</th><th>reitStrategyHint</th><th>bizLocation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-11-10">2026-11-10</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0001527541">0001527541</td><td class="cell-truncate" title="WHLR">WHLR</td><td class="cell-truncate" title="Wheeler Real Estate Investment Trust, Inc.">Wheeler Real Estate Investment Trust, Inc.</td><td class="cell-truncate" title="COMMERCIAL_OR_NET_LEASE">COMMERCIAL_OR_NET_LEASE</td><td class="cell-truncate" title="Virginia Beach, VA">Virginia Beach, VA</td></tr>
+<tr><td class="cell-truncate" title="2026-11-04">2026-11-04</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0002100805">0002100805</td><td class="cell-truncate" title="JAN">JAN</td><td class="cell-truncate" title="Janus Living, Inc.">Janus Living, Inc.</td><td class="cell-truncate" title="RESIDENTIAL_OR_MULTIFAMILY">RESIDENTIAL_OR_MULTIFAMILY</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-09-28">2026-09-28</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0002006028">0002006028</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="Source Agriventures Inc.">Source Agriventures Inc.</td><td class="cell-truncate" title="REAL_ESTATE_TRUST">REAL_ESTATE_TRUST</td><td class="cell-truncate" title="Carson City, NV">Carson City, NV</td></tr>
+<tr><td class="cell-truncate" title="2026-09-25">2026-09-25</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0001959961">0001959961</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="IPC Alternative Real Estate Income Trust, Inc.">IPC Alternative Real Estate Income Trust, Inc.</td><td class="cell-truncate" title="COMMERCIAL_OR_NET_LEASE">COMMERCIAL_OR_NET_LEASE</td><td class="cell-truncate" title="Oak Brook, IL">Oak Brook, IL</td></tr>
+<tr><td class="cell-truncate" title="2026-09-01">2026-09-01</td><td class="cell-truncate" title="S-11/A">S-11/A</td><td class="cell-truncate" title="0002066925">0002066925</td><td class="cell-truncate" title="CAPI">CAPI</td><td class="cell-truncate" title="CAPSTONE 72, INC.">CAPSTONE 72, INC.</td><td class="cell-truncate" title="RESIDENTIAL_OR_MULTIFAMILY">RESIDENTIAL_OR_MULTIFAMILY</td><td class="cell-truncate" title="Parma, OH">Parma, OH</td></tr>
+<tr><td class="cell-truncate" title="2026-08-28">2026-08-28</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0001527541">0001527541</td><td class="cell-truncate" title="WHLR">WHLR</td><td class="cell-truncate" title="Wheeler Real Estate Investment Trust, Inc.">Wheeler Real Estate Investment Trust, Inc.</td><td class="cell-truncate" title="COMMERCIAL_OR_NET_LEASE">COMMERCIAL_OR_NET_LEASE</td><td class="cell-truncate" title="Virginia Beach, VA">Virginia Beach, VA</td></tr>
+<tr><td class="cell-truncate" title="2026-08-25">2026-08-25</td><td class="cell-truncate" title="S-11/A">S-11/A</td><td class="cell-truncate" title="0002066925">0002066925</td><td class="cell-truncate" title="CAPI">CAPI</td><td class="cell-truncate" title="CAPSTONE 72, INC.">CAPSTONE 72, INC.</td><td class="cell-truncate" title="RESIDENTIAL_OR_MULTIFAMILY">RESIDENTIAL_OR_MULTIFAMILY</td><td class="cell-truncate" title="Parma, OH">Parma, OH</td></tr>
+<tr><td class="cell-truncate" title="2026-08-10">2026-08-10</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0002100805">0002100805</td><td class="cell-truncate" title="JAN">JAN</td><td class="cell-truncate" title="Janus Living, Inc.">Janus Living, Inc.</td><td class="cell-truncate" title="RESIDENTIAL_OR_MULTIFAMILY">RESIDENTIAL_OR_MULTIFAMILY</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-08-04">2026-08-04</td><td class="cell-truncate" title="S-11/A">S-11/A</td><td class="cell-truncate" title="0002066925">0002066925</td><td class="cell-truncate" title="CAPI">CAPI</td><td class="cell-truncate" title="CAPSTONE 72, INC.">CAPSTONE 72, INC.</td><td class="cell-truncate" title="RESIDENTIAL_OR_MULTIFAMILY">RESIDENTIAL_OR_MULTIFAMILY</td><td class="cell-truncate" title="Parma, OH">Parma, OH</td></tr>
+<tr><td class="cell-truncate" title="2026-07-29">2026-07-29</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0001946997">0001946997</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="EQT Exeter Real Estate Income Trust, Inc.">EQT Exeter Real Estate Income Trust, Inc.</td><td class="cell-truncate" title="COMMERCIAL_OR_NET_LEASE">COMMERCIAL_OR_NET_LEASE</td><td class="cell-truncate" title="Radnor, PA">Radnor, PA</td></tr>
+<tr><td class="cell-truncate" title="2026-07-27">2026-07-27</td><td class="cell-truncate" title="S-11">S-11</td><td class="cell-truncate" title="0001542447">0001542447</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="RREEF Property Trust, Inc.">RREEF Property Trust, Inc.</td><td class="cell-truncate" title="COMMERCIAL_OR_NET_LEASE">COMMERCIAL_OR_NET_LEASE</td><td class="cell-truncate" title="New York, NY">New York, NY</td></tr>
+<tr><td class="cell-truncate" title="2026-06-24">2026-06-24</td><td class="cell-truncate" title="S-11/A">S-11/A</td><td class="cell-truncate" title="0002066925">0002066925</td><td class="cell-truncate" title="CAPI">CAPI</td><td class="cell-truncate" title="CAPSTONE 72, INC.">CAPSTONE 72, INC.</td><td class="cell-truncate" title="RESIDENTIAL_OR_MULTIFAMILY">RESIDENTIAL_OR_MULTIFAMILY</td><td class="cell-truncate" title="Parma, OH">Parma, OH</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-118073&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001527541&quot;,
+    &quot;companyName&quot;: &quot;Wheeler Real Estate Investment Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;WHLR&quot;,
+    &quot;tickers&quot;: [
+      &quot;WHLR&quot;,
+      &quot;WHLRD&quot;,
+      &quot;WHLRL&quot;,
+      &quot;WHLRP&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Virginia Beach, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-10&quot;,
+    &quot;fileNumber&quot;: &quot;333-299965&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on November 10, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES WHEELER REAL ESTATE INVESTMENT TRUST, INC. (Exact name of registrant as specified in governing instruments) 2529 Virginia Beach Blvd. Virginia Beach, Virginia 23452 (757)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1527541/000121390026118073/ea0310131-s11_wheeler.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-122669&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002100805&quot;,
+    &quot;companyName&quot;: &quot;Janus Living, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;JAN&quot;,
+    &quot;tickers&quot;: [
+      &quot;JAN&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-04&quot;,
+    &quot;fileNumber&quot;: &quot;333-299816&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on November 4, 2026 Registration Statement No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Janus Living, Inc. (Exact name of registrant as specified in its governing instruments) 4600 South Syracuse Street, Suite 500 Denver, CO 80237 (720) 428-5050...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2100805/000110465926122669/tmb-20260930xs11.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-104090&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002006028&quot;,
+    &quot;companyName&quot;: &quot;Source Agriventures Inc.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;Carson City, NV&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-28&quot;,
+    &quot;fileNumber&quot;: &quot;333-299171&quot;,
+    &quot;reitStrategyHint&quot;: &quot;REAL_ESTATE_TRUST&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on September 28, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES SOURCE AGRIVENTURES INC. (Exact Name of Registrant as Specified in Its Governing Instrument) 3064 Silver Sage Drive, Suite 150, Carson City, Nevada, 89701, USA Tel:...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2006028/000121390026104090/ea0284869-10.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-402468&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001959961&quot;,
+    &quot;companyName&quot;: &quot;IPC Alternative Real Estate Income Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Oak Brook, IL&quot;,
+    &quot;bizState&quot;: &quot;IL&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-25&quot;,
+    &quot;fileNumber&quot;: &quot;333-299131&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on September 25, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Form S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES IPC Alternative Real Estate Income Trust, Inc. (Exact Name of Registrant as Specified in Governing Instruments) 2901 Butterfield Road Oak Brook, Illinois 60523 (630)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1959961/000119312526402468/d225118ds11.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-040914&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002066925&quot;,
+    &quot;companyName&quot;: &quot;CAPSTONE 72, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;CAPI&quot;,
+    &quot;tickers&quot;: [
+      &quot;CAPI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;Parma, OH&quot;,
+    &quot;bizState&quot;: &quot;OH&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-01&quot;,
+    &quot;fileNumber&quot;: &quot;333-294970&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on August 31, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 5 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2066925/000149315226040914/forms-11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-095106&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001527541&quot;,
+    &quot;companyName&quot;: &quot;Wheeler Real Estate Investment Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;WHLR&quot;,
+    &quot;tickers&quot;: [
+      &quot;WHLR&quot;,
+      &quot;WHLRD&quot;,
+      &quot;WHLRL&quot;,
+      &quot;WHLRP&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Virginia Beach, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-28&quot;,
+    &quot;fileNumber&quot;: &quot;333-298634&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on August 28, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES WHEELER REAL ESTATE INVESTMENT TRUST, INC. (Exact name of registrant as specified in governing instruments) 2529 Virginia Beach Blvd. Virginia Beach, Virginia 23452 (757)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1527541/000121390026095106/ea0303265-s11_wheeler.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-040017&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002066925&quot;,
+    &quot;companyName&quot;: &quot;CAPSTONE 72, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;CAPI&quot;,
+    &quot;tickers&quot;: [
+      &quot;CAPI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;Parma, OH&quot;,
+    &quot;bizState&quot;: &quot;OH&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-25&quot;,
+    &quot;fileNumber&quot;: &quot;333-294970&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on August 25, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 4 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2066925/000149315226040017/forms-11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-093344&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002100805&quot;,
+    &quot;companyName&quot;: &quot;Janus Living, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;JAN&quot;,
+    &quot;tickers&quot;: [
+      &quot;JAN&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-10&quot;,
+    &quot;fileNumber&quot;: &quot;333-298182&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with to the Securities and Exchange Commission on August 10, 2026 Registration Statement No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Janus Living, Inc. (Exact name of registrant as specified in its governing instruments) 4600 South Syracuse Street, Suite 500 Denver, CO 80237 (720) 428-5050...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2100805/000110465926093344/tmb-20260630xs11.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-036031&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002066925&quot;,
+    &quot;companyName&quot;: &quot;CAPSTONE 72, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;CAPI&quot;,
+    &quot;tickers&quot;: [
+      &quot;CAPI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;Parma, OH&quot;,
+    &quot;bizState&quot;: &quot;OH&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-04&quot;,
+    &quot;fileNumber&quot;: &quot;333-294970&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on August 4, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 3 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2066925/000149315226036031/forms-11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-323612&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001946997&quot;,
+    &quot;companyName&quot;: &quot;EQT Exeter Real Estate Income Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Radnor, PA&quot;,
+    &quot;bizState&quot;: &quot;PA&quot;,
+    &quot;fileDate&quot;: &quot;2026-07-29&quot;,
+    &quot;fileNumber&quot;: &quot;333-297785&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on July 29, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Form S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES EQT Exeter Real Estate Income Trust, Inc. (Exact Name of Registrant as Specified in Governing Instruments) Five Radnor Corporate Center 100 Matsonford Road, Suite 250 Radnor,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1946997/000119312526323612/ck0001946997-20260728.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001542447-26-000089&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001542447&quot;,
+    &quot;companyName&quot;: &quot;RREEF Property Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-07-27&quot;,
+    &quot;fileNumber&quot;: &quot;333-297708&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on July 24, 2026 Registration No. 333-[ ] UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Form S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES RREEF Property Trust, Inc. (Exact Name of Registrant as Specified in Governing Instruments) 875 Third Avenue, 26th Floor New York, NY 10022 (212) 454-4500 (Address,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1542447/000154244726000089/rpts-11fifthoffering.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-029858&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002066925&quot;,
+    &quot;companyName&quot;: &quot;CAPSTONE 72, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;CAPI&quot;,
+    &quot;tickers&quot;: [
+      &quot;CAPI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;Parma, OH&quot;,
+    &quot;bizState&quot;: &quot;OH&quot;,
+    &quot;fileDate&quot;: &quot;2026-06-24&quot;,
+    &quot;fileNumber&quot;: &quot;333-294970&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on June 23, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 2 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2066925/000149315226029858/forms-11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-070630&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001527541&quot;,
+    &quot;companyName&quot;: &quot;Wheeler Real Estate Investment Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;WHLR&quot;,
+    &quot;tickers&quot;: [
+      &quot;WHLR&quot;,
+      &quot;WHLRD&quot;,
+      &quot;WHLRL&quot;,
+      &quot;WHLRP&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Virginia Beach, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;fileDate&quot;: &quot;2026-06-22&quot;,
+    &quot;fileNumber&quot;: &quot;333-296944&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on June 22, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES WHEELER REAL ESTATE INVESTMENT TRUST, INC. (Exact name of registrant as specified in governing instruments) 2529 Virginia Beach Blvd. Virginia Beach, Virginia 23452 (757)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1527541/000121390026070630/ea0294994-s11_wheeler.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-068606&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002100805&quot;,
+    &quot;companyName&quot;: &quot;Janus Living, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;JAN&quot;,
+    &quot;tickers&quot;: [
+      &quot;JAN&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-06-01&quot;,
+    &quot;fileNumber&quot;: &quot;333-296384&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on June 1, 2026 Registration Statement No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Janus Living, Inc. (Exact name of registrant as specified in its governing instruments) 4600 South Syracuse Street, Suite 500 Denver, CO 80237 (720) 428-5050...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2100805/000110465926068606/tmb-20260331xs11.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-025364&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002066925&quot;,
+    &quot;companyName&quot;: &quot;CAPSTONE 72, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;CAPI&quot;,
+    &quot;tickers&quot;: [
+      &quot;CAPI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;Parma, OH&quot;,
+    &quot;bizState&quot;: &quot;OH&quot;,
+    &quot;fileDate&quot;: &quot;2026-05-27&quot;,
+    &quot;fileNumber&quot;: &quot;333-294970&quot;,
+    &quot;reitStrategyHint&quot;: &quot;RESIDENTIAL_OR_MULTIFAMILY&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on May 27, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2066925/000149315226025364/forms-11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-237445&quot;,
+    &quot;formType&quot;: &quot;S-11&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001651721&quot;,
+    &quot;companyName&quot;: &quot;GENERATION INCOME PROPERTIES, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;GIPR&quot;,
+    &quot;tickers&quot;: [
+      &quot;GIPR&quot;,
+      &quot;GIPRW&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Tampa, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;fileDate&quot;: &quot;2026-05-26&quot;,
+    &quot;fileNumber&quot;: &quot;333-296210&quot;,
+    &quot;reitStrategyHint&quot;: &quot;COMMERCIAL_OR_NET_LEASE&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on May 22, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES GENERATION INCOME PROPERTIES, INC. (Exact Name of Registrant as Specified in its Governing Instruments) 401 East Jackson Street, Suite 3300 Tampa, Florida 33602 813-448-1234...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1651721/000119312526237445/gipr-20260523.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-065638&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0001690536&quot;,
+    &quot;companyName&quot;: &quot;FS Credit Real Estate Income Trust, Inc.&quot;,
+    &quot;primaryTicker&quot;: null,
+    &quot;tickers&quot;: [],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Philadelphia, PA&quot;,
+    &quot;bizState&quot;: &quot;PA&quot;,
+    &quot;fileDate&quot;: &quot;2026-05-22&quot;,
+    &quot;fileNumber&quot;: &quot;333-290670&quot;,
+    &quot;reitStrategyHint&quot;: &quot;MORTGAGE_OR_DEBT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on May 22, 2026. Registration No. 333-290670 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Pre-Effective Amendment No. 1 to FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES FS CREDIT REAL ESTATE INCOME TRUST, INC. (Exact name of registrant as specified in governing instruments) 3025 JFK Boulevard OFC 500...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1690536/000110465926065638/tm2615020-1_s11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-202510&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002100161&quot;,
+    &quot;companyName&quot;: &quot;Blackstone Digital Infrastructure Trust Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;BXDC&quot;,
+    &quot;tickers&quot;: [
+      &quot;BXDC&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-05-04&quot;,
+    &quot;fileNumber&quot;: &quot;333-294977&quot;,
+    &quot;reitStrategyHint&quot;: &quot;REAL_ESTATE_TRUST&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on May 4, 2026. Registration No. 333-294977 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 3 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Blackstone Digital Infrastructure Trust Inc. (Exact name of registrant as specified in governing instruments) Blackstone Digital Infrastructure Trust...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2100161/000119312526202510/d52761ds11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-192110&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002100161&quot;,
+    &quot;companyName&quot;: &quot;Blackstone Digital Infrastructure Trust Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;BXDC&quot;,
+    &quot;tickers&quot;: [
+      &quot;BXDC&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-04-29&quot;,
+    &quot;fileNumber&quot;: &quot;333-294977&quot;,
+    &quot;reitStrategyHint&quot;: &quot;REAL_ESTATE_TRUST&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on April 29, 2026. Registration No. 333-294977 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 2 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Blackstone Digital Infrastructure Trust Inc. (Exact name of registrant as specified in governing instruments) Blackstone Digital Infrastructure...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2100161/000119312526192110/d52761ds11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-161593&quot;,
+    &quot;formType&quot;: &quot;S-11/A&quot;,
+    &quot;rootForm&quot;: &quot;S-11&quot;,
+    &quot;cik&quot;: &quot;0002100161&quot;,
+    &quot;companyName&quot;: &quot;Blackstone Digital Infrastructure Trust Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;BXDC&quot;,
+    &quot;tickers&quot;: [
+      &quot;BXDC&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6500&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-04-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-294977&quot;,
+    &quot;reitStrategyHint&quot;: &quot;REAL_ESTATE_TRUST&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on April 17, 2026. Registration No. 333-294977 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Blackstone Digital Infrastructure Trust Inc. (Exact name of registrant as specified in governing instruments) Blackstone Digital Infrastructure...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2100161/000119312526161593/d52761ds11a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:45:43.056892+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-s11-reit-registrations</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-s11-reit-registrations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;formFilter&quot;: &quot;ALL_S11&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;companyFilter&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;1y&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_S11&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeHtmlSummary&quot;: True,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-s11-reit-registrations&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_S11&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-s11-reit-registrations&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-s11-reit-registrations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_S11&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-s11-reit-registrations&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-s11-reit-registrations/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_S11&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;companyFilter&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;1y&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-s11-reit-registrations&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-s11-reit-registrations</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_S11">ALL_S11</td><td>SEC Form S-11 registration subset to query: &#x27;ALL_S11&#x27; (S-11 and S-11/A), &#x27;INITIAL_S11&#x27; (initial S-11 registrations only), or &#x27;AMENDED_S11A&#x27; (pre-effective S-11/A amendments only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text SEC EDGAR EFTS query (&#x27;q&#x27; parameter), such as &#x27;REIT&#x27;, &#x27;mortgage&#x27;, &#x27;industrial&#x27;, &#x27;public offering&#x27;, or a registrant name. Leave empty to retrieve all matching Form S-11 filings.</td></tr>
+<tr><td class="cell-mono">companyFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1y">1y</td><td>Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, streams up to 1.5 MB of each primary Form S-11 HTML document from SEC Archives (&lt;= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract a clean summaryExcerpt (up to 450 chars) and conservative reitStrategyHint.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of deduplicated SEC Form S-11 records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form S-11 REIT &amp; Real Estate Registrations API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form S-11 REIT &amp; Real Estate Registrations API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-s11-reit-registrations straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form S-11 REIT &amp; Real Estate Registrations API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-s11-reit-registrations" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 192 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-s3-shelf-registrations.html">SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API</a></h3>
+    <p>Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-s3-shelf-registrations.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-s3-shelf-registrations" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-s1-ipo-filings.html">SEC EDGAR S-1 / F-1 IPO Registration Filings API</a></h3>
+    <p>Extract live US SEC EDGAR IPO registration statements and final prospectuses (S-1, S-1/A, F-1, F-1/A, 424B4) directly from the official SEC EDGAR EFTS API with CIK, ticker, SIC codes, business/incorporation states, and direct EDGAR filing URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-s1-ipo-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-s1-ipo-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-424b4-final-prospectuses.html">SEC 424B4 Final IPO &amp; Offering Prospectuses API</a></h3>
+    <p>Extract live US SEC Form 424B4 final IPO and priced offering prospectuses with CIK, multi-ticker symbols, co-filing entities, streamed cover-page excerpts, and IPO prospectus classification via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-424b4-final-prospectuses.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-424b4-final-prospectuses" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 192 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001213900-26-118073",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001527541",
+    "companyName": "Wheeler Real Estate Investment Trust, Inc.",
+    "primaryTicker": "WHLR",
+    "tickers": [
+      "WHLR",
+      "WHLRD",
+      "WHLRL",
+      "WHLRP"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Virginia Beach, VA",
+    "bizState": "VA",
+    "fileDate": "2026-11-10",
+    "fileNumber": "333-299965",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on November 10, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES WHEELER REAL ESTATE INVESTMENT TRUST, INC. (Exact name of registrant as specified in governing instruments) 2529 Virginia Beach Blvd. Virginia Beach, Virginia 23452 (757)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1527541/000121390026118073/ea0310131-s11_wheeler.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-122669",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0002100805",
+    "companyName": "Janus Living, Inc.",
+    "primaryTicker": "JAN",
+    "tickers": [
+      "JAN"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-11-04",
+    "fileNumber": "333-299816",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on November 4, 2026 Registration Statement No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Janus Living, Inc. (Exact name of registrant as specified in its governing instruments) 4600 South Syracuse Street, Suite 500 Denver, CO 80237 (720) 428-5050...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2100805/000110465926122669/tmb-20260930xs11.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-104090",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0002006028",
+    "companyName": "Source Agriventures Inc.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "Carson City, NV",
+    "bizState": "NV",
+    "fileDate": "2026-09-28",
+    "fileNumber": "333-299171",
+    "reitStrategyHint": "REAL_ESTATE_TRUST",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on September 28, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES SOURCE AGRIVENTURES INC. (Exact Name of Registrant as Specified in Its Governing Instrument) 3064 Silver Sage Drive, Suite 150, Carson City, Nevada, 89701, USA Tel:...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2006028/000121390026104090/ea0284869-10.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-402468",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001959961",
+    "companyName": "IPC Alternative Real Estate Income Trust, Inc.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Oak Brook, IL",
+    "bizState": "IL",
+    "fileDate": "2026-09-25",
+    "fileNumber": "333-299131",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on September 25, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Form S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES IPC Alternative Real Estate Income Trust, Inc. (Exact Name of Registrant as Specified in Governing Instruments) 2901 Butterfield Road Oak Brook, Illinois 60523 (630)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1959961/000119312526402468/d225118ds11.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-040914",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002066925",
+    "companyName": "CAPSTONE 72, INC.",
+    "primaryTicker": "CAPI",
+    "tickers": [
+      "CAPI"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "Parma, OH",
+    "bizState": "OH",
+    "fileDate": "2026-09-01",
+    "fileNumber": "333-294970",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on August 31, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 5 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2066925/000149315226040914/forms-11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-095106",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001527541",
+    "companyName": "Wheeler Real Estate Investment Trust, Inc.",
+    "primaryTicker": "WHLR",
+    "tickers": [
+      "WHLR",
+      "WHLRD",
+      "WHLRL",
+      "WHLRP"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Virginia Beach, VA",
+    "bizState": "VA",
+    "fileDate": "2026-08-28",
+    "fileNumber": "333-298634",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on August 28, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES WHEELER REAL ESTATE INVESTMENT TRUST, INC. (Exact name of registrant as specified in governing instruments) 2529 Virginia Beach Blvd. Virginia Beach, Virginia 23452 (757)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1527541/000121390026095106/ea0303265-s11_wheeler.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-040017",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002066925",
+    "companyName": "CAPSTONE 72, INC.",
+    "primaryTicker": "CAPI",
+    "tickers": [
+      "CAPI"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "Parma, OH",
+    "bizState": "OH",
+    "fileDate": "2026-08-25",
+    "fileNumber": "333-294970",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on August 25, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 4 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2066925/000149315226040017/forms-11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-093344",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0002100805",
+    "companyName": "Janus Living, Inc.",
+    "primaryTicker": "JAN",
+    "tickers": [
+      "JAN"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-08-10",
+    "fileNumber": "333-298182",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with to the Securities and Exchange Commission on August 10, 2026 Registration Statement No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Janus Living, Inc. (Exact name of registrant as specified in its governing instruments) 4600 South Syracuse Street, Suite 500 Denver, CO 80237 (720) 428-5050...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2100805/000110465926093344/tmb-20260630xs11.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-036031",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002066925",
+    "companyName": "CAPSTONE 72, INC.",
+    "primaryTicker": "CAPI",
+    "tickers": [
+      "CAPI"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "Parma, OH",
+    "bizState": "OH",
+    "fileDate": "2026-08-04",
+    "fileNumber": "333-294970",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on August 4, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 3 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2066925/000149315226036031/forms-11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-323612",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001946997",
+    "companyName": "EQT Exeter Real Estate Income Trust, Inc.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Radnor, PA",
+    "bizState": "PA",
+    "fileDate": "2026-07-29",
+    "fileNumber": "333-297785",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on July 29, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Form S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES EQT Exeter Real Estate Income Trust, Inc. (Exact Name of Registrant as Specified in Governing Instruments) Five Radnor Corporate Center 100 Matsonford Road, Suite 250 Radnor,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1946997/000119312526323612/ck0001946997-20260728.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001542447-26-000089",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001542447",
+    "companyName": "RREEF Property Trust, Inc.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-07-27",
+    "fileNumber": "333-297708",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on July 24, 2026 Registration No. 333-[ ] UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Form S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES RREEF Property Trust, Inc. (Exact Name of Registrant as Specified in Governing Instruments) 875 Third Avenue, 26th Floor New York, NY 10022 (212) 454-4500 (Address,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1542447/000154244726000089/rpts-11fifthoffering.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-029858",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002066925",
+    "companyName": "CAPSTONE 72, INC.",
+    "primaryTicker": "CAPI",
+    "tickers": [
+      "CAPI"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "Parma, OH",
+    "bizState": "OH",
+    "fileDate": "2026-06-24",
+    "fileNumber": "333-294970",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on June 23, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 2 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2066925/000149315226029858/forms-11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-070630",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001527541",
+    "companyName": "Wheeler Real Estate Investment Trust, Inc.",
+    "primaryTicker": "WHLR",
+    "tickers": [
+      "WHLR",
+      "WHLRD",
+      "WHLRL",
+      "WHLRP"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Virginia Beach, VA",
+    "bizState": "VA",
+    "fileDate": "2026-06-22",
+    "fileNumber": "333-296944",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on June 22, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES WHEELER REAL ESTATE INVESTMENT TRUST, INC. (Exact name of registrant as specified in governing instruments) 2529 Virginia Beach Blvd. Virginia Beach, Virginia 23452 (757)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1527541/000121390026070630/ea0294994-s11_wheeler.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-068606",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0002100805",
+    "companyName": "Janus Living, Inc.",
+    "primaryTicker": "JAN",
+    "tickers": [
+      "JAN"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-06-01",
+    "fileNumber": "333-296384",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on June 1, 2026 Registration Statement No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Janus Living, Inc. (Exact name of registrant as specified in its governing instruments) 4600 South Syracuse Street, Suite 500 Denver, CO 80237 (720) 428-5050...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2100805/000110465926068606/tmb-20260331xs11.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-025364",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002066925",
+    "companyName": "CAPSTONE 72, INC.",
+    "primaryTicker": "CAPI",
+    "tickers": [
+      "CAPI"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "Parma, OH",
+    "bizState": "OH",
+    "fileDate": "2026-05-27",
+    "fileNumber": "333-294970",
+    "reitStrategyHint": "RESIDENTIAL_OR_MULTIFAMILY",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on May 27, 2026 Registration No. 333-294970 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Capstone 72, Inc. (Exact name of registrant as specified in governing instruments) 1440 Rockside Rd, Suite 118 Rockside Plaza Parma, OH 44134 (828)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2066925/000149315226025364/forms-11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-237445",
+    "formType": "S-11",
+    "rootForm": "S-11",
+    "cik": "0001651721",
+    "companyName": "GENERATION INCOME PROPERTIES, INC.",
+    "primaryTicker": "GIPR",
+    "tickers": [
+      "GIPR",
+      "GIPRW"
+    ],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Tampa, FL",
+    "bizState": "FL",
+    "fileDate": "2026-05-26",
+    "fileNumber": "333-296210",
+    "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on May 22, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES GENERATION INCOME PROPERTIES, INC. (Exact Name of Registrant as Specified in its Governing Instruments) 401 East Jackson Street, Suite 3300 Tampa, Florida 33602 813-448-1234...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1651721/000119312526237445/gipr-20260523.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-065638",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0001690536",
+    "companyName": "FS Credit Real Estate Income Trust, Inc.",
+    "primaryTicker": null,
+    "tickers": [],
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizLocation": "Philadelphia, PA",
+    "bizState": "PA",
+    "fileDate": "2026-05-22",
+    "fileNumber": "333-290670",
+    "reitStrategyHint": "MORTGAGE_OR_DEBT",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on May 22, 2026. Registration No. 333-290670 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Pre-Effective Amendment No. 1 to FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES FS CREDIT REAL ESTATE INCOME TRUST, INC. (Exact name of registrant as specified in governing instruments) 3025 JFK Boulevard OFC 500...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1690536/000110465926065638/tm2615020-1_s11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-202510",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002100161",
+    "companyName": "Blackstone Digital Infrastructure Trust Inc.",
+    "primaryTicker": "BXDC",
+    "tickers": [
+      "BXDC"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-05-04",
+    "fileNumber": "333-294977",
+    "reitStrategyHint": "REAL_ESTATE_TRUST",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on May 4, 2026. Registration No. 333-294977 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 3 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Blackstone Digital Infrastructure Trust Inc. (Exact name of registrant as specified in governing instruments) Blackstone Digital Infrastructure Trust...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526202510/d52761ds11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-192110",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002100161",
+    "companyName": "Blackstone Digital Infrastructure Trust Inc.",
+    "primaryTicker": "BXDC",
+    "tickers": [
+      "BXDC"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-04-29",
+    "fileNumber": "333-294977",
+    "reitStrategyHint": "REAL_ESTATE_TRUST",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on April 29, 2026. Registration No. 333-294977 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 2 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Blackstone Digital Infrastructure Trust Inc. (Exact name of registrant as specified in governing instruments) Blackstone Digital Infrastructure...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526192110/d52761ds11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-161593",
+    "formType": "S-11/A",
+    "rootForm": "S-11",
+    "cik": "0002100161",
+    "companyName": "Blackstone Digital Infrastructure Trust Inc.",
+    "primaryTicker": "BXDC",
+    "tickers": [
+      "BXDC"
+    ],
+    "coFilingEntities": [],
+    "sic": "6500",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-04-17",
+    "fileNumber": "333-294977",
+    "reitStrategyHint": "REAL_ESTATE_TRUST",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on April 17, 2026. Registration No. 333-294977 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-11 FOR REGISTRATION UNDER THE SECURITIES ACT OF 1933 OF SECURITIES OF CERTAIN REAL ESTATE COMPANIES Blackstone Digital Infrastructure Trust Inc. (Exact name of registrant as specified in governing instruments) Blackstone Digital Infrastructure...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526161593/d52761ds11a.htm",
+    "scrapedAt": "2026-12-17T19:45:43.056892+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-s11-reit-registrations-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

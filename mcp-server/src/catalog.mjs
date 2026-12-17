@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 186 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 192 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -9742,6 +9742,303 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'defillama_stablecoin_chains',
+    slug: 'defillama-stablecoin-chains',
+    title: 'DefiLlama Stablecoin Chains & Dominance API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live circulating stablecoin supply, multi-peg USD totals, global chain dominance percentages, and 1..N rankings across 215+ blockchains directly from the official DefiLlama Stablecoins REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched blockchains descending by circulating peggedUSD supply (SUPPLY_DESC), ascending by supply (SUPPLY_ASC), or alphabetically by chain name (NAME_ASC).',
+          enum: ['SUPPLY_DESC', 'SUPPLY_ASC', 'NAME_ASC'],
+          default: 'SUPPLY_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matching chainName (e.g., 'Ethereum', 'Tron', 'Solana', 'Arbitrum').",
+          default: '',
+        },
+        minCirculatingUsd: {
+          type: 'number',
+          description:
+            'Minimum circulating peggedUSD stablecoin supply in USD (0 or greater). Set to 0 to include all chains including zero-supply networks.',
+          minimum: 0,
+          maximum: 10000000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized DefiLlama stablecoin chain records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_defm14a_merger_proxies',
+    slug: 'sec-defm14a-merger-proxies',
+    title: 'SEC Form DEFM14A M&A Merger Proxy Filings API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form DEFM14A definitive merger & acquisition proxy statements with stock tickers, co-filing entities, streamed cover-page summary excerpts, and merger consideration signals (ALL_CASH, CASH_AND_STOCK, STOCK_FOR_STOCK, MERGER_VOTE) via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'merger agreement', 'special meeting', 'per share', 'fairness opinion'). Leave empty to retrieve all matching Form DEFM14A merger proxies.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1,500,000 bytes of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and classify considerationSignal ('ALL_CASH', 'CASH_AND_STOCK', 'STOCK_FOR_STOCK', or 'MERGER_VOTE').",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form DEFM14A merger proxy records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_485bpos_etf_prospectuses',
+    slug: 'sec-485bpos-etf-prospectuses',
+    title: 'SEC Form 485BPOS ETF & Mutual Fund Prospectuses API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 485BPOS post-effective ETF and mutual fund prospectus filings with CIK, fund trust names, tickers, co-filing entities, file numbers, location codes, cover-page summaries, and ETF detection via official SEC EDGAR EFTS and Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('1d', '7d', '30d', or '90d').",
+          enum: ['1d', '7d', '30d', '90d'],
+          default: '7d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'iShares', 'Vanguard', 'Active ETF', 'expense ratio'). Leave empty to retrieve all recent Form 485BPOS filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed fundTrustName, coFilingEntities, and tickers (e.g., 'Tidal', 'iShares', 'Vanguard', 'Invesco').",
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives Form 485BPOS HTML document to extract summaryExcerpt (up to 450 chars) and isEtfFiling (checking exchange-traded, ETF, NYSE Arca, Nasdaq, and Cboe BZX).',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 485BPOS prospectus records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_mts_receipts',
+    slug: 'treasury-mts-receipts',
+    title: 'US Treasury MTS Table 4 Federal Receipts API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract monthly US federal government gross receipts, refunds, net receipts, and FYTD YoY growth by tax and revenue classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 4) REST API v1 ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        detailOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, returns only granular federal receipt line items (excluding summary total rows and section headers). Disable to include all MTS Table 4 rows (details, subtotals, totals, and section headers).',
+          default: true,
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against classificationDesc (e.g., 'Income Taxes', 'Customs', 'Excise', 'Estate', 'FICA', 'Universal Service'). Leave blank for all receipt classifications.",
+          default: '',
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2025-01-01'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Server-side Fiscal Data sort order: 'DATE_DESC' (-record_date), 'DATE_ASC' (record_date), or 'NET_RECEIPT_DESC' (-current_month_net_rcpt_amt).",
+          enum: ['DATE_DESC', 'DATE_ASC', 'NET_RECEIPT_DESC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized US Treasury MTS Table 4 federal receipt records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_s11_reit_registrations',
+    slug: 'sec-s11-reit-registrations',
+    title: 'SEC Form S-11 REIT & Real Estate Registrations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form S-11 and S-11/A REIT and real estate registration statements with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints, and streamed HTML cover summaries via official SEC EDGAR EFTS and Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form S-11 registration subset to query: 'ALL_S11' (S-11 and S-11/A), 'INITIAL_S11' (initial S-11 registrations only), or 'AMENDED_S11A' (pre-effective S-11/A amendments only).",
+          enum: ['ALL_S11', 'INITIAL_S11', 'AMENDED_S11A'],
+          default: 'ALL_S11',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text SEC EDGAR EFTS query ('q' parameter), such as 'REIT', 'mortgage', 'industrial', 'public offering', or a registrant name. Leave empty to retrieve all matching Form S-11 filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary Form S-11 HTML document from SEC Archives (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract a clean summaryExcerpt (up to 450 chars) and conservative reitStrategyHint.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form S-11 records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_def14c_info_statements',
+    slug: 'sec-def14c-info-statements',
+    title: 'SEC Form DEF 14C Information Statements API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form DEF 14C definitive information statements (written consent actions, reverse splits, M&A mergers, reorgs, and fund sub-adviser changes) with tickers, co-filers, cover summaries, and action category signals via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.',
+          enum: ['30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'written consent', 'reverse stock split', 'name change', 'merger'). Leave empty to retrieve all matching Form DEF 14C filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.',
+          default: '',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1,500,000 bytes of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and classify actionCategory ('REVERSE_SPLIT_OR_REORG', 'MERGER_OR_SALE', 'FUND_SUBADVISER_OR_GOVERNANCE', or 'CORPORATE_ACTION').",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form DEF 14C information statement records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -9786,7 +10083,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 186 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 192 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -9865,7 +10162,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 188 MCP tool definitions (2 helper meta-tools + 186 Apify Actor tools).
+ * Returns all 194 MCP tool definitions (2 helper meta-tools + 192 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

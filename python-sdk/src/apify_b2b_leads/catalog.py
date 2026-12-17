@@ -1,4 +1,4 @@
-"""Catalog of all 186 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 192 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -8085,6 +8085,254 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of deduplicated SEC Form FWP deal prospectus records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-stablecoin-chains",
+        method_name="fetch_defillama_stablecoin_chains",
+        title="DefiLlama Stablecoin Chains & Dominance API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Stablecoins REST API for live circulating stablecoin supply, multi-peg USD totals, global chain dominance percentages & 1..N rankings across 215+ blockchains.",
+        default_input={
+            "sortBy": "SUPPLY_DESC",
+            "minCirculatingUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["SUPPLY_DESC", "SUPPLY_ASC", "NAME_ASC"],
+                    "description": "Sort matched blockchains descending by circulating peggedUSD supply (SUPPLY_DESC), ascending by supply (SUPPLY_ASC), or alphabetically by chain name (NAME_ASC).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matching chainName (e.g., 'Ethereum', 'Tron', 'Solana', 'Arbitrum').",
+                },
+                "minCirculatingUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000000,
+                    "description": "Minimum circulating peggedUSD stablecoin supply in USD (0 or greater). Set to 0 to include all chains including zero-supply networks.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized DefiLlama stablecoin chain records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-defm14a-merger-proxies",
+        method_name="scrape_sec_defm14a_merger_proxies",
+        title="SEC Form DEFM14A M&A Merger Proxy Filings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form DEFM14A definitive merger & acquisition proxy statements via EFTS search and Archives HTML parsing with stock tickers, co-filing entities, cover-page summary excerpts & merger consideration signals (ALL_CASH, CASH_AND_STOCK, STOCK_FOR_STOCK, MERGER_VOTE).",
+        default_input={
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'merger agreement', 'special meeting', 'per share', 'fairness opinion'). Leave empty to retrieve all matching Form DEFM14A merger proxies.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and classify considerationSignal ('ALL_CASH', 'CASH_AND_STOCK', 'STOCK_FOR_STOCK', or 'MERGER_VOTE').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form DEFM14A merger proxy records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-485bpos-etf-prospectuses",
+        method_name="scrape_sec_485bpos_etf_prospectuses",
+        title="SEC Form 485BPOS ETF & Mutual Fund Prospectuses API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 485BPOS post-effective ETF and mutual fund prospectus filings via EFTS search and Archives HTML parsing with CIK, fund trust names, tickers, co-filing entities, file numbers, cover-page summaries & ETF detection.",
+        default_input={
+            "dateRange": "7d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["1d", "7d", "30d", "90d"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('1d', '7d', '30d', or '90d').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'iShares', 'Vanguard', 'Active ETF', 'expense ratio'). Leave empty to retrieve all recent Form 485BPOS filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed fundTrustName, coFilingEntities, and tickers (e.g., 'Tidal', 'iShares', 'Vanguard', 'Invesco').",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary SEC Archives Form 485BPOS HTML document to extract summaryExcerpt (up to 450 chars) and isEtfFiling (checking exchange-traded, ETF, NYSE Arca, Nasdaq, and Cboe BZX).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 485BPOS prospectus records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-mts-receipts",
+        method_name="fetch_treasury_mts_receipts",
+        title="US Treasury MTS Table 4 Federal Receipts API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 4) REST API v1 for monthly US federal government gross receipts, tax refunds, net receipts & FYTD YoY growth by tax and revenue classification.",
+        default_input={
+            "detailOnly": True,
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "detailOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only granular federal receipt line items (excluding summary total rows and section headers). Disable to include all MTS Table 4 rows (details, subtotals, totals, and section headers).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against classificationDesc (e.g., 'Income Taxes', 'Customs', 'Excise', 'Estate', 'FICA', 'Universal Service'). Leave blank for all receipt classifications.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2025-01-01'). Leave blank for no lower date bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC", "NET_RECEIPT_DESC"],
+                    "description": "Server-side Fiscal Data sort order: 'DATE_DESC' (-record_date), 'DATE_ASC' (record_date), or 'NET_RECEIPT_DESC' (-current_month_net_rcpt_amt).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized US Treasury MTS Table 4 federal receipt records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-s11-reit-registrations",
+        method_name="scrape_sec_s11_reit_registrations",
+        title="SEC Form S-11 REIT & Real Estate Registrations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form S-11 and S-11/A REIT and real estate registration statements via EFTS search and Archives HTML parsing with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints & cover summaries.",
+        default_input={
+            "formFilter": "ALL_S11",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_S11", "INITIAL_S11", "AMENDED_S11A"],
+                    "description": "SEC Form S-11 registration subset to query: 'ALL_S11' (S-11 and S-11/A), 'INITIAL_S11' (initial S-11 registrations only), or 'AMENDED_S11A' (pre-effective S-11/A amendments only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text SEC EDGAR EFTS query ('q' parameter), such as 'REIT', 'mortgage', 'industrial', 'public offering', or a registrant name. Leave empty to retrieve all matching Form S-11 filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against registrant companyName, coFilingEntities, and EFTS display_names (including stock tickers).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary Form S-11 HTML document from SEC Archives (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract a clean summaryExcerpt (up to 450 chars) and conservative reitStrategyHint.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form S-11 records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-def14c-info-statements",
+        method_name="scrape_sec_def14c_info_statements",
+        title="SEC Form DEF 14C Information Statements API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form DEF 14C definitive information statements (written consent actions, reverse splits, M&A mergers, reorgs & fund sub-adviser changes) via EFTS search and Archives HTML parsing with tickers, co-filers, cover summaries & action category signals.",
+        default_input={
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'written consent', 'reverse stock split', 'name change', 'merger'). Leave empty to retrieve all matching Form DEF 14C filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against SEC EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and classify actionCategory ('REVERSE_SPLIT_OR_REORG', 'MERGER_OR_SALE', 'FUND_SUBADVISER_OR_GOVERNANCE', or 'CORPORATE_ACTION').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form DEF 14C information statement records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

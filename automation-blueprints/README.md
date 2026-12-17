@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 186 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 192 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 92 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 85 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 95 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 88 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (92 Ready-to-Import Blueprints)
+## 1. n8n Workflows (95 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -115,10 +115,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 90 | [`90-sec-6k-20f-global-adr-earnings.json`](./n8n/90-sec-6k-20f-global-adr-earnings.json) | `sec-6k-foreign-current-reports`, `sec-20f-foreign-annual-reports` | Daily parallel SEC Form 6-K foreign private issuer current reports (earnings, dividends, M&A) + Form 20-F annual reports (IFRS vs US GAAP) synced to Sheets & Slack |
 | 91 | [`91-sec-424b4-fwp-ipo-syndicate.json`](./n8n/91-sec-424b4-fwp-ipo-syndicate.json) | `sec-424b4-final-prospectuses`, `sec-fwp-deal-prospectuses` | Daily parallel SEC Form 424B4 final IPO & priced offering prospectuses + Form FWP bond pricing term sheets & structured note deal marketing synced to Sheets & Slack |
 | 92 | [`92-sec-posam-424b3-dilution-ma.json`](./n8n/92-sec-posam-424b3-dilution-ma.json) | `sec-posam-effective-amendments`, `sec-424b3-merger-prospectuses` | Daily parallel SEC Form POS AM post-effective amendments (deregistrations, S-1/S-3 conversions, warrants) + Form 424B3 merger proxy & selling-stockholder resales synced to Sheets & Slack |
+| 93 | [`93-defillama-stablecoin-treasury-liquidity.json`](./n8n/93-defillama-stablecoin-treasury-liquidity.json) | `defillama-stablecoin-chains`, `treasury-mts-receipts` | Daily parallel DefiLlama stablecoin circulating supply & dominance across 215+ blockchains + US Treasury MTS Table 4 federal tax & customs receipts synced to Sheets & Slack |
+| 94 | [`94-sec-defm14a-def14c-governance-arbs.json`](./n8n/94-sec-defm14a-def14c-governance-arbs.json) | `sec-defm14a-merger-proxies`, `sec-def14c-info-statements` | Daily parallel SEC Form DEFM14A M&A merger proxy statements (ALL_CASH, CASH_AND_STOCK, STOCK_FOR_STOCK) + Form DEF 14C written consent corporate actions synced to Sheets & Slack |
+| 95 | [`95-sec-485bpos-s11-etf-reit-launches.json`](./n8n/95-sec-485bpos-s11-etf-reit-launches.json) | `sec-485bpos-etf-prospectuses`, `sec-s11-reit-registrations` | Daily parallel SEC Form 485BPOS post-effective ETF & mutual fund prospectuses + Form S-11 REIT & real estate registrations synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (85 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (88 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -207,6 +210,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 83 | [`83-sec-6k-20f-ifrs-adr-alerts.json`](./make/83-sec-6k-20f-ifrs-adr-alerts.json) | `sec-6k-foreign-current-reports`, `sec-20f-foreign-annual-reports` | 6-K HTTP -> 20-F HTTP -> Iterator -> Router (SEC 6-K & 20-F IFRS ADR CRM Sheet + Financial Results / Ticker + Latest 20-F IFRS/GAAP Slack Alert) |
 | 84 | [`84-sec-424b4-fwp-ecm-deal-desk.json`](./make/84-sec-424b4-fwp-ecm-deal-desk.json) | `sec-424b4-final-prospectuses`, `sec-fwp-deal-prospectuses` | 424B4 HTTP -> FWP HTTP -> Iterator -> Router (SEC 424B4 & FWP ECM CRM Sheet + IPO Prospectus / Ticker + Latest FWP Deal Category Slack Alert) |
 | 85 | [`85-sec-posam-smallcap-warrant-radar.json`](./make/85-sec-posam-smallcap-warrant-radar.json) | `sec-posam-effective-amendments` | HTTP -> Iterator -> Router (SEC POS AM Warrant Radar CRM Sheet + Form S-1/S-3 Underlying Hint or Ticker Slack Alert) |
+| 86 | [`86-defillama-chain-peg-alerts.json`](./make/86-defillama-chain-peg-alerts.json) | `defillama-stablecoin-chains` | HTTP -> Iterator -> Router (DefiLlama Stablecoin Chains CRM Sheet + >=$1B Circulating / >=1% Share / >=5 Pegs Slack Alert) |
+| 87 | [`87-sec-defm14a-merger-arb-slack.json`](./make/87-sec-defm14a-merger-arb-slack.json) | `sec-defm14a-merger-proxies` | HTTP -> Iterator -> Router (SEC DEFM14A Merger Arb CRM Sheet + ALL_CASH / CASH_AND_STOCK / Ticker Slack Alert) |
+| 88 | [`88-sec-s11-reit-ipo-pipeline.json`](./make/88-sec-s11-reit-ipo-pipeline.json) | `sec-s11-reit-registrations` | HTTP -> Iterator -> Router (SEC S-11 REIT IPO CRM Sheet + Initial S-11 or Ticker Slack Alert) |
 
 ---
 
@@ -228,9 +234,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (161 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (167 APIs)
 
-All 161 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 167 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -397,8 +403,14 @@ All 161 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 159 | `sec-posam-effective-amendments` | `$3.00` | `{"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-posam-effective-amendments.html) · [Store](https://apify.com/murmuring_booth/sec-posam-effective-amendments) |
 | 160 | `sec-424b4-final-prospectuses` | `$3.00` | `{"dateRange": "30d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-424b4-final-prospectuses.html) · [Store](https://apify.com/murmuring_booth/sec-424b4-final-prospectuses) |
 | 161 | `sec-fwp-deal-prospectuses` | `$3.00` | `{"dateRange": "7d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-fwp-deal-prospectuses.html) · [Store](https://apify.com/murmuring_booth/sec-fwp-deal-prospectuses) |
+| 162 | `defillama-stablecoin-chains` | `$2.00` | `{"sortBy": "SUPPLY_DESC", "searchQuery": "", "minCirculatingUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/defillama-stablecoin-chains.html) · [Store](https://apify.com/murmuring_booth/defillama-stablecoin-chains) |
+| 163 | `sec-defm14a-merger-proxies` | `$3.00` | `{"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-defm14a-merger-proxies.html) · [Store](https://apify.com/murmuring_booth/sec-defm14a-merger-proxies) |
+| 164 | `sec-485bpos-etf-prospectuses` | `$3.00` | `{"dateRange": "7d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-485bpos-etf-prospectuses.html) · [Store](https://apify.com/murmuring_booth/sec-485bpos-etf-prospectuses) |
+| 165 | `treasury-mts-receipts` | `$2.00` | `{"detailOnly": true, "searchQuery": "", "startDate": "", "endDate": "", "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-receipts.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-receipts) |
+| 166 | `sec-s11-reit-registrations` | `$3.00` | `{"formFilter": "ALL_S11", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-s11-reit-registrations.html) · [Store](https://apify.com/murmuring_booth/sec-s11-reit-registrations) |
+| 167 | `sec-def14c-info-statements` | `$3.00` | `{"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-def14c-info-statements.html) · [Store](https://apify.com/murmuring_booth/sec-def14c-info-statements) |
 
 ---
 
-## Explore All 186 Commercial Actors
+## Explore All 192 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

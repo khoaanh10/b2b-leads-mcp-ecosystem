@@ -224,6 +224,12 @@ EXPECTED_SLUGS = {
     "sec-posam-effective-amendments",
     "sec-424b4-final-prospectuses",
     "sec-fwp-deal-prospectuses",
+    "defillama-stablecoin-chains",
+    "sec-defm14a-merger-proxies",
+    "sec-485bpos-etf-prospectuses",
+    "treasury-mts-receipts",
+    "sec-s11-reit-registrations",
+    "sec-def14c-info-statements",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -388,20 +394,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-posam-effective-amendments": 0.003,
     "sec-424b4-final-prospectuses": 0.003,
     "sec-fwp-deal-prospectuses": 0.003,
+    "defillama-stablecoin-chains": 0.002,
+    "sec-defm14a-merger-proxies": 0.003,
+    "sec-485bpos-etf-prospectuses": 0.003,
+    "treasury-mts-receipts": 0.002,
+    "sec-s11-reit-registrations": 0.003,
+    "sec-def14c-info-statements": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 186 Actors)
+# 1. Catalog & Client Method Coverage (All 192 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_186_actors() -> None:
-    assert len(ACTORS) == 186
+def test_catalog_contains_all_192_actors() -> None:
+    assert len(ACTORS) == 192
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 186
-    assert len(EXPECTED_SLUGS) == 186
-    assert len(HARD_PROTOCOL_PRICES) == 161
+    assert len({a.method_name for a in ACTORS}) == 192
+    assert len(EXPECTED_SLUGS) == 192
+    assert len(HARD_PROTOCOL_PRICES) == 167
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -412,7 +424,7 @@ def test_catalog_contains_all_186_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_186_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_192_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -450,11 +462,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 68
+    assert len(list_actors(category="Financial")) == 73
     assert len(list_actors(category="Healthcare")) == 24
     assert len(list_actors(category="Government")) == 41
     assert len(list_actors(category="B2B Enrichment")) == 12
-    assert len(list_actors(category="Web & Crypto")) == 18
+    assert len(list_actors(category="Web & Crypto")) == 19
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -529,7 +541,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_161_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_167_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1643,8 +1655,51 @@ def test_sync_client_all_161_hard_protocol_methods_mock_transport() -> None:
             include_html_summary=True,
             max_records=10,
         )
+        client.fetch_defillama_stablecoin_chains(
+            sort_by="SUPPLY_DESC",
+            search_query="Ethereum",
+            min_circulating_usd=1_000_000_000,
+            max_records=10,
+        )
+        client.scrape_sec_defm14a_merger_proxies(
+            date_range="1y",
+            search_query="merger",
+            company_filter="BRN",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_485bpos_etf_prospectuses(
+            date_range="7d",
+            search_query="Active ETF",
+            company_filter="Tidal",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_treasury_mts_receipts(
+            detail_only=True,
+            search_query="Income Taxes",
+            start_date="2025-01-01",
+            end_date="2026-11-30",
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_s11_reit_registrations(
+            form_filter="ALL_S11",
+            search_query="REIT",
+            company_filter="WHLR",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_def14c_info_statements(
+            date_range="90d",
+            search_query="written consent",
+            company_filter="SRTM",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 161
+    assert len(requests_log) == 167
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3188,6 +3243,67 @@ def test_sync_client_all_161_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "defillama-stablecoin-chains",
+            {
+                "sortBy": "SUPPLY_DESC",
+                "searchQuery": "Ethereum",
+                "minCirculatingUsd": 1_000_000_000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-defm14a-merger-proxies",
+            {
+                "dateRange": "1y",
+                "searchQuery": "merger",
+                "companyFilter": "BRN",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-485bpos-etf-prospectuses",
+            {
+                "dateRange": "7d",
+                "searchQuery": "Active ETF",
+                "companyFilter": "Tidal",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-mts-receipts",
+            {
+                "detailOnly": True,
+                "searchQuery": "Income Taxes",
+                "startDate": "2025-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-s11-reit-registrations",
+            {
+                "formFilter": "ALL_S11",
+                "searchQuery": "REIT",
+                "companyFilter": "WHLR",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-def14c-info-statements",
+            {
+                "dateRange": "90d",
+                "searchQuery": "written consent",
+                "companyFilter": "SRTM",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4304,9 +4420,52 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_html_summary=False,
                 max_records=5,
             )
+            await client.fetch_defillama_stablecoin_chains(
+                sort_by="NAME_ASC",
+                search_query="Tron",
+                min_circulating_usd=0,
+                max_records=5,
+            )
+            await client.scrape_sec_defm14a_merger_proxies(
+                date_range="90d",
+                search_query="fairness opinion",
+                company_filter="CBNK",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_485bpos_etf_prospectuses(
+                date_range="30d",
+                search_query="iShares",
+                company_filter="Invesco",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_treasury_mts_receipts(
+                detail_only=False,
+                search_query="Customs",
+                start_date="2026-01-01",
+                end_date="2026-11-30",
+                sort_by="NET_RECEIPT_DESC",
+                max_records=5,
+            )
+            await client.scrape_sec_s11_reit_registrations(
+                form_filter="INITIAL_S11",
+                search_query="mortgage",
+                company_filter="JAN",
+                date_range="3y",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_def14c_info_statements(
+                date_range="1y",
+                search_query="reverse stock split",
+                company_filter="MEDS",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 152
+    assert len(captured) == 158
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -5668,6 +5827,67 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "defillama-stablecoin-chains",
+            {
+                "sortBy": "NAME_ASC",
+                "searchQuery": "Tron",
+                "minCirculatingUsd": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-defm14a-merger-proxies",
+            {
+                "dateRange": "90d",
+                "searchQuery": "fairness opinion",
+                "companyFilter": "CBNK",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-485bpos-etf-prospectuses",
+            {
+                "dateRange": "30d",
+                "searchQuery": "iShares",
+                "companyFilter": "Invesco",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-mts-receipts",
+            {
+                "detailOnly": False,
+                "searchQuery": "Customs",
+                "startDate": "2026-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "NET_RECEIPT_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-s11-reit-registrations",
+            {
+                "formFilter": "INITIAL_S11",
+                "searchQuery": "mortgage",
+                "companyFilter": "JAN",
+                "dateRange": "3y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-def14c-info-statements",
+            {
+                "dateRange": "1y",
+                "searchQuery": "reverse stock split",
+                "companyFilter": "MEDS",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -5728,7 +5948,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 186
+    assert len(openai_tools) == 192
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -5737,7 +5957,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 186
+    assert len(anthropic_tools) == 192
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -5992,13 +6212,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001829126-26-013539", "formType": "424B4", "companyName": "Nexalin Technology, Inc.", "primaryTicker": "NXL", "isIpoProspectus": True}])
         if "sec-fwp-deal-prospectuses" in str(request.url):
             return httpx.Response(200, json=[{"accessionNumber": "0001918704-26-039501", "formType": "FWP", "companyName": "CITIGROUP INC", "primaryTicker": "C", "dealCategory": "STRUCTURED_NOTE"}])
+        if "defillama-stablecoin-chains" in str(request.url):
+            return httpx.Response(200, json=[{"chainName": "Ethereum", "chainRank": 1, "peggedUsd": 129097734012.98, "circulatingBillionsUsd": 129.0977, "dominanceSharePct": 46.4464}])
+        if "sec-defm14a-merger-proxies" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001140361-26-048185", "formType": "DEFM14A", "companyName": "BARNWELL INDUSTRIES INC", "primaryTicker": "BRN", "considerationSignal": "ALL_CASH"}])
+        if "sec-485bpos-etf-prospectuses" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001999371-26-027779", "formType": "485BPOS", "fundTrustName": "Tidal Trust II", "isEtfFiling": True}])
+        if "treasury-mts-receipts" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-11-30:41:59899557:Estate and Gift Taxes", "classificationDesc": "Estate and Gift Taxes", "currentMonthNetUsd": 2339468808.73, "fiscalPeriod": "FY2027 Q1"}])
+        if "sec-s11-reit-registrations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-118073", "formType": "S-11", "companyName": "Wheeler Real Estate Investment Trust, Inc.", "primaryTicker": "WHLR", "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE"}])
+        if "sec-def14c-info-statements" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001437749-26-039889", "formType": "DEF 14C", "companyName": "Stratum Holdings Corp.", "primaryTicker": "SRTM", "actionCategory": "REVERSE_SPLIT_OR_REORG"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 186
-        assert len(build_langchain_tools(client)) == 186
-        assert len(build_crewai_tools(client)) == 186
+        assert len(agent_tools) == 192
+        assert len(build_langchain_tools(client)) == 192
+        assert len(build_crewai_tools(client)) == 192
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -6042,8 +6274,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 186
-        assert len(registered_map) == 186
+        assert len(names) == 192
+        assert len(registered_map) == 192
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -6292,6 +6524,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_424b4({"dateRange": "30d"})[0]["isIpoProspectus"] is True
         _, mcp_fwp = registered_map["scrape_sec_fwp_deal_prospectuses"]
         assert mcp_fwp({"dateRange": "7d"})[0]["dealCategory"] == "STRUCTURED_NOTE"
+        _, mcp_stable_chains = registered_map["fetch_defillama_stablecoin_chains"]
+        assert mcp_stable_chains({"sortBy": "SUPPLY_DESC"})[0]["dominanceSharePct"] == pytest.approx(46.4464)
+        _, mcp_defm14a = registered_map["scrape_sec_defm14a_merger_proxies"]
+        assert mcp_defm14a({"dateRange": "1y"})[0]["considerationSignal"] == "ALL_CASH"
+        _, mcp_485bpos = registered_map["scrape_sec_485bpos_etf_prospectuses"]
+        assert mcp_485bpos({"dateRange": "7d"})[0]["isEtfFiling"] is True
+        _, mcp_mts_rcpt = registered_map["fetch_treasury_mts_receipts"]
+        assert mcp_mts_rcpt({"detailOnly": True})[0]["classificationDesc"] == "Estate and Gift Taxes"
+        _, mcp_s11 = registered_map["scrape_sec_s11_reit_registrations"]
+        assert mcp_s11({"formFilter": "ALL_S11"})[0]["reitStrategyHint"] == "COMMERCIAL_OR_NET_LEASE"
+        _, mcp_def14c = registered_map["scrape_sec_def14c_info_statements"]
+        assert mcp_def14c({"dateRange": "90d"})[0]["actionCategory"] == "REVERSE_SPLIT_OR_REORG"
 
 
 # ---------------------------------------------------------------------------
@@ -6448,12 +6692,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-posam-effective-amendments" in out
     assert "sec-424b4-final-prospectuses" in out
     assert "sec-fwp-deal-prospectuses" in out
+    assert "defillama-stablecoin-chains" in out
+    assert "sec-defm14a-merger-proxies" in out
+    assert "sec-485bpos-etf-prospectuses" in out
+    assert "treasury-mts-receipts" in out
+    assert "sec-s11-reit-registrations" in out
+    assert "sec-def14c-info-statements" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 186
+    assert len(catalog_json) == 192
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -7052,6 +7302,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     fwp_cost_json = json.loads(capsys.readouterr().out)
     assert fwp_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "defillama-stablecoin-chains", "--items", "1000", "--json"])
+    assert rc == 0
+    stable_chains_cost_json = json.loads(capsys.readouterr().out)
+    assert stable_chains_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-defm14a-merger-proxies", "--items", "1000", "--json"])
+    assert rc == 0
+    defm14a_cost_json = json.loads(capsys.readouterr().out)
+    assert defm14a_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-485bpos-etf-prospectuses", "--items", "1000", "--json"])
+    assert rc == 0
+    bpos_cost_json = json.loads(capsys.readouterr().out)
+    assert bpos_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "treasury-mts-receipts", "--items", "1000", "--json"])
+    assert rc == 0
+    mts_rcpt_cost_json = json.loads(capsys.readouterr().out)
+    assert mts_rcpt_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-s11-reit-registrations", "--items", "1000", "--json"])
+    assert rc == 0
+    s11_cost_json = json.loads(capsys.readouterr().out)
+    assert s11_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-def14c-info-statements", "--items", "1000", "--json"])
+    assert rc == 0
+    def14c_cost_json = json.loads(capsys.readouterr().out)
+    assert def14c_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"
