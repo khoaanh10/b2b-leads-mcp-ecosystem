@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live Bitcoin network telemetry from the official Mempool.space REST API: ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares, and recent Bitcoin blocks with transaction counts, total fees, and median fee rates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/mempool-bitcoin-network.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live Bitcoin network telemetry from the official Mempool.space REST API: ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares, and recent Bitcoin blocks with transaction counts, total fees, and median fee rates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/mempool-bitcoin-network.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live Bitcoin network telemetry from the official Mempool.space REST API: ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares, and recent Bitcoin blocks with transaction counts, total fees, and median fee rates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mempool.space Bitcoin Lightning, Mining Pools & Blocks API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live Bitcoin network telemetry from the official Mempool.space REST API: ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares, and recent Bitcoin blocks with transaction counts, total fees, and median fee rates.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/mempool-bitcoin-network.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/mempool-bitcoin-network"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Mempool.space Bitcoin Lightning, Mining Pools & Blocks API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Mempool.space Bitcoin Lightning, Mining Pools & Blocks API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/mempool-bitcoin-network straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">132 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>mempool-bitcoin-network</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API</h1>
+      <p class="hero-subtitle">Extract live Bitcoin network telemetry from the official Mempool.space REST API: ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares, and recent Bitcoin blocks with transaction counts, total fees, and median fee rates.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/mempool-bitcoin-network" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/mempool-bitcoin-network</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Three Live Bitcoin Telemetry Modes — Switch cleanly between LIGHTNING_NODES connectivity rankings, MINING_POOLS block shares, and RECENT_BLOCKS fee metrics.</li><li>Lightning Capacity &amp; Geography — Extracts public keys, node aliases, channel counts, BTC capacity, ISO country codes/names, and update timestamps.</li><li>Mining Pool &amp; Block Fee Normalization — Computes mining poolSharePct across 24h/3d/1w/1m/3m windows and converts satoshi block fees into totalFeesBtc alongside medianFeeSatVb.</li><li>Unified 17-Field Schema &amp; Pagination — Automatically paginates Bitcoin blocks backwards by height and deduplicates records by recordId.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/mempool-bitcoin-network</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>datasetMode</th><th>rank</th><th>entityName</th><th>countryName</th><th>channels</th><th>capacityBtc</th><th>timestampUtc</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="ACINQ">ACINQ</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="1518">1518</td><td class="cell-truncate" title="258.2904">258.2904</td><td class="cell-truncate" title="2026-10-21T06:05:08+00:00">2026-10-21T06:05:08+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="1ML.com node ALPHA">1ML.com node ALPHA</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="1501">1501</td><td class="cell-truncate" title="6.5556">6.5556</td><td class="cell-truncate" title="2026-10-21T06:03:44+00:00">2026-10-21T06:03:44+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="CoinGate">CoinGate</td><td class="cell-truncate" title="Germany">Germany</td><td class="cell-truncate" title="1127">1127</td><td class="cell-truncate" title="15.3824">15.3824</td><td class="cell-truncate" title="2026-10-21T06:06:02+00:00">2026-10-21T06:06:02+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="LNT.Thailand">LNT.Thailand</td><td class="cell-truncate" title="Thailand">Thailand</td><td class="cell-truncate" title="607">607</td><td class="cell-truncate" title="0.1849">0.1849</td><td class="cell-truncate" title="2026-10-21T06:03:24+00:00">2026-10-21T06:03:24+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="5">5</td><td class="cell-truncate" title="bfx-lnd0">bfx-lnd0</td><td class="cell-truncate" title="Switzerland">Switzerland</td><td class="cell-truncate" title="507">507</td><td class="cell-truncate" title="322.9676">322.9676</td><td class="cell-truncate" title="2026-10-21T06:05:55+00:00">2026-10-21T06:05:55+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="6">6</td><td class="cell-truncate" title="bfx-lnd1">bfx-lnd1</td><td class="cell-truncate" title="Switzerland">Switzerland</td><td class="cell-truncate" title="461">461</td><td class="cell-truncate" title="252.9499">252.9499</td><td class="cell-truncate" title="2026-10-21T06:05:32+00:00">2026-10-21T06:05:32+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="7">7</td><td class="cell-truncate" title="gameb_1">gameb_1</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="405">405</td><td class="cell-truncate" title="3.1788">3.1788</td><td class="cell-truncate" title="2026-10-21T05:40:59+00:00">2026-10-21T05:40:59+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="LNBiG.com🇺🇦[lnd-20]">LNBiG.com🇺🇦[lnd-20]</td><td class="cell-truncate" title="Netherlands">Netherlands</td><td class="cell-truncate" title="368">368</td><td class="cell-truncate" title="39.9601">39.9601</td><td class="cell-truncate" title="2023-08-25T16:18:24+00:00">2023-08-25T16:18:24+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="9">9</td><td class="cell-truncate" title="BCash_Is_Trash">BCash_Is_Trash</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="360">360</td><td class="cell-truncate" title="38.9183">38.9183</td><td class="cell-truncate" title="2026-10-21T06:06:32+00:00">2026-10-21T06:06:32+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="10">10</td><td class="cell-truncate" title="nicehash-ln1">nicehash-ln1</td><td class="cell-truncate" title="Belgium">Belgium</td><td class="cell-truncate" title="339">339</td><td class="cell-truncate" title="66.1865">66.1865</td><td class="cell-truncate" title="2026-10-21T06:05:54+00:00">2026-10-21T06:05:54+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="11">11</td><td class="cell-truncate" title="kappa">kappa</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="336">336</td><td class="cell-truncate" title="20.0389">20.0389</td><td class="cell-truncate" title="2026-10-21T06:05:13+00:00">2026-10-21T06:05:13+00:00</td></tr>
+<tr><td class="cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td class="cell-truncate" title="12">12</td><td class="cell-truncate" title="block-iad-1">block-iad-1</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="330">330</td><td class="cell-truncate" title="109.119">109.119</td><td class="cell-truncate" title="2026-10-21T06:04:01+00:00">2026-10-21T06:04:01+00:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 1,
+    &quot;identifier&quot;: &quot;03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f&quot;,
+    &quot;entityName&quot;: &quot;ACINQ&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;channels&quot;: 1518,
+    &quot;capacityBtc&quot;: 258.2904,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:05:08+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 2,
+    &quot;identifier&quot;: &quot;0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266&quot;,
+    &quot;entityName&quot;: &quot;1ML.com node ALPHA&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;channels&quot;: 1501,
+    &quot;capacityBtc&quot;: 6.5556,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:03:44+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:0242a4ae0c5bef18048fbecf995094b74bfb0f7391418d71ed394784373f41e4f3&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 3,
+    &quot;identifier&quot;: &quot;0242a4ae0c5bef18048fbecf995094b74bfb0f7391418d71ed394784373f41e4f3&quot;,
+    &quot;entityName&quot;: &quot;CoinGate&quot;,
+    &quot;countryCode&quot;: &quot;DE&quot;,
+    &quot;countryName&quot;: &quot;Germany&quot;,
+    &quot;channels&quot;: 1127,
+    &quot;capacityBtc&quot;: 15.3824,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:06:02+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/0242a4ae0c5bef18048fbecf995094b74bfb0f7391418d71ed394784373f41e4f3&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:03ccc570ec6aaff08d5435b3413f4b4af8175728a1ed244e4710121c8f5af6ea07&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 4,
+    &quot;identifier&quot;: &quot;03ccc570ec6aaff08d5435b3413f4b4af8175728a1ed244e4710121c8f5af6ea07&quot;,
+    &quot;entityName&quot;: &quot;LNT.Thailand&quot;,
+    &quot;countryCode&quot;: &quot;TH&quot;,
+    &quot;countryName&quot;: &quot;Thailand&quot;,
+    &quot;channels&quot;: 607,
+    &quot;capacityBtc&quot;: 0.1849,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:03:24+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/03ccc570ec6aaff08d5435b3413f4b4af8175728a1ed244e4710121c8f5af6ea07&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 5,
+    &quot;identifier&quot;: &quot;033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025&quot;,
+    &quot;entityName&quot;: &quot;bfx-lnd0&quot;,
+    &quot;countryCode&quot;: &quot;CH&quot;,
+    &quot;countryName&quot;: &quot;Switzerland&quot;,
+    &quot;channels&quot;: 507,
+    &quot;capacityBtc&quot;: 322.9676,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:05:55+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:03cde60a6323f7122d5178255766e38114b4722ede08f7c9e0c5df9b912cc201d6&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 6,
+    &quot;identifier&quot;: &quot;03cde60a6323f7122d5178255766e38114b4722ede08f7c9e0c5df9b912cc201d6&quot;,
+    &quot;entityName&quot;: &quot;bfx-lnd1&quot;,
+    &quot;countryCode&quot;: &quot;CH&quot;,
+    &quot;countryName&quot;: &quot;Switzerland&quot;,
+    &quot;channels&quot;: 461,
+    &quot;capacityBtc&quot;: 252.9499,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:05:32+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/03cde60a6323f7122d5178255766e38114b4722ede08f7c9e0c5df9b912cc201d6&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:023d70f2f76d283c6c4e58109ee3a2816eb9d8feb40b23d62469060a2b2867b77f&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 7,
+    &quot;identifier&quot;: &quot;023d70f2f76d283c6c4e58109ee3a2816eb9d8feb40b23d62469060a2b2867b77f&quot;,
+    &quot;entityName&quot;: &quot;gameb_1&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;channels&quot;: 405,
+    &quot;capacityBtc&quot;: 3.1788,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T05:40:59+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/023d70f2f76d283c6c4e58109ee3a2816eb9d8feb40b23d62469060a2b2867b77f&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:03fb822818be083e0a954db85257a2911a3d55458b8c1ea4124b157e865a836d12&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 8,
+    &quot;identifier&quot;: &quot;03fb822818be083e0a954db85257a2911a3d55458b8c1ea4124b157e865a836d12&quot;,
+    &quot;entityName&quot;: &quot;LNBiG.com🇺🇦[lnd-20]&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 368,
+    &quot;capacityBtc&quot;: 39.9601,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-08-25T16:18:24+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/03fb822818be083e0a954db85257a2911a3d55458b8c1ea4124b157e865a836d12&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:0298f6074a454a1f5345cb2a7c6f9fce206cd0bf675d177cdbf0ca7508dd28852f&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 9,
+    &quot;identifier&quot;: &quot;0298f6074a454a1f5345cb2a7c6f9fce206cd0bf675d177cdbf0ca7508dd28852f&quot;,
+    &quot;entityName&quot;: &quot;BCash_Is_Trash&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;channels&quot;: 360,
+    &quot;capacityBtc&quot;: 38.9183,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:06:32+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/0298f6074a454a1f5345cb2a7c6f9fce206cd0bf675d177cdbf0ca7508dd28852f&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:037659a0ac8eb3b8d0a720114efc861d3a940382dcfa1403746b4f8f6b2e8810ba&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 10,
+    &quot;identifier&quot;: &quot;037659a0ac8eb3b8d0a720114efc861d3a940382dcfa1403746b4f8f6b2e8810ba&quot;,
+    &quot;entityName&quot;: &quot;nicehash-ln1&quot;,
+    &quot;countryCode&quot;: &quot;BE&quot;,
+    &quot;countryName&quot;: &quot;Belgium&quot;,
+    &quot;channels&quot;: 339,
+    &quot;capacityBtc&quot;: 66.1865,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:05:54+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/037659a0ac8eb3b8d0a720114efc861d3a940382dcfa1403746b4f8f6b2e8810ba&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:0324ba2392e25bff76abd0b1f7e4b53b5f82aa53fddc3419b051b6c801db9e2247&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 11,
+    &quot;identifier&quot;: &quot;0324ba2392e25bff76abd0b1f7e4b53b5f82aa53fddc3419b051b6c801db9e2247&quot;,
+    &quot;entityName&quot;: &quot;kappa&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;channels&quot;: 336,
+    &quot;capacityBtc&quot;: 20.0389,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:05:13+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/0324ba2392e25bff76abd0b1f7e4b53b5f82aa53fddc3419b051b6c801db9e2247&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 12,
+    &quot;identifier&quot;: &quot;027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190&quot;,
+    &quot;entityName&quot;: &quot;block-iad-1&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;channels&quot;: 330,
+    &quot;capacityBtc&quot;: 109.119,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:04:01+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:032679fec1213e5b0a23e066c019d7b991b95c6e4d28806b9ebd1362f9e32775cf&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 13,
+    &quot;identifier&quot;: &quot;032679fec1213e5b0a23e066c019d7b991b95c6e4d28806b9ebd1362f9e32775cf&quot;,
+    &quot;entityName&quot;: &quot;LNBiG🇺🇦[lnd-01/old-lnd-16]&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 328,
+    &quot;capacityBtc&quot;: 24.0133,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-08-25T16:14:22+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/032679fec1213e5b0a23e066c019d7b991b95c6e4d28806b9ebd1362f9e32775cf&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:03423790614f023e3c0cdaa654a3578e919947e4c3a14bf5044e7c787ebd11af1a&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 14,
+    &quot;identifier&quot;: &quot;03423790614f023e3c0cdaa654a3578e919947e4c3a14bf5044e7c787ebd11af1a&quot;,
+    &quot;entityName&quot;: &quot;Sunny Sarah ☀️&quot;,
+    &quot;countryCode&quot;: &quot;DE&quot;,
+    &quot;countryName&quot;: &quot;Germany&quot;,
+    &quot;channels&quot;: 327,
+    &quot;capacityBtc&quot;: 39.8845,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:04:39+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/03423790614f023e3c0cdaa654a3578e919947e4c3a14bf5044e7c787ebd11af1a&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:022755c3ff4e5a1d71f573cda4b315887fc00a9e5c9ea9a847d939f3e517e69a70&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 15,
+    &quot;identifier&quot;: &quot;022755c3ff4e5a1d71f573cda4b315887fc00a9e5c9ea9a847d939f3e517e69a70&quot;,
+    &quot;entityName&quot;: &quot;LNBiG🇺🇦[lnd-06/old-lnd-34]&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 322,
+    &quot;capacityBtc&quot;: 30.0784,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-08-25T11:14:56+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/022755c3ff4e5a1d71f573cda4b315887fc00a9e5c9ea9a847d939f3e517e69a70&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:035f5236d7e6c6d16107c1f86e4514e6ccdd6b2c13c2abc1d7a83cd26ecb4c1d0e&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 16,
+    &quot;identifier&quot;: &quot;035f5236d7e6c6d16107c1f86e4514e6ccdd6b2c13c2abc1d7a83cd26ecb4c1d0e&quot;,
+    &quot;entityName&quot;: &quot;035f5236d7e6c6d16107&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 305,
+    &quot;capacityBtc&quot;: 55.5603,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-08-25T16:30:03+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/035f5236d7e6c6d16107c1f86e4514e6ccdd6b2c13c2abc1d7a83cd26ecb4c1d0e&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:030995c0c0217d763c2274aa6ed69a0bb85fa2f7d118f93631550f3b6219a577f5&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 17,
+    &quot;identifier&quot;: &quot;030995c0c0217d763c2274aa6ed69a0bb85fa2f7d118f93631550f3b6219a577f5&quot;,
+    &quot;entityName&quot;: &quot;LNBiG🇺🇦[lnd-17/old-lnd-28]&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 297,
+    &quot;capacityBtc&quot;: 37.7016,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-08-25T16:13:04+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/030995c0c0217d763c2274aa6ed69a0bb85fa2f7d118f93631550f3b6219a577f5&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:02247d9db0dfafea745ef8c9e161eb322f73ac3f8858d8730b6fd97254747ce76b&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 18,
+    &quot;identifier&quot;: &quot;02247d9db0dfafea745ef8c9e161eb322f73ac3f8858d8730b6fd97254747ce76b&quot;,
+    &quot;entityName&quot;: &quot;02247d9db0dfafea745e&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 291,
+    &quot;capacityBtc&quot;: 27.1238,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-08-25T11:10:26+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/02247d9db0dfafea745ef8c9e161eb322f73ac3f8858d8730b6fd97254747ce76b&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 19,
+    &quot;identifier&quot;: &quot;03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3&quot;,
+    &quot;entityName&quot;: &quot;🇨🇭Vix18&quot;,
+    &quot;countryCode&quot;: null,
+    &quot;countryName&quot;: null,
+    &quot;channels&quot;: 290,
+    &quot;capacityBtc&quot;: 10.4666,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2026-10-21T06:04:39+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;LIGHTNING_NODES:0303a518845db99994783f606e6629e705cfaf072e5ce9a4d8bf9e249de4fbd019&quot;,
+    &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+    &quot;rank&quot;: 20,
+    &quot;identifier&quot;: &quot;0303a518845db99994783f606e6629e705cfaf072e5ce9a4d8bf9e249de4fbd019&quot;,
+    &quot;entityName&quot;: &quot;LNBiG🇺🇦[lnd-42/old-lnd-40]&quot;,
+    &quot;countryCode&quot;: &quot;NL&quot;,
+    &quot;countryName&quot;: &quot;Netherlands&quot;,
+    &quot;channels&quot;: 282,
+    &quot;capacityBtc&quot;: 36.4393,
+    &quot;blockCount&quot;: null,
+    &quot;poolSharePct&quot;: null,
+    &quot;txCount&quot;: null,
+    &quot;totalFeesBtc&quot;: null,
+    &quot;medianFeeSatVb&quot;: null,
+    &quot;timestampUtc&quot;: &quot;2023-10-21T23:27:34+00:00&quot;,
+    &quot;sourceUrl&quot;: &quot;https://mempool.space/lightning/node/0303a518845db99994783f606e6629e705cfaf072e5ce9a4d8bf9e249de4fbd019&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:34:54.312785+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/mempool-bitcoin-network</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~mempool-bitcoin-network/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;, &quot;poolWindow&quot;: &quot;1w&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+  &quot;poolWindow&quot;: &quot;1w&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/mempool-bitcoin-network&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+  &quot;poolWindow&quot;: &quot;1w&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/mempool-bitcoin-network&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~mempool-bitcoin-network/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+  &quot;poolWindow&quot;: &quot;1w&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run mempool-bitcoin-network&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~mempool-bitcoin-network/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;datasetMode&quot;: &quot;LIGHTNING_NODES&quot;,
+      &quot;poolWindow&quot;: &quot;1w&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/mempool-bitcoin-network&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>mempool-bitcoin-network</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">datasetMode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="LIGHTNING_NODES">LIGHTNING_NODES</td><td>Mempool.space endpoint mode to extract: &#x27;LIGHTNING_NODES&#x27; (top 100 connectivity-ranked Lightning nodes), &#x27;MINING_POOLS&#x27; (mining pool block counts &amp; share %), or &#x27;RECENT_BLOCKS&#x27; (latest Bitcoin blocks with fees &amp; tx counts).</td></tr>
+<tr><td class="cell-mono">poolWindow</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1w">1w</td><td>Aggregation window used when datasetMode is &#x27;MINING_POOLS&#x27;: &#x27;24h&#x27;, &#x27;3d&#x27;, &#x27;1w&#x27;, &#x27;1m&#x27;, or &#x27;3m&#x27;.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against entityName, identifier, and countryName (e.g., &#x27;ACINQ&#x27;, &#x27;United States&#x27;, &#x27;Foundry&#x27;, or a block height/hash).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized Mempool.space records to extract and push to the dataset (1 to 200).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/mempool-bitcoin-network straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/mempool-bitcoin-network" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 132 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="coinbase-spot-market.html">Coinbase Spot Market Data &amp; Volume API</a></h3>
+    <p>Extract live spot market listings, 24-hour OHLC pricing, 24h/30d spot and institutional RFQ volumes, and USD-normalized liquidity directly from the official Coinbase Exchange Public REST API with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="coinbase-spot-market.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/coinbase-spot-market" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="kraken-futures-funding.html">Kraken Futures Perpetual Funding Rates, OI &amp; Basis API</a></h3>
+    <p>Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="kraken-futures-funding.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/kraken-futures-funding" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="deribit-crypto-options-iv.html">Deribit Crypto Options &amp; Implied Volatility API</a></h3>
+    <p>Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts &amp; USD), and 24h volume directly from the official Deribit public market data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="deribit-crypto-options-iv.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/deribit-crypto-options-iv" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 132 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "LIGHTNING_NODES:03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 1,
+    "identifier": "03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f",
+    "entityName": "ACINQ",
+    "countryCode": "US",
+    "countryName": "United States",
+    "channels": 1518,
+    "capacityBtc": 258.2904,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:05:08+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 2,
+    "identifier": "0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266",
+    "entityName": "1ML.com node ALPHA",
+    "countryCode": "US",
+    "countryName": "United States",
+    "channels": 1501,
+    "capacityBtc": 6.5556,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:03:44+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:0242a4ae0c5bef18048fbecf995094b74bfb0f7391418d71ed394784373f41e4f3",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 3,
+    "identifier": "0242a4ae0c5bef18048fbecf995094b74bfb0f7391418d71ed394784373f41e4f3",
+    "entityName": "CoinGate",
+    "countryCode": "DE",
+    "countryName": "Germany",
+    "channels": 1127,
+    "capacityBtc": 15.3824,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:06:02+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/0242a4ae0c5bef18048fbecf995094b74bfb0f7391418d71ed394784373f41e4f3",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:03ccc570ec6aaff08d5435b3413f4b4af8175728a1ed244e4710121c8f5af6ea07",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 4,
+    "identifier": "03ccc570ec6aaff08d5435b3413f4b4af8175728a1ed244e4710121c8f5af6ea07",
+    "entityName": "LNT.Thailand",
+    "countryCode": "TH",
+    "countryName": "Thailand",
+    "channels": 607,
+    "capacityBtc": 0.1849,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:03:24+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/03ccc570ec6aaff08d5435b3413f4b4af8175728a1ed244e4710121c8f5af6ea07",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 5,
+    "identifier": "033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025",
+    "entityName": "bfx-lnd0",
+    "countryCode": "CH",
+    "countryName": "Switzerland",
+    "channels": 507,
+    "capacityBtc": 322.9676,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:05:55+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:03cde60a6323f7122d5178255766e38114b4722ede08f7c9e0c5df9b912cc201d6",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 6,
+    "identifier": "03cde60a6323f7122d5178255766e38114b4722ede08f7c9e0c5df9b912cc201d6",
+    "entityName": "bfx-lnd1",
+    "countryCode": "CH",
+    "countryName": "Switzerland",
+    "channels": 461,
+    "capacityBtc": 252.9499,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:05:32+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/03cde60a6323f7122d5178255766e38114b4722ede08f7c9e0c5df9b912cc201d6",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:023d70f2f76d283c6c4e58109ee3a2816eb9d8feb40b23d62469060a2b2867b77f",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 7,
+    "identifier": "023d70f2f76d283c6c4e58109ee3a2816eb9d8feb40b23d62469060a2b2867b77f",
+    "entityName": "gameb_1",
+    "countryCode": "US",
+    "countryName": "United States",
+    "channels": 405,
+    "capacityBtc": 3.1788,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T05:40:59+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/023d70f2f76d283c6c4e58109ee3a2816eb9d8feb40b23d62469060a2b2867b77f",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:03fb822818be083e0a954db85257a2911a3d55458b8c1ea4124b157e865a836d12",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 8,
+    "identifier": "03fb822818be083e0a954db85257a2911a3d55458b8c1ea4124b157e865a836d12",
+    "entityName": "LNBiG.com🇺🇦[lnd-20]",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 368,
+    "capacityBtc": 39.9601,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-08-25T16:18:24+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/03fb822818be083e0a954db85257a2911a3d55458b8c1ea4124b157e865a836d12",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:0298f6074a454a1f5345cb2a7c6f9fce206cd0bf675d177cdbf0ca7508dd28852f",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 9,
+    "identifier": "0298f6074a454a1f5345cb2a7c6f9fce206cd0bf675d177cdbf0ca7508dd28852f",
+    "entityName": "BCash_Is_Trash",
+    "countryCode": "US",
+    "countryName": "United States",
+    "channels": 360,
+    "capacityBtc": 38.9183,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:06:32+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/0298f6074a454a1f5345cb2a7c6f9fce206cd0bf675d177cdbf0ca7508dd28852f",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:037659a0ac8eb3b8d0a720114efc861d3a940382dcfa1403746b4f8f6b2e8810ba",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 10,
+    "identifier": "037659a0ac8eb3b8d0a720114efc861d3a940382dcfa1403746b4f8f6b2e8810ba",
+    "entityName": "nicehash-ln1",
+    "countryCode": "BE",
+    "countryName": "Belgium",
+    "channels": 339,
+    "capacityBtc": 66.1865,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:05:54+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/037659a0ac8eb3b8d0a720114efc861d3a940382dcfa1403746b4f8f6b2e8810ba",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:0324ba2392e25bff76abd0b1f7e4b53b5f82aa53fddc3419b051b6c801db9e2247",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 11,
+    "identifier": "0324ba2392e25bff76abd0b1f7e4b53b5f82aa53fddc3419b051b6c801db9e2247",
+    "entityName": "kappa",
+    "countryCode": "US",
+    "countryName": "United States",
+    "channels": 336,
+    "capacityBtc": 20.0389,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:05:13+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/0324ba2392e25bff76abd0b1f7e4b53b5f82aa53fddc3419b051b6c801db9e2247",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 12,
+    "identifier": "027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190",
+    "entityName": "block-iad-1",
+    "countryCode": "US",
+    "countryName": "United States",
+    "channels": 330,
+    "capacityBtc": 109.119,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:04:01+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:032679fec1213e5b0a23e066c019d7b991b95c6e4d28806b9ebd1362f9e32775cf",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 13,
+    "identifier": "032679fec1213e5b0a23e066c019d7b991b95c6e4d28806b9ebd1362f9e32775cf",
+    "entityName": "LNBiG🇺🇦[lnd-01/old-lnd-16]",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 328,
+    "capacityBtc": 24.0133,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-08-25T16:14:22+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/032679fec1213e5b0a23e066c019d7b991b95c6e4d28806b9ebd1362f9e32775cf",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:03423790614f023e3c0cdaa654a3578e919947e4c3a14bf5044e7c787ebd11af1a",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 14,
+    "identifier": "03423790614f023e3c0cdaa654a3578e919947e4c3a14bf5044e7c787ebd11af1a",
+    "entityName": "Sunny Sarah ☀️",
+    "countryCode": "DE",
+    "countryName": "Germany",
+    "channels": 327,
+    "capacityBtc": 39.8845,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:04:39+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/03423790614f023e3c0cdaa654a3578e919947e4c3a14bf5044e7c787ebd11af1a",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:022755c3ff4e5a1d71f573cda4b315887fc00a9e5c9ea9a847d939f3e517e69a70",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 15,
+    "identifier": "022755c3ff4e5a1d71f573cda4b315887fc00a9e5c9ea9a847d939f3e517e69a70",
+    "entityName": "LNBiG🇺🇦[lnd-06/old-lnd-34]",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 322,
+    "capacityBtc": 30.0784,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-08-25T11:14:56+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/022755c3ff4e5a1d71f573cda4b315887fc00a9e5c9ea9a847d939f3e517e69a70",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:035f5236d7e6c6d16107c1f86e4514e6ccdd6b2c13c2abc1d7a83cd26ecb4c1d0e",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 16,
+    "identifier": "035f5236d7e6c6d16107c1f86e4514e6ccdd6b2c13c2abc1d7a83cd26ecb4c1d0e",
+    "entityName": "035f5236d7e6c6d16107",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 305,
+    "capacityBtc": 55.5603,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-08-25T16:30:03+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/035f5236d7e6c6d16107c1f86e4514e6ccdd6b2c13c2abc1d7a83cd26ecb4c1d0e",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:030995c0c0217d763c2274aa6ed69a0bb85fa2f7d118f93631550f3b6219a577f5",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 17,
+    "identifier": "030995c0c0217d763c2274aa6ed69a0bb85fa2f7d118f93631550f3b6219a577f5",
+    "entityName": "LNBiG🇺🇦[lnd-17/old-lnd-28]",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 297,
+    "capacityBtc": 37.7016,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-08-25T16:13:04+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/030995c0c0217d763c2274aa6ed69a0bb85fa2f7d118f93631550f3b6219a577f5",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:02247d9db0dfafea745ef8c9e161eb322f73ac3f8858d8730b6fd97254747ce76b",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 18,
+    "identifier": "02247d9db0dfafea745ef8c9e161eb322f73ac3f8858d8730b6fd97254747ce76b",
+    "entityName": "02247d9db0dfafea745e",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 291,
+    "capacityBtc": 27.1238,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-08-25T11:10:26+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/02247d9db0dfafea745ef8c9e161eb322f73ac3f8858d8730b6fd97254747ce76b",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 19,
+    "identifier": "03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3",
+    "entityName": "🇨🇭Vix18",
+    "countryCode": null,
+    "countryName": null,
+    "channels": 290,
+    "capacityBtc": 10.4666,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2026-10-21T06:04:39+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  },
+  {
+    "recordId": "LIGHTNING_NODES:0303a518845db99994783f606e6629e705cfaf072e5ce9a4d8bf9e249de4fbd019",
+    "datasetMode": "LIGHTNING_NODES",
+    "rank": 20,
+    "identifier": "0303a518845db99994783f606e6629e705cfaf072e5ce9a4d8bf9e249de4fbd019",
+    "entityName": "LNBiG🇺🇦[lnd-42/old-lnd-40]",
+    "countryCode": "NL",
+    "countryName": "Netherlands",
+    "channels": 282,
+    "capacityBtc": 36.4393,
+    "blockCount": null,
+    "poolSharePct": null,
+    "txCount": null,
+    "totalFeesBtc": null,
+    "medianFeeSatVb": null,
+    "timestampUtc": "2023-10-21T23:27:34+00:00",
+    "sourceUrl": "https://mempool.space/lightning/node/0303a518845db99994783f606e6629e705cfaf072e5ce9a4d8bf9e249de4fbd019",
+    "scrapedAt": "2026-12-17T18:34:54.312785+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'mempool-bitcoin-network-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

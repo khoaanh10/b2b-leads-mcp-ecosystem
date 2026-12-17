@@ -1,0 +1,176 @@
+{
+  "name": "57 - Mempool.space Bitcoin Blocks & Fee Surge Slack Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~mempool-bitcoin-network/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"datasetMode\": \"RECENT_BLOCKS\", \"poolWindow\": \"1w\", \"searchQuery\": \"\", \"maxRecords\": 20}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~mempool-bitcoin-network synchronously via official primary-source REST API."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized Mempool.space Bitcoin block telemetry record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs recent Bitcoin blocks and fee metrics to Google Sheets and dispatches high-fee surge alerts to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Record ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.recordId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "Mempool_BTC_Blocks",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized recordId, datasetMode, identifier, entityName, txCount, totalFeesBtc, medianFeeSatVb, timestampUtc, and sourceUrl into sheet 'Mempool_BTC_Blocks'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Fee Surge (Median >=20 sat/vB or Total Fees >=0.5 BTC)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.medianFeeSatVb}}",
+                      "b": "20",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.totalFeesBtc}}",
+                      "b": "0.5",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#mempool-btc-fees",
+                "text": "Bitcoin Block #{{2.identifier}} | Median Fee: {{2.medianFeeSatVb}} sat/vB | Total Fees: {{2.totalFeesBtc}} BTC | Txs: {{2.txCount}} | Hash: {{2.entityName}} | Time: {{2.timestampUtc}} | {{2.sourceUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches Bitcoin on-chain fee surge alerts to Slack channel #mempool-btc-fees."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/mempool-bitcoin-network"
+  }
+}

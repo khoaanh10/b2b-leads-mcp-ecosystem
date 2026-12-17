@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataCite Research DOIs, Citations &amp; Funding API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract research datasets, software, preprints, DOIs, creators, funding agencies, ROR/Crossref funder IDs, grant award numbers, citations, downloads, and views directly from the official DataCite REST API v2. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/datacite-research-dois.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DataCite Research DOIs, Citations &amp; Funding API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract research datasets, software, preprints, DOIs, creators, funding agencies, ROR/Crossref funder IDs, grant award numbers, citations, downloads, and views directly from the official DataCite REST API v2. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/datacite-research-dois.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DataCite Research DOIs, Citations &amp; Funding API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract research datasets, software, preprints, DOIs, creators, funding agencies, ROR/Crossref funder IDs, grant award numbers, citations, downloads, and views directly from the official DataCite REST API v2. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DataCite Research DOIs, Citations & Funding API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract research datasets, software, preprints, DOIs, creators, funding agencies, ROR/Crossref funder IDs, grant award numbers, citations, downloads, and views directly from the official DataCite REST API v2.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/datacite-research-dois.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/datacite-research-dois"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does DataCite Research DOIs, Citations & Funding API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect DataCite Research DOIs, Citations & Funding API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/datacite-research-dois straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">132 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>datacite-research-dois</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Developer &amp; Research</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">DataCite Research DOIs, Citations &amp; Funding API</h1>
+      <p class="hero-subtitle">Extract research datasets, software, preprints, DOIs, creators, funding agencies, ROR/Crossref funder IDs, grant award numbers, citations, downloads, and views directly from the official DataCite REST API v2.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/datacite-research-dois" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/datacite-research-dois</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Unified DataCite Repository Coverage — Queries 140M+ DOIs across Zenodo, figshare, Dryad, PANGAEA, and institutional repositories filtered by dataset, software, preprint, or text.</li><li>Grant &amp; Funder Attribution — Extracts normalized funderNames, ROR/Crossref funderRorIds, and grant awardNumbers with optional hasFundersOnly filtering.</li><li>Usage &amp; Impact Telemetry — Captures real-time citationCount, downloadCount, viewCount, creators, publisher, publicationYear, and canonical doiUrl / landingUrl links.</li><li>Resilient Cursor Pagination — Automatically follows JSON:API links.next pagination with Lucene syntax fallback and DOI deduplication.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/datacite-research-dois</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>doi</th><th>title</th><th>resourceType</th><th>publisher</th><th>publicationYear</th><th>funderNames</th><th>awardNumbers</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="10.5281/zenodo.25338221">10.5281/zenodo.25338221</td><td class="cell-truncate" title="Data for thermal hysteresis evaluation in Cáceres (Spain)">Data for thermal hysteresis evaluation in Cáceres (Spain)</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="Zenodo">Zenodo</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="Government of Extremadura, Ministry of Economy, Science and Digital Agenda (Spain), European Social Fund Plus (ESF+), State Agency of Research (Spain)">Government of Extremadura, Ministry of Economy, Science and Digital Agenda (Spain), European Social Fund Plus (ESF+), State Agency of Research (Spain)</td><td class="cell-truncate" title="PD23036, PID2022-138284OB-C31">PD23036, PID2022-138284OB-C31</td></tr>
+<tr><td class="cell-truncate" title="10.5281/zenodo.25338220">10.5281/zenodo.25338220</td><td class="cell-truncate" title="Data for thermal hysteresis evaluation in Cáceres (Spain)">Data for thermal hysteresis evaluation in Cáceres (Spain)</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="Zenodo">Zenodo</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="Government of Extremadura, Ministry of Economy, Science and Digital Agenda (Spain), European Social Fund Plus (ESF+), State Agency of Research (Spain)">Government of Extremadura, Ministry of Economy, Science and Digital Agenda (Spain), European Social Fund Plus (ESF+), State Agency of Research (Spain)</td><td class="cell-truncate" title="PD23036, PID2022-138284OB-C31">PD23036, PID2022-138284OB-C31</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993929">10.1594/pangaea.993929</td><td class="cell-truncate" title="Vascular plant species cover (%) at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Vascular plant species cover (%) at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.998972">10.1594/pangaea.998972</td><td class="cell-truncate" title="Original field values of vascular plant cover at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Original field values of vascular plant cover at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993933">10.1594/pangaea.993933</td><td class="cell-truncate" title="Spider (Arachnida: Araneae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Spider (Arachnida: Araneae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993932">10.1594/pangaea.993932</td><td class="cell-truncate" title="Ground beetle (Coleoptera: Carabidae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Ground beetle (Coleoptera: Carabidae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993931">10.1594/pangaea.993931</td><td class="cell-truncate" title="Spider (Arachnida: Araneae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Spider (Arachnida: Araneae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993930">10.1594/pangaea.993930</td><td class="cell-truncate" title="Ground beetle (Coleoptera: Carabidae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Ground beetle (Coleoptera: Carabidae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993928">10.1594/pangaea.993928</td><td class="cell-truncate" title="Site metadata, geographic coordinates and soil physico-chemical parameters for 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023">Site metadata, geographic coordinates and soil physico-chemical parameters for 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023</td><td class="cell-truncate" title="Dataset">Dataset</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.1594/pangaea.993927">10.1594/pangaea.993927</td><td class="cell-truncate" title="HIGH-PBS: Vascular plants, ground beetles, and spiders from Alpine and Apennine high-elevation landforms">HIGH-PBS: Vascular plants, ground beetles, and spiders from Alpine and Apennine high-elevation landforms</td><td class="cell-truncate" title="Collection">Collection</td><td class="cell-truncate" title="PANGAEA">PANGAEA</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="European Commission">European Commission</td><td class="cell-truncate" title="101052342">101052342</td></tr>
+<tr><td class="cell-truncate" title="10.5281/zenodo.25292970">10.5281/zenodo.25292970</td><td class="cell-truncate" title="D2.6.1.3 Climate Policy Atlas Visualization Service">D2.6.1.3 Climate Policy Atlas Visualization Service</td><td class="cell-truncate" title="Text">Text</td><td class="cell-truncate" title="Zenodo">Zenodo</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="Deutsche Forschungsgemeinschaft">Deutsche Forschungsgemeinschaft</td><td class="cell-truncate" title="501865131">501865131</td></tr>
+<tr><td class="cell-truncate" title="10.5281/zenodo.25292971">10.5281/zenodo.25292971</td><td class="cell-truncate" title="D2.6.1.3 Climate Policy Atlas Visualization Service">D2.6.1.3 Climate Policy Atlas Visualization Service</td><td class="cell-truncate" title="Text">Text</td><td class="cell-truncate" title="Zenodo">Zenodo</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="Deutsche Forschungsgemeinschaft">Deutsche Forschungsgemeinschaft</td><td class="cell-truncate" title="501865131">501865131</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25338221&quot;,
+    &quot;title&quot;: &quot;Data for thermal hysteresis evaluation in Cáceres (Spain)&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Lucas Bonilla, Marta&quot;,
+      &quot;Nuevo-Gallardo, Cristina&quot;,
+      &quot;Lorenzo Gallardo, Jose Manuel&quot;,
+      &quot;Montalbán Pozas, Beatriz&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Government of Extremadura&quot;,
+      &quot;Ministry of Economy, Science and Digital Agenda (Spain)&quot;,
+      &quot;European Social Fund Plus (ESF+)&quot;,
+      &quot;State Agency of Research (Spain)&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100014181&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;PD23036&quot;,
+      &quot;PID2022-138284OB-C31&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25338221&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25338221&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T17:59:39Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25338220&quot;,
+    &quot;title&quot;: &quot;Data for thermal hysteresis evaluation in Cáceres (Spain)&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Lucas Bonilla, Marta&quot;,
+      &quot;Nuevo-Gallardo, Cristina&quot;,
+      &quot;Lorenzo Gallardo, Jose Manuel&quot;,
+      &quot;Montalbán Pozas, Beatriz&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Government of Extremadura&quot;,
+      &quot;Ministry of Economy, Science and Digital Agenda (Spain)&quot;,
+      &quot;European Social Fund Plus (ESF+)&quot;,
+      &quot;State Agency of Research (Spain)&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100014181&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;PD23036&quot;,
+      &quot;PID2022-138284OB-C31&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25338220&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25338220&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T17:59:39Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993929&quot;,
+    &quot;title&quot;: &quot;Vascular plant species cover (%) at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993929&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993929&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:48:22Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.998972&quot;,
+    &quot;title&quot;: &quot;Original field values of vascular plant cover at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.998972&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.998972&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:47:14Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993933&quot;,
+    &quot;title&quot;: &quot;Spider (Arachnida: Araneae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993933&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993933&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:47:08Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993932&quot;,
+    &quot;title&quot;: &quot;Ground beetle (Coleoptera: Carabidae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993932&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993932&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:47:02Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993931&quot;,
+    &quot;title&quot;: &quot;Spider (Arachnida: Araneae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993931&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993931&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:46:58Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993930&quot;,
+    &quot;title&quot;: &quot;Ground beetle (Coleoptera: Carabidae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993930&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993930&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:46:46Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993928&quot;,
+    &quot;title&quot;: &quot;Site metadata, geographic coordinates and soil physico-chemical parameters for 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993928&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993928&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:46:36Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.1594/pangaea.993927&quot;,
+    &quot;title&quot;: &quot;HIGH-PBS: Vascular plants, ground beetles, and spiders from Alpine and Apennine high-elevation landforms&quot;,
+    &quot;resourceType&quot;: &quot;Collection&quot;,
+    &quot;publisher&quot;: &quot;PANGAEA&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Gobbi, Mauro&quot;,
+      &quot;Valle, Barbara&quot;,
+      &quot;Mensa, Francesco Simone&quot;,
+      &quot;Tampucci, Duccio&quot;,
+      &quot;Compostella, Chiara&quot;,
+      &quot;Toscano Rivalta, Virginia&quot;,
+      &quot;Petri, Ivan&quot;,
+      &quot;Ficetola, Gentile Francesco&quot;,
+      &quot;Pantini, Paolo&quot;,
+      &quot;Caccianiga, Marco&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;https://doi.org/10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101052342&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://doi.pangaea.de/10.1594/PANGAEA.993927&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.1594/pangaea.993927&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:46:26Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25292970&quot;,
+    &quot;title&quot;: &quot;D2.6.1.3 Climate Policy Atlas Visualization Service&quot;,
+    &quot;resourceType&quot;: &quot;Text&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Günkördü, Dogukan&quot;,
+      &quot;Chaianong, Aksornchan&quot;,
+      &quot;Milioritsas, Ioannis&quot;,
+      &quot;Speck, Christina&quot;,
+      &quot;Malhotra, Puru&quot;,
+      &quot;Daria, Lebedeva&quot;,
+      &quot;Lilliestam, Johan&quot;,
+      &quot;Weko, Silvia&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Deutsche Forschungsgemeinschaft&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100001659&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;501865131&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25292970&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25292970&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:04:42Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25292971&quot;,
+    &quot;title&quot;: &quot;D2.6.1.3 Climate Policy Atlas Visualization Service&quot;,
+    &quot;resourceType&quot;: &quot;Text&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Günkördü, Dogukan&quot;,
+      &quot;Chaianong, Aksornchan&quot;,
+      &quot;Milioritsas, Ioannis&quot;,
+      &quot;Speck, Christina&quot;,
+      &quot;Malhotra, Puru&quot;,
+      &quot;Daria, Lebedeva&quot;,
+      &quot;Lilliestam, Johan&quot;,
+      &quot;Weko, Silvia&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Deutsche Forschungsgemeinschaft&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100001659&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;501865131&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25292971&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25292971&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T16:04:41Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25334349&quot;,
+    &quot;title&quot;: &quot;AI Nervous System for Climate Action: Driving Behavioural Change and Resilience (NEUROCLIMA)&quot;,
+    &quot;resourceType&quot;: &quot;Text&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Bogucki, Artur&quot;,
+      &quot;Gobbo, Beatrice&quot;,
+      &quot;Alevizos, Stefanos&quot;,
+      &quot;Rossel, Pierre&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101137711&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25334349&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25334349&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T15:52:45Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25334348&quot;,
+    &quot;title&quot;: &quot;AI Nervous System for Climate Action: Driving Behavioural Change and Resilience (NEUROCLIMA)&quot;,
+    &quot;resourceType&quot;: &quot;Text&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Bogucki, Artur&quot;,
+      &quot;Gobbo, Beatrice&quot;,
+      &quot;Alevizos, Stefanos&quot;,
+      &quot;Rossel, Pierre&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101137711&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25334348&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25334348&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T15:52:45Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25326657&quot;,
+    &quot;title&quot;: &quot;eDNA in a stratified glacial fjord&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Homilius, Anton&quot;,
+      &quot;Rooijakkers, Fleur&quot;,
+      &quot;Brusgaard, Nicklas&quot;,
+      &quot;Rysgaard, Søren&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Danish National Research Foundation&quot;,
+      &quot;Aage V. Jensens Fonde&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100001732&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;185&quot;,
+      &quot;30-12-2021&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25326657&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25326657&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T15:35:21Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25326658&quot;,
+    &quot;title&quot;: &quot;eDNA in a stratified glacial fjord&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Homilius, Anton&quot;,
+      &quot;Rooijakkers, Fleur&quot;,
+      &quot;Brusgaard, Nicklas&quot;,
+      &quot;Rysgaard, Søren&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Danish National Research Foundation&quot;,
+      &quot;Aage V. Jensens Fonde&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100001732&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;185&quot;,
+      &quot;30-12-2021&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25326658&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25326658&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T15:35:21Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.23102306&quot;,
+    &quot;title&quot;: &quot;3D MRI measurements of a jet in crossflow with an adjacent backward-facing step: influence of momentum flux ratio on flow structure, turbulence, and mixing&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Romig, Swantje&quot;,
+      &quot;John, Kristine&quot;,
+      &quot;Grundmann, Sven&quot;,
+      &quot;Bruschewski, Martin&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Federal Ministry for Economic Affairs and Climate Action&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/100021130&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;20E2229&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.23102306&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.23102306&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T15:02:36Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.23102305&quot;,
+    &quot;title&quot;: &quot;3D MRI measurements of a jet in crossflow with an adjacent backward-facing step: influence of momentum flux ratio on flow structure, turbulence, and mixing&quot;,
+    &quot;resourceType&quot;: &quot;Dataset&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Romig, Swantje&quot;,
+      &quot;John, Kristine&quot;,
+      &quot;Grundmann, Sven&quot;,
+      &quot;Bruschewski, Martin&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;Federal Ministry for Economic Affairs and Climate Action&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/100021130&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;20E2229&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.23102305&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.23102305&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T15:02:37Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25312825&quot;,
+    &quot;title&quot;: &quot;Code supplement to \&quot;Europe-wide mapping reveals opportunities and limitations for in-stream wetland placement\&quot;&quot;,
+    &quot;resourceType&quot;: &quot;Software&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Guaman Pintado, Pamela Maricela&quot;,
+      &quot;Uuemaa, Evelyn&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;,
+      &quot;Estonian Research Council&quot;,
+      &quot;Ministry of Education and Research&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101125476&quot;,
+      &quot;PRG1764&quot;,
+      &quot;TK232&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25312825&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25312825&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T02:45:54Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  },
+  {
+    &quot;doi&quot;: &quot;10.5281/zenodo.25312824&quot;,
+    &quot;title&quot;: &quot;Code supplement to \&quot;Europe-wide mapping reveals opportunities and limitations for in-stream wetland placement\&quot;&quot;,
+    &quot;resourceType&quot;: &quot;Software&quot;,
+    &quot;publisher&quot;: &quot;Zenodo&quot;,
+    &quot;publicationYear&quot;: 2026,
+    &quot;creators&quot;: [
+      &quot;Guaman Pintado, Pamela Maricela&quot;,
+      &quot;Uuemaa, Evelyn&quot;
+    ],
+    &quot;funderNames&quot;: [
+      &quot;European Commission&quot;,
+      &quot;Estonian Research Council&quot;,
+      &quot;Ministry of Education and Research&quot;
+    ],
+    &quot;funderRorIds&quot;: [
+      &quot;10.13039/501100000780&quot;
+    ],
+    &quot;awardNumbers&quot;: [
+      &quot;101125476&quot;,
+      &quot;PRG1764&quot;,
+      &quot;TK232&quot;
+    ],
+    &quot;citationCount&quot;: 0,
+    &quot;downloadCount&quot;: 0,
+    &quot;viewCount&quot;: 0,
+    &quot;landingUrl&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25312824&quot;,
+    &quot;doiUrl&quot;: &quot;https://doi.org/10.5281/zenodo.25312824&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-17T02:45:56Z&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:31:50.951690+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/datacite-research-dois</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~datacite-research-dois/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;resourceType&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;sortBy&quot;: &quot;CREATED_DESC&quot;, &quot;hasFundersOnly&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;resourceType&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;CREATED_DESC&quot;,
+  &quot;hasFundersOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/datacite-research-dois&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;resourceType&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;CREATED_DESC&quot;,
+  &quot;hasFundersOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/datacite-research-dois&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~datacite-research-dois/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;resourceType&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;CREATED_DESC&quot;,
+  &quot;hasFundersOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run datacite-research-dois&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~datacite-research-dois/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;resourceType&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;sortBy&quot;: &quot;CREATED_DESC&quot;,
+      &quot;hasFundersOnly&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/datacite-research-dois&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>datacite-research-dois</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">resourceType</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter DataCite DOIs by general resource type: &#x27;ALL&#x27;, &#x27;dataset&#x27;, &#x27;software&#x27;, &#x27;preprint&#x27;, or &#x27;text&#x27;.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional Lucene or full-text search query across DataCite DOI metadata (e.g., &#x27;climate change&#x27;, &#x27;LLM benchmark&#x27;, &#x27;titles.title:CRISPR&#x27;). Leave empty to browse all matching DOIs.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="CREATED_DESC">CREATED_DESC</td><td>Sort order for DataCite API results: &#x27;CREATED_DESC&#x27; (newest created), &#x27;UPDATED_DESC&#x27; (most recently updated), or &#x27;RELEVANCE&#x27; (default search relevance).</td></tr>
+<tr><td class="cell-mono">hasFundersOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, restricts results to DataCite DOIs that include recorded funding references (funders, ROR/funder IDs, or grant award numbers).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized DataCite DOI records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does DataCite Research DOIs, Citations &amp; Funding API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect DataCite Research DOIs, Citations &amp; Funding API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/datacite-research-dois straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with DataCite Research DOIs, Citations &amp; Funding API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/datacite-research-dois" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 132 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="zenodo-open-research.html">CERN Zenodo Open AI Datasets, Software &amp; DOIs API</a></h3>
+    <p>Search and extract normalized open AI datasets, software artifacts, publications, DOIs, creator ORCIDs, institutional affiliations, file telemetry, and download metrics directly from the official CERN Zenodo Public REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="zenodo-open-research.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/zenodo-open-research" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="crossref-grant-funded-labs.html">Crossref Grant-Funded R&amp;D Labs &amp; Principal Investigators API</a></h3>
+    <p>Extract grant-funded research labs, Principal Investigators (PIs), ORCID profiles, grant award numbers, funder DOIs, and institutional affiliations from the Crossref Works API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="crossref-grant-funded-labs.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/crossref-grant-funded-labs" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="orcid-research-scholars.html">ORCID Biotech &amp; Academic Principal Investigators API</a></h3>
+    <p>Extract academic researcher profiles, ORCID iDs, verified public email addresses, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="orcid-research-scholars.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/orcid-research-scholars" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 132 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "doi": "10.5281/zenodo.25338221",
+    "title": "Data for thermal hysteresis evaluation in Cáceres (Spain)",
+    "resourceType": "Dataset",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Lucas Bonilla, Marta",
+      "Nuevo-Gallardo, Cristina",
+      "Lorenzo Gallardo, Jose Manuel",
+      "Montalbán Pozas, Beatriz"
+    ],
+    "funderNames": [
+      "Government of Extremadura",
+      "Ministry of Economy, Science and Digital Agenda (Spain)",
+      "European Social Fund Plus (ESF+)",
+      "State Agency of Research (Spain)"
+    ],
+    "funderRorIds": [
+      "10.13039/501100014181"
+    ],
+    "awardNumbers": [
+      "PD23036",
+      "PID2022-138284OB-C31"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25338221",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25338221",
+    "createdAt": "2026-12-17T17:59:39Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25338220",
+    "title": "Data for thermal hysteresis evaluation in Cáceres (Spain)",
+    "resourceType": "Dataset",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Lucas Bonilla, Marta",
+      "Nuevo-Gallardo, Cristina",
+      "Lorenzo Gallardo, Jose Manuel",
+      "Montalbán Pozas, Beatriz"
+    ],
+    "funderNames": [
+      "Government of Extremadura",
+      "Ministry of Economy, Science and Digital Agenda (Spain)",
+      "European Social Fund Plus (ESF+)",
+      "State Agency of Research (Spain)"
+    ],
+    "funderRorIds": [
+      "10.13039/501100014181"
+    ],
+    "awardNumbers": [
+      "PD23036",
+      "PID2022-138284OB-C31"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25338220",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25338220",
+    "createdAt": "2026-12-17T17:59:39Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993929",
+    "title": "Vascular plant species cover (%) at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993929",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993929",
+    "createdAt": "2026-12-17T16:48:22Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.998972",
+    "title": "Original field values of vascular plant cover at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.998972",
+    "doiUrl": "https://doi.org/10.1594/pangaea.998972",
+    "createdAt": "2026-12-17T16:47:14Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993933",
+    "title": "Spider (Arachnida: Araneae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993933",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993933",
+    "createdAt": "2026-12-17T16:47:08Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993932",
+    "title": "Ground beetle (Coleoptera: Carabidae) presence/absence at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993932",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993932",
+    "createdAt": "2026-12-17T16:47:02Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993931",
+    "title": "Spider (Arachnida: Araneae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993931",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993931",
+    "createdAt": "2026-12-17T16:46:58Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993930",
+    "title": "Ground beetle (Coleoptera: Carabidae) activity density from pitfall traps at 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993930",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993930",
+    "createdAt": "2026-12-17T16:46:46Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993928",
+    "title": "Site metadata, geographic coordinates and soil physico-chemical parameters for 768 sampling points across 29 Alpine and Apennine high-elevation landform sites (Italy), 2010–2023",
+    "resourceType": "Dataset",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993928",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993928",
+    "createdAt": "2026-12-17T16:46:36Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.1594/pangaea.993927",
+    "title": "HIGH-PBS: Vascular plants, ground beetles, and spiders from Alpine and Apennine high-elevation landforms",
+    "resourceType": "Collection",
+    "publisher": "PANGAEA",
+    "publicationYear": 2026,
+    "creators": [
+      "Gobbi, Mauro",
+      "Valle, Barbara",
+      "Mensa, Francesco Simone",
+      "Tampucci, Duccio",
+      "Compostella, Chiara",
+      "Toscano Rivalta, Virginia",
+      "Petri, Ivan",
+      "Ficetola, Gentile Francesco",
+      "Pantini, Paolo",
+      "Caccianiga, Marco"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "https://doi.org/10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101052342"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://doi.pangaea.de/10.1594/PANGAEA.993927",
+    "doiUrl": "https://doi.org/10.1594/pangaea.993927",
+    "createdAt": "2026-12-17T16:46:26Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25292970",
+    "title": "D2.6.1.3 Climate Policy Atlas Visualization Service",
+    "resourceType": "Text",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Günkördü, Dogukan",
+      "Chaianong, Aksornchan",
+      "Milioritsas, Ioannis",
+      "Speck, Christina",
+      "Malhotra, Puru",
+      "Daria, Lebedeva",
+      "Lilliestam, Johan",
+      "Weko, Silvia"
+    ],
+    "funderNames": [
+      "Deutsche Forschungsgemeinschaft"
+    ],
+    "funderRorIds": [
+      "10.13039/501100001659"
+    ],
+    "awardNumbers": [
+      "501865131"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25292970",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25292970",
+    "createdAt": "2026-12-17T16:04:42Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25292971",
+    "title": "D2.6.1.3 Climate Policy Atlas Visualization Service",
+    "resourceType": "Text",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Günkördü, Dogukan",
+      "Chaianong, Aksornchan",
+      "Milioritsas, Ioannis",
+      "Speck, Christina",
+      "Malhotra, Puru",
+      "Daria, Lebedeva",
+      "Lilliestam, Johan",
+      "Weko, Silvia"
+    ],
+    "funderNames": [
+      "Deutsche Forschungsgemeinschaft"
+    ],
+    "funderRorIds": [
+      "10.13039/501100001659"
+    ],
+    "awardNumbers": [
+      "501865131"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25292971",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25292971",
+    "createdAt": "2026-12-17T16:04:41Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25334349",
+    "title": "AI Nervous System for Climate Action: Driving Behavioural Change and Resilience (NEUROCLIMA)",
+    "resourceType": "Text",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Bogucki, Artur",
+      "Gobbo, Beatrice",
+      "Alevizos, Stefanos",
+      "Rossel, Pierre"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101137711"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25334349",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25334349",
+    "createdAt": "2026-12-17T15:52:45Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25334348",
+    "title": "AI Nervous System for Climate Action: Driving Behavioural Change and Resilience (NEUROCLIMA)",
+    "resourceType": "Text",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Bogucki, Artur",
+      "Gobbo, Beatrice",
+      "Alevizos, Stefanos",
+      "Rossel, Pierre"
+    ],
+    "funderNames": [
+      "European Commission"
+    ],
+    "funderRorIds": [
+      "10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101137711"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25334348",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25334348",
+    "createdAt": "2026-12-17T15:52:45Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25326657",
+    "title": "eDNA in a stratified glacial fjord",
+    "resourceType": "Dataset",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Homilius, Anton",
+      "Rooijakkers, Fleur",
+      "Brusgaard, Nicklas",
+      "Rysgaard, Søren"
+    ],
+    "funderNames": [
+      "Danish National Research Foundation",
+      "Aage V. Jensens Fonde"
+    ],
+    "funderRorIds": [
+      "10.13039/501100001732"
+    ],
+    "awardNumbers": [
+      "185",
+      "30-12-2021"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25326657",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25326657",
+    "createdAt": "2026-12-17T15:35:21Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25326658",
+    "title": "eDNA in a stratified glacial fjord",
+    "resourceType": "Dataset",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Homilius, Anton",
+      "Rooijakkers, Fleur",
+      "Brusgaard, Nicklas",
+      "Rysgaard, Søren"
+    ],
+    "funderNames": [
+      "Danish National Research Foundation",
+      "Aage V. Jensens Fonde"
+    ],
+    "funderRorIds": [
+      "10.13039/501100001732"
+    ],
+    "awardNumbers": [
+      "185",
+      "30-12-2021"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25326658",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25326658",
+    "createdAt": "2026-12-17T15:35:21Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.23102306",
+    "title": "3D MRI measurements of a jet in crossflow with an adjacent backward-facing step: influence of momentum flux ratio on flow structure, turbulence, and mixing",
+    "resourceType": "Dataset",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Romig, Swantje",
+      "John, Kristine",
+      "Grundmann, Sven",
+      "Bruschewski, Martin"
+    ],
+    "funderNames": [
+      "Federal Ministry for Economic Affairs and Climate Action"
+    ],
+    "funderRorIds": [
+      "10.13039/100021130"
+    ],
+    "awardNumbers": [
+      "20E2229"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.23102306",
+    "doiUrl": "https://doi.org/10.5281/zenodo.23102306",
+    "createdAt": "2026-12-17T15:02:36Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.23102305",
+    "title": "3D MRI measurements of a jet in crossflow with an adjacent backward-facing step: influence of momentum flux ratio on flow structure, turbulence, and mixing",
+    "resourceType": "Dataset",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Romig, Swantje",
+      "John, Kristine",
+      "Grundmann, Sven",
+      "Bruschewski, Martin"
+    ],
+    "funderNames": [
+      "Federal Ministry for Economic Affairs and Climate Action"
+    ],
+    "funderRorIds": [
+      "10.13039/100021130"
+    ],
+    "awardNumbers": [
+      "20E2229"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.23102305",
+    "doiUrl": "https://doi.org/10.5281/zenodo.23102305",
+    "createdAt": "2026-12-17T15:02:37Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25312825",
+    "title": "Code supplement to \"Europe-wide mapping reveals opportunities and limitations for in-stream wetland placement\"",
+    "resourceType": "Software",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Guaman Pintado, Pamela Maricela",
+      "Uuemaa, Evelyn"
+    ],
+    "funderNames": [
+      "European Commission",
+      "Estonian Research Council",
+      "Ministry of Education and Research"
+    ],
+    "funderRorIds": [
+      "10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101125476",
+      "PRG1764",
+      "TK232"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25312825",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25312825",
+    "createdAt": "2026-12-17T02:45:54Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  },
+  {
+    "doi": "10.5281/zenodo.25312824",
+    "title": "Code supplement to \"Europe-wide mapping reveals opportunities and limitations for in-stream wetland placement\"",
+    "resourceType": "Software",
+    "publisher": "Zenodo",
+    "publicationYear": 2026,
+    "creators": [
+      "Guaman Pintado, Pamela Maricela",
+      "Uuemaa, Evelyn"
+    ],
+    "funderNames": [
+      "European Commission",
+      "Estonian Research Council",
+      "Ministry of Education and Research"
+    ],
+    "funderRorIds": [
+      "10.13039/501100000780"
+    ],
+    "awardNumbers": [
+      "101125476",
+      "PRG1764",
+      "TK232"
+    ],
+    "citationCount": 0,
+    "downloadCount": 0,
+    "viewCount": 0,
+    "landingUrl": "https://zenodo.org/doi/10.5281/zenodo.25312824",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25312824",
+    "createdAt": "2026-12-17T02:45:56Z",
+    "scrapedAt": "2026-12-17T18:31:50.951690+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'datacite-research-dois-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

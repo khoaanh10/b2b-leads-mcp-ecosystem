@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 126 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 132 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 62 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 55 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 65 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 58 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (62 Ready-to-Import Blueprints)
+## 1. n8n Workflows (65 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -85,10 +85,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 60 | [`60-sec-tender-offers-fx-arbitrage.json`](./n8n/60-sec-tender-offers-fx-arbitrage.json) | `sec-tender-offers-mna`, `treasury-rates-of-exchange` | Daily parallel SEC EDGAR Schedule TO-T/TO-I/13E-3 M&A tender offers + US Treasury Reporting Rates of Exchange FX desk synced to Sheets & Slack |
 | 61 | [`61-openfda-labels-ncsr-pharma-fund.json`](./n8n/61-openfda-labels-ncsr-pharma-fund.json) | `openfda-drug-labels`, `sec-ncsr-fund-reports` | Daily parallel US FDA openFDA SPL drug labels & Black Box Warnings + SEC Form N-CSR/N-CSRS mutual fund & ETF shareholder reports synced to Sheets & Slack |
 | 62 | [`62-noaa-tides-maritime-logistics.json`](./n8n/62-noaa-tides-maritime-logistics.json) | `noaa-coops-marine-tides` | Hourly NOAA CO-OPS coastal & Great Lakes tide gauge water-level monitor with high-surge and low-draft maritime port risk alerts to Sheets & Slack |
+| 63 | [`63-sec-f1-424b5-equity-issuance.json`](./n8n/63-sec-f1-424b5-equity-issuance.json) | `sec-f1-foreign-ipo`, `sec-424b5-equity-offerings` | Daily parallel SEC EDGAR Form F-1/F-1A/F-3/F-10 foreign IPOs & ADR filings + Form 424B5/424B3/424B4 equity offerings & warrant/ATM supplements synced to Sheets & Slack |
+| 64 | [`64-mempool-btc-424b2-structured-desk.json`](./n8n/64-mempool-btc-424b2-structured-desk.json) | `mempool-bitcoin-network`, `sec-424b2-structured-notes` | Hourly parallel Mempool.space Bitcoin Lightning/mining/blocks telemetry + SEC EDGAR Form 424B2 bank structured notes & CUSIP pricing desk synced to Sheets & Slack |
+| 65 | [`65-datacite-ietf-standards-rag.json`](./n8n/65-datacite-ietf-standards-rag.json) | `datacite-research-dois`, `ietf-rfc-standards` | Daily parallel DataCite REST API v2 funded research DOIs & ROR/award attributions + IETF Datatracker RFC standards synced into Sheets & Slack for AI/RAG pipelines |
 
 ---
 
-## 2. Make.com Blueprints (55 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (58 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -147,6 +150,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 53 | [`53-sec-mna-tender-slack-alerts.json`](./make/53-sec-mna-tender-slack-alerts.json) | `sec-tender-offers-mna` | HTTP -> Iterator -> Router (SEC M&A Tenders Sheet + Third-Party TO-T / Going-Private 13E-3 / Offer Price Slack Alert) |
 | 54 | [`54-openfda-boxed-warning-monitor.json`](./make/54-openfda-boxed-warning-monitor.json) | `openfda-drug-labels` | HTTP -> Iterator -> Router (OpenFDA SPL Labels Sheet + Official FDA Black Box Warning Slack Alert) |
 | 55 | [`55-noaa-coops-port-risk-webhook.json`](./make/55-noaa-coops-port-risk-webhook.json) | `noaa-coops-marine-tides` | HTTP -> Iterator -> Router (NOAA Port Tides Sheet + High Surge / Low Draft Webhook POST + Port Risk Slack Alert) |
+| 56 | [`56-sec-foreign-ipo-slack-crm.json`](./make/56-sec-foreign-ipo-slack-crm.json) | `sec-f1-foreign-ipo` | HTTP -> Iterator -> Router (SEC Foreign IPO CRM Sheet + ADR/ADS, F-1 Registration, or Offering Size Slack Alert) |
+| 57 | [`57-mempool-btc-fees-alerts.json`](./make/57-mempool-btc-fees-alerts.json) | `mempool-bitcoin-network` | HTTP -> Iterator -> Router (Mempool BTC Blocks Sheet + Median >=20 sat/vB or Total Fees >=0.5 BTC Slack Alert) |
+| 58 | [`58-sec-424b2-notes-cusip-sync.json`](./make/58-sec-424b2-notes-cusip-sync.json) | `sec-424b2-structured-notes` | HTTP -> Iterator -> Router (SEC 424B2 Structured Notes Sheet + Detected CUSIP or Autocallable Note Slack Alert) |
 
 ---
 
@@ -168,9 +174,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (101 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (107 APIs)
 
-All 101 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 107 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -277,8 +283,14 @@ All 101 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 99 | `noaa-coops-marine-tides` | `$2.00` | `{"includeLatestWaterLevel": true, "state": "", "searchQuery": "", "greatLakesOnly": false, "maxRecords": 20}` | [Docs](../docs/tools/noaa-coops-marine-tides.html) · [Store](https://apify.com/murmuring_booth/noaa-coops-marine-tides) |
 | 100 | `sec-ncsr-fund-reports` | `$3.00` | `{"formFilter": "ALL_NCSR", "searchQuery": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-ncsr-fund-reports.html) · [Store](https://apify.com/murmuring_booth/sec-ncsr-fund-reports) |
 | 101 | `openlibrary-books-catalog` | `$2.00` | `{"searchQuery": "artificial intelligence", "sortBy": "RELEVANCE", "language": "", "minEditions": 0, "maxRecords": 20}` | [Docs](../docs/tools/openlibrary-books-catalog.html) · [Store](https://apify.com/murmuring_booth/openlibrary-books-catalog) |
+| 102 | `sec-f1-foreign-ipo` | `$3.00` | `{"formFilter": "F1_IPO_ONLY", "searchQuery": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-f1-foreign-ipo.html) · [Store](https://apify.com/murmuring_booth/sec-f1-foreign-ipo) |
+| 103 | `sec-424b5-equity-offerings` | `$3.00` | `{"formFilter": "424B5_ONLY", "searchQuery": "", "sicCode": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-424b5-equity-offerings.html) · [Store](https://apify.com/murmuring_booth/sec-424b5-equity-offerings) |
+| 104 | `datacite-research-dois` | `$2.00` | `{"resourceType": "ALL", "searchQuery": "", "sortBy": "CREATED_DESC", "hasFundersOnly": false, "maxRecords": 20}` | [Docs](../docs/tools/datacite-research-dois.html) · [Store](https://apify.com/murmuring_booth/datacite-research-dois) |
+| 105 | `mempool-bitcoin-network` | `$2.00` | `{"datasetMode": "LIGHTNING_NODES", "poolWindow": "1w", "searchQuery": "", "maxRecords": 20}` | [Docs](../docs/tools/mempool-bitcoin-network.html) · [Store](https://apify.com/murmuring_booth/mempool-bitcoin-network) |
+| 106 | `sec-424b2-structured-notes` | `$3.00` | `{"dateRange": "7d", "searchQuery": "", "issuerFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-424b2-structured-notes.html) · [Store](https://apify.com/murmuring_booth/sec-424b2-structured-notes) |
+| 107 | `ietf-rfc-standards` | `$2.00` | `{"maxRecords": 20, "searchQuery": "", "minPages": 0}` | [Docs](../docs/tools/ietf-rfc-standards.html) · [Store](https://apify.com/murmuring_booth/ietf-rfc-standards) |
 
 ---
 
-## Explore All 126 Commercial Actors
+## Explore All 132 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

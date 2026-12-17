@@ -1,0 +1,340 @@
+{
+  "id": "d75h3lk1-1l1k-81jl-97jl-65lkigkl6565",
+  "name": "65 - DataCite Research DOIs + IETF RFC Standards RAG Sync",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a65a6501-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 DataCite DOIs & IETF RFCs Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~datacite-research-dois/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"resourceType\": \"ALL\", \"searchQuery\": \"\", \"sortBy\": \"CREATED_DESC\", \"hasFundersOnly\": true, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a65a6501-1000-5000-8000-000000000002",
+      "name": "Fetch DataCite Research DOIs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~ietf-rfc-standards/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"maxRecords\": 25, \"searchQuery\": \"\", \"minPages\": 0}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a65a6501-1000-5000-8000-000000000003",
+      "name": "Fetch IETF RFC Standards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a65a6501-1000-5000-8000-000000000004",
+      "name": "Merge DataCite DOIs + IETF RFCs",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.doi) {\n    const funders = Array.isArray(d.funderNames) ? d.funderNames.join('; ') : '';\n    const awards = Array.isArray(d.awardNumbers) ? d.awardNumbers.join(', ') : '';\n    return {\n      json: {\n        feed: 'DataCite-DOI',\n        recordKey: d.doi || '',\n        headline: `${d.title || ''} (${d.resourceType || 'Resource'} | ${d.publisher || ''})`,\n        attributionOrLevel: funders ? `Funders: ${funders}${awards ? ` [${awards}]` : ''}` : `Year: ${d.publicationYear ?? ''}`,\n        impactOrLength: `Citations: ${d.citationCount ?? 0} | Downloads: ${d.downloadCount ?? 0} | Views: ${d.viewCount ?? 0}`,\n        highPriority: Boolean(funders) || (d.citationCount !== null && d.citationCount >= 5),\n        recordDate: d.createdAt || '',\n        referenceUrl: d.doiUrl || d.landingUrl || ''\n      }\n    };\n  }\n  return {\n    json: {\n      feed: 'IETF-RFC',\n      recordKey: d.docName || String(d.rfcNumber || ''),\n      headline: `RFC ${d.rfcNumber ?? ''}: ${d.title || ''}`,\n      attributionOrLevel: `Level: ${d.stdLevel || ''} | Stream: ${d.stream || ''}`,\n      impactOrLength: `${d.pages ?? 0} pages`,\n      highPriority: d.stdLevel === 'STD' || d.stdLevel === 'BCP' || d.stdLevel === 'PS',\n      recordDate: d.publishedTime || '',\n      referenceUrl: d.rfcEditorUrl || d.datatrackerUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a65a6501-1000-5000-8000-000000000005",
+      "name": "Normalize DOIs & RFCs for RAG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a65a6501-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a65a6501-1000-5000-8000-000000000007",
+      "name": "Valid Standards or DOI Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DataCite_IETF_Standards_RAG",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a65a6501-1000-5000-8000-000000000008",
+      "name": "Log Standards & DOIs to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#research-standards-rag",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.attributionOrLevel} | ${$json.impactOrLength} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a65a6501-1000-5000-8000-000000000009",
+      "name": "Alert #research-standards-rag",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 DataCite DOIs & IETF RFCs Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch DataCite Research DOIs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch IETF RFC Standards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch DataCite Research DOIs": {
+      "main": [
+        [
+          {
+            "node": "Merge DataCite DOIs + IETF RFCs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch IETF RFC Standards": {
+      "main": [
+        [
+          {
+            "node": "Merge DataCite DOIs + IETF RFCs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge DataCite DOIs + IETF RFCs": {
+      "main": [
+        [
+          {
+            "node": "Normalize DOIs & RFCs for RAG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize DOIs & RFCs for RAG": {
+      "main": [
+        [
+          {
+            "node": "Valid Standards or DOI Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Standards or DOI Record": {
+      "main": [
+        [
+          {
+            "node": "Log Standards & DOIs to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #research-standards-rag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a65a6501-6301-6301-d404-000000000065",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel DataCite REST API v2 funded research DOIs + IETF Datatracker RFC standards synced into Google Sheets and Slack for AI/RAG pipelines.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/datacite-research-dois"
+  },
+  "tags": [
+    {
+      "id": "a65a6501-5701-5000-8000-000000000001",
+      "name": "DataCite-DOIs"
+    },
+    {
+      "id": "a65a6501-5701-5000-8000-000000000002",
+      "name": "IETF-RFC"
+    },
+    {
+      "id": "a65a6501-5701-5000-8000-000000000003",
+      "name": "RAG-Pipeline"
+    },
+    {
+      "id": "a65a6501-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

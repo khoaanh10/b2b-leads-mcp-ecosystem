@@ -164,6 +164,12 @@ EXPECTED_SLUGS = {
     "noaa-coops-marine-tides",
     "sec-ncsr-fund-reports",
     "openlibrary-books-catalog",
+    "sec-f1-foreign-ipo",
+    "sec-424b5-equity-offerings",
+    "datacite-research-dois",
+    "mempool-bitcoin-network",
+    "sec-424b2-structured-notes",
+    "ietf-rfc-standards",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -268,20 +274,26 @@ HARD_PROTOCOL_PRICES = {
     "noaa-coops-marine-tides": 0.002,
     "sec-ncsr-fund-reports": 0.003,
     "openlibrary-books-catalog": 0.002,
+    "sec-f1-foreign-ipo": 0.003,
+    "sec-424b5-equity-offerings": 0.003,
+    "datacite-research-dois": 0.002,
+    "mempool-bitcoin-network": 0.002,
+    "sec-424b2-structured-notes": 0.003,
+    "ietf-rfc-standards": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 126 Actors)
+# 1. Catalog & Client Method Coverage (All 132 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_126_actors() -> None:
-    assert len(ACTORS) == 126
+def test_catalog_contains_all_132_actors() -> None:
+    assert len(ACTORS) == 132
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 126
-    assert len(EXPECTED_SLUGS) == 126
-    assert len(HARD_PROTOCOL_PRICES) == 101
+    assert len({a.method_name for a in ACTORS}) == 132
+    assert len(EXPECTED_SLUGS) == 132
+    assert len(HARD_PROTOCOL_PRICES) == 107
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -292,7 +304,7 @@ def test_catalog_contains_all_126_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_126_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_132_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -330,11 +342,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 31
+    assert len(list_actors(category="Financial")) == 34
     assert len(list_actors(category="Healthcare")) == 21
-    assert len(list_actors(category="Government")) == 31
-    assert len(list_actors(category="B2B Enrichment")) == 9
-    assert len(list_actors(category="Web & Crypto")) == 11
+    assert len(list_actors(category="Government")) == 32
+    assert len(list_actors(category="B2B Enrichment")) == 10
+    assert len(list_actors(category="Web & Crypto")) == 12
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -409,7 +421,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_101_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_107_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1076,8 +1088,48 @@ def test_sync_client_all_101_hard_protocol_methods_mock_transport() -> None:
             min_editions=5,
             max_records=10,
         )
+        client.scrape_sec_f1_foreign_ipo(
+            form_filter="F1_IPO_ONLY",
+            search_query="Cayman Islands",
+            date_range="90d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_424b5_equity_offerings(
+            form_filter="424B5_ONLY",
+            search_query="pre-funded warrants",
+            sic_code="3674",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_datacite_research_dois(
+            resource_type="dataset",
+            search_query="climate change",
+            sort_by="CREATED_DESC",
+            has_funders_only=True,
+            max_records=10,
+        )
+        client.fetch_mempool_bitcoin_network(
+            dataset_mode="LIGHTNING_NODES",
+            pool_window="1w",
+            search_query="ACINQ",
+            max_records=10,
+        )
+        client.scrape_sec_424b2_structured_notes(
+            date_range="7d",
+            search_query="Autocallable",
+            issuer_filter="BARCLAYS",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_ietf_rfc_standards(
+            max_records=10,
+            search_query="QUIC",
+            min_pages=10,
+        )
 
-    assert len(requests_log) == 101
+    assert len(requests_log) == 107
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1994,6 +2046,64 @@ def test_sync_client_all_101_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-f1-foreign-ipo",
+            {
+                "formFilter": "F1_IPO_ONLY",
+                "searchQuery": "Cayman Islands",
+                "dateRange": "90d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-424b5-equity-offerings",
+            {
+                "formFilter": "424B5_ONLY",
+                "searchQuery": "pre-funded warrants",
+                "sicCode": "3674",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "datacite-research-dois",
+            {
+                "resourceType": "dataset",
+                "searchQuery": "climate change",
+                "sortBy": "CREATED_DESC",
+                "hasFundersOnly": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "mempool-bitcoin-network",
+            {
+                "datasetMode": "LIGHTNING_NODES",
+                "poolWindow": "1w",
+                "searchQuery": "ACINQ",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-424b2-structured-notes",
+            {
+                "dateRange": "7d",
+                "searchQuery": "Autocallable",
+                "issuerFilter": "BARCLAYS",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "ietf-rfc-standards",
+            {
+                "maxRecords": 10,
+                "searchQuery": "QUIC",
+                "minPages": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2663,9 +2773,49 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_editions=1,
                 max_records=5,
             )
+            await client.scrape_sec_f1_foreign_ipo(
+                form_filter="ALL_F1_F3",
+                search_query="Biodexa",
+                date_range="30d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_424b5_equity_offerings(
+                form_filter="424B5_424B3",
+                search_query="SEALSQ",
+                sic_code="2834",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_datacite_research_dois(
+                resource_type="software",
+                search_query="LLM benchmark",
+                sort_by="RELEVANCE",
+                has_funders_only=False,
+                max_records=5,
+            )
+            await client.fetch_mempool_bitcoin_network(
+                dataset_mode="MINING_POOLS",
+                pool_window="3m",
+                search_query="Foundry",
+                max_records=5,
+            )
+            await client.scrape_sec_424b2_structured_notes(
+                date_range="30d",
+                search_query="JPMorgan",
+                issuer_filter="JPMORGAN",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_ietf_rfc_standards(
+                max_records=5,
+                search_query="9110",
+                min_pages=0,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 92
+    assert len(captured) == 98
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -3400,6 +3550,64 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-f1-foreign-ipo",
+            {
+                "formFilter": "ALL_F1_F3",
+                "searchQuery": "Biodexa",
+                "dateRange": "30d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-424b5-equity-offerings",
+            {
+                "formFilter": "424B5_424B3",
+                "searchQuery": "SEALSQ",
+                "sicCode": "2834",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "datacite-research-dois",
+            {
+                "resourceType": "software",
+                "searchQuery": "LLM benchmark",
+                "sortBy": "RELEVANCE",
+                "hasFundersOnly": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "mempool-bitcoin-network",
+            {
+                "datasetMode": "MINING_POOLS",
+                "poolWindow": "3m",
+                "searchQuery": "Foundry",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-424b2-structured-notes",
+            {
+                "dateRange": "30d",
+                "searchQuery": "JPMorgan",
+                "issuerFilter": "JPMORGAN",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "ietf-rfc-standards",
+            {
+                "maxRecords": 5,
+                "searchQuery": "9110",
+                "minPages": 0,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3460,7 +3668,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 126
+    assert len(openai_tools) == 132
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -3469,7 +3677,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 126
+    assert len(anthropic_tools) == 132
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -3604,13 +3812,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001716951-26-000069", "formType": "N-CSR", "fundTrustName": "OFS Credit Company, Inc.", "ticker": "OCCI"}])
         if "openlibrary-books-catalog" in str(request.url):
             return httpx.Response(200, json=[{"workKey": "/works/OL2896994W", "title": "Artificial Intelligence", "editionCount": 39, "hasFulltext": True}])
+        if "sec-f1-foreign-ipo" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001493152-26-057175", "formType": "F-1", "companyName": "Mobile-health Network Solutions", "ticker": "MNDR", "isAdrOffering": False, "detectedOfferingAmountText": "$30 million"}])
+        if "sec-424b5-equity-offerings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-130325", "formType": "424B5", "companyName": "SEALSQ Corp", "ticker": "LAES", "mentionsWarrants": True, "detectedOfferPriceText": "$3.00 per Ordinary Share"}])
+        if "datacite-research-dois" in str(request.url):
+            return httpx.Response(200, json=[{"doi": "10.5281/zenodo.25338221", "resourceType": "Dataset", "publisher": "Zenodo", "publicationYear": 2026}])
+        if "mempool-bitcoin-network" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "LIGHTNING_NODES:03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f", "datasetMode": "LIGHTNING_NODES", "entityName": "ACINQ", "channels": 1518, "capacityBtc": 258.2904}])
+        if "sec-424b2-structured-notes" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001918704-26-039531", "formType": "424B2", "issuerBankName": "BARCLAYS BANK PLC", "primaryTicker": "DJP", "detectedCusip": "06749TGQ6"}])
+        if "ietf-rfc-standards" in str(request.url):
+            return httpx.Response(200, json=[{"rfcNumber": 10101, "docName": "rfc10101", "stdLevel": "EXP", "pages": 30}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 126
-        assert len(build_langchain_tools(client)) == 126
-        assert len(build_crewai_tools(client)) == 126
+        assert len(agent_tools) == 132
+        assert len(build_langchain_tools(client)) == 132
+        assert len(build_crewai_tools(client)) == 132
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -3654,8 +3874,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 126
-        assert len(registered_map) == 126
+        assert len(names) == 132
+        assert len(registered_map) == 132
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -3784,6 +4004,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_ncsr({"formFilter": "ALL_NCSR"})[0]["ticker"] == "OCCI"
         _, mcp_openlib = registered_map["search_openlibrary_books_catalog"]
         assert mcp_openlib({"searchQuery": "artificial intelligence"})[0]["editionCount"] == 39
+        _, mcp_f1 = registered_map["scrape_sec_f1_foreign_ipo"]
+        assert mcp_f1({"formFilter": "F1_IPO_ONLY"})[0]["ticker"] == "MNDR"
+        _, mcp_424b5 = registered_map["scrape_sec_424b5_equity_offerings"]
+        assert mcp_424b5({"formFilter": "424B5_ONLY"})[0]["ticker"] == "LAES"
+        _, mcp_datacite = registered_map["search_datacite_research_dois"]
+        assert mcp_datacite({"resourceType": "dataset"})[0]["doi"] == "10.5281/zenodo.25338221"
+        _, mcp_mempool = registered_map["fetch_mempool_bitcoin_network"]
+        assert mcp_mempool({"datasetMode": "LIGHTNING_NODES"})[0]["entityName"] == "ACINQ"
+        _, mcp_424b2 = registered_map["scrape_sec_424b2_structured_notes"]
+        assert mcp_424b2({"dateRange": "7d"})[0]["detectedCusip"] == "06749TGQ6"
+        _, mcp_rfc = registered_map["search_ietf_rfc_standards"]
+        assert mcp_rfc({"searchQuery": "VPN"})[0]["rfcNumber"] == 10101
 
 
 # ---------------------------------------------------------------------------
@@ -3880,12 +4112,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "noaa-coops-marine-tides" in out
     assert "sec-ncsr-fund-reports" in out
     assert "openlibrary-books-catalog" in out
+    assert "sec-f1-foreign-ipo" in out
+    assert "sec-424b5-equity-offerings" in out
+    assert "datacite-research-dois" in out
+    assert "mempool-bitcoin-network" in out
+    assert "sec-424b2-structured-notes" in out
+    assert "ietf-rfc-standards" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 126
+    assert len(catalog_json) == 132
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -4184,6 +4422,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     openlib_cost_json = json.loads(capsys.readouterr().out)
     assert openlib_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-f1-foreign-ipo", "--items", "1000", "--json"])
+    assert rc == 0
+    f1_cost_json = json.loads(capsys.readouterr().out)
+    assert f1_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-424b5-equity-offerings", "--items", "1000", "--json"])
+    assert rc == 0
+    b5_cost_json = json.loads(capsys.readouterr().out)
+    assert b5_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "datacite-research-dois", "--items", "1000", "--json"])
+    assert rc == 0
+    datacite_cost_json = json.loads(capsys.readouterr().out)
+    assert datacite_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "mempool-bitcoin-network", "--items", "1000", "--json"])
+    assert rc == 0
+    mempool_cost_json = json.loads(capsys.readouterr().out)
+    assert mempool_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-424b2-structured-notes", "--items", "1000", "--json"])
+    assert rc == 0
+    b2_cost_json = json.loads(capsys.readouterr().out)
+    assert b2_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "ietf-rfc-standards", "--items", "1000", "--json"])
+    assert rc == 0
+    rfc_cost_json = json.loads(capsys.readouterr().out)
+    assert rfc_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

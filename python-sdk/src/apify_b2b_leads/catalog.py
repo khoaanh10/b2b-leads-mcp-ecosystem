@@ -1,4 +1,4 @@
-"""Catalog of all 126 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 132 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -5427,6 +5427,245 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized Open Library book records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-f1-foreign-ipo",
+        method_name="scrape_sec_f1_foreign_ipo",
+        title="SEC Form F-1 Foreign IPO & F-3 Shelf Filings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form F-1 & F-1/A foreign private issuer IPOs, Form F-3/F-3A shelves & F-10 MJDS filings via EFTS search and Archives HTML parsing with CIK, ticker, country/state codes, offering amounts & ADR/ADS detection.",
+        default_input={
+            "formFilter": "F1_IPO_ONLY",
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["F1_IPO_ONLY", "ALL_F1_F3", "F3_SHELF_ONLY"],
+                    "description": "Foreign issuer registration scope: 'F1_IPO_ONLY' (Form F-1 and F-1/A IPO registrations), 'ALL_F1_F3' (F-1, F-1/A, F-3, F-3/A, and F-10), or 'F3_SHELF_ONLY' (F-3 and F-3/A shelf registrations).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query (e.g., 'American Depositary Shares', 'Cayman Islands', 'Biotech', company name, or ticker). Leave empty for all matching foreign filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, downloads each primary filing HTML document from SEC Archives to extract summaryExcerpt (up to 450 chars), detectedOfferingAmountText, and isAdrOffering.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC foreign issuer registration records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-424b5-equity-offerings",
+        method_name="scrape_sec_424b5_equity_offerings",
+        title="SEC 424B5 Equity Offerings & Prospectus Supplements API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 424B5, 424B3 & 424B4 prospectus supplements and equity offerings via EFTS search and Archives HTML parsing with CIK, multi-tickers, SIC codes, offer prices, warrant/ATM flags & cover excerpts.",
+        default_input={
+            "formFilter": "424B5_ONLY",
+            "dateRange": "30d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["424B5_ONLY", "424B5_424B3", "424B4_FINAL_IPO"],
+                    "description": "SEC prospectus form subset to query: '424B5_ONLY' (Form 424B5 shelf takedowns & supplements), '424B5_424B3' (Form 424B5 and 424B3 supplements), or '424B4_FINAL_IPO' (Form 424B4 final IPO/offering prospectuses).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query (e.g., 'pre-funded warrants', 'underwriter', 'Biotech', company name, or ticker). Leave empty for all matching filings.",
+                },
+                "sicCode": {
+                    "type": "string",
+                    "description": "Optional 1-to-4-digit SIC prefix or substring filter on primary sics[0] (e.g., '2834' for Pharmaceutical Preparations, '283' for Drugs/Biotech, or '3674' for Semiconductors). Leave empty for all industries.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC prospectus filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, downloads each primary prospectus HTML filing from SEC Archives to extract summaryExcerpt (up to 450 chars), mentionsWarrants, mentionsAtm, and detectedOfferPriceText.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC equity offering records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="datacite-research-dois",
+        method_name="search_datacite_research_dois",
+        title="DataCite Research DOIs, Citations & Funding API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official DataCite REST API v2 for research datasets, software, preprints & publications with creators, funding agencies, ROR/funder IDs, grant award numbers, citations, downloads & views.",
+        default_input={
+            "resourceType": "ALL",
+            "sortBy": "CREATED_DESC",
+            "hasFundersOnly": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "resourceType": {
+                    "type": "string",
+                    "enum": ["ALL", "dataset", "software", "preprint", "text"],
+                    "description": "Filter DataCite DOIs by general resource type: 'ALL', 'dataset', 'software', 'preprint', or 'text'.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional Lucene or full-text search query across DataCite DOI metadata (e.g., 'climate change', 'LLM benchmark', 'titles.title:CRISPR'). Leave empty to browse all matching DOIs.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["CREATED_DESC", "UPDATED_DESC", "RELEVANCE"],
+                    "description": "Sort order for DataCite API results: 'CREATED_DESC' (newest created), 'UPDATED_DESC' (most recently updated), or 'RELEVANCE' (default search relevance).",
+                },
+                "hasFundersOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, restricts results to DataCite DOIs that include recorded funding references (funders, ROR/funder IDs, or grant award numbers).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized DataCite DOI records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="mempool-bitcoin-network",
+        method_name="fetch_mempool_bitcoin_network",
+        title="Mempool.space Bitcoin Lightning, Mining Pools & Blocks API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official Mempool.space public REST API for ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares & recent Bitcoin blocks with transaction counts, total fees & median fee rates.",
+        default_input={
+            "datasetMode": "LIGHTNING_NODES",
+            "poolWindow": "1w",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "datasetMode": {
+                    "type": "string",
+                    "enum": ["LIGHTNING_NODES", "MINING_POOLS", "RECENT_BLOCKS"],
+                    "description": "Mempool.space endpoint mode to extract: 'LIGHTNING_NODES' (top 100 connectivity-ranked Lightning nodes), 'MINING_POOLS' (mining pool block counts & share %), or 'RECENT_BLOCKS' (latest Bitcoin blocks with fees & tx counts).",
+                },
+                "poolWindow": {
+                    "type": "string",
+                    "enum": ["24h", "3d", "1w", "1m", "3m"],
+                    "description": "Aggregation window used when datasetMode is 'MINING_POOLS': '24h', '3d', '1w', '1m', or '3m'.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against entityName, identifier, and countryName (e.g., 'ACINQ', 'United States', 'Foundry', or a block height/hash).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Maximum number of normalized Mempool.space records to extract and push to the dataset (1 to 200).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-424b2-structured-notes",
+        method_name="scrape_sec_424b2_structured_notes",
+        title="SEC 424B2 Structured Notes & Bank Pricing API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 424B2 structured notes and bank pricing supplements from major issuers via EFTS search and Archives HTML parsing with multi-tickers, CUSIP detection, autocallable flags & cover excerpts.",
+        default_input={
+            "dateRange": "7d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["1d", "7d", "30d"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form 424B2 structured note filings, mapped to custom startdt/enddt.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed to EFTS 'q' (e.g., 'Autocallable', 'JPMorgan', 'Goldman', 'NVDA', 'S&P 500'). Leave empty for all 424B2 structured notes.",
+                },
+                "issuerFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against issuerBankName (e.g., 'BARCLAYS', 'JPMORGAN', 'MORGAN STANLEY', 'GOLDMAN', 'CITIGROUP', 'UBS'). Leave empty for all issuing banks.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 2 MB of each primary 424B2 HTML filing from SEC Archives to extract summaryExcerpt (up to 450 chars), detectedCusip, and mentionsAutocallable.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 424B2 structured note records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="ietf-rfc-standards",
+        method_name="search_ietf_rfc_standards",
+        title="IETF RFC Standards & Datatracker API",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.002,
+        description="Official IETF Datatracker REST API v1 for published RFC standards metadata, abstracts, standard levels (STD, PS, BCP, INF, EXP), publication streams, page counts & RFC Editor / Datatracker URLs.",
+        default_input={
+            "maxRecords": 20,
+            "minPages": 0,
+        },
+        input_schema=_schema(
+            {
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized IETF RFC standard records to extract and push to the dataset (1 to 1,000).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword, protocol phrase, or RFC number to filter standards (e.g., 'HTTP', 'QUIC', 'TLS 1.3', '9110', or 'RFC 9110'). Leave empty to browse the newest published RFCs.",
+                },
+                "minPages": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "description": "Minimum RFC page count filter (0 to 2,000). Set to 0 to include RFCs of all lengths.",
                 },
             }
         ),

@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 126 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 132 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 126 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 132 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 126 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 132 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 126 Typed Convenience Methods ---
+    # --- 132 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3317,9 +3317,143 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_f1_foreign_ipo(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-f1-foreign-ipo`` for SEC EDGAR Form F-1 foreign IPOs, Form F-3 shelves & ADR/ADS detection."""
+        return self.run_actor(
+            "sec-f1-foreign-ipo",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_424b5_equity_offerings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        sic_code: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-424b5-equity-offerings`` for SEC EDGAR Form 424B5/424B3/424B4 equity offerings & prospectus supplements."""
+        return self.run_actor(
+            "sec-424b5-equity-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                sic_code=sic_code,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_datacite_research_dois(
+        self,
+        *,
+        resource_type: str | None = None,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        has_funders_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``datacite-research-dois`` for DataCite REST API v2 research DOIs, citations, ROR funders & grant awards."""
+        return self.run_actor(
+            "datacite-research-dois",
+            _clean_camel_kwargs(
+                extra_input,
+                resource_type=resource_type,
+                search_query=search_query,
+                sort_by=sort_by,
+                has_funders_only=has_funders_only,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_mempool_bitcoin_network(
+        self,
+        *,
+        dataset_mode: str | None = None,
+        pool_window: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``mempool-bitcoin-network`` for Mempool.space Bitcoin Lightning nodes, mining pools & recent blocks."""
+        return self.run_actor(
+            "mempool-bitcoin-network",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset_mode=dataset_mode,
+                pool_window=pool_window,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_424b2_structured_notes(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-424b2-structured-notes`` for SEC EDGAR Form 424B2 structured notes, CUSIPs & bank pricing supplements."""
+        return self.run_actor(
+            "sec-424b2-structured-notes",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_ietf_rfc_standards(
+        self,
+        *,
+        max_records: int | None = None,
+        search_query: str | None = None,
+        min_pages: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``ietf-rfc-standards`` for IETF Datatracker v1 RFC standards metadata, abstracts & standard levels."""
+        return self.run_actor(
+            "ietf-rfc-standards",
+            _clean_camel_kwargs(
+                extra_input,
+                max_records=max_records,
+                search_query=search_query,
+                min_pages=min_pages,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 126 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 132 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3412,7 +3546,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 126 Async Typed Convenience Methods ---
+    # --- 132 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -6406,5 +6540,139 @@ class AsyncB2BLeadsClient(_BaseClient):
                 language=language,
                 min_editions=min_editions,
                 max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_f1_foreign_ipo(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-f1-foreign-ipo`` for SEC EDGAR Form F-1 foreign IPOs, Form F-3 shelves & ADR/ADS detection."""
+        return await self.run_actor(
+            "sec-f1-foreign-ipo",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_424b5_equity_offerings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        sic_code: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-424b5-equity-offerings`` for SEC EDGAR Form 424B5/424B3/424B4 equity offerings & prospectus supplements."""
+        return await self.run_actor(
+            "sec-424b5-equity-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                sic_code=sic_code,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_datacite_research_dois(
+        self,
+        *,
+        resource_type: str | None = None,
+        search_query: str | None = None,
+        sort_by: str | None = None,
+        has_funders_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``datacite-research-dois`` for DataCite REST API v2 research DOIs, citations, ROR funders & grant awards."""
+        return await self.run_actor(
+            "datacite-research-dois",
+            _clean_camel_kwargs(
+                extra_input,
+                resource_type=resource_type,
+                search_query=search_query,
+                sort_by=sort_by,
+                has_funders_only=has_funders_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_mempool_bitcoin_network(
+        self,
+        *,
+        dataset_mode: str | None = None,
+        pool_window: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``mempool-bitcoin-network`` for Mempool.space Bitcoin Lightning nodes, mining pools & recent blocks."""
+        return await self.run_actor(
+            "mempool-bitcoin-network",
+            _clean_camel_kwargs(
+                extra_input,
+                dataset_mode=dataset_mode,
+                pool_window=pool_window,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_424b2_structured_notes(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-424b2-structured-notes`` for SEC EDGAR Form 424B2 structured notes, CUSIPs & bank pricing supplements."""
+        return await self.run_actor(
+            "sec-424b2-structured-notes",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_ietf_rfc_standards(
+        self,
+        *,
+        max_records: int | None = None,
+        search_query: str | None = None,
+        min_pages: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``ietf-rfc-standards`` for IETF Datatracker v1 RFC standards metadata, abstracts & standard levels."""
+        return await self.run_actor(
+            "ietf-rfc-standards",
+            _clean_camel_kwargs(
+                extra_input,
+                max_records=max_records,
+                search_query=search_query,
+                min_pages=min_pages,
             ),
         )

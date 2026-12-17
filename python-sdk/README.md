@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **126 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **132 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **126 typed convenience methods:** Full autocomplete for every Actor.
+- **132 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 126 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 132 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 126 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 132 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 126 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 132 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 126 Actors in One Line)
+#### FastMCP Server (All 132 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 126 Actors with Pay-Per-Event pricing
+# List all 132 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 126 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 132 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -275,6 +275,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 124 | [`noaa-coops-marine-tides`](https://apify.com/murmuring_booth/noaa-coops-marine-tides) | `$0.0020` | `fetch_noaa_coops_marine_tides` | Official US NOAA CO-OPS coastal and Great Lakes tide stations and real-time MLLW water level observations with coordinates, tide types, sigma values, quality flags & UTC timestamps |
 | 125 | [`sec-ncsr-fund-reports`](https://apify.com/murmuring_booth/sec-ncsr-fund-reports) | `$0.0030` | `scrape_sec_ncsr_fund_reports` | Live US SEC EDGAR Form N-CSR (annual) & N-CSRS (semi-annual) certified mutual fund and ETF shareholder reports via EFTS search and Archives HTML parsing with CIKs, file numbers, period endings & cover excerpts |
 | 126 | [`openlibrary-books-catalog`](https://apify.com/murmuring_booth/openlibrary-books-catalog) | `$0.0020` | `search_openlibrary_books_catalog` | Official Internet Archive Open Library Search API for book works, authors, first publish years, edition counts, ISO 639-2 languages, ebook access flags, cover URLs & fulltext availability |
+| 127 | [`sec-f1-foreign-ipo`](https://apify.com/murmuring_booth/sec-f1-foreign-ipo) | `$0.0030` | `scrape_sec_f1_foreign_ipo` | Live US SEC EDGAR Form F-1 & F-1/A foreign private issuer IPOs, Form F-3/F-3A shelves & F-10 MJDS filings via EFTS search and Archives HTML parsing with CIK, ticker, country/state codes, offering amounts & ADR/ADS detection |
+| 128 | [`sec-424b5-equity-offerings`](https://apify.com/murmuring_booth/sec-424b5-equity-offerings) | `$0.0030` | `scrape_sec_424b5_equity_offerings` | Live US SEC EDGAR Form 424B5, 424B3 & 424B4 prospectus supplements and equity offerings via EFTS search and Archives HTML parsing with CIK, multi-tickers, SIC codes, offer prices, warrant/ATM flags & cover excerpts |
+| 129 | [`datacite-research-dois`](https://apify.com/murmuring_booth/datacite-research-dois) | `$0.0020` | `search_datacite_research_dois` | Official DataCite REST API v2 for research datasets, software, preprints & publications with creators, funding agencies, ROR/funder IDs, grant award numbers, citations, downloads & views |
+| 130 | [`mempool-bitcoin-network`](https://apify.com/murmuring_booth/mempool-bitcoin-network) | `$0.0020` | `fetch_mempool_bitcoin_network` | Official Mempool.space public REST API for ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares & recent Bitcoin blocks with transaction counts, total fees & median fee rates |
+| 131 | [`sec-424b2-structured-notes`](https://apify.com/murmuring_booth/sec-424b2-structured-notes) | `$0.0030` | `scrape_sec_424b2_structured_notes` | Live US SEC EDGAR Form 424B2 structured notes and bank pricing supplements from major issuers via EFTS search and Archives HTML parsing with multi-tickers, CUSIP detection, autocallable flags & cover excerpts |
+| 132 | [`ietf-rfc-standards`](https://apify.com/murmuring_booth/ietf-rfc-standards) | `$0.0020` | `search_ietf_rfc_standards` | Official IETF Datatracker REST API v1 for published RFC standards metadata, abstracts, standard levels (STD, PS, BCP, INF, EXP), publication streams, page counts & RFC Editor / Datatracker URLs |
 
 ---
 
