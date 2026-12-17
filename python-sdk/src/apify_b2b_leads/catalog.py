@@ -1,4 +1,4 @@
-"""Catalog of all 55 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 61 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -2133,6 +2133,275 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 2000,
                     "description": "Maximum number of normalized arXiv preprint records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-drugs-approvals-nda",
+        method_name="search_openfda_drug_approvals",
+        title="FDA Drugs@FDA NDA/ANDA/BLA Approvals API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official OpenFDA Drugs@FDA NDA, ANDA & BLA drug approvals with sponsors, brands, active ingredients, dosage forms & approval dates.",
+        default_input={
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "applicationType": {
+                    "type": "string",
+                    "enum": ["", "NDA", "ANDA", "BLA"],
+                    "description": "Optional FDA drug application prefix filter: 'NDA' (New Drug Application), 'ANDA' (Abbreviated New Drug Application / generic), 'BLA' (Biologics License Application), or '' for all application types.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional raw OpenFDA Lucene search clause (e.g., products.active_ingredients.name:\"SEMAGLUTIDE\", submissions.submission_status:\"TA\", or sponsor_name:\"PFIZER\" OR sponsor_name:\"ABBVIE\"). Combined with AND alongside other active filters.",
+                },
+                "sponsorName": {
+                    "type": "string",
+                    "description": "Optional pharmaceutical sponsor/applicant company name filter (e.g., 'PFIZER', 'ABBVIE', 'NOVARTIS', 'ELI LILLY AND CO'). Normalized to uppercase for OpenFDA exact-match sponsor indexing.",
+                },
+                "brandName": {
+                    "type": "string",
+                    "description": "Optional drug brand/proprietary name filter (e.g., 'LIPITOR', 'OZEMPIC', 'VENCLEXTA', 'TYLENOL').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized Drugs@FDA application records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-s1-ipo-filings",
+        method_name="fetch_sec_s1_ipo_filings",
+        title="SEC EDGAR S-1 / F-1 IPO Registration Filings API",
+        category="Startups & VC",
+        price_per_item_usd=0.002,
+        description="Live SEC EDGAR S-1, S-1/A, F-1 & 424B4 IPO registration filings with CIKs, tickers, SIC codes, states & EDGAR URLs.",
+        default_input={
+            "formFilter": "ALL_IPO",
+            "dateRange": "90d",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_IPO", "S-1", "S-1/A", "F-1", "424B4"],
+                    "description": "SEC registration or prospectus form type to retrieve: 'ALL_IPO' (S-1, S-1/A, F-1, F-1/A), 'S-1', 'S-1/A', 'F-1', or '424B4'.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC filing dates.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text query against SEC EDGAR filings (company name, ticker, or prospectus keywords such as 'biotech', 'semiconductor', or 'AI').",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or SEC EDGAR location code filter (e.g., 'CA', 'NY', 'TX', 'MA', 'DE'). Leave empty for all jurisdictions.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized SEC EDGAR IPO filing records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="usgs-earthquakes-catastrophe",
+        method_name="fetch_usgs_seismic_events",
+        title="USGS Global Seismic & Catastrophe Underwriting API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official USGS FDSN GeoJSON global earthquake, tsunami advisory, ShakeMap MMI/CDI intensity & PAGER catastrophe alert feed.",
+        default_input={
+            "lookbackDays": 30,
+            "minMagnitude": 4.5,
+            "maxMagnitude": 0,
+            "tsunamiOnly": False,
+            "orderBy": "time",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Number of UTC days before run start to query (1 to 3,650 days). Used to compute starttime and endtime when explicit timestamps are not supplied.",
+                },
+                "minMagnitude": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10,
+                    "description": "Minimum earthquake magnitude threshold (0.0 to 10.0). Default 4.5 targets globally significant and insurance-relevant seismic events.",
+                },
+                "maxMagnitude": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10,
+                    "description": "Optional upper magnitude bound (0.0 to 10.0). Set to 0 to disable upper magnitude filtering.",
+                },
+                "alertLevel": {
+                    "type": "string",
+                    "enum": ["", "green", "yellow", "orange", "red"],
+                    "description": "Optional USGS PAGER fatality/economic loss alert level filter ('green', 'yellow', 'orange', 'red'), or leave empty for all events.",
+                },
+                "tsunamiOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, retains only seismic events flagged with a tsunami advisory/warning (tsunami=1).",
+                },
+                "orderBy": {
+                    "type": "string",
+                    "enum": ["time", "magnitude", "time-asc", "magnitude-asc"],
+                    "description": "Sort order supported by the USGS FDSN Event API: newest first ('time'), largest magnitude first ('magnitude'), oldest first ('time-asc'), or smallest first ('magnitude-asc').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum number of normalized USGS earthquake records to extract and push to the dataset (1 to 5,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="huggingface-models-spaces-intel",
+        method_name="search_huggingface_hub",
+        title="HuggingFace Models & AI Spaces Analytics API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official HuggingFace Hub REST API for trending AI models & Spaces with downloads, likes, pipeline/SDK tags & gating flags.",
+        default_input={
+            "resourceType": "models",
+            "sortBy": "trendingScore",
+            "minLikes": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "resourceType": {
+                    "type": "string",
+                    "enum": ["models", "spaces"],
+                    "description": "HuggingFace Hub endpoint to query: 'models' (Model Hub repositories) or 'spaces' (hosted ML applications).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional search query passed to the HuggingFace Hub API 'search' parameter (e.g., 'deepseek', 'qwen', 'whisper', 'rag').",
+                },
+                "authorFilter": {
+                    "type": "string",
+                    "description": "Optional HuggingFace user or organization slug passed to the API 'author' parameter (e.g., 'deepseek-ai', 'meta-llama', 'Qwen', 'google').",
+                },
+                "pipelineTag": {
+                    "type": "string",
+                    "description": "Optional HuggingFace 'filter' tag: model pipeline tag (e.g., 'text-generation', 'image-text-to-text', 'feature-extraction') or Space SDK/tag (e.g., 'gradio', 'streamlit', 'docker').",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["trendingScore", "downloads", "likes", "lastModified"],
+                    "description": "Metric used by the HuggingFace Hub API to sort results in descending order.",
+                },
+                "minLikes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000,
+                    "description": "Minimum HuggingFace likes threshold applied cleanly after fetch (0 to 1,000,000). Set to 0 to include all matching repositories.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized HuggingFace Hub records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="osv-supply-chain-vuln-intel",
+        method_name="audit_osv_package_vulns",
+        title="OSV.dev Open-Source Supply Chain CVE Compliance API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official OSV.dev REST API open-source supply-chain CVEs, CVSS vectors, CWE IDs & fixed remediation versions across 7 ecosystems.",
+        default_input={
+            "packages": ["urllib3", "requests", "cryptography"],
+            "ecosystem": "PyPI",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "packages": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Packages to query in OSV.dev (e.g., 'urllib3', 'pypi:urllib3', 'npm:lodash', 'Go:golang.org/x/net', 'Maven:org.apache.logging.log4j:log4j-core'). Bare package names use the selected Default Ecosystem. Defaults to ['urllib3', 'requests', 'cryptography'] when empty.",
+                },
+                "ecosystem": {
+                    "type": "string",
+                    "enum": ["PyPI", "npm", "Go", "crates.io", "Maven", "NuGet", "RubyGems"],
+                    "description": "Default OSV.dev package ecosystem applied to bare package names without an 'ecosystem:' prefix.",
+                },
+                "severityFilter": {
+                    "type": "string",
+                    "enum": ["", "CRITICAL", "HIGH", "MODERATE", "LOW"],
+                    "description": "Optional advisory severity filter (CRITICAL, HIGH, MODERATE, or LOW). Leave blank to include all severities.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of deduplicated OSV advisory records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-faers-drug-events",
+        method_name="scrape_openfda_faers_events",
+        title="FDA FAERS Drug Adverse Events & Safety Signals",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official OpenFDA FAERS drug adverse event safety reports with suspect drugs, MedDRA reactions, seriousness flags & patient demographics.",
+        default_input={
+            "seriousOnly": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized FAERS adverse event reports to extract and push to the dataset (1 to 2,000).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional raw OpenFDA Lucene search clause (e.g., patient.drug.openfda.generic_name:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\", or receivedate:[20250101 TO 20261231]). Combined with AND alongside active filters.",
+                },
+                "drugName": {
+                    "type": "string",
+                    "description": "Optional medicinal product name filter (e.g., 'OZEMPIC', 'HUMIRA', 'ELIQUIS', 'ASPIRIN'). Queries patient.drug.medicinalproduct:\"<val>\".",
+                },
+                "reactionTerm": {
+                    "type": "string",
+                    "description": "Optional MedDRA Preferred Term adverse reaction filter (e.g., 'Nausea', 'Headache', 'Fatigue', 'Rash'). Queries patient.reaction.reactionmeddrapt:\"<val>\".",
+                },
+                "countryCode": {
+                    "type": "string",
+                    "description": "Optional 2-letter ISO country code where the event occurred (e.g., 'US', 'GB', 'CA', 'JP', 'DE'). Normalized to uppercase for occurcountry:<VAL>.",
+                },
+                "seriousOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, filters exclusively for serious adverse event reports (serious:1: death, hospitalization, life-threatening, disability, or congenital anomaly).",
                 },
             }
         ),

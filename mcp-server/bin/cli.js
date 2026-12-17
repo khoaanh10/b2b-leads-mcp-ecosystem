@@ -12,11 +12,11 @@ import { SERVER_INFO, startStdioServer } from '../src/mcp-server.mjs';
 
 function printHelp() {
   const text = `${SERVER_INFO.name} v${SERVER_INFO.version}
-Zero-dependency MCP Server & CLI for 55 commercial Apify B2B Lead Actors (murmuring_booth)
+Zero-dependency MCP Server & CLI for 61 commercial Apify B2B Lead Actors (murmuring_booth)
 
 USAGE:
   b2b-leads-mcp [--mcp]                            Start MCP JSON-RPC 2.0 stdio server (default)
-  b2b-leads-mcp list [--category <cat>] [--json]   List all 55 B2B lead Actors & pricing
+  b2b-leads-mcp list [--category <cat>] [--json]   List all 61 B2B lead Actors & pricing
   b2b-leads-mcp info <tool|slug> [--json]          Show Actor details, store URL & JSON input schema
   b2b-leads-mcp estimate <tool|slug> [count]       Estimate Pay-Per-Event USD cost
   b2b-leads-mcp run <tool|slug> --json '{...}'     Run an Actor directly via Apify API
@@ -115,7 +115,7 @@ async function main() {
     }
     const actor = getActor(target);
     if (!actor) {
-      process.stderr.write(`Error: Unknown tool or Actor slug "${target}". Run "b2b-leads-mcp list" to see all 55 tools.\n`);
+      process.stderr.write(`Error: Unknown tool or Actor slug "${target}". Run "b2b-leads-mcp list" to see all 61 tools.\n`);
       process.exitCode = 1;
       return;
     }

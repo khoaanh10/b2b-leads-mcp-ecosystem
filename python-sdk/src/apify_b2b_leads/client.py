@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 55 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 61 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 55 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 61 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 55 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 61 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 55 Typed Convenience Methods ---
+    # --- 61 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -1637,9 +1637,155 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def search_openfda_drug_approvals(
+        self,
+        *,
+        application_type: str | None = None,
+        search_query: str | None = None,
+        sponsor_name: str | None = None,
+        brand_name: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-drugs-approvals-nda`` for FDA Drugs@FDA NDA, ANDA & BLA drug approvals."""
+        return self.run_actor(
+            "openfda-drugs-approvals-nda",
+            _clean_camel_kwargs(
+                extra_input,
+                application_type=application_type,
+                search_query=search_query,
+                sponsor_name=sponsor_name,
+                brand_name=brand_name,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_sec_s1_ipo_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-s1-ipo-filings`` for SEC EDGAR S-1, S-1/A, F-1 & 424B4 IPO registration filings."""
+        return self.run_actor(
+            "sec-s1-ipo-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_usgs_seismic_events(
+        self,
+        *,
+        lookback_days: int | None = None,
+        min_magnitude: float | None = None,
+        max_magnitude: float | None = None,
+        alert_level: str | None = None,
+        tsunami_only: bool | None = None,
+        order_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``usgs-earthquakes-catastrophe`` for USGS global earthquakes, tsunamis & PAGER catastrophe alerts."""
+        return self.run_actor(
+            "usgs-earthquakes-catastrophe",
+            _clean_camel_kwargs(
+                extra_input,
+                lookback_days=lookback_days,
+                min_magnitude=min_magnitude,
+                max_magnitude=max_magnitude,
+                alert_level=alert_level,
+                tsunami_only=tsunami_only,
+                order_by=order_by,
+                max_records=max_records,
+            ),
+        )
+
+    def search_huggingface_hub(
+        self,
+        *,
+        resource_type: str | None = None,
+        search_query: str | None = None,
+        author_filter: str | None = None,
+        pipeline_tag: str | None = None,
+        sort_by: str | None = None,
+        min_likes: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``huggingface-models-spaces-intel`` for HuggingFace Hub trending AI models & Spaces analytics."""
+        return self.run_actor(
+            "huggingface-models-spaces-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                resource_type=resource_type,
+                search_query=search_query,
+                author_filter=author_filter,
+                pipeline_tag=pipeline_tag,
+                sort_by=sort_by,
+                min_likes=min_likes,
+                max_records=max_records,
+            ),
+        )
+
+    def audit_osv_package_vulns(
+        self,
+        *,
+        packages: Sequence[str] | None = None,
+        ecosystem: str | None = None,
+        severity_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``osv-supply-chain-vuln-intel`` for OSV.dev open-source supply chain CVE & SBOM compliance audits."""
+        return self.run_actor(
+            "osv-supply-chain-vuln-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                packages=packages,
+                ecosystem=ecosystem,
+                severity_filter=severity_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_openfda_faers_events(
+        self,
+        *,
+        search_query: str | None = None,
+        drug_name: str | None = None,
+        reaction_term: str | None = None,
+        country_code: str | None = None,
+        serious_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-faers-drug-events`` for OpenFDA FAERS drug adverse event safety reports & reactions."""
+        return self.run_actor(
+            "openfda-faers-drug-events",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                drug_name=drug_name,
+                reaction_term=reaction_term,
+                country_code=country_code,
+                serious_only=serious_only,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 55 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 61 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -1732,7 +1878,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 55 Async Typed Convenience Methods ---
+    # --- 61 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -3045,6 +3191,152 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 sort_by=sort_by,
                 sort_order=sort_order,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_drug_approvals(
+        self,
+        *,
+        application_type: str | None = None,
+        search_query: str | None = None,
+        sponsor_name: str | None = None,
+        brand_name: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-drugs-approvals-nda`` for FDA Drugs@FDA NDA, ANDA & BLA drug approvals."""
+        return await self.run_actor(
+            "openfda-drugs-approvals-nda",
+            _clean_camel_kwargs(
+                extra_input,
+                application_type=application_type,
+                search_query=search_query,
+                sponsor_name=sponsor_name,
+                brand_name=brand_name,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_sec_s1_ipo_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-s1-ipo-filings`` for SEC EDGAR S-1, S-1/A, F-1 & 424B4 IPO registration filings."""
+        return await self.run_actor(
+            "sec-s1-ipo-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_usgs_seismic_events(
+        self,
+        *,
+        lookback_days: int | None = None,
+        min_magnitude: float | None = None,
+        max_magnitude: float | None = None,
+        alert_level: str | None = None,
+        tsunami_only: bool | None = None,
+        order_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``usgs-earthquakes-catastrophe`` for USGS global earthquakes, tsunamis & PAGER catastrophe alerts."""
+        return await self.run_actor(
+            "usgs-earthquakes-catastrophe",
+            _clean_camel_kwargs(
+                extra_input,
+                lookback_days=lookback_days,
+                min_magnitude=min_magnitude,
+                max_magnitude=max_magnitude,
+                alert_level=alert_level,
+                tsunami_only=tsunami_only,
+                order_by=order_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_huggingface_hub(
+        self,
+        *,
+        resource_type: str | None = None,
+        search_query: str | None = None,
+        author_filter: str | None = None,
+        pipeline_tag: str | None = None,
+        sort_by: str | None = None,
+        min_likes: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``huggingface-models-spaces-intel`` for HuggingFace Hub trending AI models & Spaces analytics."""
+        return await self.run_actor(
+            "huggingface-models-spaces-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                resource_type=resource_type,
+                search_query=search_query,
+                author_filter=author_filter,
+                pipeline_tag=pipeline_tag,
+                sort_by=sort_by,
+                min_likes=min_likes,
+                max_records=max_records,
+            ),
+        )
+
+    async def audit_osv_package_vulns(
+        self,
+        *,
+        packages: Sequence[str] | None = None,
+        ecosystem: str | None = None,
+        severity_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``osv-supply-chain-vuln-intel`` for OSV.dev open-source supply chain CVE & SBOM compliance audits."""
+        return await self.run_actor(
+            "osv-supply-chain-vuln-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                packages=packages,
+                ecosystem=ecosystem,
+                severity_filter=severity_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_openfda_faers_events(
+        self,
+        *,
+        search_query: str | None = None,
+        drug_name: str | None = None,
+        reaction_term: str | None = None,
+        country_code: str | None = None,
+        serious_only: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-faers-drug-events`` for OpenFDA FAERS drug adverse event safety reports & reactions."""
+        return await self.run_actor(
+            "openfda-faers-drug-events",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                drug_name=drug_name,
+                reaction_term=reaction_term,
+                country_code=country_code,
+                serious_only=serious_only,
                 max_records=max_records,
             ),
         )

@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 55 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 61 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -2908,6 +2908,327 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'openfda_drugs_approvals_nda',
+    slug: 'openfda-drugs-approvals-nda',
+    title: 'FDA Drugs@FDA NDA/ANDA/BLA Approvals API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US FDA OpenFDA Drugs@FDA API for approved New Drug Applications (NDA), generics (ANDA), and biologics (BLA) with sponsor, brand, active ingredient, dosage form, submission status, and ISO approval date normalization ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        applicationType: {
+          type: 'string',
+          description:
+            "Optional FDA drug application prefix filter: 'NDA' (New Drug Application), 'ANDA' (Abbreviated New Drug Application / generic), 'BLA' (Biologics License Application), or '' for all application types.",
+          enum: ['', 'NDA', 'ANDA', 'BLA'],
+          default: '',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional raw OpenFDA Lucene search clause (e.g., products.active_ingredients.name:"SEMAGLUTIDE", submissions.submission_status:"TA", or sponsor_name:"PFIZER" OR sponsor_name:"ABBVIE"). Combined with AND alongside other active filters.',
+          default: '',
+        },
+        sponsorName: {
+          type: 'string',
+          description:
+            "Optional pharmaceutical sponsor/applicant company name filter (e.g., 'PFIZER', 'ABBVIE', 'NOVARTIS', 'ELI LILLY AND CO'). Normalized to uppercase for OpenFDA exact-match sponsor indexing.",
+          default: '',
+        },
+        brandName: {
+          type: 'string',
+          description:
+            "Optional drug brand/proprietary name filter (e.g., 'LIPITOR', 'OZEMPIC', 'VENCLEXTA', 'TYLENOL').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Drugs@FDA application records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_s1_ipo_filings',
+    slug: 'sec-s1-ipo-filings',
+    title: 'SEC EDGAR S-1 / F-1 IPO Registration Filings API',
+    category: 'Startups & Funding',
+    pricePerItemUsd: 0.002,
+    description:
+      'Search and extract live US SEC EDGAR IPO registration statements (S-1, S-1/A, F-1, F-1/A) and final IPO prospectuses (424B4) with CIK, ticker, SIC codes, business/incorporation states, and direct EDGAR filing URLs via the official SEC EFTS API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC registration or prospectus form type to retrieve: 'ALL_IPO' (S-1, S-1/A, F-1, F-1/A), 'S-1', 'S-1/A', 'F-1', or '424B4'.",
+          enum: ['ALL_IPO', 'S-1', 'S-1/A', 'F-1', '424B4'],
+          default: 'ALL_IPO',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query against SEC EDGAR filings (company name, ticker, or prospectus keywords such as 'biotech', 'semiconductor', or 'AI').",
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state or SEC EDGAR location code filter (e.g., 'CA', 'NY', 'TX', 'MA', 'DE'). Leave empty for all jurisdictions.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC EDGAR IPO filing records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'usgs_earthquakes_catastrophe',
+    slug: 'usgs-earthquakes-catastrophe',
+    title: 'USGS Global Seismic & Catastrophe Underwriting API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US Geological Survey (USGS) FDSN Event Web Service GeoJSON API for global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, and PAGER catastrophe alert levels ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        lookbackDays: {
+          type: 'integer',
+          description:
+            'Number of UTC days before run start to query (1 to 3,650 days). Used to compute starttime and endtime when explicit timestamps are not supplied.',
+          default: 30,
+          minimum: 1,
+          maximum: 3650,
+        },
+        minMagnitude: {
+          type: 'number',
+          description:
+            'Minimum earthquake magnitude threshold (0.0 to 10.0). Default 4.5 targets globally significant and insurance-relevant seismic events.',
+          default: 4.5,
+          minimum: 0,
+          maximum: 10,
+        },
+        maxMagnitude: {
+          type: 'number',
+          description: 'Optional upper magnitude bound (0.0 to 10.0). Set to 0 to disable upper magnitude filtering.',
+          default: 0,
+          minimum: 0,
+          maximum: 10,
+        },
+        alertLevel: {
+          type: 'string',
+          description:
+            "Optional USGS PAGER fatality/economic loss alert level filter ('green', 'yellow', 'orange', 'red'), or leave empty for all events.",
+          enum: ['', 'green', 'yellow', 'orange', 'red'],
+          default: '',
+        },
+        tsunamiOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, retains only seismic events flagged with a tsunami advisory/warning (tsunami=1).',
+          default: false,
+        },
+        orderBy: {
+          type: 'string',
+          description:
+            "Sort order supported by the USGS FDSN Event API: newest first ('time'), largest magnitude first ('magnitude'), oldest first ('time-asc'), or smallest first ('magnitude-asc').",
+          enum: ['time', 'magnitude', 'time-asc', 'magnitude-asc'],
+          default: 'time',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized USGS earthquake records to extract and push to the dataset (1 to 5,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 5000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'huggingface_models_spaces_intel',
+    slug: 'huggingface-models-spaces-intel',
+    title: 'HuggingFace Models & AI Spaces Analytics API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official HuggingFace Hub REST API across public AI models and hosted Spaces with Link-header pagination, downloads, likes, trending scores, pipeline/SDK tags, gating status, and repository file counts ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        resourceType: {
+          type: 'string',
+          description:
+            "HuggingFace Hub endpoint to query: 'models' (Model Hub repositories) or 'spaces' (hosted ML applications).",
+          enum: ['models', 'spaces'],
+          default: 'models',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional search query passed to the HuggingFace Hub API 'search' parameter (e.g., 'deepseek', 'qwen', 'whisper', 'rag').",
+          default: '',
+        },
+        authorFilter: {
+          type: 'string',
+          description:
+            "Optional HuggingFace user or organization slug passed to the API 'author' parameter (e.g., 'deepseek-ai', 'meta-llama', 'Qwen', 'google').",
+          default: '',
+        },
+        pipelineTag: {
+          type: 'string',
+          description:
+            "Optional HuggingFace 'filter' tag: model pipeline tag (e.g., 'text-generation', 'image-text-to-text', 'feature-extraction') or Space SDK/tag (e.g., 'gradio', 'streamlit', 'docker').",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description: 'Metric used by the HuggingFace Hub API to sort results in descending order.',
+          enum: ['trendingScore', 'downloads', 'likes', 'lastModified'],
+          default: 'trendingScore',
+        },
+        minLikes: {
+          type: 'integer',
+          description:
+            'Minimum HuggingFace likes threshold applied cleanly after fetch (0 to 1,000,000). Set to 0 to include all matching repositories.',
+          default: 0,
+          minimum: 0,
+          maximum: 1000000,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized HuggingFace Hub records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'osv_supply_chain_vuln_intel',
+    slug: 'osv-supply-chain-vuln-intel',
+    title: 'OSV.dev Open-Source Supply Chain CVE Compliance API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official OSV.dev Vulnerability Database API for open-source supply-chain CVE advisories, CVSS vectors, CWE IDs, SBOM audit records, and fixed remediation versions across PyPI, npm, Go, crates.io, Maven, NuGet, and RubyGems ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        packages: {
+          type: 'array',
+          description:
+            "Packages to query in OSV.dev (e.g., 'urllib3', 'pypi:urllib3', 'npm:lodash', 'Go:golang.org/x/net', 'Maven:org.apache.logging.log4j:log4j-core'). Bare package names use the selected Default Ecosystem. Defaults to ['urllib3', 'requests', 'cryptography'] when empty.",
+          items: { type: 'string' },
+          default: ['urllib3', 'requests', 'cryptography'],
+        },
+        ecosystem: {
+          type: 'string',
+          description:
+            "Default OSV.dev package ecosystem applied to bare package names without an 'ecosystem:' prefix.",
+          enum: ['PyPI', 'npm', 'Go', 'crates.io', 'Maven', 'NuGet', 'RubyGems'],
+          default: 'PyPI',
+        },
+        severityFilter: {
+          type: 'string',
+          description:
+            'Optional advisory severity filter (CRITICAL, HIGH, MODERATE, or LOW). Leave blank to include all severities.',
+          enum: ['', 'CRITICAL', 'HIGH', 'MODERATE', 'LOW'],
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated OSV advisory records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_faers_drug_events',
+    slug: 'openfda-faers-drug-events',
+    title: 'FDA FAERS Drug Adverse Events & Safety Signals',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US FDA Adverse Event Reporting System (FAERS) via OpenFDA Drug Event API for suspect drugs, MedDRA reactions, seriousness outcomes, country codes, and patient demographics with Lucene filtering ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FAERS adverse event reports to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional raw OpenFDA Lucene search clause (e.g., patient.drug.openfda.generic_name:"SEMAGLUTIDE" OR patient.drug.medicinalproduct:"OZEMPIC", or receivedate:[20250101 TO 20261231]). Combined with AND alongside active filters.',
+          default: '',
+        },
+        drugName: {
+          type: 'string',
+          description:
+            'Optional medicinal product name filter (e.g., \'OZEMPIC\', \'HUMIRA\', \'ELIQUIS\', \'ASPIRIN\'). Queries patient.drug.medicinalproduct:"<val>".',
+          default: '',
+        },
+        reactionTerm: {
+          type: 'string',
+          description:
+            'Optional MedDRA Preferred Term adverse reaction filter (e.g., \'Nausea\', \'Headache\', \'Fatigue\', \'Rash\'). Queries patient.reaction.reactionmeddrapt:"<val>".',
+          default: '',
+        },
+        countryCode: {
+          type: 'string',
+          description:
+            "Optional 2-letter ISO country code where the event occurred (e.g., 'US', 'GB', 'CA', 'JP', 'DE'). Normalized to uppercase for occurcountry:<VAL>.",
+          default: '',
+        },
+        seriousOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, filters exclusively for serious adverse event reports (serious:1: death, hospitalization, life-threatening, disability, or congenital anomaly).',
+          default: false,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -2952,7 +3273,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 55 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 61 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -3031,7 +3352,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 57 MCP tool definitions (2 helper meta-tools + 55 Apify Actor tools).
+ * Returns all 63 MCP tool definitions (2 helper meta-tools + 61 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

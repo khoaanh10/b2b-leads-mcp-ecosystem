@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **55 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **61 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **55 typed convenience methods:** Full autocomplete for every Actor.
+- **61 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 55 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 61 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 55 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 61 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 55 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 61 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 55 Actors in One Line)
+#### FastMCP Server (All 61 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 55 Actors with Pay-Per-Event pricing
+# List all 61 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 55 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 61 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -204,6 +204,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 53 | [`defillama-yields-tvl-intel`](https://apify.com/murmuring_booth/defillama-yields-tvl-intel) | `$0.0020` | `fetch_defillama_tvl_yields` | DefiLlama public JSON APIs for DeFi protocol TVL, 1d/7d flows, audits & cross-chain yield pool APY, base/reward yields & IL risk |
 | 54 | [`cpsc-product-recalls`](https://apify.com/murmuring_booth/cpsc-product-recalls) | `$0.0020` | `search_cpsc_recalls` | Official US CPSC SaferProducts.gov consumer product recalls, hazards, injuries, units affected, manufacturers, importers & retailers |
 | 55 | [`arxiv-ai-research-preprints`](https://apify.com/murmuring_booth/arxiv-ai-research-preprints) | `$0.0020` | `search_arxiv_preprints` | Official arXiv Atom API AI, ML, NLP, CV & quant preprints with titles, abstracts, authors, categories, DOIs, dates & PDF links |
+| 56 | [`openfda-drugs-approvals-nda`](https://apify.com/murmuring_booth/openfda-drugs-approvals-nda) | `$0.0020` | `search_openfda_drug_approvals` | Official OpenFDA Drugs@FDA NDA, ANDA & BLA drug approvals with sponsors, brands, active ingredients, dosage forms & approval dates |
+| 57 | [`sec-s1-ipo-filings`](https://apify.com/murmuring_booth/sec-s1-ipo-filings) | `$0.0020` | `fetch_sec_s1_ipo_filings` | Live SEC EDGAR S-1, S-1/A, F-1 & 424B4 IPO registration filings with CIKs, tickers, SIC codes, states & EDGAR URLs |
+| 58 | [`usgs-earthquakes-catastrophe`](https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe) | `$0.0020` | `fetch_usgs_seismic_events` | Official USGS FDSN GeoJSON global earthquake, tsunami advisory, ShakeMap MMI/CDI intensity & PAGER catastrophe alert feed |
+| 59 | [`huggingface-models-spaces-intel`](https://apify.com/murmuring_booth/huggingface-models-spaces-intel) | `$0.0020` | `search_huggingface_hub` | Official HuggingFace Hub REST API for trending AI models & Spaces with downloads, likes, pipeline/SDK tags & gating flags |
+| 60 | [`osv-supply-chain-vuln-intel`](https://apify.com/murmuring_booth/osv-supply-chain-vuln-intel) | `$0.0020` | `audit_osv_package_vulns` | Official OSV.dev REST API open-source supply-chain CVEs, CVSS vectors, CWE IDs & fixed remediation versions across 7 ecosystems |
+| 61 | [`openfda-faers-drug-events`](https://apify.com/murmuring_booth/openfda-faers-drug-events) | `$0.0020` | `scrape_openfda_faers_events` | Official OpenFDA FAERS drug adverse event safety reports with suspect drugs, MedDRA reactions, seriousness flags & patient demographics |
 
 ---
 
