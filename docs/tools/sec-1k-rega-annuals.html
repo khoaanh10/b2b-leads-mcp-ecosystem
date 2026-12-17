@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form 1-K Reg A Annual Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Form 1-K &amp; 1-K/A Regulation A annual reports via official EFTS search and Archives XML/HTML: issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag, and summary excerpts. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-1k-rega-annuals.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form 1-K Reg A Annual Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Form 1-K &amp; 1-K/A Regulation A annual reports via official EFTS search and Archives XML/HTML: issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag, and summary excerpts. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-1k-rega-annuals.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form 1-K Reg A Annual Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Form 1-K &amp; 1-K/A Regulation A annual reports via official EFTS search and Archives XML/HTML: issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag, and summary excerpts. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form 1-K Reg A Annual Reports API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports via official EFTS search and Archives XML/HTML: issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag, and summary excerpts.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-1k-rega-annuals.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-1k-rega-annuals"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form 1-K Reg A Annual Reports API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form 1-K Reg A Annual Reports API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-1k-rega-annuals straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">198 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-1k-rega-annuals</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">25 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form 1-K Reg A Annual Reports API</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Form 1-K &amp; 1-K/A Regulation A annual reports via official EFTS search and Archives XML/HTML: issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag, and summary excerpts.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-1k-rega-annuals" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (25)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-1k-rega-annuals</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC Form 1-K &amp; 1-K/A Reg A Search — Queries Regulation A Tier 2 annual and special financial reports across 90d, 1y, or 3y UTC windows with formFilter (ALL_1K, INITIAL_1K, AMENDED_1KA).</li><li>Dual XML + Part II HTML Narrative Extraction — Combines structured &lt;edgarSubmission&gt; XML metadata with streamed Part II narrative HTML parsing (EXPLANATORY NOTE / ITEM 1. BUSINESS) and cover fallback.</li><li>Issuer Entity, EIN &amp; Securities Metadata — Extracts companyName, 10-digit CIK, jurisdiction, irsEin, ISO fiscalYearEnd, formIndication, issuedSecuritiesTitle, city, stateOrCountry, phoneNumber, and shellCompanyFlag.</li><li>Keyword &amp; Issuer Screening — Supports SEC EDGAR full-text searchQuery (Series, real estate, revenue, shares) and case-insensitive issuerFilter substring matching.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-1k-rega-annuals</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (25 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 25)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (25 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>companyName</th><th>jurisdiction</th><th>fiscalYearEnd</th><th>issuedSecuritiesTitle</th><th>stateOrCountry</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-02">2026-12-02</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Masterworks Vault 6, LLC">Masterworks Vault 6, LLC</td><td class="cell-truncate" title="DE">DE</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td><td class="cell-truncate" title="Series 556 Class A Ordinary Shares">Series 556 Class A Ordinary Shares</td><td class="cell-truncate" title="NY">NY</td></tr>
+<tr><td class="cell-truncate" title="2026-12-01">2026-12-01</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Circle of Wealth Fund III LLC">Circle of Wealth Fund III LLC</td><td class="cell-truncate" title="ID">ID</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td><td class="cell-truncate" title="Units of Membership Interest">Units of Membership Interest</td><td class="cell-truncate" title="ID">ID</td></tr>
+<tr><td class="cell-truncate" title="2026-11-16">2026-11-16</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="GATC HEALTH CORP">GATC HEALTH CORP</td><td class="cell-truncate" title="WY">WY</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td><td class="cell-truncate" title="Common Stock, par value $.0001">Common Stock, par value $.0001</td><td class="cell-truncate" title="UT">UT</td></tr>
+<tr><td class="cell-truncate" title="2026-11-09">2026-11-09</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Fanbase Social Media, Inc.">Fanbase Social Media, Inc.</td><td class="cell-truncate" title="DE">DE</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td><td class="cell-truncate" title="Class B Non-Voting Common Stock">Class B Non-Voting Common Stock</td><td class="cell-truncate" title="GA">GA</td></tr>
+<tr><td class="cell-truncate" title="2026-11-04">2026-11-04</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="IdentifySensors Biologics Corp.">IdentifySensors Biologics Corp.</td><td class="cell-truncate" title="DE">DE</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="Common Stock">Common Stock</td><td class="cell-truncate" title="OH">OH</td></tr>
+<tr><td class="cell-truncate" title="2026-10-29">2026-10-29</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="PRC Equity Fund I, LLC">PRC Equity Fund I, LLC</td><td class="cell-truncate" title="NV">NV</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td><td class="cell-truncate" title="Class A Interests">Class A Interests</td><td class="cell-truncate" title="TX">TX</td></tr>
+<tr><td class="cell-truncate" title="2026-10-29">2026-10-29</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Wellstreet Financial, Inc.">Wellstreet Financial, Inc.</td><td class="cell-truncate" title="GA">GA</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="Wellstreet Common Shares">Wellstreet Common Shares</td><td class="cell-truncate" title="GA">GA</td></tr>
+<tr><td class="cell-truncate" title="2026-10-28">2026-10-28</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Baker Global Asset Management Inc.">Baker Global Asset Management Inc.</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="Common Stock">Common Stock</td><td class="cell-truncate" title="FL">FL</td></tr>
+<tr><td class="cell-truncate" title="2026-10-27">2026-10-27</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Sparx Holdings Group, Inc.">Sparx Holdings Group, Inc.</td><td class="cell-truncate" title="NV">NV</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="Common Stock">Common Stock</td><td class="cell-truncate" title="RI">RI</td></tr>
+<tr><td class="cell-truncate" title="2026-10-26">2026-10-26</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Wellstreet Senior Living, Inc.">Wellstreet Senior Living, Inc.</td><td class="cell-truncate" title="GA">GA</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="SL Preferred Shares">SL Preferred Shares</td><td class="cell-truncate" title="GA">GA</td></tr>
+<tr><td class="cell-truncate" title="2026-10-26">2026-10-26</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Wellstreet Realty, Inc.">Wellstreet Realty, Inc.</td><td class="cell-truncate" title="GA">GA</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="Wellstreet Housing Bonds">Wellstreet Housing Bonds</td><td class="cell-truncate" title="GA">GA</td></tr>
+<tr><td class="cell-truncate" title="2026-10-26">2026-10-26</td><td class="cell-truncate" title="1-K">1-K</td><td class="cell-truncate" title="Coyuchi, Inc.">Coyuchi, Inc.</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="2024-12-31">2024-12-31</td><td class="cell-truncate" title="Series C Preferred Stock; Common Stock issuable upon conversion of Series C Preferred Stock">Series C Preferred Stock; Common Stock issuable upon conversion of Series C Preferred Stock</td><td class="cell-truncate" title="CA">CA</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-055024&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002074702&quot;,
+    &quot;companyName&quot;: &quot;Masterworks Vault 6, LLC&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;39-2607186&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Special Financial Report for the fiscal year&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Series 556 Class A Ordinary Shares&quot;,
+    &quot;city&quot;: &quot;NEW YORK&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phoneNumber&quot;: &quot;203-518-5172&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Masterworks Vault 6, LLC filed Form 1-K (Special Financial Report for the fiscal year) for fiscal year ended 2025-12-31. Organized in DE; principal office in NEW YORK, NY 10007. Regulation A securities: Series 556 Class A Ordinary Shares.&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-02&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2074702/000149315226055024/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-125516&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001762825&quot;,
+    &quot;companyName&quot;: &quot;Circle of Wealth Fund III LLC&quot;,
+    &quot;jurisdiction&quot;: &quot;ID&quot;,
+    &quot;irsEin&quot;: &quot;83-2684731&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Units of Membership Interest&quot;,
+    &quot;city&quot;: &quot;COEUR D&#x27;ALENE&quot;,
+    &quot;stateOrCountry&quot;: &quot;ID&quot;,
+    &quot;phoneNumber&quot;: &quot;800-341-9918&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Circle of Wealth Fund III LLC filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in ID; principal office in COEUR D&#x27;ALENE, ID 83814. Regulation A securities: Units of Membership Interest.&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1762825/000121390026125516/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001096906-26-001751&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001822995&quot;,
+    &quot;companyName&quot;: &quot;GATC HEALTH CORP&quot;,
+    &quot;jurisdiction&quot;: &quot;WY&quot;,
+    &quot;irsEin&quot;: &quot;85-1074632&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Stock, par value $.0001&quot;,
+    &quot;city&quot;: &quot;IRVINE&quot;,
+    &quot;stateOrCountry&quot;: &quot;UT&quot;,
+    &quot;phoneNumber&quot;: &quot;949-260-8070&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;GATC HEALTH CORP filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in WY; principal office in IRVINE, UT 92614. Regulation A securities: Common Stock, par value $.0001. Summary info: File No. 024-11582, aggregate offering price $18900.00.&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1822995/000109690626001751/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-124010&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001826213&quot;,
+    &quot;companyName&quot;: &quot;Fanbase Social Media, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;83-0712016&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class B Non-Voting Common Stock&quot;,
+    &quot;city&quot;: &quot;ATLANTA&quot;,
+    &quot;stateOrCountry&quot;: &quot;GA&quot;,
+    &quot;phoneNumber&quot;: &quot;404-394-9010&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Fanbase Social Media, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in ATLANTA, GA 30318. Regulation A securities: Class B Non-Voting Common Stock. Summary info: File No. 024-12394, aggregate offering price $17000000.15.&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-09&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1826213/000110465926124010/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-008283&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001817371&quot;,
+    &quot;companyName&quot;: &quot;IdentifySensors Biologics Corp.&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;85-1615176&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Stock&quot;,
+    &quot;city&quot;: &quot;SHAKER HEIGHTS&quot;,
+    &quot;stateOrCountry&quot;: &quot;OH&quot;,
+    &quot;phoneNumber&quot;: &quot;216-543-3031&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;IdentifySensors Biologics Corp. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in DE; principal office in SHAKER HEIGHTS, OH 44122. Regulation A securities: Common Stock.&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-04&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1817371/000168316826008283/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001829126-26-011767&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002033295&quot;,
+    &quot;companyName&quot;: &quot;PRC Equity Fund I, LLC&quot;,
+    &quot;jurisdiction&quot;: &quot;NV&quot;,
+    &quot;irsEin&quot;: &quot;99-3256668&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class A Interests&quot;,
+    &quot;city&quot;: &quot;ARLINGTON&quot;,
+    &quot;stateOrCountry&quot;: &quot;TX&quot;,
+    &quot;phoneNumber&quot;: &quot;682-518-9416&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;PRC Equity Fund I, LLC filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in NV; principal office in ARLINGTON, TX 76005. Regulation A securities: Class A Interests.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-29&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2033295/000182912626011767/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-049120&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002007516&quot;,
+    &quot;companyName&quot;: &quot;Wellstreet Financial, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;GA&quot;,
+    &quot;irsEin&quot;: &quot;93-2330985&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Wellstreet Common Shares&quot;,
+    &quot;city&quot;: &quot;ALPHARETTA&quot;,
+    &quot;stateOrCountry&quot;: &quot;GA&quot;,
+    &quot;phoneNumber&quot;: &quot;678-646-6791&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Wellstreet Financial, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in GA; principal office in ALPHARETTA, GA 30022. Regulation A securities: Wellstreet Common Shares.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-29&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2007516/000149315226049120/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-113392&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001904616&quot;,
+    &quot;companyName&quot;: &quot;Baker Global Asset Management Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;NY&quot;,
+    &quot;irsEin&quot;: &quot;11-2432960&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Stock&quot;,
+    &quot;city&quot;: &quot;PENSACOLA&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phoneNumber&quot;: &quot;516-931-1090&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Baker Global Asset Management Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in NY; principal office in PENSACOLA, FL 32502. Regulation A securities: Common Stock.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-28&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1904616/000121390026113392/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001874138-26-000006&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001874138&quot;,
+    &quot;companyName&quot;: &quot;Sparx Holdings Group, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;NV&quot;,
+    &quot;irsEin&quot;: &quot;92-3402117&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Stock&quot;,
+    &quot;city&quot;: &quot;North Providence&quot;,
+    &quot;stateOrCountry&quot;: &quot;RI&quot;,
+    &quot;phoneNumber&quot;: &quot;4018309878&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Sparx Holdings Group, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in NV; principal office in North Providence, RI 02904. Regulation A securities: Common Stock.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-27&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1874138/000187413826000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-048473&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002054462&quot;,
+    &quot;companyName&quot;: &quot;Wellstreet Senior Living, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;GA&quot;,
+    &quot;irsEin&quot;: &quot;33-2491661&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;SL Preferred Shares&quot;,
+    &quot;city&quot;: &quot;ALPHARETTA&quot;,
+    &quot;stateOrCountry&quot;: &quot;GA&quot;,
+    &quot;phoneNumber&quot;: &quot;678-646-6791&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Wellstreet Senior Living, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in GA; principal office in ALPHARETTA, GA 30022. Regulation A securities: SL Preferred Shares.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-26&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2054462/000149315226048473/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-048470&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002041878&quot;,
+    &quot;companyName&quot;: &quot;Wellstreet Realty, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;GA&quot;,
+    &quot;irsEin&quot;: &quot;99-2029747&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Wellstreet Housing Bonds&quot;,
+    &quot;city&quot;: &quot;ALPHARETTA&quot;,
+    &quot;stateOrCountry&quot;: &quot;GA&quot;,
+    &quot;phoneNumber&quot;: &quot;678-646-6791&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Wellstreet Realty, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in GA; principal office in ALPHARETTA, GA 30022. Regulation A securities: Wellstreet Housing Bonds.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-26&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2041878/000149315226048470/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-048295&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001928494&quot;,
+    &quot;companyName&quot;: &quot;Coyuchi, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;CA&quot;,
+    &quot;irsEin&quot;: &quot;68-0263042&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2024-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Series C Preferred Stock; Common Stock issuable upon conversion of Series C Preferred Stock&quot;,
+    &quot;city&quot;: &quot;San Francisco&quot;,
+    &quot;stateOrCountry&quot;: &quot;CA&quot;,
+    &quot;phoneNumber&quot;: &quot;888-418-8847&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Coyuchi, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2024-12-31. Organized in CA; principal office in San Francisco, CA 94133. Regulation A securities: Series C Preferred Stock; Common Stock issuable upon conversion of Series C Preferred Stock. Summary info: File No. 024-11888, aggregate offering price $48000000.00, platform/agent Dalmore Group, LLC.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-26&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1928494/000149315226048295/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001096906-26-001558&quot;,
+    &quot;formType&quot;: &quot;1-K/A&quot;,
+    &quot;cik&quot;: &quot;0001991519&quot;,
+    &quot;companyName&quot;: &quot;Robert Ventures Holdings LLC&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;88-2522056&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Bond&quot;,
+    &quot;city&quot;: &quot;WILMINGTON&quot;,
+    &quot;stateOrCountry&quot;: &quot;DE&quot;,
+    &quot;phoneNumber&quot;: &quot;302-404-6341&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Robert Ventures Holdings LLC filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in WILMINGTON, DE 19802. Regulation A securities: Bond. Summary info: File No. 24R-00966.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1991519/000109690626001558/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-108613&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001902337&quot;,
+    &quot;companyName&quot;: &quot;Naqi Logix Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;A1&quot;,
+    &quot;irsEin&quot;: &quot;99-1369960&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Stock&quot;,
+    &quot;city&quot;: &quot;West Vancouver&quot;,
+    &quot;stateOrCountry&quot;: &quot;A1&quot;,
+    &quot;phoneNumber&quot;: &quot;888-627-4564&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Naqi Logix Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in A1; principal office in West Vancouver, A1 V7T 1A2. Regulation A securities: Common Stock. Summary info: File No. 024-12535, aggregate offering price $776410.00, platform/agent StartEngine.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-13&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1902337/000121390026108613/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-106851&quot;,
+    &quot;formType&quot;: &quot;1-K/A&quot;,
+    &quot;cik&quot;: &quot;0002016678&quot;,
+    &quot;companyName&quot;: &quot;Bequest Bonds I, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;99-1995030&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class A Bonds, Class B Bonds, Class C Bonds, Class D Bonds, Class E Bonds, Class F Bonds&quot;,
+    &quot;city&quot;: &quot;Sarasota&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phoneNumber&quot;: &quot;941-957-9979&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Bequest Bonds I, Inc. filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in Sarasota, FL 34236. Regulation A securities: Class A Bonds, Class B Bonds, Class C Bonds, Class D Bonds, Class E Bonds, Class F Bonds. Summary info: File No. 24R-00981.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-05&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2016678/000121390026106851/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002014151-26-000003&quot;,
+    &quot;formType&quot;: &quot;1-K/A&quot;,
+    &quot;cik&quot;: &quot;0002014151&quot;,
+    &quot;companyName&quot;: &quot;Financial Agency Group&quot;,
+    &quot;jurisdiction&quot;: &quot;FL&quot;,
+    &quot;irsEin&quot;: &quot;32-0764142&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-03-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Stock, $0.0001 par value per share&quot;,
+    &quot;city&quot;: &quot;ORLANDO&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phoneNumber&quot;: &quot;205-827-2020&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Financial Agency Group filed Form 1-K/A (Annual Report) for fiscal year ended 2026-03-31. Organized in FL; principal office in ORLANDO, FL 32801. Regulation A securities: Common Stock, $0.0001 par value per share. Summary info: File No. 24R-01048.&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2014151/000201415126000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001079973-26-001285&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001690455&quot;,
+    &quot;companyName&quot;: &quot;FEEL THE WORLD, INC.&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;27-4419848&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class A Voting Common Stock&quot;,
+    &quot;city&quot;: &quot;BROOMFIELD&quot;,
+    &quot;stateOrCountry&quot;: &quot;CO&quot;,
+    &quot;phoneNumber&quot;: &quot;303-447-3100&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;FEEL THE WORLD, INC. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in BROOMFIELD, CO 80021. Regulation A securities: Class A Voting Common Stock.&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-25&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1690455/000107997326001285/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001096906-26-001420&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001953442&quot;,
+    &quot;companyName&quot;: &quot;Water On Demand, Inc.&quot;,
+    &quot;jurisdiction&quot;: &quot;TX&quot;,
+    &quot;irsEin&quot;: &quot;75-2928322&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common&quot;,
+    &quot;city&quot;: &quot;CLEARWATER&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phoneNumber&quot;: &quot;727-428-9800&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Water On Demand, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in TX; principal office in CLEARWATER, FL 33755. Regulation A securities: Common.&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-24&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1953442/000109690626001420/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-102689&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001898722&quot;,
+    &quot;companyName&quot;: &quot;Modern Mining Technology Corp.&quot;,
+    &quot;jurisdiction&quot;: &quot;A1&quot;,
+    &quot;irsEin&quot;: &quot;98-1755335&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Special Financial Report for the fiscal year&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Common Shares&quot;,
+    &quot;city&quot;: &quot;Vancouver&quot;,
+    &quot;stateOrCountry&quot;: &quot;A1&quot;,
+    &quot;phoneNumber&quot;: &quot;984-235-6778&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Modern Mining Technology Corp. filed Form 1-K (Special Financial Report for the fiscal year) for fiscal year ended 2025-12-31. Organized in A1; principal office in Vancouver, A1 V6E 4N7. Regulation A securities: Common Shares.&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-23&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1898722/000121390026102689/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-041968&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002016561&quot;,
+    &quot;companyName&quot;: &quot;OLD GLORY HOLDING COMPANY&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;31-1210180&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class B Common Stock&quot;,
+    &quot;city&quot;: &quot;Oklahoma City&quot;,
+    &quot;stateOrCountry&quot;: &quot;OK&quot;,
+    &quot;phoneNumber&quot;: &quot;888-446-5345&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;OLD GLORY HOLDING COMPANY filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in Oklahoma City, OK 14489. Regulation A securities: Class B Common Stock.&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-09&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2016561/000149315226041968/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001829126-26-009702&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002078250&quot;,
+    &quot;companyName&quot;: &quot;COMPOUND REAL ESTATE BONDS II INC.&quot;,
+    &quot;jurisdiction&quot;: &quot;FL&quot;,
+    &quot;irsEin&quot;: &quot;39-3048580&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-06-30&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Compound Bonds&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;stateOrCountry&quot;: &quot;NY&quot;,
+    &quot;phoneNumber&quot;: &quot;800-560-5215&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;COMPOUND REAL ESTATE BONDS II INC. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in FL; principal office in New York, NY 10036. Regulation A securities: Compound Bonds.&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-03&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2078250/000182912626009702/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-006867&quot;,
+    &quot;formType&quot;: &quot;1-K/A&quot;,
+    &quot;cik&quot;: &quot;0001744448&quot;,
+    &quot;companyName&quot;: &quot;My Racehorse CA LLC&quot;,
+    &quot;jurisdiction&quot;: &quot;NV&quot;,
+    &quot;irsEin&quot;: &quot;83-0848007&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Series LLC Interests&quot;,
+    &quot;city&quot;: &quot;Lexington&quot;,
+    &quot;stateOrCountry&quot;: &quot;KY&quot;,
+    &quot;phoneNumber&quot;: &quot;909-740-9175&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;My Racehorse CA LLC filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in NV; principal office in Lexington, KY 40509. Regulation A securities: Series LLC Interests. Summary info: File No. 24R-00208.&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-02&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1744448/000168316826006867/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-006806&quot;,
+    &quot;formType&quot;: &quot;1-K/A&quot;,
+    &quot;cik&quot;: &quot;0001744448&quot;,
+    &quot;companyName&quot;: &quot;My Racehorse CA LLC&quot;,
+    &quot;jurisdiction&quot;: &quot;NV&quot;,
+    &quot;irsEin&quot;: &quot;83-0848007&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Series LLC Interests&quot;,
+    &quot;city&quot;: &quot;Lexington&quot;,
+    &quot;stateOrCountry&quot;: &quot;KY&quot;,
+    &quot;phoneNumber&quot;: &quot;909-740-9175&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;My Racehorse CA LLC filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in NV; principal office in Lexington, KY 40509. Regulation A securities: Series LLC Interests. Summary info: File No. 24R-00208.&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-31&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1744448/000168316826006806/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001477932-26-005303&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0001861089&quot;,
+    &quot;companyName&quot;: &quot;ANDREW ARROYO REAL ESTATE INC.&quot;,
+    &quot;jurisdiction&quot;: &quot;DE&quot;,
+    &quot;irsEin&quot;: &quot;85-2103542&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class A Common Stock, issued pursuant to Regulation CF, par value $0.0005 101,884 common shares issued and outstanding as of filing date.&quot;,
+    &quot;city&quot;: &quot;San Diego&quot;,
+    &quot;stateOrCountry&quot;: &quot;CA&quot;,
+    &quot;phoneNumber&quot;: &quot;888-322-4368&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;ANDREW ARROYO REAL ESTATE INC. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in San Diego, CA 92130. Regulation A securities: Class A Common Stock, issued pursuant to Regulation CF, par value $0.0005 101,884 common shares issued and outstanding as of filing date..&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-28&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1861089/000147793226005303/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-095032&quot;,
+    &quot;formType&quot;: &quot;1-K&quot;,
+    &quot;cik&quot;: &quot;0002083196&quot;,
+    &quot;companyName&quot;: &quot;Indicia Corporation&quot;,
+    &quot;jurisdiction&quot;: &quot;FL&quot;,
+    &quot;irsEin&quot;: &quot;33-4828999&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;formIndication&quot;: &quot;Annual Report&quot;,
+    &quot;issuedSecuritiesTitle&quot;: &quot;Class A Common&quot;,
+    &quot;city&quot;: &quot;Ormond Beach&quot;,
+    &quot;stateOrCountry&quot;: &quot;FL&quot;,
+    &quot;phoneNumber&quot;: &quot;386-404-8817&quot;,
+    &quot;shellCompanyFlag&quot;: false,
+    &quot;summaryExcerpt&quot;: &quot;Indicia Corporation filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in FL; principal office in Ormond Beach, FL 32174. Regulation A securities: Class A Common.&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-28&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2083196/000121390026095032/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:50.996765+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-1k-rega-annuals</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-1k-rega-annuals/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;formFilter&quot;: &quot;ALL_1K&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;issuerFilter&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;1y&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_1K&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-1k-rega-annuals&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_1K&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-1k-rega-annuals&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-1k-rega-annuals/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_1K&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-1k-rega-annuals&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-1k-rega-annuals/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_1K&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;issuerFilter&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;1y&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-1k-rega-annuals&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-1k-rega-annuals</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_1K">ALL_1K</td><td>Regulation A annual report filing filter: &#x27;ALL_1K&#x27; (1-K and 1-K/A amendments), &#x27;INITIAL_1K&#x27; (initial Form 1-K only), or &#x27;AMENDED_1KA&#x27; (amended Form 1-K/A only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text EFTS search query (&#x27;q&#x27; parameter), such as &#x27;Series&#x27;, &#x27;real estate&#x27;, &#x27;revenue&#x27;, or &#x27;shares&#x27;. Leave blank to stream all recent Form 1-K filings.</td></tr>
+<tr><td class="cell-mono">issuerFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against companyName / issuerName (e.g., &#x27;Masterworks&#x27;, &#x27;Legion M&#x27;, &#x27;Pacaso&#x27;).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1y">1y</td><td>Lookback window from today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Form 1-K records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form 1-K Reg A Annual Reports API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form 1-K Reg A Annual Reports API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-1k-rega-annuals straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form 1-K Reg A Annual Reports API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-1k-rega-annuals" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 198 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-reg-a-offerings.html">SEC Reg A+ (Form 1-A) Offerings &amp; Financials API</a></h3>
+    <p>Query live US SEC EDGAR Form 1-A and Form 1-A/A Regulation A+ (&quot;mini-IPO&quot;) offerings via official EFTS search and primary_doc.xml parsing: Tier 1/Tier 2 classification, aggregate offering USD, net proceeds, balance sheet assets/cash, revenue, net income, employees, auditors, broker-dealers, and blue-sky jurisdictions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-reg-a-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-reg-a-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-form-c-crowdfunding.html">SEC Form C Startup Crowdfunding &amp; Financials XML</a></h3>
+    <p>Extract live US SEC EDGAR Form C, C/A, C-U &amp; C-AR Regulation Crowdfunding startup filings via official EFTS search and Archives XML: target &amp; max offering amounts, funding portals, revenue, cash, net income, employees, deadlines, websites, and CEO signers.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form-c-crowdfunding.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form-c-crowdfunding" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="sec-form-d-startup-leads.html">SEC Form D Funded Startups &amp; Executive Leads Scraper</a></h3>
+    <p>Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering sizes, industry group, revenue range, HQ address, direct phone, and executive/founder contacts for Clay, n8n, and Make.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form-d-startup-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form-d-startup-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 198 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001493152-26-055024",
+    "formType": "1-K",
+    "cik": "0002074702",
+    "companyName": "Masterworks Vault 6, LLC",
+    "jurisdiction": "DE",
+    "irsEin": "39-2607186",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Special Financial Report for the fiscal year",
+    "issuedSecuritiesTitle": "Series 556 Class A Ordinary Shares",
+    "city": "NEW YORK",
+    "stateOrCountry": "NY",
+    "phoneNumber": "203-518-5172",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Masterworks Vault 6, LLC filed Form 1-K (Special Financial Report for the fiscal year) for fiscal year ended 2025-12-31. Organized in DE; principal office in NEW YORK, NY 10007. Regulation A securities: Series 556 Class A Ordinary Shares.",
+    "fileDate": "2026-12-02",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2074702/000149315226055024/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-125516",
+    "formType": "1-K",
+    "cik": "0001762825",
+    "companyName": "Circle of Wealth Fund III LLC",
+    "jurisdiction": "ID",
+    "irsEin": "83-2684731",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Units of Membership Interest",
+    "city": "COEUR D'ALENE",
+    "stateOrCountry": "ID",
+    "phoneNumber": "800-341-9918",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Circle of Wealth Fund III LLC filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in ID; principal office in COEUR D'ALENE, ID 83814. Regulation A securities: Units of Membership Interest.",
+    "fileDate": "2026-12-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1762825/000121390026125516/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001096906-26-001751",
+    "formType": "1-K",
+    "cik": "0001822995",
+    "companyName": "GATC HEALTH CORP",
+    "jurisdiction": "WY",
+    "irsEin": "85-1074632",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common Stock, par value $.0001",
+    "city": "IRVINE",
+    "stateOrCountry": "UT",
+    "phoneNumber": "949-260-8070",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "GATC HEALTH CORP filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in WY; principal office in IRVINE, UT 92614. Regulation A securities: Common Stock, par value $.0001. Summary info: File No. 024-11582, aggregate offering price $18900.00.",
+    "fileDate": "2026-11-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1822995/000109690626001751/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-124010",
+    "formType": "1-K",
+    "cik": "0001826213",
+    "companyName": "Fanbase Social Media, Inc.",
+    "jurisdiction": "DE",
+    "irsEin": "83-0712016",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class B Non-Voting Common Stock",
+    "city": "ATLANTA",
+    "stateOrCountry": "GA",
+    "phoneNumber": "404-394-9010",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Fanbase Social Media, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in ATLANTA, GA 30318. Regulation A securities: Class B Non-Voting Common Stock. Summary info: File No. 024-12394, aggregate offering price $17000000.15.",
+    "fileDate": "2026-11-09",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1826213/000110465926124010/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-008283",
+    "formType": "1-K",
+    "cik": "0001817371",
+    "companyName": "IdentifySensors Biologics Corp.",
+    "jurisdiction": "DE",
+    "irsEin": "85-1615176",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common Stock",
+    "city": "SHAKER HEIGHTS",
+    "stateOrCountry": "OH",
+    "phoneNumber": "216-543-3031",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "IdentifySensors Biologics Corp. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in DE; principal office in SHAKER HEIGHTS, OH 44122. Regulation A securities: Common Stock.",
+    "fileDate": "2026-11-04",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1817371/000168316826008283/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001829126-26-011767",
+    "formType": "1-K",
+    "cik": "0002033295",
+    "companyName": "PRC Equity Fund I, LLC",
+    "jurisdiction": "NV",
+    "irsEin": "99-3256668",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class A Interests",
+    "city": "ARLINGTON",
+    "stateOrCountry": "TX",
+    "phoneNumber": "682-518-9416",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "PRC Equity Fund I, LLC filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in NV; principal office in ARLINGTON, TX 76005. Regulation A securities: Class A Interests.",
+    "fileDate": "2026-10-29",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2033295/000182912626011767/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-049120",
+    "formType": "1-K",
+    "cik": "0002007516",
+    "companyName": "Wellstreet Financial, Inc.",
+    "jurisdiction": "GA",
+    "irsEin": "93-2330985",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Wellstreet Common Shares",
+    "city": "ALPHARETTA",
+    "stateOrCountry": "GA",
+    "phoneNumber": "678-646-6791",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Wellstreet Financial, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in GA; principal office in ALPHARETTA, GA 30022. Regulation A securities: Wellstreet Common Shares.",
+    "fileDate": "2026-10-29",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2007516/000149315226049120/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-113392",
+    "formType": "1-K",
+    "cik": "0001904616",
+    "companyName": "Baker Global Asset Management Inc.",
+    "jurisdiction": "NY",
+    "irsEin": "11-2432960",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common Stock",
+    "city": "PENSACOLA",
+    "stateOrCountry": "FL",
+    "phoneNumber": "516-931-1090",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Baker Global Asset Management Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in NY; principal office in PENSACOLA, FL 32502. Regulation A securities: Common Stock.",
+    "fileDate": "2026-10-28",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1904616/000121390026113392/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001874138-26-000006",
+    "formType": "1-K",
+    "cik": "0001874138",
+    "companyName": "Sparx Holdings Group, Inc.",
+    "jurisdiction": "NV",
+    "irsEin": "92-3402117",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common Stock",
+    "city": "North Providence",
+    "stateOrCountry": "RI",
+    "phoneNumber": "4018309878",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Sparx Holdings Group, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in NV; principal office in North Providence, RI 02904. Regulation A securities: Common Stock.",
+    "fileDate": "2026-10-27",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1874138/000187413826000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-048473",
+    "formType": "1-K",
+    "cik": "0002054462",
+    "companyName": "Wellstreet Senior Living, Inc.",
+    "jurisdiction": "GA",
+    "irsEin": "33-2491661",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "SL Preferred Shares",
+    "city": "ALPHARETTA",
+    "stateOrCountry": "GA",
+    "phoneNumber": "678-646-6791",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Wellstreet Senior Living, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in GA; principal office in ALPHARETTA, GA 30022. Regulation A securities: SL Preferred Shares.",
+    "fileDate": "2026-10-26",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2054462/000149315226048473/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-048470",
+    "formType": "1-K",
+    "cik": "0002041878",
+    "companyName": "Wellstreet Realty, Inc.",
+    "jurisdiction": "GA",
+    "irsEin": "99-2029747",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Wellstreet Housing Bonds",
+    "city": "ALPHARETTA",
+    "stateOrCountry": "GA",
+    "phoneNumber": "678-646-6791",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Wellstreet Realty, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in GA; principal office in ALPHARETTA, GA 30022. Regulation A securities: Wellstreet Housing Bonds.",
+    "fileDate": "2026-10-26",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2041878/000149315226048470/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-048295",
+    "formType": "1-K",
+    "cik": "0001928494",
+    "companyName": "Coyuchi, Inc.",
+    "jurisdiction": "CA",
+    "irsEin": "68-0263042",
+    "fiscalYearEnd": "2024-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Series C Preferred Stock; Common Stock issuable upon conversion of Series C Preferred Stock",
+    "city": "San Francisco",
+    "stateOrCountry": "CA",
+    "phoneNumber": "888-418-8847",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Coyuchi, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2024-12-31. Organized in CA; principal office in San Francisco, CA 94133. Regulation A securities: Series C Preferred Stock; Common Stock issuable upon conversion of Series C Preferred Stock. Summary info: File No. 024-11888, aggregate offering price $48000000.00, platform/agent Dalmore Group, LLC.",
+    "fileDate": "2026-10-26",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1928494/000149315226048295/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001096906-26-001558",
+    "formType": "1-K/A",
+    "cik": "0001991519",
+    "companyName": "Robert Ventures Holdings LLC",
+    "jurisdiction": "DE",
+    "irsEin": "88-2522056",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Bond",
+    "city": "WILMINGTON",
+    "stateOrCountry": "DE",
+    "phoneNumber": "302-404-6341",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Robert Ventures Holdings LLC filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in WILMINGTON, DE 19802. Regulation A securities: Bond. Summary info: File No. 24R-00966.",
+    "fileDate": "2026-10-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1991519/000109690626001558/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-108613",
+    "formType": "1-K",
+    "cik": "0001902337",
+    "companyName": "Naqi Logix Inc.",
+    "jurisdiction": "A1",
+    "irsEin": "99-1369960",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common Stock",
+    "city": "West Vancouver",
+    "stateOrCountry": "A1",
+    "phoneNumber": "888-627-4564",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Naqi Logix Inc. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in A1; principal office in West Vancouver, A1 V7T 1A2. Regulation A securities: Common Stock. Summary info: File No. 024-12535, aggregate offering price $776410.00, platform/agent StartEngine.",
+    "fileDate": "2026-10-13",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1902337/000121390026108613/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-106851",
+    "formType": "1-K/A",
+    "cik": "0002016678",
+    "companyName": "Bequest Bonds I, Inc.",
+    "jurisdiction": "DE",
+    "irsEin": "99-1995030",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class A Bonds, Class B Bonds, Class C Bonds, Class D Bonds, Class E Bonds, Class F Bonds",
+    "city": "Sarasota",
+    "stateOrCountry": "FL",
+    "phoneNumber": "941-957-9979",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Bequest Bonds I, Inc. filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in Sarasota, FL 34236. Regulation A securities: Class A Bonds, Class B Bonds, Class C Bonds, Class D Bonds, Class E Bonds, Class F Bonds. Summary info: File No. 24R-00981.",
+    "fileDate": "2026-10-05",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2016678/000121390026106851/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0002014151-26-000003",
+    "formType": "1-K/A",
+    "cik": "0002014151",
+    "companyName": "Financial Agency Group",
+    "jurisdiction": "FL",
+    "irsEin": "32-0764142",
+    "fiscalYearEnd": "2026-03-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common Stock, $0.0001 par value per share",
+    "city": "ORLANDO",
+    "stateOrCountry": "FL",
+    "phoneNumber": "205-827-2020",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Financial Agency Group filed Form 1-K/A (Annual Report) for fiscal year ended 2026-03-31. Organized in FL; principal office in ORLANDO, FL 32801. Regulation A securities: Common Stock, $0.0001 par value per share. Summary info: File No. 24R-01048.",
+    "fileDate": "2026-10-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2014151/000201415126000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001079973-26-001285",
+    "formType": "1-K",
+    "cik": "0001690455",
+    "companyName": "FEEL THE WORLD, INC.",
+    "jurisdiction": "DE",
+    "irsEin": "27-4419848",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class A Voting Common Stock",
+    "city": "BROOMFIELD",
+    "stateOrCountry": "CO",
+    "phoneNumber": "303-447-3100",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "FEEL THE WORLD, INC. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in BROOMFIELD, CO 80021. Regulation A securities: Class A Voting Common Stock.",
+    "fileDate": "2026-09-25",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1690455/000107997326001285/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001096906-26-001420",
+    "formType": "1-K",
+    "cik": "0001953442",
+    "companyName": "Water On Demand, Inc.",
+    "jurisdiction": "TX",
+    "irsEin": "75-2928322",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Common",
+    "city": "CLEARWATER",
+    "stateOrCountry": "FL",
+    "phoneNumber": "727-428-9800",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Water On Demand, Inc. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in TX; principal office in CLEARWATER, FL 33755. Regulation A securities: Common.",
+    "fileDate": "2026-09-24",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1953442/000109690626001420/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-102689",
+    "formType": "1-K",
+    "cik": "0001898722",
+    "companyName": "Modern Mining Technology Corp.",
+    "jurisdiction": "A1",
+    "irsEin": "98-1755335",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Special Financial Report for the fiscal year",
+    "issuedSecuritiesTitle": "Common Shares",
+    "city": "Vancouver",
+    "stateOrCountry": "A1",
+    "phoneNumber": "984-235-6778",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Modern Mining Technology Corp. filed Form 1-K (Special Financial Report for the fiscal year) for fiscal year ended 2025-12-31. Organized in A1; principal office in Vancouver, A1 V6E 4N7. Regulation A securities: Common Shares.",
+    "fileDate": "2026-09-23",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1898722/000121390026102689/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-041968",
+    "formType": "1-K",
+    "cik": "0002016561",
+    "companyName": "OLD GLORY HOLDING COMPANY",
+    "jurisdiction": "DE",
+    "irsEin": "31-1210180",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class B Common Stock",
+    "city": "Oklahoma City",
+    "stateOrCountry": "OK",
+    "phoneNumber": "888-446-5345",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "OLD GLORY HOLDING COMPANY filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in Oklahoma City, OK 14489. Regulation A securities: Class B Common Stock.",
+    "fileDate": "2026-09-09",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2016561/000149315226041968/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001829126-26-009702",
+    "formType": "1-K",
+    "cik": "0002078250",
+    "companyName": "COMPOUND REAL ESTATE BONDS II INC.",
+    "jurisdiction": "FL",
+    "irsEin": "39-3048580",
+    "fiscalYearEnd": "2026-06-30",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Compound Bonds",
+    "city": "New York",
+    "stateOrCountry": "NY",
+    "phoneNumber": "800-560-5215",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "COMPOUND REAL ESTATE BONDS II INC. filed Form 1-K (Annual Report) for fiscal year ended 2026-06-30. Organized in FL; principal office in New York, NY 10036. Regulation A securities: Compound Bonds.",
+    "fileDate": "2026-09-03",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2078250/000182912626009702/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-006867",
+    "formType": "1-K/A",
+    "cik": "0001744448",
+    "companyName": "My Racehorse CA LLC",
+    "jurisdiction": "NV",
+    "irsEin": "83-0848007",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Series LLC Interests",
+    "city": "Lexington",
+    "stateOrCountry": "KY",
+    "phoneNumber": "909-740-9175",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "My Racehorse CA LLC filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in NV; principal office in Lexington, KY 40509. Regulation A securities: Series LLC Interests. Summary info: File No. 24R-00208.",
+    "fileDate": "2026-09-02",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1744448/000168316826006867/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-006806",
+    "formType": "1-K/A",
+    "cik": "0001744448",
+    "companyName": "My Racehorse CA LLC",
+    "jurisdiction": "NV",
+    "irsEin": "83-0848007",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Series LLC Interests",
+    "city": "Lexington",
+    "stateOrCountry": "KY",
+    "phoneNumber": "909-740-9175",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "My Racehorse CA LLC filed Form 1-K/A (Annual Report) for fiscal year ended 2025-12-31. Organized in NV; principal office in Lexington, KY 40509. Regulation A securities: Series LLC Interests. Summary info: File No. 24R-00208.",
+    "fileDate": "2026-08-31",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1744448/000168316826006806/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001477932-26-005303",
+    "formType": "1-K",
+    "cik": "0001861089",
+    "companyName": "ANDREW ARROYO REAL ESTATE INC.",
+    "jurisdiction": "DE",
+    "irsEin": "85-2103542",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class A Common Stock, issued pursuant to Regulation CF, par value $0.0005 101,884 common shares issued and outstanding as of filing date.",
+    "city": "San Diego",
+    "stateOrCountry": "CA",
+    "phoneNumber": "888-322-4368",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "ANDREW ARROYO REAL ESTATE INC. filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in DE; principal office in San Diego, CA 92130. Regulation A securities: Class A Common Stock, issued pursuant to Regulation CF, par value $0.0005 101,884 common shares issued and outstanding as of filing date..",
+    "fileDate": "2026-08-28",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1861089/000147793226005303/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-095032",
+    "formType": "1-K",
+    "cik": "0002083196",
+    "companyName": "Indicia Corporation",
+    "jurisdiction": "FL",
+    "irsEin": "33-4828999",
+    "fiscalYearEnd": "2025-12-31",
+    "formIndication": "Annual Report",
+    "issuedSecuritiesTitle": "Class A Common",
+    "city": "Ormond Beach",
+    "stateOrCountry": "FL",
+    "phoneNumber": "386-404-8817",
+    "shellCompanyFlag": false,
+    "summaryExcerpt": "Indicia Corporation filed Form 1-K (Annual Report) for fiscal year ended 2025-12-31. Organized in FL; principal office in Ormond Beach, FL 32174. Regulation A securities: Class A Common.",
+    "fileDate": "2026-08-28",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2083196/000121390026095032/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:50.996765+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-1k-rega-annuals-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

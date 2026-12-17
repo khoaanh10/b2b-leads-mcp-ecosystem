@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 192 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 198 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **192 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **198 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **194 Ready-to-Use MCP Tools**: All **192 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **200 Ready-to-Use MCP Tools**: All **198 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 192 B2B lead Actors & pricing
+# List all 198 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 192 Actors synchronously
+// Run any of the 198 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 192 Included Apify Actors & Pay-Per-Event Pricing
+## All 198 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -341,6 +341,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 190 | `treasury_mts_receipts` | Financial & SEC Filings | \$2.00 | US Treasury MTS Table 4 monthly federal gross receipts, refunds, net receipts & FYTD YoY growth API | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-receipts) |
 | 191 | `sec_s11_reit_registrations` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form S-11 & S-11/A REIT and real estate registrations, strategy hints & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-s11-reit-registrations) |
 | 192 | `sec_def14c_info_statements` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form DEF 14C definitive information statements, written consent actions, action categories & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-def14c-info-statements) |
+| 193 | `sec_f10_canadian_registrations` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form F-10 & F-10/A Canadian MJDS registrations, tickers, shelf flags & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-f10-canadian-registrations) |
+| 194 | `sec_24f2nt_fund_sales` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 24F-2NT & 24F-2NT/A mutual fund & ETF annual sales, redemptions, net sales & SEC fees XML API | [Open Actor](https://apify.com/murmuring_booth/sec-24f2nt-fund-sales) |
+| 195 | `sec_x17a5_broker_dealers` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form X-17A-5 & X-17A-5/A broker-dealer annual audits, material weakness flags & CPA firms XML API | [Open Actor](https://apify.com/murmuring_booth/sec-x17a5-broker-dealers) |
+| 196 | `sec_1k_rega_annuals` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports, EINs, issued securities & shell flags API | [Open Actor](https://apify.com/murmuring_booth/sec-1k-rega-annuals) |
+| 197 | `sec_10d_abs_distributions` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 10-D & 10-D/A ABS monthly distributions, trust CIKs, pool performance flags & summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-10d-abs-distributions) |
+| 198 | `treasury_tips_cpi` | Financial & SEC Filings | \$2.00 | US Treasury TIPS CUSIPs, real coupon rates, Reference CPI & auction/maturity schedules API | [Open Actor](https://apify.com/murmuring_booth/treasury-tips-cpi) |
 
 ---
 

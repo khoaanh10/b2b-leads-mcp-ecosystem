@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 192 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 198 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 192 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 198 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 192 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 198 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 192 Typed Convenience Methods ---
+    # --- 198 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -4891,9 +4891,157 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_f10_canadian_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-f10-canadian-registrations`` for SEC EDGAR Form F-10 & F-10/A Canadian MJDS registrations."""
+        return self.run_actor(
+            "sec-f10-canadian-registrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_24f2nt_fund_sales(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        min_net_sales_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-24f2nt-fund-sales`` for SEC EDGAR Form 24F-2NT & 24F-2NT/A mutual fund and ETF annual sales."""
+        return self.run_actor(
+            "sec-24f2nt-fund-sales",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                min_net_sales_usd=min_net_sales_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_x17a5_broker_dealers(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        broker_filter: str | None = None,
+        date_range: str | None = None,
+        only_material_weakness: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-x17a5-broker-dealers`` for SEC EDGAR Form X-17A-5 & X-17A-5/A broker-dealer audit reports."""
+        return self.run_actor(
+            "sec-x17a5-broker-dealers",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                broker_filter=broker_filter,
+                date_range=date_range,
+                only_material_weakness=only_material_weakness,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_1k_rega_annuals(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-1k-rega-annuals`` for SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports."""
+        return self.run_actor(
+            "sec-1k-rega-annuals",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_10d_abs_distributions(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-10d-abs-distributions`` for SEC EDGAR Form 10-D & 10-D/A ABS distribution reports."""
+        return self.run_actor(
+            "sec-10d-abs-distributions",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_tips_cpi(
+        self,
+        *,
+        security_term: str | None = None,
+        cusip_filter: str | None = None,
+        min_interest_rate_pct: float | None = None,
+        include_matured: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-tips-cpi`` for US Treasury TIPS & CPI Data Summary records."""
+        return self.run_actor(
+            "treasury-tips-cpi",
+            _clean_camel_kwargs(
+                extra_input,
+                security_term=security_term,
+                cusip_filter=cusip_filter,
+                min_interest_rate_pct=min_interest_rate_pct,
+                include_matured=include_matured,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 192 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 198 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -4986,7 +5134,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 192 Async Typed Convenience Methods ---
+    # --- 198 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -9553,6 +9701,154 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 company_filter=company_filter,
                 include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_f10_canadian_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-f10-canadian-registrations`` for SEC EDGAR Form F-10 & F-10/A Canadian MJDS registrations."""
+        return await self.run_actor(
+            "sec-f10-canadian-registrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_24f2nt_fund_sales(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        min_net_sales_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-24f2nt-fund-sales`` for SEC EDGAR Form 24F-2NT & 24F-2NT/A mutual fund and ETF annual sales."""
+        return await self.run_actor(
+            "sec-24f2nt-fund-sales",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                min_net_sales_usd=min_net_sales_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_x17a5_broker_dealers(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        broker_filter: str | None = None,
+        date_range: str | None = None,
+        only_material_weakness: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-x17a5-broker-dealers`` for SEC EDGAR Form X-17A-5 & X-17A-5/A broker-dealer audit reports."""
+        return await self.run_actor(
+            "sec-x17a5-broker-dealers",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                broker_filter=broker_filter,
+                date_range=date_range,
+                only_material_weakness=only_material_weakness,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_1k_rega_annuals(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        issuer_filter: str | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-1k-rega-annuals`` for SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports."""
+        return await self.run_actor(
+            "sec-1k-rega-annuals",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                issuer_filter=issuer_filter,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_10d_abs_distributions(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-10d-abs-distributions`` for SEC EDGAR Form 10-D & 10-D/A ABS distribution reports."""
+        return await self.run_actor(
+            "sec-10d-abs-distributions",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_tips_cpi(
+        self,
+        *,
+        security_term: str | None = None,
+        cusip_filter: str | None = None,
+        min_interest_rate_pct: float | None = None,
+        include_matured: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-tips-cpi`` for US Treasury TIPS & CPI Data Summary records."""
+        return await self.run_actor(
+            "treasury-tips-cpi",
+            _clean_camel_kwargs(
+                extra_input,
+                security_term=security_term,
+                cusip_filter=cusip_filter,
+                min_interest_rate_pct=min_interest_rate_pct,
+                include_matured=include_matured,
+                sort_by=sort_by,
                 max_records=max_records,
             ),
         )

@@ -1,4 +1,4 @@
-"""Catalog of all 192 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 198 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -8333,6 +8333,282 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of deduplicated SEC Form DEF 14C information statement records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-f10-canadian-registrations",
+        method_name="scrape_sec_f10_canadian_registrations",
+        title="SEC Form F-10 Canadian MJDS Registrations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form F-10 and F-10/A Canadian MJDS cross-border shelf and securities registrations via EFTS search and Archives HTML cover pages with tickers, co-filers, shelf flags & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_F10",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_F10", "INITIAL_F10", "AMENDED_F10A"],
+                    "description": "Filter by Form F-10 submission type: 'ALL_F10' (both initial F-10 and amended F-10/A), 'INITIAL_F10' (initial Form F-10 statements only), or 'AMENDED_F10A' (amended Form F-10/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR EFTS full-text query passed via the q parameter (e.g., 'base shelf prospectus', 'medium term notes', 'common shares', or 'Toronto'). Leave empty to retrieve all matching Form F-10 filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names and parsed companyName (matches primary registrant name, co-filing entity, or stock ticker).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and classify isShelfProspectus.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of unique accession Form F-10 records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-24f2nt-fund-sales",
+        method_name="scrape_sec_24f2nt_fund_sales",
+        title="SEC Form 24F-2NT Mutual Fund & ETF Sales API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 24F-2NT & 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via EFTS search and Archives XML with aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes & fiscal year-ends.",
+        default_input={
+            "formFilter": "ALL_24F2NT",
+            "dateRange": "90d",
+            "minNetSalesUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_24F2NT", "INITIAL_24F2NT", "AMENDED_24F2NTA"],
+                    "description": "SEC Form 24F-2NT submission filter: 'ALL_24F2NT' (both initial 24F-2NT and amended 24F-2NT/A), 'INITIAL_24F2NT' (initial 24F-2NT filings only), or 'AMENDED_24F2NTA' (amended 24F-2NT/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., 'ETF', 'Treasury', 'Index', 'Growth', or fund family name). Leave blank to stream all recent filings.",
+                },
+                "issuerFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against the investment company name (companyName / XML <nameOfIssuer>, e.g., 'BlackRock', 'Vanguard', 'Allspring').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) for SEC EDGAR Form 24F-2NT filing dates.",
+                },
+                "minNetSalesUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum net sales in USD (<item5>/<netSales>). When greater than 0, filings with null or lower netSalesUsd are excluded.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form 24F-2NT records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-x17a5-broker-dealers",
+        method_name="scrape_sec_x17a5_broker_dealers",
+        title="SEC Form X-17A-5 Broker-Dealer Financial Reports API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form X-17A-5 & X-17A-5/A broker-dealer annual audit reports via EFTS search and Archives XML with material weakness flags, CPA firms, reporting periods, contacts & oath signers.",
+        default_input={
+            "formFilter": "ALL_X17A5",
+            "dateRange": "1y",
+            "onlyMaterialWeakness": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_X17A5", "INITIAL_X17A5", "AMENDED_X17A5A"],
+                    "description": "SEC Form X-17A-5 submission filter: 'ALL_X17A5' (both initial X-17A-5 and amended X-17A-5/A), 'INITIAL_X17A5' (initial X-17A-5 filings only), or 'AMENDED_X17A5A' (amended X-17A-5/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text SEC EFTS search query (e.g., 'Securities', 'Broker-dealer', 'Capital', 'OTC'). Leave blank to stream all recent filings.",
+                },
+                "brokerFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring match against the broker-dealer / registrant legal name (e.g., 'Goldman', 'Morgan', 'Securities').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) for SEC EDGAR Form X-17A-5 filing dates.",
+                },
+                "onlyMaterialWeakness": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only broker-dealer filings reporting an internal control material weakness (<materialWeakness>Y</materialWeakness>) in the parsed XML.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form X-17A-5 broker-dealer records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-1k-rega-annuals",
+        method_name="scrape_sec_1k_rega_annuals",
+        title="SEC Form 1-K Reg A Annual Reports API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports via EFTS search and Archives XML/HTML with issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag & summary excerpts.",
+        default_input={
+            "formFilter": "ALL_1K",
+            "dateRange": "1y",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_1K", "INITIAL_1K", "AMENDED_1KA"],
+                    "description": "Regulation A annual report filing filter: 'ALL_1K' (1-K and 1-K/A amendments), 'INITIAL_1K' (initial Form 1-K only), or 'AMENDED_1KA' (amended Form 1-K/A only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query ('q' parameter), such as 'Series', 'real estate', 'revenue', or 'shares'. Leave blank to stream all recent Form 1-K filings.",
+                },
+                "issuerFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against companyName / issuerName (e.g., 'Masterworks', 'Legion M', 'Pacaso').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window from today (UTC) mapped to custom startdt and enddt parameters on SEC EDGAR EFTS.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form 1-K records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-10d-abs-distributions",
+        method_name="scrape_sec_10d_abs_distributions",
+        title="SEC Form 10-D ABS Distributions & Pool Performance API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 10-D and 10-D/A asset-backed securities (ABS) distribution reports via EFTS search and Archives HTML parsing with trust CIKs, co-filing entities, reporting periods, pool performance flags & cover-page summaries.",
+        default_input={
+            "formFilter": "ALL_10D",
+            "dateRange": "30d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_10D", "INITIAL_10D", "AMENDED_10DA"],
+                    "description": "SEC Form 10-D submission filter: all 10-D filings (initial and /A amendments), initial 10-D filings only, or amended 10-D/A filings only.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed to EFTS 'q' (e.g., 'Auto', 'Mortgage', 'Credit Card', 'Delinquency'). Leave empty for all recent Form 10-D filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against companyName, coFilingEntities, and EFTS display_names (e.g., 'Ford Credit', 'Ally Auto', 'BMW', 'Toyota', 'BMO').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form 10-D filings, mapped to custom startdt/enddt parameters on SEC EDGAR EFTS.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and hasPoolPerformanceData.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 10-D distribution records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-tips-cpi",
+        method_name="fetch_treasury_tips_cpi",
+        title="US Treasury TIPS & CPI Data Summary API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data TIPS CPI Summary REST API v1 for Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules & active status.",
+        default_input={
+            "securityTerm": "ALL",
+            "minInterestRatePct": 0,
+            "includeMatured": True,
+            "sortBy": "AUCTION_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "securityTerm": {
+                    "type": "string",
+                    "enum": ["ALL", "5-Year", "10-Year", "20-Year", "30-Year"],
+                    "description": "Filter US Treasury TIPS by original security term ('ALL', '5-Year', '10-Year', '20-Year', or '30-Year').",
+                },
+                "cusipFilter": {
+                    "type": "string",
+                    "description": "Optional exact 9-character CUSIP or CUSIP prefix filter (case-insensitive, e.g., '91282CRE3' or '912810'). Leave blank for all CUSIPs.",
+                },
+                "minInterestRatePct": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "description": "Minimum real annual coupon interest rate percentage (e.g., 1.25 or 2.0). Set to 0 to include all coupon rates.",
+                },
+                "includeMatured": {
+                    "type": "boolean",
+                    "description": "When enabled, includes matured TIPS issues alongside active outstanding TIPS. Disable to return only active TIPS with maturityDate >= today UTC.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["AUCTION_DESC", "MATURITY_DESC", "COUPON_DESC", "REF_CPI_DESC"],
+                    "description": "Server-side Fiscal Data sort order: 'AUCTION_DESC' (-original_auction_date), 'MATURITY_DESC' (-maturity_date), 'COUPON_DESC' (-interest_rate), or 'REF_CPI_DESC' (-ref_cpi_on_dated_date).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized US Treasury TIPS CPI Summary records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

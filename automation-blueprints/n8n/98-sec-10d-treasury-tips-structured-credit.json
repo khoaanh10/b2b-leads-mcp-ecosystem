@@ -1,0 +1,340 @@
+{
+  "id": "k38o6sr4-4s4r-f4qs-g0qs-98srrmmm9898",
+  "name": "98 - SEC Form 10-D ABS Distributions + US Treasury TIPS & CPI Desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a98a9801-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 SEC 10-D & TIPS Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-10d-abs-distributions/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_10D\", \"searchQuery\": \"\", \"trustFilter\": \"\", \"dateRange\": \"30d\", \"includeHtmlSummary\": true, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a98a9801-1000-5000-8000-000000000002",
+      "name": "Fetch SEC Form 10-D ABS Distributions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~treasury-tips-cpi/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"securityTerm\": \"ALL\", \"cusipFilter\": \"\", \"minInterestRatePct\": 0, \"includeMatured\": true, \"sortBy\": \"AUCTION_DESC\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a98a9801-1000-5000-8000-000000000003",
+      "name": "Fetch US Treasury TIPS & CPI Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a98a9801-1000-5000-8000-000000000004",
+      "name": "Merge SEC 10-D + Treasury TIPS",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.hasPoolPerformanceData !== undefined || d.periodOfReport !== undefined) {\n    return {\n      json: {\n        feed: 'SEC-Form-10D',\n        recordKey: d.accessionNumber || '',\n        headline: `[${d.formType || '10-D'}] ${d.companyName || ''} (${d.periodOfReport || 'N/A'})`,\n        signalMetrics: `Pool Perf: ${d.hasPoolPerformanceData ? 'YES' : 'NO'} | File #: ${d.fileNumber || 'N/A'}`,\n        scopeContext: `CIK: ${d.cik || ''} | Co-Filers: ${(d.coFilingEntities || []).join(', ') || 'None'} | Loc: ${d.bizLocation || ''}`,\n        highPriority: Boolean(d.hasPoolPerformanceData),\n        recordDate: d.fileDate || '',\n        referenceUrl: d.filingUrl || ''\n      }\n    };\n  }\n  return {\n    json: {\n      feed: 'Treasury-TIPS-CPI',\n      recordKey: d.cusip ? `${d.cusip}:${d.datedDate || ''}` : '',\n      headline: `[${d.securityTerm || 'TIPS'}] CUSIP ${d.cusip || ''} (${d.series || ''}) — Coupon: ${d.interestRatePct ?? 'N/A'}%`,\n      signalMetrics: `Ref CPI: ${d.refCpiOnDatedDate ?? 'N/A'} | Active: ${d.isActiveOutstanding ? 'YES' : 'NO'}`,\n      scopeContext: `Dated: ${d.datedDate || ''} | Maturity: ${d.maturityDate || ''}`,\n      highPriority: Boolean(d.isActiveOutstanding) && typeof d.interestRatePct === 'number' && d.interestRatePct >= 2.0,\n      recordDate: d.originalAuctionDate || d.datedDate || '',\n      referenceUrl: d.sourceUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a98a9801-1000-5000-8000-000000000005",
+      "name": "Normalize SEC 10-D & Treasury TIPS Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a98a9801-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a98a9801-1000-5000-8000-000000000007",
+      "name": "Valid SEC 10-D or Treasury TIPS Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_10D_Treasury_TIPS_Credit_Desk",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a98a9801-1000-5000-8000-000000000008",
+      "name": "Log SEC 10-D & TIPS to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#structured-credit-tips-desk",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.signalMetrics} | ${$json.scopeContext} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a98a9801-1000-5000-8000-000000000009",
+      "name": "Alert #structured-credit-tips-desk",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 SEC 10-D & TIPS Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC Form 10-D ABS Distributions",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch US Treasury TIPS & CPI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form 10-D ABS Distributions": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC 10-D + Treasury TIPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch US Treasury TIPS & CPI Summary": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC 10-D + Treasury TIPS",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC 10-D + Treasury TIPS": {
+      "main": [
+        [
+          {
+            "node": "Normalize SEC 10-D & Treasury TIPS Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize SEC 10-D & Treasury TIPS Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid SEC 10-D or Treasury TIPS Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid SEC 10-D or Treasury TIPS Record": {
+      "main": [
+        [
+          {
+            "node": "Log SEC 10-D & TIPS to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #structured-credit-tips-desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a98a9801-6301-6301-d404-000000000098",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel SEC Form 10-D asset-backed securities monthly pool distribution reports + US Treasury TIPS CUSIPs, real coupon rates & Reference CPI baselines synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-10d-abs-distributions"
+  },
+  "tags": [
+    {
+      "id": "a98a9801-5701-5000-8000-000000000001",
+      "name": "SEC-10D"
+    },
+    {
+      "id": "a98a9801-5701-5000-8000-000000000002",
+      "name": "Treasury-TIPS"
+    },
+    {
+      "id": "a98a9801-5701-5000-8000-000000000003",
+      "name": "Structured-Credit"
+    },
+    {
+      "id": "a98a9801-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

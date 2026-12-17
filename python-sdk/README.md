@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **192 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **198 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **192 typed convenience methods:** Full autocomplete for every Actor.
+- **198 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 192 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 198 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 192 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 198 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 192 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 198 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 192 Actors in One Line)
+#### FastMCP Server (All 198 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 192 Actors with Pay-Per-Event pricing
+# List all 198 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 192 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 198 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -341,6 +341,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 190 | [`treasury-mts-receipts`](https://apify.com/murmuring_booth/treasury-mts-receipts) | `$0.0020` | `fetch_treasury_mts_receipts` | Official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 4) REST API v1 for monthly US federal government gross receipts, tax refunds, net receipts & FYTD YoY growth by tax and revenue classification |
 | 191 | [`sec-s11-reit-registrations`](https://apify.com/murmuring_booth/sec-s11-reit-registrations) | `$0.0030` | `scrape_sec_s11_reit_registrations` | Live US SEC EDGAR Form S-11 and S-11/A REIT and real estate registration statements via EFTS search and Archives HTML parsing with CIK, tickers, co-filing entities, SIC, filing dates, REIT strategy hints & cover summaries |
 | 192 | [`sec-def14c-info-statements`](https://apify.com/murmuring_booth/sec-def14c-info-statements) | `$0.0030` | `scrape_sec_def14c_info_statements` | Live US SEC EDGAR Form DEF 14C definitive information statements (written consent actions, reverse splits, M&A mergers, reorgs & fund sub-adviser changes) via EFTS search and Archives HTML parsing with tickers, co-filers, cover summaries & action category signals |
+| 193 | [`sec-f10-canadian-registrations`](https://apify.com/murmuring_booth/sec-f10-canadian-registrations) | `$0.0030` | `scrape_sec_f10_canadian_registrations` | Live US SEC EDGAR Form F-10 and F-10/A Canadian MJDS cross-border shelf and securities registrations via EFTS search and Archives HTML cover pages with tickers, co-filers, shelf flags & cover excerpts |
+| 194 | [`sec-24f2nt-fund-sales`](https://apify.com/murmuring_booth/sec-24f2nt-fund-sales) | `$0.0030` | `scrape_sec_24f2nt_fund_sales` | Live US SEC EDGAR Form 24F-2NT & 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via EFTS search and Archives XML with aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes & fiscal year-ends |
+| 195 | [`sec-x17a5-broker-dealers`](https://apify.com/murmuring_booth/sec-x17a5-broker-dealers) | `$0.0030` | `scrape_sec_x17a5_broker_dealers` | Live US SEC EDGAR Form X-17A-5 & X-17A-5/A broker-dealer annual audit reports via EFTS search and Archives XML with material weakness flags, CPA firms, reporting periods, contacts & oath signers |
+| 196 | [`sec-1k-rega-annuals`](https://apify.com/murmuring_booth/sec-1k-rega-annuals) | `$0.0030` | `scrape_sec_1k_rega_annuals` | Live US SEC EDGAR Form 1-K & 1-K/A Regulation A annual reports via EFTS search and Archives XML/HTML with issuer name, CIK, jurisdiction, IRS EIN, fiscal year end, issued securities, city, state, phone, shell flag & summary excerpts |
+| 197 | [`sec-10d-abs-distributions`](https://apify.com/murmuring_booth/sec-10d-abs-distributions) | `$0.0030` | `scrape_sec_10d_abs_distributions` | Live US SEC EDGAR Form 10-D and 10-D/A asset-backed securities (ABS) distribution reports via EFTS search and Archives HTML parsing with trust CIKs, co-filing entities, reporting periods, pool performance flags & cover-page summaries |
+| 198 | [`treasury-tips-cpi`](https://apify.com/murmuring_booth/treasury-tips-cpi) | `$0.0020` | `fetch_treasury_tips_cpi` | Official US Treasury Fiscal Data TIPS CPI Summary REST API v1 for Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules & active status |
 
 ---
 

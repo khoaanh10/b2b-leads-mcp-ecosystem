@@ -230,6 +230,12 @@ EXPECTED_SLUGS = {
     "treasury-mts-receipts",
     "sec-s11-reit-registrations",
     "sec-def14c-info-statements",
+    "sec-f10-canadian-registrations",
+    "sec-24f2nt-fund-sales",
+    "sec-x17a5-broker-dealers",
+    "sec-1k-rega-annuals",
+    "sec-10d-abs-distributions",
+    "treasury-tips-cpi",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -400,20 +406,26 @@ HARD_PROTOCOL_PRICES = {
     "treasury-mts-receipts": 0.002,
     "sec-s11-reit-registrations": 0.003,
     "sec-def14c-info-statements": 0.003,
+    "sec-f10-canadian-registrations": 0.003,
+    "sec-24f2nt-fund-sales": 0.003,
+    "sec-x17a5-broker-dealers": 0.003,
+    "sec-1k-rega-annuals": 0.003,
+    "sec-10d-abs-distributions": 0.003,
+    "treasury-tips-cpi": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 192 Actors)
+# 1. Catalog & Client Method Coverage (All 198 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_192_actors() -> None:
-    assert len(ACTORS) == 192
+def test_catalog_contains_all_198_actors() -> None:
+    assert len(ACTORS) == 198
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 192
-    assert len(EXPECTED_SLUGS) == 192
-    assert len(HARD_PROTOCOL_PRICES) == 167
+    assert len({a.method_name for a in ACTORS}) == 198
+    assert len(EXPECTED_SLUGS) == 198
+    assert len(HARD_PROTOCOL_PRICES) == 173
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -424,7 +436,7 @@ def test_catalog_contains_all_192_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_192_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_198_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -462,7 +474,7 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 73
+    assert len(list_actors(category="Financial")) == 79
     assert len(list_actors(category="Healthcare")) == 24
     assert len(list_actors(category="Government")) == 41
     assert len(list_actors(category="B2B Enrichment")) == 12
@@ -541,7 +553,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_167_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_173_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1698,8 +1710,55 @@ def test_sync_client_all_167_hard_protocol_methods_mock_transport() -> None:
             include_html_summary=True,
             max_records=10,
         )
+        client.scrape_sec_f10_canadian_registrations(
+            form_filter="ALL_F10",
+            search_query="base shelf prospectus",
+            company_filter="TCPA",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_24f2nt_fund_sales(
+            form_filter="ALL_24F2NT",
+            search_query="ETF",
+            issuer_filter="Allspring",
+            date_range="90d",
+            min_net_sales_usd=1_000_000,
+            max_records=10,
+        )
+        client.scrape_sec_x17a5_broker_dealers(
+            form_filter="ALL_X17A5",
+            search_query="Securities",
+            broker_filter="CIBC",
+            date_range="1y",
+            only_material_weakness=False,
+            max_records=10,
+        )
+        client.scrape_sec_1k_rega_annuals(
+            form_filter="ALL_1K",
+            search_query="Series",
+            issuer_filter="Masterworks",
+            date_range="1y",
+            max_records=10,
+        )
+        client.scrape_sec_10d_abs_distributions(
+            form_filter="ALL_10D",
+            search_query="Auto",
+            trust_filter="Ford Credit",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_treasury_tips_cpi(
+            security_term="10-Year",
+            cusip_filter="91282CRE3",
+            min_interest_rate_pct=1.25,
+            include_matured=False,
+            sort_by="AUCTION_DESC",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 167
+    assert len(requests_log) == 173
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3304,6 +3363,71 @@ def test_sync_client_all_167_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-f10-canadian-registrations",
+            {
+                "formFilter": "ALL_F10",
+                "searchQuery": "base shelf prospectus",
+                "companyFilter": "TCPA",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-24f2nt-fund-sales",
+            {
+                "formFilter": "ALL_24F2NT",
+                "searchQuery": "ETF",
+                "issuerFilter": "Allspring",
+                "dateRange": "90d",
+                "minNetSalesUsd": 1_000_000,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-x17a5-broker-dealers",
+            {
+                "formFilter": "ALL_X17A5",
+                "searchQuery": "Securities",
+                "brokerFilter": "CIBC",
+                "dateRange": "1y",
+                "onlyMaterialWeakness": False,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-1k-rega-annuals",
+            {
+                "formFilter": "ALL_1K",
+                "searchQuery": "Series",
+                "issuerFilter": "Masterworks",
+                "dateRange": "1y",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-10d-abs-distributions",
+            {
+                "formFilter": "ALL_10D",
+                "searchQuery": "Auto",
+                "trustFilter": "Ford Credit",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-tips-cpi",
+            {
+                "securityTerm": "10-Year",
+                "cusipFilter": "91282CRE3",
+                "minInterestRatePct": 1.25,
+                "includeMatured": False,
+                "sortBy": "AUCTION_DESC",
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4463,9 +4587,56 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_html_summary=False,
                 max_records=5,
             )
+            await client.scrape_sec_f10_canadian_registrations(
+                form_filter="INITIAL_F10",
+                search_query="Toronto",
+                company_filter="Torex",
+                date_range="3y",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_24f2nt_fund_sales(
+                form_filter="INITIAL_24F2NT",
+                search_query="Treasury",
+                issuer_filter="Capitol",
+                date_range="1y",
+                min_net_sales_usd=0,
+                max_records=5,
+            )
+            await client.scrape_sec_x17a5_broker_dealers(
+                form_filter="INITIAL_X17A5",
+                search_query="Broker-dealer",
+                broker_filter="ARC GROUP",
+                date_range="90d",
+                only_material_weakness=True,
+                max_records=5,
+            )
+            await client.scrape_sec_1k_rega_annuals(
+                form_filter="INITIAL_1K",
+                search_query="real estate",
+                issuer_filter="Circle of Wealth",
+                date_range="3y",
+                max_records=5,
+            )
+            await client.scrape_sec_10d_abs_distributions(
+                form_filter="INITIAL_10D",
+                search_query="Delinquency",
+                trust_filter="Ally Auto",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_treasury_tips_cpi(
+                security_term="5-Year",
+                cusip_filter="91282CQP9",
+                min_interest_rate_pct=0,
+                include_matured=True,
+                sort_by="REF_CPI_DESC",
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 158
+    assert len(captured) == 164
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -5888,6 +6059,71 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-f10-canadian-registrations",
+            {
+                "formFilter": "INITIAL_F10",
+                "searchQuery": "Toronto",
+                "companyFilter": "Torex",
+                "dateRange": "3y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-24f2nt-fund-sales",
+            {
+                "formFilter": "INITIAL_24F2NT",
+                "searchQuery": "Treasury",
+                "issuerFilter": "Capitol",
+                "dateRange": "1y",
+                "minNetSalesUsd": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-x17a5-broker-dealers",
+            {
+                "formFilter": "INITIAL_X17A5",
+                "searchQuery": "Broker-dealer",
+                "brokerFilter": "ARC GROUP",
+                "dateRange": "90d",
+                "onlyMaterialWeakness": True,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-1k-rega-annuals",
+            {
+                "formFilter": "INITIAL_1K",
+                "searchQuery": "real estate",
+                "issuerFilter": "Circle of Wealth",
+                "dateRange": "3y",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-10d-abs-distributions",
+            {
+                "formFilter": "INITIAL_10D",
+                "searchQuery": "Delinquency",
+                "trustFilter": "Ally Auto",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-tips-cpi",
+            {
+                "securityTerm": "5-Year",
+                "cusipFilter": "91282CQP9",
+                "minInterestRatePct": 0,
+                "includeMatured": True,
+                "sortBy": "REF_CPI_DESC",
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -5948,7 +6184,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 192
+    assert len(openai_tools) == 198
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -5957,7 +6193,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 192
+    assert len(anthropic_tools) == 198
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -6224,13 +6460,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-118073", "formType": "S-11", "companyName": "Wheeler Real Estate Investment Trust, Inc.", "primaryTicker": "WHLR", "reitStrategyHint": "COMMERCIAL_OR_NET_LEASE"}])
         if "sec-def14c-info-statements" in str(request.url):
             return httpx.Response(200, json=[{"accessionNumber": "0001437749-26-039889", "formType": "DEF 14C", "companyName": "Stratum Holdings Corp.", "primaryTicker": "SRTM", "actionCategory": "REVERSE_SPLIT_OR_REORG"}])
+        if "sec-f10-canadian-registrations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001193125-26-498091", "formType": "F-10", "companyName": "TRANSCANADA PIPELINES LTD", "primaryTicker": "TCPA", "isShelfProspectus": True}])
+        if "sec-24f2nt-fund-sales" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001580642-26-008427", "formType": "24F-2NT", "companyName": "Capitol Series Trust", "netSalesUsd": 1804882327, "seriesCount": 8}])
+        if "sec-x17a5-broker-dealers" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001293168-26-000008", "formType": "X-17A-5", "brokerDealerName": "ARC GROUP SECURITIES LLC", "materialWeakness": False}])
+        if "sec-1k-rega-annuals" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001493152-26-055024", "formType": "1-K", "companyName": "Masterworks Vault 6, LLC", "jurisdiction": "DE"}])
+        if "sec-10d-abs-distributions" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0002163490-26-000006", "formType": "10-D", "companyName": "Ford Credit Auto Lease Trust 2026-C", "hasPoolPerformanceData": True}])
+        if "treasury-tips-cpi" in str(request.url):
+            return httpx.Response(200, json=[{"cusip": "91282CRE3", "series": "D-2036", "securityTerm": "10-Year", "interestRatePct": 2.375, "refCpiOnDatedDate": 333.96974}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 192
-        assert len(build_langchain_tools(client)) == 192
-        assert len(build_crewai_tools(client)) == 192
+        assert len(agent_tools) == 198
+        assert len(build_langchain_tools(client)) == 198
+        assert len(build_crewai_tools(client)) == 198
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -6274,8 +6522,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 192
-        assert len(registered_map) == 192
+        assert len(names) == 198
+        assert len(registered_map) == 198
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -6536,6 +6784,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_s11({"formFilter": "ALL_S11"})[0]["reitStrategyHint"] == "COMMERCIAL_OR_NET_LEASE"
         _, mcp_def14c = registered_map["scrape_sec_def14c_info_statements"]
         assert mcp_def14c({"dateRange": "90d"})[0]["actionCategory"] == "REVERSE_SPLIT_OR_REORG"
+        _, mcp_f10 = registered_map["scrape_sec_f10_canadian_registrations"]
+        assert mcp_f10({"formFilter": "ALL_F10"})[0]["isShelfProspectus"] is True
+        _, mcp_24f2nt = registered_map["scrape_sec_24f2nt_fund_sales"]
+        assert mcp_24f2nt({"formFilter": "ALL_24F2NT"})[0]["netSalesUsd"] == 1804882327
+        _, mcp_x17a5 = registered_map["scrape_sec_x17a5_broker_dealers"]
+        assert mcp_x17a5({"formFilter": "ALL_X17A5"})[0]["brokerDealerName"] == "ARC GROUP SECURITIES LLC"
+        _, mcp_1k = registered_map["scrape_sec_1k_rega_annuals"]
+        assert mcp_1k({"formFilter": "ALL_1K"})[0]["jurisdiction"] == "DE"
+        _, mcp_10d = registered_map["scrape_sec_10d_abs_distributions"]
+        assert mcp_10d({"formFilter": "ALL_10D"})[0]["hasPoolPerformanceData"] is True
+        _, mcp_tips = registered_map["fetch_treasury_tips_cpi"]
+        assert mcp_tips({"securityTerm": "10-Year"})[0]["cusip"] == "91282CRE3"
 
 
 # ---------------------------------------------------------------------------
@@ -6698,12 +6958,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "treasury-mts-receipts" in out
     assert "sec-s11-reit-registrations" in out
     assert "sec-def14c-info-statements" in out
+    assert "sec-f10-canadian-registrations" in out
+    assert "sec-24f2nt-fund-sales" in out
+    assert "sec-x17a5-broker-dealers" in out
+    assert "sec-1k-rega-annuals" in out
+    assert "sec-10d-abs-distributions" in out
+    assert "treasury-tips-cpi" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 192
+    assert len(catalog_json) == 198
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -7332,6 +7598,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     def14c_cost_json = json.loads(capsys.readouterr().out)
     assert def14c_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-f10-canadian-registrations", "--items", "1000", "--json"])
+    assert rc == 0
+    f10_cost_json = json.loads(capsys.readouterr().out)
+    assert f10_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-24f2nt-fund-sales", "--items", "1000", "--json"])
+    assert rc == 0
+    f24f2nt_cost_json = json.loads(capsys.readouterr().out)
+    assert f24f2nt_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-x17a5-broker-dealers", "--items", "1000", "--json"])
+    assert rc == 0
+    x17a5_cost_json = json.loads(capsys.readouterr().out)
+    assert x17a5_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-1k-rega-annuals", "--items", "1000", "--json"])
+    assert rc == 0
+    k1_cost_json = json.loads(capsys.readouterr().out)
+    assert k1_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-10d-abs-distributions", "--items", "1000", "--json"])
+    assert rc == 0
+    d10_cost_json = json.loads(capsys.readouterr().out)
+    assert d10_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "treasury-tips-cpi", "--items", "1000", "--json"])
+    assert rc == 0
+    tips_cost_json = json.loads(capsys.readouterr().out)
+    assert tips_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

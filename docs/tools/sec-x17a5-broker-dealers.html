@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form X-17A-5 Broker-Dealer Financial Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Form X-17A-5 &amp; X-17A-5/A broker-dealer annual audit reports via official EFTS search and Archives XML: material weakness flags, CPA firms, reporting periods, contacts, and oath signers. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-x17a5-broker-dealers.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form X-17A-5 Broker-Dealer Financial Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Form X-17A-5 &amp; X-17A-5/A broker-dealer annual audit reports via official EFTS search and Archives XML: material weakness flags, CPA firms, reporting periods, contacts, and oath signers. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-x17a5-broker-dealers.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form X-17A-5 Broker-Dealer Financial Reports API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Form X-17A-5 &amp; X-17A-5/A broker-dealer annual audit reports via official EFTS search and Archives XML: material weakness flags, CPA firms, reporting periods, contacts, and oath signers. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form X-17A-5 Broker-Dealer Financial Reports API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Form X-17A-5 & X-17A-5/A broker-dealer annual audit reports via official EFTS search and Archives XML: material weakness flags, CPA firms, reporting periods, contacts, and oath signers.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-x17a5-broker-dealers.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-x17a5-broker-dealers"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form X-17A-5 Broker-Dealer Financial Reports API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form X-17A-5 Broker-Dealer Financial Reports API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-x17a5-broker-dealers straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">198 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-x17a5-broker-dealers</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form X-17A-5 Broker-Dealer Financial Reports API</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Form X-17A-5 &amp; X-17A-5/A broker-dealer annual audit reports via official EFTS search and Archives XML: material weakness flags, CPA firms, reporting periods, contacts, and oath signers.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-x17a5-broker-dealers" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-x17a5-broker-dealers</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC Form X-17A-5 Annual Audit Search — Queries Exchange Act Rule 17a-5 broker-dealer and security-based swap dealer annual filings (X-17A-5 &amp; X-17A-5/A) across 30d, 90d, or 1y UTC windows.</li><li>Material Weakness Screening (onlyMaterialWeakness) — Parses &lt;materialWeakness&gt; directly from SEC Archives primary_doc.xml to isolate broker-dealers disclosing internal control material weaknesses.</li><li>CPA Auditor, Compliance Contact &amp; Executive Oath Signer — Extracts accountantName/City/State/Type, brokerDealerName, registrantType, businessCity/State/Zip, contactPersonName/Phone, signPersonName, and oathTitle.</li><li>Safe XML Parsing &amp; Period Normalization — Normalizes periodBegin, periodEnd, and fileDate to ISO YYYY-MM-DD with multi-CIK 404 fallback, BOM handling, and strict SEC fair-access rate limiting.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-x17a5-broker-dealers</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>brokerDealerName</th><th>registrantType</th><th>materialWeakness</th><th>accountantName</th><th>businessState</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="ARC GROUP SECURITIES LLC">ARC GROUP SECURITIES LLC</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Ohab and Company, PA">Ohab and Company, PA</td><td class="cell-truncate" title="AZ">AZ</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="MONTROSE SECURITIES INTERNATIONAL">MONTROSE SECURITIES INTERNATIONAL</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="DCPA">DCPA</td><td class="cell-truncate" title="CA">CA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="FIRST COMMAND BROKERAGE SERVICES, INC.">FIRST COMMAND BROKERAGE SERVICES, INC.</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Weaver and Tidwell, LLP">Weaver and Tidwell, LLP</td><td class="cell-truncate" title="TX">TX</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="CIBC WORLD MARKETS CORP.">CIBC WORLD MARKETS CORP.</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Ernst &amp; Young">Ernst &amp; Young</td><td class="cell-truncate" title="NY">NY</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="CAPCONNECT EMARKETS, LLC">CAPCONNECT EMARKETS, LLC</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Brian W. Anson">Brian W. Anson</td><td class="cell-truncate" title="CA">CA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="X-17A-5/A">X-17A-5/A</td><td class="cell-truncate" title="SUMO CAPITAL, LLC">SUMO CAPITAL, LLC</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Michael Coglianese CPA PC">Michael Coglianese CPA PC</td><td class="cell-truncate" title="IL">IL</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="22V SECURITIES LLC">22V SECURITIES LLC</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="PKF O&#x27;Connor Davies, LLP">PKF O&#x27;Connor Davies, LLP</td><td class="cell-truncate" title="NY">NY</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="LAMPERT CAPITAL MARKETS INC.">LAMPERT CAPITAL MARKETS INC.</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Assurance Dimensions, LLC">Assurance Dimensions, LLC</td><td class="cell-truncate" title="NY">NY</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="NORTHERN CAPITAL SECURITIES CORPORATION">NORTHERN CAPITAL SECURITIES CORPORATION</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="BDMP Assurance, LLC">BDMP Assurance, LLC</td><td class="cell-truncate" title="MA">MA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="MONUMENT GROUP, INC.">MONUMENT GROUP, INC.</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Ernst Wintter &amp; Associates">Ernst Wintter &amp; Associates</td><td class="cell-truncate" title="MA">MA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="USREM SECURITIES LLC">USREM SECURITIES LLC</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="Sanville &amp; Company">Sanville &amp; Company</td><td class="cell-truncate" title="NY">NY</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="X-17A-5">X-17A-5</td><td class="cell-truncate" title="CAUSEWAY SECURITIES LLC">CAUSEWAY SECURITIES LLC</td><td class="cell-truncate" title="Broker-dealer">Broker-dealer</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="YSL &amp; Associates">YSL &amp; Associates</td><td class="cell-truncate" title="NY">NY</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001293168-26-000008&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001293168&quot;,
+    &quot;brokerDealerName&quot;: &quot;ARC GROUP SECURITIES LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;TEMPE&quot;,
+    &quot;businessState&quot;: &quot;AZ&quot;,
+    &quot;businessZip&quot;: &quot;85281&quot;,
+    &quot;contactPersonName&quot;: &quot;Brian Megenity&quot;,
+    &quot;contactPersonPhone&quot;: &quot;7702636003&quot;,
+    &quot;accountantName&quot;: &quot;Ohab and Company, PA&quot;,
+    &quot;accountantCity&quot;: &quot;Maitland&quot;,
+    &quot;accountantState&quot;: &quot;FL&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;David Riedel&quot;,
+    &quot;oathTitle&quot;: &quot;Chief Operating Officer&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1293168/000129316826000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000917363-26-000004&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000917363&quot;,
+    &quot;brokerDealerName&quot;: &quot;MONTROSE SECURITIES INTERNATIONAL&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-11-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;businessCity&quot;: &quot;SAUSALITO&quot;,
+    &quot;businessState&quot;: &quot;CA&quot;,
+    &quot;businessZip&quot;: &quot;94965&quot;,
+    &quot;contactPersonName&quot;: &quot;Philip Leung&quot;,
+    &quot;contactPersonPhone&quot;: &quot;4152650435&quot;,
+    &quot;accountantName&quot;: &quot;DCPA&quot;,
+    &quot;accountantCity&quot;: &quot;Century City&quot;,
+    &quot;accountantState&quot;: &quot;CA&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Philip Leung&quot;,
+    &quot;oathTitle&quot;: &quot;President&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/917363/000091736326000004/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000101510-26-000002&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000101510&quot;,
+    &quot;brokerDealerName&quot;: &quot;FIRST COMMAND BROKERAGE SERVICES, INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;FORT WORTH&quot;,
+    &quot;businessState&quot;: &quot;TX&quot;,
+    &quot;businessZip&quot;: &quot;76109&quot;,
+    &quot;contactPersonName&quot;: &quot;Meeghan Hubka&quot;,
+    &quot;contactPersonPhone&quot;: &quot;8177318621&quot;,
+    &quot;accountantName&quot;: &quot;Weaver and Tidwell, LLP&quot;,
+    &quot;accountantCity&quot;: &quot;FORT WORTH&quot;,
+    &quot;accountantState&quot;: &quot;TX&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Meeghan Hubka&quot;,
+    &quot;oathTitle&quot;: &quot;VP-Corporate Controller, FINOP&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/101510/000010151026000002/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000074654-26-000009&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000074654&quot;,
+    &quot;brokerDealerName&quot;: &quot;CIBC WORLD MARKETS CORP.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-11-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;businessCity&quot;: &quot;NEW YORK&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10017&quot;,
+    &quot;contactPersonName&quot;: &quot;Marvin Griffith&quot;,
+    &quot;contactPersonPhone&quot;: &quot;212-667-5817&quot;,
+    &quot;accountantName&quot;: &quot;Ernst &amp; Young&quot;,
+    &quot;accountantCity&quot;: &quot;NEW YORK&quot;,
+    &quot;accountantState&quot;: &quot;NY&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Marvin Griffith&quot;,
+    &quot;oathTitle&quot;: &quot;Principal Financial Officer&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/74654/000007465426000009/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001826150-26-000008&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001826150&quot;,
+    &quot;brokerDealerName&quot;: &quot;CAPCONNECT EMARKETS, LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;PHOENIX&quot;,
+    &quot;businessState&quot;: &quot;CA&quot;,
+    &quot;businessZip&quot;: &quot;85027&quot;,
+    &quot;contactPersonName&quot;: &quot;Brian Sweeney&quot;,
+    &quot;contactPersonPhone&quot;: &quot;8134200555&quot;,
+    &quot;accountantName&quot;: &quot;Brian W. Anson&quot;,
+    &quot;accountantCity&quot;: &quot;Tarzana&quot;,
+    &quot;accountantState&quot;: &quot;CA&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Brian Sweeney&quot;,
+    &quot;oathTitle&quot;: &quot;Chief Compliance Officer&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1826150/000182615026000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001424392-26-000005&quot;,
+    &quot;formType&quot;: &quot;X-17A-5/A&quot;,
+    &quot;cik&quot;: &quot;0001424392&quot;,
+    &quot;brokerDealerName&quot;: &quot;SUMO CAPITAL, LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-01-01&quot;,
+    &quot;periodEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;businessCity&quot;: &quot;CHICAGO&quot;,
+    &quot;businessState&quot;: &quot;IL&quot;,
+    &quot;businessZip&quot;: &quot;60605&quot;,
+    &quot;contactPersonName&quot;: &quot;William A Danna&quot;,
+    &quot;contactPersonPhone&quot;: &quot;7733839230&quot;,
+    &quot;accountantName&quot;: &quot;Michael Coglianese CPA PC&quot;,
+    &quot;accountantCity&quot;: &quot;LincolnShire&quot;,
+    &quot;accountantState&quot;: &quot;IL&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;William A Danna&quot;,
+    &quot;oathTitle&quot;: &quot;CFO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1424392/000142439226000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-129802&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0002003946&quot;,
+    &quot;brokerDealerName&quot;: &quot;22V SECURITIES LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2026-01-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;New York&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10022&quot;,
+    &quot;contactPersonName&quot;: &quot;Jacqueline M. Goode&quot;,
+    &quot;contactPersonPhone&quot;: &quot;212-668-8700&quot;,
+    &quot;accountantName&quot;: &quot;PKF O&#x27;Connor Davies, LLP&quot;,
+    &quot;accountantCity&quot;: &quot;New York&quot;,
+    &quot;accountantState&quot;: &quot;NY&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Neal Griffin&quot;,
+    &quot;oathTitle&quot;: &quot;CEO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2003946/000121390026129802/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001101189-26-000001&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001101189&quot;,
+    &quot;brokerDealerName&quot;: &quot;LAMPERT CAPITAL MARKETS INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-09-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-08-31&quot;,
+    &quot;businessCity&quot;: &quot;NY&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10022&quot;,
+    &quot;contactPersonName&quot;: &quot;Nelson Ng&quot;,
+    &quot;contactPersonPhone&quot;: &quot;347-614-4709&quot;,
+    &quot;accountantName&quot;: &quot;Assurance Dimensions, LLC&quot;,
+    &quot;accountantCity&quot;: &quot;Coral Springs&quot;,
+    &quot;accountantState&quot;: &quot;FL&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Nelson Ng&quot;,
+    &quot;oathTitle&quot;: &quot;CFO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1101189/000110118926000001/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001010589-26-000001&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001010589&quot;,
+    &quot;brokerDealerName&quot;: &quot;NORTHERN CAPITAL SECURITIES CORPORATION&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-11-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;businessCity&quot;: &quot;NORTH ANDOVER&quot;,
+    &quot;businessState&quot;: &quot;MA&quot;,
+    &quot;businessZip&quot;: &quot;01845&quot;,
+    &quot;contactPersonName&quot;: &quot;David Oldaker&quot;,
+    &quot;contactPersonPhone&quot;: &quot;978-824-2601&quot;,
+    &quot;accountantName&quot;: &quot;BDMP Assurance, LLC&quot;,
+    &quot;accountantCity&quot;: &quot;Portland&quot;,
+    &quot;accountantState&quot;: &quot;ME&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;David Grant Oldaker&quot;,
+    &quot;oathTitle&quot;: &quot;Chief Executive Officer&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1010589/000101058926000001/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000922783-26-000003&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000922783&quot;,
+    &quot;brokerDealerName&quot;: &quot;MONUMENT GROUP, INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;BOSTON&quot;,
+    &quot;businessState&quot;: &quot;MA&quot;,
+    &quot;businessZip&quot;: &quot;02116&quot;,
+    &quot;contactPersonName&quot;: &quot;Patrick MacCurtain&quot;,
+    &quot;contactPersonPhone&quot;: &quot;617-423-4700&quot;,
+    &quot;accountantName&quot;: &quot;Ernst Wintter &amp; Associates&quot;,
+    &quot;accountantCity&quot;: &quot;Walnut Creek&quot;,
+    &quot;accountantState&quot;: &quot;CA&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Ryan Mueller&quot;,
+    &quot;oathTitle&quot;: &quot;President&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/922783/000092278326000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001895679-26-000001&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001895679&quot;,
+    &quot;brokerDealerName&quot;: &quot;USREM SECURITIES LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;NEW YORK&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10022&quot;,
+    &quot;contactPersonName&quot;: &quot;Raymond Kahn&quot;,
+    &quot;contactPersonPhone&quot;: &quot;(332) 207-8714&quot;,
+    &quot;accountantName&quot;: &quot;Sanville &amp; Company&quot;,
+    &quot;accountantCity&quot;: &quot;Flower Mound&quot;,
+    &quot;accountantState&quot;: &quot;TX&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Raymond Kahn&quot;,
+    &quot;oathTitle&quot;: &quot;CEO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1895679/000189567926000001/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001880764-26-000013&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001880764&quot;,
+    &quot;brokerDealerName&quot;: &quot;CAUSEWAY SECURITIES LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: true,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;NEW YORK&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10174&quot;,
+    &quot;contactPersonName&quot;: &quot;Shari Rothenberg&quot;,
+    &quot;contactPersonPhone&quot;: &quot;908-743-1307&quot;,
+    &quot;accountantName&quot;: &quot;YSL &amp; Associates&quot;,
+    &quot;accountantCity&quot;: &quot;New York&quot;,
+    &quot;accountantState&quot;: &quot;NY&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Conor O&#x27;Donnell&quot;,
+    &quot;oathTitle&quot;: &quot;CEO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1880764/000188076426000013/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001036459-26-000003&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001036459&quot;,
+    &quot;brokerDealerName&quot;: &quot;THE OAK RIDGE FINANCIAL SERVICES GROUP, INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;GOLDEN VALLEY&quot;,
+    &quot;businessState&quot;: &quot;VA&quot;,
+    &quot;businessZip&quot;: &quot;55416-1089&quot;,
+    &quot;contactPersonName&quot;: &quot;Olga Rip&quot;,
+    &quot;contactPersonPhone&quot;: &quot;8045641588&quot;,
+    &quot;accountantName&quot;: &quot;FGMK, LLC&quot;,
+    &quot;accountantCity&quot;: &quot;Chicago&quot;,
+    &quot;accountantState&quot;: &quot;IL&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Russell S. King&quot;,
+    &quot;oathTitle&quot;: &quot;Chairman and CEO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1036459/000103645926000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000755068-26-000008&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000755068&quot;,
+    &quot;brokerDealerName&quot;: &quot;BERNARDI SECURITIES, INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;NORTHFIELD&quot;,
+    &quot;businessState&quot;: &quot;IL&quot;,
+    &quot;businessZip&quot;: &quot;60093&quot;,
+    &quot;contactPersonName&quot;: &quot;LISA M EVENSKY&quot;,
+    &quot;contactPersonPhone&quot;: &quot;3122812006&quot;,
+    &quot;accountantName&quot;: &quot;DeMarco Sciaccotta Wilkens &amp; Dunleavy LLP&quot;,
+    &quot;accountantCity&quot;: &quot;Frankfort&quot;,
+    &quot;accountantState&quot;: &quot;IL&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Ronald P. Bernardi&quot;,
+    &quot;oathTitle&quot;: &quot;President and CEO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/755068/000075506826000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001621967-26-000005&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0001621967&quot;,
+    &quot;brokerDealerName&quot;: &quot;CANDEAL SECURITIES, LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-11-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;businessCity&quot;: &quot;STUYVESANT&quot;,
+    &quot;businessState&quot;: &quot;NC&quot;,
+    &quot;businessZip&quot;: &quot;12173&quot;,
+    &quot;contactPersonName&quot;: &quot;Kathleen Camisa&quot;,
+    &quot;contactPersonPhone&quot;: &quot;609-658-7501&quot;,
+    &quot;accountantName&quot;: &quot;Sanville &amp; Co&quot;,
+    &quot;accountantCity&quot;: &quot;Flower Mound&quot;,
+    &quot;accountantState&quot;: &quot;TX&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Pat Harris&quot;,
+    &quot;oathTitle&quot;: &quot;COO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1621967/000162196726000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001621396-26-000016&quot;,
+    &quot;formType&quot;: &quot;X-17A-5/A&quot;,
+    &quot;cik&quot;: &quot;0001621396&quot;,
+    &quot;brokerDealerName&quot;: &quot;PRE-IPO STREET INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;SMITHTOWN&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;11787&quot;,
+    &quot;contactPersonName&quot;: &quot;sarah russell&quot;,
+    &quot;contactPersonPhone&quot;: &quot;6314004720&quot;,
+    &quot;accountantName&quot;: &quot;Cropper Accountancy Corporation&quot;,
+    &quot;accountantCity&quot;: &quot;Walnut Creek&quot;,
+    &quot;accountantState&quot;: &quot;CA&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Sarah Russell&quot;,
+    &quot;oathTitle&quot;: &quot;FINOP&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-10&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1621396/000162139626000016/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000050481-26-000005&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000050481&quot;,
+    &quot;brokerDealerName&quot;: &quot;INGALLS &amp; SNYDER, LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: true,
+    &quot;periodBegin&quot;: &quot;2024-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2025-09-30&quot;,
+    &quot;businessCity&quot;: &quot;NEW YORK&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10020&quot;,
+    &quot;contactPersonName&quot;: &quot;Adam Grisanti&quot;,
+    &quot;contactPersonPhone&quot;: &quot;212-269-7652&quot;,
+    &quot;accountantName&quot;: &quot;Crowe LLP&quot;,
+    &quot;accountantCity&quot;: &quot;New York&quot;,
+    &quot;accountantState&quot;: &quot;NY&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Adam Grisanti&quot;,
+    &quot;oathTitle&quot;: &quot;CFO/Executive Director&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-10&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/50481/000005048126000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000050481-26-000004&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000050481&quot;,
+    &quot;brokerDealerName&quot;: &quot;INGALLS &amp; SNYDER, LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: true,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;NEW YORK&quot;,
+    &quot;businessState&quot;: &quot;NY&quot;,
+    &quot;businessZip&quot;: &quot;10020&quot;,
+    &quot;contactPersonName&quot;: &quot;Adam Grisanti&quot;,
+    &quot;contactPersonPhone&quot;: &quot;212-269-7652&quot;,
+    &quot;accountantName&quot;: &quot;CROWE LLP&quot;,
+    &quot;accountantCity&quot;: &quot;NEW YORK&quot;,
+    &quot;accountantState&quot;: &quot;NY&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;ADAM GRISANTI&quot;,
+    &quot;oathTitle&quot;: &quot;CFO/Executive Director&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-10&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/50481/000005048126000004/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001015017-26-000002&quot;,
+    &quot;formType&quot;: &quot;X-17A-5/A&quot;,
+    &quot;cik&quot;: &quot;0001015017&quot;,
+    &quot;brokerDealerName&quot;: &quot;ALTERNA SECURITIES, INC.&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-01-01&quot;,
+    &quot;periodEnd&quot;: &quot;2025-12-31&quot;,
+    &quot;businessCity&quot;: &quot;HOUSTON&quot;,
+    &quot;businessState&quot;: &quot;TX&quot;,
+    &quot;businessZip&quot;: &quot;77056&quot;,
+    &quot;contactPersonName&quot;: &quot;Xavier Maza&quot;,
+    &quot;contactPersonPhone&quot;: &quot;713-885-9843&quot;,
+    &quot;accountantName&quot;: &quot;EEPB, P.C.&quot;,
+    &quot;accountantCity&quot;: &quot;Houston&quot;,
+    &quot;accountantState&quot;: &quot;TX&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;Xavier Maza&quot;,
+    &quot;oathTitle&quot;: &quot;President/CEO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1015017/000101501726000002/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000914873-26-000003&quot;,
+    &quot;formType&quot;: &quot;X-17A-5&quot;,
+    &quot;cik&quot;: &quot;0000914873&quot;,
+    &quot;brokerDealerName&quot;: &quot;ENTORO SECURITIES, LLC&quot;,
+    &quot;registrantType&quot;: &quot;Broker-dealer&quot;,
+    &quot;materialWeakness&quot;: false,
+    &quot;periodBegin&quot;: &quot;2025-10-01&quot;,
+    &quot;periodEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;businessCity&quot;: &quot;HOUSTON&quot;,
+    &quot;businessState&quot;: &quot;TX&quot;,
+    &quot;businessZip&quot;: &quot;77024&quot;,
+    &quot;contactPersonName&quot;: &quot;James C. Row&quot;,
+    &quot;contactPersonPhone&quot;: &quot;713-823-2900&quot;,
+    &quot;accountantName&quot;: &quot;Hartgraves, Nathan&quot;,
+    &quot;accountantCity&quot;: &quot;Flower Mound&quot;,
+    &quot;accountantState&quot;: &quot;TX&quot;,
+    &quot;accountantType&quot;: &quot;Certified Public Accountant&quot;,
+    &quot;signPersonName&quot;: &quot;James C. Row&quot;,
+    &quot;oathTitle&quot;: &quot;Chief Compliance Officer&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-08&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/914873/000091487326000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:49:26.160241+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-x17a5-broker-dealers</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-x17a5-broker-dealers/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;formFilter&quot;: &quot;ALL_X17A5&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;brokerFilter&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;1y&quot;, &quot;onlyMaterialWeakness&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_X17A5&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;brokerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;onlyMaterialWeakness&quot;: False,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-x17a5-broker-dealers&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_X17A5&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;brokerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;onlyMaterialWeakness&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-x17a5-broker-dealers&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-x17a5-broker-dealers/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_X17A5&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;brokerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;onlyMaterialWeakness&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-x17a5-broker-dealers&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-x17a5-broker-dealers/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_X17A5&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;brokerFilter&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;1y&quot;,
+      &quot;onlyMaterialWeakness&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-x17a5-broker-dealers&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-x17a5-broker-dealers</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_X17A5">ALL_X17A5</td><td>SEC Form X-17A-5 submission filter: &#x27;ALL_X17A5&#x27; (both initial X-17A-5 and amended X-17A-5/A), &#x27;INITIAL_X17A5&#x27; (initial X-17A-5 filings only), or &#x27;AMENDED_X17A5A&#x27; (amended X-17A-5/A filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text SEC EFTS search query (e.g., &#x27;Securities&#x27;, &#x27;Broker-dealer&#x27;, &#x27;Capital&#x27;, &#x27;OTC&#x27;). Leave blank to stream all recent filings.</td></tr>
+<tr><td class="cell-mono">brokerFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring match against the broker-dealer / registrant legal name (e.g., &#x27;Goldman&#x27;, &#x27;Morgan&#x27;, &#x27;Securities&#x27;).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1y">1y</td><td>Lookback window from today (UTC) for SEC EDGAR Form X-17A-5 filing dates.</td></tr>
+<tr><td class="cell-mono">onlyMaterialWeakness</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, returns only broker-dealer filings reporting an internal control material weakness (&lt;materialWeakness&gt;Y&lt;/materialWeakness&gt;) in the parsed XML.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Form X-17A-5 broker-dealer records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form X-17A-5 Broker-Dealer Financial Reports API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form X-17A-5 Broker-Dealer Financial Reports API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-x17a5-broker-dealers straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form X-17A-5 Broker-Dealer Financial Reports API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-x17a5-broker-dealers" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 198 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-10ka-restatements.html">SEC Form 10-K/A Restatements &amp; Amendments API</a></h3>
+    <p>Extract live US SEC Form 10-K/A annual report amendments and financial restatements via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, co-filers, period of report, explanatory note excerpts, and restatement/material weakness flags.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-10ka-restatements.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-10ka-restatements" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-nt-late-filings.html">SEC Form NT Late Filings (NT 10-K &amp; NT 10-Q) API</a></h3>
+    <p>Extract live US SEC Form NT 10-K and NT 10-Q (Rule 12b-25) late filing notifications with registrant CIK, ticker, SIC, locations, filing dates, and Part III narrative delay explanations via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-nt-late-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-nt-late-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-8k-material-events.html">SEC Form 8-K Material Events, M&amp;A &amp; Exec Changes API</a></h3>
+    <p>Real-time SEC EDGAR Form 8-K extractor for material corporate events, M&amp;A agreements (Item 1.01/2.01), cybersecurity incidents (Item 1.05), executive changes (Item 5.02), and clean filing snippets by ticker or EFTS search.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-8k-material-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-8k-material-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 198 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001293168-26-000008",
+    "formType": "X-17A-5",
+    "cik": "0001293168",
+    "brokerDealerName": "ARC GROUP SECURITIES LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "TEMPE",
+    "businessState": "AZ",
+    "businessZip": "85281",
+    "contactPersonName": "Brian Megenity",
+    "contactPersonPhone": "7702636003",
+    "accountantName": "Ohab and Company, PA",
+    "accountantCity": "Maitland",
+    "accountantState": "FL",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "David Riedel",
+    "oathTitle": "Chief Operating Officer",
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1293168/000129316826000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000917363-26-000004",
+    "formType": "X-17A-5",
+    "cik": "0000917363",
+    "brokerDealerName": "MONTROSE SECURITIES INTERNATIONAL",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-11-01",
+    "periodEnd": "2026-10-31",
+    "businessCity": "SAUSALITO",
+    "businessState": "CA",
+    "businessZip": "94965",
+    "contactPersonName": "Philip Leung",
+    "contactPersonPhone": "4152650435",
+    "accountantName": "DCPA",
+    "accountantCity": "Century City",
+    "accountantState": "CA",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Philip Leung",
+    "oathTitle": "President",
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/917363/000091736326000004/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000101510-26-000002",
+    "formType": "X-17A-5",
+    "cik": "0000101510",
+    "brokerDealerName": "FIRST COMMAND BROKERAGE SERVICES, INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "FORT WORTH",
+    "businessState": "TX",
+    "businessZip": "76109",
+    "contactPersonName": "Meeghan Hubka",
+    "contactPersonPhone": "8177318621",
+    "accountantName": "Weaver and Tidwell, LLP",
+    "accountantCity": "FORT WORTH",
+    "accountantState": "TX",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Meeghan Hubka",
+    "oathTitle": "VP-Corporate Controller, FINOP",
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/101510/000010151026000002/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000074654-26-000009",
+    "formType": "X-17A-5",
+    "cik": "0000074654",
+    "brokerDealerName": "CIBC WORLD MARKETS CORP.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-11-01",
+    "periodEnd": "2026-10-31",
+    "businessCity": "NEW YORK",
+    "businessState": "NY",
+    "businessZip": "10017",
+    "contactPersonName": "Marvin Griffith",
+    "contactPersonPhone": "212-667-5817",
+    "accountantName": "Ernst & Young",
+    "accountantCity": "NEW YORK",
+    "accountantState": "NY",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Marvin Griffith",
+    "oathTitle": "Principal Financial Officer",
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/74654/000007465426000009/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001826150-26-000008",
+    "formType": "X-17A-5",
+    "cik": "0001826150",
+    "brokerDealerName": "CAPCONNECT EMARKETS, LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "PHOENIX",
+    "businessState": "CA",
+    "businessZip": "85027",
+    "contactPersonName": "Brian Sweeney",
+    "contactPersonPhone": "8134200555",
+    "accountantName": "Brian W. Anson",
+    "accountantCity": "Tarzana",
+    "accountantState": "CA",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Brian Sweeney",
+    "oathTitle": "Chief Compliance Officer",
+    "fileDate": "2026-12-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1826150/000182615026000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001424392-26-000005",
+    "formType": "X-17A-5/A",
+    "cik": "0001424392",
+    "brokerDealerName": "SUMO CAPITAL, LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "businessCity": "CHICAGO",
+    "businessState": "IL",
+    "businessZip": "60605",
+    "contactPersonName": "William A Danna",
+    "contactPersonPhone": "7733839230",
+    "accountantName": "Michael Coglianese CPA PC",
+    "accountantCity": "LincolnShire",
+    "accountantState": "IL",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "William A Danna",
+    "oathTitle": "CFO",
+    "fileDate": "2026-12-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1424392/000142439226000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-129802",
+    "formType": "X-17A-5",
+    "cik": "0002003946",
+    "brokerDealerName": "22V SECURITIES LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2026-01-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "New York",
+    "businessState": "NY",
+    "businessZip": "10022",
+    "contactPersonName": "Jacqueline M. Goode",
+    "contactPersonPhone": "212-668-8700",
+    "accountantName": "PKF O'Connor Davies, LLP",
+    "accountantCity": "New York",
+    "accountantState": "NY",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Neal Griffin",
+    "oathTitle": "CEO",
+    "fileDate": "2026-12-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2003946/000121390026129802/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001101189-26-000001",
+    "formType": "X-17A-5",
+    "cik": "0001101189",
+    "brokerDealerName": "LAMPERT CAPITAL MARKETS INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-09-01",
+    "periodEnd": "2026-08-31",
+    "businessCity": "NY",
+    "businessState": "NY",
+    "businessZip": "10022",
+    "contactPersonName": "Nelson Ng",
+    "contactPersonPhone": "347-614-4709",
+    "accountantName": "Assurance Dimensions, LLC",
+    "accountantCity": "Coral Springs",
+    "accountantState": "FL",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Nelson Ng",
+    "oathTitle": "CFO",
+    "fileDate": "2026-12-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1101189/000110118926000001/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001010589-26-000001",
+    "formType": "X-17A-5",
+    "cik": "0001010589",
+    "brokerDealerName": "NORTHERN CAPITAL SECURITIES CORPORATION",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-11-01",
+    "periodEnd": "2026-10-31",
+    "businessCity": "NORTH ANDOVER",
+    "businessState": "MA",
+    "businessZip": "01845",
+    "contactPersonName": "David Oldaker",
+    "contactPersonPhone": "978-824-2601",
+    "accountantName": "BDMP Assurance, LLC",
+    "accountantCity": "Portland",
+    "accountantState": "ME",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "David Grant Oldaker",
+    "oathTitle": "Chief Executive Officer",
+    "fileDate": "2026-12-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1010589/000101058926000001/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000922783-26-000003",
+    "formType": "X-17A-5",
+    "cik": "0000922783",
+    "brokerDealerName": "MONUMENT GROUP, INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "BOSTON",
+    "businessState": "MA",
+    "businessZip": "02116",
+    "contactPersonName": "Patrick MacCurtain",
+    "contactPersonPhone": "617-423-4700",
+    "accountantName": "Ernst Wintter & Associates",
+    "accountantCity": "Walnut Creek",
+    "accountantState": "CA",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Ryan Mueller",
+    "oathTitle": "President",
+    "fileDate": "2026-12-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/922783/000092278326000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001895679-26-000001",
+    "formType": "X-17A-5",
+    "cik": "0001895679",
+    "brokerDealerName": "USREM SECURITIES LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "NEW YORK",
+    "businessState": "NY",
+    "businessZip": "10022",
+    "contactPersonName": "Raymond Kahn",
+    "contactPersonPhone": "(332) 207-8714",
+    "accountantName": "Sanville & Company",
+    "accountantCity": "Flower Mound",
+    "accountantState": "TX",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Raymond Kahn",
+    "oathTitle": "CEO",
+    "fileDate": "2026-12-14",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1895679/000189567926000001/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001880764-26-000013",
+    "formType": "X-17A-5",
+    "cik": "0001880764",
+    "brokerDealerName": "CAUSEWAY SECURITIES LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": true,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "NEW YORK",
+    "businessState": "NY",
+    "businessZip": "10174",
+    "contactPersonName": "Shari Rothenberg",
+    "contactPersonPhone": "908-743-1307",
+    "accountantName": "YSL & Associates",
+    "accountantCity": "New York",
+    "accountantState": "NY",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Conor O'Donnell",
+    "oathTitle": "CEO",
+    "fileDate": "2026-12-14",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1880764/000188076426000013/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001036459-26-000003",
+    "formType": "X-17A-5",
+    "cik": "0001036459",
+    "brokerDealerName": "THE OAK RIDGE FINANCIAL SERVICES GROUP, INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "GOLDEN VALLEY",
+    "businessState": "VA",
+    "businessZip": "55416-1089",
+    "contactPersonName": "Olga Rip",
+    "contactPersonPhone": "8045641588",
+    "accountantName": "FGMK, LLC",
+    "accountantCity": "Chicago",
+    "accountantState": "IL",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Russell S. King",
+    "oathTitle": "Chairman and CEO",
+    "fileDate": "2026-12-14",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1036459/000103645926000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000755068-26-000008",
+    "formType": "X-17A-5",
+    "cik": "0000755068",
+    "brokerDealerName": "BERNARDI SECURITIES, INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "NORTHFIELD",
+    "businessState": "IL",
+    "businessZip": "60093",
+    "contactPersonName": "LISA M EVENSKY",
+    "contactPersonPhone": "3122812006",
+    "accountantName": "DeMarco Sciaccotta Wilkens & Dunleavy LLP",
+    "accountantCity": "Frankfort",
+    "accountantState": "IL",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Ronald P. Bernardi",
+    "oathTitle": "President and CEO",
+    "fileDate": "2026-12-14",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/755068/000075506826000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001621967-26-000005",
+    "formType": "X-17A-5",
+    "cik": "0001621967",
+    "brokerDealerName": "CANDEAL SECURITIES, LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-11-01",
+    "periodEnd": "2026-10-31",
+    "businessCity": "STUYVESANT",
+    "businessState": "NC",
+    "businessZip": "12173",
+    "contactPersonName": "Kathleen Camisa",
+    "contactPersonPhone": "609-658-7501",
+    "accountantName": "Sanville & Co",
+    "accountantCity": "Flower Mound",
+    "accountantState": "TX",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Pat Harris",
+    "oathTitle": "COO",
+    "fileDate": "2026-12-11",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1621967/000162196726000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001621396-26-000016",
+    "formType": "X-17A-5/A",
+    "cik": "0001621396",
+    "brokerDealerName": "PRE-IPO STREET INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "SMITHTOWN",
+    "businessState": "NY",
+    "businessZip": "11787",
+    "contactPersonName": "sarah russell",
+    "contactPersonPhone": "6314004720",
+    "accountantName": "Cropper Accountancy Corporation",
+    "accountantCity": "Walnut Creek",
+    "accountantState": "CA",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Sarah Russell",
+    "oathTitle": "FINOP",
+    "fileDate": "2026-12-10",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1621396/000162139626000016/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000050481-26-000005",
+    "formType": "X-17A-5",
+    "cik": "0000050481",
+    "brokerDealerName": "INGALLS & SNYDER, LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": true,
+    "periodBegin": "2024-10-01",
+    "periodEnd": "2025-09-30",
+    "businessCity": "NEW YORK",
+    "businessState": "NY",
+    "businessZip": "10020",
+    "contactPersonName": "Adam Grisanti",
+    "contactPersonPhone": "212-269-7652",
+    "accountantName": "Crowe LLP",
+    "accountantCity": "New York",
+    "accountantState": "NY",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Adam Grisanti",
+    "oathTitle": "CFO/Executive Director",
+    "fileDate": "2026-12-10",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/50481/000005048126000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000050481-26-000004",
+    "formType": "X-17A-5",
+    "cik": "0000050481",
+    "brokerDealerName": "INGALLS & SNYDER, LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": true,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "NEW YORK",
+    "businessState": "NY",
+    "businessZip": "10020",
+    "contactPersonName": "Adam Grisanti",
+    "contactPersonPhone": "212-269-7652",
+    "accountantName": "CROWE LLP",
+    "accountantCity": "NEW YORK",
+    "accountantState": "NY",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "ADAM GRISANTI",
+    "oathTitle": "CFO/Executive Director",
+    "fileDate": "2026-12-10",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/50481/000005048126000004/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0001015017-26-000002",
+    "formType": "X-17A-5/A",
+    "cik": "0001015017",
+    "brokerDealerName": "ALTERNA SECURITIES, INC.",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "businessCity": "HOUSTON",
+    "businessState": "TX",
+    "businessZip": "77056",
+    "contactPersonName": "Xavier Maza",
+    "contactPersonPhone": "713-885-9843",
+    "accountantName": "EEPB, P.C.",
+    "accountantCity": "Houston",
+    "accountantState": "TX",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "Xavier Maza",
+    "oathTitle": "President/CEO",
+    "fileDate": "2026-12-09",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1015017/000101501726000002/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  },
+  {
+    "accessionNumber": "0000914873-26-000003",
+    "formType": "X-17A-5",
+    "cik": "0000914873",
+    "brokerDealerName": "ENTORO SECURITIES, LLC",
+    "registrantType": "Broker-dealer",
+    "materialWeakness": false,
+    "periodBegin": "2025-10-01",
+    "periodEnd": "2026-09-30",
+    "businessCity": "HOUSTON",
+    "businessState": "TX",
+    "businessZip": "77024",
+    "contactPersonName": "James C. Row",
+    "contactPersonPhone": "713-823-2900",
+    "accountantName": "Hartgraves, Nathan",
+    "accountantCity": "Flower Mound",
+    "accountantState": "TX",
+    "accountantType": "Certified Public Accountant",
+    "signPersonName": "James C. Row",
+    "oathTitle": "Chief Compliance Officer",
+    "fileDate": "2026-12-08",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/914873/000091487326000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:49:26.160241+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-x17a5-broker-dealers-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>
