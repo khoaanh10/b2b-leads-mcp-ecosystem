@@ -1,4 +1,4 @@
-"""Catalog of all 61 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 64 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -2402,6 +2402,154 @@ ACTORS: tuple[ActorSpec, ...] = (
                 "seriousOnly": {
                     "type": "boolean",
                     "description": "When enabled, filters exclusively for serious adverse event reports (serious:1: death, hospitalization, life-threatening, disability, or congenital anomaly).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="npm-registry-maintainer-leads",
+        method_name="scrape_npm_maintainer_leads",
+        title="npm Registry Package Downloads & Maintainer Leads",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official npm Registry Search API JavaScript/TypeScript packages with maintainer emails, 30d/7d downloads, dependents, quality scores & GitHub links.",
+        default_input={
+            "searchQuery": "mcp",
+            "minMonthlyDownloads": 1000,
+            "requireEmail": True,
+            "requireRepository": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "npm search query passed to the Registry Search API 'text' parameter (e.g., 'mcp', 'ai agent', 'playwright', 'cli'). Defaults to 'mcp' when all search filters are empty.",
+                },
+                "keywordFilter": {
+                    "type": "string",
+                    "description": "Optional npm package keyword filter appended as keywords:{keywordFilter} (comma or space separated for multiple keywords, e.g., 'typescript', 'ai,agent').",
+                },
+                "authorFilter": {
+                    "type": "string",
+                    "description": "Optional npm package author username filter appended as author:{authorFilter} (e.g., 'sindresorhus').",
+                },
+                "maintainerFilter": {
+                    "type": "string",
+                    "description": "Optional npm maintainer username filter appended as maintainer:{maintainerFilter} (e.g., 'pavelfeldman').",
+                },
+                "minMonthlyDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "Minimum 30-day npm download count required for a package to be included (0 to 1,000,000,000). Set to 0 to include low-traffic or newly published packages.",
+                },
+                "requireEmail": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes packages that have zero valid non-noreply maintainer email addresses.",
+                },
+                "requireRepository": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes packages that do not declare a valid normalized repository URL.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized npm package records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-10k-10q-filings",
+        method_name="search_sec_10k_10q_filings",
+        title="SEC EDGAR 10-K / 10-Q Public Earnings Filings",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Live SEC EDGAR 10-K, 10-Q & 20-F periodic earnings filings with CIKs, tickers, SIC codes, period-ending dates, states & EDGAR URLs.",
+        default_input={
+            "formFilter": "ALL_PERIODIC",
+            "dateRange": "30d",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_PERIODIC", "10-K", "10-Q", "20-F"],
+                    "description": "SEC periodic filing form type to retrieve: 'ALL_PERIODIC' (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F), '10-K' (excluding amendments), '10-Q' (excluding amendments), or '20-F' (excluding amendments).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC filing dates.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text query against SEC EDGAR filings (company name, ticker, or risk/MD&A keywords such as 'artificial intelligence', 'tariff', 'cybersecurity', or 'going concern').",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or SEC EDGAR location code filter (e.g., 'CA', 'NY', 'TX', 'IL', 'DE'). Leave empty for all jurisdictions.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized SEC EDGAR periodic filing records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="pubchem-pharma-compounds",
+        method_name="fetch_pubchem_compounds",
+        title="NIH PubChem Pharma & Chemical Properties API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official NIH PubChem PUG-REST API pharmaceutical compounds & formulas with CIDs, SMILES, InChIKeys, IUPAC names, XLogP, TPSA & Lipinski counts.",
+        default_input={
+            "compoundNames": [
+                "semaglutide",
+                "tirzepatide",
+                "atorvastatin",
+                "metformin",
+                "imatinib",
+                "lenalidomide",
+                "osimertinib",
+                "acetaminophen",
+                "ibuprofen",
+                "aspirin",
+                "caffeine",
+                "sildenafil",
+                "apixaban",
+                "rivaroxaban",
+                "warfarin",
+                "lisinopril",
+                "amlodipine",
+                "omeprazole",
+                "gabapentin",
+                "losartan",
+            ],
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "compoundNames": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of pharmaceutical or chemical compound names to look up via NIH PubChem PUG-REST. Used when formulaQuery is empty; defaults to 20 high-value drugs when both compoundNames and formulaQuery are empty.",
+                },
+                "formulaQuery": {
+                    "type": "string",
+                    "description": "Optional case-sensitive molecular formula (e.g., 'C9H8O4' for aspirin isomers, 'C8H10N4O2' for caffeine isomers). When non-empty, runs fastformula CID discovery followed by batched property lookups.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized PubChem compound records to extract and push to the dataset (1 to 500).",
                 },
             }
         ),

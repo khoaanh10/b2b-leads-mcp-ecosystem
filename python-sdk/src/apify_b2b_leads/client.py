@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 61 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 64 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 61 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 64 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 61 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 64 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 61 Typed Convenience Methods ---
+    # --- 64 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -1783,9 +1783,83 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_npm_maintainer_leads(
+        self,
+        *,
+        search_query: str | None = None,
+        keyword_filter: str | None = None,
+        author_filter: str | None = None,
+        maintainer_filter: str | None = None,
+        min_monthly_downloads: int | None = None,
+        require_email: bool | None = None,
+        require_repository: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``npm-registry-maintainer-leads`` for npm package download metrics & maintainer email leads."""
+        return self.run_actor(
+            "npm-registry-maintainer-leads",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                keyword_filter=keyword_filter,
+                author_filter=author_filter,
+                maintainer_filter=maintainer_filter,
+                min_monthly_downloads=min_monthly_downloads,
+                require_email=require_email,
+                require_repository=require_repository,
+                max_records=max_records,
+            ),
+        )
+
+    def search_sec_10k_10q_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-10k-10q-filings`` for SEC EDGAR 10-K, 10-Q & 20-F public earnings filings."""
+        return self.run_actor(
+            "sec-10k-10q-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_pubchem_compounds(
+        self,
+        *,
+        compound_names: Sequence[str] | None = None,
+        formula_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``pubchem-pharma-compounds`` for NIH PubChem pharmaceutical compounds & molecular properties.
+
+        Pass ``compound_names=[]`` alongside ``formula_query`` to query purely by molecular formula.
+        """
+        return self.run_actor(
+            "pubchem-pharma-compounds",
+            _clean_camel_kwargs(
+                extra_input,
+                compound_names=compound_names,
+                formula_query=formula_query,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 61 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 64 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -1878,7 +1952,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 61 Async Typed Convenience Methods ---
+    # --- 64 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -3337,6 +3411,80 @@ class AsyncB2BLeadsClient(_BaseClient):
                 reaction_term=reaction_term,
                 country_code=country_code,
                 serious_only=serious_only,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_npm_maintainer_leads(
+        self,
+        *,
+        search_query: str | None = None,
+        keyword_filter: str | None = None,
+        author_filter: str | None = None,
+        maintainer_filter: str | None = None,
+        min_monthly_downloads: int | None = None,
+        require_email: bool | None = None,
+        require_repository: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``npm-registry-maintainer-leads`` for npm package download metrics & maintainer email leads."""
+        return await self.run_actor(
+            "npm-registry-maintainer-leads",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                keyword_filter=keyword_filter,
+                author_filter=author_filter,
+                maintainer_filter=maintainer_filter,
+                min_monthly_downloads=min_monthly_downloads,
+                require_email=require_email,
+                require_repository=require_repository,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_sec_10k_10q_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-10k-10q-filings`` for SEC EDGAR 10-K, 10-Q & 20-F public earnings filings."""
+        return await self.run_actor(
+            "sec-10k-10q-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                date_range=date_range,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_pubchem_compounds(
+        self,
+        *,
+        compound_names: Sequence[str] | None = None,
+        formula_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``pubchem-pharma-compounds`` for NIH PubChem pharmaceutical compounds & molecular properties.
+
+        Pass ``compound_names=[]`` alongside ``formula_query`` to query purely by molecular formula.
+        """
+        return await self.run_actor(
+            "pubchem-pharma-compounds",
+            _clean_camel_kwargs(
+                extra_input,
+                compound_names=compound_names,
+                formula_query=formula_query,
                 max_records=max_records,
             ),
         )

@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 61 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 64 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 25 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 18 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 27 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 20 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (25 Ready-to-Import Blueprints)
+## 1. n8n Workflows (27 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -48,10 +48,12 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 23 | [`23-defillama-yields-arxiv-quant-feed.json`](./n8n/23-defillama-yields-arxiv-quant-feed.json) | `defillama-yields-tvl-intel`, `arxiv-ai-research-preprints` | Quant & crypto research feed uniting DefiLlama \$1M+ TVL yield pools (>=5% APY) with fresh arXiv AI & quant preprints |
 | 24 | [`24-sec-s1-ipo-huggingface-ai-tracker.json`](./n8n/24-sec-s1-ipo-huggingface-ai-tracker.json) | `sec-s1-ipo-filings`, `huggingface-models-spaces-intel` | Combines SEC EDGAR S-1/F-1/424B4 IPO registration filings with trending HuggingFace Hub AI models (50+ likes) into Sheets & Slack |
 | 25 | [`25-openfda-faers-drugs-safety-monitor.json`](./n8n/25-openfda-faers-drugs-safety-monitor.json) | `openfda-drugs-approvals-nda`, `openfda-faers-drug-events` | Daily pharmacovigilance & pharma BD pipeline unifying FDA Drugs@FDA NDA approvals with serious FAERS adverse event reports |
+| 26 | [`26-npm-maintainer-leads-devrel-outreach.json`](./n8n/26-npm-maintainer-leads-devrel-outreach.json) | `npm-registry-maintainer-leads` | Weekly npm Registry Search v1 scan extracting verified non-noreply maintainer emails, downloads & GitHub repos for DevRel outreach |
+| 27 | [`27-sec-10k-earnings-pubchem-rd-monitor.json`](./n8n/27-sec-10k-earnings-pubchem-rd-monitor.json) | `sec-10k-10q-filings`, `pubchem-pharma-compounds` | Daily earnings & pharma R&D monitor uniting SEC EDGAR 10-K/10-Q/20-F filings with NIH PubChem compound descriptors |
 
 ---
 
-## 2. Make.com Blueprints (18 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (20 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -73,6 +75,8 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 16 | [`16-sec-form-d-vc-deal-radar.json`](./make/16-sec-form-d-vc-deal-radar.json) | `sec-form-d-reg-d-offerings` | HTTP -> Iterator -> Router (>= \$1M Reg D Offering) -> Google Sheets + Slack |
 | 17 | [`17-sec-s1-ipo-filings-radar.json`](./make/17-sec-s1-ipo-filings-radar.json) | `sec-s1-ipo-filings` | HTTP -> Iterator -> Router (Valid Accession) -> Google Sheets + Slack |
 | 18 | [`18-osv-supply-chain-vuln-alerts.json`](./make/18-osv-supply-chain-vuln-alerts.json) | `osv-supply-chain-vuln-intel` | HTTP -> Iterator -> Router (Sheet Log + CRITICAL/HIGH Slack Alert) |
+| 19 | [`19-sec-10k-ai-risk-filing-alerts.json`](./make/19-sec-10k-ai-risk-filing-alerts.json) | `sec-10k-10q-filings` | HTTP -> Iterator -> Router (SEC AI Risk Filings Sheet + Slack Alert) |
+| 20 | [`20-npm-maintainer-lead-enrichment.json`](./make/20-npm-maintainer-lead-enrichment.json) | `npm-registry-maintainer-leads` | HTTP -> Iterator -> Router (npm Maintainer Sheet + >=10k DL Slack Alert) |
 
 ---
 
@@ -94,9 +98,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (36 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (39 APIs)
 
-All 36 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 39 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -138,8 +142,11 @@ All 36 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 34 | `huggingface-models-spaces-intel` | `$2.00` | `{"resourceType": "models", "sortBy": "trendingScore", "maxRecords": 20}` | [Docs](../docs/tools/huggingface-models-spaces-intel.html) · [Store](https://apify.com/murmuring_booth/huggingface-models-spaces-intel) |
 | 35 | `osv-supply-chain-vuln-intel` | `$2.00` | `{"packages": ["urllib3", "requests", "cryptography"], "ecosystem": "PyPI", "maxRecords": 20}` | [Docs](../docs/tools/osv-supply-chain-vuln-intel.html) · [Store](https://apify.com/murmuring_booth/osv-supply-chain-vuln-intel) |
 | 36 | `openfda-faers-drug-events` | `$2.00` | `{"countryCode": "US", "seriousOnly": true, "maxRecords": 20}` | [Docs](../docs/tools/openfda-faers-drug-events.html) · [Store](https://apify.com/murmuring_booth/openfda-faers-drug-events) |
+| 37 | `npm-registry-maintainer-leads` | `$2.00` | `{"searchQuery": "mcp", "minMonthlyDownloads": 1000, "requireEmail": true, "maxRecords": 20}` | [Docs](../docs/tools/npm-registry-maintainer-leads.html) · [Store](https://apify.com/murmuring_booth/npm-registry-maintainer-leads) |
+| 38 | `sec-10k-10q-filings` | `$2.00` | `{"formFilter": "ALL_PERIODIC", "dateRange": "30d", "maxRecords": 20}` | [Docs](../docs/tools/sec-10k-10q-filings.html) · [Store](https://apify.com/murmuring_booth/sec-10k-10q-filings) |
+| 39 | `pubchem-pharma-compounds` | `$2.00` | `{"compoundNames": ["semaglutide", "atorvastatin", "aspirin", "caffeine"], "maxRecords": 20}` | [Docs](../docs/tools/pubchem-pharma-compounds.html) · [Store](https://apify.com/murmuring_booth/pubchem-pharma-compounds) |
 
 ---
 
-## Explore All 61 Commercial Actors
+## Explore All 64 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

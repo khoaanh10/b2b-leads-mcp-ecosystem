@@ -99,6 +99,9 @@ EXPECTED_SLUGS = {
     "huggingface-models-spaces-intel",
     "osv-supply-chain-vuln-intel",
     "openfda-faers-drug-events",
+    "npm-registry-maintainer-leads",
+    "sec-10k-10q-filings",
+    "pubchem-pharma-compounds",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -138,20 +141,23 @@ HARD_PROTOCOL_PRICES = {
     "huggingface-models-spaces-intel": 0.002,
     "osv-supply-chain-vuln-intel": 0.002,
     "openfda-faers-drug-events": 0.002,
+    "npm-registry-maintainer-leads": 0.002,
+    "sec-10k-10q-filings": 0.002,
+    "pubchem-pharma-compounds": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 61 Actors)
+# 1. Catalog & Client Method Coverage (All 64 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_61_actors() -> None:
-    assert len(ACTORS) == 61
+def test_catalog_contains_all_64_actors() -> None:
+    assert len(ACTORS) == 64
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 61
-    assert len(EXPECTED_SLUGS) == 61
-    assert len(HARD_PROTOCOL_PRICES) == 36
+    assert len({a.method_name for a in ACTORS}) == 64
+    assert len(EXPECTED_SLUGS) == 64
+    assert len(HARD_PROTOCOL_PRICES) == 39
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -162,7 +168,7 @@ def test_catalog_contains_all_61_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_61_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_64_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -200,9 +206,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 5
-    assert len(list_actors(category="Financial")) == 8
-    assert len(list_actors(category="Healthcare")) == 11
-    assert len(list_actors(category="Government")) == 14
+    assert len(list_actors(category="Financial")) == 9
+    assert len(list_actors(category="Healthcare")) == 12
+    assert len(list_actors(category="Government")) == 15
     assert len(list_actors(category="Web & Crypto")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
@@ -276,7 +282,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_36_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_39_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -470,8 +476,30 @@ def test_sync_client_all_36_hard_protocol_methods_mock_transport() -> None:
             serious_only=True,
             max_records=10,
         )
+        client.scrape_npm_maintainer_leads(
+            search_query="mcp",
+            keyword_filter="typescript",
+            author_filter="pavelfeldman",
+            maintainer_filter="pavelfeldman",
+            min_monthly_downloads=5000,
+            require_email=True,
+            require_repository=True,
+            max_records=10,
+        )
+        client.search_sec_10k_10q_filings(
+            form_filter="10-K",
+            date_range="30d",
+            search_query="artificial intelligence",
+            state_filter="CA",
+            max_records=10,
+        )
+        client.fetch_pubchem_compounds(
+            compound_names=["semaglutide", "aspirin"],
+            formula_query="",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 36
+    assert len(requests_log) == 39
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -720,6 +748,37 @@ def test_sync_client_all_36_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "npm-registry-maintainer-leads",
+            {
+                "searchQuery": "mcp",
+                "keywordFilter": "typescript",
+                "authorFilter": "pavelfeldman",
+                "maintainerFilter": "pavelfeldman",
+                "minMonthlyDownloads": 5000,
+                "requireEmail": True,
+                "requireRepository": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-10k-10q-filings",
+            {
+                "formFilter": "10-K",
+                "dateRange": "30d",
+                "searchQuery": "artificial intelligence",
+                "stateFilter": "CA",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "pubchem-pharma-compounds",
+            {
+                "compoundNames": ["semaglutide", "aspirin"],
+                "formulaQuery": "",
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -924,9 +983,27 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 serious_only=False,
                 max_records=5,
             )
+            await client.scrape_npm_maintainer_leads(
+                search_query="playwright",
+                min_monthly_downloads=1000,
+                require_email=True,
+                require_repository=False,
+                max_records=5,
+            )
+            await client.search_sec_10k_10q_filings(
+                form_filter="10-Q",
+                date_range="90d",
+                state_filter="NY",
+                max_records=5,
+            )
+            await client.fetch_pubchem_compounds(
+                compound_names=[],
+                formula_query="C9H8O4",
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 27
+    assert len(captured) == 30
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1001,6 +1078,33 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "npm-registry-maintainer-leads",
+            {
+                "searchQuery": "playwright",
+                "minMonthlyDownloads": 1000,
+                "requireEmail": True,
+                "requireRepository": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-10k-10q-filings",
+            {
+                "formFilter": "10-Q",
+                "dateRange": "90d",
+                "stateFilter": "NY",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "pubchem-pharma-compounds",
+            {
+                "compoundNames": [],
+                "formulaQuery": "C9H8O4",
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1061,7 +1165,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 61
+    assert len(openai_tools) == 64
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1070,7 +1174,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 61
+    assert len(anthropic_tools) == 64
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1089,9 +1193,9 @@ def test_agent_tool_schemas_and_dispatch() -> None:
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 61
-        assert len(build_langchain_tools(client)) == 61
-        assert len(build_crewai_tools(client)) == 61
+        assert len(agent_tools) == 64
+        assert len(build_langchain_tools(client)) == 64
+        assert len(build_crewai_tools(client)) == 64
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1135,8 +1239,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 61
-        assert len(registered_map) == 61
+        assert len(names) == 64
+        assert len(registered_map) == 64
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1176,12 +1280,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "huggingface-models-spaces-intel" in out
     assert "osv-supply-chain-vuln-intel" in out
     assert "openfda-faers-drug-events" in out
+    assert "npm-registry-maintainer-leads" in out
+    assert "sec-10k-10q-filings" in out
+    assert "pubchem-pharma-compounds" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 61
+    assert len(catalog_json) == 64
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])

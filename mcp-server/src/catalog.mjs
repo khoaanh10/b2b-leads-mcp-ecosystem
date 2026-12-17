@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 61 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 64 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -3229,6 +3229,178 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'npm_registry_maintainer_leads',
+    slug: 'npm-registry-maintainer-leads',
+    title: 'npm Registry Package Downloads & Maintainer Leads',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live npm package maintainer emails, usernames, download velocity, dependents, quality/popularity scores, license, and GitHub repository URLs via the official npm Registry Search API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "npm search query passed to the Registry Search API 'text' parameter (e.g., 'mcp', 'ai agent', 'playwright', 'cli'). Defaults to 'mcp' when all search filters are empty.",
+          default: 'mcp',
+        },
+        keywordFilter: {
+          type: 'string',
+          description:
+            "Optional npm package keyword filter appended as keywords:{keywordFilter} (comma or space separated for multiple keywords, e.g., 'typescript', 'ai,agent').",
+          default: '',
+        },
+        authorFilter: {
+          type: 'string',
+          description:
+            "Optional npm package author username filter appended as author:{authorFilter} (e.g., 'sindresorhus').",
+          default: '',
+        },
+        maintainerFilter: {
+          type: 'string',
+          description:
+            "Optional npm maintainer username filter appended as maintainer:{maintainerFilter} (e.g., 'pavelfeldman').",
+          default: '',
+        },
+        minMonthlyDownloads: {
+          type: 'integer',
+          description:
+            'Minimum 30-day npm download count required for a package to be included (0 to 1,000,000,000). Set to 0 to include low-traffic or newly published packages.',
+          default: 1000,
+          minimum: 0,
+          maximum: 1000000000,
+        },
+        requireEmail: {
+          type: 'boolean',
+          description:
+            'When enabled, excludes packages that have zero valid non-noreply maintainer email addresses.',
+          default: true,
+        },
+        requireRepository: {
+          type: 'boolean',
+          description:
+            'When enabled, excludes packages that do not declare a valid normalized repository URL.',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized npm package records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_10k_10q_filings',
+    slug: 'sec-10k-10q-filings',
+    title: 'SEC EDGAR 10-K / 10-Q Public Earnings Filings',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Search and extract live US SEC EDGAR 10-K, 10-Q, and 20-F annual and quarterly earnings filings (including 10-K/A and 10-Q/A amendments) with CIK, ticker, SIC codes, business/incorporation states, and direct EDGAR URLs via the official SEC EFTS API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC periodic filing form type to retrieve: 'ALL_PERIODIC' (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F), '10-K' (excluding amendments), '10-Q' (excluding amendments), or '20-F' (excluding amendments).",
+          enum: ['ALL_PERIODIC', '10-K', '10-Q', '20-F'],
+          default: 'ALL_PERIODIC',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query against SEC EDGAR filings (company name, ticker, or risk/MD&A keywords such as 'artificial intelligence', 'tariff', 'cybersecurity', or 'going concern').",
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state or SEC EDGAR location code filter (e.g., 'CA', 'NY', 'TX', 'IL', 'DE'). Leave empty for all jurisdictions.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC EDGAR periodic filing records to extract and push to the dataset (1 to 2,000).',
+          default: 20,
+          minimum: 1,
+          maximum: 2000,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'pubchem_pharma_compounds',
+    slug: 'pubchem-pharma-compounds',
+    title: 'NIH PubChem Pharma & Chemical Properties API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official NIH PubChem PUG-REST API by pharmaceutical compound names or molecular formula to extract molecular weights, canonical/isomeric SMILES, InChIKey, IUPAC names, XLogP, TPSA, and Lipinski hydrogen-bond counts ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        compoundNames: {
+          type: 'array',
+          description:
+            'List of pharmaceutical or chemical compound names to look up via NIH PubChem PUG-REST. Used when formulaQuery is empty; defaults to 20 high-value drugs when both compoundNames and formulaQuery are empty.',
+          items: { type: 'string' },
+          default: [
+            'semaglutide',
+            'tirzepatide',
+            'atorvastatin',
+            'metformin',
+            'imatinib',
+            'lenalidomide',
+            'osimertinib',
+            'acetaminophen',
+            'ibuprofen',
+            'aspirin',
+            'caffeine',
+            'sildenafil',
+            'apixaban',
+            'rivaroxaban',
+            'warfarin',
+            'lisinopril',
+            'amlodipine',
+            'omeprazole',
+            'gabapentin',
+            'losartan',
+          ],
+        },
+        formulaQuery: {
+          type: 'string',
+          description:
+            "Optional case-sensitive molecular formula (e.g., 'C9H8O4' for aspirin isomers, 'C8H10N4O2' for caffeine isomers). When non-empty, runs fastformula CID discovery followed by batched property lookups.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized PubChem compound records to extract and push to the dataset (1 to 500).',
+          default: 20,
+          minimum: 1,
+          maximum: 500,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -3273,7 +3445,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 61 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 64 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -3352,7 +3524,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 63 MCP tool definitions (2 helper meta-tools + 61 Apify Actor tools).
+ * Returns all 66 MCP tool definitions (2 helper meta-tools + 64 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({
