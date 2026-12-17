@@ -1,4 +1,4 @@
-"""Catalog of all 114 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 120 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -4894,6 +4894,297 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of deduplicated SEC Form S-3 shelf registration records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-device-recalls",
+        method_name="search_openfda_device_recalls",
+        title="FDA Medical Device Recalls & Enforcement API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official US FDA openFDA Medical Device Recall REST API with recall status, recalling firms, device names, product codes, medical specialties, device classes, K/PMA numbers, root causes & action notices.",
+        default_input={
+            "recallStatus": "ALL",
+            "sortBy": "POSTED_DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "recallStatus": {
+                    "type": "string",
+                    "enum": ["ALL", "Ongoing", "Terminated", "Completed", "Open"],
+                    "description": "Filter FDA medical device recalls by recall status ('ALL' for all statuses, 'Ongoing' or 'Open' for active 'Open, Classified' recalls, 'Terminated', or 'Completed').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword or phrase matched against recalling_firm, product_description, reason_for_recall, and root_cause_description, or raw openFDA Lucene syntax when a field colon is present (e.g., 'recalling_firm:\"Boston Scientific\"' or 'product_code:IZL AND state:CA').",
+                },
+                "productCode": {
+                    "type": "string",
+                    "description": "Optional 3-letter FDA CDRH device product code (e.g., 'IZL', 'DQX', 'LLZ', 'KDI'). Leave empty for all device product codes.",
+                },
+                "state": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state postal code of the recalling firm (e.g., 'CA', 'MN', 'MA', 'OH').",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["POSTED_DATE_DESC", "INITIATED_DATE_DESC"],
+                    "description": "Sort results by recall posting date or initiation date (newest first). Automatically falls back to unsorted if a query rejects sort.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized FDA medical device recall records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-food-adverse-events",
+        method_name="search_openfda_food_adverse_events",
+        title="FDA CAERS Food & Supplement Adverse Events API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official US FDA CAERS Food, Dietary Supplement & Cosmetic Adverse Events API with suspect brands, FDA industry categories, clinical reactions, outcomes, consumer demographics & ISO dates.",
+        default_input={
+            "outcomeFilter": "ALL",
+            "dateRange": "5y",
+            "sortBy": "DATE_CREATED_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "outcomeFilter": {
+                    "type": "string",
+                    "enum": [
+                        "ALL",
+                        "Hospitalization",
+                        "Death",
+                        "Life Threatening",
+                        "Other Serious or Important Medical Event",
+                        "Visited a Health Care Provider",
+                    ],
+                    "description": "Filter CAERS adverse event reports by clinical outcome (outcomes:\"<val>\"), or choose 'ALL' to include all reported outcomes.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword or phrase matched across products.name_brand, products.industry_name, reactions, and outcomes (e.g., 'Citracal', 'Choking', 'Liver Injury'), or raw openFDA Lucene syntax when a field colon is present.",
+                },
+                "industryName": {
+                    "type": "string",
+                    "description": "Optional FDA product industry category filter for products.industry_name (e.g., 'Vit/Min/Prot/Unconv Diet(Human/Animal)', 'Cosmetics', 'Bakery Prod/Dough/Mix/Icing', 'Nuts/Edible Seed').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["ALL", "1y", "3y", "5y"],
+                    "description": "Filter reports by FDA date_created window ('1y', '3y', or '5y' via date_created:[YYYYMMDD TO YYYYMMDD]), or select 'ALL' to omit the date filter.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DEFAULT", "DATE_CREATED_DESC"],
+                    "description": "Result ordering: 'DATE_CREATED_DESC' sorts newest FDA CAERS reports first (date_created:desc, falling back cleanly without sort if rejected), or 'DEFAULT' omits explicit sorting.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized FDA CAERS adverse event records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-form-15-deregistrations",
+        method_name="scrape_sec_form_15_deregistrations",
+        title="SEC Form 15 Deregistrations & Going-Dark Signals API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 15 (15-12G, 15-12B, 15-15D & /A) deregistration and reporting-suspension filings via EFTS search and Archives HTML parsing with CIK, ticker, SIC, Rule 12g-4/15d-6 flags & summary excerpts.",
+        default_input={
+            "formFilter": "ALL_15",
+            "dateRange": "90d",
+            "excludeAbsTrusts": False,
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_15", "15_12G", "15_12B", "15_15D"],
+                    "description": "SEC Form 15 type to retrieve: 'ALL_15' (15-12G, 15-12B, 15-15D & amendments), '15_12G' (Section 12(g) termination), '15_12B' (Section 12(b) suspension), or '15_15D' (Section 15(d) suspension).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text query against SEC EDGAR Form 15 filings (e.g., company name, ticker, 'merger', 'bankruptcy', or 'Rule 12g-4'). Leave empty for all recent filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form 15 filing dates.",
+                },
+                "excludeAbsTrusts": {
+                    "type": "boolean",
+                    "description": "When enabled, filters out asset-backed securitization, receivables trust, and auto trust vehicles to surface operating corporate issuers.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches each filing's primary SEC Archives HTML document to extract a clean summary excerpt (up to 450 chars), document length, and Rule 12g-4 / 15d-6 mention flags.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form 15 records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nhtsa-safety-complaints",
+        method_name="search_nhtsa_safety_complaints",
+        title="US DOT NHTSA Automotive Defect Complaints API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US DOT NHTSA Complaints By Vehicle REST API for automotive defect reports with ODI numbers, crash/fire flags, injury & death counts, affected components, VIN prefixes & incident narratives.",
+        default_input={
+            "make": "TESLA",
+            "model": "MODEL 3",
+            "modelYear": 2023,
+            "crashOnly": False,
+            "fireOnly": False,
+            "minInjuries": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "make": {
+                    "type": "string",
+                    "description": "Vehicle manufacturer make (e.g., 'TESLA', 'TOYOTA', 'HONDA', 'FORD'). Automatically uppercased.",
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Vehicle model name (e.g., 'MODEL 3', 'CAMRY', 'CIVIC', 'F-150'). Automatically uppercased.",
+                },
+                "modelYear": {
+                    "type": "integer",
+                    "minimum": 1995,
+                    "maximum": 2030,
+                    "description": "Vehicle model year to inspect (1995 to 2030).",
+                },
+                "componentFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter on affected vehicle components (e.g., 'BRAKES', 'STEERING', 'ELECTRICAL'). Leave empty for all components.",
+                },
+                "crashOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only safety complaints where a vehicle crash was reported (crash=true).",
+                },
+                "fireOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only safety complaints where a vehicle fire was reported (fire=true).",
+                },
+                "minInjuries": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "Minimum number of reported injuries per complaint (0 to 1,000). Set to 1 or higher to isolate injury-causing incidents.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized NHTSA safety complaint records to push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="uniprot-biotech-proteins",
+        method_name="search_uniprot_biotech_proteins",
+        title="UniProtKB Biotech Proteins, Drugs & Targets API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official EMBL-EBI / SIB UniProtKB REST Search API for reviewed Swiss-Prot & TrEMBL proteins with gene names, functional summaries, disease associations, DrugBank, ChEMBL & PDB target cross-references.",
+        default_input={
+            "organismId": 9606,
+            "reviewedOnly": True,
+            "minAnnotationScore": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "organismId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000000,
+                    "description": "NCBI Taxonomy organism ID filter (e.g., 9606 for Homo sapiens, 10090 for Mus musculus, 83333 for E. coli K-12). Set to 0 to search across all organisms.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional UniProtKB search query or keyword (e.g., 'TP53', 'EGFR', 'kinase', 'gene:BRCA1', or 'insulin receptor'). Leave empty to browse top proteins for the selected organism.",
+                },
+                "reviewedOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, restricts results to manually curated Swiss-Prot entries (reviewed:true). Disable to include unreviewed TrEMBL records.",
+                },
+                "minAnnotationScore": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Minimum UniProt annotation score from 0 to 5 (e.g., 4 or 5 for deeply annotated targets). Set to 0 to include all annotation scores.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized UniProtKB protein records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-rw-withdrawn-offerings",
+        method_name="scrape_sec_rw_withdrawn_offerings",
+        title="SEC Form RW & AW Withdrawn IPOs & Offerings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form RW, RW WD, AW & AW WD withdrawn offering filings via EFTS search and Archives parsing with CIK, ticker, SIC, Rule 477 flags & withdrawal letter summary excerpts.",
+        default_input={
+            "formFilter": "ALL_RW_AW",
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_RW_AW", "RW_ONLY", "AW_ONLY"],
+                    "description": "SEC registration withdrawal form scope: 'ALL_RW_AW' (RW, RW WD, AW, AW WD), 'RW_ONLY' (Form RW & RW WD withdrawn registration statements), or 'AW_ONLY' (Form AW & AW WD withdrawn amendments).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text query against SEC EDGAR withdrawal filings (e.g., company name, ticker, 'Form S-1', 'Form F-1', 'Rule 477', or 'abandoned'). Leave empty for all recent filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EDGAR custom startdt/enddt filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches each filing's primary SEC Archives .htm/.txt document to extract summaryExcerpt (up to 450 chars), documentCharLength, and mentionsRule477.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form RW/AW records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

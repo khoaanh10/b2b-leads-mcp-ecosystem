@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 114 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 120 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 56 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 49 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 59 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 52 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (56 Ready-to-Import Blueprints)
+## 1. n8n Workflows (59 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -79,10 +79,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 54 | [`54-polymarket-kalshi-arb-odds-sync.json`](./n8n/54-polymarket-kalshi-arb-odds-sync.json) | `polymarket-prediction-markets`, `kalshi-prediction-markets` | Hourly parallel Polymarket Gamma active odds & CLOB liquidity + CFTC Kalshi binary event contracts cross-venue odds monitor to Sheets & Slack |
 | 55 | [`55-sec-s3-25nse-equity-events-alert.json`](./n8n/55-sec-s3-25nse-equity-events-alert.json) | `sec-s3-shelf-registrations`, `sec-25-nse-delistings` | Daily parallel SEC Form S-3 shelf registrations & ATM dilution flags + SEC Form 25 / 25-NSE exchange delisting notices equity events alert to Sheets & Slack |
 | 56 | [`56-tga-liquidity-macro-desk.json`](./n8n/56-tga-liquidity-macro-desk.json) | `treasury-tga-liquidity` | Daily US Treasury General Account (TGA) opening/closing cash balances, deposits & withdrawals in billions/millions USD macro liquidity desk to Sheets & Slack |
+| 57 | [`57-openfda-device-food-recall-safety.json`](./n8n/57-openfda-device-food-recall-safety.json) | `openfda-device-recalls`, `openfda-food-adverse-events` | Daily parallel US FDA openFDA medical device recalls + CAERS food, dietary supplement & cosmetic adverse events safety monitor to Sheets & Slack |
+| 58 | [`58-sec-form15-rw-corporate-exits.json`](./n8n/58-sec-form15-rw-corporate-exits.json) | `sec-form-15-deregistrations`, `sec-rw-withdrawn-offerings` | Daily parallel SEC Form 15 deregistrations (excluding ABS trusts) + Form RW/AW withdrawn IPOs & offerings corporate exits feed to Sheets & Slack |
+| 59 | [`59-nhtsa-defects-uniprot-pharma.json`](./n8n/59-nhtsa-defects-uniprot-pharma.json) | `nhtsa-safety-complaints`, `uniprot-biotech-proteins` | Daily parallel US DOT NHTSA automotive safety complaints & crash/fire flags + EMBL-EBI UniProtKB reviewed biotech protein targets intelligence to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (49 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (52 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -135,6 +138,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 47 | [`47-polymarket-kalshi-macro-odds.json`](./make/47-polymarket-kalshi-macro-odds.json) | `polymarket-prediction-markets`, `kalshi-prediction-markets` | Polymarket HTTP -> Kalshi HTTP -> Iterator -> Router (Macro Odds Sheet + >=$50k Vol / >=$100k Liq + Kalshi Lead Slack Alert) |
 | 48 | [`48-sec-25nse-delisting-risk-crm.json`](./make/48-sec-25nse-delisting-risk-crm.json) | `sec-25-nse-delistings` | HTTP -> Iterator -> Router (SEC Form 25-NSE Delisting CRM Sheet + Rule 12d2-2(b) / 25-NSE Slack Alert) |
 | 49 | [`49-openfda-drug-recall-compliance.json`](./make/49-openfda-drug-recall-compliance.json) | `openfda-drug-enforcement` | HTTP -> Iterator -> Router (OpenFDA Drug Recall Sheet + Class I / Ongoing Recall Slack Alert) |
+| 50 | [`50-openfda-caers-device-compliance.json`](./make/50-openfda-caers-device-compliance.json) | `openfda-food-adverse-events`, `openfda-device-recalls` | CAERS HTTP -> Device Recall HTTP -> Iterator -> Router (Compliance Sheet + Death/Hospitalization/Life Threatening Slack Alert) |
+| 51 | [`51-sec-rw-withdrawn-deal-slack.json`](./make/51-sec-rw-withdrawn-deal-slack.json) | `sec-rw-withdrawn-offerings` | HTTP -> Iterator -> Router (SEC RW/AW Withdrawn Offerings Sheet + Rule 477 / Form RW Slack Alert) |
+| 52 | [`52-nhtsa-automotive-safety-alerts.json`](./make/52-nhtsa-automotive-safety-alerts.json) | `nhtsa-safety-complaints` | HTTP -> Iterator -> Router (NHTSA Complaints Sheet + Crash/Fire/Injury/Death Slack Alert) |
 
 ---
 
@@ -156,9 +162,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (89 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (95 APIs)
 
-All 89 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 95 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -253,8 +259,14 @@ All 89 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 87 | `openfda-drug-enforcement` | `$2.00` | `{"classification": "ALL", "status": "ALL", "searchQuery": "", "state": "", "sortBy": "REPORT_DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/openfda-drug-enforcement.html) · [Store](https://apify.com/murmuring_booth/openfda-drug-enforcement) |
 | 88 | `treasury-tga-liquidity` | `$2.00` | `{"accountFilter": "ALL", "lookbackDays": 60, "maxRecords": 20}` | [Docs](../docs/tools/treasury-tga-liquidity.html) · [Store](https://apify.com/murmuring_booth/treasury-tga-liquidity) |
 | 89 | `sec-s3-shelf-registrations` | `$3.00` | `{"formFilter": "ALL_S3", "searchQuery": "", "sicCode": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-s3-shelf-registrations.html) · [Store](https://apify.com/murmuring_booth/sec-s3-shelf-registrations) |
+| 90 | `openfda-device-recalls` | `$2.00` | `{"recallStatus": "ALL", "searchQuery": "", "productCode": "", "state": "", "sortBy": "POSTED_DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/openfda-device-recalls.html) · [Store](https://apify.com/murmuring_booth/openfda-device-recalls) |
+| 91 | `openfda-food-adverse-events` | `$2.00` | `{"outcomeFilter": "ALL", "searchQuery": "", "industryName": "", "dateRange": "5y", "sortBy": "DATE_CREATED_DESC", "maxRecords": 20}` | [Docs](../docs/tools/openfda-food-adverse-events.html) · [Store](https://apify.com/murmuring_booth/openfda-food-adverse-events) |
+| 92 | `sec-form-15-deregistrations` | `$3.00` | `{"formFilter": "ALL_15", "searchQuery": "", "dateRange": "90d", "excludeAbsTrusts": false, "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-form-15-deregistrations.html) · [Store](https://apify.com/murmuring_booth/sec-form-15-deregistrations) |
+| 93 | `nhtsa-safety-complaints` | `$2.00` | `{"make": "TESLA", "model": "MODEL 3", "modelYear": 2023, "componentFilter": "", "crashOnly": false, "fireOnly": false, "minInjuries": 0, "maxRecords": 20}` | [Docs](../docs/tools/nhtsa-safety-complaints.html) · [Store](https://apify.com/murmuring_booth/nhtsa-safety-complaints) |
+| 94 | `uniprot-biotech-proteins` | `$2.00` | `{"organismId": 9606, "searchQuery": "", "reviewedOnly": true, "minAnnotationScore": 0, "maxRecords": 20}` | [Docs](../docs/tools/uniprot-biotech-proteins.html) · [Store](https://apify.com/murmuring_booth/uniprot-biotech-proteins) |
+| 95 | `sec-rw-withdrawn-offerings` | `$3.00` | `{"formFilter": "ALL_RW_AW", "searchQuery": "", "dateRange": "90d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-rw-withdrawn-offerings.html) · [Store](https://apify.com/murmuring_booth/sec-rw-withdrawn-offerings) |
 
 ---
 
-## Explore All 114 Commercial Actors
+## Explore All 120 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

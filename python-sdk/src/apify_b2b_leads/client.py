@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 114 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 120 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 114 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 120 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 114 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 120 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 114 Typed Convenience Methods ---
+    # --- 120 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3031,9 +3031,159 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def search_openfda_device_recalls(
+        self,
+        *,
+        recall_status: str | None = None,
+        search_query: str | None = None,
+        product_code: str | None = None,
+        state: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-device-recalls`` for US FDA medical device recalls, product codes & enforcement details."""
+        return self.run_actor(
+            "openfda-device-recalls",
+            _clean_camel_kwargs(
+                extra_input,
+                recall_status=recall_status,
+                search_query=search_query,
+                product_code=product_code,
+                state=state,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_food_adverse_events(
+        self,
+        *,
+        outcome_filter: str | None = None,
+        search_query: str | None = None,
+        industry_name: str | None = None,
+        date_range: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-food-adverse-events`` for US FDA CAERS food, dietary supplement & cosmetic adverse events."""
+        return self.run_actor(
+            "openfda-food-adverse-events",
+            _clean_camel_kwargs(
+                extra_input,
+                outcome_filter=outcome_filter,
+                search_query=search_query,
+                industry_name=industry_name,
+                date_range=date_range,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_form_15_deregistrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        exclude_abs_trusts: bool | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form-15-deregistrations`` for SEC EDGAR Form 15 deregistrations & going-dark filings."""
+        return self.run_actor(
+            "sec-form-15-deregistrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                exclude_abs_trusts=exclude_abs_trusts,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_nhtsa_safety_complaints(
+        self,
+        *,
+        make: str | None = None,
+        model: str | None = None,
+        model_year: int | None = None,
+        component_filter: str | None = None,
+        crash_only: bool | None = None,
+        fire_only: bool | None = None,
+        min_injuries: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nhtsa-safety-complaints`` for US DOT NHTSA automotive safety complaints, crashes, fires & injuries."""
+        return self.run_actor(
+            "nhtsa-safety-complaints",
+            _clean_camel_kwargs(
+                extra_input,
+                make=make,
+                model=model,
+                model_year=model_year,
+                component_filter=component_filter,
+                crash_only=crash_only,
+                fire_only=fire_only,
+                min_injuries=min_injuries,
+                max_records=max_records,
+            ),
+        )
+
+    def search_uniprot_biotech_proteins(
+        self,
+        *,
+        organism_id: int | None = None,
+        search_query: str | None = None,
+        reviewed_only: bool | None = None,
+        min_annotation_score: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``uniprot-biotech-proteins`` for EMBL-EBI UniProtKB proteins, diseases, DrugBank & ChEMBL targets."""
+        return self.run_actor(
+            "uniprot-biotech-proteins",
+            _clean_camel_kwargs(
+                extra_input,
+                organism_id=organism_id,
+                search_query=search_query,
+                reviewed_only=reviewed_only,
+                min_annotation_score=min_annotation_score,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_rw_withdrawn_offerings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-rw-withdrawn-offerings`` for SEC EDGAR Form RW & AW withdrawn IPOs & offering filings."""
+        return self.run_actor(
+            "sec-rw-withdrawn-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 114 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 120 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3126,7 +3276,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 114 Async Typed Convenience Methods ---
+    # --- 120 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -5831,6 +5981,156 @@ class AsyncB2BLeadsClient(_BaseClient):
                 form_filter=form_filter,
                 search_query=search_query,
                 sic_code=sic_code,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_device_recalls(
+        self,
+        *,
+        recall_status: str | None = None,
+        search_query: str | None = None,
+        product_code: str | None = None,
+        state: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-device-recalls`` for US FDA medical device recalls, product codes & enforcement details."""
+        return await self.run_actor(
+            "openfda-device-recalls",
+            _clean_camel_kwargs(
+                extra_input,
+                recall_status=recall_status,
+                search_query=search_query,
+                product_code=product_code,
+                state=state,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_food_adverse_events(
+        self,
+        *,
+        outcome_filter: str | None = None,
+        search_query: str | None = None,
+        industry_name: str | None = None,
+        date_range: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-food-adverse-events`` for US FDA CAERS food, dietary supplement & cosmetic adverse events."""
+        return await self.run_actor(
+            "openfda-food-adverse-events",
+            _clean_camel_kwargs(
+                extra_input,
+                outcome_filter=outcome_filter,
+                search_query=search_query,
+                industry_name=industry_name,
+                date_range=date_range,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_form_15_deregistrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        exclude_abs_trusts: bool | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-form-15-deregistrations`` for SEC EDGAR Form 15 deregistrations & going-dark filings."""
+        return await self.run_actor(
+            "sec-form-15-deregistrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                exclude_abs_trusts=exclude_abs_trusts,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_nhtsa_safety_complaints(
+        self,
+        *,
+        make: str | None = None,
+        model: str | None = None,
+        model_year: int | None = None,
+        component_filter: str | None = None,
+        crash_only: bool | None = None,
+        fire_only: bool | None = None,
+        min_injuries: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nhtsa-safety-complaints`` for US DOT NHTSA automotive safety complaints, crashes, fires & injuries."""
+        return await self.run_actor(
+            "nhtsa-safety-complaints",
+            _clean_camel_kwargs(
+                extra_input,
+                make=make,
+                model=model,
+                model_year=model_year,
+                component_filter=component_filter,
+                crash_only=crash_only,
+                fire_only=fire_only,
+                min_injuries=min_injuries,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_uniprot_biotech_proteins(
+        self,
+        *,
+        organism_id: int | None = None,
+        search_query: str | None = None,
+        reviewed_only: bool | None = None,
+        min_annotation_score: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``uniprot-biotech-proteins`` for EMBL-EBI UniProtKB proteins, diseases, DrugBank & ChEMBL targets."""
+        return await self.run_actor(
+            "uniprot-biotech-proteins",
+            _clean_camel_kwargs(
+                extra_input,
+                organism_id=organism_id,
+                search_query=search_query,
+                reviewed_only=reviewed_only,
+                min_annotation_score=min_annotation_score,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_rw_withdrawn_offerings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-rw-withdrawn-offerings`` for SEC EDGAR Form RW & AW withdrawn IPOs & offering filings."""
+        return await self.run_actor(
+            "sec-rw-withdrawn-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
                 date_range=date_range,
                 include_html_summary=include_html_summary,
                 max_records=max_records,

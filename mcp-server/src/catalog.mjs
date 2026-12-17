@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 114 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 120 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -6027,6 +6027,344 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'openfda_device_recalls',
+    slug: 'openfda-device-recalls',
+    title: 'FDA Medical Device Recalls & Enforcement API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US FDA medical device recall records via the official openFDA Device Recall API. Filter by recall status, keyword or Lucene query, 3-letter product code, or US state with device class, specialty, K/PMA numbers, root cause, and recall action details ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        recallStatus: {
+          type: 'string',
+          description:
+            "Filter FDA medical device recalls by recall status ('ALL' for all statuses, 'Ongoing' or 'Open' for active 'Open, Classified' recalls, 'Terminated', or 'Completed').",
+          enum: ['ALL', 'Ongoing', 'Terminated', 'Completed', 'Open'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional keyword or phrase matched against recalling_firm, product_description, reason_for_recall, and root_cause_description, or raw openFDA Lucene syntax when a field colon is present (e.g., \'recalling_firm:"Boston Scientific"\' or \'product_code:IZL AND state:CA\').',
+          default: '',
+        },
+        productCode: {
+          type: 'string',
+          description:
+            "Optional 3-letter FDA CDRH device product code (e.g., 'IZL', 'DQX', 'LLZ', 'KDI'). Leave empty for all device product codes.",
+          default: '',
+        },
+        state: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state postal code of the recalling firm (e.g., 'CA', 'MN', 'MA', 'OH').",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort results by recall posting date or initiation date (newest first). Automatically falls back to unsorted if a query rejects sort.',
+          enum: ['POSTED_DATE_DESC', 'INITIATED_DATE_DESC'],
+          default: 'POSTED_DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA medical device recall records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_food_adverse_events',
+    slug: 'openfda-food-adverse-events',
+    title: 'FDA CAERS Food & Supplement Adverse Events API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US FDA CAERS adverse event reports for foods, dietary supplements, and cosmetics from the official openFDA Food Event API. Filter by product brand, industry category, health outcome, and date range with clean schema normalization ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        outcomeFilter: {
+          type: 'string',
+          description:
+            'Filter CAERS adverse event reports by clinical outcome (outcomes:"<val>"), or choose \'ALL\' to include all reported outcomes.',
+          enum: [
+            'ALL',
+            'Hospitalization',
+            'Death',
+            'Life Threatening',
+            'Other Serious or Important Medical Event',
+            'Visited a Health Care Provider',
+          ],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional keyword or phrase matched across products.name_brand, products.industry_name, reactions, and outcomes (e.g., 'Citracal', 'Choking', 'Liver Injury'), or raw openFDA Lucene syntax when a field colon is present.",
+          default: '',
+        },
+        industryName: {
+          type: 'string',
+          description:
+            "Optional FDA product industry category filter for products.industry_name (e.g., 'Vit/Min/Prot/Unconv Diet(Human/Animal)', 'Cosmetics', 'Bakery Prod/Dough/Mix/Icing', 'Nuts/Edible Seed').",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            "Filter reports by FDA date_created window ('1y', '3y', or '5y' via date_created:[YYYYMMDD TO YYYYMMDD]), or select 'ALL' to omit the date filter.",
+          enum: ['ALL', '1y', '3y', '5y'],
+          default: '5y',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Result ordering: 'DATE_CREATED_DESC' sorts newest FDA CAERS reports first (date_created:desc, falling back cleanly without sort if rejected), or 'DEFAULT' omits explicit sorting.",
+          enum: ['DEFAULT', 'DATE_CREATED_DESC'],
+          default: 'DATE_CREATED_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA CAERS adverse event records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_form_15_deregistrations',
+    slug: 'sec-form-15-deregistrations',
+    title: 'SEC Form 15 Deregistrations & Going-Dark Signals API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 15 (15-12G, 15-12B, 15-15D & /A) deregistration and reporting-suspension filings with CIK, ticker, SIC, location, filing URL, Rule 12g-4 / 15d-6 flags, and clean HTML summary excerpts via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form 15 type to retrieve: 'ALL_15' (15-12G, 15-12B, 15-15D & amendments), '15_12G' (Section 12(g) termination), '15_12B' (Section 12(b) suspension), or '15_15D' (Section 15(d) suspension).",
+          enum: ['ALL_15', '15_12G', '15_12B', '15_15D'],
+          default: 'ALL_15',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query against SEC EDGAR Form 15 filings (e.g., company name, ticker, 'merger', 'bankruptcy', or 'Rule 12g-4'). Leave empty for all recent filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form 15 filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        excludeAbsTrusts: {
+          type: 'boolean',
+          description:
+            'When enabled, filters out asset-backed securitization, receivables trust, and auto trust vehicles to surface operating corporate issuers.',
+          default: false,
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, fetches each filing's primary SEC Archives HTML document to extract a clean summary excerpt (up to 450 chars), document length, and Rule 12g-4 / 15d-6 mention flags.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC Form 15 records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nhtsa_safety_complaints',
+    slug: 'nhtsa-safety-complaints',
+    title: 'US DOT NHTSA Automotive Defect Complaints API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract structured US DOT NHTSA vehicle safety complaints, crash/fire flags, injury/death counts, affected components, VIN prefixes, and ODI narratives from the official NHTSA Complaints By Vehicle API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        make: {
+          type: 'string',
+          description:
+            "Vehicle manufacturer make (e.g., 'TESLA', 'TOYOTA', 'HONDA', 'FORD'). Automatically uppercased.",
+          default: 'TESLA',
+        },
+        model: {
+          type: 'string',
+          description:
+            "Vehicle model name (e.g., 'MODEL 3', 'CAMRY', 'CIVIC', 'F-150'). Automatically uppercased.",
+          default: 'MODEL 3',
+        },
+        modelYear: {
+          type: 'integer',
+          description: 'Vehicle model year to inspect (1995 to 2030).',
+          minimum: 1995,
+          maximum: 2030,
+          default: 2023,
+        },
+        componentFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter on affected vehicle components (e.g., 'BRAKES', 'STEERING', 'ELECTRICAL'). Leave empty for all components.",
+          default: '',
+        },
+        crashOnly: {
+          type: 'boolean',
+          description: 'When enabled, returns only safety complaints where a vehicle crash was reported (crash=true).',
+          default: false,
+        },
+        fireOnly: {
+          type: 'boolean',
+          description: 'When enabled, returns only safety complaints where a vehicle fire was reported (fire=true).',
+          default: false,
+        },
+        minInjuries: {
+          type: 'integer',
+          description:
+            'Minimum number of reported injuries per complaint (0 to 1,000). Set to 1 or higher to isolate injury-causing incidents.',
+          minimum: 0,
+          maximum: 1000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized NHTSA safety complaint records to push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'uniprot_biotech_proteins',
+    slug: 'uniprot-biotech-proteins',
+    title: 'UniProtKB Biotech Proteins, Drugs & Targets API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract reviewed Swiss-Prot & TrEMBL protein metadata, gene symbols, functional summaries, disease associations, DrugBank, ChEMBL, and PDB cross-references directly from the official EMBL-EBI / SIB UniProtKB REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        organismId: {
+          type: 'integer',
+          description:
+            'NCBI Taxonomy organism ID filter (e.g., 9606 for Homo sapiens, 10090 for Mus musculus, 83333 for E. coli K-12). Set to 0 to search across all organisms.',
+          minimum: 0,
+          maximum: 10000000,
+          default: 9606,
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional UniProtKB search query or keyword (e.g., 'TP53', 'EGFR', 'kinase', 'gene:BRCA1', or 'insulin receptor'). Leave empty to browse top proteins for the selected organism.",
+          default: '',
+        },
+        reviewedOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, restricts results to manually curated Swiss-Prot entries (reviewed:true). Disable to include unreviewed TrEMBL records.',
+          default: true,
+        },
+        minAnnotationScore: {
+          type: 'number',
+          description:
+            'Minimum UniProt annotation score from 0 to 5 (e.g., 4 or 5 for deeply annotated targets). Set to 0 to include all annotation scores.',
+          minimum: 0,
+          maximum: 5,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized UniProtKB protein records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_rw_withdrawn_offerings',
+    slug: 'sec-rw-withdrawn-offerings',
+    title: 'SEC Form RW & AW Withdrawn IPOs & Offerings API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form RW, RW WD, AW, and AW WD withdrawn offering filings with registrant CIK, ticker, SIC, locations, filing dates, Rule 477 flags, and clean withdrawal letter summaries via official SEC EDGAR EFTS and Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC registration withdrawal form scope: 'ALL_RW_AW' (RW, RW WD, AW, AW WD), 'RW_ONLY' (Form RW & RW WD withdrawn registration statements), or 'AW_ONLY' (Form AW & AW WD withdrawn amendments).",
+          enum: ['ALL_RW_AW', 'RW_ONLY', 'AW_ONLY'],
+          default: 'ALL_RW_AW',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text query against SEC EDGAR withdrawal filings (e.g., company name, ticker, 'Form S-1', 'Form F-1', 'Rule 477', or 'abandoned'). Leave empty for all recent filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            'Lookback window relative to today (UTC) mapped to SEC EDGAR custom startdt/enddt filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, fetches each filing's primary SEC Archives .htm/.txt document to extract summaryExcerpt (up to 450 chars), documentCharLength, and mentionsRule477.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form RW/AW records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -6071,7 +6409,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 114 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 120 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -6150,7 +6488,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 116 MCP tool definitions (2 helper meta-tools + 114 Apify Actor tools).
+ * Returns all 122 MCP tool definitions (2 helper meta-tools + 120 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

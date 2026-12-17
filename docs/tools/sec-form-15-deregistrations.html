@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form 15 Deregistrations &amp; Going-Dark Signals API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form 15 (15-12G, 15-12B, 15-15D &amp; /A) deregistration and Exchange Act suspension filings with CIK, ticker, SIC, Rule 12g-4 / 15d-6 flags, optional ABS trust filtering, and HTML summary excerpts via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-form-15-deregistrations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form 15 Deregistrations &amp; Going-Dark Signals API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form 15 (15-12G, 15-12B, 15-15D &amp; /A) deregistration and Exchange Act suspension filings with CIK, ticker, SIC, Rule 12g-4 / 15d-6 flags, optional ABS trust filtering, and HTML summary excerpts via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-form-15-deregistrations.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form 15 Deregistrations &amp; Going-Dark Signals API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form 15 (15-12G, 15-12B, 15-15D &amp; /A) deregistration and Exchange Act suspension filings with CIK, ticker, SIC, Rule 12g-4 / 15d-6 flags, optional ABS trust filtering, and HTML summary excerpts via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form 15 Deregistrations & Going-Dark Signals API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form 15 (15-12G, 15-12B, 15-15D & /A) deregistration and Exchange Act suspension filings with CIK, ticker, SIC, Rule 12g-4 / 15d-6 flags, optional ABS trust filtering, and HTML summary excerpts via official SEC EDGAR EFTS and Archives.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-form-15-deregistrations.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-form-15-deregistrations"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form 15 Deregistrations & Going-Dark Signals API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form 15 Deregistrations & Going-Dark Signals API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-form-15-deregistrations straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">120 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-form-15-deregistrations</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form 15 Deregistrations &amp; Going-Dark Signals API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form 15 (15-12G, 15-12B, 15-15D &amp; /A) deregistration and Exchange Act suspension filings with CIK, ticker, SIC, Rule 12g-4 / 15d-6 flags, optional ABS trust filtering, and HTML summary excerpts via official SEC EDGAR EFTS and Archives.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-form-15-deregistrations" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-form-15-deregistrations</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR EFTS Search — Queries Form 15-12G, 15-12B, 15-15D, and /A amendments across 7d, 30d, 90d, or 1y windows with optional full-text searchQuery filtering.</li><li>ABS / Receivables Trust Filter (excludeAbsTrusts) — Optionally skips asset-backed securitization, auto trust, and receivables trust vehicles (SIC 6189 and ABS trust patterns) to surface operating corporate issuers.</li><li>Accession-Level Deduplication &amp; Registrant Metadata — Deduplicates multi-document EFTS hits by accessionNumber and normalizes companyName, ticker, 10-digit zero-padded cik, sic, bizLocation, bizState, incState, fileNumber, and filingUrl.</li><li>HTML Summary &amp; Rule 12g-4 / 15d-6 Detection — Optionally downloads each primary Form 15 HTML filing from SEC Archives under strict SEC rate limits to extract a 450-char summaryExcerpt, documentCharLength, mentionsRule12g4, and mentionsRule15d6.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-form-15-deregistrations</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>companyName</th><th>ticker</th><th>sic</th><th>mentionsRule12g4</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="15-15D">15-15D</td><td class="cell-truncate" title="0001941255">0001941255</td><td class="cell-truncate" title="Santander Drive Auto Receivables Trust 2022-5">Santander Drive Auto Receivables Trust 2022-5</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="6189">6189</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0001570937">0001570937</td><td class="cell-truncate" title="Premier Air Charter Holdings Inc.">Premier Air Charter Holdings Inc.</td><td class="cell-truncate" title="PREM">PREM</td><td class="cell-truncate" title="3841">3841</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="15-15D">15-15D</td><td class="cell-truncate" title="0001951264">0001951264</td><td class="cell-truncate" title="Capital One Prime Auto Receivables Trust 2023-1">Capital One Prime Auto Receivables Trust 2023-1</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="6189">6189</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0000939930">0000939930</td><td class="cell-truncate" title="PYXUS INTERNATIONAL, INC.">PYXUS INTERNATIONAL, INC.</td><td class="cell-truncate" title="PYYX">PYYX</td><td class="cell-truncate" title="5150">5150</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0002029118">0002029118</td><td class="cell-truncate" title="INFINITY NATURAL RESOURCES, INC.">INFINITY NATURAL RESOURCES, INC.</td><td class="cell-truncate" title="INR">INR</td><td class="cell-truncate" title="1311">1311</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0001973476">0001973476</td><td class="cell-truncate" title="North Haven Private Income Fund A LLC">North Haven Private Income Fund A LLC</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0000319654">0000319654</td><td class="cell-truncate" title="PERMIAN BASIN ROYALTY TRUST">PERMIAN BASIN ROYALTY TRUST</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="6792">6792</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0001057060">0001057060</td><td class="cell-truncate" title="MARINEMAX INC">MARINEMAX INC</td><td class="cell-truncate" title="HZO">HZO</td><td class="cell-truncate" title="5531">5531</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0001581804">0001581804</td><td class="cell-truncate" title="Navigator Holdings Ltd.">Navigator Holdings Ltd.</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="4412">4412</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-12G">15-12G</td><td class="cell-truncate" title="0000842023">0000842023</td><td class="cell-truncate" title="BIO-TECHNE Corp">BIO-TECHNE Corp</td><td class="cell-truncate" title="TECH">TECH</td><td class="cell-truncate" title="2836">2836</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-15D">15-15D</td><td class="cell-truncate" title="0000874761">0000874761</td><td class="cell-truncate" title="AES CORP">AES CORP</td><td class="cell-truncate" title="AES">AES</td><td class="cell-truncate" title="4991">4991</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="15-15D">15-15D</td><td class="cell-truncate" title="0000874761">0000874761</td><td class="cell-truncate" title="AES CORP">AES CORP</td><td class="cell-truncate" title="AES">AES</td><td class="cell-truncate" title="4991">4991</td><td class="cell-truncate" title="true">true</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-498968&quot;,
+    &quot;formType&quot;: &quot;15-15D&quot;,
+    &quot;cik&quot;: &quot;0001941255&quot;,
+    &quot;companyName&quot;: &quot;Santander Drive Auto Receivables Trust 2022-5&quot;,
+    &quot;ticker&quot;: null,
+    &quot;sic&quot;: &quot;6189&quot;,
+    &quot;bizLocation&quot;: &quot;Dallas, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-261901-05&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;SANTANDER DRIVE AUTO RECEIVABLES TRUST 2022-5 (Exact name of issuing entity as specified in its charter) Commission file number of the issuing entity: 333-261901-05 Central Index Key Number of issuing entity: 0001941255 SANTANDER DRIVE AUTO RECEIVABLES LLC (Exact name of depositor as specified in its charter) Commission file number of depositor: 333-261901 Central Index Key Number of depositor: 0001383094 SANTANDER CONSUMER USA INC. (Exact...&quot;,
+    &quot;documentCharLength&quot;: 2086,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1941255/000119312526498968/d169287d1515d.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009550&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001570937&quot;,
+    &quot;companyName&quot;: &quot;Premier Air Charter Holdings Inc.&quot;,
+    &quot;ticker&quot;: &quot;PREM&quot;,
+    &quot;sic&quot;: &quot;3841&quot;,
+    &quot;bizLocation&quot;: &quot;Carlsbad, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;NV&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;000-56312&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 000-56312 PREMIER AIR CHARTER HOLDINGS INC. (Exact name of registrant as specified in its charter) 2006 Palomar Airport Road, Suite 210, Carlsbad, California 92011; (858) 239-0788 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.001 per share (Title of each class of securities covered by this Form) None (Titles of all other...&quot;,
+    &quot;documentCharLength&quot;: 2244,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1570937/000168316826009550/premier_1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-497413&quot;,
+    &quot;formType&quot;: &quot;15-15D&quot;,
+    &quot;cik&quot;: &quot;0001951264&quot;,
+    &quot;companyName&quot;: &quot;Capital One Prime Auto Receivables Trust 2023-1&quot;,
+    &quot;ticker&quot;: null,
+    &quot;sic&quot;: &quot;6189&quot;,
+    &quot;bizLocation&quot;: &quot;Mclean, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-260710-03&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 333-260710-03 CAPITAL ONE PRIME AUTO RECEIVABLES TRUST 2023-1 c/o Capital One Auto Receivables, LLC 1600 Capital One Drive Room 27907B McLean, Virginia 22102 (703) 720-3148 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive office) 4.900% Asset Backed Notes, Class A-1; 5.20% Asset Backed Notes, Class A-2; 4.87% Asset Backed Notes, Class A-3; 4.76% Asset Backed...&quot;,
+    &quot;documentCharLength&quot;: 1717,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1951264/000119312526497413/d189788d1515d.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000939930-26-000069&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0000939930&quot;,
+    &quot;companyName&quot;: &quot;PYXUS INTERNATIONAL, INC.&quot;,
+    &quot;ticker&quot;: &quot;PYYX&quot;,
+    &quot;sic&quot;: &quot;5150&quot;,
+    &quot;bizLocation&quot;: &quot;Morrisville, NC&quot;,
+    &quot;bizState&quot;: &quot;NC&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;000-25734&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 000-25734 Pyxus International, Inc. (Exact name of registrant as specified in its charter) 6001 Hospitality Court, Suite 100 Morrisville, North Carolina 27560-2009 (919) 379-4300 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, no par value (Title of each class of securities covered by this Form) Common Stock, no par value* (Titles of...&quot;,
+    &quot;documentCharLength&quot;: 1820,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/939930/000093993026000069/form15-december152026.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002029118-26-000156&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0002029118&quot;,
+    &quot;companyName&quot;: &quot;INFINITY NATURAL RESOURCES, INC.&quot;,
+    &quot;ticker&quot;: &quot;INR&quot;,
+    &quot;sic&quot;: &quot;1311&quot;,
+    &quot;bizLocation&quot;: &quot;Morgantown, WV&quot;,
+    &quot;bizState&quot;: &quot;WV&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;001-42499&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 001-42499 Infinity Natural Resources Holdings, Inc. (Exact name of registrant as specified in its charter) 2605 Cranberry Square, Morgantown, West Virginia 26508 (304) 212-2350 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Class A Common Stock, par value $0.01 per share, of Infinity Natural Resources Holdings, Inc.* (Title of each class of...&quot;,
+    &quot;documentCharLength&quot;: 4824,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2029118/000202911826000156/form15-12ginrholdings.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-495930&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001973476&quot;,
+    &quot;companyName&quot;: &quot;North Haven Private Income Fund A LLC&quot;,
+    &quot;ticker&quot;: null,
+    &quot;sic&quot;: null,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;000-56571&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 000-56571 NORTH HAVEN PRIVATE INCOME FUND A LLC* (Exact name of registrant as specified in its charter) Address: 1585 Broadway, New York, NY 10036 Telephone number: (212) 761-4000 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Class I Units (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for...&quot;,
+    &quot;documentCharLength&quot;: 2019,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1973476/000119312526495930/d111487d1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-495337&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0000319654&quot;,
+    &quot;companyName&quot;: &quot;PERMIAN BASIN ROYALTY TRUST&quot;,
+    &quot;ticker&quot;: null,
+    &quot;sic&quot;: &quot;6792&quot;,
+    &quot;bizLocation&quot;: &quot;Dallas, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: &quot;TX&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;001-08033&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 001-08033 Permian Basin Royalty Trust (Exact name of registrant as specified in its charter) 3838 Oak Lawn Ave., Suite 1720 Dallas, Texas 75219-4518 (972) 919-1360 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Units of Beneficial Interest (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for...&quot;,
+    &quot;documentCharLength&quot;: 1531,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/319654/000119312526495337/2026_pbt_form_15.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-495334&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001057060&quot;,
+    &quot;companyName&quot;: &quot;MARINEMAX INC&quot;,
+    &quot;ticker&quot;: &quot;HZO&quot;,
+    &quot;sic&quot;: &quot;5531&quot;,
+    &quot;bizLocation&quot;: &quot;Clearwater, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;001-14173&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 001-14173 MarineMax, Inc. (Exact name of registrant as specified in its charter) 501 Brooker Creek Boulevard Oldsmar, Florida 34677 (727) 531-1700 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.001 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for which a...&quot;,
+    &quot;documentCharLength&quot;: 1410,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1057060/000119312526495334/d193842d1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-495274&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001581804&quot;,
+    &quot;companyName&quot;: &quot;Navigator Holdings Ltd.&quot;,
+    &quot;ticker&quot;: null,
+    &quot;sic&quot;: &quot;4412&quot;,
+    &quot;bizLocation&quot;: &quot;London, X0&quot;,
+    &quot;bizState&quot;: &quot;X0&quot;,
+    &quot;incState&quot;: &quot;1T&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;001-36202&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 001-36202 NAVIGATOR HOLDINGS LTD.* (Exact name of registrant as specified in its charter) c/o NGT Services (UK) Ltd 10 Bressenden Place, London SW1E 5DH, United Kingdom +44 20 7340 4850 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all...&quot;,
+    &quot;documentCharLength&quot;: 2832,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1581804/000119312526495274/d187536d1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047920&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0000842023&quot;,
+    &quot;companyName&quot;: &quot;BIO-TECHNE Corp&quot;,
+    &quot;ticker&quot;: &quot;TECH&quot;,
+    &quot;sic&quot;: &quot;2836&quot;,
+    &quot;bizLocation&quot;: &quot;Minneapolis, MN&quot;,
+    &quot;bizState&quot;: &quot;MN&quot;,
+    &quot;incState&quot;: &quot;MN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;000-17272&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 0-17272 BIO-TECHNE CORPORATION (Exact name of registrant as specified in its charter) 614 McKinley Place N.E. Minneapolis, Minnesota 55413-2610 (612) 379-8854 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities...&quot;,
+    &quot;documentCharLength&quot;: 1468,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/842023/000114036126047920/ef20087517_1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047888&quot;,
+    &quot;formType&quot;: &quot;15-15D&quot;,
+    &quot;cik&quot;: &quot;0000874761&quot;,
+    &quot;companyName&quot;: &quot;AES CORP&quot;,
+    &quot;ticker&quot;: &quot;AES&quot;,
+    &quot;sic&quot;: &quot;4991&quot;,
+    &quot;bizLocation&quot;: &quot;Arlington, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-285715&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...&quot;,
+    &quot;documentCharLength&quot;: 2054,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/874761/000114036126047888/ef20087516_1515d.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047887&quot;,
+    &quot;formType&quot;: &quot;15-15D&quot;,
+    &quot;cik&quot;: &quot;0000874761&quot;,
+    &quot;companyName&quot;: &quot;AES CORP&quot;,
+    &quot;ticker&quot;: &quot;AES&quot;,
+    &quot;sic&quot;: &quot;4991&quot;,
+    &quot;bizLocation&quot;: &quot;Arlington, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-257351&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...&quot;,
+    &quot;documentCharLength&quot;: 2054,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/874761/000114036126047887/ef20087516_1515d.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047886&quot;,
+    &quot;formType&quot;: &quot;15-15D&quot;,
+    &quot;cik&quot;: &quot;0000874761&quot;,
+    &quot;companyName&quot;: &quot;AES CORP&quot;,
+    &quot;ticker&quot;: &quot;AES&quot;,
+    &quot;sic&quot;: &quot;4991&quot;,
+    &quot;bizLocation&quot;: &quot;Arlington, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-263244&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...&quot;,
+    &quot;documentCharLength&quot;: 2054,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/874761/000114036126047886/ef20087516_1515d.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047885&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0000874761&quot;,
+    &quot;companyName&quot;: &quot;AES CORP&quot;,
+    &quot;ticker&quot;: &quot;AES&quot;,
+    &quot;sic&quot;: &quot;4991&quot;,
+    &quot;bizLocation&quot;: &quot;Arlington, VA&quot;,
+    &quot;bizState&quot;: &quot;VA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;001-12291&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...&quot;,
+    &quot;documentCharLength&quot;: 2054,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/874761/000114036126047885/ef20087515_1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-039518&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001004989&quot;,
+    &quot;companyName&quot;: &quot;SPAR Group, Inc.&quot;,
+    &quot;ticker&quot;: &quot;SGRP&quot;,
+    &quot;sic&quot;: &quot;7389&quot;,
+    &quot;bizLocation&quot;: &quot;Charlotte, NC&quot;,
+    &quot;bizState&quot;: &quot;NC&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;000-27408&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 000-27408 SPAR Group, Inc. (Exact name of registrant as specified in its charter) 110 East Boulevard, Suite 1600 Charlotte, NC (704) 837-1651 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for which a duty...&quot;,
+    &quot;documentCharLength&quot;: 1450,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1004989/000143774926039518/sgrp20261211_1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-494283&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0000703604&quot;,
+    &quot;companyName&quot;: &quot;Distribution Solutions Group, Inc.&quot;,
+    &quot;ticker&quot;: &quot;DSGR&quot;,
+    &quot;sic&quot;: &quot;5080&quot;,
+    &quot;bizLocation&quot;: &quot;Fort Worth, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;000-10546&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 0-10546 Distribution Solutions Group, Inc. (Exact name of registrant as specified in its charter) 301 Commerce Street, Suite 1700 , Fort Worth, Texas 76102 (888) 611-9888 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $1.00 per share (Title of each class of securities covered by this Form) None (Titles of all other classes...&quot;,
+    &quot;documentCharLength&quot;: 1572,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/703604/000119312526494283/d124833d1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-494100&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001527753&quot;,
+    &quot;companyName&quot;: &quot;Personalis, Inc.&quot;,
+    &quot;ticker&quot;: &quot;PSNL&quot;,
+    &quot;sic&quot;: &quot;8071&quot;,
+    &quot;bizLocation&quot;: &quot;Fremont, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;001-38943&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 001-38943 Personalis, Inc. (Personalis, LLC as successor by merger to Personalis, Inc.) (Exact name of registrant as specified in its charter) 6600 Dumbarton Circle Fremont, California 94555 (650) 752-1300 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, $0.0001 par value per share (Title of each class of securities covered by this Form)...&quot;,
+    &quot;documentCharLength&quot;: 2636,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1527753/000119312526494100/d187920d1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047849&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0000314808&quot;,
+    &quot;companyName&quot;: &quot;Valaris Ltd&quot;,
+    &quot;ticker&quot;: &quot;VAL&quot;,
+    &quot;sic&quot;: &quot;1381&quot;,
+    &quot;bizLocation&quot;: &quot;Hamilton&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;001-08097&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 001-08097 VALARIS LIMITED (Exact name of registrant as specified in its charter) Richmond House, 12 Par-la-Ville Road Hamilton, Bermuda, HM 08 44 (0) 20 7659 4660 ( Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Shares, $0.01 par value (“Common Shares”) Warrants to purchase Common Shares (“Warrants”) (Title of each class of securities covered...&quot;,
+    &quot;documentCharLength&quot;: 1645,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/314808/000114036126047849/ef20087357_1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047786&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0002002473&quot;,
+    &quot;companyName&quot;: &quot;Bowhead Specialty Holdings Inc.&quot;,
+    &quot;ticker&quot;: &quot;BOW&quot;,
+    &quot;sic&quot;: &quot;6331&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;001-42111&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number 001-42111 Bowhead Specialty Holdings Inc. (Exact name of registrant as specified in its charter) 452 Fifth Avenue New York, New York 10018 (212) 970-0269 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for...&quot;,
+    &quot;documentCharLength&quot;: 1527,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2002473/000114036126047786/ef20087438_15-12g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-136571&quot;,
+    &quot;formType&quot;: &quot;15-12G&quot;,
+    &quot;cik&quot;: &quot;0001173420&quot;,
+    &quot;companyName&quot;: &quot;NovaGold Corp&quot;,
+    &quot;ticker&quot;: &quot;NG&quot;,
+    &quot;sic&quot;: &quot;1040&quot;,
+    &quot;bizLocation&quot;: &quot;Salt Lake City, UT&quot;,
+    &quot;bizState&quot;: &quot;UT&quot;,
+    &quot;incState&quot;: &quot;A1&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;001-31913&quot;,
+    &quot;mentionsRule12g4&quot;: true,
+    &quot;mentionsRule15d6&quot;: true,
+    &quot;summaryExcerpt&quot;: &quot;Commission File Number: 001-31913 NOVAGOLD RESOURCES INC. (Exact name of registrant as specified in its charter) 201 South Main Street, Suite 400 Salt Lake City, Utah United States 84111 (801) 639-0511 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Shares of NOVAGOLD RESOURCES INC., no par value (Title of each class of securities covered by this Form) None (Titles...&quot;,
+    &quot;documentCharLength&quot;: 1892,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1173420/000110465926136571/tm2631758d1_1512g.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:22:31.885565+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-form-15-deregistrations</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-form-15-deregistrations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_15&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;90d&quot;, &quot;excludeAbsTrusts&quot;: false, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_15&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;excludeAbsTrusts&quot;: False,
+  &quot;includeHtmlSummary&quot;: True,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-form-15-deregistrations&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_15&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;excludeAbsTrusts&quot;: false,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-form-15-deregistrations&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-form-15-deregistrations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_15&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;excludeAbsTrusts&quot;: false,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-form-15-deregistrations&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-form-15-deregistrations/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_15&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;90d&quot;,
+      &quot;excludeAbsTrusts&quot;: false,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-form-15-deregistrations&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-form-15-deregistrations</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_15">ALL_15</td><td>SEC Form 15 type to retrieve: &#x27;ALL_15&#x27; (15-12G, 15-12B, 15-15D &amp; amendments), &#x27;15_12G&#x27; (Section 12(g) termination), &#x27;15_12B&#x27; (Section 12(b) suspension), or &#x27;15_15D&#x27; (Section 15(d) suspension).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text query against SEC EDGAR Form 15 filings (e.g., company name, ticker, &#x27;merger&#x27;, &#x27;bankruptcy&#x27;, or &#x27;Rule 12g-4&#x27;). Leave empty for all recent filings.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="90d">90d</td><td>Lookback window relative to today (UTC) for SEC Form 15 filing dates.</td></tr>
+<tr><td class="cell-mono">excludeAbsTrusts</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, filters out asset-backed securitization, receivables trust, and auto trust vehicles to surface operating corporate issuers.</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, fetches each filing&#x27;s primary SEC Archives HTML document to extract a clean summary excerpt (up to 450 chars), document length, and Rule 12g-4 / 15d-6 mention flags.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Form 15 records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form 15 Deregistrations &amp; Going-Dark Signals API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form 15 Deregistrations &amp; Going-Dark Signals API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-form-15-deregistrations straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form 15 Deregistrations &amp; Going-Dark Signals API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-form-15-deregistrations" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 120 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-25-nse-delistings.html">SEC Form 25-NSE Exchange Delistings XML API</a></h3>
+    <p>Extract live US SEC EDGAR Form 25, Form 25-NSE, and amendment stock exchange delisting notices with exchange/issuer CIKs, security classes, CFR rule provisions, and signer metadata via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-25-nse-delistings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-25-nse-delistings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-nt-late-filings.html">SEC Form NT Late Filings (NT 10-K &amp; NT 10-Q) API</a></h3>
+    <p>Extract live US SEC Form NT 10-K and NT 10-Q (Rule 12b-25) late filing notifications with registrant CIK, ticker, SIC, locations, filing dates, and Part III narrative delay explanations via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-nt-late-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-nt-late-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-rw-withdrawn-offerings.html">SEC Form RW &amp; AW Withdrawn IPOs &amp; Offerings API</a></h3>
+    <p>Extract live US SEC Form RW, RW WD, AW, and AW WD withdrawn IPO and offering filings with registrant CIK, ticker, SIC, Rule 477 flags, and clean withdrawal letter summaries via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-rw-withdrawn-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-rw-withdrawn-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 120 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001193125-26-498968",
+    "formType": "15-15D",
+    "cik": "0001941255",
+    "companyName": "Santander Drive Auto Receivables Trust 2022-5",
+    "ticker": null,
+    "sic": "6189",
+    "bizLocation": "Dallas, TX",
+    "bizState": "TX",
+    "incState": null,
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-261901-05",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "SANTANDER DRIVE AUTO RECEIVABLES TRUST 2022-5 (Exact name of issuing entity as specified in its charter) Commission file number of the issuing entity: 333-261901-05 Central Index Key Number of issuing entity: 0001941255 SANTANDER DRIVE AUTO RECEIVABLES LLC (Exact name of depositor as specified in its charter) Commission file number of depositor: 333-261901 Central Index Key Number of depositor: 0001383094 SANTANDER CONSUMER USA INC. (Exact...",
+    "documentCharLength": 2086,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1941255/000119312526498968/d169287d1515d.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-009550",
+    "formType": "15-12G",
+    "cik": "0001570937",
+    "companyName": "Premier Air Charter Holdings Inc.",
+    "ticker": "PREM",
+    "sic": "3841",
+    "bizLocation": "Carlsbad, CA",
+    "bizState": "CA",
+    "incState": "NV",
+    "fileDate": "2026-12-15",
+    "fileNumber": "000-56312",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 000-56312 PREMIER AIR CHARTER HOLDINGS INC. (Exact name of registrant as specified in its charter) 2006 Palomar Airport Road, Suite 210, Carlsbad, California 92011; (858) 239-0788 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.001 per share (Title of each class of securities covered by this Form) None (Titles of all other...",
+    "documentCharLength": 2244,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1570937/000168316826009550/premier_1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-497413",
+    "formType": "15-15D",
+    "cik": "0001951264",
+    "companyName": "Capital One Prime Auto Receivables Trust 2023-1",
+    "ticker": null,
+    "sic": "6189",
+    "bizLocation": "Mclean, VA",
+    "bizState": "VA",
+    "incState": null,
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-260710-03",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 333-260710-03 CAPITAL ONE PRIME AUTO RECEIVABLES TRUST 2023-1 c/o Capital One Auto Receivables, LLC 1600 Capital One Drive Room 27907B McLean, Virginia 22102 (703) 720-3148 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive office) 4.900% Asset Backed Notes, Class A-1; 5.20% Asset Backed Notes, Class A-2; 4.87% Asset Backed Notes, Class A-3; 4.76% Asset Backed...",
+    "documentCharLength": 1717,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1951264/000119312526497413/d189788d1515d.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0000939930-26-000069",
+    "formType": "15-12G",
+    "cik": "0000939930",
+    "companyName": "PYXUS INTERNATIONAL, INC.",
+    "ticker": "PYYX",
+    "sic": "5150",
+    "bizLocation": "Morrisville, NC",
+    "bizState": "NC",
+    "incState": null,
+    "fileDate": "2026-12-15",
+    "fileNumber": "000-25734",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 000-25734 Pyxus International, Inc. (Exact name of registrant as specified in its charter) 6001 Hospitality Court, Suite 100 Morrisville, North Carolina 27560-2009 (919) 379-4300 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, no par value (Title of each class of securities covered by this Form) Common Stock, no par value* (Titles of...",
+    "documentCharLength": 1820,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/939930/000093993026000069/form15-december152026.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0002029118-26-000156",
+    "formType": "15-12G",
+    "cik": "0002029118",
+    "companyName": "INFINITY NATURAL RESOURCES, INC.",
+    "ticker": "INR",
+    "sic": "1311",
+    "bizLocation": "Morgantown, WV",
+    "bizState": "WV",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "001-42499",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 001-42499 Infinity Natural Resources Holdings, Inc. (Exact name of registrant as specified in its charter) 2605 Cranberry Square, Morgantown, West Virginia 26508 (304) 212-2350 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Class A Common Stock, par value $0.01 per share, of Infinity Natural Resources Holdings, Inc.* (Title of each class of...",
+    "documentCharLength": 4824,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2029118/000202911826000156/form15-12ginrholdings.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-495930",
+    "formType": "15-12G",
+    "cik": "0001973476",
+    "companyName": "North Haven Private Income Fund A LLC",
+    "ticker": null,
+    "sic": null,
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "000-56571",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 000-56571 NORTH HAVEN PRIVATE INCOME FUND A LLC* (Exact name of registrant as specified in its charter) Address: 1585 Broadway, New York, NY 10036 Telephone number: (212) 761-4000 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Class I Units (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for...",
+    "documentCharLength": 2019,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1973476/000119312526495930/d111487d1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-495337",
+    "formType": "15-12G",
+    "cik": "0000319654",
+    "companyName": "PERMIAN BASIN ROYALTY TRUST",
+    "ticker": null,
+    "sic": "6792",
+    "bizLocation": "Dallas, TX",
+    "bizState": "TX",
+    "incState": "TX",
+    "fileDate": "2026-12-14",
+    "fileNumber": "001-08033",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 001-08033 Permian Basin Royalty Trust (Exact name of registrant as specified in its charter) 3838 Oak Lawn Ave., Suite 1720 Dallas, Texas 75219-4518 (972) 919-1360 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Units of Beneficial Interest (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for...",
+    "documentCharLength": 1531,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/319654/000119312526495337/2026_pbt_form_15.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-495334",
+    "formType": "15-12G",
+    "cik": "0001057060",
+    "companyName": "MARINEMAX INC",
+    "ticker": "HZO",
+    "sic": "5531",
+    "bizLocation": "Clearwater, FL",
+    "bizState": "FL",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "001-14173",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 001-14173 MarineMax, Inc. (Exact name of registrant as specified in its charter) 501 Brooker Creek Boulevard Oldsmar, Florida 34677 (727) 531-1700 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.001 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for which a...",
+    "documentCharLength": 1410,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1057060/000119312526495334/d193842d1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-495274",
+    "formType": "15-12G",
+    "cik": "0001581804",
+    "companyName": "Navigator Holdings Ltd.",
+    "ticker": null,
+    "sic": "4412",
+    "bizLocation": "London, X0",
+    "bizState": "X0",
+    "incState": "1T",
+    "fileDate": "2026-12-14",
+    "fileNumber": "001-36202",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 001-36202 NAVIGATOR HOLDINGS LTD.* (Exact name of registrant as specified in its charter) c/o NGT Services (UK) Ltd 10 Bressenden Place, London SW1E 5DH, United Kingdom +44 20 7340 4850 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all...",
+    "documentCharLength": 2832,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1581804/000119312526495274/d187536d1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047920",
+    "formType": "15-12G",
+    "cik": "0000842023",
+    "companyName": "BIO-TECHNE Corp",
+    "ticker": "TECH",
+    "sic": "2836",
+    "bizLocation": "Minneapolis, MN",
+    "bizState": "MN",
+    "incState": "MN",
+    "fileDate": "2026-12-14",
+    "fileNumber": "000-17272",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 0-17272 BIO-TECHNE CORPORATION (Exact name of registrant as specified in its charter) 614 McKinley Place N.E. Minneapolis, Minnesota 55413-2610 (612) 379-8854 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities...",
+    "documentCharLength": 1468,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/842023/000114036126047920/ef20087517_1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047888",
+    "formType": "15-15D",
+    "cik": "0000874761",
+    "companyName": "AES CORP",
+    "ticker": "AES",
+    "sic": "4991",
+    "bizLocation": "Arlington, VA",
+    "bizState": "VA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-285715",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...",
+    "documentCharLength": 2054,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/874761/000114036126047888/ef20087516_1515d.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047887",
+    "formType": "15-15D",
+    "cik": "0000874761",
+    "companyName": "AES CORP",
+    "ticker": "AES",
+    "sic": "4991",
+    "bizLocation": "Arlington, VA",
+    "bizState": "VA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-257351",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...",
+    "documentCharLength": 2054,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/874761/000114036126047887/ef20087516_1515d.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047886",
+    "formType": "15-15D",
+    "cik": "0000874761",
+    "companyName": "AES CORP",
+    "ticker": "AES",
+    "sic": "4991",
+    "bizLocation": "Arlington, VA",
+    "bizState": "VA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-263244",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...",
+    "documentCharLength": 2054,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/874761/000114036126047886/ef20087516_1515d.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047885",
+    "formType": "15-12G",
+    "cik": "0000874761",
+    "companyName": "AES CORP",
+    "ticker": "AES",
+    "sic": "4991",
+    "bizLocation": "Arlington, VA",
+    "bizState": "VA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "001-12291",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Numbers: 001-12291 333-263244 333-257351 333-285715 The AES Corporation (Exact name of registrant as specified in its charter) 4300 Wilson Boulevard Arlington, Virginia 22203 (703) 522-1315 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share 5.45% Senior Notes due 2028 2.45% Senior Notes due 2031 5.80% Senior Notes due...",
+    "documentCharLength": 2054,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/874761/000114036126047885/ef20087515_1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-039518",
+    "formType": "15-12G",
+    "cik": "0001004989",
+    "companyName": "SPAR Group, Inc.",
+    "ticker": "SGRP",
+    "sic": "7389",
+    "bizLocation": "Charlotte, NC",
+    "bizState": "NC",
+    "incState": "DE",
+    "fileDate": "2026-12-11",
+    "fileNumber": "000-27408",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 000-27408 SPAR Group, Inc. (Exact name of registrant as specified in its charter) 110 East Boulevard, Suite 1600 Charlotte, NC (704) 837-1651 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for which a duty...",
+    "documentCharLength": 1450,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1004989/000143774926039518/sgrp20261211_1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-494283",
+    "formType": "15-12G",
+    "cik": "0000703604",
+    "companyName": "Distribution Solutions Group, Inc.",
+    "ticker": "DSGR",
+    "sic": "5080",
+    "bizLocation": "Fort Worth, TX",
+    "bizState": "TX",
+    "incState": "DE",
+    "fileDate": "2026-12-11",
+    "fileNumber": "000-10546",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 0-10546 Distribution Solutions Group, Inc. (Exact name of registrant as specified in its charter) 301 Commerce Street, Suite 1700 , Fort Worth, Texas 76102 (888) 611-9888 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $1.00 per share (Title of each class of securities covered by this Form) None (Titles of all other classes...",
+    "documentCharLength": 1572,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/703604/000119312526494283/d124833d1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-494100",
+    "formType": "15-12G",
+    "cik": "0001527753",
+    "companyName": "Personalis, Inc.",
+    "ticker": "PSNL",
+    "sic": "8071",
+    "bizLocation": "Fremont, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-11",
+    "fileNumber": "001-38943",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 001-38943 Personalis, Inc. (Personalis, LLC as successor by merger to Personalis, Inc.) (Exact name of registrant as specified in its charter) 6600 Dumbarton Circle Fremont, California 94555 (650) 752-1300 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, $0.0001 par value per share (Title of each class of securities covered by this Form)...",
+    "documentCharLength": 2636,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1527753/000119312526494100/d187920d1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047849",
+    "formType": "15-12G",
+    "cik": "0000314808",
+    "companyName": "Valaris Ltd",
+    "ticker": "VAL",
+    "sic": "1381",
+    "bizLocation": "Hamilton",
+    "bizState": null,
+    "incState": null,
+    "fileDate": "2026-12-11",
+    "fileNumber": "001-08097",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 001-08097 VALARIS LIMITED (Exact name of registrant as specified in its charter) Richmond House, 12 Par-la-Ville Road Hamilton, Bermuda, HM 08 44 (0) 20 7659 4660 ( Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Shares, $0.01 par value (“Common Shares”) Warrants to purchase Common Shares (“Warrants”) (Title of each class of securities covered...",
+    "documentCharLength": 1645,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/314808/000114036126047849/ef20087357_1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047786",
+    "formType": "15-12G",
+    "cik": "0002002473",
+    "companyName": "Bowhead Specialty Holdings Inc.",
+    "ticker": "BOW",
+    "sic": "6331",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "incState": "DE",
+    "fileDate": "2026-12-11",
+    "fileNumber": "001-42111",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number 001-42111 Bowhead Specialty Holdings Inc. (Exact name of registrant as specified in its charter) 452 Fifth Avenue New York, New York 10018 (212) 970-0269 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Stock, par value $0.01 per share (Title of each class of securities covered by this Form) None (Titles of all other classes of securities for...",
+    "documentCharLength": 1527,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2002473/000114036126047786/ef20087438_15-12g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-136571",
+    "formType": "15-12G",
+    "cik": "0001173420",
+    "companyName": "NovaGold Corp",
+    "ticker": "NG",
+    "sic": "1040",
+    "bizLocation": "Salt Lake City, UT",
+    "bizState": "UT",
+    "incState": "A1",
+    "fileDate": "2026-12-11",
+    "fileNumber": "001-31913",
+    "mentionsRule12g4": true,
+    "mentionsRule15d6": true,
+    "summaryExcerpt": "Commission File Number: 001-31913 NOVAGOLD RESOURCES INC. (Exact name of registrant as specified in its charter) 201 South Main Street, Suite 400 Salt Lake City, Utah United States 84111 (801) 639-0511 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices) Common Shares of NOVAGOLD RESOURCES INC., no par value (Title of each class of securities covered by this Form) None (Titles...",
+    "documentCharLength": 1892,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1173420/000110465926136571/tm2631758d1_1512g.htm",
+    "scrapedAt": "2026-12-17T18:22:31.885565+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-form-15-deregistrations-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDA CAERS Food &amp; Supplement Adverse Events API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US FDA CAERS adverse event reports for foods, dietary supplements, and cosmetics from the official openFDA Food Event API with suspect product brands, FDA industry categories, MedDRA reactions, and clinical outcomes. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-food-adverse-events.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FDA CAERS Food &amp; Supplement Adverse Events API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US FDA CAERS adverse event reports for foods, dietary supplements, and cosmetics from the official openFDA Food Event API with suspect product brands, FDA industry categories, MedDRA reactions, and clinical outcomes. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-food-adverse-events.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FDA CAERS Food &amp; Supplement Adverse Events API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US FDA CAERS adverse event reports for foods, dietary supplements, and cosmetics from the official openFDA Food Event API with suspect product brands, FDA industry categories, MedDRA reactions, and clinical outcomes. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FDA CAERS Food & Supplement Adverse Events API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US FDA CAERS adverse event reports for foods, dietary supplements, and cosmetics from the official openFDA Food Event API with suspect product brands, FDA industry categories, MedDRA reactions, and clinical outcomes.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-food-adverse-events.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-food-adverse-events"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does FDA CAERS Food & Supplement Adverse Events API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect FDA CAERS Food & Supplement Adverse Events API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-food-adverse-events straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">120 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-food-adverse-events</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">FDA CAERS Food &amp; Supplement Adverse Events API</h1>
+      <p class="hero-subtitle">Extract live US FDA CAERS adverse event reports for foods, dietary supplements, and cosmetics from the official openFDA Food Event API with suspect product brands, FDA industry categories, MedDRA reactions, and clinical outcomes.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-food-adverse-events" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-food-adverse-events</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Lucene-Safe Query Sanitization — Automatically converts unquoted +AND+, +OR+, +NOT+, and +TO+ syntax into clean spaces while supporting both plain keyword searches and explicit openFDA Lucene field queries.</li><li>Role-Aware Product &amp; Industry Extraction — Separates suspectBrands (SUSPECT or unspecified role) from allProductBrands (including CONCOMITANT products) and deduplicates industryNames, reactions, and outcomes.</li><li>Resilient Cursor Pagination &amp; Sort Fallback — Follows openFDA Link rel=next search_after pagination up to maxRecords, retries 429/5xx errors cleanly, and falls back smoothly if date_created:desc sorting is rejected.</li><li>Normalized Dates &amp; Consumer Metrics — Parses date_created and date_started into ISO YYYY-MM-DD, safely parses consumer.age alongside consumerGender and consumerAgeUnit, and constructs canonical fdaRecordUrl links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-food-adverse-events</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>reportNumber</th><th>dateCreated</th><th>suspectBrands</th><th>industryNames</th><th>reactions</th><th>outcomes</th><th>consumerGender</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-CFS-010420">2026-CFS-010420</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="CITRACAL MAXIMUM BAYER">CITRACAL MAXIMUM BAYER</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="ABDOMINAL PAIN UPPER, CHOKING">ABDOMINAL PAIN UPPER, CHOKING</td><td class="cell-truncate" title="Other Serious or Important Medical Event">Other Serious or Important Medical Event</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010473">2026-CFS-010473</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="OCUVITE ADULT 50+, OCUVITE EYE HEALTH GUMMIES">OCUVITE ADULT 50+, OCUVITE EYE HEALTH GUMMIES</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="FOREIGN BODY IN THROAT">FOREIGN BODY IN THROAT</td><td class="cell-truncate" title="Other Serious or Important Medical Event">Other Serious or Important Medical Event</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010482">2026-CFS-010482</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="PRESERVISION AREDS 2 FORMULA SOFT GELS">PRESERVISION AREDS 2 FORMULA SOFT GELS</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="DEATH">DEATH</td><td class="cell-truncate" title="Death, Other Serious or Important Medical Event">Death, Other Serious or Important Medical Event</td><td class="cell-truncate" title="Male">Male</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010492">2026-CFS-010492</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="FRESH EXPRESS CHOPPED CEASER SALAD KIT 10.4OZ">FRESH EXPRESS CHOPPED CEASER SALAD KIT 10.4OZ</td><td class="cell-truncate" title="Prep Salad Prod">Prep Salad Prod</td><td class="cell-truncate" title="DEHYDRATION, DIARRHOEA, FOOD POISONING, HOSPITALISATION, VOMITING">DEHYDRATION, DIARRHOEA, FOOD POISONING, HOSPITALISATION, VOMITING</td><td class="cell-truncate" title="Hospitalization, Visited Emergency Room">Hospitalization, Visited Emergency Room</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010433">2026-CFS-010433</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="WOMEN&#x27;S BALANCE (HAIR GROWTH NUTRACEUTICAL)">WOMEN&#x27;S BALANCE (HAIR GROWTH NUTRACEUTICAL)</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="DIARRHOEA, VOMITING">DIARRHOEA, VOMITING</td><td class="cell-truncate" title="Hospitalization, Other Serious or Important Medical Event">Hospitalization, Other Serious or Important Medical Event</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010471">2026-CFS-010471</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="ALIVE! ONCE DAILY MENS 50+ ULTRA 60 TAB">ALIVE! ONCE DAILY MENS 50+ ULTRA 60 TAB</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="MUSCLE TWITCHING, SEIZURE, SYNCOPE, URINARY INCONTINENCE">MUSCLE TWITCHING, SEIZURE, SYNCOPE, URINARY INCONTINENCE</td><td class="cell-truncate" title="Other Serious or Important Medical Event">Other Serious or Important Medical Event</td><td class="cell-truncate" title="Male">Male</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010444">2026-CFS-010444</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="PENDELUM METABOLIC DAILY">PENDELUM METABOLIC DAILY</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="COLITIS">COLITIS</td><td class="cell-truncate" title="Hospitalization, Other Serious or Important Medical Event">Hospitalization, Other Serious or Important Medical Event</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010479">2026-CFS-010479</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="OCUVITE ADULT 50+">OCUVITE ADULT 50+</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="AGE-RELATED MACULAR DEGENERATION">AGE-RELATED MACULAR DEGENERATION</td><td class="cell-truncate" title="Other Serious or Important Medical Event">Other Serious or Important Medical Event</td><td class="cell-truncate" title="Male">Male</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010438">2026-CFS-010438</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="GARDEN OF LIFE WILD CAUGHT AND GRASS-FED COLLAGEN PEPTIDES WITH HYALURONIC ACID">GARDEN OF LIFE WILD CAUGHT AND GRASS-FED COLLAGEN PEPTIDES WITH HYALURONIC ACID</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="HYPERSENSITIVITY, HYPOAESTHESIA, PAIN, PARAESTHESIA, PRURITUS">HYPERSENSITIVITY, HYPOAESTHESIA, PAIN, PARAESTHESIA, PRURITUS</td><td class="cell-truncate" title="Other Serious or Important Medical Event, Visited a Health Care Provider, Allergic Reaction">Other Serious or Important Medical Event, Visited a Health Care Provider, Allerg...</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010470">2026-CFS-010470</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="GNC FOLIC ACID, GNC VITAMIN B-12">GNC FOLIC ACID, GNC VITAMIN B-12</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="ERYTHEMA, HYPERSENSITIVITY, HYPERTENSION, SWELLING, THROAT TIGHTNESS">ERYTHEMA, HYPERSENSITIVITY, HYPERTENSION, SWELLING, THROAT TIGHTNESS</td><td class="cell-truncate" title="Other Serious or Important Medical Event, Allergic Reaction">Other Serious or Important Medical Event, Allergic Reaction</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010432">2026-CFS-010432</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="NATUREMADE PRENATAL MULTI WITH DHA">NATUREMADE PRENATAL MULTI WITH DHA</td><td class="cell-truncate" title="Vit/Min/Prot/Unconv Diet(Human/Animal)">Vit/Min/Prot/Unconv Diet(Human/Animal)</td><td class="cell-truncate" title="ADVERSE EVENT, ALOPECIA, ANXIETY, BLOOD OESTROGEN DECREASED, DEPRESSION, FATIGUE, MENSTRUATION IRREGULAR, PREMENSTRUAL DYSPHORIC DISORDER, PROGESTERONE DECREASED">ADVERSE EVENT, ALOPECIA, ANXIETY, BLOOD OESTROGEN DECREASED, DEPRESSION, FATIGUE...</td><td class="cell-truncate" title="Other Serious Outcome">Other Serious Outcome</td><td class="cell-truncate" title="Female">Female</td></tr>
+<tr><td class="cell-truncate" title="2026-CFS-010455">2026-CFS-010455</td><td class="cell-truncate" title="2026-06-30">2026-06-30</td><td class="cell-truncate" title="TRUE GOODNESS BY MEIJER DAIRY FREE MOZZARELLA STYLE SHREDS">TRUE GOODNESS BY MEIJER DAIRY FREE MOZZARELLA STYLE SHREDS</td><td class="cell-truncate" title="Cheese/Cheese Prod">Cheese/Cheese Prod</td><td class="cell-truncate" title="BURNING SENSATION">BURNING SENSATION</td><td class="cell-truncate" title="Other Serious or Important Medical Event">Other Serious or Important Medical Event</td><td class="cell-truncate" title=""></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010420&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: null,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;CITRACAL MAXIMUM BAYER&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;CITRACAL MAXIMUM BAYER&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;ABDOMINAL PAIN UPPER&quot;,
+      &quot;CHOKING&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010420\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010473&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;OCUVITE ADULT 50+&quot;,
+      &quot;OCUVITE EYE HEALTH GUMMIES&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;OCUVITE ADULT 50+&quot;,
+      &quot;OCUVITE EYE HEALTH GUMMIES&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;FOREIGN BODY IN THROAT&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010473\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010482&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;DEATH&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Death&quot;,
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010482\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010492&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2026-06-24&quot;,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: 34.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;FRESH EXPRESS CHOPPED CEASER SALAD KIT 10.4OZ&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;FRESH EXPRESS CHOPPED CEASER SALAD KIT 10.4OZ&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Prep Salad Prod&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;DEHYDRATION&quot;,
+      &quot;DIARRHOEA&quot;,
+      &quot;FOOD POISONING&quot;,
+      &quot;HOSPITALISATION&quot;,
+      &quot;VOMITING&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Hospitalization&quot;,
+      &quot;Visited Emergency Room&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010492\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010433&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: 54.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;WOMEN&#x27;S BALANCE (HAIR GROWTH NUTRACEUTICAL)&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;WOMEN&#x27;S BALANCE (HAIR GROWTH NUTRACEUTICAL)&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;DIARRHOEA&quot;,
+      &quot;VOMITING&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Hospitalization&quot;,
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010433\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010471&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2022-01-01&quot;,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: 66.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;ALIVE! ONCE DAILY MENS 50+ ULTRA 60 TAB&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;ALIVE! ONCE DAILY MENS 50+ ULTRA 60 TAB&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;MUSCLE TWITCHING&quot;,
+      &quot;SEIZURE&quot;,
+      &quot;SYNCOPE&quot;,
+      &quot;URINARY INCONTINENCE&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010471\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010444&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;PENDELUM METABOLIC DAILY&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PENDELUM METABOLIC DAILY&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;COLITIS&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Hospitalization&quot;,
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010444\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010479&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;OCUVITE ADULT 50+&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;OCUVITE ADULT 50+&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;AGE-RELATED MACULAR DEGENERATION&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010479\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010438&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2026-06-26&quot;,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: 38.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;GARDEN OF LIFE WILD CAUGHT AND GRASS-FED COLLAGEN PEPTIDES WITH HYALURONIC ACID&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;GARDEN OF LIFE WILD CAUGHT AND GRASS-FED COLLAGEN PEPTIDES WITH HYALURONIC ACID&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;HYPERSENSITIVITY&quot;,
+      &quot;HYPOAESTHESIA&quot;,
+      &quot;PAIN&quot;,
+      &quot;PARAESTHESIA&quot;,
+      &quot;PRURITUS&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;,
+      &quot;Visited a Health Care Provider&quot;,
+      &quot;Allergic Reaction&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010438\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010470&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;GNC FOLIC ACID&quot;,
+      &quot;GNC VITAMIN B-12&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;GNC FOLIC ACID&quot;,
+      &quot;GNC VITAMIN B-12&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;ERYTHEMA&quot;,
+      &quot;HYPERSENSITIVITY&quot;,
+      &quot;HYPERTENSION&quot;,
+      &quot;SWELLING&quot;,
+      &quot;THROAT TIGHTNESS&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;,
+      &quot;Allergic Reaction&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010470\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010432&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;NATUREMADE PRENATAL MULTI WITH DHA&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;NATUREMADE PRENATAL MULTI WITH DHA&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;ADVERSE EVENT&quot;,
+      &quot;ALOPECIA&quot;,
+      &quot;ANXIETY&quot;,
+      &quot;BLOOD OESTROGEN DECREASED&quot;,
+      &quot;DEPRESSION&quot;,
+      &quot;FATIGUE&quot;,
+      &quot;MENSTRUATION IRREGULAR&quot;,
+      &quot;PREMENSTRUAL DYSPHORIC DISORDER&quot;,
+      &quot;PROGESTERONE DECREASED&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious Outcome&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010432\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010455&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: null,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;TRUE GOODNESS BY MEIJER DAIRY FREE MOZZARELLA STYLE SHREDS&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;TRUE GOODNESS BY MEIJER DAIRY FREE MOZZARELLA STYLE SHREDS&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Cheese/Cheese Prod&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;BURNING SENSATION&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010455\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010445&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2026-06-30&quot;,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: 23.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;STARKIST TUNA LIGHT WILD CAUGHT&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;STARKIST TUNA LIGHT WILD CAUGHT&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Fishery/Seafood Prod&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;HEADACHE&quot;,
+      &quot;HYPOAESTHESIA&quot;,
+      &quot;PARAESTHESIA ORAL&quot;,
+      &quot;RASH&quot;,
+      &quot;SWELLING&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;,
+      &quot;Allergic Reaction&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010445\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010477&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2026-06-22&quot;,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: 48.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;ZAPP&#x27;S POTATO CHIPS SALT AND VINEGAR&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;ZAPP&#x27;S POTATO CHIPS SALT AND VINEGAR&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Snack Food Item&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;DIARRHOEA&quot;,
+      &quot;HOSPITALISATION&quot;,
+      &quot;PYREXIA&quot;,
+      &quot;SALMONELLOSIS&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Hospitalization&quot;,
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010477\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010469&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2023-01-01&quot;,
+    &quot;consumerGender&quot;: &quot;Female&quot;,
+    &quot;consumerAge&quot;: 55.0,
+    &quot;consumerAgeUnit&quot;: &quot;year(s)&quot;,
+    &quot;suspectBrands&quot;: [
+      &quot;PREVAGEN EXTRA STRENGTH 60 COUNT&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PREVAGEN EXTRA STRENGTH 60 COUNT&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;ANXIETY&quot;,
+      &quot;ARRHYTHMIA&quot;,
+      &quot;CHEST PAIN&quot;,
+      &quot;OSTEOPENIA&quot;,
+      &quot;VITAMIN D INCREASED&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010469\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010476&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;DEATH&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Death&quot;,
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010476\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010480&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;DEATH&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Death&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010480\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010437&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: null,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;THE WATKINS CO PURE ALMOND EXTRACT&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;THE WATKINS CO PURE ALMOND EXTRACT&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Spices, Flavors And Salts&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;ACUTE RESPIRATORY DISTRESS SYNDROME&quot;,
+      &quot;BRONCHOSPASM&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010437\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010472&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: null,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA CHEWABLES&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA CHEWABLES&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;CONDITION AGGRAVATED&quot;,
+      &quot;NEOVASCULAR AGE-RELATED MACULAR DEGENERATION&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010472\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  },
+  {
+    &quot;reportNumber&quot;: &quot;2026-CFS-010475&quot;,
+    &quot;dateCreated&quot;: &quot;2026-06-30&quot;,
+    &quot;dateStarted&quot;: &quot;2025-01-01&quot;,
+    &quot;consumerGender&quot;: &quot;Male&quot;,
+    &quot;consumerAge&quot;: null,
+    &quot;consumerAgeUnit&quot;: null,
+    &quot;suspectBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;allProductBrands&quot;: [
+      &quot;PRESERVISION AREDS 2 FORMULA SOFT GELS&quot;
+    ],
+    &quot;industryNames&quot;: [
+      &quot;Vit/Min/Prot/Unconv Diet(Human/Animal)&quot;
+    ],
+    &quot;reactions&quot;: [
+      &quot;ASTHENIA&quot;,
+      &quot;DIZZINESS&quot;,
+      &quot;TENOLYSIS&quot;
+    ],
+    &quot;outcomes&quot;: [
+      &quot;Other Serious or Important Medical Event&quot;
+    ],
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/food/event.json?search=report_number:\&quot;2026-CFS-010475\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:19:11.415897+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-food-adverse-events</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-food-adverse-events/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;outcomeFilter&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;industryName&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;5y&quot;, &quot;sortBy&quot;: &quot;DATE_CREATED_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;outcomeFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;industryName&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;5y&quot;,
+  &quot;sortBy&quot;: &quot;DATE_CREATED_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-food-adverse-events&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;outcomeFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;industryName&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;5y&quot;,
+  &quot;sortBy&quot;: &quot;DATE_CREATED_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-food-adverse-events&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-food-adverse-events/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;outcomeFilter&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;industryName&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;5y&quot;,
+  &quot;sortBy&quot;: &quot;DATE_CREATED_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-food-adverse-events&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-food-adverse-events/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;outcomeFilter&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;industryName&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;5y&quot;,
+      &quot;sortBy&quot;: &quot;DATE_CREATED_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-food-adverse-events&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-food-adverse-events</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">outcomeFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter CAERS adverse event reports by clinical outcome (outcomes:&quot;&lt;val&gt;&quot;), or choose &#x27;ALL&#x27; to include all reported outcomes.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword or phrase matched across products.name_brand, products.industry_name, reactions, and outcomes (e.g., &#x27;Citracal&#x27;, &#x27;Choking&#x27;, &#x27;Liver Injury&#x27;), or raw openFDA Lucene syntax when a field colon is present.</td></tr>
+<tr><td class="cell-mono">industryName</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional FDA product industry category filter for products.industry_name (e.g., &#x27;Vit/Min/Prot/Unconv Diet(Human/Animal)&#x27;, &#x27;Cosmetics&#x27;, &#x27;Bakery Prod/Dough/Mix/Icing&#x27;, &#x27;Nuts/Edible Seed&#x27;).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="5y">5y</td><td>Filter reports by FDA date_created window (&#x27;1y&#x27;, &#x27;3y&#x27;, or &#x27;5y&#x27; via date_created:[YYYYMMDD TO YYYYMMDD]), or select &#x27;ALL&#x27; to omit the date filter.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="DATE_CREATED_DESC">DATE_CREATED_DESC</td><td>Result ordering: &#x27;DATE_CREATED_DESC&#x27; sorts newest FDA CAERS reports first (date_created:desc, falling back cleanly without sort if rejected), or &#x27;DEFAULT&#x27; omits explicit sorting.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDA CAERS adverse event records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does FDA CAERS Food &amp; Supplement Adverse Events API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect FDA CAERS Food &amp; Supplement Adverse Events API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-food-adverse-events straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with FDA CAERS Food &amp; Supplement Adverse Events API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-food-adverse-events" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 120 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-food-enforcement.html">OpenFDA Food Recalls &amp; Enforcement API</a></h3>
+    <p>Extract structured US FDA food recall and enforcement reports directly from the official US FDA openFDA Food Enforcement API with Class I/II/III hazard filtering, recall status, recalling firm, distribution patterns, and normalized ISO dates.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-food-enforcement.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-food-enforcement" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-faers-drug-events.html">FDA FAERS Drug Adverse Events &amp; Safety Signals</a></h3>
+    <p>Extract live US FDA Adverse Event Reporting System (FAERS) post-marketing drug safety reports, suspect drugs, MedDRA reactions, seriousness outcomes, and patient demographics from the official OpenFDA Drug Event API with Lucene filtering and ISO date normalization.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-faers-drug-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-faers-drug-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-animal-vet-events.html">OpenFDA Animal &amp; Veterinary Adverse Events API</a></h3>
+    <p>Extract live US FDA Center for Veterinary Medicine (CVM) animal adverse event reports, species, breeds, drug brands, active ingredients, VedDRA reactions, and clinical outcomes from the official openFDA Animal &amp; Veterinary Event API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-animal-vet-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-animal-vet-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 120 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "reportNumber": "2026-CFS-010420",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": null,
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "CITRACAL MAXIMUM BAYER"
+    ],
+    "allProductBrands": [
+      "CITRACAL MAXIMUM BAYER"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "ABDOMINAL PAIN UPPER",
+      "CHOKING"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010420\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010473",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Female",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "OCUVITE ADULT 50+",
+      "OCUVITE EYE HEALTH GUMMIES"
+    ],
+    "allProductBrands": [
+      "OCUVITE ADULT 50+",
+      "OCUVITE EYE HEALTH GUMMIES"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "FOREIGN BODY IN THROAT"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010473\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010482",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Male",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "allProductBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "DEATH"
+    ],
+    "outcomes": [
+      "Death",
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010482\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010492",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2026-06-24",
+    "consumerGender": "Female",
+    "consumerAge": 34.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "FRESH EXPRESS CHOPPED CEASER SALAD KIT 10.4OZ"
+    ],
+    "allProductBrands": [
+      "FRESH EXPRESS CHOPPED CEASER SALAD KIT 10.4OZ"
+    ],
+    "industryNames": [
+      "Prep Salad Prod"
+    ],
+    "reactions": [
+      "DEHYDRATION",
+      "DIARRHOEA",
+      "FOOD POISONING",
+      "HOSPITALISATION",
+      "VOMITING"
+    ],
+    "outcomes": [
+      "Hospitalization",
+      "Visited Emergency Room"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010492\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010433",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Female",
+    "consumerAge": 54.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "WOMEN'S BALANCE (HAIR GROWTH NUTRACEUTICAL)"
+    ],
+    "allProductBrands": [
+      "WOMEN'S BALANCE (HAIR GROWTH NUTRACEUTICAL)"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "DIARRHOEA",
+      "VOMITING"
+    ],
+    "outcomes": [
+      "Hospitalization",
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010433\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010471",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2022-01-01",
+    "consumerGender": "Male",
+    "consumerAge": 66.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "ALIVE! ONCE DAILY MENS 50+ ULTRA 60 TAB"
+    ],
+    "allProductBrands": [
+      "ALIVE! ONCE DAILY MENS 50+ ULTRA 60 TAB"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "MUSCLE TWITCHING",
+      "SEIZURE",
+      "SYNCOPE",
+      "URINARY INCONTINENCE"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010471\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010444",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Female",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "PENDELUM METABOLIC DAILY"
+    ],
+    "allProductBrands": [
+      "PENDELUM METABOLIC DAILY"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "COLITIS"
+    ],
+    "outcomes": [
+      "Hospitalization",
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010444\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010479",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Male",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "OCUVITE ADULT 50+"
+    ],
+    "allProductBrands": [
+      "OCUVITE ADULT 50+"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "AGE-RELATED MACULAR DEGENERATION"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010479\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010438",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2026-06-26",
+    "consumerGender": "Female",
+    "consumerAge": 38.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "GARDEN OF LIFE WILD CAUGHT AND GRASS-FED COLLAGEN PEPTIDES WITH HYALURONIC ACID"
+    ],
+    "allProductBrands": [
+      "GARDEN OF LIFE WILD CAUGHT AND GRASS-FED COLLAGEN PEPTIDES WITH HYALURONIC ACID"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "HYPERSENSITIVITY",
+      "HYPOAESTHESIA",
+      "PAIN",
+      "PARAESTHESIA",
+      "PRURITUS"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event",
+      "Visited a Health Care Provider",
+      "Allergic Reaction"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010438\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010470",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Female",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "GNC FOLIC ACID",
+      "GNC VITAMIN B-12"
+    ],
+    "allProductBrands": [
+      "GNC FOLIC ACID",
+      "GNC VITAMIN B-12"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "ERYTHEMA",
+      "HYPERSENSITIVITY",
+      "HYPERTENSION",
+      "SWELLING",
+      "THROAT TIGHTNESS"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event",
+      "Allergic Reaction"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010470\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010432",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Female",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "NATUREMADE PRENATAL MULTI WITH DHA"
+    ],
+    "allProductBrands": [
+      "NATUREMADE PRENATAL MULTI WITH DHA"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "ADVERSE EVENT",
+      "ALOPECIA",
+      "ANXIETY",
+      "BLOOD OESTROGEN DECREASED",
+      "DEPRESSION",
+      "FATIGUE",
+      "MENSTRUATION IRREGULAR",
+      "PREMENSTRUAL DYSPHORIC DISORDER",
+      "PROGESTERONE DECREASED"
+    ],
+    "outcomes": [
+      "Other Serious Outcome"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010432\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010455",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": null,
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "TRUE GOODNESS BY MEIJER DAIRY FREE MOZZARELLA STYLE SHREDS"
+    ],
+    "allProductBrands": [
+      "TRUE GOODNESS BY MEIJER DAIRY FREE MOZZARELLA STYLE SHREDS"
+    ],
+    "industryNames": [
+      "Cheese/Cheese Prod"
+    ],
+    "reactions": [
+      "BURNING SENSATION"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010455\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010445",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2026-06-30",
+    "consumerGender": "Female",
+    "consumerAge": 23.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "STARKIST TUNA LIGHT WILD CAUGHT"
+    ],
+    "allProductBrands": [
+      "STARKIST TUNA LIGHT WILD CAUGHT"
+    ],
+    "industryNames": [
+      "Fishery/Seafood Prod"
+    ],
+    "reactions": [
+      "HEADACHE",
+      "HYPOAESTHESIA",
+      "PARAESTHESIA ORAL",
+      "RASH",
+      "SWELLING"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event",
+      "Allergic Reaction"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010445\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010477",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2026-06-22",
+    "consumerGender": "Female",
+    "consumerAge": 48.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "ZAPP'S POTATO CHIPS SALT AND VINEGAR"
+    ],
+    "allProductBrands": [
+      "ZAPP'S POTATO CHIPS SALT AND VINEGAR"
+    ],
+    "industryNames": [
+      "Snack Food Item"
+    ],
+    "reactions": [
+      "DIARRHOEA",
+      "HOSPITALISATION",
+      "PYREXIA",
+      "SALMONELLOSIS"
+    ],
+    "outcomes": [
+      "Hospitalization",
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010477\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010469",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2023-01-01",
+    "consumerGender": "Female",
+    "consumerAge": 55.0,
+    "consumerAgeUnit": "year(s)",
+    "suspectBrands": [
+      "PREVAGEN EXTRA STRENGTH 60 COUNT"
+    ],
+    "allProductBrands": [
+      "PREVAGEN EXTRA STRENGTH 60 COUNT"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "ANXIETY",
+      "ARRHYTHMIA",
+      "CHEST PAIN",
+      "OSTEOPENIA",
+      "VITAMIN D INCREASED"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010469\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010476",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Male",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "allProductBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "DEATH"
+    ],
+    "outcomes": [
+      "Death",
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010476\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010480",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Male",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "allProductBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "DEATH"
+    ],
+    "outcomes": [
+      "Death"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010480\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010437",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": null,
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "THE WATKINS CO PURE ALMOND EXTRACT"
+    ],
+    "allProductBrands": [
+      "THE WATKINS CO PURE ALMOND EXTRACT"
+    ],
+    "industryNames": [
+      "Spices, Flavors And Salts"
+    ],
+    "reactions": [
+      "ACUTE RESPIRATORY DISTRESS SYNDROME",
+      "BRONCHOSPASM"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010437\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010472",
+    "dateCreated": "2026-06-30",
+    "dateStarted": null,
+    "consumerGender": "Male",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "PRESERVISION AREDS 2 FORMULA CHEWABLES"
+    ],
+    "allProductBrands": [
+      "PRESERVISION AREDS 2 FORMULA CHEWABLES"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "CONDITION AGGRAVATED",
+      "NEOVASCULAR AGE-RELATED MACULAR DEGENERATION"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010472\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  },
+  {
+    "reportNumber": "2026-CFS-010475",
+    "dateCreated": "2026-06-30",
+    "dateStarted": "2025-01-01",
+    "consumerGender": "Male",
+    "consumerAge": null,
+    "consumerAgeUnit": null,
+    "suspectBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "allProductBrands": [
+      "PRESERVISION AREDS 2 FORMULA SOFT GELS"
+    ],
+    "industryNames": [
+      "Vit/Min/Prot/Unconv Diet(Human/Animal)"
+    ],
+    "reactions": [
+      "ASTHENIA",
+      "DIZZINESS",
+      "TENOLYSIS"
+    ],
+    "outcomes": [
+      "Other Serious or Important Medical Event"
+    ],
+    "fdaRecordUrl": "https://api.fda.gov/food/event.json?search=report_number:\"2026-CFS-010475\"",
+    "scrapedAt": "2026-12-17T18:19:11.415897+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-food-adverse-events-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

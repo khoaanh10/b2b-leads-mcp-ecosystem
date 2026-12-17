@@ -152,6 +152,12 @@ EXPECTED_SLUGS = {
     "openfda-drug-enforcement",
     "treasury-tga-liquidity",
     "sec-s3-shelf-registrations",
+    "openfda-device-recalls",
+    "openfda-food-adverse-events",
+    "sec-form-15-deregistrations",
+    "nhtsa-safety-complaints",
+    "uniprot-biotech-proteins",
+    "sec-rw-withdrawn-offerings",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -244,20 +250,26 @@ HARD_PROTOCOL_PRICES = {
     "openfda-drug-enforcement": 0.002,
     "treasury-tga-liquidity": 0.002,
     "sec-s3-shelf-registrations": 0.003,
+    "openfda-device-recalls": 0.002,
+    "openfda-food-adverse-events": 0.002,
+    "sec-form-15-deregistrations": 0.003,
+    "nhtsa-safety-complaints": 0.002,
+    "uniprot-biotech-proteins": 0.002,
+    "sec-rw-withdrawn-offerings": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 114 Actors)
+# 1. Catalog & Client Method Coverage (All 120 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_114_actors() -> None:
-    assert len(ACTORS) == 114
+def test_catalog_contains_all_120_actors() -> None:
+    assert len(ACTORS) == 120
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 114
-    assert len(EXPECTED_SLUGS) == 114
-    assert len(HARD_PROTOCOL_PRICES) == 89
+    assert len({a.method_name for a in ACTORS}) == 120
+    assert len(EXPECTED_SLUGS) == 120
+    assert len(HARD_PROTOCOL_PRICES) == 95
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -268,7 +280,7 @@ def test_catalog_contains_all_114_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_114_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_120_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -306,9 +318,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 26
-    assert len(list_actors(category="Healthcare")) == 17
-    assert len(list_actors(category="Government")) == 28
+    assert len(list_actors(category="Financial")) == 28
+    assert len(list_actors(category="Healthcare")) == 20
+    assert len(list_actors(category="Government")) == 29
     assert len(list_actors(category="B2B Enrichment")) == 9
     assert len(list_actors(category="Web & Crypto")) == 11
     assert len(list_actors(category="Creator")) == 8
@@ -385,7 +397,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_89_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_95_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -963,8 +975,56 @@ def test_sync_client_all_89_hard_protocol_methods_mock_transport() -> None:
             include_html_summary=True,
             max_records=10,
         )
+        client.search_openfda_device_recalls(
+            recall_status="Open",
+            search_query="Heraeus",
+            product_code="DQX",
+            state="MN",
+            sort_by="POSTED_DATE_DESC",
+            max_records=10,
+        )
+        client.search_openfda_food_adverse_events(
+            outcome_filter="Hospitalization",
+            search_query="SALAD",
+            industry_name="Prep Salad Prod",
+            date_range="1y",
+            sort_by="DATE_CREATED_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_form_15_deregistrations(
+            form_filter="15_12G",
+            search_query="Premier Air",
+            date_range="90d",
+            exclude_abs_trusts=True,
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_nhtsa_safety_complaints(
+            make="TESLA",
+            model="MODEL 3",
+            model_year=2023,
+            component_filter="STEERING",
+            crash_only=True,
+            fire_only=False,
+            min_injuries=0,
+            max_records=10,
+        )
+        client.search_uniprot_biotech_proteins(
+            organism_id=9606,
+            search_query="TP53",
+            reviewed_only=True,
+            min_annotation_score=4.0,
+            max_records=10,
+        )
+        client.scrape_sec_rw_withdrawn_offerings(
+            form_filter="RW_ONLY",
+            search_query="SVRN",
+            date_range="90d",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 89
+    assert len(requests_log) == 95
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1756,6 +1816,72 @@ def test_sync_client_all_89_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "openfda-device-recalls",
+            {
+                "recallStatus": "Open",
+                "searchQuery": "Heraeus",
+                "productCode": "DQX",
+                "state": "MN",
+                "sortBy": "POSTED_DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-food-adverse-events",
+            {
+                "outcomeFilter": "Hospitalization",
+                "searchQuery": "SALAD",
+                "industryName": "Prep Salad Prod",
+                "dateRange": "1y",
+                "sortBy": "DATE_CREATED_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-form-15-deregistrations",
+            {
+                "formFilter": "15_12G",
+                "searchQuery": "Premier Air",
+                "dateRange": "90d",
+                "excludeAbsTrusts": True,
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nhtsa-safety-complaints",
+            {
+                "make": "TESLA",
+                "model": "MODEL 3",
+                "modelYear": 2023,
+                "componentFilter": "STEERING",
+                "crashOnly": True,
+                "fireOnly": False,
+                "minInjuries": 0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "uniprot-biotech-proteins",
+            {
+                "organismId": 9606,
+                "searchQuery": "TP53",
+                "reviewedOnly": True,
+                "minAnnotationScore": 4.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-rw-withdrawn-offerings",
+            {
+                "formFilter": "RW_ONLY",
+                "searchQuery": "SVRN",
+                "dateRange": "90d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2336,9 +2462,57 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_html_summary=False,
                 max_records=5,
             )
+            await client.search_openfda_device_recalls(
+                recall_status="Ongoing",
+                search_query="GE Healthcare",
+                product_code="LLZ",
+                state="IL",
+                sort_by="INITIATED_DATE_DESC",
+                max_records=5,
+            )
+            await client.search_openfda_food_adverse_events(
+                outcome_filter="Death",
+                search_query="PRESERVISION",
+                industry_name="Vit/Min/Prot/Unconv Diet(Human/Animal)",
+                date_range="5y",
+                sort_by="DEFAULT",
+                max_records=5,
+            )
+            await client.scrape_sec_form_15_deregistrations(
+                form_filter="ALL_15",
+                search_query="AES CORP",
+                date_range="30d",
+                exclude_abs_trusts=False,
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_nhtsa_safety_complaints(
+                make="FORD",
+                model="F-150",
+                model_year=2022,
+                component_filter="BRAKES",
+                crash_only=False,
+                fire_only=True,
+                min_injuries=1,
+                max_records=5,
+            )
+            await client.search_uniprot_biotech_proteins(
+                organism_id=10090,
+                search_query="kinase",
+                reviewed_only=False,
+                min_annotation_score=0.0,
+                max_records=5,
+            )
+            await client.scrape_sec_rw_withdrawn_offerings(
+                form_filter="AW_ONLY",
+                search_query="Direxion",
+                date_range="30d",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 80
+    assert len(captured) == 86
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -2948,6 +3122,72 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "openfda-device-recalls",
+            {
+                "recallStatus": "Ongoing",
+                "searchQuery": "GE Healthcare",
+                "productCode": "LLZ",
+                "state": "IL",
+                "sortBy": "INITIATED_DATE_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-food-adverse-events",
+            {
+                "outcomeFilter": "Death",
+                "searchQuery": "PRESERVISION",
+                "industryName": "Vit/Min/Prot/Unconv Diet(Human/Animal)",
+                "dateRange": "5y",
+                "sortBy": "DEFAULT",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-form-15-deregistrations",
+            {
+                "formFilter": "ALL_15",
+                "searchQuery": "AES CORP",
+                "dateRange": "30d",
+                "excludeAbsTrusts": False,
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nhtsa-safety-complaints",
+            {
+                "make": "FORD",
+                "model": "F-150",
+                "modelYear": 2022,
+                "componentFilter": "BRAKES",
+                "crashOnly": False,
+                "fireOnly": True,
+                "minInjuries": 1,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "uniprot-biotech-proteins",
+            {
+                "organismId": 10090,
+                "searchQuery": "kinase",
+                "reviewedOnly": False,
+                "minAnnotationScore": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-rw-withdrawn-offerings",
+            {
+                "formFilter": "AW_ONLY",
+                "searchQuery": "Direxion",
+                "dateRange": "30d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3008,7 +3248,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 114
+    assert len(openai_tools) == 120
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -3017,7 +3257,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 114
+    assert len(anthropic_tools) == 120
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -3128,13 +3368,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"recordId": "2026-12-15:4:Treasury General Account (TGA) Closing Balance", "recordDate": "2026-12-15", "openTodayMillionsUsd": 935705}])
         if "sec-s3-shelf-registrations" in str(request.url):
             return httpx.Response(200, json=[{"accessionNumber": "0001193125-26-500444", "formType": "S-3ASR", "companyName": "Avere Therapeutics, Inc.", "ticker": "AVRX"}])
+        if "openfda-device-recalls" in str(request.url):
+            return httpx.Response(200, json=[{"resEventNumber": "100301", "productResNumber": "Z-0651-2027", "recallingFirm": "Heraeus Medical Components LLC", "productCode": "DQX"}])
+        if "openfda-food-adverse-events" in str(request.url):
+            return httpx.Response(200, json=[{"reportNumber": "2026-CFS-010420", "suspectBrands": ["CITRACAL MAXIMUM BAYER"], "reactions": ["ABDOMINAL PAIN UPPER", "CHOKING"]}])
+        if "sec-form-15-deregistrations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001683168-26-009550", "formType": "15-12G", "companyName": "Premier Air Charter Holdings Inc.", "ticker": "PREM"}])
+        if "nhtsa-safety-complaints" in str(request.url):
+            return httpx.Response(200, json=[{"odiNumber": "11784862", "make": "TESLA", "model": "MODEL 3", "modelYear": 2023, "components": "ELECTRICAL SYSTEM"}])
+        if "uniprot-biotech-proteins" in str(request.url):
+            return httpx.Response(200, json=[{"primaryAccession": "A0A0C5B5G6", "uniProtkbId": "MOTSC_HUMAN", "geneNames": ["MT-RNR1"], "taxonId": 9606}])
+        if "sec-rw-withdrawn-offerings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0000919574-26-008472", "formType": "RW", "companyName": "SVRN, Inc.", "ticker": "SVRN", "mentionsRule477": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 114
-        assert len(build_langchain_tools(client)) == 114
-        assert len(build_crewai_tools(client)) == 114
+        assert len(agent_tools) == 120
+        assert len(build_langchain_tools(client)) == 120
+        assert len(build_crewai_tools(client)) == 120
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -3178,8 +3430,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 114
-        assert len(registered_map) == 114
+        assert len(names) == 120
+        assert len(registered_map) == 120
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -3284,6 +3536,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_tga({"accountFilter": "TGA_CLOSING_ONLY"})[0]["openTodayMillionsUsd"] == 935705
         _, mcp_s3 = registered_map["scrape_sec_s3_shelf_registrations"]
         assert mcp_s3({"formFilter": "ALL_S3"})[0]["ticker"] == "AVRX"
+        _, mcp_dev_rec = registered_map["search_openfda_device_recalls"]
+        assert mcp_dev_rec({"recallStatus": "ALL"})[0]["productCode"] == "DQX"
+        _, mcp_food_ae = registered_map["search_openfda_food_adverse_events"]
+        assert mcp_food_ae({"outcomeFilter": "ALL"})[0]["reportNumber"] == "2026-CFS-010420"
+        _, mcp_form15 = registered_map["scrape_sec_form_15_deregistrations"]
+        assert mcp_form15({"formFilter": "ALL_15"})[0]["ticker"] == "PREM"
+        _, mcp_nhtsa_cmp = registered_map["search_nhtsa_safety_complaints"]
+        assert mcp_nhtsa_cmp({"make": "TESLA"})[0]["odiNumber"] == "11784862"
+        _, mcp_uniprot = registered_map["search_uniprot_biotech_proteins"]
+        assert mcp_uniprot({"organismId": 9606})[0]["primaryAccession"] == "A0A0C5B5G6"
+        _, mcp_rw = registered_map["scrape_sec_rw_withdrawn_offerings"]
+        assert mcp_rw({"formFilter": "ALL_RW_AW"})[0]["mentionsRule477"] is True
 
 
 # ---------------------------------------------------------------------------
@@ -3368,12 +3632,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "openfda-drug-enforcement" in out
     assert "treasury-tga-liquidity" in out
     assert "sec-s3-shelf-registrations" in out
+    assert "openfda-device-recalls" in out
+    assert "openfda-food-adverse-events" in out
+    assert "sec-form-15-deregistrations" in out
+    assert "nhtsa-safety-complaints" in out
+    assert "uniprot-biotech-proteins" in out
+    assert "sec-rw-withdrawn-offerings" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 114
+    assert len(catalog_json) == 120
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -3612,6 +3882,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     s3_cost_json = json.loads(capsys.readouterr().out)
     assert s3_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openfda-device-recalls", "--items", "1000", "--json"])
+    assert rc == 0
+    dev_rec_cost_json = json.loads(capsys.readouterr().out)
+    assert dev_rec_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "openfda-food-adverse-events", "--items", "1000", "--json"])
+    assert rc == 0
+    food_ae_cost_json = json.loads(capsys.readouterr().out)
+    assert food_ae_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-form-15-deregistrations", "--items", "1000", "--json"])
+    assert rc == 0
+    form15_cost_json = json.loads(capsys.readouterr().out)
+    assert form15_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "nhtsa-safety-complaints", "--items", "1000", "--json"])
+    assert rc == 0
+    nhtsa_cmp_cost_json = json.loads(capsys.readouterr().out)
+    assert nhtsa_cmp_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "uniprot-biotech-proteins", "--items", "1000", "--json"])
+    assert rc == 0
+    uniprot_cost_json = json.loads(capsys.readouterr().out)
+    assert uniprot_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-rw-withdrawn-offerings", "--items", "1000", "--json"])
+    assert rc == 0
+    rw_cost_json = json.loads(capsys.readouterr().out)
+    assert rw_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

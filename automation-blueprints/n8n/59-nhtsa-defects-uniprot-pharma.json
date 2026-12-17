@@ -1,0 +1,340 @@
+{
+  "id": "x19d7he5-5h5e-55dh-61dh-59hec7eh5059",
+  "name": "59 - NHTSA Automotive Defect Complaints + UniProtKB Biotech Targets Intelligence",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000001",
+      "name": "Daily 10:00 NHTSA & UniProtKB Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~nhtsa-safety-complaints/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"make\": \"TESLA\", \"model\": \"MODEL 3\", \"modelYear\": 2023, \"componentFilter\": \"\", \"crashOnly\": false, \"fireOnly\": false, \"minInjuries\": 0, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000002",
+      "name": "Fetch NHTSA Safety Complaints",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~uniprot-biotech-proteins/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"organismId\": 9606, \"searchQuery\": \"\", \"reviewedOnly\": true, \"minAnnotationScore\": 4, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000003",
+      "name": "Fetch UniProtKB Biotech Proteins",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000004",
+      "name": "Merge NHTSA Complaints + UniProtKB Proteins",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.odiNumber) {\n    return {\n      json: {\n        feed: 'NHTSA-ODI-Complaint',\n        recordKey: d.odiNumber || '',\n        subjectName: `${d.make || ''} ${d.model || ''} (${d.modelYear || ''}) — ${d.components || 'Component N/A'}`,\n        orgOrManufacturer: d.manufacturer || '',\n        signalMetric: `Crash: ${Boolean(d.crash)} | Fire: ${Boolean(d.fire)} | Injuries: ${d.numberOfInjuries ?? 0} | Deaths: ${d.numberOfDeaths ?? 0}`,\n        detailSummary: (d.summary || '').slice(0, 180),\n        highPriority: Boolean(d.crash) || Boolean(d.fire) || (d.numberOfInjuries ?? 0) > 0 || (d.numberOfDeaths ?? 0) > 0,\n        recordDate: d.dateComplaintFiled || '',\n        referenceUrl: d.nhtsaUrl || ''\n      }\n    };\n  }\n  const genes = Array.isArray(d.geneNames) ? d.geneNames.join(', ') : '';\n  const drugCount = Array.isArray(d.drugBankIds) ? d.drugBankIds.length : 0;\n  const chemblCount = Array.isArray(d.chemblIds) ? d.chemblIds.length : 0;\n  const pdbCount = Array.isArray(d.pdbIds) ? d.pdbIds.length : 0;\n  return {\n    json: {\n      feed: 'UniProtKB-Target',\n      recordKey: d.primaryAccession || '',\n      subjectName: `${d.recommendedName || d.uniProtkbId || ''} (${genes || 'N/A'})`,\n      orgOrManufacturer: `${d.organismName || ''} | Score ${d.annotationScore ?? 0}`,\n      signalMetric: `DrugBank: ${drugCount} | ChEMBL: ${chemblCount} | PDB: ${pdbCount} | AA: ${d.sequenceLength ?? 0}`,\n      detailSummary: (d.functionSummary || '').slice(0, 180),\n      highPriority: drugCount > 0 || chemblCount > 0 || (Array.isArray(d.diseases) && d.diseases.length > 0),\n      recordDate: (d.scrapedAt || '').slice(0, 10),\n      referenceUrl: d.uniprotUrl || ''\n    }\n  };\n});"
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000005",
+      "name": "Normalize NHTSA Defects & UniProt Targets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c59c9d01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000007",
+      "name": "Valid Defect or Target Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "NHTSA_Defects_UniProt_Pharma",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000008",
+      "name": "Log Defects & Targets to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#risk-and-biotech-intel",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.subjectName} | ${$json.orgOrManufacturer} | ${$json.signalMetric} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "c59c9d01-1000-5000-8000-000000000009",
+      "name": "Alert #risk-and-biotech-intel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 10:00 NHTSA & UniProtKB Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch NHTSA Safety Complaints",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch UniProtKB Biotech Proteins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch NHTSA Safety Complaints": {
+      "main": [
+        [
+          {
+            "node": "Merge NHTSA Complaints + UniProtKB Proteins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch UniProtKB Biotech Proteins": {
+      "main": [
+        [
+          {
+            "node": "Merge NHTSA Complaints + UniProtKB Proteins",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge NHTSA Complaints + UniProtKB Proteins": {
+      "main": [
+        [
+          {
+            "node": "Normalize NHTSA Defects & UniProt Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize NHTSA Defects & UniProt Targets": {
+      "main": [
+        [
+          {
+            "node": "Valid Defect or Target Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Defect or Target Record": {
+      "main": [
+        [
+          {
+            "node": "Log Defects & Targets to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #risk-and-biotech-intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "c59c9d01-5901-5901-c303-59f00f5fc059",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel US DOT NHTSA automotive safety defect complaints + EMBL-EBI UniProtKB reviewed biotech protein targets monitor into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/nhtsa-safety-complaints"
+  },
+  "tags": [
+    {
+      "id": "c59c9d01-5701-5000-8000-000000000001",
+      "name": "NHTSA-Complaints"
+    },
+    {
+      "id": "c59c9d01-5701-5000-8000-000000000002",
+      "name": "UniProtKB-Proteins"
+    },
+    {
+      "id": "c59c9d01-5701-5000-8000-000000000003",
+      "name": "Safety-And-Biotech"
+    },
+    {
+      "id": "c59c9d01-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

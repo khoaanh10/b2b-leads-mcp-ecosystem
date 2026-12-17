@@ -1,0 +1,340 @@
+{
+  "id": "w08c6gd4-4g4d-54cg-50cg-58gdb6dg4058",
+  "name": "58 - SEC Form 15 Deregistrations + Form RW/AW Withdrawn Offerings Corporate Exits",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000001",
+      "name": "Daily 08:30 SEC Corporate Exits Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-15-deregistrations/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_15\", \"searchQuery\": \"\", \"dateRange\": \"30d\", \"excludeAbsTrusts\": true, \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000002",
+      "name": "Fetch SEC Form 15 Deregistrations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-rw-withdrawn-offerings/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_RW_AW\", \"searchQuery\": \"\", \"dateRange\": \"30d\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000003",
+      "name": "Fetch SEC Form RW/AW Withdrawals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000004",
+      "name": "Merge SEC Form 15 + Form RW/AW",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  const isRwAw = Object.prototype.hasOwnProperty.call(d, 'mentionsRule477');\n  if (isRwAw) {\n    return {\n      json: {\n        feed: 'SEC-Form-RW-AW',\n        accessionNumber: d.accessionNumber || '',\n        formType: d.formType || 'RW',\n        companyName: `${d.companyName || ''}${d.ticker ? ` (${d.ticker})` : ''}`,\n        cik: d.cik || '',\n        ruleSignal: d.mentionsRule477 ? 'Rule 477 Withdrawal' : 'Offering Withdrawal',\n        detailSummary: (d.summaryExcerpt || '').slice(0, 180) || `${d.bizLocation || ''} | File #${d.fileNumber || ''}`,\n        highPriority: Boolean(d.mentionsRule477) || Boolean(d.ticker),\n        fileDate: d.fileDate || '',\n        filingUrl: d.filingUrl || ''\n      }\n    };\n  }\n  const rules = [d.mentionsRule12g4 ? 'Rule 12g-4' : '', d.mentionsRule15d6 ? 'Rule 15d-6' : ''].filter(Boolean).join(' + ');\n  return {\n    json: {\n      feed: 'SEC-Form-15',\n      accessionNumber: d.accessionNumber || '',\n      formType: d.formType || '15-12G',\n      companyName: `${d.companyName || ''}${d.ticker ? ` (${d.ticker})` : ''}`,\n      cik: d.cik || '',\n      ruleSignal: rules || 'Deregistration',\n      detailSummary: (d.summaryExcerpt || '').slice(0, 180) || `${d.bizLocation || ''} | File #${d.fileNumber || ''}`,\n      highPriority: Boolean(d.ticker) || Boolean(d.mentionsRule12g4),\n      fileDate: d.fileDate || '',\n      filingUrl: d.filingUrl || ''\n    }\n  };\n});"
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000005",
+      "name": "Normalize Corporate Exits & Withdrawn Deals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "b58b8c01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.accessionNumber) && Boolean($json.filingUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000007",
+      "name": "Valid SEC Exit Filing",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_Form15_RW_Corporate_Exits",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000008",
+      "name": "Log Corporate Exits to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sec-corporate-exits",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.companyName} (${$json.formType}) | ${$json.ruleSignal} | CIK: ${$json.cik} | Filed: ${$json.fileDate} | ${$json.filingUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "b58b8c01-1000-5000-8000-000000000009",
+      "name": "Alert #sec-corporate-exits",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:30 SEC Corporate Exits Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC Form 15 Deregistrations",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch SEC Form RW/AW Withdrawals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form 15 Deregistrations": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC Form 15 + Form RW/AW",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form RW/AW Withdrawals": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC Form 15 + Form RW/AW",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC Form 15 + Form RW/AW": {
+      "main": [
+        [
+          {
+            "node": "Normalize Corporate Exits & Withdrawn Deals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Corporate Exits & Withdrawn Deals": {
+      "main": [
+        [
+          {
+            "node": "Valid SEC Exit Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid SEC Exit Filing": {
+      "main": [
+        [
+          {
+            "node": "Log Corporate Exits to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #sec-corporate-exits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "b58b8c01-5801-5801-b202-58e00f5eb058",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel SEC EDGAR corporate exit monitor combining Form 15 deregistrations (excluding ABS trusts) with Form RW/AW withdrawn offerings into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-form-15-deregistrations"
+  },
+  "tags": [
+    {
+      "id": "b58b8c01-5701-5000-8000-000000000001",
+      "name": "SEC-Form-15"
+    },
+    {
+      "id": "b58b8c01-5701-5000-8000-000000000002",
+      "name": "SEC-Form-RW"
+    },
+    {
+      "id": "b58b8c01-5701-5000-8000-000000000003",
+      "name": "Corporate-Exits"
+    },
+    {
+      "id": "b58b8c01-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "name": "50 - OpenFDA CAERS Food Adverse Events & Device Recalls Compliance (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-food-adverse-events/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"outcomeFilter\": \"ALL\", \"searchQuery\": \"\", \"industryName\": \"\", \"dateRange\": \"5y\", \"sortBy\": \"DATE_CREATED_DESC\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~openfda-food-adverse-events synchronously via the US FDA CAERS Food Event API."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-device-recalls/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"recallStatus\": \"ALL\", \"searchQuery\": \"\", \"productCode\": \"\", \"state\": \"\", \"sortBy\": \"POSTED_DATE_DESC\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 260,
+          "y": 0
+        },
+        "notes": "Fetches live US FDA medical device recalls via murmuring_booth~openfda-device-recalls."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 520,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized OpenFDA CAERS food/supplement adverse event returned in module 1."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 780,
+          "y": 0
+        },
+        "notes": "Logs CAERS food/supplement adverse events to Google Sheets and routes severe outcomes (Death, Hospitalization, Life Threatening) enriched with latest FDA device recall telemetry to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid CAERS Report Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.reportNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "OpenFDA_CAERS_Device_Compliance",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{3}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": -120
+                },
+                "notes": "Appends normalized reportNumber, dateCreated, suspectBrands, industryNames, reactions, outcomes, and fdaRecordUrl into sheet 'OpenFDA_CAERS_Device_Compliance'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Death, Hospitalization, or Life Threatening Outcome",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.outcomes}}",
+                      "b": "Death",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.outcomes}}",
+                      "b": "Hospitalization",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.outcomes}}",
+                      "b": "Life Threatening",
+                      "o": "text:contain"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#fda-caers-device-compliance",
+                "text": "FDA CAERS [{{3.reportNumber}}] Brands: {{3.suspectBrands}} | Reactions: {{3.reactions}} | Outcomes: {{3.outcomes}} | Date: {{3.dateCreated}} | Latest Device Recall: {{2.data[1].productResNumber}} ({{2.data[1].recallingFirm}} - {{2.data[1].deviceName}}) | {{3.fdaRecordUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": 120
+                },
+                "notes": "Dispatches severe FDA CAERS adverse event + latest FDA medical device recall digest to Slack channel #fda-caers-device-compliance."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/openfda-food-adverse-events"
+  }
+}
