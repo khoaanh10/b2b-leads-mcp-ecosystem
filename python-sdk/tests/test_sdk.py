@@ -170,6 +170,12 @@ EXPECTED_SLUGS = {
     "mempool-bitcoin-network",
     "sec-424b2-structured-notes",
     "ietf-rfc-standards",
+    "sec-s4-merger-registrations",
+    "defillama-stablecoins-liquidity",
+    "treasury-avg-interest-rates",
+    "sec-10-12b-corporate-spinoffs",
+    "openfda-drug-shortages",
+    "github-security-advisories",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -280,20 +286,26 @@ HARD_PROTOCOL_PRICES = {
     "mempool-bitcoin-network": 0.002,
     "sec-424b2-structured-notes": 0.003,
     "ietf-rfc-standards": 0.002,
+    "sec-s4-merger-registrations": 0.003,
+    "defillama-stablecoins-liquidity": 0.002,
+    "treasury-avg-interest-rates": 0.002,
+    "sec-10-12b-corporate-spinoffs": 0.003,
+    "openfda-drug-shortages": 0.002,
+    "github-security-advisories": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 132 Actors)
+# 1. Catalog & Client Method Coverage (All 138 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_132_actors() -> None:
-    assert len(ACTORS) == 132
+def test_catalog_contains_all_138_actors() -> None:
+    assert len(ACTORS) == 138
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 132
-    assert len(EXPECTED_SLUGS) == 132
-    assert len(HARD_PROTOCOL_PRICES) == 107
+    assert len({a.method_name for a in ACTORS}) == 138
+    assert len(EXPECTED_SLUGS) == 138
+    assert len(HARD_PROTOCOL_PRICES) == 113
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -304,7 +316,7 @@ def test_catalog_contains_all_132_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_132_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_138_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -342,11 +354,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 34
-    assert len(list_actors(category="Healthcare")) == 21
+    assert len(list_actors(category="Financial")) == 37
+    assert len(list_actors(category="Healthcare")) == 22
     assert len(list_actors(category="Government")) == 32
-    assert len(list_actors(category="B2B Enrichment")) == 10
-    assert len(list_actors(category="Web & Crypto")) == 12
+    assert len(list_actors(category="B2B Enrichment")) == 11
+    assert len(list_actors(category="Web & Crypto")) == 13
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -421,7 +433,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_107_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_113_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1128,8 +1140,54 @@ def test_sync_client_all_107_hard_protocol_methods_mock_transport() -> None:
             search_query="QUIC",
             min_pages=10,
         )
+        client.scrape_sec_s4_merger_registrations(
+            form_filter="ALL_MA",
+            search_query="merger",
+            company_filter="SUNation",
+            date_range="90d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_defillama_stablecoins_liquidity(
+            peg_type="peggedUSD",
+            peg_mechanism="fiat-backed",
+            search_query="Tether",
+            min_circulating_supply=1_000_000.0,
+            max_records=10,
+        )
+        client.fetch_treasury_avg_interest_rates(
+            security_type_filter="Marketable",
+            security_desc_filter="Treasury Bills",
+            start_date="2024-01-01",
+            end_date="2026-11-30",
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_10_12b_corporate_spinoffs(
+            form_filter="SPINOFF_10_12B",
+            search_query="spin-off",
+            company_filter="Motion",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.search_openfda_drug_shortages(
+            status_filter="Current",
+            update_type_filter="ALL",
+            search_query="amphetamine",
+            therapeutic_category="Psychiatry",
+            max_records=10,
+        )
+        client.search_github_security_advisories(
+            advisory_type="reviewed",
+            severity="critical",
+            ecosystem="pip",
+            search_query="monailabel",
+            min_epss_score=0.1,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 107
+    assert len(requests_log) == 113
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -2104,6 +2162,70 @@ def test_sync_client_all_107_hard_protocol_methods_mock_transport() -> None:
                 "minPages": 10,
             },
         ),
+        (
+            "sec-s4-merger-registrations",
+            {
+                "formFilter": "ALL_MA",
+                "searchQuery": "merger",
+                "companyFilter": "SUNation",
+                "dateRange": "90d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-stablecoins-liquidity",
+            {
+                "pegType": "peggedUSD",
+                "pegMechanism": "fiat-backed",
+                "searchQuery": "Tether",
+                "minCirculatingSupply": 1_000_000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-avg-interest-rates",
+            {
+                "securityTypeFilter": "Marketable",
+                "securityDescFilter": "Treasury Bills",
+                "startDate": "2024-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-10-12b-corporate-spinoffs",
+            {
+                "formFilter": "SPINOFF_10_12B",
+                "searchQuery": "spin-off",
+                "companyFilter": "Motion",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-drug-shortages",
+            {
+                "statusFilter": "Current",
+                "updateTypeFilter": "ALL",
+                "searchQuery": "amphetamine",
+                "therapeuticCategory": "Psychiatry",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "github-security-advisories",
+            {
+                "advisoryType": "reviewed",
+                "severity": "critical",
+                "ecosystem": "pip",
+                "searchQuery": "monailabel",
+                "minEpssScore": 0.1,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2813,9 +2935,55 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 search_query="9110",
                 min_pages=0,
             )
+            await client.scrape_sec_s4_merger_registrations(
+                form_filter="FOREIGN_F4",
+                search_query="business combination",
+                company_filter="",
+                date_range="1y",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_defillama_stablecoins_liquidity(
+                peg_type="peggedEUR",
+                peg_mechanism="ALL",
+                search_query="EURC",
+                min_circulating_supply=0.0,
+                max_records=5,
+            )
+            await client.fetch_treasury_avg_interest_rates(
+                security_type_filter="ALL",
+                security_desc_filter="TIPS",
+                start_date="2025-01-01",
+                end_date="2026-11-30",
+                sort_by="RATE_DESC",
+                max_records=5,
+            )
+            await client.scrape_sec_10_12b_corporate_spinoffs(
+                form_filter="ALL_FORM10",
+                search_query="separation",
+                company_filter="Axiom",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.search_openfda_drug_shortages(
+                status_filter="Discontinued",
+                update_type_filter="Revised",
+                search_query="Sanofi",
+                therapeutic_category="Oncology",
+                max_records=5,
+            )
+            await client.search_github_security_advisories(
+                advisory_type="malware",
+                severity="high",
+                ecosystem="npm",
+                search_query="vite",
+                min_epss_score=0.0,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 98
+    assert len(captured) == 104
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -3608,6 +3776,70 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "minPages": 0,
             },
         ),
+        (
+            "sec-s4-merger-registrations",
+            {
+                "formFilter": "FOREIGN_F4",
+                "searchQuery": "business combination",
+                "companyFilter": "",
+                "dateRange": "1y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-stablecoins-liquidity",
+            {
+                "pegType": "peggedEUR",
+                "pegMechanism": "ALL",
+                "searchQuery": "EURC",
+                "minCirculatingSupply": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-avg-interest-rates",
+            {
+                "securityTypeFilter": "ALL",
+                "securityDescFilter": "TIPS",
+                "startDate": "2025-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "RATE_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-10-12b-corporate-spinoffs",
+            {
+                "formFilter": "ALL_FORM10",
+                "searchQuery": "separation",
+                "companyFilter": "Axiom",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-drug-shortages",
+            {
+                "statusFilter": "Discontinued",
+                "updateTypeFilter": "Revised",
+                "searchQuery": "Sanofi",
+                "therapeuticCategory": "Oncology",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "github-security-advisories",
+            {
+                "advisoryType": "malware",
+                "severity": "high",
+                "ecosystem": "npm",
+                "searchQuery": "vite",
+                "minEpssScore": 0.0,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3668,7 +3900,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 132
+    assert len(openai_tools) == 138
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -3677,7 +3909,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 132
+    assert len(anthropic_tools) == 138
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -3824,13 +4056,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001918704-26-039531", "formType": "424B2", "issuerBankName": "BARCLAYS BANK PLC", "primaryTicker": "DJP", "detectedCusip": "06749TGQ6"}])
         if "ietf-rfc-standards" in str(request.url):
             return httpx.Response(200, json=[{"rfcNumber": 10101, "docName": "rfc10101", "stdLevel": "EXP", "pages": 30}])
+        if "sec-s4-merger-registrations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001140361-26-048492", "formType": "S-4", "companyName": "SUNation Energy, Inc.", "primaryTicker": "SUNE", "mentionsMergerOrExchange": True}])
+        if "defillama-stablecoins-liquidity" in str(request.url):
+            return httpx.Response(200, json=[{"stablecoinId": "1", "name": "Tether", "symbol": "USDT", "pegType": "peggedUSD", "circulatingSupply": 171299662110.81}])
+        if "treasury-avg-interest-rates" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-11-30:Marketable:Treasury Bills:1", "recordDate": "2026-11-30", "securityDesc": "Treasury Bills", "avgInterestRatePct": 4.101}])
+        if "sec-10-12b-corporate-spinoffs" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001628280-26-076908", "formType": "10-12B", "companyName": "Motion Holding Company, Inc.", "mentionsSpinoffOrDistribution": True}])
+        if "openfda-drug-shortages" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "shortage-0406-8891-01_2026-12-16", "packageNdc": "0406-8891-01", "companyName": "SpecGx LLC", "status": "Current"}])
+        if "github-security-advisories" in str(request.url):
+            return httpx.Response(200, json=[{"ghsaId": "GHSA-qc22-rmgc-vg94", "cveId": "CVE-2026-133968", "severity": "critical", "cvssScore": 9.3, "epssScore": 0.78206}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 132
-        assert len(build_langchain_tools(client)) == 132
-        assert len(build_crewai_tools(client)) == 132
+        assert len(agent_tools) == 138
+        assert len(build_langchain_tools(client)) == 138
+        assert len(build_crewai_tools(client)) == 138
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -3874,8 +4118,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 132
-        assert len(registered_map) == 132
+        assert len(names) == 138
+        assert len(registered_map) == 138
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -4016,6 +4260,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_424b2({"dateRange": "7d"})[0]["detectedCusip"] == "06749TGQ6"
         _, mcp_rfc = registered_map["search_ietf_rfc_standards"]
         assert mcp_rfc({"searchQuery": "VPN"})[0]["rfcNumber"] == 10101
+        _, mcp_s4 = registered_map["scrape_sec_s4_merger_registrations"]
+        assert mcp_s4({"formFilter": "ALL_MA"})[0]["primaryTicker"] == "SUNE"
+        _, mcp_stables = registered_map["fetch_defillama_stablecoins_liquidity"]
+        assert mcp_stables({"pegType": "peggedUSD"})[0]["symbol"] == "USDT"
+        _, mcp_avg_rates = registered_map["fetch_treasury_avg_interest_rates"]
+        assert mcp_avg_rates({"securityTypeFilter": "Marketable"})[0]["avgInterestRatePct"] == 4.101
+        _, mcp_spinoff = registered_map["scrape_sec_10_12b_corporate_spinoffs"]
+        assert mcp_spinoff({"formFilter": "SPINOFF_10_12B"})[0]["mentionsSpinoffOrDistribution"] is True
+        _, mcp_shortages = registered_map["search_openfda_drug_shortages"]
+        assert mcp_shortages({"statusFilter": "Current"})[0]["packageNdc"] == "0406-8891-01"
+        _, mcp_ghsa = registered_map["search_github_security_advisories"]
+        assert mcp_ghsa({"severity": "critical"})[0]["ghsaId"] == "GHSA-qc22-rmgc-vg94"
 
 
 # ---------------------------------------------------------------------------
@@ -4118,12 +4374,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "mempool-bitcoin-network" in out
     assert "sec-424b2-structured-notes" in out
     assert "ietf-rfc-standards" in out
+    assert "sec-s4-merger-registrations" in out
+    assert "defillama-stablecoins-liquidity" in out
+    assert "treasury-avg-interest-rates" in out
+    assert "sec-10-12b-corporate-spinoffs" in out
+    assert "openfda-drug-shortages" in out
+    assert "github-security-advisories" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 132
+    assert len(catalog_json) == 138
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -4452,6 +4714,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     rfc_cost_json = json.loads(capsys.readouterr().out)
     assert rfc_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-s4-merger-registrations", "--items", "1000", "--json"])
+    assert rc == 0
+    s4_cost_json = json.loads(capsys.readouterr().out)
+    assert s4_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "defillama-stablecoins-liquidity", "--items", "1000", "--json"])
+    assert rc == 0
+    stables_cost_json = json.loads(capsys.readouterr().out)
+    assert stables_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-avg-interest-rates", "--items", "1000", "--json"])
+    assert rc == 0
+    avg_rates_cost_json = json.loads(capsys.readouterr().out)
+    assert avg_rates_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-10-12b-corporate-spinoffs", "--items", "1000", "--json"])
+    assert rc == 0
+    spinoff_cost_json = json.loads(capsys.readouterr().out)
+    assert spinoff_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openfda-drug-shortages", "--items", "1000", "--json"])
+    assert rc == 0
+    shortages_cost_json = json.loads(capsys.readouterr().out)
+    assert shortages_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "github-security-advisories", "--items", "1000", "--json"])
+    assert rc == 0
+    ghsa_cost_json = json.loads(capsys.readouterr().out)
+    assert ghsa_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

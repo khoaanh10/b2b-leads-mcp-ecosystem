@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 132 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 138 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 132 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 138 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 132 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 138 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 132 Typed Convenience Methods ---
+    # --- 138 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -3451,9 +3451,155 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_s4_merger_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-s4-merger-registrations`` for SEC EDGAR Form S-4 & F-4 M&A merger and exchange offer registrations."""
+        return self.run_actor(
+            "sec-s4-merger-registrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_stablecoins_liquidity(
+        self,
+        *,
+        peg_type: str | None = None,
+        peg_mechanism: str | None = None,
+        search_query: str | None = None,
+        min_circulating_supply: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-stablecoins-liquidity`` for DefiLlama global stablecoin supply, peg deviation & chain liquidity."""
+        return self.run_actor(
+            "defillama-stablecoins-liquidity",
+            _clean_camel_kwargs(
+                extra_input,
+                peg_type=peg_type,
+                peg_mechanism=peg_mechanism,
+                search_query=search_query,
+                min_circulating_supply=min_circulating_supply,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_avg_interest_rates(
+        self,
+        *,
+        security_type_filter: str | None = None,
+        security_desc_filter: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-avg-interest-rates`` for US Treasury Fiscal Data monthly average interest rates on securities."""
+        return self.run_actor(
+            "treasury-avg-interest-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type_filter=security_type_filter,
+                security_desc_filter=security_desc_filter,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_10_12b_corporate_spinoffs(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-10-12b-corporate-spinoffs`` for SEC EDGAR Form 10-12B & 10-12G corporate spin-offs and registrations."""
+        return self.run_actor(
+            "sec-10-12b-corporate-spinoffs",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_drug_shortages(
+        self,
+        *,
+        status_filter: str | None = None,
+        update_type_filter: str | None = None,
+        search_query: str | None = None,
+        therapeutic_category: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-drug-shortages`` for official US FDA openFDA drug shortage statuses, NDCs & supply chain updates."""
+        return self.run_actor(
+            "openfda-drug-shortages",
+            _clean_camel_kwargs(
+                extra_input,
+                status_filter=status_filter,
+                update_type_filter=update_type_filter,
+                search_query=search_query,
+                therapeutic_category=therapeutic_category,
+                max_records=max_records,
+            ),
+        )
+
+    def search_github_security_advisories(
+        self,
+        *,
+        advisory_type: str | None = None,
+        severity: str | None = None,
+        ecosystem: str | None = None,
+        search_query: str | None = None,
+        min_epss_score: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``github-security-advisories`` for GitHub Global Security Advisories with CVSS, EPSS & package ecosystems."""
+        return self.run_actor(
+            "github-security-advisories",
+            _clean_camel_kwargs(
+                extra_input,
+                advisory_type=advisory_type,
+                severity=severity,
+                ecosystem=ecosystem,
+                search_query=search_query,
+                min_epss_score=min_epss_score,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 132 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 138 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -3546,7 +3692,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 132 Async Typed Convenience Methods ---
+    # --- 138 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -6674,5 +6820,151 @@ class AsyncB2BLeadsClient(_BaseClient):
                 max_records=max_records,
                 search_query=search_query,
                 min_pages=min_pages,
+            ),
+        )
+
+    async def scrape_sec_s4_merger_registrations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-s4-merger-registrations`` for SEC EDGAR Form S-4 & F-4 M&A merger and exchange offer registrations."""
+        return await self.run_actor(
+            "sec-s4-merger-registrations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_stablecoins_liquidity(
+        self,
+        *,
+        peg_type: str | None = None,
+        peg_mechanism: str | None = None,
+        search_query: str | None = None,
+        min_circulating_supply: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-stablecoins-liquidity`` for DefiLlama global stablecoin supply, peg deviation & chain liquidity."""
+        return await self.run_actor(
+            "defillama-stablecoins-liquidity",
+            _clean_camel_kwargs(
+                extra_input,
+                peg_type=peg_type,
+                peg_mechanism=peg_mechanism,
+                search_query=search_query,
+                min_circulating_supply=min_circulating_supply,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_avg_interest_rates(
+        self,
+        *,
+        security_type_filter: str | None = None,
+        security_desc_filter: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-avg-interest-rates`` for US Treasury Fiscal Data monthly average interest rates on securities."""
+        return await self.run_actor(
+            "treasury-avg-interest-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type_filter=security_type_filter,
+                security_desc_filter=security_desc_filter,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_10_12b_corporate_spinoffs(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-10-12b-corporate-spinoffs`` for SEC EDGAR Form 10-12B & 10-12G corporate spin-offs and registrations."""
+        return await self.run_actor(
+            "sec-10-12b-corporate-spinoffs",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_drug_shortages(
+        self,
+        *,
+        status_filter: str | None = None,
+        update_type_filter: str | None = None,
+        search_query: str | None = None,
+        therapeutic_category: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-drug-shortages`` for official US FDA openFDA drug shortage statuses, NDCs & supply chain updates."""
+        return await self.run_actor(
+            "openfda-drug-shortages",
+            _clean_camel_kwargs(
+                extra_input,
+                status_filter=status_filter,
+                update_type_filter=update_type_filter,
+                search_query=search_query,
+                therapeutic_category=therapeutic_category,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_github_security_advisories(
+        self,
+        *,
+        advisory_type: str | None = None,
+        severity: str | None = None,
+        ecosystem: str | None = None,
+        search_query: str | None = None,
+        min_epss_score: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``github-security-advisories`` for GitHub Global Security Advisories with CVSS, EPSS & package ecosystems."""
+        return await self.run_actor(
+            "github-security-advisories",
+            _clean_camel_kwargs(
+                extra_input,
+                advisory_type=advisory_type,
+                severity=severity,
+                ecosystem=ecosystem,
+                search_query=search_query,
+                min_epss_score=min_epss_score,
+                max_records=max_records,
             ),
         )

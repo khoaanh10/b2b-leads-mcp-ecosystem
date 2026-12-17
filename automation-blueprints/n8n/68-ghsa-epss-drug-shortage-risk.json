@@ -1,0 +1,340 @@
+{
+  "id": "g08k6on4-4o4n-b4mo-c0mo-68onljlo6868",
+  "name": "68 - GitHub GHSA/EPSS Advisories + OpenFDA Drug Shortages Supply-Chain Risk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a68a6801-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 GHSA & FDA Drug Shortages Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~github-security-advisories/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"advisoryType\": \"reviewed\", \"severity\": \"ALL\", \"ecosystem\": \"ALL\", \"searchQuery\": \"\", \"minEpssScore\": 0, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a68a6801-1000-5000-8000-000000000002",
+      "name": "Fetch GitHub Security Advisories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-drug-shortages/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"statusFilter\": \"ALL\", \"updateTypeFilter\": \"ALL\", \"searchQuery\": \"\", \"therapeuticCategory\": \"\", \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a68a6801-1000-5000-8000-000000000003",
+      "name": "Fetch OpenFDA Drug Shortages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a68a6801-1000-5000-8000-000000000004",
+      "name": "Merge GitHub Advisories + FDA Drug Shortages",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.ghsaId) {\n    const pkgs = Array.isArray(d.affectedPackages) ? d.affectedPackages.join(', ') : '';\n    const epssPct = typeof d.epssScore === 'number' ? `${(d.epssScore * 100).toFixed(2)}%` : 'N/A';\n    return {\n      json: {\n        feed: 'GitHub-GHSA',\n        recordKey: d.ghsaId || '',\n        headline: `${d.ghsaId || ''}${d.cveId ? ` (${d.cveId})` : ''}: ${d.summary || ''}`,\n        riskMetrics: `Severity: ${d.severity || ''} | CVSS: ${d.cvssScore ?? 'N/A'} | EPSS: ${epssPct}`,\n        affectedScope: pkgs || (Array.isArray(d.ecosystems) ? d.ecosystems.join(', ') : ''),\n        highPriority: d.severity === 'critical' || (typeof d.cvssScore === 'number' && d.cvssScore >= 9.0) || (typeof d.epssScore === 'number' && d.epssScore >= 0.5),\n        recordDate: d.publishedAt || d.updatedAt || '',\n        referenceUrl: d.advisoryUrl || ''\n      }\n    };\n  }\n  const cats = Array.isArray(d.therapeuticCategory) ? d.therapeuticCategory.join('; ') : '';\n  return {\n    json: {\n      feed: 'OpenFDA-Drug-Shortage',\n      recordKey: d.recordId || d.packageNdc || '',\n      headline: `${d.genericName || ''} [${d.companyName || ''}]`,\n      riskMetrics: `Status: ${d.status || ''} | Update: ${d.updateType || ''} | NDC: ${d.packageNdc || ''}`,\n      affectedScope: `${cats}${d.dosageForm ? ` | ${d.dosageForm}` : ''}`,\n      highPriority: d.status === 'Current' || d.status === 'Discontinued' || d.status === 'To Be Discontinued',\n      recordDate: d.updateDate || d.initialPostingDate || '',\n      referenceUrl: 'https://dps.fda.gov/drugshortages'\n    }\n  };\n});"
+      },
+      "id": "a68a6801-1000-5000-8000-000000000005",
+      "name": "Normalize Cyber & Supply-Chain Risk Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a68a6801-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a68a6801-1000-5000-8000-000000000007",
+      "name": "Valid Cyber or Drug Shortage Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "GHSA_EPSS_Drug_Shortage_Risk",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a68a6801-1000-5000-8000-000000000008",
+      "name": "Log Cyber & Supply-Chain Risk to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#risk-cyber-supply-chain",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.riskMetrics} | Scope: ${$json.affectedScope} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a68a6801-1000-5000-8000-000000000009",
+      "name": "Alert #risk-cyber-supply-chain",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 GHSA & FDA Drug Shortages Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch GitHub Security Advisories",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch OpenFDA Drug Shortages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch GitHub Security Advisories": {
+      "main": [
+        [
+          {
+            "node": "Merge GitHub Advisories + FDA Drug Shortages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OpenFDA Drug Shortages": {
+      "main": [
+        [
+          {
+            "node": "Merge GitHub Advisories + FDA Drug Shortages",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge GitHub Advisories + FDA Drug Shortages": {
+      "main": [
+        [
+          {
+            "node": "Normalize Cyber & Supply-Chain Risk Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Cyber & Supply-Chain Risk Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid Cyber or Drug Shortage Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Cyber or Drug Shortage Record": {
+      "main": [
+        [
+          {
+            "node": "Log Cyber & Supply-Chain Risk to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #risk-cyber-supply-chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a68a6801-6301-6301-d404-000000000068",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel GitHub Global Security Advisories (CVSS v4/v3, EPSS, affected packages) + US FDA openFDA Drug Shortages supply-chain telemetry synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/github-security-advisories"
+  },
+  "tags": [
+    {
+      "id": "a68a6801-5701-5000-8000-000000000001",
+      "name": "GitHub-GHSA"
+    },
+    {
+      "id": "a68a6801-5701-5000-8000-000000000002",
+      "name": "EPSS-AppSec"
+    },
+    {
+      "id": "a68a6801-5701-5000-8000-000000000003",
+      "name": "FDA-Drug-Shortages"
+    },
+    {
+      "id": "a68a6801-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

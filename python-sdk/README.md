@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **132 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **138 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **132 typed convenience methods:** Full autocomplete for every Actor.
+- **138 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 132 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 138 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 132 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 138 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 132 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 138 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 132 Actors in One Line)
+#### FastMCP Server (All 138 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 132 Actors with Pay-Per-Event pricing
+# List all 138 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 132 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 138 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -281,6 +281,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 130 | [`mempool-bitcoin-network`](https://apify.com/murmuring_booth/mempool-bitcoin-network) | `$0.0020` | `fetch_mempool_bitcoin_network` | Official Mempool.space public REST API for ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares & recent Bitcoin blocks with transaction counts, total fees & median fee rates |
 | 131 | [`sec-424b2-structured-notes`](https://apify.com/murmuring_booth/sec-424b2-structured-notes) | `$0.0030` | `scrape_sec_424b2_structured_notes` | Live US SEC EDGAR Form 424B2 structured notes and bank pricing supplements from major issuers via EFTS search and Archives HTML parsing with multi-tickers, CUSIP detection, autocallable flags & cover excerpts |
 | 132 | [`ietf-rfc-standards`](https://apify.com/murmuring_booth/ietf-rfc-standards) | `$0.0020` | `search_ietf_rfc_standards` | Official IETF Datatracker REST API v1 for published RFC standards metadata, abstracts, standard levels (STD, PS, BCP, INF, EXP), publication streams, page counts & RFC Editor / Datatracker URLs |
+| 133 | [`sec-s4-merger-registrations`](https://apify.com/murmuring_booth/sec-s4-merger-registrations) | `$0.0030` | `scrape_sec_s4_merger_registrations` | Live US SEC EDGAR Form S-4, S-4/A, F-4 & F-4/A M&A merger, amalgamation, business combination & exchange offer registration statements via EFTS search and Archives HTML parsing with CIK, multi-tickers, SIC codes, deal flags & cover excerpts |
+| 134 | [`defillama-stablecoins-liquidity`](https://apify.com/murmuring_booth/defillama-stablecoins-liquidity) | `$0.0020` | `fetch_defillama_stablecoins_liquidity` | Official DefiLlama Stablecoins API for 470+ global stablecoins with USD prices, peg deviation in bps, circulating supply, 7d/30d supply changes, backing mechanisms & multi-chain distributions |
+| 135 | [`treasury-avg-interest-rates`](https://apify.com/murmuring_booth/treasury-avg-interest-rates) | `$0.0020` | `fetch_treasury_avg_interest_rates` | Official US Treasury Fiscal Data REST API v2 for monthly average interest rates on Marketable and Non-marketable Treasury securities (Bills, Notes, Bonds, TIPS, FRNs & SLGS) with fiscal periods |
+| 136 | [`sec-10-12b-corporate-spinoffs`](https://apify.com/murmuring_booth/sec-10-12b-corporate-spinoffs) | `$0.0030` | `scrape_sec_10_12b_corporate_spinoffs` | Live US SEC EDGAR Form 10-12B, 10-12B/A, 10-12G & 10-12G/A corporate spin-off and Exchange Act registration filings via EFTS search and Archives HTML parsing with CIK, tickers, SIC codes, spin-off flags & cover excerpts |
+| 137 | [`openfda-drug-shortages`](https://apify.com/murmuring_booth/openfda-drug-shortages) | `$0.0020` | `search_openfda_drug_shortages` | Official US FDA openFDA Drug Shortages REST API with shortage status, update classifications, NDC codes, generic/brand names, manufacturers, therapeutic categories, presentations & posting dates |
+| 138 | [`github-security-advisories`](https://apify.com/murmuring_booth/github-security-advisories) | `$0.0020` | `search_github_security_advisories` | Official GitHub Global Security Advisories REST API across reviewed, unreviewed & malware feeds with GHSA/CVE IDs, CVSS scores & vectors, EPSS exploitation probabilities, CWEs & affected package ecosystems |
 
 ---
 

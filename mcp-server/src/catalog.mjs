@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 132 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 138 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -6927,6 +6927,325 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_s4_merger_registrations',
+    slug: 'sec-s4-merger-registrations',
+    title: 'SEC Form S-4 & F-4 M&A Merger Registrations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form S-4, S-4/A, F-4, and F-4/A M&A merger, amalgamation, business combination, and exchange offer registration statements with CIKs, tickers, SIC codes, deal summaries, and Archives URLs via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "M&A registration scope: 'ALL_MA' (S-4, S-4/A, F-4, and F-4/A), 'DOMESTIC_S4' (US domestic S-4 and S-4/A), or 'FOREIGN_F4' (foreign private issuer F-4 and F-4/A).",
+          enum: ['ALL_MA', 'DOMESTIC_S4', 'FOREIGN_F4'],
+          default: 'ALL_MA',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'merger', 'acquisition', 'stock', 'business combination'). Leave empty to retrieve all matching S-4/F-4 filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against joined SEC EFTS display_names and parsed companyName (matches acquirer, target, or listed ticker).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.',
+          enum: ['30d', '90d', '1y'],
+          default: '90d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 2 MB of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and mentionsMergerOrExchange.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC S-4/F-4 merger registration records to extract and push (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_stablecoins_liquidity',
+    slug: 'defillama-stablecoins-liquidity',
+    title: 'DefiLlama Stablecoins, Supply & Peg Deviation API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract 470+ global stablecoins from the official DefiLlama Stablecoins API with live prices, peg deviation bps, circulating supply, 7d/30d supply changes, peg mechanisms, and multi-chain counts ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        pegType: {
+          type: 'string',
+          description:
+            "Filter stablecoins by underlying peg asset. Choose 'ALL' for all pegs or 'peggedOTHER' for non-major currency pegs (e.g., RUB, SGD, TRY, BRL, VAR).",
+          enum: ['ALL', 'peggedUSD', 'peggedEUR', 'peggedGBP', 'peggedJPY', 'peggedCHF', 'peggedGOLD', 'peggedOTHER'],
+          default: 'ALL',
+        },
+        pegMechanism: {
+          type: 'string',
+          description: 'Filter stablecoins by collateral and stabilization mechanism.',
+          enum: ['ALL', 'fiat-backed', 'crypto-backed', 'algorithmic'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matching stablecoin name, symbol, or CoinGecko ID (e.g., 'Tether', 'USDC', 'ethena-usde', 'DAI').",
+          default: '',
+        },
+        minCirculatingSupply: {
+          type: 'number',
+          description:
+            'Minimum circulating supply threshold in native peg units (0 or greater). Set to 0 to include stablecoins of all sizes.',
+          minimum: 0,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized stablecoin records sorted by circulatingSupply descending to push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_avg_interest_rates',
+    slug: 'treasury-avg-interest-rates',
+    title: 'US Treasury Average Interest Rates on Securities API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract monthly average interest rates on US Treasury Marketable (Bills, Notes, Bonds, TIPS, FRNs) and Non-marketable securities with fiscal calendar periods via the official US Treasury Fiscal Data REST API v2 ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        securityTypeFilter: {
+          type: 'string',
+          description:
+            "Filter by US Treasury security classification: 'ALL' (Marketable, Non-marketable & Total Interest-bearing Debt), 'Marketable' (Bills, Notes, Bonds, TIPS, FRNs), or 'Non-marketable' (SLGS, Savings, Govt Account Series).",
+          enum: ['ALL', 'Marketable', 'Non-marketable'],
+          default: 'ALL',
+        },
+        securityDescFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter on security_desc (e.g., 'Treasury Bills', 'Treasury Notes', 'Inflation-Indexed', 'Floating Rate', 'TIPS'). Leave blank for all securities.",
+          default: '',
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive minimum record_date in YYYY-MM-DD format (e.g., '2024-01-01'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive maximum record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Server-side Fiscal Data sort order: 'DATE_DESC' (newest record_date first), 'RATE_DESC' (highest avg_interest_rate_amt first), or 'DATE_ASC' (oldest record_date first).",
+          enum: ['DATE_DESC', 'RATE_DESC', 'DATE_ASC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Treasury interest rate records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_10_12b_corporate_spinoffs',
+    slug: 'sec-10-12b-corporate-spinoffs',
+    title: 'SEC Form 10-12B & 10-12G Corporate Spin-Offs API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 10-12B, 10-12B/A, 10-12G, and 10-12G/A corporate spin-off and Exchange Act Section 12 registration filings with tickers, SIC codes, spin-off keyword flags, and HTML summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form 10 registration scope: 'ALL_FORM10' (10-12B, 10-12G & /A amendments), 'SPINOFF_10_12B' (Section 12(b) exchange listings / spin-offs & /A), or 'EXCHANGE_10_12G' (Section 12(g) registrations & /A).",
+          enum: ['ALL_FORM10', 'SPINOFF_10_12B', 'EXCHANGE_10_12G'],
+          default: 'ALL_FORM10',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., 'spin-off', 'separation', 'distribution', or company/parent name). Leave empty to retrieve all recent Form 10 filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form 10 filing dates.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 2 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect spin-off/separation/distribution keywords (mentionsSpinoffOrDistribution).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form 10 records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_drug_shortages',
+    slug: 'openfda-drug-shortages',
+    title: 'OpenFDA Drug Shortages & Supply Chain API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract US FDA openFDA Drug Shortages supply-chain records with shortage status, package NDCs, generic/brand names, manufacturers, therapeutic categories, dosage forms, and update dates ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        statusFilter: {
+          type: 'string',
+          description:
+            "Filter FDA drug shortages by official shortage status ('ALL', 'Current', 'Discontinued', 'To Be Discontinued', or 'Resolved').",
+          enum: ['ALL', 'Current', 'Discontinued', 'To Be Discontinued', 'Resolved'],
+          default: 'ALL',
+        },
+        updateTypeFilter: {
+          type: 'string',
+          description:
+            "Filter FDA drug shortages by update classification ('ALL', 'New', 'Revised', or 'Reinstated').",
+          enum: ['ALL', 'New', 'Revised', 'Reinstated'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional keyword or phrase matching generic_name, openfda.brand_name, openfda.generic_name, company_name, openfda.manufacturer_name, package_ndc, and presentation (e.g., 'amphetamine', 'Sanofi', '0406-8891-01') or explicit openFDA Lucene syntax when a field colon is present (e.g., 'company_name:\"SpecGx LLC\"+AND+status:\"Current\"').",
+          default: '',
+        },
+        therapeuticCategory: {
+          type: 'string',
+          description:
+            "Optional therapeutic category substring or Lucene clause (e.g., 'Psychiatry', 'Oncology', 'Endocrinology', 'Endocrinology/Metabolism', 'Anti-Infective'). Leave empty for all categories.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA drug shortage records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'github_security_advisories',
+    slug: 'github-security-advisories',
+    title: 'GitHub Security Advisories, CVSS & EPSS Intel API',
+    category: 'B2B Enrichment & Security',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract GitHub Global Security Advisories (reviewed, unreviewed, and malware) with GHSA/CVE IDs, CVSS scores & vectors, EPSS exploitation probabilities, CWEs, and affected package ecosystems via the official GitHub REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        advisoryType: {
+          type: 'string',
+          description:
+            "GitHub advisory review status or type to query: 'reviewed' (GitHub-curated advisories), 'unreviewed' (NVD/CVE feed), or 'malware' (malicious packages).",
+          enum: ['reviewed', 'unreviewed', 'malware'],
+          default: 'reviewed',
+        },
+        severity: {
+          type: 'string',
+          description:
+            "Filter advisories by severity level. Choose 'ALL' to include critical, high, medium, and low advisories.",
+          enum: ['ALL', 'critical', 'high', 'medium', 'low'],
+          default: 'ALL',
+        },
+        ecosystem: {
+          type: 'string',
+          description:
+            "Filter advisories by affected package ecosystem. Choose 'ALL' to include all ecosystems.",
+          enum: ['ALL', 'npm', 'pip', 'go', 'maven', 'rubygems', 'nuget', 'rust', 'composer', 'actions'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional client-side keyword filter matching GHSA ID, CVE ID, summary, or affected package names (caps scan at 10 pages for fast execution).',
+          default: '',
+        },
+        minEpssScore: {
+          type: 'number',
+          description:
+            'Optional minimum EPSS exploitation probability score between 0.0 and 1.0 (e.g., 0.1 for >=10% exploitation probability). Set to 0 to include all advisories.',
+          minimum: 0,
+          maximum: 1,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized GitHub security advisory records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -6971,7 +7290,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 132 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 138 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -7050,7 +7369,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 134 MCP tool definitions (2 helper meta-tools + 132 Apify Actor tools).
+ * Returns all 140 MCP tool definitions (2 helper meta-tools + 138 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

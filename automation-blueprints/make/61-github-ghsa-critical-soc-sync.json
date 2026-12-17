@@ -1,0 +1,183 @@
+{
+  "name": "61 - GitHub GHSA Critical CVSS & EPSS SOC Sync (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~github-security-advisories/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"advisoryType\": \"reviewed\", \"severity\": \"ALL\", \"ecosystem\": \"ALL\", \"searchQuery\": \"\", \"minEpssScore\": 0, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~github-security-advisories synchronously via the official GitHub Global Security Advisories REST API."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized GitHub Security Advisory record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Syncs GitHub GHSA/CVE/EPSS advisories to Google Sheets and routes critical severity, CVSS >= 9.0, or EPSS >= 0.5 advisories to SOC Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid GHSA ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.ghsaId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "GitHub_GHSA_SOC_Advisories",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized ghsaId, cveId, severity, advisoryType, summary, cvssScore, epssScore, epssPercentile, cweIds, ecosystems, affectedPackages, publishedAt, and advisoryUrl into sheet 'GitHub_GHSA_SOC_Advisories'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Critical Severity, CVSS >= 9.0, or EPSS >= 0.5",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.severity}}",
+                      "b": "critical",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.cvssScore}}",
+                      "b": "9",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.epssScore}}",
+                      "b": "0.5",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#github-ghsa-soc-alerts",
+                "text": "GHSA [{{2.ghsaId}} | {{2.cveId}}] Severity: {{2.severity}} | CVSS: {{2.cvssScore}} | EPSS: {{2.epssScore}} | Ecosystems: {{2.ecosystems}} | Packages: {{2.affectedPackages}} | {{2.summary}} | {{2.advisoryUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches critical AppSec/SOC alerts for high-EPSS and critical GitHub Security Advisories to Slack channel #github-ghsa-soc-alerts."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/github-security-advisories"
+  }
+}
