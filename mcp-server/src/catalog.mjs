@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 90 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 96 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -4800,6 +4800,310 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_form_144_insider_sales',
+    slug: 'sec-form-144-insider-sales',
+    title: 'SEC Form 144 Insider Planned Sales API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Query live US SEC EDGAR Form 144 and Form 144/A planned insider stock sale notices via official EFTS search and structured primary_doc.xml parsing: issuer, ticker, seller, relationship, broker, shares to sell, market value USD, shares outstanding, % outstanding, and approx sale date ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Filter by SEC Form 144 filing type: 'ALL_144' (initial Form 144 & 144/A amendments) or 'INITIAL_144_ONLY' (initial Form 144 planned sale notices only).",
+          enum: ['ALL_144', 'INITIAL_144_ONLY'],
+          default: 'ALL_144',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., broker name like 'Morgan Stanley', issuer name, ticker, or executive seller name). Leave blank to stream all recent Form 144 filings.",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) mapped to custom SEC EFTS startdt/enddt dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        stateFilter: {
+          type: 'string',
+          description:
+            "Optional 2-letter SEC business state or country code (e.g., 'CA', 'NY', 'TX', 'MA') matched against filing biz_states.",
+          default: '',
+        },
+        minMarketValueUsd: {
+          type: 'number',
+          description:
+            'Minimum aggregate market value in USD of the planned sale (e.g., 1000000 for $1M+ insider sales). Requires structured XML details; set to 0 to include all filings.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 0,
+        },
+        parseXmlDetails: {
+          type: 'boolean',
+          description:
+            "When enabled, fetches and parses each filing's structured EDGAR XML document to extract sellerName, relationshipToIssuer, brokerName, exchangeName, sharesToBeSold, aggregateMarketValueUsd, sharesOutstanding, pctOfOutstanding, and approxSaleDate.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC Form 144 planned insider sale records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'frankfurter_ecb_fx_rates',
+    slug: 'frankfurter-ecb-fx-rates',
+    title: 'Frankfurter ECB Foreign Exchange Rates & Analytics API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics via the official Frankfurter v1 REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        baseCurrency: {
+          type: 'string',
+          description:
+            "3-letter ISO 4217 base currency code supported by the ECB / Frankfurter API (e.g., 'USD', 'EUR', 'GBP', 'JPY').",
+          default: 'USD',
+        },
+        targetCurrencies: {
+          type: 'array',
+          description:
+            "Optional list of 3-letter ISO 4217 target currency codes (e.g., ['EUR', 'GBP', 'JPY']). Leave empty to extract all available ECB quote currencies.",
+          items: { type: 'string' },
+          default: [],
+        },
+        lookbackDays: {
+          type: 'integer',
+          description:
+            'Number of calendar days ending today (UTC) to retrieve daily ECB reference rates and compute period change and range volatility (2 to 3,650 days).',
+          minimum: 2,
+          maximum: 3650,
+          default: 30,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort extracted currency pairs by currency code alphabetically, largest absolute period % change, or highest period range volatility %.',
+          enum: ['CODE_ASC', 'CHANGE_ABS_DESC', 'VOLATILITY_DESC'],
+          default: 'CODE_ASC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized ECB currency pair analytics records to push to the dataset (1 to 200).',
+          minimum: 1,
+          maximum: 200,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'apple_podcasts_top_charts',
+    slug: 'apple-podcasts-top-charts',
+    title: 'Apple Podcasts Top Charts & RSS Feed Extractor',
+    category: 'Creators & Media',
+    pricePerItemUsd: 0.002,
+    description:
+      'Fetch live Apple Podcasts Top Charts by country and optional genre filter, batch-enriched via the official iTunes Lookup API with direct RSS feed URLs, episode counts, latest episode dates, advisory ratings, and 600px artwork ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        country: {
+          type: 'string',
+          description:
+            "Two-letter ISO 3166-1 alpha-2 country code for the Apple Podcasts chart (e.g., 'us', 'gb', 'ca', 'au', 'de', 'jp').",
+          default: 'us',
+        },
+        genreFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against Apple chart genres (e.g., 'Business', 'Technology', 'News', 'Comedy', 'True Crime'). Leave blank for all genres.",
+          default: '',
+        },
+        enrichFeeds: {
+          type: 'boolean',
+          description:
+            'When enabled, calls the official iTunes Lookup API in chunks of up to 50 IDs to attach direct RSS feedUrl, episodeCount, primaryGenre, latestEpisodeDate, contentAdvisoryRating, and 600px artwork.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of top chart podcast records to extract and push to the dataset (1 to 100).',
+          minimum: 1,
+          maximum: 100,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_reg_a_offerings',
+    slug: 'sec-reg-a-offerings',
+    title: 'SEC Reg A+ (Form 1-A) Offerings & Financials API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Query live US SEC EDGAR Regulation A+ Form 1-A and Form 1-A/A offerings via official EFTS search and primary XML parsing: Tier 1/2 classification, aggregate offering USD, price per security, assets, cash, revenue, net income, employees, auditors, and state jurisdictions ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window from today (UTC) for SEC EDGAR Form 1-A filing dates.',
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '90d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., issuer name, 'real estate', 'software', 'biotech', or 'DealMaker'). Leave blank to stream all recent Regulation A+ filings.",
+          default: '',
+        },
+        includeAmendments: {
+          type: 'boolean',
+          description:
+            'Include Form 1-A/A pre-qualification amendments alongside initial Form 1-A filings. Disable to return only initial Form 1-A offerings.',
+          default: true,
+        },
+        tierFilter: {
+          type: 'string',
+          description:
+            "Filter offerings by SEC Regulation A tier: 'ALL', 'Tier1' (up to $20M in 12 months), or 'Tier2' (up to $75M in 12 months).",
+          enum: ['ALL', 'Tier1', 'Tier2'],
+          default: 'ALL',
+        },
+        minAggregateOfferingUsd: {
+          type: 'number',
+          description:
+            'Minimum total aggregate offering amount in USD (e.g., 5000000 for $5M+ raises). Set to 0 to include offerings of all sizes.',
+          minimum: 0,
+          maximum: 1000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized SEC Form 1-A Regulation A+ offering records to push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nyfed_reference_rates',
+    slug: 'nyfed-reference-rates',
+    title: 'NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query official Federal Reserve Bank of New York reference interest rates (SOFR, EFFR, OBFR, TGCR, BGCR) and SOFR Averages & Index (SOFRAI) with percentiles, Fed Funds target ranges, repo volumes ($B), and compound averages via the live NY Fed Markets API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        rateType: {
+          type: 'string',
+          description:
+            "NY Fed reference rate benchmark to extract: 'ALL' returns all published rate types, or filter to a single benchmark ('SOFR', 'EFFR', 'OBFR', 'TGCR', 'BGCR', or 'SOFRAI').",
+          enum: ['ALL', 'SOFR', 'EFFR', 'OBFR', 'TGCR', 'BGCR', 'SOFRAI'],
+          default: 'ALL',
+        },
+        lookbackDays: {
+          type: 'integer',
+          description:
+            'Number of UTC calendar days to look back from today (1 to 365). When set to 1, automatically falls back to the NY Fed latest rates endpoint if the 1-day search window has no matching published rates (such as weekends or holidays).',
+          minimum: 1,
+          maximum: 365,
+          default: 30,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized NY Fed reference rate records to extract and push to the dataset (1 to 2,000), sorted descending by effectiveDate and rateType.',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'kraken_futures_funding',
+    slug: 'kraken-futures-funding',
+    title: 'Kraken Futures Perpetual Funding Rates, OI & Basis API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis (bps), open interest, 24h quote volume, and VWAP from the official Kraken Futures Public Market Data REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        contractTag: {
+          type: 'string',
+          description:
+            "Filter Kraken Futures contracts by instrument lifecycle tag: 'PERPETUAL' (continuous perpetual swaps PF_*), 'ALL' (all perpetual and dated expiries), 'MONTH' (monthly expiries), or 'QUARTER' (quarterly expiries).",
+          enum: ['PERPETUAL', 'ALL', 'MONTH', 'QUARTER'],
+          default: 'PERPETUAL',
+        },
+        quoteFilter: {
+          type: 'string',
+          description:
+            "Optional quote currency suffix filter matched against the contract pair (e.g., 'USD' matches pairs ending with ':USD'). Leave empty ('') to include all quote currencies.",
+          default: 'USD',
+        },
+        excludeSuspended: {
+          type: 'boolean',
+          description:
+            'When enabled, excludes contracts marked as suspended by Kraken Futures. Disable to include suspended contracts.',
+          default: true,
+        },
+        minVolumeQuoteUsd: {
+          type: 'number',
+          description:
+            'Minimum 24-hour quote volume in USD (volumeQuote) required for a contract to be included. Set to 0 to include contracts of all volume levels.',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 0,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort extracted futures contracts by 24h USD quote volume descending, absolute funding rate descending, or open interest descending.',
+          enum: ['VOLUME_QUOTE_DESC', 'ABS_FUNDING_DESC', 'OPEN_INTEREST_DESC'],
+          default: 'VOLUME_QUOTE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Kraken Futures contract records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -4844,7 +5148,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 90 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 96 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -4923,7 +5227,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 92 MCP tool definitions (2 helper meta-tools + 90 Apify Actor tools).
+ * Returns all 98 MCP tool definitions (2 helper meta-tools + 96 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

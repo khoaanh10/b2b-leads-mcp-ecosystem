@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Podcasts Top Charts &amp; RSS Feed Extractor — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Fetch live Apple Podcasts Top Charts rankings by country and genre filter from the official Apple Marketing Tools RSS JSON API v2, batch-enriched via the iTunes Lookup API with direct RSS XML feedUrl links, episode counts, latest release timestamps, and 600px artwork. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/apple-podcasts-top-charts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apple Podcasts Top Charts &amp; RSS Feed Extractor — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Fetch live Apple Podcasts Top Charts rankings by country and genre filter from the official Apple Marketing Tools RSS JSON API v2, batch-enriched via the iTunes Lookup API with direct RSS XML feedUrl links, episode counts, latest release timestamps, and 600px artwork. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/apple-podcasts-top-charts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apple Podcasts Top Charts &amp; RSS Feed Extractor — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Fetch live Apple Podcasts Top Charts rankings by country and genre filter from the official Apple Marketing Tools RSS JSON API v2, batch-enriched via the iTunes Lookup API with direct RSS XML feedUrl links, episode counts, latest release timestamps, and 600px artwork. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Apple Podcasts Top Charts & RSS Feed Extractor",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Fetch live Apple Podcasts Top Charts rankings by country and genre filter from the official Apple Marketing Tools RSS JSON API v2, batch-enriched via the iTunes Lookup API with direct RSS XML feedUrl links, episode counts, latest release timestamps, and 600px artwork.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/apple-podcasts-top-charts.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/apple-podcasts-top-charts"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Apple Podcasts Top Charts & RSS Feed Extractor cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Apple Podcasts Top Charts & RSS Feed Extractor directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/apple-podcasts-top-charts straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">96 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>apple-podcasts-top-charts</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Creators &amp; Media</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Apple Podcasts Top Charts &amp; RSS Feed Extractor</h1>
+      <p class="hero-subtitle">Fetch live Apple Podcasts Top Charts rankings by country and genre filter from the official Apple Marketing Tools RSS JSON API v2, batch-enriched via the iTunes Lookup API with direct RSS XML feedUrl links, episode counts, latest release timestamps, and 600px artwork.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/apple-podcasts-top-charts" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/apple-podcasts-top-charts</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official Apple Marketing Tools Chart Feed — Queries top 25, 50, or 100 podcast rankings across global Apple Storefronts (us, gb, ca, au, de, jp, etc.) with zero browser overhead.</li><li>Preserved Chart Rank &amp; Genre Filtering — Captures true 1-based chartRank before applying optional case-insensitive genreFilter matching (Business, Technology, News, True Crime, Comedy).</li><li>Zero N+1 iTunes Batch Enrichment — Batches up to 50 podcast IDs per iTunes Lookup request to attach direct RSS XML feedUrl, episodeCount, primaryGenre, latestEpisodeDate, and 600px artwork.</li><li>Seamless Sponsor-Pipeline Chaining — Pipes clean RSS feedUrl outputs directly into apple-podcasts-episode-sponsors to uncover advertisers, promo codes, and host emails.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/apple-podcasts-top-charts</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>chartRank</th><th>podcastName</th><th>artistName</th><th>primaryGenre</th><th>episodeCount</th><th>latestEpisodeDate</th><th>feedUrl</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="The Daily">The Daily</td><td class="cell-truncate" title="The New York Times">The New York Times</td><td class="cell-truncate" title="Daily News">Daily News</td><td class="cell-truncate" title="2814">2814</td><td class="cell-truncate" title="2026-12-17T10:45:00Z">2026-12-17T10:45:00Z</td><td class="cell-truncate" title="https://feeds.simplecast.com/Sl5CSM3S">https://feeds.simplecast.com/Sl5CSM3S</td></tr>
+<tr><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Crime Junkie">Crime Junkie</td><td class="cell-truncate" title="Audiochuck">Audiochuck</td><td class="cell-truncate" title="True Crime">True Crime</td><td class="cell-truncate" title="540">540</td><td class="cell-truncate" title="2026-12-14T08:00:00Z">2026-12-14T08:00:00Z</td><td class="cell-truncate" title="https://feeds.simplecast.com/qm_9xx0g">https://feeds.simplecast.com/qm_9xx0g</td></tr>
+<tr><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="Dateline NBC">Dateline NBC</td><td class="cell-truncate" title="NBC News">NBC News</td><td class="cell-truncate" title="True Crime">True Crime</td><td class="cell-truncate" title="947">947</td><td class="cell-truncate" title="2026-12-21T06:00:00Z">2026-12-21T06:00:00Z</td><td class="cell-truncate" title="https://podcastfeeds.nbcnews.com/HL4TzgYC">https://podcastfeeds.nbcnews.com/HL4TzgYC</td></tr>
+<tr><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="The Joe Rogan Experience">The Joe Rogan Experience</td><td class="cell-truncate" title="Joe Rogan">Joe Rogan</td><td class="cell-truncate" title="Comedy">Comedy</td><td class="cell-truncate" title="2000">2000</td><td class="cell-truncate" title="2026-12-16T18:00:00Z">2026-12-16T18:00:00Z</td><td class="cell-truncate" title="https://feeds.megaphone.fm/GLT1412515089">https://feeds.megaphone.fm/GLT1412515089</td></tr>
+<tr><td class="cell-truncate" title="5">5</td><td class="cell-truncate" title="Up First from NPR">Up First from NPR</td><td class="cell-truncate" title="NPR">NPR</td><td class="cell-truncate" title="Daily News">Daily News</td><td class="cell-truncate" title="1489">1489</td><td class="cell-truncate" title="2026-12-16T11:07:00Z">2026-12-16T11:07:00Z</td><td class="cell-truncate" title="https://feeds.npr.org/510318/podcast.xml">https://feeds.npr.org/510318/podcast.xml</td></tr>
+<tr><td class="cell-truncate" title="6">6</td><td class="cell-truncate" title="Morbid">Morbid</td><td class="cell-truncate" title="Ash Kelley &amp; Alaina Urquhart">Ash Kelley &amp; Alaina Urquhart</td><td class="cell-truncate" title="True Crime">True Crime</td><td class="cell-truncate" title="931">931</td><td class="cell-truncate" title="2026-12-17T08:00:00Z">2026-12-17T08:00:00Z</td><td class="cell-truncate" title="https://feeds.simplecast.com/ohmVlJZQ">https://feeds.simplecast.com/ohmVlJZQ</td></tr>
+<tr><td class="cell-truncate" title="7">7</td><td class="cell-truncate" title="Pardon My Take">Pardon My Take</td><td class="cell-truncate" title="Barstool Sports">Barstool Sports</td><td class="cell-truncate" title="Football">Football</td><td class="cell-truncate" title="926">926</td><td class="cell-truncate" title="2026-12-16T03:26:00Z">2026-12-16T03:26:00Z</td><td class="cell-truncate" title="https://mcsorleys.barstoolsports.com/feed/pardon-my-take?">https://mcsorleys.barstoolsports.com/feed/pardon-my-take?</td></tr>
+<tr><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="48 Hours">48 Hours</td><td class="cell-truncate" title="48 Hours">48 Hours</td><td class="cell-truncate" title="True Crime">True Crime</td><td class="cell-truncate" title="1195">1195</td><td class="cell-truncate" title="2026-12-17T08:01:00Z">2026-12-17T08:01:00Z</td><td class="cell-truncate" title="https://rss.amperwave.net/v2/feed/audacynetwork/496099a4061493caac75b71a6c26b8fb">https://rss.amperwave.net/v2/feed/audacynetwork/496099a4061493caac75b71a6c26b8fb</td></tr>
+<tr><td class="cell-truncate" title="9">9</td><td class="cell-truncate" title="Good Hang with Amy Poehler">Good Hang with Amy Poehler</td><td class="cell-truncate" title="The Ringer">The Ringer</td><td class="cell-truncate" title="Comedy">Comedy</td><td class="cell-truncate" title="96">96</td><td class="cell-truncate" title="2026-12-08T11:00:00Z">2026-12-08T11:00:00Z</td><td class="cell-truncate" title="https://feeds.megaphone.fm/good-hang-with-amy-poehler">https://feeds.megaphone.fm/good-hang-with-amy-poehler</td></tr>
+<tr><td class="cell-truncate" title="10">10</td><td class="cell-truncate" title="The Rest Is History">The Rest Is History</td><td class="cell-truncate" title="Goalhanger">Goalhanger</td><td class="cell-truncate" title="History">History</td><td class="cell-truncate" title="1038">1038</td><td class="cell-truncate" title="2027-01-25T01:00:00Z">2027-01-25T01:00:00Z</td><td class="cell-truncate" title="https://feeds.megaphone.fm/GLT4787413333">https://feeds.megaphone.fm/GLT4787413333</td></tr>
+<tr><td class="cell-truncate" title="11">11</td><td class="cell-truncate" title="The Megyn Kelly Show">The Megyn Kelly Show</td><td class="cell-truncate" title="SiriusXM">SiriusXM</td><td class="cell-truncate" title="News Commentary">News Commentary</td><td class="cell-truncate" title="2001">2001</td><td class="cell-truncate" title="2026-12-16T20:04:00Z">2026-12-16T20:04:00Z</td><td class="cell-truncate" title="https://feeds.simplecast.com/RV1USAfC">https://feeds.simplecast.com/RV1USAfC</td></tr>
+<tr><td class="cell-truncate" title="12">12</td><td class="cell-truncate" title="The Toast">The Toast</td><td class="cell-truncate" title="Dear Media">Dear Media</td><td class="cell-truncate" title="Comedy">Comedy</td><td class="cell-truncate" title="1408">1408</td><td class="cell-truncate" title="2026-12-17T16:40:00Z">2026-12-17T16:40:00Z</td><td class="cell-truncate" title="https://feeds.megaphone.fm/DEARMEDIALLC7892434789">https://feeds.megaphone.fm/DEARMEDIALLC7892434789</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;podcastId&quot;: &quot;1200361736&quot;,
+    &quot;chartRank&quot;: 1,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Daily&quot;,
+    &quot;artistName&quot;: &quot;The New York Times&quot;,
+    &quot;primaryGenre&quot;: &quot;Daily News&quot;,
+    &quot;genres&quot;: [
+      &quot;News&quot;,
+      &quot;Daily News&quot;
+    ],
+    &quot;episodeCount&quot;: 2814,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T10:45:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.simplecast.com/Sl5CSM3S&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-daily/id1200361736?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/64/66/ab6466a9-9a7d-e20e-7a3d-bc5be37d29ce/mza_15084852813176276273.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1322200189&quot;,
+    &quot;chartRank&quot;: 2,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Crime Junkie&quot;,
+    &quot;artistName&quot;: &quot;Audiochuck&quot;,
+    &quot;primaryGenre&quot;: &quot;True Crime&quot;,
+    &quot;genres&quot;: [
+      &quot;True Crime&quot;
+    ],
+    &quot;episodeCount&quot;: 540,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-14T08:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.simplecast.com/qm_9xx0g&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/crime-junkie/id1322200189?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1464919521&quot;,
+    &quot;chartRank&quot;: 3,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Dateline NBC&quot;,
+    &quot;artistName&quot;: &quot;NBC News&quot;,
+    &quot;primaryGenre&quot;: &quot;True Crime&quot;,
+    &quot;genres&quot;: [
+      &quot;True Crime&quot;,
+      &quot;News&quot;
+    ],
+    &quot;episodeCount&quot;: 947,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-21T06:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://podcastfeeds.nbcnews.com/HL4TzgYC&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/dateline-nbc/id1464919521?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;360084272&quot;,
+    &quot;chartRank&quot;: 4,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Joe Rogan Experience&quot;,
+    &quot;artistName&quot;: &quot;Joe Rogan&quot;,
+    &quot;primaryGenre&quot;: &quot;Comedy&quot;,
+    &quot;genres&quot;: [
+      &quot;Comedy&quot;
+    ],
+    &quot;episodeCount&quot;: 2000,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-16T18:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/GLT1412515089&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-joe-rogan-experience/id360084272?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d8/97/bf/d897bfdd-73ea-6a4e-5c3e-02ab30707f2b/mza_8607972238001778397.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1222114325&quot;,
+    &quot;chartRank&quot;: 5,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Up First from NPR&quot;,
+    &quot;artistName&quot;: &quot;NPR&quot;,
+    &quot;primaryGenre&quot;: &quot;Daily News&quot;,
+    &quot;genres&quot;: [
+      &quot;News&quot;,
+      &quot;Daily News&quot;
+    ],
+    &quot;episodeCount&quot;: 1489,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-16T11:07:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: null,
+    &quot;feedUrl&quot;: &quot;https://feeds.npr.org/510318/podcast.xml&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/up-first-from-npr/id1222114325?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0e/35/25/0e352569-e694-81d9-ea55-5f935981c15a/mza_1788275989855583986.png/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1379959217&quot;,
+    &quot;chartRank&quot;: 6,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Morbid&quot;,
+    &quot;artistName&quot;: &quot;Ash Kelley &amp; Alaina Urquhart&quot;,
+    &quot;primaryGenre&quot;: &quot;True Crime&quot;,
+    &quot;genres&quot;: [
+      &quot;True Crime&quot;,
+      &quot;Comedy&quot;
+    ],
+    &quot;episodeCount&quot;: 931,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T08:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.simplecast.com/ohmVlJZQ&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/morbid/id1379959217?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1089022756&quot;,
+    &quot;chartRank&quot;: 7,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Pardon My Take&quot;,
+    &quot;artistName&quot;: &quot;Barstool Sports&quot;,
+    &quot;primaryGenre&quot;: &quot;Football&quot;,
+    &quot;genres&quot;: [
+      &quot;Sports&quot;,
+      &quot;Football&quot;
+    ],
+    &quot;episodeCount&quot;: 926,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-16T03:26:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://mcsorleys.barstoolsports.com/feed/pardon-my-take?&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/pardon-my-take/id1089022756?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/74/6a/35746a0c-7687-7dde-ff04-338d93e78303/mza_10377078556009223546.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;965818306&quot;,
+    &quot;chartRank&quot;: 8,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;48 Hours&quot;,
+    &quot;artistName&quot;: &quot;48 Hours&quot;,
+    &quot;primaryGenre&quot;: &quot;True Crime&quot;,
+    &quot;genres&quot;: [
+      &quot;True Crime&quot;,
+      &quot;TV &amp; Film&quot;
+    ],
+    &quot;episodeCount&quot;: 1195,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T08:01:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://rss.amperwave.net/v2/feed/audacynetwork/496099a4061493caac75b71a6c26b8fb&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/48-hours/id965818306?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1795483480&quot;,
+    &quot;chartRank&quot;: 9,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Good Hang with Amy Poehler&quot;,
+    &quot;artistName&quot;: &quot;The Ringer&quot;,
+    &quot;primaryGenre&quot;: &quot;Comedy&quot;,
+    &quot;genres&quot;: [
+      &quot;Comedy&quot;
+    ],
+    &quot;episodeCount&quot;: 96,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-08T11:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: null,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/good-hang-with-amy-poehler&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/good-hang-with-amy-poehler/id1795483480?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1537788786&quot;,
+    &quot;chartRank&quot;: 10,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Rest Is History&quot;,
+    &quot;artistName&quot;: &quot;Goalhanger&quot;,
+    &quot;primaryGenre&quot;: &quot;History&quot;,
+    &quot;genres&quot;: [
+      &quot;History&quot;
+    ],
+    &quot;episodeCount&quot;: 1038,
+    &quot;latestEpisodeDate&quot;: &quot;2027-01-25T01:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/GLT4787413333&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-rest-is-history/id1537788786?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1532976305&quot;,
+    &quot;chartRank&quot;: 11,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Megyn Kelly Show&quot;,
+    &quot;artistName&quot;: &quot;SiriusXM&quot;,
+    &quot;primaryGenre&quot;: &quot;News Commentary&quot;,
+    &quot;genres&quot;: [
+      &quot;News&quot;,
+      &quot;Society &amp; Culture&quot;,
+      &quot;News Commentary&quot;
+    ],
+    &quot;episodeCount&quot;: 2001,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-16T20:04:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.simplecast.com/RV1USAfC&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-megyn-kelly-show/id1532976305?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/9f/c1/3e9fc13c-8030-b57e-f29e-0f14dc8db10d/mza_602213930944272333.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1368081567&quot;,
+    &quot;chartRank&quot;: 12,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Toast&quot;,
+    &quot;artistName&quot;: &quot;Dear Media&quot;,
+    &quot;primaryGenre&quot;: &quot;Comedy&quot;,
+    &quot;genres&quot;: [
+      &quot;Comedy&quot;,
+      &quot;TV &amp; Film&quot;
+    ],
+    &quot;episodeCount&quot;: 1408,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T16:40:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: null,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/DEARMEDIALLC7892434789&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-toast/id1368081567?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4e/3d/5e/4e3d5eb1-5b47-8723-f3c0-8ecf7e25d198/mza_14233415616171199300.jpeg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1043699613&quot;,
+    &quot;chartRank&quot;: 13,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Bill Simmons Podcast&quot;,
+    &quot;artistName&quot;: &quot;The Ringer&quot;,
+    &quot;primaryGenre&quot;: &quot;Sports&quot;,
+    &quot;genres&quot;: [
+      &quot;Sports&quot;
+    ],
+    &quot;episodeCount&quot;: 1668,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-14T08:06:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/the-bill-simmons-podcast&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-bill-simmons-podcast/id1043699613?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1192761536&quot;,
+    &quot;chartRank&quot;: 14,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Pod Save America&quot;,
+    &quot;artistName&quot;: &quot;Pod Save America&quot;,
+    &quot;primaryGenre&quot;: &quot;Politics&quot;,
+    &quot;genres&quot;: [
+      &quot;News&quot;,
+      &quot;Politics&quot;,
+      &quot;News Commentary&quot;
+    ],
+    &quot;episodeCount&quot;: 1577,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-24T09:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://audioboom.com/channels/5166624.rss&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/pod-save-america/id1192761536?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/dc/61/44dc6141-25e9-5bb3-e19e-a2337233d19e/mza_5506771870755587769.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1074507850&quot;,
+    &quot;chartRank&quot;: 15,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;My Favorite Murder with Karen Kilgariff and Georgia Hardstark&quot;,
+    &quot;artistName&quot;: &quot;Exactly Right and iHeartPodcasts&quot;,
+    &quot;primaryGenre&quot;: &quot;True Crime&quot;,
+    &quot;genres&quot;: [
+      &quot;True Crime&quot;
+    ],
+    &quot;episodeCount&quot;: 1261,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T08:01:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/bdde8bb3-169d-43b1-91d3-b24c0047969c/f450d41f-16bc-4ecd-8f6c-b24c004796e2/podcast.rss&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/my-favorite-murder-with-karen-kilgariff-and/id1074507850?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1b/80/b1/1b80b146-8608-f76f-97e7-7a2317549c35/mza_14115126871478479568.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1521578868&quot;,
+    &quot;chartRank&quot;: 16,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;SmartLess&quot;,
+    &quot;artistName&quot;: &quot;Jason Bateman, Sean Hayes, Will Arnett&quot;,
+    &quot;primaryGenre&quot;: &quot;Comedy&quot;,
+    &quot;genres&quot;: [
+      &quot;Comedy&quot;,
+      &quot;Education&quot;
+    ],
+    &quot;episodeCount&quot;: 398,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-21T08:01:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Explicit&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.simplecast.com/hNaFxXpO&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/smartless/id1521578868?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;278981407&quot;,
+    &quot;chartRank&quot;: 17,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;Stuff You Should Know&quot;,
+    &quot;artistName&quot;: &quot;iHeartPodcasts&quot;,
+    &quot;primaryGenre&quot;: &quot;Society &amp; Culture&quot;,
+    &quot;genres&quot;: [
+      &quot;Society &amp; Culture&quot;
+    ],
+    &quot;episodeCount&quot;: 2035,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-16T10:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/stuff-you-should-know/id278981407?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;77001367&quot;,
+    &quot;chartRank&quot;: 18,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Ramsey Show&quot;,
+    &quot;artistName&quot;: &quot;Ramsey Network&quot;,
+    &quot;primaryGenre&quot;: &quot;Investing&quot;,
+    &quot;genres&quot;: [
+      &quot;Business&quot;,
+      &quot;Education&quot;,
+      &quot;Investing&quot;,
+      &quot;Self-Improvement&quot;
+    ],
+    &quot;episodeCount&quot;: 180,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T11:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/RM4031649020&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-ramsey-show/id77001367?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/52/5a/58/525a5881-56d7-af3a-b134-5917b08d6d0f/mza_1355546972903263890.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;987967575&quot;,
+    &quot;chartRank&quot;: 19,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;20/20&quot;,
+    &quot;artistName&quot;: &quot;ABC News&quot;,
+    &quot;primaryGenre&quot;: &quot;True Crime&quot;,
+    &quot;genres&quot;: [
+      &quot;True Crime&quot;
+    ],
+    &quot;episodeCount&quot;: 598,
+    &quot;latestEpisodeDate&quot;: &quot;2027-01-07T06:00:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.megaphone.fm/ESP3456903052&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/20-20/id987967575?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  },
+  {
+    &quot;podcastId&quot;: &quot;1539568321&quot;,
+    &quot;chartRank&quot;: 20,
+    &quot;country&quot;: &quot;us&quot;,
+    &quot;podcastName&quot;: &quot;The Bible in a Year (with Fr. Mike Schmitz)&quot;,
+    &quot;artistName&quot;: &quot;Ascension&quot;,
+    &quot;primaryGenre&quot;: &quot;Christianity&quot;,
+    &quot;genres&quot;: [
+      &quot;Religion &amp; Spirituality&quot;,
+      &quot;History&quot;,
+      &quot;Christianity&quot;
+    ],
+    &quot;episodeCount&quot;: 1908,
+    &quot;latestEpisodeDate&quot;: &quot;2026-12-17T08:15:00Z&quot;,
+    &quot;contentAdvisoryRating&quot;: &quot;Clean&quot;,
+    &quot;feedUrl&quot;: &quot;https://feeds.fireside.fm/bibleinayear/rss&quot;,
+    &quot;applePodcastUrl&quot;: &quot;https://podcasts.apple.com/us/podcast/the-bible-in-a-year-with-fr-mike-schmitz/id1539568321?uo=4&quot;,
+    &quot;artworkUrl&quot;: &quot;https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/ca/87/e0/ca87e07d-9d97-a433-1dc9-55dcfbd54f17/mza_9875864189557480350.jpg/600x600bb.jpg&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:50:50.437297+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/apple-podcasts-top-charts</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~apple-podcasts-top-charts/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;country&quot;: &quot;us&quot;, &quot;genreFilter&quot;: &quot;&quot;, &quot;enrichFeeds&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;genreFilter&quot;: &quot;&quot;,
+  &quot;enrichFeeds&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/apple-podcasts-top-charts&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;genreFilter&quot;: &quot;&quot;,
+  &quot;enrichFeeds&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/apple-podcasts-top-charts&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~apple-podcasts-top-charts/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;genreFilter&quot;: &quot;&quot;,
+  &quot;enrichFeeds&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run apple-podcasts-top-charts&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~apple-podcasts-top-charts/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;country&quot;: &quot;us&quot;,
+      &quot;genreFilter&quot;: &quot;&quot;,
+      &quot;enrichFeeds&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/apple-podcasts-top-charts&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>apple-podcasts-top-charts</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">country</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="us">us</td><td>Two-letter ISO 3166-1 alpha-2 country code for the Apple Podcasts chart (e.g., &#x27;us&#x27;, &#x27;gb&#x27;, &#x27;ca&#x27;, &#x27;au&#x27;, &#x27;de&#x27;, &#x27;jp&#x27;).</td></tr>
+<tr><td class="cell-mono">genreFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against Apple chart genres (e.g., &#x27;Business&#x27;, &#x27;Technology&#x27;, &#x27;News&#x27;, &#x27;Comedy&#x27;, &#x27;True Crime&#x27;). Leave blank for all genres.</td></tr>
+<tr><td class="cell-mono">enrichFeeds</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, calls the official iTunes Lookup API in chunks of up to 50 IDs to attach direct RSS feedUrl, episodeCount, primaryGenre, latestEpisodeDate, contentAdvisoryRating, and 600px artwork.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of top chart podcast records to extract and push to the dataset (1 to 100).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized Apple Podcasts chart record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Apple Podcasts Top Charts &amp; RSS Feed Extractor cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Apple Podcasts Top Charts &amp; RSS Feed Extractor directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/apple-podcasts-top-charts straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Apple Podcasts Top Charts &amp; RSS Feed Extractor</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/apple-podcasts-top-charts" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 96 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Creators &amp; Media</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="apple-podcasts-episode-sponsors.html">Apple Podcasts Episode Sponsor, Promo Code &amp; URL Extractor</a></h3>
+    <p>Extract podcast episode sponsors, clean sponsor domains, promo codes, tracking URLs, host emails, and ad-read snippets from Apple Podcasts and live RSS XML feeds for B2B ad-tech intelligence.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="apple-podcasts-episode-sponsors.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/apple-podcasts-episode-sponsors" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Creators &amp; Media</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="podcast-host-email-leads.html">Podcast Host Email &amp; Active Show Leads Scraper</a></h3>
+    <p>Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Apple Podcasts and live RSS XML feeds for B2B outreach and PR booking.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="podcast-host-email-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/podcast-host-email-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Creators &amp; Media</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="substack-creator-leads.html">Substack Newsletter Discovery, Creator Leads &amp; Archive</a></h3>
+    <p>Discover high-signal Substack newsletters by category or direct URL, enrich creator leads with subscriber tiers, monetization status, social profiles, public contact emails, and latest posts with engagement metrics.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="substack-creator-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/substack-creator-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 96 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "podcastId": "1200361736",
+    "chartRank": 1,
+    "country": "us",
+    "podcastName": "The Daily",
+    "artistName": "The New York Times",
+    "primaryGenre": "Daily News",
+    "genres": [
+      "News",
+      "Daily News"
+    ],
+    "episodeCount": 2814,
+    "latestEpisodeDate": "2026-12-17T10:45:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://feeds.simplecast.com/Sl5CSM3S",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-daily/id1200361736?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/64/66/ab6466a9-9a7d-e20e-7a3d-bc5be37d29ce/mza_15084852813176276273.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1322200189",
+    "chartRank": 2,
+    "country": "us",
+    "podcastName": "Crime Junkie",
+    "artistName": "Audiochuck",
+    "primaryGenre": "True Crime",
+    "genres": [
+      "True Crime"
+    ],
+    "episodeCount": 540,
+    "latestEpisodeDate": "2026-12-14T08:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://feeds.simplecast.com/qm_9xx0g",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/crime-junkie/id1322200189?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1464919521",
+    "chartRank": 3,
+    "country": "us",
+    "podcastName": "Dateline NBC",
+    "artistName": "NBC News",
+    "primaryGenre": "True Crime",
+    "genres": [
+      "True Crime",
+      "News"
+    ],
+    "episodeCount": 947,
+    "latestEpisodeDate": "2026-12-21T06:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://podcastfeeds.nbcnews.com/HL4TzgYC",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/dateline-nbc/id1464919521?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "360084272",
+    "chartRank": 4,
+    "country": "us",
+    "podcastName": "The Joe Rogan Experience",
+    "artistName": "Joe Rogan",
+    "primaryGenre": "Comedy",
+    "genres": [
+      "Comedy"
+    ],
+    "episodeCount": 2000,
+    "latestEpisodeDate": "2026-12-16T18:00:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://feeds.megaphone.fm/GLT1412515089",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-joe-rogan-experience/id360084272?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d8/97/bf/d897bfdd-73ea-6a4e-5c3e-02ab30707f2b/mza_8607972238001778397.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1222114325",
+    "chartRank": 5,
+    "country": "us",
+    "podcastName": "Up First from NPR",
+    "artistName": "NPR",
+    "primaryGenre": "Daily News",
+    "genres": [
+      "News",
+      "Daily News"
+    ],
+    "episodeCount": 1489,
+    "latestEpisodeDate": "2026-12-16T11:07:00Z",
+    "contentAdvisoryRating": null,
+    "feedUrl": "https://feeds.npr.org/510318/podcast.xml",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/up-first-from-npr/id1222114325?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0e/35/25/0e352569-e694-81d9-ea55-5f935981c15a/mza_1788275989855583986.png/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1379959217",
+    "chartRank": 6,
+    "country": "us",
+    "podcastName": "Morbid",
+    "artistName": "Ash Kelley & Alaina Urquhart",
+    "primaryGenre": "True Crime",
+    "genres": [
+      "True Crime",
+      "Comedy"
+    ],
+    "episodeCount": 931,
+    "latestEpisodeDate": "2026-12-17T08:00:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://feeds.simplecast.com/ohmVlJZQ",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/morbid/id1379959217?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1089022756",
+    "chartRank": 7,
+    "country": "us",
+    "podcastName": "Pardon My Take",
+    "artistName": "Barstool Sports",
+    "primaryGenre": "Football",
+    "genres": [
+      "Sports",
+      "Football"
+    ],
+    "episodeCount": 926,
+    "latestEpisodeDate": "2026-12-16T03:26:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://mcsorleys.barstoolsports.com/feed/pardon-my-take?",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/pardon-my-take/id1089022756?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/74/6a/35746a0c-7687-7dde-ff04-338d93e78303/mza_10377078556009223546.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "965818306",
+    "chartRank": 8,
+    "country": "us",
+    "podcastName": "48 Hours",
+    "artistName": "48 Hours",
+    "primaryGenre": "True Crime",
+    "genres": [
+      "True Crime",
+      "TV & Film"
+    ],
+    "episodeCount": 1195,
+    "latestEpisodeDate": "2026-12-17T08:01:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://rss.amperwave.net/v2/feed/audacynetwork/496099a4061493caac75b71a6c26b8fb",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/48-hours/id965818306?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1795483480",
+    "chartRank": 9,
+    "country": "us",
+    "podcastName": "Good Hang with Amy Poehler",
+    "artistName": "The Ringer",
+    "primaryGenre": "Comedy",
+    "genres": [
+      "Comedy"
+    ],
+    "episodeCount": 96,
+    "latestEpisodeDate": "2026-12-08T11:00:00Z",
+    "contentAdvisoryRating": null,
+    "feedUrl": "https://feeds.megaphone.fm/good-hang-with-amy-poehler",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/good-hang-with-amy-poehler/id1795483480?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1537788786",
+    "chartRank": 10,
+    "country": "us",
+    "podcastName": "The Rest Is History",
+    "artistName": "Goalhanger",
+    "primaryGenre": "History",
+    "genres": [
+      "History"
+    ],
+    "episodeCount": 1038,
+    "latestEpisodeDate": "2027-01-25T01:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://feeds.megaphone.fm/GLT4787413333",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-rest-is-history/id1537788786?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1532976305",
+    "chartRank": 11,
+    "country": "us",
+    "podcastName": "The Megyn Kelly Show",
+    "artistName": "SiriusXM",
+    "primaryGenre": "News Commentary",
+    "genres": [
+      "News",
+      "Society & Culture",
+      "News Commentary"
+    ],
+    "episodeCount": 2001,
+    "latestEpisodeDate": "2026-12-16T20:04:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://feeds.simplecast.com/RV1USAfC",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-megyn-kelly-show/id1532976305?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/9f/c1/3e9fc13c-8030-b57e-f29e-0f14dc8db10d/mza_602213930944272333.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1368081567",
+    "chartRank": 12,
+    "country": "us",
+    "podcastName": "The Toast",
+    "artistName": "Dear Media",
+    "primaryGenre": "Comedy",
+    "genres": [
+      "Comedy",
+      "TV & Film"
+    ],
+    "episodeCount": 1408,
+    "latestEpisodeDate": "2026-12-17T16:40:00Z",
+    "contentAdvisoryRating": null,
+    "feedUrl": "https://feeds.megaphone.fm/DEARMEDIALLC7892434789",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-toast/id1368081567?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4e/3d/5e/4e3d5eb1-5b47-8723-f3c0-8ecf7e25d198/mza_14233415616171199300.jpeg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1043699613",
+    "chartRank": 13,
+    "country": "us",
+    "podcastName": "The Bill Simmons Podcast",
+    "artistName": "The Ringer",
+    "primaryGenre": "Sports",
+    "genres": [
+      "Sports"
+    ],
+    "episodeCount": 1668,
+    "latestEpisodeDate": "2026-12-14T08:06:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://feeds.megaphone.fm/the-bill-simmons-podcast",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-bill-simmons-podcast/id1043699613?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1192761536",
+    "chartRank": 14,
+    "country": "us",
+    "podcastName": "Pod Save America",
+    "artistName": "Pod Save America",
+    "primaryGenre": "Politics",
+    "genres": [
+      "News",
+      "Politics",
+      "News Commentary"
+    ],
+    "episodeCount": 1577,
+    "latestEpisodeDate": "2026-12-24T09:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://audioboom.com/channels/5166624.rss",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/pod-save-america/id1192761536?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/dc/61/44dc6141-25e9-5bb3-e19e-a2337233d19e/mza_5506771870755587769.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1074507850",
+    "chartRank": 15,
+    "country": "us",
+    "podcastName": "My Favorite Murder with Karen Kilgariff and Georgia Hardstark",
+    "artistName": "Exactly Right and iHeartPodcasts",
+    "primaryGenre": "True Crime",
+    "genres": [
+      "True Crime"
+    ],
+    "episodeCount": 1261,
+    "latestEpisodeDate": "2026-12-17T08:01:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/bdde8bb3-169d-43b1-91d3-b24c0047969c/f450d41f-16bc-4ecd-8f6c-b24c004796e2/podcast.rss",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/my-favorite-murder-with-karen-kilgariff-and/id1074507850?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1b/80/b1/1b80b146-8608-f76f-97e7-7a2317549c35/mza_14115126871478479568.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1521578868",
+    "chartRank": 16,
+    "country": "us",
+    "podcastName": "SmartLess",
+    "artistName": "Jason Bateman, Sean Hayes, Will Arnett",
+    "primaryGenre": "Comedy",
+    "genres": [
+      "Comedy",
+      "Education"
+    ],
+    "episodeCount": 398,
+    "latestEpisodeDate": "2026-12-21T08:01:00Z",
+    "contentAdvisoryRating": "Explicit",
+    "feedUrl": "https://feeds.simplecast.com/hNaFxXpO",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/smartless/id1521578868?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "278981407",
+    "chartRank": 17,
+    "country": "us",
+    "podcastName": "Stuff You Should Know",
+    "artistName": "iHeartPodcasts",
+    "primaryGenre": "Society & Culture",
+    "genres": [
+      "Society & Culture"
+    ],
+    "episodeCount": 2035,
+    "latestEpisodeDate": "2026-12-16T10:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/stuff-you-should-know/id278981407?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "77001367",
+    "chartRank": 18,
+    "country": "us",
+    "podcastName": "The Ramsey Show",
+    "artistName": "Ramsey Network",
+    "primaryGenre": "Investing",
+    "genres": [
+      "Business",
+      "Education",
+      "Investing",
+      "Self-Improvement"
+    ],
+    "episodeCount": 180,
+    "latestEpisodeDate": "2026-12-17T11:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://feeds.megaphone.fm/RM4031649020",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-ramsey-show/id77001367?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/52/5a/58/525a5881-56d7-af3a-b134-5917b08d6d0f/mza_1355546972903263890.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "987967575",
+    "chartRank": 19,
+    "country": "us",
+    "podcastName": "20/20",
+    "artistName": "ABC News",
+    "primaryGenre": "True Crime",
+    "genres": [
+      "True Crime"
+    ],
+    "episodeCount": 598,
+    "latestEpisodeDate": "2027-01-07T06:00:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://feeds.megaphone.fm/ESP3456903052",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/20-20/id987967575?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  },
+  {
+    "podcastId": "1539568321",
+    "chartRank": 20,
+    "country": "us",
+    "podcastName": "The Bible in a Year (with Fr. Mike Schmitz)",
+    "artistName": "Ascension",
+    "primaryGenre": "Christianity",
+    "genres": [
+      "Religion & Spirituality",
+      "History",
+      "Christianity"
+    ],
+    "episodeCount": 1908,
+    "latestEpisodeDate": "2026-12-17T08:15:00Z",
+    "contentAdvisoryRating": "Clean",
+    "feedUrl": "https://feeds.fireside.fm/bibleinayear/rss",
+    "applePodcastUrl": "https://podcasts.apple.com/us/podcast/the-bible-in-a-year-with-fr-mike-schmitz/id1539568321?uo=4",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/ca/87/e0/ca87e07d-9d97-a433-1dc9-55dcfbd54f17/mza_9875864189557480350.jpg/600x600bb.jpg",
+    "scrapedAt": "2026-12-17T17:50:50.437297+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'apple-podcasts-top-charts-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

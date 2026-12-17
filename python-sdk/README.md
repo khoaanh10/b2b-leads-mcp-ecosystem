@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **90 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **96 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **90 typed convenience methods:** Full autocomplete for every Actor.
+- **96 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 90 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 96 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 90 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 96 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 90 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 96 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 90 Actors in One Line)
+#### FastMCP Server (All 96 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 90 Actors with Pay-Per-Event pricing
+# List all 96 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 90 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 96 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -239,6 +239,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 88 | [`nws-active-weather-alerts`](https://apify.com/murmuring_booth/nws-active-weather-alerts) | `$0.0020` | `fetch_nws_weather_alerts` | Official US National Weather Service (NOAA/NWS) active alerts GeoJSON API for real-time watches, warnings & advisories with severity, certainty, UGC geocodes & affected zones |
 | 89 | [`coinbase-spot-market`](https://apify.com/murmuring_booth/coinbase-spot-market) | `$0.0020` | `fetch_coinbase_spot_markets` | Official Coinbase Exchange REST API live spot market pairs, 24h OHLC prices, percentage changes, 24h/30d spot & RFQ volumes and USD-normalized liquidity |
 | 90 | [`aviationweather-metar-ops`](https://apify.com/murmuring_booth/aviationweather-metar-ops) | `$0.0020` | `fetch_aviation_metar_weather` | Official US NOAA/NWS Aviation Weather Center API live airport METAR reports, VFR/MVFR/IFR/LIFR flight categories, wind, visibility, pressure, cloud cover & raw METAR strings |
+| 91 | [`sec-form-144-insider-sales`](https://apify.com/murmuring_booth/sec-form-144-insider-sales) | `$0.0035` | `scrape_sec_form_144_sales` | Live US SEC EDGAR Form 144 & 144/A planned insider stock sales via EFTS search and primary_doc.xml parsing with seller, broker, shares, market value USD & % outstanding |
+| 92 | [`frankfurter-ecb-fx-rates`](https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates) | `$0.0020` | `fetch_frankfurter_ecb_fx` | Official European Central Bank (ECB) foreign exchange reference rates via Frankfurter v1 REST API with daily time series, period % change, high/low bounds & range volatility analytics |
+| 93 | [`apple-podcasts-top-charts`](https://apify.com/murmuring_booth/apple-podcasts-top-charts) | `$0.0020` | `fetch_apple_podcasts_charts` | Live Apple Podcasts Top Charts by country and genre, batch-enriched via official iTunes Lookup API with direct RSS feed URLs, episode counts, latest episode dates, advisory ratings & artwork |
+| 94 | [`sec-reg-a-offerings`](https://apify.com/murmuring_booth/sec-reg-a-offerings) | `$0.0035` | `scrape_sec_reg_a_offerings` | Live US SEC EDGAR Regulation A+ (Form 1-A & 1-A/A) mini-IPO offerings via EFTS search and primary XML parsing: Tier 1/2 offerings, aggregate raise, assets, cash, revenue, net income & jurisdictions |
+| 95 | [`nyfed-reference-rates`](https://apify.com/murmuring_booth/nyfed-reference-rates) | `$0.0020` | `fetch_nyfed_reference_rates` | Official Federal Reserve Bank of New York Markets Reference Rates API for SOFR, EFFR, OBFR, TGCR, BGCR & SOFRAI with percentiles, repo volumes ($B), Fed Funds target ranges & compound averages |
+| 96 | [`kraken-futures-funding`](https://apify.com/murmuring_booth/kraken-futures-funding) | `$0.0020` | `fetch_kraken_futures_funding` | Official Kraken Futures Public Market Data REST API perpetual & dated contracts with funding rates, funding predictions, mark-index basis (bps), open interest, 24h quote volume & VWAP |
 
 ---
 

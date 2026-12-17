@@ -1,0 +1,251 @@
+{
+  "id": "k86c4bd2-84e7-580b-f80b-46a9f4d8a046",
+  "name": "46 - Kraken Futures Perpetual Funding Rate & Basis Arbitrage Desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "f46b2c01-1000-5000-8000-000000000001",
+      "name": "Hourly Kraken Futures Funding Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~kraken-futures-funding/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"contractTag\": \"PERPETUAL\", \"quoteFilter\": \"USD\", \"excludeSuspended\": true, \"minVolumeQuoteUsd\": 100000, \"sortBy\": \"ABS_FUNDING_DESC\", \"maxRecords\": 30}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f46b2c01-1000-5000-8000-000000000002",
+      "name": "Fetch Kraken Futures Perpetual Funding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  const relFunding = Number(d.relativeFundingRate || 0);\n  const annualizedFundingPct = Number((relFunding * 24 * 365 * 100).toFixed(2));\n  const absAnnPct = Math.abs(annualizedFundingPct);\n  const basisBps = Number(d.markIndexBasisBps || 0);\n  const volQuote = Number(d.volumeQuoteUsd || 0);\n  const oi = Number(d.openInterest || 0);\n  const arbTier = (absAnnPct >= 20 && volQuote >= 1000000)\n    ? 'HIGH-CARRY-ARB'\n    : ((Math.abs(basisBps) >= 10 && volQuote >= 500000) ? 'BASIS-DISLOCATION' : 'MONITOR');\n  return {\n    json: {\n      symbol: d.symbol || '',\n      pair: d.pair || '',\n      contractTag: d.contractTag || '',\n      suspended: Boolean(d.suspended),\n      lastPrice: d.lastPrice ?? null,\n      markPrice: d.markPrice ?? null,\n      indexPrice: d.indexPrice ?? null,\n      markIndexBasisBps: basisBps,\n      fundingRate: d.fundingRate ?? null,\n      fundingRatePrediction: d.fundingRatePrediction ?? null,\n      relativeFundingRate: relFunding,\n      annualizedFundingPct,\n      openInterest: oi,\n      volumeQuoteUsd: volQuote,\n      change24hPct: d.change24hPct ?? null,\n      arbTier,\n      krakenFuturesUrl: d.krakenFuturesUrl || '',\n      serverTime: d.serverTime || '',\n      scrapedAt: d.scrapedAt || ''\n    }\n  };\n});"
+      },
+      "id": "f46b2c01-1000-5000-8000-000000000003",
+      "name": "Compute Annualized Carry APR & Basis Tier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f46b2c01-1000-5000-8000-000000000004",
+              "leftValue": "={{ Boolean($json.symbol) && !$json.suspended && Number($json.volumeQuoteUsd || 0) >= 100000 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f46b2c01-1000-5000-8000-000000000005",
+      "name": "Active Liquid Perpetual Contract",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Kraken_Futures_Funding_Arb",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "f46b2c01-1000-5000-8000-000000000006",
+      "name": "Log Futures Funding Matrix to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#kraken-futures-funding-arb",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.arbTier}] ${$json.symbol} (${$json.pair}) | Ann. Funding: ${$json.annualizedFundingPct}% | Basis: ${$json.markIndexBasisBps} bps | Mark: $${$json.markPrice} | OI: ${$json.openInterest} | 24h Vol: $${Math.round($json.volumeQuoteUsd).toLocaleString()} | ${$json.krakenFuturesUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "f46b2c01-1000-5000-8000-000000000007",
+      "name": "Alert #kraken-futures-funding-arb",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1220,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Hourly Kraken Futures Funding Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch Kraken Futures Perpetual Funding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Kraken Futures Perpetual Funding": {
+      "main": [
+        [
+          {
+            "node": "Compute Annualized Carry APR & Basis Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Annualized Carry APR & Basis Tier": {
+      "main": [
+        [
+          {
+            "node": "Active Liquid Perpetual Contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Active Liquid Perpetual Contract": {
+      "main": [
+        [
+          {
+            "node": "Log Futures Funding Matrix to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #kraken-futures-funding-arb",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a7b8c9d0-4601-5601-d7f4-46a00c2ad046",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Hourly Kraken Futures perpetual funding carry APR, mark-index basis (bps), open interest, and 24h USD quote volume monitor via murmuring_booth~kraken-futures-funding into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/kraken-futures-funding"
+  },
+  "tags": [
+    {
+      "id": "a7b8c9d0-4601-5000-8000-000000000001",
+      "name": "Kraken-Futures"
+    },
+    {
+      "id": "a7b8c9d0-4601-5000-8000-000000000002",
+      "name": "Funding-Arbitrage"
+    },
+    {
+      "id": "a7b8c9d0-4601-5000-8000-000000000003",
+      "name": "Basis-Trading"
+    },
+    {
+      "id": "a7b8c9d0-4601-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

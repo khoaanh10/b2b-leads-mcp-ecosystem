@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 90 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 96 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 90 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 96 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 90 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 96 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 90 Typed Convenience Methods ---
+    # --- 96 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2467,9 +2467,149 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_form_144_sales(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        state_filter: str | None = None,
+        min_market_value_usd: float | None = None,
+        parse_xml_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-form-144-insider-sales`` for SEC EDGAR Form 144 planned insider stock sales XML filings."""
+        return self.run_actor(
+            "sec-form-144-insider-sales",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                state_filter=state_filter,
+                min_market_value_usd=min_market_value_usd,
+                parse_xml_details=parse_xml_details,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_frankfurter_ecb_fx(
+        self,
+        *,
+        base_currency: str | None = None,
+        target_currencies: Sequence[str] | None = None,
+        lookback_days: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``frankfurter-ecb-fx-rates`` for ECB foreign exchange rates, daily series & volatility analytics."""
+        return self.run_actor(
+            "frankfurter-ecb-fx-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                base_currency=base_currency,
+                target_currencies=target_currencies,
+                lookback_days=lookback_days,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_apple_podcasts_charts(
+        self,
+        *,
+        country: str | None = None,
+        genre_filter: str | None = None,
+        enrich_feeds: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``apple-podcasts-top-charts`` for Apple Podcasts top charts & batch-enriched RSS feed URLs."""
+        return self.run_actor(
+            "apple-podcasts-top-charts",
+            _clean_camel_kwargs(
+                extra_input,
+                country=country,
+                genre_filter=genre_filter,
+                enrich_feeds=enrich_feeds,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_reg_a_offerings(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        include_amendments: bool | None = None,
+        tier_filter: str | None = None,
+        min_aggregate_offering_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-reg-a-offerings`` for SEC EDGAR Regulation A+ (Form 1-A) mini-IPO offerings & financials."""
+        return self.run_actor(
+            "sec-reg-a-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                include_amendments=include_amendments,
+                tier_filter=tier_filter,
+                min_aggregate_offering_usd=min_aggregate_offering_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nyfed_reference_rates(
+        self,
+        *,
+        rate_type: str | None = None,
+        lookback_days: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nyfed-reference-rates`` for NY Fed SOFR, EFFR, OBFR, TGCR, BGCR & SOFRAI benchmark rates."""
+        return self.run_actor(
+            "nyfed-reference-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                rate_type=rate_type,
+                lookback_days=lookback_days,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_kraken_futures_funding(
+        self,
+        *,
+        contract_tag: str | None = None,
+        quote_filter: str | None = None,
+        exclude_suspended: bool | None = None,
+        min_volume_quote_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``kraken-futures-funding`` for Kraken Futures perpetual funding rates, basis & open interest."""
+        return self.run_actor(
+            "kraken-futures-funding",
+            _clean_camel_kwargs(
+                extra_input,
+                contract_tag=contract_tag,
+                quote_filter=quote_filter,
+                exclude_suspended=exclude_suspended,
+                min_volume_quote_usd=min_volume_quote_usd,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 90 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 96 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2562,7 +2702,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 90 Async Typed Convenience Methods ---
+    # --- 96 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -4705,6 +4845,146 @@ class AsyncB2BLeadsClient(_BaseClient):
                 bbox=bbox,
                 flight_category_filter=flight_category_filter,
                 hours_back=hours_back,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_form_144_sales(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        state_filter: str | None = None,
+        min_market_value_usd: float | None = None,
+        parse_xml_details: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-form-144-insider-sales`` for SEC EDGAR Form 144 planned insider stock sales XML filings."""
+        return await self.run_actor(
+            "sec-form-144-insider-sales",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                state_filter=state_filter,
+                min_market_value_usd=min_market_value_usd,
+                parse_xml_details=parse_xml_details,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_frankfurter_ecb_fx(
+        self,
+        *,
+        base_currency: str | None = None,
+        target_currencies: Sequence[str] | None = None,
+        lookback_days: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``frankfurter-ecb-fx-rates`` for ECB foreign exchange rates, daily series & volatility analytics."""
+        return await self.run_actor(
+            "frankfurter-ecb-fx-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                base_currency=base_currency,
+                target_currencies=target_currencies,
+                lookback_days=lookback_days,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_apple_podcasts_charts(
+        self,
+        *,
+        country: str | None = None,
+        genre_filter: str | None = None,
+        enrich_feeds: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``apple-podcasts-top-charts`` for Apple Podcasts top charts & batch-enriched RSS feed URLs."""
+        return await self.run_actor(
+            "apple-podcasts-top-charts",
+            _clean_camel_kwargs(
+                extra_input,
+                country=country,
+                genre_filter=genre_filter,
+                enrich_feeds=enrich_feeds,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_reg_a_offerings(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        include_amendments: bool | None = None,
+        tier_filter: str | None = None,
+        min_aggregate_offering_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-reg-a-offerings`` for SEC EDGAR Regulation A+ (Form 1-A) mini-IPO offerings & financials."""
+        return await self.run_actor(
+            "sec-reg-a-offerings",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                include_amendments=include_amendments,
+                tier_filter=tier_filter,
+                min_aggregate_offering_usd=min_aggregate_offering_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nyfed_reference_rates(
+        self,
+        *,
+        rate_type: str | None = None,
+        lookback_days: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nyfed-reference-rates`` for NY Fed SOFR, EFFR, OBFR, TGCR, BGCR & SOFRAI benchmark rates."""
+        return await self.run_actor(
+            "nyfed-reference-rates",
+            _clean_camel_kwargs(
+                extra_input,
+                rate_type=rate_type,
+                lookback_days=lookback_days,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_kraken_futures_funding(
+        self,
+        *,
+        contract_tag: str | None = None,
+        quote_filter: str | None = None,
+        exclude_suspended: bool | None = None,
+        min_volume_quote_usd: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``kraken-futures-funding`` for Kraken Futures perpetual funding rates, basis & open interest."""
+        return await self.run_actor(
+            "kraken-futures-funding",
+            _clean_camel_kwargs(
+                extra_input,
+                contract_tag=contract_tag,
+                quote_filter=quote_filter,
+                exclude_suspended=exclude_suspended,
+                min_volume_quote_usd=min_volume_quote_usd,
+                sort_by=sort_by,
                 max_records=max_records,
             ),
         )

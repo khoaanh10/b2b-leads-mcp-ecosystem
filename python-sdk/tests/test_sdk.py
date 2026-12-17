@@ -128,6 +128,12 @@ EXPECTED_SLUGS = {
     "nws-active-weather-alerts",
     "coinbase-spot-market",
     "aviationweather-metar-ops",
+    "sec-form-144-insider-sales",
+    "frankfurter-ecb-fx-rates",
+    "apple-podcasts-top-charts",
+    "sec-reg-a-offerings",
+    "nyfed-reference-rates",
+    "kraken-futures-funding",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -196,20 +202,26 @@ HARD_PROTOCOL_PRICES = {
     "nws-active-weather-alerts": 0.002,
     "coinbase-spot-market": 0.002,
     "aviationweather-metar-ops": 0.002,
+    "sec-form-144-insider-sales": 0.0035,
+    "frankfurter-ecb-fx-rates": 0.002,
+    "apple-podcasts-top-charts": 0.002,
+    "sec-reg-a-offerings": 0.0035,
+    "nyfed-reference-rates": 0.002,
+    "kraken-futures-funding": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 90 Actors)
+# 1. Catalog & Client Method Coverage (All 96 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_90_actors() -> None:
-    assert len(ACTORS) == 90
+def test_catalog_contains_all_96_actors() -> None:
+    assert len(ACTORS) == 96
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 90
-    assert len(EXPECTED_SLUGS) == 90
-    assert len(HARD_PROTOCOL_PRICES) == 65
+    assert len({a.method_name for a in ACTORS}) == 96
+    assert len(EXPECTED_SLUGS) == 96
+    assert len(HARD_PROTOCOL_PRICES) == 71
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -220,7 +232,7 @@ def test_catalog_contains_all_90_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_90_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_96_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -258,11 +270,12 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 13
+    assert len(list_actors(category="Financial")) == 17
     assert len(list_actors(category="Healthcare")) == 14
     assert len(list_actors(category="Government")) == 26
     assert len(list_actors(category="B2B Enrichment")) == 7
-    assert len(list_actors(category="Web & Crypto")) == 8
+    assert len(list_actors(category="Web & Crypto")) == 9
+    assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
@@ -336,7 +349,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_65_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_71_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -740,8 +753,51 @@ def test_sync_client_all_65_hard_protocol_methods_mock_transport() -> None:
             hours_back=3,
             max_records=10,
         )
+        client.scrape_sec_form_144_sales(
+            form_filter="ALL_144",
+            search_query="Morgan Stanley",
+            date_range="30d",
+            state_filter="CA",
+            min_market_value_usd=100000.0,
+            parse_xml_details=True,
+            max_records=10,
+        )
+        client.fetch_frankfurter_ecb_fx(
+            base_currency="USD",
+            target_currencies=["EUR", "GBP", "JPY"],
+            lookback_days=30,
+            sort_by="VOLATILITY_DESC",
+            max_records=10,
+        )
+        client.fetch_apple_podcasts_charts(
+            country="us",
+            genre_filter="Business",
+            enrich_feeds=True,
+            max_records=10,
+        )
+        client.scrape_sec_reg_a_offerings(
+            date_range="90d",
+            search_query="real estate",
+            include_amendments=True,
+            tier_filter="Tier2",
+            min_aggregate_offering_usd=5000000.0,
+            max_records=10,
+        )
+        client.fetch_nyfed_reference_rates(
+            rate_type="SOFR",
+            lookback_days=30,
+            max_records=10,
+        )
+        client.fetch_kraken_futures_funding(
+            contract_tag="PERPETUAL",
+            quote_filter="USD",
+            exclude_suspended=True,
+            min_volume_quote_usd=1000000.0,
+            sort_by="VOLUME_QUOTE_DESC",
+            max_records=10,
+        )
 
-    assert len(requests_log) == 65
+    assert len(requests_log) == 71
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1287,6 +1343,67 @@ def test_sync_client_all_65_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-form-144-insider-sales",
+            {
+                "formFilter": "ALL_144",
+                "searchQuery": "Morgan Stanley",
+                "dateRange": "30d",
+                "stateFilter": "CA",
+                "minMarketValueUsd": 100000.0,
+                "parseXmlDetails": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "frankfurter-ecb-fx-rates",
+            {
+                "baseCurrency": "USD",
+                "targetCurrencies": ["EUR", "GBP", "JPY"],
+                "lookbackDays": 30,
+                "sortBy": "VOLATILITY_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "apple-podcasts-top-charts",
+            {
+                "country": "us",
+                "genreFilter": "Business",
+                "enrichFeeds": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-reg-a-offerings",
+            {
+                "dateRange": "90d",
+                "searchQuery": "real estate",
+                "includeAmendments": True,
+                "tierFilter": "Tier2",
+                "minAggregateOfferingUsd": 5000000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nyfed-reference-rates",
+            {
+                "rateType": "SOFR",
+                "lookbackDays": 30,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "kraken-futures-funding",
+            {
+                "contractTag": "PERPETUAL",
+                "quoteFilter": "USD",
+                "excludeSuspended": True,
+                "minVolumeQuoteUsd": 1000000.0,
+                "sortBy": "VOLUME_QUOTE_DESC",
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1693,9 +1810,52 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 hours_back=6,
                 max_records=5,
             )
+            await client.scrape_sec_form_144_sales(
+                form_filter="INITIAL_144_ONLY",
+                search_query="TATT",
+                date_range="7d",
+                state_filter="NY",
+                min_market_value_usd=0.0,
+                parse_xml_details=False,
+                max_records=5,
+            )
+            await client.fetch_frankfurter_ecb_fx(
+                base_currency="EUR",
+                target_currencies=[],
+                lookback_days=90,
+                sort_by="CHANGE_ABS_DESC",
+                max_records=5,
+            )
+            await client.fetch_apple_podcasts_charts(
+                country="gb",
+                genre_filter="Technology",
+                enrich_feeds=False,
+                max_records=5,
+            )
+            await client.scrape_sec_reg_a_offerings(
+                date_range="30d",
+                search_query="software",
+                include_amendments=False,
+                tier_filter="Tier1",
+                min_aggregate_offering_usd=0.0,
+                max_records=5,
+            )
+            await client.fetch_nyfed_reference_rates(
+                rate_type="ALL",
+                lookback_days=7,
+                max_records=5,
+            )
+            await client.fetch_kraken_futures_funding(
+                contract_tag="ALL",
+                quote_filter="",
+                exclude_suspended=False,
+                min_volume_quote_usd=0.0,
+                sort_by="ABS_FUNDING_DESC",
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 56
+    assert len(captured) == 62
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -2059,6 +2219,67 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-form-144-insider-sales",
+            {
+                "formFilter": "INITIAL_144_ONLY",
+                "searchQuery": "TATT",
+                "dateRange": "7d",
+                "stateFilter": "NY",
+                "minMarketValueUsd": 0.0,
+                "parseXmlDetails": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "frankfurter-ecb-fx-rates",
+            {
+                "baseCurrency": "EUR",
+                "targetCurrencies": [],
+                "lookbackDays": 90,
+                "sortBy": "CHANGE_ABS_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "apple-podcasts-top-charts",
+            {
+                "country": "gb",
+                "genreFilter": "Technology",
+                "enrichFeeds": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-reg-a-offerings",
+            {
+                "dateRange": "30d",
+                "searchQuery": "software",
+                "includeAmendments": False,
+                "tierFilter": "Tier1",
+                "minAggregateOfferingUsd": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nyfed-reference-rates",
+            {
+                "rateType": "ALL",
+                "lookbackDays": 7,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "kraken-futures-funding",
+            {
+                "contractTag": "ALL",
+                "quoteFilter": "",
+                "excludeSuspended": False,
+                "minVolumeQuoteUsd": 0.0,
+                "sortBy": "ABS_FUNDING_DESC",
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2119,7 +2340,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 90
+    assert len(openai_tools) == 96
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -2128,7 +2349,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 90
+    assert len(anthropic_tools) == 96
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -2191,13 +2412,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"productId": "BTC-USD", "baseCurrency": "BTC", "lastPrice": 46210.62, "volume24hUsd": 786357716.06}])
         if "aviationweather-metar-ops" in str(request.url):
             return httpx.Response(200, json=[{"icaoId": "KJFK", "flightCategory": "VFR", "windSpeedKt": 3, "altimeterHpa": 1025.1}])
+        if "sec-form-144-insider-sales" in str(request.url):
+            return httpx.Response(200, json=[{"ticker": "TATT", "sellerName": "Jason Lewandowski", "sharesToBeSold": 6250.0, "aggregateMarketValueUsd": 258125.0}])
+        if "frankfurter-ecb-fx-rates" in str(request.url):
+            return httpx.Response(200, json=[{"pairCode": "USD/AUD", "latestRate": 1.5527, "rangeVolatilityPct": 5.2196}])
+        if "apple-podcasts-top-charts" in str(request.url):
+            return httpx.Response(200, json=[{"podcastId": "1200361736", "chartRank": 1, "podcastName": "The Daily", "feedUrl": "https://feeds.simplecast.com/Sl5CSM3S"}])
+        if "sec-reg-a-offerings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0000944130-26-000034", "tier": "Tier2", "totalAggregateOfferingUsd": 75000000}])
+        if "nyfed-reference-rates" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-12-16:SOFR", "rateType": "SOFR", "percentRate": 4.18, "volumeInBillions": 3297}])
+        if "kraken-futures-funding" in str(request.url):
+            return httpx.Response(200, json=[{"symbol": "PF_XBTUSD", "pair": "XBT:USD", "fundingRate": -0.00764882948475, "markIndexBasisBps": 0.5622}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 90
-        assert len(build_langchain_tools(client)) == 90
-        assert len(build_crewai_tools(client)) == 90
+        assert len(agent_tools) == 96
+        assert len(build_langchain_tools(client)) == 96
+        assert len(build_crewai_tools(client)) == 96
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -2241,8 +2474,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 90
-        assert len(registered_map) == 90
+        assert len(names) == 96
+        assert len(registered_map) == 96
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -2299,6 +2532,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_coinbase({"quoteCurrency": "USD"})[0]["productId"] == "BTC-USD"
         _, mcp_metar = registered_map["fetch_aviation_metar_weather"]
         assert mcp_metar({"airportCodes": ["KJFK"]})[0]["flightCategory"] == "VFR"
+        _, mcp_form144 = registered_map["scrape_sec_form_144_sales"]
+        assert mcp_form144({"formFilter": "ALL_144"})[0]["ticker"] == "TATT"
+        _, mcp_ecb = registered_map["fetch_frankfurter_ecb_fx"]
+        assert mcp_ecb({"baseCurrency": "USD"})[0]["pairCode"] == "USD/AUD"
+        _, mcp_podcasts = registered_map["fetch_apple_podcasts_charts"]
+        assert mcp_podcasts({"country": "us"})[0]["podcastName"] == "The Daily"
+        _, mcp_rega = registered_map["scrape_sec_reg_a_offerings"]
+        assert mcp_rega({"tierFilter": "Tier2"})[0]["totalAggregateOfferingUsd"] == 75000000
+        _, mcp_nyfed = registered_map["fetch_nyfed_reference_rates"]
+        assert mcp_nyfed({"rateType": "SOFR"})[0]["percentRate"] == 4.18
+        _, mcp_kf = registered_map["fetch_kraken_futures_funding"]
+        assert mcp_kf({"contractTag": "PERPETUAL"})[0]["symbol"] == "PF_XBTUSD"
 
 
 # ---------------------------------------------------------------------------
@@ -2359,12 +2604,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "nws-active-weather-alerts" in out
     assert "coinbase-spot-market" in out
     assert "aviationweather-metar-ops" in out
+    assert "sec-form-144-insider-sales" in out
+    assert "frankfurter-ecb-fx-rates" in out
+    assert "apple-podcasts-top-charts" in out
+    assert "sec-reg-a-offerings" in out
+    assert "nyfed-reference-rates" in out
+    assert "kraken-futures-funding" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 90
+    assert len(catalog_json) == 96
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -2483,6 +2734,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     metar_cost_json = json.loads(capsys.readouterr().out)
     assert metar_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-form-144-insider-sales", "--items", "1000", "--json"])
+    assert rc == 0
+    form144_cost_json = json.loads(capsys.readouterr().out)
+    assert form144_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "frankfurter-ecb-fx-rates", "--items", "1000", "--json"])
+    assert rc == 0
+    fx_cost_json = json.loads(capsys.readouterr().out)
+    assert fx_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "apple-podcasts-top-charts", "--items", "1000", "--json"])
+    assert rc == 0
+    podcasts_cost_json = json.loads(capsys.readouterr().out)
+    assert podcasts_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-reg-a-offerings", "--items", "1000", "--json"])
+    assert rc == 0
+    rega_cost_json = json.loads(capsys.readouterr().out)
+    assert rega_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "nyfed-reference-rates", "--items", "1000", "--json"])
+    assert rc == 0
+    nyfed_cost_json = json.loads(capsys.readouterr().out)
+    assert nyfed_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "kraken-futures-funding", "--items", "1000", "--json"])
+    assert rc == 0
+    kf_cost_json = json.loads(capsys.readouterr().out)
+    assert kf_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

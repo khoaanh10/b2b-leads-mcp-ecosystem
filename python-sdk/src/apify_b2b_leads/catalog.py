@@ -1,4 +1,4 @@
-"""Catalog of all 90 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 96 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -3833,6 +3833,271 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 500,
                     "description": "Maximum number of unique airport METAR records to push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-form-144-insider-sales",
+        method_name="scrape_sec_form_144_sales",
+        title="SEC Form 144 Insider Planned Sales API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.0035,
+        description="Live US SEC EDGAR Form 144 & 144/A notices of proposed insider stock sales via EFTS search and primary_doc.xml parsing with seller, broker, shares, market value USD & % outstanding.",
+        default_input={
+            "formFilter": "ALL_144",
+            "dateRange": "30d",
+            "minMarketValueUsd": 0,
+            "parseXmlDetails": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_144", "INITIAL_144_ONLY"],
+                    "description": "Filter by SEC Form 144 filing type: 'ALL_144' (initial Form 144 & 144/A amendments) or 'INITIAL_144_ONLY' (initial Form 144 planned sale notices only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., broker name like 'Morgan Stanley', issuer name, ticker, or executive seller name). Leave blank to stream all recent Form 144 filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) mapped to custom SEC EFTS startdt/enddt dates.",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional 2-letter SEC business state or country code (e.g., 'CA', 'NY', 'TX', 'MA') matched against filing biz_states.",
+                },
+                "minMarketValueUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum aggregate market value in USD of the planned sale (e.g., 1000000 for $1M+ insider sales). Requires structured XML details; set to 0 to include all filings.",
+                },
+                "parseXmlDetails": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches and parses each filing's structured EDGAR XML document to extract sellerName, relationshipToIssuer, brokerName, exchangeName, sharesToBeSold, aggregateMarketValueUsd, sharesOutstanding, pctOfOutstanding, and approxSaleDate.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form 144 planned insider sale records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="frankfurter-ecb-fx-rates",
+        method_name="fetch_frankfurter_ecb_fx",
+        title="Frankfurter ECB Foreign Exchange Rates & Analytics API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official European Central Bank (ECB) foreign exchange reference rates via Frankfurter v1 REST API with daily time series, period % change, high/low bounds & range volatility analytics.",
+        default_input={
+            "baseCurrency": "USD",
+            "lookbackDays": 30,
+            "sortBy": "CODE_ASC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "baseCurrency": {
+                    "type": "string",
+                    "description": "3-letter ISO 4217 base currency code supported by the ECB / Frankfurter API (e.g., 'USD', 'EUR', 'GBP', 'JPY').",
+                },
+                "targetCurrencies": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list of 3-letter ISO 4217 target currency codes (e.g., ['EUR', 'GBP', 'JPY']). Leave empty to extract all available ECB quote currencies.",
+                },
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 3650,
+                    "description": "Number of calendar days ending today (UTC) to retrieve daily ECB reference rates and compute period change and range volatility (2 to 3,650 days).",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["CODE_ASC", "CHANGE_ABS_DESC", "VOLATILITY_DESC"],
+                    "description": "Sort extracted currency pairs by currency code alphabetically, largest absolute period % change, or highest period range volatility %.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Maximum number of normalized ECB currency pair analytics records to push to the dataset (1 to 200).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="apple-podcasts-top-charts",
+        method_name="fetch_apple_podcasts_charts",
+        title="Apple Podcasts Top Charts & RSS Feed Extractor",
+        category="Creator & Media",
+        price_per_item_usd=0.002,
+        description="Live Apple Podcasts Top Charts by country and genre, batch-enriched via official iTunes Lookup API with direct RSS feed URLs, episode counts, latest episode dates, advisory ratings & artwork.",
+        default_input={
+            "country": "us",
+            "enrichFeeds": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "country": {
+                    "type": "string",
+                    "description": "Two-letter ISO 3166-1 alpha-2 country code for the Apple Podcasts chart (e.g., 'us', 'gb', 'ca', 'au', 'de', 'jp').",
+                },
+                "genreFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against Apple chart genres (e.g., 'Business', 'Technology', 'News', 'Comedy', 'True Crime'). Leave blank for all genres.",
+                },
+                "enrichFeeds": {
+                    "type": "boolean",
+                    "description": "When enabled, calls the official iTunes Lookup API in chunks of up to 50 IDs to attach direct RSS feedUrl, episodeCount, primaryGenre, latestEpisodeDate, contentAdvisoryRating, and 600px artwork.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Maximum number of top chart podcast records to extract and push to the dataset (1 to 100).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-reg-a-offerings",
+        method_name="scrape_sec_reg_a_offerings",
+        title="SEC Reg A+ (Form 1-A) Offerings & Financials API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.0035,
+        description="Live US SEC EDGAR Regulation A+ (Form 1-A & 1-A/A) mini-IPO offerings via EFTS search and primary XML parsing: Tier 1/2 offerings, aggregate raise, assets, cash, revenue, net income & jurisdictions.",
+        default_input={
+            "dateRange": "90d",
+            "includeAmendments": True,
+            "tierFilter": "ALL",
+            "minAggregateOfferingUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window from today (UTC) for SEC EDGAR Form 1-A filing dates.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., issuer name, 'real estate', 'software', 'biotech', or 'DealMaker'). Leave blank to stream all recent Regulation A+ filings.",
+                },
+                "includeAmendments": {
+                    "type": "boolean",
+                    "description": "Include Form 1-A/A pre-qualification amendments alongside initial Form 1-A filings. Disable to return only initial Form 1-A offerings.",
+                },
+                "tierFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "Tier1", "Tier2"],
+                    "description": "Filter offerings by SEC Regulation A tier: 'ALL', 'Tier1' (up to $20M in 12 months), or 'Tier2' (up to $75M in 12 months).",
+                },
+                "minAggregateOfferingUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "Minimum total aggregate offering amount in USD (e.g., 5000000 for $5M+ raises). Set to 0 to include offerings of all sizes.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized SEC Form 1-A Regulation A+ offering records to push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nyfed-reference-rates",
+        method_name="fetch_nyfed_reference_rates",
+        title="NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official Federal Reserve Bank of New York Markets Reference Rates API for SOFR, EFFR, OBFR, TGCR, BGCR & SOFRAI with percentiles, repo volumes ($B), Fed Funds target ranges & compound averages.",
+        default_input={
+            "rateType": "ALL",
+            "lookbackDays": 30,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "rateType": {
+                    "type": "string",
+                    "enum": ["ALL", "SOFR", "EFFR", "OBFR", "TGCR", "BGCR", "SOFRAI"],
+                    "description": "NY Fed reference rate benchmark to extract: 'ALL' returns all published rate types, or filter to a single benchmark ('SOFR', 'EFFR', 'OBFR', 'TGCR', 'BGCR', or 'SOFRAI').",
+                },
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 365,
+                    "description": "Number of UTC calendar days to look back from today (1 to 365). When set to 1, automatically falls back to the NY Fed latest rates endpoint if the 1-day search window has no matching published rates (such as weekends or holidays).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized NY Fed reference rate records to extract and push to the dataset (1 to 2,000), sorted descending by effectiveDate and rateType.",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="kraken-futures-funding",
+        method_name="fetch_kraken_futures_funding",
+        title="Kraken Futures Perpetual Funding Rates, OI & Basis API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official Kraken Futures Public Market Data REST API perpetual & dated contracts with funding rates, funding predictions, mark-index basis (bps), open interest, 24h quote volume & VWAP.",
+        default_input={
+            "contractTag": "PERPETUAL",
+            "quoteFilter": "USD",
+            "excludeSuspended": True,
+            "minVolumeQuoteUsd": 0,
+            "sortBy": "VOLUME_QUOTE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "contractTag": {
+                    "type": "string",
+                    "enum": ["PERPETUAL", "ALL", "MONTH", "QUARTER"],
+                    "description": "Filter Kraken Futures contracts by instrument lifecycle tag: 'PERPETUAL' (continuous perpetual swaps PF_*), 'ALL' (all perpetual and dated expiries), 'MONTH' (monthly expiries), or 'QUARTER' (quarterly expiries).",
+                },
+                "quoteFilter": {
+                    "type": "string",
+                    "description": "Optional quote currency suffix filter matched against the contract pair (e.g., 'USD' matches pairs ending with ':USD'). Leave empty ('') to include all quote currencies.",
+                },
+                "excludeSuspended": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes contracts marked as suspended by Kraken Futures. Disable to include suspended contracts.",
+                },
+                "minVolumeQuoteUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Minimum 24-hour quote volume in USD (volumeQuote) required for a contract to be included. Set to 0 to include contracts of all volume levels.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["VOLUME_QUOTE_DESC", "ABS_FUNDING_DESC", "OPEN_INTEREST_DESC"],
+                    "description": "Sort extracted futures contracts by 24h USD quote volume descending, absolute funding rate descending, or open interest descending.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized Kraken Futures contract records to extract and push to the dataset (1 to 500).",
                 },
             }
         ),

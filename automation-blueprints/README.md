@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 90 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 96 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 44 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 37 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 47 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 40 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (44 Ready-to-Import Blueprints)
+## 1. n8n Workflows (47 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -67,10 +67,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 42 | [`42-deps-dev-openssf-supply-chain-audit.json`](./n8n/42-deps-dev-openssf-supply-chain-audit.json) | `deps-dev-openssf-intel` | Daily Google `deps.dev` v3 PyPI + npm OpenSSF Scorecard, SLSA provenance, dependency count & advisory supply-chain risk audit to Sheets & Slack |
 | 43 | [`43-nws-aviation-weather-logistics-ops.json`](./n8n/43-nws-aviation-weather-logistics-ops.json) | `nws-active-weather-alerts`, `aviationweather-metar-ops` | Hourly parallel NOAA NWS active severe weather alerts + Aviation Weather Center airport METAR flight categories (`VFR`/`MVFR`/`IFR`/`LIFR`) ops radar to Sheets & Slack |
 | 44 | [`44-coinbase-spot-fda-recalls-digest.json`](./n8n/44-coinbase-spot-fda-recalls-digest.json) | `coinbase-spot-market`, `openfda-food-enforcement` | Daily parallel Coinbase Exchange spot OHLC/volume feeds + ongoing OpenFDA food enforcement recall alerts digest to Sheets & Slack |
+| 45 | [`45-sec-form-144-nyfed-quant-desk.json`](./n8n/45-sec-form-144-nyfed-quant-desk.json) | `sec-form-144-insider-sales`, `nyfed-reference-rates` | Daily parallel SEC Form 144 planned insider stock sales & executing brokers + official NY Fed SOFR/EFFR/OBFR/TGCR/BGCR/SOFRAI reference rates quant desk feed to Sheets & Slack |
+| 46 | [`46-kraken-futures-funding-arbitrage.json`](./n8n/46-kraken-futures-funding-arbitrage.json) | `kraken-futures-funding` | Hourly Kraken Futures perpetual annualized funding carry APR, mark-index basis (`markIndexBasisBps`), open interest & 24h USD quote volume arbitrage monitor to Sheets & Slack |
+| 47 | [`47-apple-podcasts-reg-a-dealflow.json`](./n8n/47-apple-podcasts-reg-a-dealflow.json) | `apple-podcasts-top-charts`, `sec-reg-a-offerings` | Daily parallel Apple Podcasts Business top charts + RSS `feedUrl` enrichment alongside SEC Regulation A+ Form 1-A Tier 1/Tier 2 dealflow monitor to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (37 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (40 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -111,6 +114,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 35 | [`35-deps-dev-appsec-scorecard-crm.json`](./make/35-deps-dev-appsec-scorecard-crm.json) | `deps-dev-openssf-intel` | HTTP -> Iterator -> Router (`deps.dev` AppSec CRM Sheet + Advisory / Deprecated / Scorecard <7.0 Slack Alert) |
 | 36 | [`36-openfda-food-recall-compliance.json`](./make/36-openfda-food-recall-compliance.json) | `openfda-food-enforcement` | HTTP -> Iterator -> Router (FDA Food Recall Sheet + Class I / Ongoing Recall Slack Alert) |
 | 37 | [`37-nws-weather-claims-dispatch.json`](./make/37-nws-weather-claims-dispatch.json) | `nws-active-weather-alerts` | HTTP -> Iterator -> Router (NWS Claims Dispatch Sheet + Extreme/Severe/Warning Slack Alert) |
+| 38 | [`38-sec-form-144-insider-selling-crm.json`](./make/38-sec-form-144-insider-selling-crm.json) | `sec-form-144-insider-sales` | HTTP -> Iterator -> Router (Form 144 Insider Sales CRM Sheet + >=$1M / >=0.1% Outstanding Slack Alert) |
+| 39 | [`39-nyfed-sofr-ecb-fx-treasury-sync.json`](./make/39-nyfed-sofr-ecb-fx-treasury-sync.json) | `nyfed-reference-rates`, `frankfurter-ecb-fx-rates` | NY Fed Rates HTTP -> ECB FX HTTP -> Iterator -> Router (Treasury Ledger Sheet + SOFR/EFFR/SOFRAI + Top FX Mover Slack Alert) |
+| 40 | [`40-sec-reg-a-issuer-outreach.json`](./make/40-sec-reg-a-issuer-outreach.json) | `sec-reg-a-offerings` | HTTP -> Iterator -> Router (SEC Reg A+ Issuer Outreach Sheet + >=$5M / Tier 2 Offering Slack Alert) |
 
 ---
 
@@ -132,9 +138,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (65 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (71 APIs)
 
-All 65 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 71 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -205,8 +211,14 @@ All 65 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 63 | `nws-active-weather-alerts` | `$2.00` | `{"severity": "ALL", "certainty": "ALL", "stateCode": "", "eventFilter": "", "maxRecords": 20}` | [Docs](../docs/tools/nws-active-weather-alerts.html) · [Store](https://apify.com/murmuring_booth/nws-active-weather-alerts) |
 | 64 | `coinbase-spot-market` | `$2.00` | `{"quoteCurrency": "USD", "searchQuery": "", "activeOnly": true, "minVolume30dUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/coinbase-spot-market.html) · [Store](https://apify.com/murmuring_booth/coinbase-spot-market) |
 | 65 | `aviationweather-metar-ops` | `$2.00` | `{"airportCodes": ["KJFK", "KLAX", "KORD", "KMEM", "EGLL"], "bbox": "", "flightCategoryFilter": "ALL", "hoursBack": 3, "maxRecords": 20}` | [Docs](../docs/tools/aviationweather-metar-ops.html) · [Store](https://apify.com/murmuring_booth/aviationweather-metar-ops) |
+| 66 | `sec-form-144-insider-sales` | `$3.50` | `{"formFilter": "ALL_144", "searchQuery": "", "dateRange": "30d", "stateFilter": "", "minMarketValueUsd": 0, "parseXmlDetails": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-form-144-insider-sales.html) · [Store](https://apify.com/murmuring_booth/sec-form-144-insider-sales) |
+| 67 | `frankfurter-ecb-fx-rates` | `$2.00` | `{"baseCurrency": "USD", "targetCurrencies": [], "lookbackDays": 30, "sortBy": "CODE_ASC", "maxRecords": 20}` | [Docs](../docs/tools/frankfurter-ecb-fx-rates.html) · [Store](https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates) |
+| 68 | `apple-podcasts-top-charts` | `$2.00` | `{"country": "us", "genreFilter": "", "enrichFeeds": true, "maxRecords": 20}` | [Docs](../docs/tools/apple-podcasts-top-charts.html) · [Store](https://apify.com/murmuring_booth/apple-podcasts-top-charts) |
+| 69 | `sec-reg-a-offerings` | `$3.50` | `{"dateRange": "90d", "searchQuery": "", "includeAmendments": true, "tierFilter": "ALL", "minAggregateOfferingUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/sec-reg-a-offerings.html) · [Store](https://apify.com/murmuring_booth/sec-reg-a-offerings) |
+| 70 | `nyfed-reference-rates` | `$2.00` | `{"rateType": "ALL", "lookbackDays": 30, "maxRecords": 20}` | [Docs](../docs/tools/nyfed-reference-rates.html) · [Store](https://apify.com/murmuring_booth/nyfed-reference-rates) |
+| 71 | `kraken-futures-funding` | `$2.00` | `{"contractTag": "PERPETUAL", "quoteFilter": "USD", "excludeSuspended": true, "minVolumeQuoteUsd": 0, "sortBy": "VOLUME_QUOTE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/kraken-futures-funding.html) · [Store](https://apify.com/murmuring_booth/kraken-futures-funding) |
 
 ---
 
-## Explore All 90 Commercial Actors
+## Explore All 96 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
