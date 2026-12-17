@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 96 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 102 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **96 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **102 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **98 Ready-to-Use MCP Tools**: All **96 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **104 Ready-to-Use MCP Tools**: All **102 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 96 B2B lead Actors & pricing
+# List all 102 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 96 Actors synchronously
+// Run any of the 102 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 96 Included Apify Actors & Pay-Per-Event Pricing
+## All 102 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -245,6 +245,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 94 | `sec_reg_a_offerings` | Financial & SEC Filings | \$3.50 | SEC EDGAR Reg A+ (Form 1-A & 1-A/A) Tier 1/2 offerings, raise amounts & issuer financials XML API | [Open Actor](https://apify.com/murmuring_booth/sec-reg-a-offerings) |
 | 95 | `nyfed_reference_rates` | Financial & SEC Filings | \$2.00 | NY Fed Markets API SOFR, EFFR, OBFR, TGCR, BGCR & SOFRAI reference interest rates & repo volumes | [Open Actor](https://apify.com/murmuring_booth/nyfed-reference-rates) |
 | 96 | `kraken_futures_funding` | Web3 & Social | \$2.00 | Kraken Futures perpetual & dated contract funding rates, mark-index basis (bps), OI & volume API | [Open Actor](https://apify.com/murmuring_booth/kraken-futures-funding) |
+| 97 | `sec_nport_fund_holdings` | Financial & SEC Filings | \$3.50 | SEC EDGAR Form NPORT-P & NPORT-P/A mutual fund & ETF portfolio holdings, CUSIP/ISIN & USD values XML API | [Open Actor](https://apify.com/murmuring_booth/sec-nport-fund-holdings) |
+| 98 | `deribit_crypto_options_iv` | Web3 & Social | \$2.00 | Deribit live BTC, ETH & SOL crypto option chains, mark implied volatility (IV %), OI & 24h volume API | [Open Actor](https://apify.com/murmuring_booth/deribit-crypto-options-iv) |
+| 99 | `packagist_php_packages` | Developer & Research | \$2.00 | Packagist PHP Composer packages, total/monthly/daily downloads, GitHub stars & maintainer handles API | [Open Actor](https://apify.com/murmuring_booth/packagist-php-packages) |
+| 100 | `openfda_ndc_directory` | Compliance & GovTech | \$2.00 | US FDA openFDA Drug NDC Directory product codes, brand/generic names, labelers & marketing categories API | [Open Actor](https://apify.com/murmuring_booth/openfda-ndc-directory) |
+| 101 | `openfda_animal_vet_events` | Compliance & GovTech | \$2.00 | US FDA openFDA Animal & Veterinary adverse event reports by species, active ingredients & VedDRA reactions API | [Open Actor](https://apify.com/murmuring_booth/openfda-animal-vet-events) |
+| 102 | `homebrew_cli_analytics` | Developer & Research | \$2.00 | Homebrew Formulae CLI & macOS cask install analytics across 30d/90d/365d windows & package metadata API | [Open Actor](https://apify.com/murmuring_booth/homebrew-cli-analytics) |
 
 ---
 

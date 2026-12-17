@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **96 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **102 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **96 typed convenience methods:** Full autocomplete for every Actor.
+- **102 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 96 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 102 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 96 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 102 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 96 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 102 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 96 Actors in One Line)
+#### FastMCP Server (All 102 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 96 Actors with Pay-Per-Event pricing
+# List all 102 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 96 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 102 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -245,6 +245,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 94 | [`sec-reg-a-offerings`](https://apify.com/murmuring_booth/sec-reg-a-offerings) | `$0.0035` | `scrape_sec_reg_a_offerings` | Live US SEC EDGAR Regulation A+ (Form 1-A & 1-A/A) mini-IPO offerings via EFTS search and primary XML parsing: Tier 1/2 offerings, aggregate raise, assets, cash, revenue, net income & jurisdictions |
 | 95 | [`nyfed-reference-rates`](https://apify.com/murmuring_booth/nyfed-reference-rates) | `$0.0020` | `fetch_nyfed_reference_rates` | Official Federal Reserve Bank of New York Markets Reference Rates API for SOFR, EFFR, OBFR, TGCR, BGCR & SOFRAI with percentiles, repo volumes ($B), Fed Funds target ranges & compound averages |
 | 96 | [`kraken-futures-funding`](https://apify.com/murmuring_booth/kraken-futures-funding) | `$0.0020` | `fetch_kraken_futures_funding` | Official Kraken Futures Public Market Data REST API perpetual & dated contracts with funding rates, funding predictions, mark-index basis (bps), open interest, 24h quote volume & VWAP |
+| 97 | [`sec-nport-fund-holdings`](https://apify.com/murmuring_booth/sec-nport-fund-holdings) | `$0.0035` | `scrape_sec_nport_holdings` | Live US SEC EDGAR Form NPORT-P & NPORT-P/A monthly mutual fund and ETF portfolio filings via EFTS search and primary_doc.xml parsing with fund CIK, LEI, net assets, issuer, CUSIP, ISIN, asset category & USD holding values |
+| 98 | [`deribit-crypto-options-iv`](https://apify.com/murmuring_booth/deribit-crypto-options-iv) | `$0.0020` | `fetch_deribit_options_iv` | Official Deribit Public Market Data REST API live BTC, ETH & SOL crypto option chains with mark implied volatility (IV %), bid/ask/mark pricing, open interest (contracts & USD) & 24h volume |
+| 99 | [`packagist-php-packages`](https://apify.com/murmuring_booth/packagist-php-packages) | `$0.0020` | `search_packagist_packages` | Official Packagist PHP Composer REST API packages with total/monthly/daily downloads, GitHub stars & forks, verified maintainer handles, package types & abandonment flags |
+| 100 | [`openfda-ndc-directory`](https://apify.com/murmuring_booth/openfda-ndc-directory) | `$0.0020` | `search_openfda_ndc_directory` | Official US FDA openFDA Drug NDC Directory API with product NDC codes, brand/generic names, labelers, NDA/OTC marketing categories, active ingredients, pharm classes, routes & dosage forms |
+| 101 | [`openfda-animal-vet-events`](https://apify.com/murmuring_booth/openfda-animal-vet-events) | `$0.0020` | `search_openfda_animal_vet_events` | Official US FDA openFDA Animal & Veterinary Adverse Events API by species, drug brand/active ingredient, VedDRA reactions, outcomes, seriousness flags & receive dates |
+| 102 | [`homebrew-cli-analytics`](https://apify.com/murmuring_booth/homebrew-cli-analytics) | `$0.0020` | `fetch_homebrew_cli_analytics` | Official Homebrew Formulae Analytics & Metadata JSON API across explicit CLI tool installs, total formula installs & macOS casks over 30d/90d/365d windows with install shares, licenses, versions & dependencies |
 
 ---
 

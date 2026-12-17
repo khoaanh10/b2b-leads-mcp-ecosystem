@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 96 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 102 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -5104,6 +5104,336 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_nport_fund_holdings',
+    slug: 'sec-nport-fund-holdings',
+    title: 'SEC Form NPORT-P Mutual Fund & ETF Holdings API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.0035,
+    description:
+      'Search official US SEC EDGAR Form NPORT-P and NPORT-P/A mutual fund & ETF monthly portfolio filings via EFTS and XML parsing: fund CIK/LEI, net assets, issuer name, CUSIP, ISIN, asset category, balance, USD market value, and % of net assets ($3.50 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dateRange: {
+          type: 'string',
+          description:
+            "Lookback window mapped to SEC EFTS custom startdt/enddt bounds ('7d', '30d', '90d', or '1y').",
+          enum: ['7d', '30d', '90d', '1y'],
+          default: '30d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional keyword, fund family, ETF name, or portfolio company searched via SEC EDGAR EFTS (e.g., 'Vanguard', 'iShares', 'BlackRock', 'NVIDIA', 'AI'). Leave empty for latest filings across all funds.",
+          default: '',
+        },
+        includeAmendments: {
+          type: 'boolean',
+          description:
+            'When enabled, searches both original Form NPORT-P filings and Form NPORT-P/A amendments. Disable to exclude NPORT-P/A filings.',
+          default: true,
+        },
+        maxHoldingsPerFund: {
+          type: 'integer',
+          description:
+            'Maximum number of top portfolio holdings (sorted largest valUSD first) extracted from each matched NPORT-P filing (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 25,
+        },
+        minHoldingValueUsd: {
+          type: 'number',
+          description:
+            'Optional post-filter keeping only holdings with valUSD >= this USD threshold (e.g., 1000000 for $1M+ positions). Set 0 to include all holdings.',
+          minimum: 0,
+          maximum: 1000000000000,
+          default: 0,
+        },
+        assetCategoryFilter: {
+          type: 'string',
+          description:
+            "Optional SEC NPORT-P assetCat filter (e.g., 'EC' for common equity, 'DBT' for debt, 'STIV' for short-term investment vehicles, 'DE' for equity derivatives; comma-separated supported). Leave empty for all asset types.",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized holding records pushed to the dataset across matched NPORT-P filings (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'deribit_crypto_options_iv',
+    slug: 'deribit-crypto-options-iv',
+    title: 'Deribit Crypto Options & Implied Volatility API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Fetch live BTC, ETH, and SOL crypto option chains, mark implied volatility (IV %), bid/ask/mid/mark pricing, strike, expiration, open interest (contracts & USD), and 24h trading volume from the official Deribit public market data API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        currency: {
+          type: 'string',
+          description:
+            "Option underlying currency to query from Deribit ('BTC', 'ETH', 'SOL', or 'ALL_BTC_ETH' to combine both BTC and ETH option chains).",
+          enum: ['BTC', 'ETH', 'SOL', 'ALL_BTC_ETH'],
+          default: 'BTC',
+        },
+        optionType: {
+          type: 'string',
+          description:
+            "Filter contracts by option right: 'ALL' (both calls and puts), 'CALL' only, or 'PUT' only.",
+          enum: ['ALL', 'CALL', 'PUT'],
+          default: 'ALL',
+        },
+        minOpenInterest: {
+          type: 'number',
+          description:
+            'Minimum contract open interest required to include an option contract (0 to 1,000,000,000). Set to 0 to include zero-OI contracts.',
+          minimum: 0,
+          maximum: 1000000000,
+          default: 10,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            'Ranking order applied before slicing to maxRecords: open interest descending, 24h USD volume descending, mark IV (%) descending, or nearest expiration ascending.',
+          enum: ['OPEN_INTEREST_DESC', 'VOLUME_USD_DESC', 'MARK_IV_DESC', 'EXPIRY_ASC'],
+          default: 'OPEN_INTEREST_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Deribit option contract records to push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'packagist_php_packages',
+    slug: 'packagist-php-packages',
+    title: 'Packagist PHP Composer Packages & Maintainers API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official Packagist PHP Composer REST API for packages, total/monthly/daily downloads, GitHub stars & forks, repository URLs, maintainer handles, and abandonment status ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "Packagist package search query (e.g., 'laravel', 'symfony', 'monolog', 'guzzle'). Can be left empty only when packageType is set.",
+          default: 'laravel',
+        },
+        packageType: {
+          type: 'string',
+          description:
+            "Optional Packagist Composer package type filter sent as the 'type' query parameter (e.g., 'library', 'symfony-bundle', 'laravel-package', 'composer-plugin', 'project'). Leave empty to include all package types.",
+          default: '',
+        },
+        minDownloads: {
+          type: 'integer',
+          description:
+            'Post-filter minimum cumulative totalDownloads required for a package to be pushed to the dataset (0 to 100,000,000,000).',
+          minimum: 0,
+          maximum: 100000000000,
+          default: 1000,
+        },
+        includeDetails: {
+          type: 'boolean',
+          description:
+            'When enabled, fetches GET https://packagist.org/packages/{vendor}/{package}.json per package (rate-limited <= 5 req/sec) to extract maintainers, packageType, monthlyDownloads, dailyDownloads, githubStars, and githubForks.',
+          default: true,
+        },
+        excludeAbandoned: {
+          type: 'boolean',
+          description: 'When enabled, filters out packages marked as abandoned on Packagist.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Packagist package records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_ndc_directory',
+    slug: 'openfda-ndc-directory',
+    title: 'OpenFDA Drug NDC Directory API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US FDA openFDA Drug NDC Directory API for product NDC codes, brand/generic names, labelers, NDA/OTC marketing categories, dosage forms, routes, active ingredients, and pharm classes ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        productType: {
+          type: 'string',
+          description:
+            "Filter by FDA NDC product type classification, or select 'ALL' to include every product category.",
+          enum: ['ALL', 'HUMAN PRESCRIPTION DRUG', 'HUMAN OTC DRUG', 'VACCINE', 'CELLULAR THERAPY'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional drug keyword (matches brand_name, generic_name, or labeler_name, e.g., \'Ibuprofen\', \'Lipitor\') or raw openFDA Lucene syntax when a field colon is present (e.g., \'marketing_category:NDA AND dosage_form:"TABLET"\' or \'marketing_start_date:[20240101 TO 20261231]\').',
+          default: '',
+        },
+        labelerName: {
+          type: 'string',
+          description:
+            'Optional pharmaceutical labeler/company name filter (e.g., \'AbbVie Inc.\', \'Pfizer\', \'Merck Sharp & Dohme LLC\'). Queries labeler_name:"<value>".',
+          default: '',
+        },
+        finishedOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, filters exclusively for finished drug products (finished:true) and excludes bulk ingredients or unfinished drugs for further processing.',
+          default: true,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Result ordering mode: 'DEFAULT' (openFDA default index order) or 'MARKETING_START_DESC' (most recent marketing_start_date first).",
+          enum: ['DEFAULT', 'MARKETING_START_DESC'],
+          default: 'DEFAULT',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA NDC drug directory records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_animal_vet_events',
+    slug: 'openfda-animal-vet-events',
+    title: 'OpenFDA Animal & Veterinary Adverse Events API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US FDA openFDA Animal & Veterinary Adverse Events API for CVM veterinary safety reports by species, drug brand/active ingredients, VedDRA reactions, seriousness flags, outcomes, and receive date ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        species: {
+          type: 'string',
+          description:
+            'Filter veterinary adverse event reports by animal species (animal.species:"<species>"; \'Swine\' queries both \'Swine\' and openFDA\'s \'Pig\' term). Choose \'ALL\' to return reports across all species.',
+          enum: ['ALL', 'Dog', 'Cat', 'Horse', 'Cattle', 'Swine'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional drug active ingredient, brand name, or VedDRA reaction term (e.g., 'Ivermectin', 'Heartgard', 'Vomiting', 'Fluralaner') searched across drug.active_ingredients.name, drug.brand_name, and reaction.veddra_term_name. Explicit openFDA Lucene clauses are also supported.",
+          default: '',
+        },
+        seriousOnly: {
+          type: 'boolean',
+          description:
+            'When enabled, filters exclusively for serious veterinary adverse event reports (serious_ae:true).',
+          default: false,
+        },
+        dateRange: {
+          type: 'string',
+          description:
+            "Filter reports by original FDA receive date window (90d, 1y, or 5y) via original_receive_date:[YYYYMMDD TO YYYYMMDD], or select 'ALL' to omit the date filter.",
+          enum: ['ALL', '90d', '1y', '5y'],
+          default: '5y',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA veterinary adverse event records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'homebrew_cli_analytics',
+    slug: 'homebrew-cli-analytics',
+    title: 'Homebrew CLI Analytics & Package Intelligence API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official Homebrew Formulae Analytics & Metadata JSON API for explicit CLI installs, formula installs, and macOS cask installs across 30d/90d/365d windows with install shares, homepages, licenses, versions, and dependencies ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        packageKind: {
+          type: 'string',
+          description:
+            "Homebrew analytics feed to extract: 'FORMULA_ON_REQUEST' (explicit user-requested CLI tool installs), 'FORMULA_INSTALL' (all formula installs including dependencies), or 'CASK_INSTALL' (macOS desktop app & binary cask installs).",
+          enum: ['FORMULA_INSTALL', 'FORMULA_ON_REQUEST', 'CASK_INSTALL'],
+          default: 'FORMULA_ON_REQUEST',
+        },
+        window: {
+          type: 'string',
+          description: "Rolling Homebrew telemetry aggregation window ('30d', '90d', or '365d').",
+          enum: ['30d', '90d', '365d'],
+          default: '30d',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter applied to Homebrew package names (e.g., 'python', 'aws', 'node', 'claude') before fetching per-package metadata.",
+          default: '',
+        },
+        minInstalls: {
+          type: 'integer',
+          description:
+            'Minimum Homebrew install count within the selected window (0 to 1,000,000,000). Defaults to 1,000 to focus on actively adopted developer tools.',
+          minimum: 0,
+          maximum: 1000000000,
+          default: 1000,
+        },
+        includeMetadata: {
+          type: 'boolean',
+          description:
+            'When enabled, enriches each filtered package concurrently from /api/formula/{name}.json or /api/cask/{token}.json with description, homepage, license, stableVersion, dependencies, and deprecation status.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Homebrew package records to push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -5148,7 +5478,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 96 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 102 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -5227,7 +5557,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 98 MCP tool definitions (2 helper meta-tools + 96 Apify Actor tools).
+ * Returns all 104 MCP tool definitions (2 helper meta-tools + 102 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

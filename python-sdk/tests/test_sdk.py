@@ -134,6 +134,12 @@ EXPECTED_SLUGS = {
     "sec-reg-a-offerings",
     "nyfed-reference-rates",
     "kraken-futures-funding",
+    "sec-nport-fund-holdings",
+    "deribit-crypto-options-iv",
+    "packagist-php-packages",
+    "openfda-ndc-directory",
+    "openfda-animal-vet-events",
+    "homebrew-cli-analytics",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -208,20 +214,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-reg-a-offerings": 0.0035,
     "nyfed-reference-rates": 0.002,
     "kraken-futures-funding": 0.002,
+    "sec-nport-fund-holdings": 0.0035,
+    "deribit-crypto-options-iv": 0.002,
+    "packagist-php-packages": 0.002,
+    "openfda-ndc-directory": 0.002,
+    "openfda-animal-vet-events": 0.002,
+    "homebrew-cli-analytics": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 96 Actors)
+# 1. Catalog & Client Method Coverage (All 102 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_96_actors() -> None:
-    assert len(ACTORS) == 96
+def test_catalog_contains_all_102_actors() -> None:
+    assert len(ACTORS) == 102
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 96
-    assert len(EXPECTED_SLUGS) == 96
-    assert len(HARD_PROTOCOL_PRICES) == 71
+    assert len({a.method_name for a in ACTORS}) == 102
+    assert len(EXPECTED_SLUGS) == 102
+    assert len(HARD_PROTOCOL_PRICES) == 77
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -232,7 +244,7 @@ def test_catalog_contains_all_96_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_96_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_102_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -270,11 +282,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 17
-    assert len(list_actors(category="Healthcare")) == 14
-    assert len(list_actors(category="Government")) == 26
-    assert len(list_actors(category="B2B Enrichment")) == 7
-    assert len(list_actors(category="Web & Crypto")) == 9
+    assert len(list_actors(category="Financial")) == 18
+    assert len(list_actors(category="Healthcare")) == 16
+    assert len(list_actors(category="Government")) == 27
+    assert len(list_actors(category="B2B Enrichment")) == 8
+    assert len(list_actors(category="Web & Crypto")) == 10
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -349,7 +361,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_71_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_77_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -796,8 +808,55 @@ def test_sync_client_all_71_hard_protocol_methods_mock_transport() -> None:
             sort_by="VOLUME_QUOTE_DESC",
             max_records=10,
         )
+        client.scrape_sec_nport_holdings(
+            date_range="30d",
+            search_query="Vanguard",
+            include_amendments=True,
+            max_holdings_per_fund=25,
+            min_holding_value_usd=1000000.0,
+            asset_category_filter="EC",
+            max_records=10,
+        )
+        client.fetch_deribit_options_iv(
+            currency="BTC",
+            option_type="CALL",
+            min_open_interest=50.0,
+            sort_by="OPEN_INTEREST_DESC",
+            max_records=10,
+        )
+        client.search_packagist_packages(
+            search_query="laravel",
+            package_type="library",
+            min_downloads=100000,
+            include_details=True,
+            exclude_abandoned=True,
+            max_records=10,
+        )
+        client.search_openfda_ndc_directory(
+            product_type="HUMAN PRESCRIPTION DRUG",
+            search_query="Depakote",
+            labeler_name="AbbVie Inc.",
+            finished_only=True,
+            sort_by="MARKETING_START_DESC",
+            max_records=10,
+        )
+        client.search_openfda_animal_vet_events(
+            species="Dog",
+            search_query="Ivermectin",
+            serious_only=True,
+            date_range="1y",
+            max_records=10,
+        )
+        client.fetch_homebrew_cli_analytics(
+            package_kind="FORMULA_ON_REQUEST",
+            window="30d",
+            search_query="python",
+            min_installs=5000,
+            include_metadata=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 71
+    assert len(requests_log) == 77
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1404,6 +1463,71 @@ def test_sync_client_all_71_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-nport-fund-holdings",
+            {
+                "dateRange": "30d",
+                "searchQuery": "Vanguard",
+                "includeAmendments": True,
+                "maxHoldingsPerFund": 25,
+                "minHoldingValueUsd": 1000000.0,
+                "assetCategoryFilter": "EC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "deribit-crypto-options-iv",
+            {
+                "currency": "BTC",
+                "optionType": "CALL",
+                "minOpenInterest": 50.0,
+                "sortBy": "OPEN_INTEREST_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "packagist-php-packages",
+            {
+                "searchQuery": "laravel",
+                "packageType": "library",
+                "minDownloads": 100000,
+                "includeDetails": True,
+                "excludeAbandoned": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-ndc-directory",
+            {
+                "productType": "HUMAN PRESCRIPTION DRUG",
+                "searchQuery": "Depakote",
+                "labelerName": "AbbVie Inc.",
+                "finishedOnly": True,
+                "sortBy": "MARKETING_START_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-animal-vet-events",
+            {
+                "species": "Dog",
+                "searchQuery": "Ivermectin",
+                "seriousOnly": True,
+                "dateRange": "1y",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "homebrew-cli-analytics",
+            {
+                "packageKind": "FORMULA_ON_REQUEST",
+                "window": "30d",
+                "searchQuery": "python",
+                "minInstalls": 5000,
+                "includeMetadata": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1853,9 +1977,56 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 sort_by="ABS_FUNDING_DESC",
                 max_records=5,
             )
+            await client.scrape_sec_nport_holdings(
+                date_range="90d",
+                search_query="BlackRock",
+                include_amendments=False,
+                max_holdings_per_fund=10,
+                min_holding_value_usd=0.0,
+                asset_category_filter="DBT",
+                max_records=5,
+            )
+            await client.fetch_deribit_options_iv(
+                currency="ETH",
+                option_type="PUT",
+                min_open_interest=0.0,
+                sort_by="MARK_IV_DESC",
+                max_records=5,
+            )
+            await client.search_packagist_packages(
+                search_query="symfony",
+                package_type="symfony-bundle",
+                min_downloads=1000,
+                include_details=False,
+                exclude_abandoned=False,
+                max_records=5,
+            )
+            await client.search_openfda_ndc_directory(
+                product_type="HUMAN OTC DRUG",
+                search_query="Ibuprofen",
+                labeler_name="",
+                finished_only=False,
+                sort_by="DEFAULT",
+                max_records=5,
+            )
+            await client.search_openfda_animal_vet_events(
+                species="Cat",
+                search_query="Vomiting",
+                serious_only=False,
+                date_range="5y",
+                max_records=5,
+            )
+            await client.fetch_homebrew_cli_analytics(
+                package_kind="CASK_INSTALL",
+                window="90d",
+                search_query="docker",
+                min_installs=1000,
+                include_metadata=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 62
+    assert len(captured) == 68
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -2280,6 +2451,71 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-nport-fund-holdings",
+            {
+                "dateRange": "90d",
+                "searchQuery": "BlackRock",
+                "includeAmendments": False,
+                "maxHoldingsPerFund": 10,
+                "minHoldingValueUsd": 0.0,
+                "assetCategoryFilter": "DBT",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "deribit-crypto-options-iv",
+            {
+                "currency": "ETH",
+                "optionType": "PUT",
+                "minOpenInterest": 0.0,
+                "sortBy": "MARK_IV_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "packagist-php-packages",
+            {
+                "searchQuery": "symfony",
+                "packageType": "symfony-bundle",
+                "minDownloads": 1000,
+                "includeDetails": False,
+                "excludeAbandoned": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-ndc-directory",
+            {
+                "productType": "HUMAN OTC DRUG",
+                "searchQuery": "Ibuprofen",
+                "labelerName": "",
+                "finishedOnly": False,
+                "sortBy": "DEFAULT",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-animal-vet-events",
+            {
+                "species": "Cat",
+                "searchQuery": "Vomiting",
+                "seriousOnly": False,
+                "dateRange": "5y",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "homebrew-cli-analytics",
+            {
+                "packageKind": "CASK_INSTALL",
+                "window": "90d",
+                "searchQuery": "docker",
+                "minInstalls": 1000,
+                "includeMetadata": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2340,7 +2576,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 96
+    assert len(openai_tools) == 102
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -2349,7 +2585,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 96
+    assert len(anthropic_tools) == 102
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -2424,13 +2660,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"recordId": "2026-12-16:SOFR", "rateType": "SOFR", "percentRate": 4.18, "volumeInBillions": 3297}])
         if "kraken-futures-funding" in str(request.url):
             return httpx.Response(200, json=[{"symbol": "PF_XBTUSD", "pair": "XBT:USD", "fundingRate": -0.00764882948475, "markIndexBasisBps": 0.5622}])
+        if "sec-nport-fund-holdings" in str(request.url):
+            return httpx.Response(200, json=[{"holdingId": "0001410368-26-132791:14:3133XGAY0", "cusip": "3133XGAY0", "assetCategory": "DBT", "valueUsd": 15873155.33}])
+        if "deribit-crypto-options-iv" in str(request.url):
+            return httpx.Response(200, json=[{"instrumentName": "BTC-25DEC26-40000-P", "underlyingAsset": "BTC", "markIvPct": 87.36, "openInterest": 8461.6}])
+        if "packagist-php-packages" in str(request.url):
+            return httpx.Response(200, json=[{"packageName": "laravel/framework", "packageType": "library", "totalDownloads": 658198174, "githubStars": 35424}])
+        if "openfda-ndc-directory" in str(request.url):
+            return httpx.Response(200, json=[{"productNdc": "0074-7401", "brandName": "Depakote ER", "labelerName": "AbbVie Inc.", "marketingCategory": "NDA"}])
+        if "openfda-animal-vet-events" in str(request.url):
+            return httpx.Response(200, json=[{"reportId": "USA-USFDACVM-2026-US-035715", "species": "Dog", "seriousAe": True, "activeIngredients": ["Ivermectin", "Pyrantel"]}])
+        if "homebrew-cli-analytics" in str(request.url):
+            return httpx.Response(200, json=[{"rank": 1, "packageName": "gh", "packageKind": "FORMULA_ON_REQUEST", "installsCount": 381644}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 96
-        assert len(build_langchain_tools(client)) == 96
-        assert len(build_crewai_tools(client)) == 96
+        assert len(agent_tools) == 102
+        assert len(build_langchain_tools(client)) == 102
+        assert len(build_crewai_tools(client)) == 102
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -2474,8 +2722,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 96
-        assert len(registered_map) == 96
+        assert len(names) == 102
+        assert len(registered_map) == 102
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -2544,6 +2792,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_nyfed({"rateType": "SOFR"})[0]["percentRate"] == 4.18
         _, mcp_kf = registered_map["fetch_kraken_futures_funding"]
         assert mcp_kf({"contractTag": "PERPETUAL"})[0]["symbol"] == "PF_XBTUSD"
+        _, mcp_nport = registered_map["scrape_sec_nport_holdings"]
+        assert mcp_nport({"dateRange": "30d"})[0]["cusip"] == "3133XGAY0"
+        _, mcp_deribit = registered_map["fetch_deribit_options_iv"]
+        assert mcp_deribit({"currency": "BTC"})[0]["instrumentName"] == "BTC-25DEC26-40000-P"
+        _, mcp_packagist = registered_map["search_packagist_packages"]
+        assert mcp_packagist({"searchQuery": "laravel"})[0]["packageName"] == "laravel/framework"
+        _, mcp_ndc = registered_map["search_openfda_ndc_directory"]
+        assert mcp_ndc({"productType": "ALL"})[0]["productNdc"] == "0074-7401"
+        _, mcp_vet = registered_map["search_openfda_animal_vet_events"]
+        assert mcp_vet({"species": "Dog"})[0]["reportId"] == "USA-USFDACVM-2026-US-035715"
+        _, mcp_brew = registered_map["fetch_homebrew_cli_analytics"]
+        assert mcp_brew({"packageKind": "FORMULA_ON_REQUEST"})[0]["packageName"] == "gh"
 
 
 # ---------------------------------------------------------------------------
@@ -2610,12 +2870,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-reg-a-offerings" in out
     assert "nyfed-reference-rates" in out
     assert "kraken-futures-funding" in out
+    assert "sec-nport-fund-holdings" in out
+    assert "deribit-crypto-options-iv" in out
+    assert "packagist-php-packages" in out
+    assert "openfda-ndc-directory" in out
+    assert "openfda-animal-vet-events" in out
+    assert "homebrew-cli-analytics" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 96
+    assert len(catalog_json) == 102
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -2764,6 +3030,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     kf_cost_json = json.loads(capsys.readouterr().out)
     assert kf_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-nport-fund-holdings", "--items", "1000", "--json"])
+    assert rc == 0
+    nport_cost_json = json.loads(capsys.readouterr().out)
+    assert nport_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "deribit-crypto-options-iv", "--items", "1000", "--json"])
+    assert rc == 0
+    deribit_cost_json = json.loads(capsys.readouterr().out)
+    assert deribit_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "packagist-php-packages", "--items", "1000", "--json"])
+    assert rc == 0
+    packagist_cost_json = json.loads(capsys.readouterr().out)
+    assert packagist_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "openfda-ndc-directory", "--items", "1000", "--json"])
+    assert rc == 0
+    ndc_cost_json = json.loads(capsys.readouterr().out)
+    assert ndc_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "openfda-animal-vet-events", "--items", "1000", "--json"])
+    assert rc == 0
+    vet_cost_json = json.loads(capsys.readouterr().out)
+    assert vet_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "homebrew-cli-analytics", "--items", "1000", "--json"])
+    assert rc == 0
+    brew_cost_json = json.loads(capsys.readouterr().out)
+    assert brew_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

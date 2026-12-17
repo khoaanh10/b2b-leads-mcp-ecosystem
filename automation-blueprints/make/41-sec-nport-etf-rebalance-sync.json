@@ -1,0 +1,176 @@
+{
+  "name": "41 - SEC Form NPORT-P Fund & ETF Portfolio Rebalance Sync (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-nport-fund-holdings/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dateRange\": \"30d\", \"searchQuery\": \"Vanguard\", \"includeAmendments\": true, \"maxHoldingsPerFund\": 25, \"minHoldingValueUsd\": 1000000, \"assetCategoryFilter\": \"EC\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-nport-fund-holdings synchronously via SEC EDGAR EFTS + Form NPORT-P XML parsing for mutual fund and ETF portfolio holdings."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form NPORT-P holding record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Syncs NPORT-P fund holdings to Google Sheets and sends Slack alerts for $5M+ holdings or >= 5% fund net asset allocations."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Holding ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.holdingId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_NPORT_ETF_Rebalance_Sync",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized holdingId, fundName, seriesName, issuerName, cusip, isin, assetCategory, balance, valueUsd, pctOfFundNetAssets, and filingUrl into sheet 'SEC_NPORT_ETF_Rebalance_Sync'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Value >= $5M or >= 5% Fund NAV",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.valueUsd}}",
+                      "b": "5000000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.pctOfFundNetAssets}}",
+                      "b": "5",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-nport-etf-rebalance",
+                "text": "SEC {{2.formType}} [{{2.fundName}}] | Holding: {{2.issuerName}} ({{2.cusip}}) | Cat: {{2.assetCategory}} | Value: ${{2.valueUsd}} ({{2.pctOfFundNetAssets}}% NAV) | Bal: {{2.balance}} {{2.units}} | Period: {{2.reportPeriodEnd}} | {{2.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends high-conviction Form NPORT-P fund holding alerts to Slack channel #sec-nport-etf-rebalance."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-nport-fund-holdings"
+  }
+}

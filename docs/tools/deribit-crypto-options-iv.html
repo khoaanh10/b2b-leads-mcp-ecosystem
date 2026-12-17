@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deribit Crypto Options &amp; Implied Volatility API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts &amp; USD), and 24h volume directly from the official Deribit public market data API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/deribit-crypto-options-iv.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deribit Crypto Options &amp; Implied Volatility API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts &amp; USD), and 24h volume directly from the official Deribit public market data API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/deribit-crypto-options-iv.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deribit Crypto Options &amp; Implied Volatility API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts &amp; USD), and 24h volume directly from the official Deribit public market data API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Deribit Crypto Options & Implied Volatility API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts & USD), and 24h volume directly from the official Deribit public market data API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/deribit-crypto-options-iv.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/deribit-crypto-options-iv"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Deribit Crypto Options & Implied Volatility API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Deribit Crypto Options & Implied Volatility API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/deribit-crypto-options-iv straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">102 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>deribit-crypto-options-iv</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Deribit Crypto Options &amp; Implied Volatility API</h1>
+      <p class="hero-subtitle">Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts &amp; USD), and 24h volume directly from the official Deribit public market data API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/deribit-crypto-options-iv" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/deribit-crypto-options-iv</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Multi-Currency Coverage (BTC, ETH, SOL, ALL_BTC_ETH) — Query Bitcoin, Ethereum, or Solana (with live SOL_USDC fallback) options chains, or combine BTC and ETH option books in a single run.</li><li>Parsed Option Contract Metadata — Automatically splits Deribit instrument codes (e.g., BTC-25DEC26-40000-P) into structured underlyingAsset, optionType (CALL/PUT), strikePrice, expirationCode, and ISO expirationDate.</li><li>Implied Volatility &amp; USD Notional Open Interest — Delivers markIvPct, bid/ask/mid/mark prices, openInterest contracts, computed openInterestUsd, 24h volume, and direct deribitUrl links.</li><li>Quant Screening &amp; Global Sorting — Filter by optionType and minOpenInterest, then sort globally by OPEN_INTEREST_DESC, VOLUME_USD_DESC, MARK_IV_DESC, or EXPIRY_ASC before slicing to maxRecords.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/deribit-crypto-options-iv</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>instrumentName</th><th>optionType</th><th>strikePrice</th><th>expirationDate</th><th>markIvPct</th><th>openInterestUsd</th><th>volume24hUsd</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="BTC-25DEC26-40000-P">BTC-25DEC26-40000-P</td><td class="cell-truncate" title="PUT">PUT</td><td class="cell-truncate" title="40000.0">40000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="87.36">87.36</td><td class="cell-truncate" title="391025428.42">391025428.42</td><td class="cell-truncate" title="321983.72">321983.72</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-80000-C">BTC-25DEC26-80000-C</td><td class="cell-truncate" title="CALL">CALL</td><td class="cell-truncate" title="80000.0">80000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="139.69">139.69</td><td class="cell-truncate" title="381210050.59">381210050.59</td><td class="cell-truncate" title="76.82">76.82</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-35000-P">BTC-25DEC26-35000-P</td><td class="cell-truncate" title="PUT">PUT</td><td class="cell-truncate" title="35000.0">35000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="109.57">109.57</td><td class="cell-truncate" title="355645704.96">355645704.96</td><td class="cell-truncate" title="127734.13">127734.13</td></tr>
+<tr><td class="cell-truncate" title="BTC-24SEP27-48000-P">BTC-24SEP27-48000-P</td><td class="cell-truncate" title="PUT">PUT</td><td class="cell-truncate" title="48000.0">48000.0</td><td class="cell-truncate" title="2027-09-24">2027-09-24</td><td class="cell-truncate" title="59.31">59.31</td><td class="cell-truncate" title="325040312.31">325040312.31</td><td class="cell-truncate" title="0.0">0.0</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-60000-C">BTC-25DEC26-60000-C</td><td class="cell-truncate" title="CALL">CALL</td><td class="cell-truncate" title="60000.0">60000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="89.92">89.92</td><td class="cell-truncate" title="300824694.07">300824694.07</td><td class="cell-truncate" title="4621.9">4621.9</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-45000-P">BTC-25DEC26-45000-P</td><td class="cell-truncate" title="PUT">PUT</td><td class="cell-truncate" title="45000.0">45000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="69.88">69.88</td><td class="cell-truncate" title="300048336.5">300048336.5</td><td class="cell-truncate" title="1176050.23">1176050.23</td></tr>
+<tr><td class="cell-truncate" title="BTC-24SEP27-70000-C">BTC-24SEP27-70000-C</td><td class="cell-truncate" title="CALL">CALL</td><td class="cell-truncate" title="70000.0">70000.0</td><td class="cell-truncate" title="2027-09-24">2027-09-24</td><td class="cell-truncate" title="53.72">53.72</td><td class="cell-truncate" title="304135948.71">304135948.71</td><td class="cell-truncate" title="2896.87">2896.87</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-60000-P">BTC-25DEC26-60000-P</td><td class="cell-truncate" title="PUT">PUT</td><td class="cell-truncate" title="60000.0">60000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="89.92">89.92</td><td class="cell-truncate" title="293546341.87">293546341.87</td><td class="cell-truncate" title="644118.75">644118.75</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-100000-C">BTC-25DEC26-100000-C</td><td class="cell-truncate" title="CALL">CALL</td><td class="cell-truncate" title="100000.0">100000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="172.03">172.03</td><td class="cell-truncate" title="292984072.93">292984072.93</td><td class="cell-truncate" title="0.0">0.0</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-120000-C">BTC-25DEC26-120000-C</td><td class="cell-truncate" title="CALL">CALL</td><td class="cell-truncate" title="120000.0">120000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="172.91">172.91</td><td class="cell-truncate" title="262695370.9">262695370.9</td><td class="cell-truncate" title="0.0">0.0</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-90000-C">BTC-25DEC26-90000-C</td><td class="cell-truncate" title="CALL">CALL</td><td class="cell-truncate" title="90000.0">90000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="160.1">160.1</td><td class="cell-truncate" title="259950392.35">259950392.35</td><td class="cell-truncate" title="57.45">57.45</td></tr>
+<tr><td class="cell-truncate" title="BTC-25DEC26-50000-P">BTC-25DEC26-50000-P</td><td class="cell-truncate" title="PUT">PUT</td><td class="cell-truncate" title="50000.0">50000.0</td><td class="cell-truncate" title="2026-12-25">2026-12-25</td><td class="cell-truncate" title="63.69">63.69</td><td class="cell-truncate" title="237043222.92">237043222.92</td><td class="cell-truncate" title="300562.37">300562.37</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-40000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 40000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 87.36,
+    &quot;bidPrice&quot;: 0.007,
+    &quot;askPrice&quot;: 0.0075,
+    &quot;midPrice&quot;: 0.00725,
+    &quot;markPrice&quot;: 0.00732252,
+    &quot;openInterest&quot;: 8461.6,
+    &quot;openInterestUsd&quot;: 391025428.42,
+    &quot;volume24h&quot;: 535.3,
+    &quot;volume24hUsd&quot;: 321983.72,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-40000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-80000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 80000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 139.69,
+    &quot;bidPrice&quot;: 0.0001,
+    &quot;askPrice&quot;: 0.0004,
+    &quot;midPrice&quot;: 0.00025,
+    &quot;markPrice&quot;: 0.00025748,
+    &quot;openInterest&quot;: 8249.2,
+    &quot;openInterestUsd&quot;: 381210050.59,
+    &quot;volume24h&quot;: 8.5,
+    &quot;volume24hUsd&quot;: 76.82,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-80000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-35000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 35000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 109.57,
+    &quot;bidPrice&quot;: 0.002,
+    &quot;askPrice&quot;: 0.0024,
+    &quot;midPrice&quot;: 0.0022,
+    &quot;markPrice&quot;: 0.00216788,
+    &quot;openInterest&quot;: 7696.0,
+    &quot;openInterestUsd&quot;: 355645704.96,
+    &quot;volume24h&quot;: 361.8,
+    &quot;volume24hUsd&quot;: 127734.13,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-35000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-24SEP27-48000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 48000.0,
+    &quot;expirationDate&quot;: &quot;2027-09-24&quot;,
+    &quot;expirationCode&quot;: &quot;24SEP27&quot;,
+    &quot;underlyingPrice&quot;: 47455.99,
+    &quot;markIvPct&quot;: 59.31,
+    &quot;bidPrice&quot;: 0.211,
+    &quot;askPrice&quot;: 0.2135,
+    &quot;midPrice&quot;: 0.21225,
+    &quot;markPrice&quot;: 0.21203193,
+    &quot;openInterest&quot;: 6849.3,
+    &quot;openInterestUsd&quot;: 325040312.31,
+    &quot;volume24h&quot;: 0.0,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-24SEP27-48000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-60000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 60000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 89.92,
+    &quot;bidPrice&quot;: 0.001,
+    &quot;askPrice&quot;: 0.0014,
+    &quot;midPrice&quot;: 0.0012,
+    &quot;markPrice&quot;: 0.00120444,
+    &quot;openInterest&quot;: 6509.7,
+    &quot;openInterestUsd&quot;: 300824694.07,
+    &quot;volume24h&quot;: 119.2,
+    &quot;volume24hUsd&quot;: 4621.9,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-60000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-45000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 45000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 69.88,
+    &quot;bidPrice&quot;: 0.0275,
+    &quot;askPrice&quot;: 0.028,
+    &quot;midPrice&quot;: 0.02775,
+    &quot;markPrice&quot;: 0.02790893,
+    &quot;openInterest&quot;: 6492.9,
+    &quot;openInterestUsd&quot;: 300048336.5,
+    &quot;volume24h&quot;: 680.0,
+    &quot;volume24hUsd&quot;: 1176050.23,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-45000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-24SEP27-70000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 70000.0,
+    &quot;expirationDate&quot;: &quot;2027-09-24&quot;,
+    &quot;expirationCode&quot;: &quot;24SEP27&quot;,
+    &quot;underlyingPrice&quot;: 47455.99,
+    &quot;markIvPct&quot;: 53.72,
+    &quot;bidPrice&quot;: 0.0635,
+    &quot;askPrice&quot;: 0.0655,
+    &quot;midPrice&quot;: 0.0645,
+    &quot;markPrice&quot;: 0.06471363,
+    &quot;openInterest&quot;: 6408.8,
+    &quot;openInterestUsd&quot;: 304135948.71,
+    &quot;volume24h&quot;: 1.1,
+    &quot;volume24hUsd&quot;: 2896.87,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-24SEP27-70000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-60000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 60000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 89.92,
+    &quot;bidPrice&quot;: 0.297,
+    &quot;askPrice&quot;: 0.3015,
+    &quot;midPrice&quot;: 0.29925,
+    &quot;markPrice&quot;: 0.29958929,
+    &quot;openInterest&quot;: 6352.2,
+    &quot;openInterestUsd&quot;: 293546341.87,
+    &quot;volume24h&quot;: 44.4,
+    &quot;volume24hUsd&quot;: 644118.75,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-60000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-100000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 100000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.27,
+    &quot;markIvPct&quot;: 172.03,
+    &quot;bidPrice&quot;: null,
+    &quot;askPrice&quot;: 0.0002,
+    &quot;midPrice&quot;: null,
+    &quot;markPrice&quot;: 9.249e-05,
+    &quot;openInterest&quot;: 6340.1,
+    &quot;openInterestUsd&quot;: 292984072.93,
+    &quot;volume24h&quot;: 0.0,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-100000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-120000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 120000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 172.91,
+    &quot;bidPrice&quot;: null,
+    &quot;askPrice&quot;: 0.0001,
+    &quot;midPrice&quot;: null,
+    &quot;markPrice&quot;: 6.02e-06,
+    &quot;openInterest&quot;: 5684.6,
+    &quot;openInterestUsd&quot;: 262695370.9,
+    &quot;volume24h&quot;: 0.0,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-120000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-90000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 90000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 160.1,
+    &quot;bidPrice&quot;: 0.0001,
+    &quot;askPrice&quot;: 0.0003,
+    &quot;midPrice&quot;: 0.0002,
+    &quot;markPrice&quot;: 0.00018071,
+    &quot;openInterest&quot;: 5625.2,
+    &quot;openInterestUsd&quot;: 259950392.35,
+    &quot;volume24h&quot;: 12.0,
+    &quot;volume24hUsd&quot;: 57.45,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-90000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-50000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 50000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 63.69,
+    &quot;bidPrice&quot;: 0.0905,
+    &quot;askPrice&quot;: 0.0935,
+    &quot;midPrice&quot;: 0.092,
+    &quot;markPrice&quot;: 0.09233084,
+    &quot;openInterest&quot;: 5129.5,
+    &quot;openInterestUsd&quot;: 237043222.92,
+    &quot;volume24h&quot;: 63.7,
+    &quot;volume24hUsd&quot;: 300562.37,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-50000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-20000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 20000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.27,
+    &quot;markIvPct&quot;: 221.53,
+    &quot;bidPrice&quot;: 0.0002,
+    &quot;askPrice&quot;: 0.0004,
+    &quot;midPrice&quot;: 0.0003,
+    &quot;markPrice&quot;: 0.00028326,
+    &quot;openInterest&quot;: 4714.9,
+    &quot;openInterestUsd&quot;: 217881516.92,
+    &quot;volume24h&quot;: 101.1,
+    &quot;volume24hUsd&quot;: 918.12,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-20000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-44000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 44000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 72.74,
+    &quot;bidPrice&quot;: 0.021,
+    &quot;askPrice&quot;: 0.0215,
+    &quot;midPrice&quot;: 0.02125,
+    &quot;markPrice&quot;: 0.02126839,
+    &quot;openInterest&quot;: 4473.4,
+    &quot;openInterestUsd&quot;: 206723687.18,
+    &quot;volume24h&quot;: 405.8,
+    &quot;volume24hUsd&quot;: 563122.04,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-44000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-88000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 88000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 155.36,
+    &quot;bidPrice&quot;: 0.0001,
+    &quot;askPrice&quot;: 0.0003,
+    &quot;midPrice&quot;: 0.0002,
+    &quot;markPrice&quot;: 0.00018083,
+    &quot;openInterest&quot;: 4238.1,
+    &quot;openInterestUsd&quot;: 195850060.06,
+    &quot;volume24h&quot;: 25.8,
+    &quot;volume24hUsd&quot;: 235.51,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-88000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-29JAN27-42000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 42000.0,
+    &quot;expirationDate&quot;: &quot;2027-01-29&quot;,
+    &quot;expirationCode&quot;: &quot;29JAN27&quot;,
+    &quot;underlyingPrice&quot;: 46288.64,
+    &quot;markIvPct&quot;: 70.86,
+    &quot;bidPrice&quot;: 0.052,
+    &quot;askPrice&quot;: 0.053,
+    &quot;midPrice&quot;: 0.0525,
+    &quot;markPrice&quot;: 0.05276867,
+    &quot;openInterest&quot;: 4055.7,
+    &quot;openInterestUsd&quot;: 187732837.25,
+    &quot;volume24h&quot;: 88.7,
+    &quot;volume24hUsd&quot;: 252087.21,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-29JAN27-42000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-55000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 55000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 72.77,
+    &quot;bidPrice&quot;: 0.19,
+    &quot;askPrice&quot;: 0.1945,
+    &quot;midPrice&quot;: 0.19225,
+    &quot;markPrice&quot;: 0.19249104,
+    &quot;openInterest&quot;: 3562.6,
+    &quot;openInterestUsd&quot;: 164634016.18,
+    &quot;volume24h&quot;: 82.8,
+    &quot;volume24hUsd&quot;: 958077.95,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-55000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-29JAN27-50000-P&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;PUT&quot;,
+    &quot;strikePrice&quot;: 50000.0,
+    &quot;expirationDate&quot;: &quot;2027-01-29&quot;,
+    &quot;expirationCode&quot;: &quot;29JAN27&quot;,
+    &quot;underlyingPrice&quot;: 46288.64,
+    &quot;markIvPct&quot;: 62.49,
+    &quot;bidPrice&quot;: 0.133,
+    &quot;askPrice&quot;: 0.1355,
+    &quot;midPrice&quot;: 0.13425,
+    &quot;markPrice&quot;: 0.13415961,
+    &quot;openInterest&quot;: 3375.0,
+    &quot;openInterestUsd&quot;: 156224160.0,
+    &quot;volume24h&quot;: 0.0,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-29JAN27-50000-P&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-62000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 62000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 97.92,
+    &quot;bidPrice&quot;: 0.001,
+    &quot;askPrice&quot;: 0.0012,
+    &quot;midPrice&quot;: 0.0011,
+    &quot;markPrice&quot;: 0.00110907,
+    &quot;openInterest&quot;: 3349.2,
+    &quot;openInterestUsd&quot;: 154772426.59,
+    &quot;volume24h&quot;: 557.5,
+    &quot;volume24hUsd&quot;: 22607.66,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-62000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  },
+  {
+    &quot;instrumentName&quot;: &quot;BTC-25DEC26-70000-C&quot;,
+    &quot;underlyingAsset&quot;: &quot;BTC&quot;,
+    &quot;optionType&quot;: &quot;CALL&quot;,
+    &quot;strikePrice&quot;: 70000.0,
+    &quot;expirationDate&quot;: &quot;2026-12-25&quot;,
+    &quot;expirationCode&quot;: &quot;25DEC26&quot;,
+    &quot;underlyingPrice&quot;: 46211.76,
+    &quot;markIvPct&quot;: 116.79,
+    &quot;bidPrice&quot;: 0.0003,
+    &quot;askPrice&quot;: 0.0007,
+    &quot;midPrice&quot;: 0.0005,
+    &quot;markPrice&quot;: 0.00045921,
+    &quot;openInterest&quot;: 3332.9,
+    &quot;openInterestUsd&quot;: 154019174.9,
+    &quot;volume24h&quot;: 12.7,
+    &quot;volume24hUsd&quot;: 326.81,
+    &quot;deribitUrl&quot;: &quot;https://www.deribit.com/options/BTC/BTC-25DEC26-70000-C&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:57:13.617734+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/deribit-crypto-options-iv</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~deribit-crypto-options-iv/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;currency&quot;: &quot;BTC&quot;, &quot;optionType&quot;: &quot;ALL&quot;, &quot;minOpenInterest&quot;: 10, &quot;sortBy&quot;: &quot;OPEN_INTEREST_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;currency&quot;: &quot;BTC&quot;,
+  &quot;optionType&quot;: &quot;ALL&quot;,
+  &quot;minOpenInterest&quot;: 10,
+  &quot;sortBy&quot;: &quot;OPEN_INTEREST_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/deribit-crypto-options-iv&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;currency&quot;: &quot;BTC&quot;,
+  &quot;optionType&quot;: &quot;ALL&quot;,
+  &quot;minOpenInterest&quot;: 10,
+  &quot;sortBy&quot;: &quot;OPEN_INTEREST_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/deribit-crypto-options-iv&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~deribit-crypto-options-iv/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;currency&quot;: &quot;BTC&quot;,
+  &quot;optionType&quot;: &quot;ALL&quot;,
+  &quot;minOpenInterest&quot;: 10,
+  &quot;sortBy&quot;: &quot;OPEN_INTEREST_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run deribit-crypto-options-iv&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~deribit-crypto-options-iv/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;currency&quot;: &quot;BTC&quot;,
+      &quot;optionType&quot;: &quot;ALL&quot;,
+      &quot;minOpenInterest&quot;: 10,
+      &quot;sortBy&quot;: &quot;OPEN_INTEREST_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/deribit-crypto-options-iv&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>deribit-crypto-options-iv</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">currency</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="BTC">BTC</td><td>Option underlying currency to query from Deribit (&#x27;BTC&#x27;, &#x27;ETH&#x27;, &#x27;SOL&#x27;, or &#x27;ALL_BTC_ETH&#x27; to combine both BTC and ETH option chains).</td></tr>
+<tr><td class="cell-mono">optionType</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter contracts by option right: &#x27;ALL&#x27; (both calls and puts), &#x27;CALL&#x27; only, or &#x27;PUT&#x27; only.</td></tr>
+<tr><td class="cell-mono">minOpenInterest</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="10">10</td><td>Minimum contract open interest required to include an option contract (0 to 1,000,000,000). Set to 0 to include zero-OI contracts.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="OPEN_INTEREST_DESC">OPEN_INTEREST_DESC</td><td>Ranking order applied before slicing to maxRecords: open interest descending, 24h USD volume descending, mark IV (%) descending, or nearest expiration ascending.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized Deribit option contract records to push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized Deribit option contract record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Deribit Crypto Options &amp; Implied Volatility API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Deribit Crypto Options &amp; Implied Volatility API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/deribit-crypto-options-iv straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Deribit Crypto Options &amp; Implied Volatility API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/deribit-crypto-options-iv" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 102 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="kraken-futures-funding.html">Kraken Futures Perpetual Funding Rates, OI &amp; Basis API</a></h3>
+    <p>Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="kraken-futures-funding.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/kraken-futures-funding" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="kraken-spot-markets.html">Kraken Pro Spot Orderbook, VWAP &amp; Volume API</a></h3>
+    <p>Extract live Kraken Pro spot trading pairs, top-of-book bid/ask spreads in basis points (spreadBps), 24h OHLCV, VWAP, trade counts, base/quote volume, and margin leverage limits directly from the official Kraken Spot Public REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="kraken-spot-markets.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/kraken-spot-markets" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="coinbase-spot-market.html">Coinbase Spot Market Data &amp; Volume API</a></h3>
+    <p>Extract live spot market listings, 24-hour OHLC pricing, 24h/30d spot and institutional RFQ volumes, and USD-normalized liquidity directly from the official Coinbase Exchange Public REST API with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="coinbase-spot-market.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/coinbase-spot-market" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 102 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "instrumentName": "BTC-25DEC26-40000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 40000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 87.36,
+    "bidPrice": 0.007,
+    "askPrice": 0.0075,
+    "midPrice": 0.00725,
+    "markPrice": 0.00732252,
+    "openInterest": 8461.6,
+    "openInterestUsd": 391025428.42,
+    "volume24h": 535.3,
+    "volume24hUsd": 321983.72,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-40000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-80000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 80000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 139.69,
+    "bidPrice": 0.0001,
+    "askPrice": 0.0004,
+    "midPrice": 0.00025,
+    "markPrice": 0.00025748,
+    "openInterest": 8249.2,
+    "openInterestUsd": 381210050.59,
+    "volume24h": 8.5,
+    "volume24hUsd": 76.82,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-80000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-35000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 35000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 109.57,
+    "bidPrice": 0.002,
+    "askPrice": 0.0024,
+    "midPrice": 0.0022,
+    "markPrice": 0.00216788,
+    "openInterest": 7696.0,
+    "openInterestUsd": 355645704.96,
+    "volume24h": 361.8,
+    "volume24hUsd": 127734.13,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-35000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-24SEP27-48000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 48000.0,
+    "expirationDate": "2027-09-24",
+    "expirationCode": "24SEP27",
+    "underlyingPrice": 47455.99,
+    "markIvPct": 59.31,
+    "bidPrice": 0.211,
+    "askPrice": 0.2135,
+    "midPrice": 0.21225,
+    "markPrice": 0.21203193,
+    "openInterest": 6849.3,
+    "openInterestUsd": 325040312.31,
+    "volume24h": 0.0,
+    "volume24hUsd": 0.0,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-24SEP27-48000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-60000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 60000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 89.92,
+    "bidPrice": 0.001,
+    "askPrice": 0.0014,
+    "midPrice": 0.0012,
+    "markPrice": 0.00120444,
+    "openInterest": 6509.7,
+    "openInterestUsd": 300824694.07,
+    "volume24h": 119.2,
+    "volume24hUsd": 4621.9,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-60000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-45000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 45000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 69.88,
+    "bidPrice": 0.0275,
+    "askPrice": 0.028,
+    "midPrice": 0.02775,
+    "markPrice": 0.02790893,
+    "openInterest": 6492.9,
+    "openInterestUsd": 300048336.5,
+    "volume24h": 680.0,
+    "volume24hUsd": 1176050.23,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-45000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-24SEP27-70000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 70000.0,
+    "expirationDate": "2027-09-24",
+    "expirationCode": "24SEP27",
+    "underlyingPrice": 47455.99,
+    "markIvPct": 53.72,
+    "bidPrice": 0.0635,
+    "askPrice": 0.0655,
+    "midPrice": 0.0645,
+    "markPrice": 0.06471363,
+    "openInterest": 6408.8,
+    "openInterestUsd": 304135948.71,
+    "volume24h": 1.1,
+    "volume24hUsd": 2896.87,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-24SEP27-70000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-60000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 60000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 89.92,
+    "bidPrice": 0.297,
+    "askPrice": 0.3015,
+    "midPrice": 0.29925,
+    "markPrice": 0.29958929,
+    "openInterest": 6352.2,
+    "openInterestUsd": 293546341.87,
+    "volume24h": 44.4,
+    "volume24hUsd": 644118.75,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-60000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-100000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 100000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.27,
+    "markIvPct": 172.03,
+    "bidPrice": null,
+    "askPrice": 0.0002,
+    "midPrice": null,
+    "markPrice": 9.249e-05,
+    "openInterest": 6340.1,
+    "openInterestUsd": 292984072.93,
+    "volume24h": 0.0,
+    "volume24hUsd": 0.0,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-100000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-120000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 120000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 172.91,
+    "bidPrice": null,
+    "askPrice": 0.0001,
+    "midPrice": null,
+    "markPrice": 6.02e-06,
+    "openInterest": 5684.6,
+    "openInterestUsd": 262695370.9,
+    "volume24h": 0.0,
+    "volume24hUsd": 0.0,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-120000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-90000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 90000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 160.1,
+    "bidPrice": 0.0001,
+    "askPrice": 0.0003,
+    "midPrice": 0.0002,
+    "markPrice": 0.00018071,
+    "openInterest": 5625.2,
+    "openInterestUsd": 259950392.35,
+    "volume24h": 12.0,
+    "volume24hUsd": 57.45,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-90000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-50000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 50000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 63.69,
+    "bidPrice": 0.0905,
+    "askPrice": 0.0935,
+    "midPrice": 0.092,
+    "markPrice": 0.09233084,
+    "openInterest": 5129.5,
+    "openInterestUsd": 237043222.92,
+    "volume24h": 63.7,
+    "volume24hUsd": 300562.37,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-50000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-20000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 20000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.27,
+    "markIvPct": 221.53,
+    "bidPrice": 0.0002,
+    "askPrice": 0.0004,
+    "midPrice": 0.0003,
+    "markPrice": 0.00028326,
+    "openInterest": 4714.9,
+    "openInterestUsd": 217881516.92,
+    "volume24h": 101.1,
+    "volume24hUsd": 918.12,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-20000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-44000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 44000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 72.74,
+    "bidPrice": 0.021,
+    "askPrice": 0.0215,
+    "midPrice": 0.02125,
+    "markPrice": 0.02126839,
+    "openInterest": 4473.4,
+    "openInterestUsd": 206723687.18,
+    "volume24h": 405.8,
+    "volume24hUsd": 563122.04,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-44000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-88000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 88000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 155.36,
+    "bidPrice": 0.0001,
+    "askPrice": 0.0003,
+    "midPrice": 0.0002,
+    "markPrice": 0.00018083,
+    "openInterest": 4238.1,
+    "openInterestUsd": 195850060.06,
+    "volume24h": 25.8,
+    "volume24hUsd": 235.51,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-88000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-29JAN27-42000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 42000.0,
+    "expirationDate": "2027-01-29",
+    "expirationCode": "29JAN27",
+    "underlyingPrice": 46288.64,
+    "markIvPct": 70.86,
+    "bidPrice": 0.052,
+    "askPrice": 0.053,
+    "midPrice": 0.0525,
+    "markPrice": 0.05276867,
+    "openInterest": 4055.7,
+    "openInterestUsd": 187732837.25,
+    "volume24h": 88.7,
+    "volume24hUsd": 252087.21,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-29JAN27-42000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-55000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 55000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 72.77,
+    "bidPrice": 0.19,
+    "askPrice": 0.1945,
+    "midPrice": 0.19225,
+    "markPrice": 0.19249104,
+    "openInterest": 3562.6,
+    "openInterestUsd": 164634016.18,
+    "volume24h": 82.8,
+    "volume24hUsd": 958077.95,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-55000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-29JAN27-50000-P",
+    "underlyingAsset": "BTC",
+    "optionType": "PUT",
+    "strikePrice": 50000.0,
+    "expirationDate": "2027-01-29",
+    "expirationCode": "29JAN27",
+    "underlyingPrice": 46288.64,
+    "markIvPct": 62.49,
+    "bidPrice": 0.133,
+    "askPrice": 0.1355,
+    "midPrice": 0.13425,
+    "markPrice": 0.13415961,
+    "openInterest": 3375.0,
+    "openInterestUsd": 156224160.0,
+    "volume24h": 0.0,
+    "volume24hUsd": 0.0,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-29JAN27-50000-P",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-62000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 62000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 97.92,
+    "bidPrice": 0.001,
+    "askPrice": 0.0012,
+    "midPrice": 0.0011,
+    "markPrice": 0.00110907,
+    "openInterest": 3349.2,
+    "openInterestUsd": 154772426.59,
+    "volume24h": 557.5,
+    "volume24hUsd": 22607.66,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-62000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  },
+  {
+    "instrumentName": "BTC-25DEC26-70000-C",
+    "underlyingAsset": "BTC",
+    "optionType": "CALL",
+    "strikePrice": 70000.0,
+    "expirationDate": "2026-12-25",
+    "expirationCode": "25DEC26",
+    "underlyingPrice": 46211.76,
+    "markIvPct": 116.79,
+    "bidPrice": 0.0003,
+    "askPrice": 0.0007,
+    "midPrice": 0.0005,
+    "markPrice": 0.00045921,
+    "openInterest": 3332.9,
+    "openInterestUsd": 154019174.9,
+    "volume24h": 12.7,
+    "volume24hUsd": 326.81,
+    "deribitUrl": "https://www.deribit.com/options/BTC/BTC-25DEC26-70000-C",
+    "scrapedAt": "2026-12-17T17:57:13.617734+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'deribit-crypto-options-iv-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

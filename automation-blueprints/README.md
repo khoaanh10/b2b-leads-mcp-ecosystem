@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 96 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 102 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 47 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 40 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 50 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 43 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (47 Ready-to-Import Blueprints)
+## 1. n8n Workflows (50 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -70,10 +70,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 45 | [`45-sec-form-144-nyfed-quant-desk.json`](./n8n/45-sec-form-144-nyfed-quant-desk.json) | `sec-form-144-insider-sales`, `nyfed-reference-rates` | Daily parallel SEC Form 144 planned insider stock sales & executing brokers + official NY Fed SOFR/EFFR/OBFR/TGCR/BGCR/SOFRAI reference rates quant desk feed to Sheets & Slack |
 | 46 | [`46-kraken-futures-funding-arbitrage.json`](./n8n/46-kraken-futures-funding-arbitrage.json) | `kraken-futures-funding` | Hourly Kraken Futures perpetual annualized funding carry APR, mark-index basis (`markIndexBasisBps`), open interest & 24h USD quote volume arbitrage monitor to Sheets & Slack |
 | 47 | [`47-apple-podcasts-reg-a-dealflow.json`](./n8n/47-apple-podcasts-reg-a-dealflow.json) | `apple-podcasts-top-charts`, `sec-reg-a-offerings` | Daily parallel Apple Podcasts Business top charts + RSS `feedUrl` enrichment alongside SEC Regulation A+ Form 1-A Tier 1/Tier 2 dealflow monitor to Sheets & Slack |
+| 48 | [`48-sec-nport-deribit-quant-hedge-feed.json`](./n8n/48-sec-nport-deribit-quant-hedge-feed.json) | `sec-nport-fund-holdings`, `deribit-crypto-options-iv` | Daily parallel SEC Form NPORT-P mutual fund & ETF portfolio holdings + Deribit BTC/ETH options chains & mark implied volatility quant hedge feed to Sheets & Slack |
+| 49 | [`49-fda-ndc-vet-pharma-monitoring.json`](./n8n/49-fda-ndc-vet-pharma-monitoring.json) | `openfda-ndc-directory`, `openfda-animal-vet-events` | Daily parallel OpenFDA Drug NDC Directory finished Rx product launches + serious OpenFDA Animal & Veterinary adverse event safety alerts to Sheets & Slack |
+| 50 | [`50-packagist-homebrew-devtools-vc.json`](./n8n/50-packagist-homebrew-devtools-vc.json) | `packagist-php-packages`, `homebrew-cli-analytics` | Weekly parallel Packagist PHP Composer download velocity & maintainers + Homebrew CLI install rankings & metadata DevTools VC scouting feed to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (40 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (43 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -117,6 +120,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 38 | [`38-sec-form-144-insider-selling-crm.json`](./make/38-sec-form-144-insider-selling-crm.json) | `sec-form-144-insider-sales` | HTTP -> Iterator -> Router (Form 144 Insider Sales CRM Sheet + >=$1M / >=0.1% Outstanding Slack Alert) |
 | 39 | [`39-nyfed-sofr-ecb-fx-treasury-sync.json`](./make/39-nyfed-sofr-ecb-fx-treasury-sync.json) | `nyfed-reference-rates`, `frankfurter-ecb-fx-rates` | NY Fed Rates HTTP -> ECB FX HTTP -> Iterator -> Router (Treasury Ledger Sheet + SOFR/EFFR/SOFRAI + Top FX Mover Slack Alert) |
 | 40 | [`40-sec-reg-a-issuer-outreach.json`](./make/40-sec-reg-a-issuer-outreach.json) | `sec-reg-a-offerings` | HTTP -> Iterator -> Router (SEC Reg A+ Issuer Outreach Sheet + >=$5M / Tier 2 Offering Slack Alert) |
+| 41 | [`41-sec-nport-etf-rebalance-sync.json`](./make/41-sec-nport-etf-rebalance-sync.json) | `sec-nport-fund-holdings` | HTTP -> Iterator -> Router (NPORT-P ETF Rebalance Sheet + >=$5M / >=5% NAV Holding Slack Alert) |
+| 42 | [`42-deribit-iv-options-slack-alerts.json`](./make/42-deribit-iv-options-slack-alerts.json) | `deribit-crypto-options-iv` | HTTP -> Iterator -> Router (Deribit Options IV Sheet + >=80% Mark IV / >=$100M OI Slack Alert) |
+| 43 | [`43-openfda-ndc-pharma-crm.json`](./make/43-openfda-ndc-pharma-crm.json) | `openfda-ndc-directory` | HTTP -> Iterator -> Router (OpenFDA NDC Pharma CRM Sheet + NDA/BLA Drug Launch Slack Alert) |
 
 ---
 
@@ -138,9 +144,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (71 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (77 APIs)
 
-All 71 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 77 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -217,8 +223,14 @@ All 71 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 69 | `sec-reg-a-offerings` | `$3.50` | `{"dateRange": "90d", "searchQuery": "", "includeAmendments": true, "tierFilter": "ALL", "minAggregateOfferingUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/sec-reg-a-offerings.html) · [Store](https://apify.com/murmuring_booth/sec-reg-a-offerings) |
 | 70 | `nyfed-reference-rates` | `$2.00` | `{"rateType": "ALL", "lookbackDays": 30, "maxRecords": 20}` | [Docs](../docs/tools/nyfed-reference-rates.html) · [Store](https://apify.com/murmuring_booth/nyfed-reference-rates) |
 | 71 | `kraken-futures-funding` | `$2.00` | `{"contractTag": "PERPETUAL", "quoteFilter": "USD", "excludeSuspended": true, "minVolumeQuoteUsd": 0, "sortBy": "VOLUME_QUOTE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/kraken-futures-funding.html) · [Store](https://apify.com/murmuring_booth/kraken-futures-funding) |
+| 72 | `sec-nport-fund-holdings` | `$3.50` | `{"dateRange": "30d", "searchQuery": "", "includeAmendments": true, "maxHoldingsPerFund": 25, "minHoldingValueUsd": 0, "assetCategoryFilter": "", "maxRecords": 20}` | [Docs](../docs/tools/sec-nport-fund-holdings.html) · [Store](https://apify.com/murmuring_booth/sec-nport-fund-holdings) |
+| 73 | `deribit-crypto-options-iv` | `$2.00` | `{"currency": "BTC", "optionType": "ALL", "minOpenInterest": 10, "sortBy": "OPEN_INTEREST_DESC", "maxRecords": 20}` | [Docs](../docs/tools/deribit-crypto-options-iv.html) · [Store](https://apify.com/murmuring_booth/deribit-crypto-options-iv) |
+| 74 | `packagist-php-packages` | `$2.00` | `{"searchQuery": "laravel", "packageType": "", "minDownloads": 1000, "includeDetails": true, "excludeAbandoned": true, "maxRecords": 20}` | [Docs](../docs/tools/packagist-php-packages.html) · [Store](https://apify.com/murmuring_booth/packagist-php-packages) |
+| 75 | `openfda-ndc-directory` | `$2.00` | `{"productType": "ALL", "searchQuery": "", "labelerName": "", "finishedOnly": true, "sortBy": "DEFAULT", "maxRecords": 20}` | [Docs](../docs/tools/openfda-ndc-directory.html) · [Store](https://apify.com/murmuring_booth/openfda-ndc-directory) |
+| 76 | `openfda-animal-vet-events` | `$2.00` | `{"species": "ALL", "searchQuery": "", "seriousOnly": false, "dateRange": "5y", "maxRecords": 20}` | [Docs](../docs/tools/openfda-animal-vet-events.html) · [Store](https://apify.com/murmuring_booth/openfda-animal-vet-events) |
+| 77 | `homebrew-cli-analytics` | `$2.00` | `{"packageKind": "FORMULA_ON_REQUEST", "window": "30d", "searchQuery": "", "minInstalls": 1000, "includeMetadata": true, "maxRecords": 20}` | [Docs](../docs/tools/homebrew-cli-analytics.html) · [Store](https://apify.com/murmuring_booth/homebrew-cli-analytics) |
 
 ---
 
-## Explore All 96 Commercial Actors
+## Explore All 102 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

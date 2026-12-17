@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 96 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 102 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 96 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 102 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 96 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 102 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 96 Typed Convenience Methods ---
+    # --- 102 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2607,9 +2607,157 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_nport_holdings(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        include_amendments: bool | None = None,
+        max_holdings_per_fund: int | None = None,
+        min_holding_value_usd: float | None = None,
+        asset_category_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-nport-fund-holdings`` for SEC EDGAR Form NPORT-P mutual fund & ETF portfolio holdings."""
+        return self.run_actor(
+            "sec-nport-fund-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                include_amendments=include_amendments,
+                max_holdings_per_fund=max_holdings_per_fund,
+                min_holding_value_usd=min_holding_value_usd,
+                asset_category_filter=asset_category_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_deribit_options_iv(
+        self,
+        *,
+        currency: str | None = None,
+        option_type: str | None = None,
+        min_open_interest: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``deribit-crypto-options-iv`` for Deribit crypto options chains, implied volatility & open interest."""
+        return self.run_actor(
+            "deribit-crypto-options-iv",
+            _clean_camel_kwargs(
+                extra_input,
+                currency=currency,
+                option_type=option_type,
+                min_open_interest=min_open_interest,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def search_packagist_packages(
+        self,
+        *,
+        search_query: str | None = None,
+        package_type: str | None = None,
+        min_downloads: int | None = None,
+        include_details: bool | None = None,
+        exclude_abandoned: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``packagist-php-packages`` for Packagist PHP Composer packages, download velocity & maintainers."""
+        return self.run_actor(
+            "packagist-php-packages",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                package_type=package_type,
+                min_downloads=min_downloads,
+                include_details=include_details,
+                exclude_abandoned=exclude_abandoned,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_ndc_directory(
+        self,
+        *,
+        product_type: str | None = None,
+        search_query: str | None = None,
+        labeler_name: str | None = None,
+        finished_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-ndc-directory`` for US FDA Drug NDC Directory products, labelers & active ingredients."""
+        return self.run_actor(
+            "openfda-ndc-directory",
+            _clean_camel_kwargs(
+                extra_input,
+                product_type=product_type,
+                search_query=search_query,
+                labeler_name=labeler_name,
+                finished_only=finished_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_animal_vet_events(
+        self,
+        *,
+        species: str | None = None,
+        search_query: str | None = None,
+        serious_only: bool | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-animal-vet-events`` for US FDA Animal & Veterinary adverse event safety reports."""
+        return self.run_actor(
+            "openfda-animal-vet-events",
+            _clean_camel_kwargs(
+                extra_input,
+                species=species,
+                search_query=search_query,
+                serious_only=serious_only,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_homebrew_cli_analytics(
+        self,
+        *,
+        package_kind: str | None = None,
+        window: str | None = None,
+        search_query: str | None = None,
+        min_installs: int | None = None,
+        include_metadata: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``homebrew-cli-analytics`` for Homebrew CLI formula & cask install analytics and metadata."""
+        return self.run_actor(
+            "homebrew-cli-analytics",
+            _clean_camel_kwargs(
+                extra_input,
+                package_kind=package_kind,
+                window=window,
+                search_query=search_query,
+                min_installs=min_installs,
+                include_metadata=include_metadata,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 96 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 102 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2702,7 +2850,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 96 Async Typed Convenience Methods ---
+    # --- 102 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -4985,6 +5133,154 @@ class AsyncB2BLeadsClient(_BaseClient):
                 exclude_suspended=exclude_suspended,
                 min_volume_quote_usd=min_volume_quote_usd,
                 sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_nport_holdings(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        include_amendments: bool | None = None,
+        max_holdings_per_fund: int | None = None,
+        min_holding_value_usd: float | None = None,
+        asset_category_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-nport-fund-holdings`` for SEC EDGAR Form NPORT-P mutual fund & ETF portfolio holdings."""
+        return await self.run_actor(
+            "sec-nport-fund-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                include_amendments=include_amendments,
+                max_holdings_per_fund=max_holdings_per_fund,
+                min_holding_value_usd=min_holding_value_usd,
+                asset_category_filter=asset_category_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_deribit_options_iv(
+        self,
+        *,
+        currency: str | None = None,
+        option_type: str | None = None,
+        min_open_interest: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``deribit-crypto-options-iv`` for Deribit crypto options chains, implied volatility & open interest."""
+        return await self.run_actor(
+            "deribit-crypto-options-iv",
+            _clean_camel_kwargs(
+                extra_input,
+                currency=currency,
+                option_type=option_type,
+                min_open_interest=min_open_interest,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_packagist_packages(
+        self,
+        *,
+        search_query: str | None = None,
+        package_type: str | None = None,
+        min_downloads: int | None = None,
+        include_details: bool | None = None,
+        exclude_abandoned: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``packagist-php-packages`` for Packagist PHP Composer packages, download velocity & maintainers."""
+        return await self.run_actor(
+            "packagist-php-packages",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                package_type=package_type,
+                min_downloads=min_downloads,
+                include_details=include_details,
+                exclude_abandoned=exclude_abandoned,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_ndc_directory(
+        self,
+        *,
+        product_type: str | None = None,
+        search_query: str | None = None,
+        labeler_name: str | None = None,
+        finished_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-ndc-directory`` for US FDA Drug NDC Directory products, labelers & active ingredients."""
+        return await self.run_actor(
+            "openfda-ndc-directory",
+            _clean_camel_kwargs(
+                extra_input,
+                product_type=product_type,
+                search_query=search_query,
+                labeler_name=labeler_name,
+                finished_only=finished_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_animal_vet_events(
+        self,
+        *,
+        species: str | None = None,
+        search_query: str | None = None,
+        serious_only: bool | None = None,
+        date_range: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-animal-vet-events`` for US FDA Animal & Veterinary adverse event safety reports."""
+        return await self.run_actor(
+            "openfda-animal-vet-events",
+            _clean_camel_kwargs(
+                extra_input,
+                species=species,
+                search_query=search_query,
+                serious_only=serious_only,
+                date_range=date_range,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_homebrew_cli_analytics(
+        self,
+        *,
+        package_kind: str | None = None,
+        window: str | None = None,
+        search_query: str | None = None,
+        min_installs: int | None = None,
+        include_metadata: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``homebrew-cli-analytics`` for Homebrew CLI formula & cask install analytics and metadata."""
+        return await self.run_actor(
+            "homebrew-cli-analytics",
+            _clean_camel_kwargs(
+                extra_input,
+                package_kind=package_kind,
+                window=window,
+                search_query=search_query,
+                min_installs=min_installs,
+                include_metadata=include_metadata,
                 max_records=max_records,
             ),
         )
