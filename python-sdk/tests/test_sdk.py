@@ -248,6 +248,12 @@ EXPECTED_SLUGS = {
     "sec-cb-crossborder-deals",
     "nyfed-soma-holdings",
     "nyfed-repo-operations",
+    "sec-485apos-etf-launches",
+    "nyfed-primary-dealers",
+    "defillama-stablecoin-flows",
+    "sec-f3-foreign-shelves",
+    "defillama-tvl-history",
+    "sec-s6-uit-trusts",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -436,20 +442,26 @@ HARD_PROTOCOL_PRICES = {
     "sec-cb-crossborder-deals": 0.003,
     "nyfed-soma-holdings": 0.002,
     "nyfed-repo-operations": 0.002,
+    "sec-485apos-etf-launches": 0.003,
+    "nyfed-primary-dealers": 0.002,
+    "defillama-stablecoin-flows": 0.002,
+    "sec-f3-foreign-shelves": 0.003,
+    "defillama-tvl-history": 0.002,
+    "sec-s6-uit-trusts": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 210 Actors)
+# 1. Catalog & Client Method Coverage (All 216 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_210_actors() -> None:
-    assert len(ACTORS) == 210
+def test_catalog_contains_all_216_actors() -> None:
+    assert len(ACTORS) == 216
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 210
-    assert len(EXPECTED_SLUGS) == 210
-    assert len(HARD_PROTOCOL_PRICES) == 185
+    assert len({a.method_name for a in ACTORS}) == 216
+    assert len(EXPECTED_SLUGS) == 216
+    assert len(HARD_PROTOCOL_PRICES) == 191
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -460,7 +472,7 @@ def test_catalog_contains_all_210_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_210_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_216_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -498,11 +510,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 89
+    assert len(list_actors(category="Financial")) == 93
     assert len(list_actors(category="Healthcare")) == 24
     assert len(list_actors(category="Government")) == 42
     assert len(list_actors(category="B2B Enrichment")) == 12
-    assert len(list_actors(category="Web & Crypto")) == 20
+    assert len(list_actors(category="Web & Crypto")) == 22
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -577,7 +589,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_185_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_191_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1867,8 +1879,50 @@ def test_sync_client_all_185_hard_protocol_methods_mock_transport() -> None:
             only_positive_volume=True,
             max_records=10,
         )
+        client.scrape_sec_485apos_etf_launches(
+            date_range="90d",
+            search_query="ETF",
+            trust_filter="WisdomTree",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_nyfed_primary_dealers(
+            category="ALL",
+            search_query="MBS",
+            min_abs_value_mil=1000,
+            sort_by="ABS_VALUE_DESC",
+            max_records=10,
+        )
+        client.fetch_defillama_stablecoin_flows(
+            chain="ALL",
+            lookback_days=30,
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_f3_foreign_shelves(
+            form_filter="ALL_F3",
+            search_query="ordinary shares",
+            company_filter="Coincheck",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_defillama_tvl_history(
+            chain="ALL",
+            lookback_days=30,
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_s6_uit_trusts(
+            form_filter="ALL_S6",
+            search_query="First Trust",
+            trust_filter="FT",
+            date_range="90d",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 185
+    assert len(requests_log) == 191
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3660,6 +3714,66 @@ def test_sync_client_all_185_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-485apos-etf-launches",
+            {
+                "dateRange": "90d",
+                "searchQuery": "ETF",
+                "trustFilter": "WisdomTree",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nyfed-primary-dealers",
+            {
+                "category": "ALL",
+                "searchQuery": "MBS",
+                "minAbsValueMil": 1000,
+                "sortBy": "ABS_VALUE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-stablecoin-flows",
+            {
+                "chain": "ALL",
+                "lookbackDays": 30,
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-f3-foreign-shelves",
+            {
+                "formFilter": "ALL_F3",
+                "searchQuery": "ordinary shares",
+                "companyFilter": "Coincheck",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-tvl-history",
+            {
+                "chain": "ALL",
+                "lookbackDays": 30,
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-s6-uit-trusts",
+            {
+                "formFilter": "ALL_S6",
+                "searchQuery": "First Trust",
+                "trustFilter": "FT",
+                "dateRange": "90d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4952,9 +5066,51 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 only_positive_volume=False,
                 max_records=5,
             )
+            await client.scrape_sec_485apos_etf_launches(
+                date_range="30d",
+                search_query="Bitcoin",
+                trust_filter="iShares",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_nyfed_primary_dealers(
+                category="POSITIONING",
+                search_query="TIPS",
+                min_abs_value_mil=0,
+                sort_by="VALUE_DESC",
+                max_records=5,
+            )
+            await client.fetch_defillama_stablecoin_flows(
+                chain="Ethereum",
+                lookback_days=60,
+                sort_by="ABS_FLOW_1D_DESC",
+                max_records=5,
+            )
+            await client.scrape_sec_f3_foreign_shelves(
+                form_filter="F3ASR_WKSI_ONLY",
+                search_query="ADS",
+                company_filter="WeShop",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_defillama_tvl_history(
+                chain="Ethereum",
+                lookback_days=60,
+                sort_by="TVL_DESC",
+                max_records=5,
+            )
+            await client.scrape_sec_s6_uit_trusts(
+                form_filter="INITIAL_S6",
+                search_query="Guggenheim",
+                trust_filter="FT 135",
+                date_range="30d",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 176
+    assert len(captured) == 182
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -6564,6 +6720,66 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-485apos-etf-launches",
+            {
+                "dateRange": "30d",
+                "searchQuery": "Bitcoin",
+                "trustFilter": "iShares",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nyfed-primary-dealers",
+            {
+                "category": "POSITIONING",
+                "searchQuery": "TIPS",
+                "minAbsValueMil": 0,
+                "sortBy": "VALUE_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-stablecoin-flows",
+            {
+                "chain": "Ethereum",
+                "lookbackDays": 60,
+                "sortBy": "ABS_FLOW_1D_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-f3-foreign-shelves",
+            {
+                "formFilter": "F3ASR_WKSI_ONLY",
+                "searchQuery": "ADS",
+                "companyFilter": "WeShop",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-tvl-history",
+            {
+                "chain": "Ethereum",
+                "lookbackDays": 60,
+                "sortBy": "TVL_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-s6-uit-trusts",
+            {
+                "formFilter": "INITIAL_S6",
+                "searchQuery": "Guggenheim",
+                "trustFilter": "FT 135",
+                "dateRange": "30d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -6624,7 +6840,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 210
+    assert len(openai_tools) == 216
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -6633,7 +6849,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 210
+    assert len(anthropic_tools) == 216
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -6936,13 +7152,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"asOfDate": "2026-12-09", "cusip": "912828YS3", "securityType": "NotesBonds", "parValueBilUsd": 54.4976}])
         if "nyfed-repo-operations" in str(request.url):
             return httpx.Response(200, json=[{"operationId": "RP 121726 3", "operationType": "Reverse Repo", "totalAmtAcceptedBilUsd": 19.502, "offeringOrAwardRatePct": 4.0}])
+        if "sec-485apos-etf-launches" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001214659-26-015554", "formType": "485APOS", "companyName": "WisdomTree Trust", "mentionsEtfOrTickers": True}])
+        if "nyfed-primary-dealers" in str(request.url):
+            return httpx.Response(200, json=[{"asOfDate": "2026-10-30", "keyId": "PDMEFNMAFHLMC-OUTT", "seriesBreak": "SBN2024", "valueBilUsd": 3287.248}])
+        if "defillama-stablecoin-flows" in str(request.url):
+            return httpx.Response(200, json=[{"chain": "ALL", "date": "2026-12-17", "totalAllPegsBilUsd": 282.1478, "change1dUsd": -133154420.29}])
+        if "sec-f3-foreign-shelves" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-130268", "formType": "F-3/A", "companyName": "Coincheck Group N.V.", "primaryTicker": "CNCK", "isWksiShelf": False}])
+        if "defillama-tvl-history" in str(request.url):
+            return httpx.Response(200, json=[{"chain": "ALL", "date": "2026-12-17", "tvlBilUsd": 59.459, "drawdownFromAthPct": -66.4635}])
+        if "sec-s6-uit-trusts" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001445546-26-009502", "formType": "S-6", "companyName": "FT 13549", "sponsorHint": "FIRST_TRUST"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 210
-        assert len(build_langchain_tools(client)) == 210
-        assert len(build_crewai_tools(client)) == 210
+        assert len(agent_tools) == 216
+        assert len(build_langchain_tools(client)) == 216
+        assert len(build_crewai_tools(client)) == 216
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -6986,8 +7214,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 210
-        assert len(registered_map) == 210
+        assert len(names) == 216
+        assert len(registered_map) == 216
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -7284,6 +7512,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_soma({"securityType": "ALL"})[0]["cusip"] == "912828YS3"
         _, mcp_repo = registered_map["fetch_nyfed_repo_operations"]
         assert mcp_repo({"operationType": "ALL"})[0]["totalAmtAcceptedBilUsd"] == pytest.approx(19.502)
+        _, mcp_485apos = registered_map["scrape_sec_485apos_etf_launches"]
+        assert mcp_485apos({"dateRange": "90d"})[0]["mentionsEtfOrTickers"] is True
+        _, mcp_dealers = registered_map["fetch_nyfed_primary_dealers"]
+        assert mcp_dealers({"category": "ALL"})[0]["valueBilUsd"] == pytest.approx(3287.248)
+        _, mcp_stable_flows = registered_map["fetch_defillama_stablecoin_flows"]
+        assert mcp_stable_flows({"chain": "ALL"})[0]["totalAllPegsBilUsd"] == pytest.approx(282.1478)
+        _, mcp_f3 = registered_map["scrape_sec_f3_foreign_shelves"]
+        assert mcp_f3({"formFilter": "ALL_F3"})[0]["primaryTicker"] == "CNCK"
+        _, mcp_tvl_hist = registered_map["fetch_defillama_tvl_history"]
+        assert mcp_tvl_hist({"chain": "ALL"})[0]["tvlBilUsd"] == pytest.approx(59.459)
+        _, mcp_s6 = registered_map["scrape_sec_s6_uit_trusts"]
+        assert mcp_s6({"formFilter": "ALL_S6"})[0]["sponsorHint"] == "FIRST_TRUST"
 
 
 # ---------------------------------------------------------------------------
@@ -7464,12 +7704,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-cb-crossborder-deals" in out
     assert "nyfed-soma-holdings" in out
     assert "nyfed-repo-operations" in out
+    assert "sec-485apos-etf-launches" in out
+    assert "nyfed-primary-dealers" in out
+    assert "defillama-stablecoin-flows" in out
+    assert "sec-f3-foreign-shelves" in out
+    assert "defillama-tvl-history" in out
+    assert "sec-s6-uit-trusts" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 210
+    assert len(catalog_json) == 216
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -8188,6 +8434,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     repo_cost_json = json.loads(capsys.readouterr().out)
     assert repo_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-485apos-etf-launches", "--items", "1000", "--json"])
+    assert rc == 0
+    p485a_cost_json = json.loads(capsys.readouterr().out)
+    assert p485a_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "nyfed-primary-dealers", "--items", "1000", "--json"])
+    assert rc == 0
+    dealers_cost_json = json.loads(capsys.readouterr().out)
+    assert dealers_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "defillama-stablecoin-flows", "--items", "1000", "--json"])
+    assert rc == 0
+    stable_flows_cost_json = json.loads(capsys.readouterr().out)
+    assert stable_flows_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-f3-foreign-shelves", "--items", "1000", "--json"])
+    assert rc == 0
+    f3_cost_json = json.loads(capsys.readouterr().out)
+    assert f3_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "defillama-tvl-history", "--items", "1000", "--json"])
+    assert rc == 0
+    tvl_hist_cost_json = json.loads(capsys.readouterr().out)
+    assert tvl_hist_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-s6-uit-trusts", "--items", "1000", "--json"])
+    assert rc == 0
+    s6_cost_json = json.loads(capsys.readouterr().out)
+    assert s6_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

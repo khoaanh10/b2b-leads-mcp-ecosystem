@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 210 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 216 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **210 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **216 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **212 Ready-to-Use MCP Tools**: All **210 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **218 Ready-to-Use MCP Tools**: All **216 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 210 B2B lead Actors & pricing
+# List all 216 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 210 Actors synchronously
+// Run any of the 216 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 210 Included Apify Actors & Pay-Per-Event Pricing
+## All 216 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -359,6 +359,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 208 | `sec_cb_crossborder_deals` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form CB & CB/A cross-border tender offers, exchange offers, rights offerings & M&A deals API | [Open Actor](https://apify.com/murmuring_booth/sec-cb-crossborder-deals) |
 | 209 | `nyfed_soma_holdings` | Financial & SEC Filings | \$2.00 | NY Fed SOMA weekly US Treasury holdings by CUSIP (Bills, Notes, Bonds, TIPS, FRNs), par ($B) & % outstanding API | [Open Actor](https://apify.com/murmuring_booth/nyfed-soma-holdings) |
 | 210 | `nyfed_repo_operations` | Financial & SEC Filings | \$2.00 | NY Fed Repo & Reverse Repo (ON RRP) desk operations, submitted/accepted volumes ($B) & award rates API | [Open Actor](https://apify.com/murmuring_booth/nyfed-repo-operations) |
+| 211 | `sec_485apos_etf_launches` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 485APOS pre-effective ETF launches & mutual fund amendments, tickers, co-filers & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-485apos-etf-launches) |
+| 212 | `nyfed_primary_dealers` | Financial & SEC Filings | \$2.00 | NY Fed Primary Dealers weekly positioning, repo financing, settlement fails & outright volumes (1,539+ series) API | [Open Actor](https://apify.com/murmuring_booth/nyfed-primary-dealers) |
+| 213 | `defillama_stablecoin_flows` | Web3 & Social | \$2.00 | DefiLlama daily global & per-chain stablecoin supply, 1D/7D/30D USD net flows & % changes API | [Open Actor](https://apify.com/murmuring_booth/defillama-stablecoin-flows) |
+| 214 | `sec_f3_foreign_shelves` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form F-3, F-3ASR (WKSI) & F-3/A foreign private issuer shelf registrations & guarantor summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-f3-foreign-shelves) |
+| 215 | `defillama_tvl_history` | Web3 & Social | \$2.00 | DefiLlama daily historical chain TVL time-series, 1D/7D/30D % returns & drawdown from all-time high API | [Open Actor](https://apify.com/murmuring_booth/defillama-tvl-history) |
+| 216 | `sec_s6_uit_trusts` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form S-6 & S-6/A Unit Investment Trust (UIT) registrations, trust names, sponsor hints & summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-s6-uit-trusts) |
 
 ---
 

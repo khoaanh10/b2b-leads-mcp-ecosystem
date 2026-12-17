@@ -1,0 +1,212 @@
+{
+  "name": "100 - DefiLlama Macro TVL & Stablecoin Flow Tracker (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoin-flows/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"chain\": \"ALL\", \"lookbackDays\": 30, \"sortBy\": \"DATE_DESC\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~defillama-stablecoin-flows synchronously for daily stablecoin supply & net capital flows."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~defillama-tvl-history/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"chain\": \"ALL\", \"lookbackDays\": 30, \"sortBy\": \"DATE_DESC\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 260,
+          "y": 0
+        },
+        "notes": "Fetches latest DefiLlama Historical Chain TVL & ATH drawdown metrics via murmuring_booth~defillama-tvl-history."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 520,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized daily DefiLlama stablecoin flow record returned in module 1."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 780,
+          "y": 0
+        },
+        "notes": "Logs daily DefiLlama stablecoin flow metrics to Google Sheets and routes >=$250M 1D stablecoin mint/burn spikes enriched with DeFi TVL & ATH drawdown to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Date",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.date}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "DefiLlama_Macro_Flow_Tracker",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{3}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": -120
+                },
+                "notes": "Appends normalized chain, date, timestamp, totalAllPegsUsd, peggedUsdSupply, peggedEurSupply, totalAllPegsBilUsd, change1dUsd, change7dUsd, change30dUsd, change1dPct, and sourceUrl into sheet 'DefiLlama_Macro_Flow_Tracker'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "1D Stablecoin Net Flow >= $250M",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.change1dUsd}}",
+                      "b": "250000000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.change1dUsd}}",
+                      "b": "-250000000",
+                      "o": "number:lessOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#defillama-macro-flows",
+                "text": "DefiLlama Macro [{{3.chain}}] {{3.date}} | Stablecoins: ${{3.totalAllPegsBilUsd}}B (1D: ${{3.change1dUsd}} / {{3.change1dPct}}%) | Latest DeFi TVL: ${{2.data[1].tvlBilUsd}}B (ATH DD: {{2.data[1].drawdownFromAthPct}}%) | {{3.sourceUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": 120
+                },
+                "notes": "Dispatches major daily stablecoin net inflow/outflow alerts enriched with global DeFi TVL & ATH drawdown to Slack channel #defillama-macro-flows."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/defillama-stablecoin-flows"
+  }
+}

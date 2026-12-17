@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **210 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **216 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **210 typed convenience methods:** Full autocomplete for every Actor.
+- **216 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 210 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 216 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 210 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 216 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 210 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 216 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 210 Actors in One Line)
+#### FastMCP Server (All 216 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 210 Actors with Pay-Per-Event pricing
+# List all 216 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 210 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 216 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -359,6 +359,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 208 | [`sec-cb-crossborder-deals`](https://apify.com/murmuring_booth/sec-cb-crossborder-deals) | `$0.0030` | `scrape_sec_cb_crossborder_deals` | Live US SEC EDGAR Form CB & CB/A cross-border tender offers, exchange offers, rights offerings and business combinations via EFTS search and Archives HTML parsing with company names, co-filing entities, locations, deal type hints & cover excerpts |
 | 209 | [`nyfed-soma-holdings`](https://apify.com/murmuring_booth/nyfed-soma-holdings) | `$0.0020` | `fetch_nyfed_soma_holdings` | Official Federal Reserve Bank of New York SOMA US Treasury holdings REST API by CUSIP (Bills, NotesBonds, TIPS, FRNs) with par values ($B), coupon rates, spreads, inflation compensation, % outstanding & weekly/annual changes |
 | 210 | [`nyfed-repo-operations`](https://apify.com/murmuring_booth/nyfed-repo-operations) | `$0.0020` | `fetch_nyfed_repo_operations` | Official Federal Reserve Bank of New York Markets Repo and Reverse Repo (ON RRP) desk operations API with submitted/accepted volumes ($B), offering/award rates, collateral security types & settlement schedules |
+| 211 | [`sec-485apos-etf-launches`](https://apify.com/murmuring_booth/sec-485apos-etf-launches) | `$0.0030` | `scrape_sec_485apos_etf_launches` | Live US SEC EDGAR Form 485APOS pre-effective ETF launch and mutual fund amendment filings via EFTS search and Archives HTML parsing with CIK, company names, tickers, co-filing entities, file numbers, cover-page summaries & ETF/ticker mentions |
+| 212 | [`nyfed-primary-dealers`](https://apify.com/murmuring_booth/nyfed-primary-dealers) | `$0.0020` | `fetch_nyfed_primary_dealers` | Official Federal Reserve Bank of New York Primary Dealer weekly statistics (1,539+ time series) covering dealer positioning, repo financing, settlement fails & outright transaction volumes ($M/$B) joined with official series descriptions |
+| 213 | [`defillama-stablecoin-flows`](https://apify.com/murmuring_booth/defillama-stablecoin-flows) | `$0.0020` | `fetch_defillama_stablecoin_flows` | Official DefiLlama Stablecoins Charts REST API for daily global and per-chain stablecoin circulating supply, 1D/7D/30D USD net capital flows & percentage changes across USD, EUR and multi-fiat pegs |
+| 214 | [`sec-f3-foreign-shelves`](https://apify.com/murmuring_booth/sec-f3-foreign-shelves) | `$0.0030` | `scrape_sec_f3_foreign_shelves` | Live US SEC EDGAR Form F-3, F-3ASR (WKSI automatic shelf) & F-3/A foreign private issuer shelf registrations via EFTS search and Archives HTML parsing with tickers, co-filing guarantors, WKSI flags & cover excerpts |
+| 215 | [`defillama-tvl-history`](https://apify.com/murmuring_booth/defillama-tvl-history) | `$0.0020` | `fetch_defillama_tvl_history` | Official DefiLlama Historical Chain TVL v2 REST API for daily Total Value Locked (TVL) time-series globally or per blockchain with rolling 1D/7D/30D percentage returns & running ATH drawdown |
+| 216 | [`sec-s6-uit-trusts`](https://apify.com/murmuring_booth/sec-s6-uit-trusts) | `$0.0030` | `scrape_sec_s6_uit_trusts` | Live US SEC EDGAR Form S-6 & S-6/A Unit Investment Trust (UIT) registration filings via EFTS search and Archives HTML parsing with accession numbers, CIKs, trust names, co-filing entities, file numbers, sponsor hints & cover excerpts |
 
 ---
 

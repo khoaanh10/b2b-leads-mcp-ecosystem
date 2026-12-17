@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 210 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 216 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 210 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 216 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 210 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 216 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 210 Typed Convenience Methods ---
+    # --- 216 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -5319,9 +5319,147 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_485apos_etf_launches(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-485apos-etf-launches`` for SEC EDGAR Form 485APOS pre-effective ETF launches and fund amendments."""
+        return self.run_actor(
+            "sec-485apos-etf-launches",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nyfed_primary_dealers(
+        self,
+        *,
+        category: str | None = None,
+        search_query: str | None = None,
+        min_abs_value_mil: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nyfed-primary-dealers`` for NY Fed Primary Dealer positioning, repo financing, fails & volume statistics."""
+        return self.run_actor(
+            "nyfed-primary-dealers",
+            _clean_camel_kwargs(
+                extra_input,
+                category=category,
+                search_query=search_query,
+                min_abs_value_mil=min_abs_value_mil,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_stablecoin_flows(
+        self,
+        *,
+        chain: str | None = None,
+        lookback_days: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-stablecoin-flows`` for DefiLlama daily stablecoin supply & 1D/7D/30D net capital flows."""
+        return self.run_actor(
+            "defillama-stablecoin-flows",
+            _clean_camel_kwargs(
+                extra_input,
+                chain=chain,
+                lookback_days=lookback_days,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_f3_foreign_shelves(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-f3-foreign-shelves`` for SEC EDGAR Form F-3, F-3ASR (WKSI) & F-3/A foreign shelf registrations."""
+        return self.run_actor(
+            "sec-f3-foreign-shelves",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_tvl_history(
+        self,
+        *,
+        chain: str | None = None,
+        lookback_days: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-tvl-history`` for DefiLlama daily historical chain TVL, returns & ATH drawdown."""
+        return self.run_actor(
+            "defillama-tvl-history",
+            _clean_camel_kwargs(
+                extra_input,
+                chain=chain,
+                lookback_days=lookback_days,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_s6_uit_trusts(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-s6-uit-trusts`` for SEC EDGAR Form S-6 & S-6/A Unit Investment Trust (UIT) registrations."""
+        return self.run_actor(
+            "sec-s6-uit-trusts",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 210 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 216 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -5414,7 +5552,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 210 Async Typed Convenience Methods ---
+    # --- 216 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -10409,6 +10547,144 @@ class AsyncB2BLeadsClient(_BaseClient):
                 operation_type=operation_type,
                 min_accepted_bil_usd=min_accepted_bil_usd,
                 only_positive_volume=only_positive_volume,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_485apos_etf_launches(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-485apos-etf-launches`` for SEC EDGAR Form 485APOS pre-effective ETF launches and fund amendments."""
+        return await self.run_actor(
+            "sec-485apos-etf-launches",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nyfed_primary_dealers(
+        self,
+        *,
+        category: str | None = None,
+        search_query: str | None = None,
+        min_abs_value_mil: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nyfed-primary-dealers`` for NY Fed Primary Dealer positioning, repo financing, fails & volume statistics."""
+        return await self.run_actor(
+            "nyfed-primary-dealers",
+            _clean_camel_kwargs(
+                extra_input,
+                category=category,
+                search_query=search_query,
+                min_abs_value_mil=min_abs_value_mil,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_stablecoin_flows(
+        self,
+        *,
+        chain: str | None = None,
+        lookback_days: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-stablecoin-flows`` for DefiLlama daily stablecoin supply & 1D/7D/30D net capital flows."""
+        return await self.run_actor(
+            "defillama-stablecoin-flows",
+            _clean_camel_kwargs(
+                extra_input,
+                chain=chain,
+                lookback_days=lookback_days,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_f3_foreign_shelves(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-f3-foreign-shelves`` for SEC EDGAR Form F-3, F-3ASR (WKSI) & F-3/A foreign shelf registrations."""
+        return await self.run_actor(
+            "sec-f3-foreign-shelves",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_tvl_history(
+        self,
+        *,
+        chain: str | None = None,
+        lookback_days: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-tvl-history`` for DefiLlama daily historical chain TVL, returns & ATH drawdown."""
+        return await self.run_actor(
+            "defillama-tvl-history",
+            _clean_camel_kwargs(
+                extra_input,
+                chain=chain,
+                lookback_days=lookback_days,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_s6_uit_trusts(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-s6-uit-trusts`` for SEC EDGAR Form S-6 & S-6/A Unit Investment Trust (UIT) registrations."""
+        return await self.run_actor(
+            "sec-s6-uit-trusts",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
                 max_records=max_records,
             ),
         )

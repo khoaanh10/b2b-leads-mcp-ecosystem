@@ -1,4 +1,4 @@
-"""Catalog of all 210 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 216 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -9130,6 +9130,260 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 500,
                     "description": "Maximum number of normalized NY Fed Repo/Reverse Repo operation records to extract and push to the dataset (1 to 500), sorted descending by operationDate and operationId.",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-485apos-etf-launches",
+        method_name="scrape_sec_485apos_etf_launches",
+        title="SEC Form 485APOS ETF Launches & Fund Amendments API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 485APOS pre-effective ETF launch and mutual fund amendment filings via EFTS search and Archives HTML parsing with CIK, company names, tickers, co-filing entities, file numbers, cover-page summaries & ETF/ticker mentions.",
+        default_input={
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('30d', '90d', or '1y').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'ETF', 'Bitcoin', 'Buffered', 'Active'). Leave empty to retrieve all recent Form 485APOS filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against companyName, SEC EFTS display_names, coFilingEntities, and tickers (e.g., 'WisdomTree', 'iShares', 'ProShares', 'Tidal').",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each primary SEC Archives Form 485APOS HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and mentionsEtfOrTickers.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 485APOS ETF launch and fund amendment records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nyfed-primary-dealers",
+        method_name="fetch_nyfed_primary_dealers",
+        title="NY Fed Primary Dealers Positioning, Repo & Volume API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official Federal Reserve Bank of New York Primary Dealer weekly statistics (1,539+ time series) covering dealer positioning, repo financing, settlement fails & outright transaction volumes ($M/$B) joined with official series descriptions.",
+        default_input={
+            "category": "ALL",
+            "minAbsValueMil": 0,
+            "sortBy": "ABS_VALUE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "category": {
+                    "type": "string",
+                    "enum": ["ALL", "POSITIONING", "FINANCING_REPO", "FAILS", "OUTRIGHT_VOLUME"],
+                    "description": "Filter NY Fed Primary Dealer statistics by derived series category: 'ALL' returns all series, or filter to 'POSITIONING', 'FINANCING_REPO', 'FAILS', or 'OUTRIGHT_VOLUME'.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter applied across keyId and series description (e.g., 'TIPS', 'MBS', 'Corporate', 'Repo').",
+                },
+                "minAbsValueMil": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000000,
+                    "description": "Minimum absolute reported value in millions of USD (0 to 100,000,000). Set > 0 to filter to larger market series and exclude confidential '*' entries.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["ABS_VALUE_DESC", "VALUE_DESC", "VALUE_ASC", "KEYID_ASC"],
+                    "description": "Deterministic ranking order for returned Primary Dealer series (non-numeric confidential '*' values sort last for numeric rankings).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1500,
+                    "description": "Maximum number of normalized NY Fed Primary Dealer records to extract and push to the dataset (1 to 1,500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-stablecoin-flows",
+        method_name="fetch_defillama_stablecoin_flows",
+        title="DefiLlama Stablecoin Flows & Supply History API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Stablecoins Charts REST API for daily global and per-chain stablecoin circulating supply, 1D/7D/30D USD net capital flows & percentage changes across USD, EUR and multi-fiat pegs.",
+        default_input={
+            "chain": "ALL",
+            "lookbackDays": 90,
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "chain": {
+                    "type": "string",
+                    "description": "Use 'ALL' for the global aggregate across all blockchains, or specify a DefiLlama chain slug such as 'Ethereum', 'Tron', 'Solana', 'BSC', 'Arbitrum', or 'Base'.",
+                },
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Number of calendar days to include relative to the latest published date (1 to 3,650). Values greater than or equal to the chain's history span return all available days.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "ABS_FLOW_1D_DESC", "TOTAL_SUPPLY_DESC"],
+                    "description": "Sort filtered daily flow records by most recent date (DATE_DESC), largest absolute 1-day USD net flow (ABS_FLOW_1D_DESC), or highest total supply (TOTAL_SUPPLY_DESC).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1500,
+                    "description": "Maximum number of normalized daily stablecoin flow records to push to the dataset (1 to 1,500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-f3-foreign-shelves",
+        method_name="scrape_sec_f3_foreign_shelves",
+        title="SEC Form F-3 Foreign Shelf Registrations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form F-3, F-3ASR (WKSI automatic shelf) & F-3/A foreign private issuer shelf registrations via EFTS search and Archives HTML parsing with tickers, co-filing guarantors, WKSI flags & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_F3",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_F3", "F3_ONLY", "F3ASR_WKSI_ONLY", "AMENDED_F3A"],
+                    "description": "Filter by SEC Form F-3 filing type: 'ALL_F3' (all F-3, F-3ASR, and F-3/A shelf filings), 'F3_ONLY' (initial Form F-3 filings only), 'F3ASR_WKSI_ONLY' (automatic WKSI Form F-3ASR shelves only), or 'AMENDED_F3A' (amended Form F-3/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR EFTS full-text query passed via the q parameter (e.g., 'ADS', 'ordinary shares', 'at-the-market', or 'warrants'). Leave empty to retrieve all matching Form F-3 shelf filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names, parsed companyName, coFilingEntities, and stock tickers.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3), multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and detect WKSI shelf status on the cover page.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated Form F-3 shelf registration records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-tvl-history",
+        method_name="fetch_defillama_tvl_history",
+        title="DefiLlama Historical Chain TVL & Drawdown API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Historical Chain TVL v2 REST API for daily Total Value Locked (TVL) time-series globally or per blockchain with rolling 1D/7D/30D percentage returns & running ATH drawdown.",
+        default_input={
+            "chain": "ALL",
+            "lookbackDays": 90,
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "chain": {
+                    "type": "string",
+                    "description": "Target DefiLlama blockchain name (e.g., 'Ethereum', 'Solana', 'Arbitrum', 'Base', 'BSC', 'Tron', 'OP Mainnet'), or 'ALL' for aggregate DeFi TVL across all chains.",
+                },
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Number of trailing daily observations to include from the latest data point (1 to 3,650) after computing full-history ATH drawdown and 1D/7D/30D returns.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "TVL_DESC", "ABS_CHANGE_1D_DESC"],
+                    "description": "Sort matched historical TVL records descending by date (DATE_DESC), descending by TVL USD (TVL_DESC), or descending by absolute 1-day USD change (ABS_CHANGE_1D_DESC).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of daily historical TVL records to push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-s6-uit-trusts",
+        method_name="scrape_sec_s6_uit_trusts",
+        title="SEC Form S-6 Unit Investment Trusts (UIT) API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form S-6 & S-6/A Unit Investment Trust (UIT) registration filings via EFTS search and Archives HTML parsing with accession numbers, CIKs, trust names, co-filing entities, file numbers, sponsor hints & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_S6",
+            "dateRange": "90d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_S6", "INITIAL_S6", "AMENDED_S6A"],
+                    "description": "SEC Form S-6 filing filter: 'ALL_S6' (both initial S-6 and amended S-6/A filings), 'INITIAL_S6' (initial Form S-6 filings only), or 'AMENDED_S6A' (amended Form S-6/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'First Trust', 'Guggenheim', 'Invesco', 'Buffered'). Leave blank to stream all recent Form S-6 filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against parsed companyName and EFTS display_names (e.g., 'Guggenheim', 'Invesco', 'SmartTrust', 'FT 135', 'Advisors Disciplined').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('30d', '90d', or '1y').",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary SEC Archives Form S-6 HTML filing to extract summaryExcerpt (up to 450 chars) and sponsorHint ('FIRST_TRUST', 'INVESCO', 'GUGGENHEIM', 'HENNION_WALSH', or null).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form S-6 UIT filing records to push to the dataset (1 to 1,000).",
                 },
             }
         ),
