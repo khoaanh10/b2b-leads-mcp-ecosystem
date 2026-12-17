@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NY Fed Repo &amp; Reverse Repo Operations API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract official Federal Reserve Bank of New York Repo and Reverse Repo (ON RRP) desk operations with submitted/accepted volumes ($B), offering/award rates, collateral security types, and settlement schedules via the live NY Fed Markets API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/nyfed-repo-operations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NY Fed Repo &amp; Reverse Repo Operations API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract official Federal Reserve Bank of New York Repo and Reverse Repo (ON RRP) desk operations with submitted/accepted volumes ($B), offering/award rates, collateral security types, and settlement schedules via the live NY Fed Markets API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/nyfed-repo-operations.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NY Fed Repo &amp; Reverse Repo Operations API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract official Federal Reserve Bank of New York Repo and Reverse Repo (ON RRP) desk operations with submitted/accepted volumes ($B), offering/award rates, collateral security types, and settlement schedules via the live NY Fed Markets API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NY Fed Repo & Reverse Repo Operations API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract official Federal Reserve Bank of New York Repo and Reverse Repo (ON RRP) desk operations with submitted/accepted volumes ($B), offering/award rates, collateral security types, and settlement schedules via the live NY Fed Markets API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/nyfed-repo-operations.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/nyfed-repo-operations"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does NY Fed Repo & Reverse Repo Operations API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset\u2014no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect NY Fed Repo & Reverse Repo Operations API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/nyfed-repo-operations straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">210 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>nyfed-repo-operations</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">NY Fed Repo &amp; Reverse Repo Operations API</h1>
+      <p class="hero-subtitle">Extract official Federal Reserve Bank of New York Repo and Reverse Repo (ON RRP) desk operations with submitted/accepted volumes ($B), offering/award rates, collateral security types, and settlement schedules via the live NY Fed Markets API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/nyfed-repo-operations" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/nyfed-repo-operations</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official NY Fed Markets Repo &amp; Reverse Repo REST API — Streams live Federal Reserve Open Market Trading Desk overnight and term Repo (SRF) and Reverse Repo (ON RRP) operation results with zero authentication.</li><li>Submitted/Accepted Volumes &amp; Award Rates — Extracts totalAmtSubmittedUsd, totalAmtAcceptedUsd, derived totalAmtAcceptedBilUsd, offeringOrAwardRatePct, and eligible collateral securityTypes.</li><li>Operation Type, Takeup &amp; Positive-Volume Filtering — Filter by operationType (&#x27;ALL&#x27;, &#x27;Reverse Repo&#x27;, &#x27;Repo&#x27;), enforce minAcceptedBilUsd thresholds, or set onlyPositiveVolume=true to skip zero-takeup operations.</li><li>Automatic Search Pagination &amp; Settlement Metadata — Normalizes termCalendarDays (handling NY Fed&#x27;s termCalenderDays field), settlementDate, maturityDate, and paginates into results/search.json for deep history.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/nyfed-repo-operations</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>operationId</th><th>operationDate</th><th>operationType</th><th>term</th><th>totalAmtAcceptedBilUsd</th><th>offeringOrAwardRatePct</th><th>securityTypes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="RP 121726 3">RP 121726 3</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Reverse Repo">Reverse Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="19.502">19.502</td><td class="cell-truncate" title="4.0">4.0</td><td class="cell-truncate" title="[&quot;Treasury&quot;]">[&quot;Treasury&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121726 2">RP 121726 2</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.001">0.001</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121726 1">RP 121726 1</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.0">0.0</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121626 3">RP 121626 3</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="Reverse Repo">Reverse Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="9.871">9.871</td><td class="cell-truncate" title="4.0">4.0</td><td class="cell-truncate" title="[&quot;Treasury&quot;]">[&quot;Treasury&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121626 2">RP 121626 2</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.001">0.001</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121626 1">RP 121626 1</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.0">0.0</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121526 3">RP 121526 3</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="Reverse Repo">Reverse Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.332">0.332</td><td class="cell-truncate" title="4.0">4.0</td><td class="cell-truncate" title="[&quot;Treasury&quot;]">[&quot;Treasury&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121526 2">RP 121526 2</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.0">0.0</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121526 1">RP 121526 1</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.0">0.0</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121426 3">RP 121426 3</td><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.001">0.001</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121426 2">RP 121426 2</td><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="Reverse Repo">Reverse Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.329">0.329</td><td class="cell-truncate" title="4.0">4.0</td><td class="cell-truncate" title="[&quot;Treasury&quot;]">[&quot;Treasury&quot;]</td></tr>
+<tr><td class="cell-truncate" title="RP 121426 1">RP 121426 1</td><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="Repo">Repo</td><td class="cell-truncate" title="Overnight">Overnight</td><td class="cell-truncate" title="0.001">0.001</td><td class="cell-truncate" title="4.25">4.25</td><td class="cell-truncate" title="[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]">[&quot;Treasury&quot;, &quot;Agency&quot;, &quot;Mortgage-Backed&quot;]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;operationId&quot;: &quot;RP 121726 3&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-17&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-17&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-18&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 19502000000,
+    &quot;totalAmtAcceptedUsd&quot;: 19502000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 19.502,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121726 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-17&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-17&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-18&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121726 1&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-17&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-17&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-18&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 0,
+    &quot;totalAmtAcceptedUsd&quot;: 0,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.0,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121626 3&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-16&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-16&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-17&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 9871000000,
+    &quot;totalAmtAcceptedUsd&quot;: 9871000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 9.871,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121626 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-16&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-16&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-17&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121626 1&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-16&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-16&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-17&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 0,
+    &quot;totalAmtAcceptedUsd&quot;: 0,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.0,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121526 3&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-15&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-15&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-16&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 332000000,
+    &quot;totalAmtAcceptedUsd&quot;: 332000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.332,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121526 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-15&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-15&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-16&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 0,
+    &quot;totalAmtAcceptedUsd&quot;: 0,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.0,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121526 1&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-15&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-15&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-16&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 0,
+    &quot;totalAmtAcceptedUsd&quot;: 0,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.0,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121426 3&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-14&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-14&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-15&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121426 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-14&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-14&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-15&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 329000000,
+    &quot;totalAmtAcceptedUsd&quot;: 329000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.329,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121426 1&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-14&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-14&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-15&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121126 4&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-11&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-11&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-14&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 3,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121126 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-11&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-11&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-14&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 3,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 376000000,
+    &quot;totalAmtAcceptedUsd&quot;: 376000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.376,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121126 1&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-11&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-11&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-14&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 3,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 0,
+    &quot;totalAmtAcceptedUsd&quot;: 0,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.0,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121026 3&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-10&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-10&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-11&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121026 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-10&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-10&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-11&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 2645000000,
+    &quot;totalAmtAcceptedUsd&quot;: 2645000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 2.645,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 121026 1&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-10&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-10&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-11&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 2000000,
+    &quot;totalAmtAcceptedUsd&quot;: 2000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.002,
+    &quot;offeringOrAwardRatePct&quot;: 4.25,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 120926 3&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-09&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-09&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-10&quot;,
+    &quot;operationType&quot;: &quot;Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedUsd&quot;: 1000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.001,
+    &quot;offeringOrAwardRatePct&quot;: 4.0,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;,
+      &quot;Agency&quot;,
+      &quot;Mortgage-Backed&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  },
+  {
+    &quot;operationId&quot;: &quot;RP 120926 2&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-09&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-09&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-10&quot;,
+    &quot;operationType&quot;: &quot;Reverse Repo&quot;,
+    &quot;term&quot;: &quot;Overnight&quot;,
+    &quot;termCalendarDays&quot;: 1,
+    &quot;auctionStatus&quot;: &quot;Results&quot;,
+    &quot;totalAmtSubmittedUsd&quot;: 281000000,
+    &quot;totalAmtAcceptedUsd&quot;: 281000000,
+    &quot;totalAmtAcceptedBilUsd&quot;: 0.281,
+    &quot;offeringOrAwardRatePct&quot;: 3.75,
+    &quot;securityTypes&quot;: [
+      &quot;Treasury&quot;
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/desk-operations/reverse-repo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T20:05:29.304422+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/nyfed-repo-operations</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~nyfed-repo-operations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;operationType&quot;: &quot;ALL&quot;, &quot;minAcceptedBilUsd&quot;: 0, &quot;onlyPositiveVolume&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;operationType&quot;: &quot;ALL&quot;,
+  &quot;minAcceptedBilUsd&quot;: 0,
+  &quot;onlyPositiveVolume&quot;: false,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/nyfed-repo-operations&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;operationType&quot;: &quot;ALL&quot;,
+  &quot;minAcceptedBilUsd&quot;: 0,
+  &quot;onlyPositiveVolume&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/nyfed-repo-operations&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~nyfed-repo-operations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;operationType&quot;: &quot;ALL&quot;,
+  &quot;minAcceptedBilUsd&quot;: 0,
+  &quot;onlyPositiveVolume&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run nyfed-repo-operations&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~nyfed-repo-operations/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;operationType&quot;: &quot;ALL&quot;,
+      &quot;minAcceptedBilUsd&quot;: 0,
+      &quot;onlyPositiveVolume&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/nyfed-repo-operations&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>nyfed-repo-operations</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">operationType</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter NY Fed desk operations by type: &#x27;ALL&#x27; returns both Repo and Reverse Repo operations, or filter specifically to &#x27;Reverse Repo&#x27; (ON RRP) or &#x27;Repo&#x27;.</td></tr>
+<tr><td class="cell-mono">minAcceptedBilUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum total accepted operation volume in billions of USD (0 to 10,000). For example, set to 1.0 to return operations with at least $1B accepted.</td></tr>
+<tr><td class="cell-mono">onlyPositiveVolume</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, excludes zero-takeup operations (totalAmtAcceptedUsd == 0) and returns only operations with strictly positive accepted volume.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized NY Fed Repo/Reverse Repo operation records to extract and push to the dataset (1 to 500), sorted descending by operationDate and operationId.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does NY Fed Repo &amp; Reverse Repo Operations API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect NY Fed Repo &amp; Reverse Repo Operations API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/nyfed-repo-operations straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with NY Fed Repo &amp; Reverse Repo Operations API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/nyfed-repo-operations" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 210 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nyfed-soma-holdings.html">NY Fed SOMA Treasury Holdings API (Bills, Notes, TIPS, FRNs)</a></h3>
+    <p>Extract weekly Federal Reserve Bank of New York System Open Market Account (SOMA) US Treasury holdings by CUSIP (Bills, NotesBonds, TIPS, FRNs) with par values ($B), coupon rates, spreads, inflation compensation, share of issue outstanding, and weekly/annual changes.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nyfed-soma-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nyfed-soma-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nyfed-reference-rates.html">NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</a></h3>
+    <p>Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nyfed-reference-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-tga-liquidity.html">US Treasury TGA Daily Liquidity &amp; Deposits API</a></h3>
+    <p>Extract daily US Treasury General Account (TGA) opening and closing cash balances, total deposits, and withdrawals in millions of USD directly from the official US Treasury Fiscal Data Daily Treasury Statement (DTS) API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-tga-liquidity.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-tga-liquidity" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 210 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "operationId": "RP 121726 3",
+    "operationDate": "2026-12-17",
+    "settlementDate": "2026-12-17",
+    "maturityDate": "2026-12-18",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 19502000000,
+    "totalAmtAcceptedUsd": 19502000000,
+    "totalAmtAcceptedBilUsd": 19.502,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121726 2",
+    "operationDate": "2026-12-17",
+    "settlementDate": "2026-12-17",
+    "maturityDate": "2026-12-18",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121726 1",
+    "operationDate": "2026-12-17",
+    "settlementDate": "2026-12-17",
+    "maturityDate": "2026-12-18",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 0,
+    "totalAmtAcceptedUsd": 0,
+    "totalAmtAcceptedBilUsd": 0.0,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121626 3",
+    "operationDate": "2026-12-16",
+    "settlementDate": "2026-12-16",
+    "maturityDate": "2026-12-17",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 9871000000,
+    "totalAmtAcceptedUsd": 9871000000,
+    "totalAmtAcceptedBilUsd": 9.871,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121626 2",
+    "operationDate": "2026-12-16",
+    "settlementDate": "2026-12-16",
+    "maturityDate": "2026-12-17",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121626 1",
+    "operationDate": "2026-12-16",
+    "settlementDate": "2026-12-16",
+    "maturityDate": "2026-12-17",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 0,
+    "totalAmtAcceptedUsd": 0,
+    "totalAmtAcceptedBilUsd": 0.0,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121526 3",
+    "operationDate": "2026-12-15",
+    "settlementDate": "2026-12-15",
+    "maturityDate": "2026-12-16",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 332000000,
+    "totalAmtAcceptedUsd": 332000000,
+    "totalAmtAcceptedBilUsd": 0.332,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121526 2",
+    "operationDate": "2026-12-15",
+    "settlementDate": "2026-12-15",
+    "maturityDate": "2026-12-16",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 0,
+    "totalAmtAcceptedUsd": 0,
+    "totalAmtAcceptedBilUsd": 0.0,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121526 1",
+    "operationDate": "2026-12-15",
+    "settlementDate": "2026-12-15",
+    "maturityDate": "2026-12-16",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 0,
+    "totalAmtAcceptedUsd": 0,
+    "totalAmtAcceptedBilUsd": 0.0,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121426 3",
+    "operationDate": "2026-12-14",
+    "settlementDate": "2026-12-14",
+    "maturityDate": "2026-12-15",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121426 2",
+    "operationDate": "2026-12-14",
+    "settlementDate": "2026-12-14",
+    "maturityDate": "2026-12-15",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 329000000,
+    "totalAmtAcceptedUsd": 329000000,
+    "totalAmtAcceptedBilUsd": 0.329,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121426 1",
+    "operationDate": "2026-12-14",
+    "settlementDate": "2026-12-14",
+    "maturityDate": "2026-12-15",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121126 4",
+    "operationDate": "2026-12-11",
+    "settlementDate": "2026-12-11",
+    "maturityDate": "2026-12-14",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 3,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121126 2",
+    "operationDate": "2026-12-11",
+    "settlementDate": "2026-12-11",
+    "maturityDate": "2026-12-14",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 3,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 376000000,
+    "totalAmtAcceptedUsd": 376000000,
+    "totalAmtAcceptedBilUsd": 0.376,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121126 1",
+    "operationDate": "2026-12-11",
+    "settlementDate": "2026-12-11",
+    "maturityDate": "2026-12-14",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 3,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 0,
+    "totalAmtAcceptedUsd": 0,
+    "totalAmtAcceptedBilUsd": 0.0,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121026 3",
+    "operationDate": "2026-12-10",
+    "settlementDate": "2026-12-10",
+    "maturityDate": "2026-12-11",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121026 2",
+    "operationDate": "2026-12-10",
+    "settlementDate": "2026-12-10",
+    "maturityDate": "2026-12-11",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 2645000000,
+    "totalAmtAcceptedUsd": 2645000000,
+    "totalAmtAcceptedBilUsd": 2.645,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 121026 1",
+    "operationDate": "2026-12-10",
+    "settlementDate": "2026-12-10",
+    "maturityDate": "2026-12-11",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 2000000,
+    "totalAmtAcceptedUsd": 2000000,
+    "totalAmtAcceptedBilUsd": 0.002,
+    "offeringOrAwardRatePct": 4.25,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 120926 3",
+    "operationDate": "2026-12-09",
+    "settlementDate": "2026-12-09",
+    "maturityDate": "2026-12-10",
+    "operationType": "Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 1000000,
+    "totalAmtAcceptedUsd": 1000000,
+    "totalAmtAcceptedBilUsd": 0.001,
+    "offeringOrAwardRatePct": 4.0,
+    "securityTypes": [
+      "Treasury",
+      "Agency",
+      "Mortgage-Backed"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  },
+  {
+    "operationId": "RP 120926 2",
+    "operationDate": "2026-12-09",
+    "settlementDate": "2026-12-09",
+    "maturityDate": "2026-12-10",
+    "operationType": "Reverse Repo",
+    "term": "Overnight",
+    "termCalendarDays": 1,
+    "auctionStatus": "Results",
+    "totalAmtSubmittedUsd": 281000000,
+    "totalAmtAcceptedUsd": 281000000,
+    "totalAmtAcceptedBilUsd": 0.281,
+    "offeringOrAwardRatePct": 3.75,
+    "securityTypes": [
+      "Treasury"
+    ],
+    "sourceUrl": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+    "scrapedAt": "2026-12-17T20:05:29.304422+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'nyfed-repo-operations-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

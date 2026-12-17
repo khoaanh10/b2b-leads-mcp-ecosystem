@@ -242,6 +242,12 @@ EXPECTED_SLUGS = {
     "defillama-stablecoin-prices",
     "sec-ma-municipal-advisors",
     "sec-1z-rega-exits",
+    "sec-ta2-transfer-agents",
+    "treasury-net-cost",
+    "sec-497-fund-prospectuses",
+    "sec-cb-crossborder-deals",
+    "nyfed-soma-holdings",
+    "nyfed-repo-operations",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -424,20 +430,26 @@ HARD_PROTOCOL_PRICES = {
     "defillama-stablecoin-prices": 0.002,
     "sec-ma-municipal-advisors": 0.003,
     "sec-1z-rega-exits": 0.003,
+    "sec-ta2-transfer-agents": 0.003,
+    "treasury-net-cost": 0.002,
+    "sec-497-fund-prospectuses": 0.003,
+    "sec-cb-crossborder-deals": 0.003,
+    "nyfed-soma-holdings": 0.002,
+    "nyfed-repo-operations": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 204 Actors)
+# 1. Catalog & Client Method Coverage (All 210 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_204_actors() -> None:
-    assert len(ACTORS) == 204
+def test_catalog_contains_all_210_actors() -> None:
+    assert len(ACTORS) == 210
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 204
-    assert len(EXPECTED_SLUGS) == 204
-    assert len(HARD_PROTOCOL_PRICES) == 179
+    assert len({a.method_name for a in ACTORS}) == 210
+    assert len(EXPECTED_SLUGS) == 210
+    assert len(HARD_PROTOCOL_PRICES) == 185
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -448,7 +460,7 @@ def test_catalog_contains_all_204_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_204_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_210_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -486,7 +498,7 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 83
+    assert len(list_actors(category="Financial")) == 89
     assert len(list_actors(category="Healthcare")) == 24
     assert len(list_actors(category="Government")) == 42
     assert len(list_actors(category="B2B Enrichment")) == 12
@@ -565,7 +577,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_179_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_185_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1811,8 +1823,52 @@ def test_sync_client_all_179_hard_protocol_methods_mock_transport() -> None:
             min_net_proceeds_usd=100000,
             max_records=10,
         )
+        client.scrape_sec_ta2_transfer_agents(
+            form_filter="ALL_TA2",
+            search_query="Transfer",
+            date_range="1y",
+            min_accounts=100,
+            max_records=10,
+        )
+        client.fetch_treasury_net_cost(
+            sort_by="NET_COST_DESC",
+            fiscal_year="2025",
+            agency_filter="Health",
+            min_net_cost_bil_usd=100,
+            exclude_restated=True,
+            max_records=10,
+        )
+        client.scrape_sec_497_fund_prospectuses(
+            form_filter="ALL_497",
+            search_query="ETF",
+            trust_filter="Tidal",
+            date_range="7d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_cb_crossborder_deals(
+            form_filter="ALL_CB",
+            search_query="exchange offer",
+            company_filter="Banco",
+            date_range="3y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_nyfed_soma_holdings(
+            security_type="NotesBonds",
+            cusip_filter="912828",
+            min_par_value_bil=10,
+            sort_by="PAR_DESC",
+            max_records=10,
+        )
+        client.fetch_nyfed_repo_operations(
+            operation_type="Reverse Repo",
+            min_accepted_bil_usd=1.0,
+            only_positive_volume=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 179
+    assert len(requests_log) == 185
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -3542,6 +3598,68 @@ def test_sync_client_all_179_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-ta2-transfer-agents",
+            {
+                "formFilter": "ALL_TA2",
+                "searchQuery": "Transfer",
+                "dateRange": "1y",
+                "minAccounts": 100,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-net-cost",
+            {
+                "sortBy": "NET_COST_DESC",
+                "fiscalYear": "2025",
+                "agencyFilter": "Health",
+                "minNetCostBilUsd": 100,
+                "excludeRestated": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-497-fund-prospectuses",
+            {
+                "formFilter": "ALL_497",
+                "searchQuery": "ETF",
+                "trustFilter": "Tidal",
+                "dateRange": "7d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-cb-crossborder-deals",
+            {
+                "formFilter": "ALL_CB",
+                "searchQuery": "exchange offer",
+                "companyFilter": "Banco",
+                "dateRange": "3y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nyfed-soma-holdings",
+            {
+                "securityType": "NotesBonds",
+                "cusipFilter": "912828",
+                "minParValueBil": 10,
+                "sortBy": "PAR_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nyfed-repo-operations",
+            {
+                "operationType": "Reverse Repo",
+                "minAcceptedBilUsd": 1.0,
+                "onlyPositiveVolume": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4790,9 +4908,53 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_net_proceeds_usd=0,
                 max_records=5,
             )
+            await client.scrape_sec_ta2_transfer_agents(
+                form_filter="AMENDED_TA2A",
+                search_query="Bancorp",
+                date_range="3y",
+                min_accounts=0,
+                max_records=5,
+            )
+            await client.fetch_treasury_net_cost(
+                sort_by="DATE_DESC",
+                fiscal_year="2025",
+                agency_filter="Defense",
+                min_net_cost_bil_usd=0,
+                exclude_restated=False,
+                max_records=5,
+            )
+            await client.scrape_sec_497_fund_prospectuses(
+                form_filter="FORM_497J",
+                search_query="Treasury",
+                trust_filter="Miller",
+                date_range="30d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_cb_crossborder_deals(
+                form_filter="INITIAL_CB",
+                search_query="tender offer",
+                company_filter="EHIME",
+                date_range="1y",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_nyfed_soma_holdings(
+                security_type="TIPS",
+                cusip_filter="912810",
+                min_par_value_bil=0,
+                sort_by="MATURITY_ASC",
+                max_records=5,
+            )
+            await client.fetch_nyfed_repo_operations(
+                operation_type="Repo",
+                min_accepted_bil_usd=0,
+                only_positive_volume=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 170
+    assert len(captured) == 176
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -6340,6 +6502,68 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-ta2-transfer-agents",
+            {
+                "formFilter": "AMENDED_TA2A",
+                "searchQuery": "Bancorp",
+                "dateRange": "3y",
+                "minAccounts": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-net-cost",
+            {
+                "sortBy": "DATE_DESC",
+                "fiscalYear": "2025",
+                "agencyFilter": "Defense",
+                "minNetCostBilUsd": 0,
+                "excludeRestated": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-497-fund-prospectuses",
+            {
+                "formFilter": "FORM_497J",
+                "searchQuery": "Treasury",
+                "trustFilter": "Miller",
+                "dateRange": "30d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-cb-crossborder-deals",
+            {
+                "formFilter": "INITIAL_CB",
+                "searchQuery": "tender offer",
+                "companyFilter": "EHIME",
+                "dateRange": "1y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nyfed-soma-holdings",
+            {
+                "securityType": "TIPS",
+                "cusipFilter": "912810",
+                "minParValueBil": 0,
+                "sortBy": "MATURITY_ASC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nyfed-repo-operations",
+            {
+                "operationType": "Repo",
+                "minAcceptedBilUsd": 0,
+                "onlyPositiveVolume": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -6400,7 +6624,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 204
+    assert len(openai_tools) == 210
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -6409,7 +6633,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 204
+    assert len(anthropic_tools) == 210
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -6700,13 +6924,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0000081909-26-000004", "formType": "MA-A", "firmName": "SAMUEL A. RAMIREZ & COMPANY, INC.", "firmCrdNumber": "6963", "principalState": "NY"}])
         if "sec-1z-rega-exits" in str(request.url):
             return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-130204", "formType": "1-Z", "issuerName": "Central RoRo, LLC", "issuerNetProceedsUsd": 0}])
+        if "sec-ta2-transfer-agents" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0002083132-26-000001", "formType": "TA-2", "entityName": "Kimber Transfer Agency LLC", "fileNumber": "084-07011"}])
+        if "treasury-net-cost" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2025-09-30:2025:1:N", "fiscalYear": 2025, "agencyName": "Department of Health and Human Services", "netCostBilUsd": 1886.3}])
+        if "sec-497-fund-prospectuses" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001999371-26-027831", "formType": "497", "companyName": "Tidal Trust II", "mentionsEtfOrExpense": True}])
+        if "sec-cb-crossborder-deals" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001104659-26-137750", "formType": "CB/A", "companyName": "Banco de Credito e Inversiones", "dealTypeHint": "EXCHANGE_OFFER"}])
+        if "nyfed-soma-holdings" in str(request.url):
+            return httpx.Response(200, json=[{"asOfDate": "2026-12-09", "cusip": "912828YS3", "securityType": "NotesBonds", "parValueBilUsd": 54.4976}])
+        if "nyfed-repo-operations" in str(request.url):
+            return httpx.Response(200, json=[{"operationId": "RP 121726 3", "operationType": "Reverse Repo", "totalAmtAcceptedBilUsd": 19.502, "offeringOrAwardRatePct": 4.0}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 204
-        assert len(build_langchain_tools(client)) == 204
-        assert len(build_crewai_tools(client)) == 204
+        assert len(agent_tools) == 210
+        assert len(build_langchain_tools(client)) == 210
+        assert len(build_crewai_tools(client)) == 210
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -6750,8 +6986,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 204
-        assert len(registered_map) == 204
+        assert len(names) == 210
+        assert len(registered_map) == 210
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -7036,6 +7272,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_ma({"formFilter": "ALL_MA"})[0]["firmCrdNumber"] == "6963"
         _, mcp_1z = registered_map["scrape_sec_1z_rega_exits"]
         assert mcp_1z({"formFilter": "ALL_1Z"})[0]["issuerName"] == "Central RoRo, LLC"
+        _, mcp_ta2 = registered_map["scrape_sec_ta2_transfer_agents"]
+        assert mcp_ta2({"formFilter": "ALL_TA2"})[0]["entityName"] == "Kimber Transfer Agency LLC"
+        _, mcp_net_cost = registered_map["fetch_treasury_net_cost"]
+        assert mcp_net_cost({"sortBy": "DATE_DESC"})[0]["netCostBilUsd"] == pytest.approx(1886.3)
+        _, mcp_497 = registered_map["scrape_sec_497_fund_prospectuses"]
+        assert mcp_497({"formFilter": "ALL_497"})[0]["mentionsEtfOrExpense"] is True
+        _, mcp_cb = registered_map["scrape_sec_cb_crossborder_deals"]
+        assert mcp_cb({"formFilter": "ALL_CB"})[0]["dealTypeHint"] == "EXCHANGE_OFFER"
+        _, mcp_soma = registered_map["fetch_nyfed_soma_holdings"]
+        assert mcp_soma({"securityType": "ALL"})[0]["cusip"] == "912828YS3"
+        _, mcp_repo = registered_map["fetch_nyfed_repo_operations"]
+        assert mcp_repo({"operationType": "ALL"})[0]["totalAmtAcceptedBilUsd"] == pytest.approx(19.502)
 
 
 # ---------------------------------------------------------------------------
@@ -7210,12 +7458,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "defillama-stablecoin-prices" in out
     assert "sec-ma-municipal-advisors" in out
     assert "sec-1z-rega-exits" in out
+    assert "sec-ta2-transfer-agents" in out
+    assert "treasury-net-cost" in out
+    assert "sec-497-fund-prospectuses" in out
+    assert "sec-cb-crossborder-deals" in out
+    assert "nyfed-soma-holdings" in out
+    assert "nyfed-repo-operations" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 204
+    assert len(catalog_json) == 210
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -7904,6 +8158,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     z1_cost_json = json.loads(capsys.readouterr().out)
     assert z1_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-ta2-transfer-agents", "--items", "1000", "--json"])
+    assert rc == 0
+    ta2_cost_json = json.loads(capsys.readouterr().out)
+    assert ta2_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "treasury-net-cost", "--items", "1000", "--json"])
+    assert rc == 0
+    net_cost_json = json.loads(capsys.readouterr().out)
+    assert net_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-497-fund-prospectuses", "--items", "1000", "--json"])
+    assert rc == 0
+    p497_cost_json = json.loads(capsys.readouterr().out)
+    assert p497_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-cb-crossborder-deals", "--items", "1000", "--json"])
+    assert rc == 0
+    cb_cost_json = json.loads(capsys.readouterr().out)
+    assert cb_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "nyfed-soma-holdings", "--items", "1000", "--json"])
+    assert rc == 0
+    soma_cost_json = json.loads(capsys.readouterr().out)
+    assert soma_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "nyfed-repo-operations", "--items", "1000", "--json"])
+    assert rc == 0
+    repo_cost_json = json.loads(capsys.readouterr().out)
+    assert repo_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

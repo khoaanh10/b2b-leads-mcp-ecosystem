@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **204 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **210 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **204 typed convenience methods:** Full autocomplete for every Actor.
+- **210 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 204 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 210 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 204 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 210 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 204 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 210 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 204 Actors in One Line)
+#### FastMCP Server (All 210 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 204 Actors with Pay-Per-Event pricing
+# List all 210 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 204 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 210 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -353,6 +353,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 202 | [`defillama-stablecoin-prices`](https://apify.com/murmuring_booth/defillama-stablecoin-prices) | `$0.0020` | `fetch_defillama_stablecoin_prices` | Official DefiLlama Stablecoin Prices REST API for live and historical USD peg prices, basis-point deviation from $1.00, 7d/30d price ranges, 30d sample volatility %, history length & depeg flags across 260+ stablecoins |
 | 203 | [`sec-ma-municipal-advisors`](https://apify.com/murmuring_booth/sec-ma-municipal-advisors) | `$0.0030` | `scrape_sec_ma_municipal_advisors` | Live US SEC EDGAR Form MA, MA/A, and MA-A municipal advisor registrations via EFTS search and Archives XML with firm names, CRD numbers, EINs, MA & BD file numbers, compliance contacts, office addresses & branch counts |
 | 204 | [`sec-1z-rega-exits`](https://apify.com/murmuring_booth/sec-1z-rega-exits) | `$0.0030` | `scrape_sec_1z_rega_exits` | Live US SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports via EFTS search and Archives XML with offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders & filing URLs |
+| 205 | [`sec-ta2-transfer-agents`](https://apify.com/murmuring_booth/sec-ta2-transfer-agents) | `$0.0030` | `scrape_sec_ta2_transfer_agents` | Live US SEC EDGAR Form TA-2 & TA-2/A registered transfer agent filings via EFTS search and Archives XML with file numbers, regulatory agencies, service companies, transfer items, shareholder accounts, dividends & compliance status |
+| 206 | [`treasury-net-cost`](https://apify.com/murmuring_booth/treasury-net-cost) | `$0.0020` | `fetch_treasury_net_cost` | Official US Treasury Fiscal Data Statement of Net Cost REST API v2 for annual US federal agency gross costs, earned revenues, assumption changes & net costs in billions USD with fiscal year, agency & restatement filtering |
+| 207 | [`sec-497-fund-prospectuses`](https://apify.com/murmuring_booth/sec-497-fund-prospectuses) | `$0.0030` | `scrape_sec_497_fund_prospectuses` | Live US SEC EDGAR Form 497, 497J & 497E definitive fund prospectuses and Rule 497 supplements via EFTS search and Archives HTML parsing with CIKs, company names, tickers, co-filing entities, file numbers, cover summaries & ETF/expense flags |
+| 208 | [`sec-cb-crossborder-deals`](https://apify.com/murmuring_booth/sec-cb-crossborder-deals) | `$0.0030` | `scrape_sec_cb_crossborder_deals` | Live US SEC EDGAR Form CB & CB/A cross-border tender offers, exchange offers, rights offerings and business combinations via EFTS search and Archives HTML parsing with company names, co-filing entities, locations, deal type hints & cover excerpts |
+| 209 | [`nyfed-soma-holdings`](https://apify.com/murmuring_booth/nyfed-soma-holdings) | `$0.0020` | `fetch_nyfed_soma_holdings` | Official Federal Reserve Bank of New York SOMA US Treasury holdings REST API by CUSIP (Bills, NotesBonds, TIPS, FRNs) with par values ($B), coupon rates, spreads, inflation compensation, % outstanding & weekly/annual changes |
+| 210 | [`nyfed-repo-operations`](https://apify.com/murmuring_booth/nyfed-repo-operations) | `$0.0020` | `fetch_nyfed_repo_operations` | Official Federal Reserve Bank of New York Markets Repo and Reverse Repo (ON RRP) desk operations API with submitted/accepted volumes ($B), offering/award rates, collateral security types & settlement schedules |
 
 ---
 

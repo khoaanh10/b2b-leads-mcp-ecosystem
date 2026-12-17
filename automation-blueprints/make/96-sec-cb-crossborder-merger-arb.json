@@ -1,0 +1,183 @@
+{
+  "name": "96 - SEC Form CB Cross-Border Merger Arb (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-cb-crossborder-deals/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"formFilter\": \"ALL_CB\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"dateRange\": \"3y\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-cb-crossborder-deals synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form CB & CB/A cross-border deal record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs SEC Form CB cross-border tender/exchange offers and business combinations to Google Sheets CRM and routes TENDER_OFFER, BUSINESS_COMBINATION, or CB/A amendments to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Accession Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.accessionNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_CB_Crossborder_Merger_Arb",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized accessionNumber, formType, rootForm, cik, companyName, coFilingEntities, bizLocation, fileDate, fileNumber, dealTypeHint, summaryExcerpt, and filingUrl into sheet 'SEC_CB_Crossborder_Merger_Arb'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Tender Offer, Business Combination, or CB/A",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.dealTypeHint}}",
+                      "b": "TENDER_OFFER",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.dealTypeHint}}",
+                      "b": "BUSINESS_COMBINATION",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.formType}}",
+                      "b": "CB/A",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-cb-merger-arb",
+                "text": "SEC {{2.formType}} [{{2.dealTypeHint}}] {{2.companyName}} ({{2.bizLocation}}) | CIK: {{2.cik}} | File #: {{2.fileNumber}} | Date: {{2.fileDate}} | {{2.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches SEC Form CB cross-border M&A deal alerts to Slack channel #sec-cb-merger-arb."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-cb-crossborder-deals"
+  }
+}

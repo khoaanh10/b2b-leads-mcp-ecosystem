@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 204 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 210 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 101 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 94 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 104 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 97 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (101 Ready-to-Import Blueprints)
+## 1. n8n Workflows (104 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -124,10 +124,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 99 | [`99-sec-1u-1z-rega-alt-capital.json`](./n8n/99-sec-1u-1z-rega-alt-capital.json) | `sec-1u-rega-events`, `sec-1z-rega-exits` | Daily parallel SEC Form 1-U Regulation A current event reports (fundamental changes, distress/default, officer departures, distributions) + Form 1-Z Reg A offering exit proceeds & service-provider fees synced to Sheets & Slack |
 | 100 | [`100-sec-ma-treasury-debt-munis.json`](./n8n/100-sec-ma-treasury-debt-munis.json) | `sec-ma-municipal-advisors`, `treasury-schedules-fed-debt` | Daily parallel SEC Form MA/MA-A municipal advisor registrations (CRD, EIN, MA/BD file numbers, contacts) + US Treasury Schedules of Federal Debt accounting roll-forwards synced to Sheets & Slack |
 | 101 | [`101-openfda-unii-defillama-stablecoin-risk.json`](./n8n/101-openfda-unii-defillama-stablecoin-risk.json) | `openfda-substance-unii`, `defillama-stablecoin-prices` | Daily parallel US FDA GSRS UNII chemical substance registry enrichment + DefiLlama stablecoin USD peg deviations, 30d volatility & depeg risk alerts synced to Sheets & Slack |
+| 102 | [`102-nyfed-soma-repo-qt-liquidity.json`](./n8n/102-nyfed-soma-repo-qt-liquidity.json) | `nyfed-soma-holdings`, `nyfed-repo-operations` | Daily parallel NY Fed SOMA CUSIP-level Treasury holdings (Bills, Notes/Bonds, TIPS, FRNs & weekly QT runoff) + NY Fed Repo & ON RRP liquidity operations synced to Sheets & Slack |
+| 103 | [`103-sec-497-cb-funds-crossborder.json`](./n8n/103-sec-497-cb-funds-crossborder.json) | `sec-497-fund-prospectuses`, `sec-cb-crossborder-deals` | Daily parallel SEC Form 497/497J/497E definitive fund & ETF prospectuses + Form CB/CB-A cross-border tender/exchange offers & business combinations synced to Sheets & Slack |
+| 104 | [`104-sec-ta2-treasury-net-cost.json`](./n8n/104-sec-ta2-treasury-net-cost.json) | `sec-ta2-transfer-agents`, `treasury-net-cost` | Daily parallel SEC Form TA-2/TA-2A registered transfer agent filings (shareholder accounts, dividends, compliance) + US Treasury Statement of Net Cost federal agency financials synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (94 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (97 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -225,6 +228,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 92 | [`92-sec-1u-1z-rega-deal-tracker.json`](./make/92-sec-1u-1z-rega-deal-tracker.json) | `sec-1u-rega-events`, `sec-1z-rega-exits` | 1-U HTTP -> 1-Z HTTP -> Iterator -> Router (SEC 1-U & 1-Z Reg A Deal Tracker Sheet + Distress/Fundamental Change/1-U/A + Latest 1-Z Exit Proceeds Slack Alert) |
 | 93 | [`93-sec-ma-muni-advisory-crm.json`](./make/93-sec-ma-muni-advisory-crm.json) | `sec-ma-municipal-advisors` | HTTP -> Iterator -> Router (SEC Form MA Muni Advisory CRM Sheet + Initial MA / Dual BD-MA / Multi-Office Advisor Slack Alert) |
 | 94 | [`94-defillama-depeg-alert-webhook.json`](./make/94-defillama-depeg-alert-webhook.json) | `defillama-stablecoin-prices` | HTTP -> Iterator -> Router (DefiLlama Stablecoin Prices CRM Sheet + >=50 bps Depeg Webhook POST + Slack Alert) |
+| 95 | [`95-nyfed-rrp-liquidity-alerts.json`](./make/95-nyfed-rrp-liquidity-alerts.json) | `nyfed-repo-operations`, `nyfed-soma-holdings` | Repo/ON RRP HTTP -> SOMA HTTP -> Iterator -> Router (NY Fed RRP Ledger Sheet + >=$10B / Repo Facility + Top SOMA CUSIP Slack Alert) |
+| 96 | [`96-sec-cb-crossborder-merger-arb.json`](./make/96-sec-cb-crossborder-merger-arb.json) | `sec-cb-crossborder-deals` | HTTP -> Iterator -> Router (SEC Form CB Merger Arb Sheet + Tender Offer / Business Combination / CB/A Slack Alert) |
+| 97 | [`97-treasury-net-cost-govcon.json`](./make/97-treasury-net-cost-govcon.json) | `treasury-net-cost` | HTTP -> Iterator -> Router (Treasury Net Cost GovCon Sheet + >=$100B Net/Gross Cost Agency Slack Alert) |
 
 ---
 
@@ -246,9 +252,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (179 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (185 APIs)
 
-All 179 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 185 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -433,8 +439,14 @@ All 179 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 177 | `defillama-stablecoin-prices` | `$2.00` | `{"sortBy": "DEVIATION_DESC", "searchQuery": "", "usdPegRangeOnly": true, "minDeviationBps": 0, "maxRecords": 20}` | [Docs](../docs/tools/defillama-stablecoin-prices.html) · [Store](https://apify.com/murmuring_booth/defillama-stablecoin-prices) |
 | 178 | `sec-ma-municipal-advisors` | `$3.00` | `{"formFilter": "ALL_MA", "searchQuery": "", "stateFilter": "", "dateRange": "1y", "maxRecords": 20}` | [Docs](../docs/tools/sec-ma-municipal-advisors.html) · [Store](https://apify.com/murmuring_booth/sec-ma-municipal-advisors) |
 | 179 | `sec-1z-rega-exits` | `$3.00` | `{"formFilter": "ALL_1Z", "searchQuery": "", "dateRange": "3y", "minNetProceedsUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/sec-1z-rega-exits.html) · [Store](https://apify.com/murmuring_booth/sec-1z-rega-exits) |
+| 180 | `sec-ta2-transfer-agents` | `$3.00` | `{"formFilter": "ALL_TA2", "searchQuery": "", "dateRange": "1y", "minAccounts": 0, "maxRecords": 20}` | [Docs](../docs/tools/sec-ta2-transfer-agents.html) · [Store](https://apify.com/murmuring_booth/sec-ta2-transfer-agents) |
+| 181 | `treasury-net-cost` | `$2.00` | `{"sortBy": "DATE_DESC", "fiscalYear": "", "agencyFilter": "", "minNetCostBilUsd": 0, "excludeRestated": false, "maxRecords": 20}` | [Docs](../docs/tools/treasury-net-cost.html) · [Store](https://apify.com/murmuring_booth/treasury-net-cost) |
+| 182 | `sec-497-fund-prospectuses` | `$3.00` | `{"formFilter": "ALL_497", "searchQuery": "", "trustFilter": "", "dateRange": "7d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-497-fund-prospectuses.html) · [Store](https://apify.com/murmuring_booth/sec-497-fund-prospectuses) |
+| 183 | `sec-cb-crossborder-deals` | `$3.00` | `{"formFilter": "ALL_CB", "searchQuery": "", "companyFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-cb-crossborder-deals.html) · [Store](https://apify.com/murmuring_booth/sec-cb-crossborder-deals) |
+| 184 | `nyfed-soma-holdings` | `$2.00` | `{"securityType": "ALL", "cusipFilter": "", "minParValueBil": 0, "sortBy": "PAR_DESC", "maxRecords": 20}` | [Docs](../docs/tools/nyfed-soma-holdings.html) · [Store](https://apify.com/murmuring_booth/nyfed-soma-holdings) |
+| 185 | `nyfed-repo-operations` | `$2.00` | `{"operationType": "ALL", "minAcceptedBilUsd": 0, "onlyPositiveVolume": false, "maxRecords": 20}` | [Docs](../docs/tools/nyfed-repo-operations.html) · [Store](https://apify.com/murmuring_booth/nyfed-repo-operations) |
 
 ---
 
-## Explore All 204 Commercial Actors
+## Explore All 210 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

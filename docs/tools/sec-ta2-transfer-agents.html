@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form TA-2 Transfer Agent Annual Filings API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Form TA-2 &amp; TA-2/A registered transfer agent filings via official EFTS search and Archives XML: file numbers, regulatory agencies, service company usage, transfer items, shareholder accounts, dividend distributions, and compliance status. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-ta2-transfer-agents.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form TA-2 Transfer Agent Annual Filings API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Form TA-2 &amp; TA-2/A registered transfer agent filings via official EFTS search and Archives XML: file numbers, regulatory agencies, service company usage, transfer items, shareholder accounts, dividend distributions, and compliance status. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-ta2-transfer-agents.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form TA-2 Transfer Agent Annual Filings API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Form TA-2 &amp; TA-2/A registered transfer agent filings via official EFTS search and Archives XML: file numbers, regulatory agencies, service company usage, transfer items, shareholder accounts, dividend distributions, and compliance status. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form TA-2 Transfer Agent Annual Filings API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Form TA-2 & TA-2/A registered transfer agent filings via official EFTS search and Archives XML: file numbers, regulatory agencies, service company usage, transfer items, shareholder accounts, dividend distributions, and compliance status.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-ta2-transfer-agents.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-ta2-transfer-agents"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form TA-2 Transfer Agent Annual Filings API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset\u2014no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form TA-2 Transfer Agent Annual Filings API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-ta2-transfer-agents straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">210 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-ta2-transfer-agents</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">25 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form TA-2 Transfer Agent Annual Filings API</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Form TA-2 &amp; TA-2/A registered transfer agent filings via official EFTS search and Archives XML: file numbers, regulatory agencies, service company usage, transfer items, shareholder accounts, dividend distributions, and compliance status.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-ta2-transfer-agents" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (25)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-ta2-transfer-agents</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR EFTS &amp; Form TA-2 Archives XML — Streams live US SEC Form TA-2 &amp; TA-2/A registered transfer agent annual reports and parses primary_doc.xml disclosures with multi-CIK 404 fallbacks and SGML/XXE protection.</li><li>Transfer Volume &amp; Shareholder Accounts Intelligence — Extracts itemsReceivedForTransfer, masterSecurityHolderFilings, and individualAccountsCount with optional minAccounts filtering to target institutional or boutique transfer agents.</li><li>Scoped Dividend &amp; Service-Company Parsing — Isolates engagedServiceCompany, dividendIssuesCount, dividendAmountIssuesUsd, regulatoryAgency, and alwaysCompliant without sibling-tag XML collisions.</li><li>Flexible Filing Scope &amp; Full-Text Search — Filter across ALL_TA2, INITIAL_TA2, or AMENDED_TA2A submissions over 90d, 1y, or 3y UTC windows alongside full-text EFTS searchQuery targeting.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-ta2-transfer-agents</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (25 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 25)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (25 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>accessionNumber</th><th>formType</th><th>entityName</th><th>regulatoryAgency</th><th>individualAccountsCount</th><th>alwaysCompliant</th><th>fileDate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="0002083132-26-000001">0002083132-26-000001</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="Kimber Transfer Agency LLC">Kimber Transfer Agency LLC</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="Not Applicable">Not Applicable</td><td class="cell-truncate" title="2026-12-08">2026-12-08</td></tr>
+<tr><td class="cell-truncate" title="0001816689-26-000008">0001816689-26-000008</td><td class="cell-truncate" title="TA-2/A">TA-2/A</td><td class="cell-truncate" title="Chino Commercial Bancorp /TA">Chino Commercial Bancorp /TA</td><td class="cell-truncate" title="Board of Governors of the Federal Reserve System">Board of Governors of the Federal Reserve System</td><td class="cell-truncate" title="372">372</td><td class="cell-truncate" title="Yes">Yes</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td></tr>
+<tr><td class="cell-truncate" title="0001104659-26-118114">0001104659-26-118114</td><td class="cell-truncate" title="TA-2/A">TA-2/A</td><td class="cell-truncate" title="INTERNATIONAL BANK OF COMMERCE /TA">INTERNATIONAL BANK OF COMMERCE /TA</td><td class="cell-truncate" title="Federal Deposit Insurance Corporation">Federal Deposit Insurance Corporation</td><td class="cell-truncate" title="1699">1699</td><td class="cell-truncate" title="Yes">Yes</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td></tr>
+<tr><td class="cell-truncate" title="0001104659-26-118112">0001104659-26-118112</td><td class="cell-truncate" title="TA-2/A">TA-2/A</td><td class="cell-truncate" title="INTERNATIONAL BANK OF COMMERCE /TA">INTERNATIONAL BANK OF COMMERCE /TA</td><td class="cell-truncate" title="Federal Deposit Insurance Corporation">Federal Deposit Insurance Corporation</td><td class="cell-truncate" title="1726">1726</td><td class="cell-truncate" title="Yes">Yes</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td></tr>
+<tr><td class="cell-truncate" title="0001568437-26-000010">0001568437-26-000010</td><td class="cell-truncate" title="TA-2/A">TA-2/A</td><td class="cell-truncate" title="ESHARES INC DBA Carta INC">ESHARES INC DBA Carta INC</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="2357976">2357976</td><td class="cell-truncate" title="Yes">Yes</td><td class="cell-truncate" title="2026-10-21">2026-10-21</td></tr>
+<tr><td class="cell-truncate" title="0002008921-26-000008">0002008921-26-000008</td><td class="cell-truncate" title="TA-2/A">TA-2/A</td><td class="cell-truncate" title="Plural Transfer Services LLC">Plural Transfer Services LLC</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="95">95</td><td class="cell-truncate" title="Not Applicable">Not Applicable</td><td class="cell-truncate" title="2026-10-20">2026-10-20</td></tr>
+<tr><td class="cell-truncate" title="0002029409-26-000006">0002029409-26-000006</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="Smart Money Financial Services, Inc.">Smart Money Financial Services, Inc.</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="Not Applicable">Not Applicable</td><td class="cell-truncate" title="2026-10-19">2026-10-19</td></tr>
+<tr><td class="cell-truncate" title="0002029409-26-000005">0002029409-26-000005</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="Smart Money Financial Services, Inc.">Smart Money Financial Services, Inc.</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="Not Applicable">Not Applicable</td><td class="cell-truncate" title="2026-10-19">2026-10-19</td></tr>
+<tr><td class="cell-truncate" title="0001716847-26-000008">0001716847-26-000008</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="First Stock Transfer, Inc.">First Stock Transfer, Inc.</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-10-15">2026-10-15</td></tr>
+<tr><td class="cell-truncate" title="0001716847-26-000007">0001716847-26-000007</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="First Stock Transfer, Inc.">First Stock Transfer, Inc.</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-10-15">2026-10-15</td></tr>
+<tr><td class="cell-truncate" title="0001716847-26-000006">0001716847-26-000006</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="First Stock Transfer, Inc.">First Stock Transfer, Inc.</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-10-15">2026-10-15</td></tr>
+<tr><td class="cell-truncate" title="0001716847-26-000005">0001716847-26-000005</td><td class="cell-truncate" title="TA-2">TA-2</td><td class="cell-truncate" title="First Stock Transfer, Inc.">First Stock Transfer, Inc.</td><td class="cell-truncate" title="Securities and Exchange Commission">Securities and Exchange Commission</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-10-15">2026-10-15</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0002083132-26-000001&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0002083132&quot;,
+    &quot;entityName&quot;: &quot;Kimber Transfer Agency LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-07011&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-08&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2083132/000208313226000001/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001816689-26-000008&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0001816689&quot;,
+    &quot;entityName&quot;: &quot;Chino Commercial Bancorp /TA&quot;,
+    &quot;fileNumber&quot;: &quot;085-05568&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Board of Governors of the Federal Reserve System&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 22,
+    &quot;masterSecurityHolderFilings&quot;: 372,
+    &quot;individualAccountsCount&quot;: 372,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Yes&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-22&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1816689/000181668926000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-118114&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0000838632&quot;,
+    &quot;entityName&quot;: &quot;INTERNATIONAL BANK OF COMMERCE /TA&quot;,
+    &quot;fileNumber&quot;: &quot;085-00553&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Federal Deposit Insurance Corporation&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 190,
+    &quot;masterSecurityHolderFilings&quot;: 1699,
+    &quot;individualAccountsCount&quot;: 1699,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Yes&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-22&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/838632/000110465926118114/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-118112&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0000838632&quot;,
+    &quot;entityName&quot;: &quot;INTERNATIONAL BANK OF COMMERCE /TA&quot;,
+    &quot;fileNumber&quot;: &quot;085-00553&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Federal Deposit Insurance Corporation&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 318,
+    &quot;masterSecurityHolderFilings&quot;: 1726,
+    &quot;individualAccountsCount&quot;: 1726,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Yes&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-22&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/838632/000110465926118112/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001568437-26-000010&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0001568437&quot;,
+    &quot;entityName&quot;: &quot;ESHARES INC DBA Carta INC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06490&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 22053,
+    &quot;masterSecurityHolderFilings&quot;: 2357976,
+    &quot;individualAccountsCount&quot;: 2357976,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Yes&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-21&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1568437/000156843726000010/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002008921-26-000008&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0002008921&quot;,
+    &quot;entityName&quot;: &quot;Plural Transfer Services LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06920&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 40,
+    &quot;masterSecurityHolderFilings&quot;: 95,
+    &quot;individualAccountsCount&quot;: 95,
+    &quot;dividendIssuesCount&quot;: null,
+    &quot;dividendAmountIssuesUsd&quot;: null,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-20&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2008921/000200892126000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002029409-26-000006&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0002029409&quot;,
+    &quot;entityName&quot;: &quot;Smart Money Financial Services, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06945&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-19&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2029409/000202940926000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002029409-26-000005&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0002029409&quot;,
+    &quot;entityName&quot;: &quot;Smart Money Financial Services, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06945&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-19&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2029409/000202940926000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001716847-26-000008&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001716847&quot;,
+    &quot;entityName&quot;: &quot;First Stock Transfer, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06768&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: null,
+    &quot;dividendAmountIssuesUsd&quot;: null,
+    &quot;alwaysCompliant&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-10-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1716847/000171684726000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001716847-26-000007&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001716847&quot;,
+    &quot;entityName&quot;: &quot;First Stock Transfer, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06768&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: null,
+    &quot;dividendAmountIssuesUsd&quot;: null,
+    &quot;alwaysCompliant&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-10-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1716847/000171684726000007/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001716847-26-000006&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001716847&quot;,
+    &quot;entityName&quot;: &quot;First Stock Transfer, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06768&quot;,
+    &quot;periodOfReport&quot;: &quot;2023-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: null,
+    &quot;dividendAmountIssuesUsd&quot;: null,
+    &quot;alwaysCompliant&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-10-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1716847/000171684726000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001716847-26-000005&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001716847&quot;,
+    &quot;entityName&quot;: &quot;First Stock Transfer, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06768&quot;,
+    &quot;periodOfReport&quot;: &quot;2022-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: null,
+    &quot;dividendAmountIssuesUsd&quot;: null,
+    &quot;alwaysCompliant&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-10-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1716847/000171684726000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001716847-26-000004&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001716847&quot;,
+    &quot;entityName&quot;: &quot;First Stock Transfer, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06768&quot;,
+    &quot;periodOfReport&quot;: &quot;2021-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: null,
+    &quot;dividendAmountIssuesUsd&quot;: null,
+    &quot;alwaysCompliant&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-10-15&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1716847/000171684726000004/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002008921-26-000005&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0002008921&quot;,
+    &quot;entityName&quot;: &quot;Plural Transfer Services LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06920&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 45,
+    &quot;masterSecurityHolderFilings&quot;: 79,
+    &quot;individualAccountsCount&quot;: 79,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-07&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2008921/000200892126000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-409413&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001174540&quot;,
+    &quot;entityName&quot;: &quot;Conduent HR Services, LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06035&quot;,
+    &quot;periodOfReport&quot;: &quot;2022-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1174540/000119312526409413/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-409411&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001174540&quot;,
+    &quot;entityName&quot;: &quot;Conduent HR Services, LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06035&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1174540/000119312526409411/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-409410&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001174540&quot;,
+    &quot;entityName&quot;: &quot;Conduent HR Services, LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06035&quot;,
+    &quot;periodOfReport&quot;: &quot;2023-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1174540/000119312526409410/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-409402&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001174540&quot;,
+    &quot;entityName&quot;: &quot;Conduent HR Services, LLC&quot;,
+    &quot;fileNumber&quot;: &quot;084-06035&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-10-01&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1174540/000119312526409402/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001915430-26-000001&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001915430&quot;,
+    &quot;entityName&quot;: &quot;Dinari, Inc/TA&quot;,
+    &quot;fileNumber&quot;: &quot;084-06840&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 0,
+    &quot;individualAccountsCount&quot;: 0,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-28&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1915430/000191543026000001/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001327421-26-000006&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0001327421&quot;,
+    &quot;entityName&quot;: &quot;JP Morgan Chase Bank NA&quot;,
+    &quot;fileNumber&quot;: &quot;085-11399&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Comptroller of the Currency&quot;,
+    &quot;engagedServiceCompany&quot;: &quot;Some&quot;,
+    &quot;itemsReceivedForTransfer&quot;: 3018,
+    &quot;masterSecurityHolderFilings&quot;: 93458,
+    &quot;individualAccountsCount&quot;: 93458,
+    &quot;dividendIssuesCount&quot;: 471,
+    &quot;dividendAmountIssuesUsd&quot;: 79039309320.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-18&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1327421/000132742126000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001776449-26-000007&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0001776449&quot;,
+    &quot;entityName&quot;: &quot;Liberty Stock Transfer Inc&quot;,
+    &quot;fileNumber&quot;: &quot;084-06623&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: &quot;Some&quot;,
+    &quot;itemsReceivedForTransfer&quot;: 70,
+    &quot;masterSecurityHolderFilings&quot;: 5339,
+    &quot;individualAccountsCount&quot;: 5339,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Yes&quot;,
+    &quot;fileDate&quot;: &quot;2026-09-14&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1776449/000177644926000007/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001771339-26-000009&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001771339&quot;,
+    &quot;entityName&quot;: &quot;360 Sports, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06608&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 86,
+    &quot;individualAccountsCount&quot;: 86,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-19&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1771339/000177133926000009/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001771339-26-000008&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001771339&quot;,
+    &quot;entityName&quot;: &quot;360 Sports, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06608&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 86,
+    &quot;individualAccountsCount&quot;: 86,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-19&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1771339/000177133926000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001771339-26-000007&quot;,
+    &quot;formType&quot;: &quot;TA-2&quot;,
+    &quot;cik&quot;: &quot;0001771339&quot;,
+    &quot;entityName&quot;: &quot;360 Sports, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06608&quot;,
+    &quot;periodOfReport&quot;: &quot;2023-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 0,
+    &quot;masterSecurityHolderFilings&quot;: 86,
+    &quot;individualAccountsCount&quot;: 86,
+    &quot;dividendIssuesCount&quot;: 0,
+    &quot;dividendAmountIssuesUsd&quot;: 0.0,
+    &quot;alwaysCompliant&quot;: &quot;Not Applicable&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-19&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1771339/000177133926000007/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001451217-26-000006&quot;,
+    &quot;formType&quot;: &quot;TA-2/A&quot;,
+    &quot;cik&quot;: &quot;0001451217&quot;,
+    &quot;entityName&quot;: &quot;SEI Institutional Transfer Agent, Inc.&quot;,
+    &quot;fileNumber&quot;: &quot;084-06349&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-12-31&quot;,
+    &quot;regulatoryAgency&quot;: &quot;Securities and Exchange Commission&quot;,
+    &quot;engagedServiceCompany&quot;: null,
+    &quot;itemsReceivedForTransfer&quot;: 507,
+    &quot;masterSecurityHolderFilings&quot;: 59207,
+    &quot;individualAccountsCount&quot;: 59207,
+    &quot;dividendIssuesCount&quot;: 158,
+    &quot;dividendAmountIssuesUsd&quot;: 7675538269.99,
+    &quot;alwaysCompliant&quot;: &quot;Yes&quot;,
+    &quot;fileDate&quot;: &quot;2026-08-13&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1451217/000145121726000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:57:46.343712+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-ta2-transfer-agents</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-ta2-transfer-agents/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;formFilter&quot;: &quot;ALL_TA2&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;1y&quot;, &quot;minAccounts&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_TA2&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;minAccounts&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-ta2-transfer-agents&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_TA2&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;minAccounts&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-ta2-transfer-agents&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-ta2-transfer-agents/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_TA2&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;minAccounts&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-ta2-transfer-agents&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-ta2-transfer-agents/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_TA2&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;1y&quot;,
+      &quot;minAccounts&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-ta2-transfer-agents&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-ta2-transfer-agents</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_TA2">ALL_TA2</td><td>SEC Form TA-2 submission filter: &#x27;ALL_TA2&#x27; (both initial TA-2 and amended TA-2/A), &#x27;INITIAL_TA2&#x27; (initial TA-2 filings only), or &#x27;AMENDED_TA2A&#x27; (amended TA-2/A filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text SEC EFTS search query (e.g., &#x27;Transfer&#x27;, &#x27;Trust&#x27;, &#x27;Bank&#x27;, &#x27;Computershare&#x27;). Leave blank to stream all recent filings.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1y">1y</td><td>Lookback window from today (UTC) for SEC EDGAR Form TA-2 filing dates.</td></tr>
+<tr><td class="cell-mono">minAccounts</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum number of individual securityholder accounts (individualAccountsCount &gt;= minAccounts) reported in Form TA-2 XML. Set to 0 to return all transfer agents regardless of account volume.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Form TA-2 transfer agent records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form TA-2 Transfer Agent Annual Filings API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form TA-2 Transfer Agent Annual Filings API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-ta2-transfer-agents straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form TA-2 Transfer Agent Annual Filings API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-ta2-transfer-agents" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 210 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-ma-municipal-advisors.html">SEC Form MA Municipal Advisors API</a></h3>
+    <p>Extract live US SEC EDGAR Form MA, MA/A, and MA-A municipal advisor registrations via official EFTS search and Archives XML: firm names, CRD numbers, EINs, MA &amp; BD file numbers, compliance contacts, office addresses, and branch counts.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-ma-municipal-advisors.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-ma-municipal-advisors" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-x17a5-broker-dealers.html">SEC Form X-17A-5 Broker-Dealer Financial Reports API</a></h3>
+    <p>Extract live US SEC EDGAR Form X-17A-5 &amp; X-17A-5/A broker-dealer annual audit reports via official EFTS search and Archives XML: material weakness flags, CPA firms, reporting periods, contacts, and oath signers.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-x17a5-broker-dealers.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-x17a5-broker-dealers" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-1z-rega-exits.html">SEC Form 1-Z Reg A Exit Reports API</a></h3>
+    <p>Extract live US SEC EDGAR Form 1-Z &amp; 1-Z/A Regulation A exit reports via official EFTS search and Archives XML: offering proceeds, securities qualified/sold, share prices, underwriter/auditor/legal fees, record holders, and SEC filing URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-1z-rega-exits.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-1z-rega-exits" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 210 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0002083132-26-000001",
+    "formType": "TA-2",
+    "cik": "0002083132",
+    "entityName": "Kimber Transfer Agency LLC",
+    "fileNumber": "084-07011",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-12-08",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2083132/000208313226000001/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001816689-26-000008",
+    "formType": "TA-2/A",
+    "cik": "0001816689",
+    "entityName": "Chino Commercial Bancorp /TA",
+    "fileNumber": "085-05568",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Board of Governors of the Federal Reserve System",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 22,
+    "masterSecurityHolderFilings": 372,
+    "individualAccountsCount": 372,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Yes",
+    "fileDate": "2026-10-22",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1816689/000181668926000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-118114",
+    "formType": "TA-2/A",
+    "cik": "0000838632",
+    "entityName": "INTERNATIONAL BANK OF COMMERCE /TA",
+    "fileNumber": "085-00553",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Federal Deposit Insurance Corporation",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 190,
+    "masterSecurityHolderFilings": 1699,
+    "individualAccountsCount": 1699,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Yes",
+    "fileDate": "2026-10-22",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/838632/000110465926118114/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-118112",
+    "formType": "TA-2/A",
+    "cik": "0000838632",
+    "entityName": "INTERNATIONAL BANK OF COMMERCE /TA",
+    "fileNumber": "085-00553",
+    "periodOfReport": "2024-12-31",
+    "regulatoryAgency": "Federal Deposit Insurance Corporation",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 318,
+    "masterSecurityHolderFilings": 1726,
+    "individualAccountsCount": 1726,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Yes",
+    "fileDate": "2026-10-22",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/838632/000110465926118112/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001568437-26-000010",
+    "formType": "TA-2/A",
+    "cik": "0001568437",
+    "entityName": "ESHARES INC DBA Carta INC",
+    "fileNumber": "084-06490",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 22053,
+    "masterSecurityHolderFilings": 2357976,
+    "individualAccountsCount": 2357976,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Yes",
+    "fileDate": "2026-10-21",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1568437/000156843726000010/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0002008921-26-000008",
+    "formType": "TA-2/A",
+    "cik": "0002008921",
+    "entityName": "Plural Transfer Services LLC",
+    "fileNumber": "084-06920",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 40,
+    "masterSecurityHolderFilings": 95,
+    "individualAccountsCount": 95,
+    "dividendIssuesCount": null,
+    "dividendAmountIssuesUsd": null,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-20",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2008921/000200892126000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0002029409-26-000006",
+    "formType": "TA-2",
+    "cik": "0002029409",
+    "entityName": "Smart Money Financial Services, Inc.",
+    "fileNumber": "084-06945",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-19",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2029409/000202940926000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0002029409-26-000005",
+    "formType": "TA-2",
+    "cik": "0002029409",
+    "entityName": "Smart Money Financial Services, Inc.",
+    "fileNumber": "084-06945",
+    "periodOfReport": "2024-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-19",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2029409/000202940926000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001716847-26-000008",
+    "formType": "TA-2",
+    "cik": "0001716847",
+    "entityName": "First Stock Transfer, Inc.",
+    "fileNumber": "084-06768",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": null,
+    "dividendAmountIssuesUsd": null,
+    "alwaysCompliant": null,
+    "fileDate": "2026-10-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1716847/000171684726000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001716847-26-000007",
+    "formType": "TA-2",
+    "cik": "0001716847",
+    "entityName": "First Stock Transfer, Inc.",
+    "fileNumber": "084-06768",
+    "periodOfReport": "2024-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": null,
+    "dividendAmountIssuesUsd": null,
+    "alwaysCompliant": null,
+    "fileDate": "2026-10-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1716847/000171684726000007/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001716847-26-000006",
+    "formType": "TA-2",
+    "cik": "0001716847",
+    "entityName": "First Stock Transfer, Inc.",
+    "fileNumber": "084-06768",
+    "periodOfReport": "2023-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": null,
+    "dividendAmountIssuesUsd": null,
+    "alwaysCompliant": null,
+    "fileDate": "2026-10-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1716847/000171684726000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001716847-26-000005",
+    "formType": "TA-2",
+    "cik": "0001716847",
+    "entityName": "First Stock Transfer, Inc.",
+    "fileNumber": "084-06768",
+    "periodOfReport": "2022-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": null,
+    "dividendAmountIssuesUsd": null,
+    "alwaysCompliant": null,
+    "fileDate": "2026-10-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1716847/000171684726000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001716847-26-000004",
+    "formType": "TA-2",
+    "cik": "0001716847",
+    "entityName": "First Stock Transfer, Inc.",
+    "fileNumber": "084-06768",
+    "periodOfReport": "2021-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": null,
+    "dividendAmountIssuesUsd": null,
+    "alwaysCompliant": null,
+    "fileDate": "2026-10-15",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1716847/000171684726000004/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0002008921-26-000005",
+    "formType": "TA-2",
+    "cik": "0002008921",
+    "entityName": "Plural Transfer Services LLC",
+    "fileNumber": "084-06920",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 45,
+    "masterSecurityHolderFilings": 79,
+    "individualAccountsCount": 79,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-07",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2008921/000200892126000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-409413",
+    "formType": "TA-2",
+    "cik": "0001174540",
+    "entityName": "Conduent HR Services, LLC",
+    "fileNumber": "084-06035",
+    "periodOfReport": "2022-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1174540/000119312526409413/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-409411",
+    "formType": "TA-2",
+    "cik": "0001174540",
+    "entityName": "Conduent HR Services, LLC",
+    "fileNumber": "084-06035",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1174540/000119312526409411/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-409410",
+    "formType": "TA-2",
+    "cik": "0001174540",
+    "entityName": "Conduent HR Services, LLC",
+    "fileNumber": "084-06035",
+    "periodOfReport": "2023-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1174540/000119312526409410/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-409402",
+    "formType": "TA-2",
+    "cik": "0001174540",
+    "entityName": "Conduent HR Services, LLC",
+    "fileNumber": "084-06035",
+    "periodOfReport": "2024-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-10-01",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1174540/000119312526409402/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001915430-26-000001",
+    "formType": "TA-2",
+    "cik": "0001915430",
+    "entityName": "Dinari, Inc/TA",
+    "fileNumber": "084-06840",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 0,
+    "individualAccountsCount": 0,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-09-28",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1915430/000191543026000001/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001327421-26-000006",
+    "formType": "TA-2/A",
+    "cik": "0001327421",
+    "entityName": "JP Morgan Chase Bank NA",
+    "fileNumber": "085-11399",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Comptroller of the Currency",
+    "engagedServiceCompany": "Some",
+    "itemsReceivedForTransfer": 3018,
+    "masterSecurityHolderFilings": 93458,
+    "individualAccountsCount": 93458,
+    "dividendIssuesCount": 471,
+    "dividendAmountIssuesUsd": 79039309320.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-09-18",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1327421/000132742126000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001776449-26-000007",
+    "formType": "TA-2/A",
+    "cik": "0001776449",
+    "entityName": "Liberty Stock Transfer Inc",
+    "fileNumber": "084-06623",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": "Some",
+    "itemsReceivedForTransfer": 70,
+    "masterSecurityHolderFilings": 5339,
+    "individualAccountsCount": 5339,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Yes",
+    "fileDate": "2026-09-14",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1776449/000177644926000007/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001771339-26-000009",
+    "formType": "TA-2",
+    "cik": "0001771339",
+    "entityName": "360 Sports, Inc.",
+    "fileNumber": "084-06608",
+    "periodOfReport": "2025-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 86,
+    "individualAccountsCount": 86,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-08-19",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1771339/000177133926000009/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001771339-26-000008",
+    "formType": "TA-2",
+    "cik": "0001771339",
+    "entityName": "360 Sports, Inc.",
+    "fileNumber": "084-06608",
+    "periodOfReport": "2024-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 86,
+    "individualAccountsCount": 86,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-08-19",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1771339/000177133926000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001771339-26-000007",
+    "formType": "TA-2",
+    "cik": "0001771339",
+    "entityName": "360 Sports, Inc.",
+    "fileNumber": "084-06608",
+    "periodOfReport": "2023-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 0,
+    "masterSecurityHolderFilings": 86,
+    "individualAccountsCount": 86,
+    "dividendIssuesCount": 0,
+    "dividendAmountIssuesUsd": 0.0,
+    "alwaysCompliant": "Not Applicable",
+    "fileDate": "2026-08-19",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1771339/000177133926000007/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  },
+  {
+    "accessionNumber": "0001451217-26-000006",
+    "formType": "TA-2/A",
+    "cik": "0001451217",
+    "entityName": "SEI Institutional Transfer Agent, Inc.",
+    "fileNumber": "084-06349",
+    "periodOfReport": "2024-12-31",
+    "regulatoryAgency": "Securities and Exchange Commission",
+    "engagedServiceCompany": null,
+    "itemsReceivedForTransfer": 507,
+    "masterSecurityHolderFilings": 59207,
+    "individualAccountsCount": 59207,
+    "dividendIssuesCount": 158,
+    "dividendAmountIssuesUsd": 7675538269.99,
+    "alwaysCompliant": "Yes",
+    "fileDate": "2026-08-13",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1451217/000145121726000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:57:46.343712+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-ta2-transfer-agents-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

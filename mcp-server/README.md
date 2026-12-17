@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 204 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 210 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **204 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **210 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **206 Ready-to-Use MCP Tools**: All **204 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **212 Ready-to-Use MCP Tools**: All **210 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 204 B2B lead Actors & pricing
+# List all 210 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 204 Actors synchronously
+// Run any of the 210 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 204 Included Apify Actors & Pay-Per-Event Pricing
+## All 210 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -353,6 +353,12 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 202 | `defillama_stablecoin_prices` | Web3 & Social | \$2.00 | DefiLlama 260+ stablecoin peg prices, bps deviation from $1.00, 30d volatility & depeg flags API | [Open Actor](https://apify.com/murmuring_booth/defillama-stablecoin-prices) |
 | 203 | `sec_ma_municipal_advisors` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form MA, MA/A & MA-A municipal advisor registrations, CRD numbers & contacts XML API | [Open Actor](https://apify.com/murmuring_booth/sec-ma-municipal-advisors) |
 | 204 | `sec_1z_rega_exits` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 1-Z & 1-Z/A Regulation A exit reports, net proceeds, fees & record holders XML API | [Open Actor](https://apify.com/murmuring_booth/sec-1z-rega-exits) |
+| 205 | `sec_ta2_transfer_agents` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form TA-2 & TA-2/A transfer agent filings, regulatory agencies, accounts & compliance XML API | [Open Actor](https://apify.com/murmuring_booth/sec-ta2-transfer-agents) |
+| 206 | `treasury_net_cost` | Financial & SEC Filings | \$2.00 | US Treasury Statement of Net Cost federal agencies gross costs, earned revenues & net costs ($B) API | [Open Actor](https://apify.com/murmuring_booth/treasury-net-cost) |
+| 207 | `sec_497_fund_prospectuses` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form 497, 497J & 497E definitive mutual fund & ETF prospectuses, tickers & cover summaries API | [Open Actor](https://apify.com/murmuring_booth/sec-497-fund-prospectuses) |
+| 208 | `sec_cb_crossborder_deals` | Financial & SEC Filings | \$3.00 | SEC EDGAR Form CB & CB/A cross-border tender offers, exchange offers, rights offerings & M&A deals API | [Open Actor](https://apify.com/murmuring_booth/sec-cb-crossborder-deals) |
+| 209 | `nyfed_soma_holdings` | Financial & SEC Filings | \$2.00 | NY Fed SOMA weekly US Treasury holdings by CUSIP (Bills, Notes, Bonds, TIPS, FRNs), par ($B) & % outstanding API | [Open Actor](https://apify.com/murmuring_booth/nyfed-soma-holdings) |
+| 210 | `nyfed_repo_operations` | Financial & SEC Filings | \$2.00 | NY Fed Repo & Reverse Repo (ON RRP) desk operations, submitted/accepted volumes ($B) & award rates API | [Open Actor](https://apify.com/murmuring_booth/nyfed-repo-operations) |
 
 ---
 

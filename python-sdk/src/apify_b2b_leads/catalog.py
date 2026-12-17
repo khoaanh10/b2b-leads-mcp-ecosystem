@@ -1,4 +1,4 @@
-"""Catalog of all 204 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 210 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -8864,6 +8864,272 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized SEC Form 1-Z Reg A exit records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-ta2-transfer-agents",
+        method_name="scrape_sec_ta2_transfer_agents",
+        title="SEC Form TA-2 Transfer Agent Annual Filings API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form TA-2 & TA-2/A registered transfer agent filings via EFTS search and Archives XML with file numbers, regulatory agencies, service companies, transfer items, shareholder accounts, dividends & compliance status.",
+        default_input={
+            "formFilter": "ALL_TA2",
+            "dateRange": "1y",
+            "minAccounts": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_TA2", "INITIAL_TA2", "AMENDED_TA2A"],
+                    "description": "SEC Form TA-2 submission filter: 'ALL_TA2' (both initial TA-2 and amended TA-2/A), 'INITIAL_TA2' (initial TA-2 filings only), or 'AMENDED_TA2A' (amended TA-2/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text SEC EFTS search query (e.g., 'Transfer', 'Trust', 'Bank', 'Computershare'). Leave blank to stream all recent filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window from today (UTC) for SEC EDGAR Form TA-2 filing dates.",
+                },
+                "minAccounts": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "Minimum number of individual securityholder accounts (individualAccountsCount >= minAccounts) reported in Form TA-2 XML. Set to 0 to return all transfer agents regardless of account volume.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form TA-2 transfer agent records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-net-cost",
+        method_name="fetch_treasury_net_cost",
+        title="US Treasury Statement of Net Cost Federal Agencies API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data Statement of Net Cost REST API v2 for annual US federal agency gross costs, earned revenues, assumption changes & net costs in billions USD with fiscal year, agency & restatement filtering.",
+        default_input={
+            "sortBy": "DATE_DESC",
+            "minNetCostBilUsd": 0,
+            "excludeRestated": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "NET_COST_DESC", "GROSS_COST_DESC"],
+                    "description": "Sort order for returned Statement of Net Cost records: 'DATE_DESC' (most recent statement date and fiscal year first), 'NET_COST_DESC' (largest net cost in billions USD first), or 'GROSS_COST_DESC' (largest gross cost in billions USD first).",
+                },
+                "fiscalYear": {
+                    "type": "string",
+                    "description": "Optional 4-digit federal statement fiscal year filter (e.g., '2025', '2024', '2023'). Maps to stmt_fiscal_year:eq:<fiscalYear>. Leave blank for all available fiscal years.",
+                },
+                "agencyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against agencyName (e.g., 'Defense', 'Health', 'Treasury', 'Veterans', 'Social Security'). Leave blank for all federal agencies.",
+                },
+                "minNetCostBilUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "description": "Minimum net cost in billions of USD (0 to 100,000; e.g., 100 for agencies with >= $100B net cost). Set to 0 to include all agencies including net-negative revenue agencies and null entries.",
+                },
+                "excludeRestated": {
+                    "type": "boolean",
+                    "description": "When enabled, drops restated prior-year comparison rows where restatedFlag equals 'Y', retaining non-restated statement filings.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized US Treasury Statement of Net Cost agency records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-497-fund-prospectuses",
+        method_name="scrape_sec_497_fund_prospectuses",
+        title="SEC Form 497 Mutual Fund & ETF Prospectuses API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 497, 497J & 497E definitive fund prospectuses and Rule 497 supplements via EFTS search and Archives HTML parsing with CIKs, company names, tickers, co-filing entities, file numbers, cover summaries & ETF/expense flags.",
+        default_input={
+            "formFilter": "ALL_497",
+            "dateRange": "7d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_497", "FORM_497", "FORM_497J", "FORM_497E"],
+                    "description": "SEC Rule 497 filing variant to retrieve: 'ALL_497' (497, 497J, and 497E), 'FORM_497' (definitive prospectuses/supplements), 'FORM_497J' (Rule 497(j) certifications), or 'FORM_497E' (Rule 497(e) filings).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'ETF', 'expense ratio', 'Bitcoin', 'Treasury'). Leave empty to retrieve all recent Form 497 filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against companyName, SEC EFTS display_names, coFilingEntities, and tickers (e.g., 'Tidal', 'WisdomTree', 'Vanguard', 'iShares').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["1d", "7d", "30d", "90d"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds ('1d', '7d', '30d', or '90d').",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary SEC Archives Form 497 HTML document to extract summaryExcerpt (up to 450 chars) and mentionsEtfOrExpense.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 497 prospectus records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-cb-crossborder-deals",
+        method_name="scrape_sec_cb_crossborder_deals",
+        title="SEC Form CB Cross-Border Deals & Tender Offers",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form CB & CB/A cross-border tender offers, exchange offers, rights offerings and business combinations via EFTS search and Archives HTML parsing with company names, co-filing entities, locations, deal type hints & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_CB",
+            "dateRange": "3y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_CB", "INITIAL_CB", "AMENDED_CBA"],
+                    "description": "Filter by Form CB submission type: 'ALL_CB' (both CB and CB/A), 'INITIAL_CB' (initial Form CB filings only), or 'AMENDED_CBA' (amended Form CB/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR EFTS full-text query passed via the q parameter (e.g., 'tender offer', 'exchange offer', 'merger', or 'rights'). Leave empty to retrieve all matching Form CB filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names and parsed companyName (matches subject company, co-filing entity, or ticker symbol).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each filing's primary SEC Archives HTML/XML document (with multi-CIK 404 fallback and PDF skip) to extract summaryExcerpt (up to 450 chars) and classify dealTypeHint.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of unique accession Form CB records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nyfed-soma-holdings",
+        method_name="fetch_nyfed_soma_holdings",
+        title="NY Fed SOMA Treasury Holdings API (Bills, Notes, TIPS, FRNs)",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official Federal Reserve Bank of New York SOMA US Treasury holdings REST API by CUSIP (Bills, NotesBonds, TIPS, FRNs) with par values ($B), coupon rates, spreads, inflation compensation, % outstanding & weekly/annual changes.",
+        default_input={
+            "securityType": "ALL",
+            "minParValueBil": 0,
+            "sortBy": "PAR_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "securityType": {
+                    "type": "string",
+                    "enum": ["ALL", "Bills", "NotesBonds", "TIPS", "FRN"],
+                    "description": "Filter SOMA Treasury holdings by security class: 'ALL' returns all Treasury securities, or restrict to 'Bills', 'NotesBonds', 'TIPS', or 'FRN' (matches NY Fed FRNs).",
+                },
+                "cusipFilter": {
+                    "type": "string",
+                    "description": "Optional exact 9-character CUSIP or CUSIP prefix filter (case-insensitive, e.g., '912828YS3' or '912810'). Leave blank to include all CUSIPs.",
+                },
+                "minParValueBil": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "description": "Minimum SOMA par value threshold in billions of USD (0 to 10,000, e.g., 10 or 25.5). Set to 0 to return all holdings regardless of par size.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["PAR_DESC", "PCT_OUTSTANDING_DESC", "MATURITY_ASC", "WEEKLY_CHANGE_ABS_DESC"],
+                    "description": "Sort extracted holdings by 'PAR_DESC' (largest par value), 'PCT_OUTSTANDING_DESC' (highest share of issue held), 'MATURITY_ASC' (nearest maturity date), or 'WEEKLY_CHANGE_ABS_DESC' (largest absolute weekly par change).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized NY Fed SOMA Treasury holding records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nyfed-repo-operations",
+        method_name="fetch_nyfed_repo_operations",
+        title="NY Fed Repo & Reverse Repo Operations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official Federal Reserve Bank of New York Markets Repo and Reverse Repo (ON RRP) desk operations API with submitted/accepted volumes ($B), offering/award rates, collateral security types & settlement schedules.",
+        default_input={
+            "operationType": "ALL",
+            "minAcceptedBilUsd": 0,
+            "onlyPositiveVolume": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "operationType": {
+                    "type": "string",
+                    "enum": ["ALL", "Reverse Repo", "Repo"],
+                    "description": "Filter NY Fed desk operations by type: 'ALL' returns both Repo and Reverse Repo operations, or filter specifically to 'Reverse Repo' (ON RRP) or 'Repo'.",
+                },
+                "minAcceptedBilUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "description": "Minimum total accepted operation volume in billions of USD (0 to 10,000). For example, set to 1.0 to return operations with at least $1B accepted.",
+                },
+                "onlyPositiveVolume": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes zero-takeup operations (totalAmtAcceptedUsd == 0) and returns only operations with strictly positive accepted volume.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized NY Fed Repo/Reverse Repo operation records to extract and push to the dataset (1 to 500), sorted descending by operationDate and operationId.",
                 },
             }
         ),

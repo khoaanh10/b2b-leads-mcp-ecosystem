@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 204 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 210 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 204 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 210 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 204 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 210 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 204 Typed Convenience Methods ---
+    # --- 210 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -5177,9 +5177,151 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_ta2_transfer_agents(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        min_accounts: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-ta2-transfer-agents`` for SEC EDGAR Form TA-2 & TA-2/A registered transfer agent filings."""
+        return self.run_actor(
+            "sec-ta2-transfer-agents",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                min_accounts=min_accounts,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_net_cost(
+        self,
+        *,
+        sort_by: str | None = None,
+        fiscal_year: str | None = None,
+        agency_filter: str | None = None,
+        min_net_cost_bil_usd: float | None = None,
+        exclude_restated: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-net-cost`` for US Treasury Statement of Net Cost federal agency financials."""
+        return self.run_actor(
+            "treasury-net-cost",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                fiscal_year=fiscal_year,
+                agency_filter=agency_filter,
+                min_net_cost_bil_usd=min_net_cost_bil_usd,
+                exclude_restated=exclude_restated,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_497_fund_prospectuses(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-497-fund-prospectuses`` for SEC EDGAR Form 497, 497J & 497E mutual fund and ETF prospectuses."""
+        return self.run_actor(
+            "sec-497-fund-prospectuses",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_cb_crossborder_deals(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-cb-crossborder-deals`` for SEC EDGAR Form CB & CB/A cross-border tender offers and deals."""
+        return self.run_actor(
+            "sec-cb-crossborder-deals",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nyfed_soma_holdings(
+        self,
+        *,
+        security_type: str | None = None,
+        cusip_filter: str | None = None,
+        min_par_value_bil: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nyfed-soma-holdings`` for NY Fed SOMA US Treasury holdings by CUSIP (Bills, Notes, TIPS, FRNs)."""
+        return self.run_actor(
+            "nyfed-soma-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type=security_type,
+                cusip_filter=cusip_filter,
+                min_par_value_bil=min_par_value_bil,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nyfed_repo_operations(
+        self,
+        *,
+        operation_type: str | None = None,
+        min_accepted_bil_usd: float | None = None,
+        only_positive_volume: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nyfed-repo-operations`` for NY Fed Repo and Reverse Repo (ON RRP) desk operations."""
+        return self.run_actor(
+            "nyfed-repo-operations",
+            _clean_camel_kwargs(
+                extra_input,
+                operation_type=operation_type,
+                min_accepted_bil_usd=min_accepted_bil_usd,
+                only_positive_volume=only_positive_volume,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 204 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 210 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -5272,7 +5414,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 204 Async Typed Convenience Methods ---
+    # --- 210 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -10125,6 +10267,148 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 date_range=date_range,
                 min_net_proceeds_usd=min_net_proceeds_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_ta2_transfer_agents(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        min_accounts: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-ta2-transfer-agents`` for SEC EDGAR Form TA-2 & TA-2/A registered transfer agent filings."""
+        return await self.run_actor(
+            "sec-ta2-transfer-agents",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                min_accounts=min_accounts,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_net_cost(
+        self,
+        *,
+        sort_by: str | None = None,
+        fiscal_year: str | None = None,
+        agency_filter: str | None = None,
+        min_net_cost_bil_usd: float | None = None,
+        exclude_restated: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-net-cost`` for US Treasury Statement of Net Cost federal agency financials."""
+        return await self.run_actor(
+            "treasury-net-cost",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                fiscal_year=fiscal_year,
+                agency_filter=agency_filter,
+                min_net_cost_bil_usd=min_net_cost_bil_usd,
+                exclude_restated=exclude_restated,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_497_fund_prospectuses(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-497-fund-prospectuses`` for SEC EDGAR Form 497, 497J & 497E mutual fund and ETF prospectuses."""
+        return await self.run_actor(
+            "sec-497-fund-prospectuses",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_cb_crossborder_deals(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-cb-crossborder-deals`` for SEC EDGAR Form CB & CB/A cross-border tender offers and deals."""
+        return await self.run_actor(
+            "sec-cb-crossborder-deals",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nyfed_soma_holdings(
+        self,
+        *,
+        security_type: str | None = None,
+        cusip_filter: str | None = None,
+        min_par_value_bil: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nyfed-soma-holdings`` for NY Fed SOMA US Treasury holdings by CUSIP (Bills, Notes, TIPS, FRNs)."""
+        return await self.run_actor(
+            "nyfed-soma-holdings",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type=security_type,
+                cusip_filter=cusip_filter,
+                min_par_value_bil=min_par_value_bil,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nyfed_repo_operations(
+        self,
+        *,
+        operation_type: str | None = None,
+        min_accepted_bil_usd: float | None = None,
+        only_positive_volume: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nyfed-repo-operations`` for NY Fed Repo and Reverse Repo (ON RRP) desk operations."""
+        return await self.run_actor(
+            "nyfed-repo-operations",
+            _clean_camel_kwargs(
+                extra_input,
+                operation_type=operation_type,
+                min_accepted_bil_usd=min_accepted_bil_usd,
+                only_positive_volume=only_positive_volume,
                 max_records=max_records,
             ),
         )
