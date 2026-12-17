@@ -1,0 +1,197 @@
+{
+  "name": "75 - Aviation Weather SIGMET & AIRMET Dispatch Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~aviationweather-sigmet-hazards/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"feedMode\": \"ALL_HAZARDS\", \"hazardFilter\": \"\", \"icaoFilter\": \"\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~aviationweather-sigmet-hazards synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized international SIGMET and US domestic SIGMET/AIRMET hazard returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs all active SIGMET/AIRMET bulletins to Google Sheets and routes severe aviation hazards (VA, TS, TURB, ICE) to flight dispatch Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Record ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.recordId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "AviationWeather_SIGMET_Dispatch",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized recordId, feedType, icaoId, firId, firName, seriesId, hazard, qualifier, altitudeLowFt, altitudeHighFt, centroidLat, centroidLon, validFromUtc, and validToUtc into sheet 'AviationWeather_SIGMET_Dispatch'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Severe Flight Hazard (VA, CONVECTIVE, TS, TURB, ICE)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.hazard}}",
+                      "b": "VA",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.hazard}}",
+                      "b": "CONVECTIVE",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.hazard}}",
+                      "b": "TS",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.hazard}}",
+                      "b": "TURB",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.hazard}}",
+                      "b": "ICE",
+                      "o": "text:contain"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#aviation-sigmet-dispatch",
+                "text": "[{{2.feedType}}] {{2.icaoId}} ({{2.firName}}) | Hazard: {{2.hazard}} {{2.qualifier}} | Alt: {{2.altitudeLowFt}}-{{2.altitudeHighFt}} ft | Centroid: {{2.centroidLat}}, {{2.centroidLon}} | Valid: {{2.validFromUtc}} -> {{2.validToUtc}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches real-time volcanic ash, thunderstorm, turbulence, and icing SIGMET alerts to Slack channel #aviation-sigmet-dispatch."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/aviationweather-sigmet-hazards"
+  }
+}

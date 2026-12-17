@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury Historical Debt Outstanding API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract 238+ years of official US national debt (1790-present) from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with USD and trillions scaling, chronological YoY dollar change and growth percentage, fiscal year filtering, and sorting. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-historical-debt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury Historical Debt Outstanding API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract 238+ years of official US national debt (1790-present) from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with USD and trillions scaling, chronological YoY dollar change and growth percentage, fiscal year filtering, and sorting. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-historical-debt.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury Historical Debt Outstanding API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract 238+ years of official US national debt (1790-present) from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with USD and trillions scaling, chronological YoY dollar change and growth percentage, fiscal year filtering, and sorting. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury Historical Debt Outstanding API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract 238+ years of official US national debt (1790-present) from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with USD and trillions scaling, chronological YoY dollar change and growth percentage, fiscal year filtering, and sorting.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-historical-debt.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-historical-debt"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury Historical Debt Outstanding API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury Historical Debt Outstanding API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-historical-debt straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">168 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-historical-debt</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury Historical Debt Outstanding API</h1>
+      <p class="hero-subtitle">Extract 238+ years of official US national debt (1790-present) from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with USD and trillions scaling, chronological YoY dollar change and growth percentage, fiscal year filtering, and sorting.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-historical-debt" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-historical-debt</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>238+ Years of Official US National Debt (1790–Present) — Extracts the complete US Treasury Historical Debt Outstanding series directly from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with zero API keys.</li><li>Boundary-Accurate Chronological YoY Deltas — Fetches and orders the full historical series before filtering by startYear/endYear, preserving exact prior-year baselines for yoyDebtChangeUsd and yoyDebtGrowthPct even at window boundaries.</li><li>Exact Decimal Arithmetic &amp; Trillions Scaling — Converts string-encoded Treasury decimals safely into debtOutstandingUsd, debtTrillionsUsd (rounded to 6 decimals), and exact Decimal-derived YoY changes.</li><li>Flexible Fiscal-Year Windowing &amp; Ordering — Filters inclusively across startYear and endYear (1789–2030) and outputs DATE_DESC (newest fiscal year first) or DATE_ASC (oldest first) up to maxRecords.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-historical-debt</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordDate</th><th>fiscalYear</th><th>calendarYear</th><th>debtOutstandingUsd</th><th>debtTrillionsUsd</th><th>yoyDebtChangeUsd</th><th>yoyDebtGrowthPct</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="2026">2026</td><td class="cell-truncate" title="40171825101340.31">40171825101340.31</td><td class="cell-truncate" title="40.171825">40.171825</td><td class="cell-truncate" title="2534271606404.7">2534271606404.7</td><td class="cell-truncate" title="6.7334">6.7334</td></tr>
+<tr><td class="cell-truncate" title="2025-09-30">2025-09-30</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="37637553494935.61">37637553494935.61</td><td class="cell-truncate" title="37.637553">37.637553</td><td class="cell-truncate" title="2172879565763.92">2172879565763.92</td><td class="cell-truncate" title="6.1269">6.1269</td></tr>
+<tr><td class="cell-truncate" title="2024-09-30">2024-09-30</td><td class="cell-truncate" title="2024">2024</td><td class="cell-truncate" title="2024">2024</td><td class="cell-truncate" title="35464673929171.69">35464673929171.69</td><td class="cell-truncate" title="35.464674">35.464674</td><td class="cell-truncate" title="2297339884448.53">2297339884448.53</td><td class="cell-truncate" title="6.9265">6.9265</td></tr>
+<tr><td class="cell-truncate" title="2023-09-30">2023-09-30</td><td class="cell-truncate" title="2023">2023</td><td class="cell-truncate" title="2023">2023</td><td class="cell-truncate" title="33167334044723.16">33167334044723.16</td><td class="cell-truncate" title="33.167334">33.167334</td><td class="cell-truncate" title="2238422431416.43">2238422431416.43</td><td class="cell-truncate" title="7.2373">7.2373</td></tr>
+<tr><td class="cell-truncate" title="2022-09-30">2022-09-30</td><td class="cell-truncate" title="2022">2022</td><td class="cell-truncate" title="2022">2022</td><td class="cell-truncate" title="30928911613306.73">30928911613306.73</td><td class="cell-truncate" title="30.928912">30.928912</td><td class="cell-truncate" title="2499993043258.05">2499993043258.05</td><td class="cell-truncate" title="8.7938">8.7938</td></tr>
+<tr><td class="cell-truncate" title="2021-09-30">2021-09-30</td><td class="cell-truncate" title="2021">2021</td><td class="cell-truncate" title="2021">2021</td><td class="cell-truncate" title="28428918570048.68">28428918570048.68</td><td class="cell-truncate" title="28.428919">28.428919</td><td class="cell-truncate" title="1483527375433.53">1483527375433.53</td><td class="cell-truncate" title="5.5057">5.5057</td></tr>
+<tr><td class="cell-truncate" title="2020-09-30">2020-09-30</td><td class="cell-truncate" title="2020">2020</td><td class="cell-truncate" title="2020">2020</td><td class="cell-truncate" title="26945391194615.15">26945391194615.15</td><td class="cell-truncate" title="26.945391">26.945391</td><td class="cell-truncate" title="4225989441181.37">4225989441181.37</td><td class="cell-truncate" title="18.6008">18.6008</td></tr>
+<tr><td class="cell-truncate" title="2019-09-30">2019-09-30</td><td class="cell-truncate" title="2019">2019</td><td class="cell-truncate" title="2019">2019</td><td class="cell-truncate" title="22719401753433.78">22719401753433.78</td><td class="cell-truncate" title="22.719402">22.719402</td><td class="cell-truncate" title="1203343570253.55">1203343570253.55</td><td class="cell-truncate" title="5.5928">5.5928</td></tr>
+<tr><td class="cell-truncate" title="2018-09-30">2018-09-30</td><td class="cell-truncate" title="2018">2018</td><td class="cell-truncate" title="2018">2018</td><td class="cell-truncate" title="21516058183180.23">21516058183180.23</td><td class="cell-truncate" title="21.516058">21.516058</td><td class="cell-truncate" title="1271158167126.72">1271158167126.72</td><td class="cell-truncate" title="6.2789">6.2789</td></tr>
+<tr><td class="cell-truncate" title="2017-09-30">2017-09-30</td><td class="cell-truncate" title="2017">2017</td><td class="cell-truncate" title="2017">2017</td><td class="cell-truncate" title="20244900016053.51">20244900016053.51</td><td class="cell-truncate" title="20.2449">20.2449</td><td class="cell-truncate" title="671455302116.72">671455302116.72</td><td class="cell-truncate" title="3.4304">3.4304</td></tr>
+<tr><td class="cell-truncate" title="2016-09-30">2016-09-30</td><td class="cell-truncate" title="2016">2016</td><td class="cell-truncate" title="2016">2016</td><td class="cell-truncate" title="19573444713936.79">19573444713936.79</td><td class="cell-truncate" title="19.573445">19.573445</td><td class="cell-truncate" title="1422827047452.46">1422827047452.46</td><td class="cell-truncate" title="7.839">7.839</td></tr>
+<tr><td class="cell-truncate" title="2015-09-30">2015-09-30</td><td class="cell-truncate" title="2015">2015</td><td class="cell-truncate" title="2015">2015</td><td class="cell-truncate" title="18150617666484.33">18150617666484.33</td><td class="cell-truncate" title="18.150618">18.150618</td><td class="cell-truncate" title="326546285750.51">326546285750.51</td><td class="cell-truncate" title="1.8321">1.8321</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordDate&quot;: &quot;2026-09-30&quot;,
+    &quot;fiscalYear&quot;: 2026,
+    &quot;calendarYear&quot;: 2026,
+    &quot;debtOutstandingUsd&quot;: 40171825101340.31,
+    &quot;debtTrillionsUsd&quot;: 40.171825,
+    &quot;yoyDebtChangeUsd&quot;: 2534271606404.7,
+    &quot;yoyDebtGrowthPct&quot;: 6.7334,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2025-09-30&quot;,
+    &quot;fiscalYear&quot;: 2025,
+    &quot;calendarYear&quot;: 2025,
+    &quot;debtOutstandingUsd&quot;: 37637553494935.61,
+    &quot;debtTrillionsUsd&quot;: 37.637553,
+    &quot;yoyDebtChangeUsd&quot;: 2172879565763.92,
+    &quot;yoyDebtGrowthPct&quot;: 6.1269,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2024-09-30&quot;,
+    &quot;fiscalYear&quot;: 2024,
+    &quot;calendarYear&quot;: 2024,
+    &quot;debtOutstandingUsd&quot;: 35464673929171.69,
+    &quot;debtTrillionsUsd&quot;: 35.464674,
+    &quot;yoyDebtChangeUsd&quot;: 2297339884448.53,
+    &quot;yoyDebtGrowthPct&quot;: 6.9265,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2023-09-30&quot;,
+    &quot;fiscalYear&quot;: 2023,
+    &quot;calendarYear&quot;: 2023,
+    &quot;debtOutstandingUsd&quot;: 33167334044723.16,
+    &quot;debtTrillionsUsd&quot;: 33.167334,
+    &quot;yoyDebtChangeUsd&quot;: 2238422431416.43,
+    &quot;yoyDebtGrowthPct&quot;: 7.2373,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2022-09-30&quot;,
+    &quot;fiscalYear&quot;: 2022,
+    &quot;calendarYear&quot;: 2022,
+    &quot;debtOutstandingUsd&quot;: 30928911613306.73,
+    &quot;debtTrillionsUsd&quot;: 30.928912,
+    &quot;yoyDebtChangeUsd&quot;: 2499993043258.05,
+    &quot;yoyDebtGrowthPct&quot;: 8.7938,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2021-09-30&quot;,
+    &quot;fiscalYear&quot;: 2021,
+    &quot;calendarYear&quot;: 2021,
+    &quot;debtOutstandingUsd&quot;: 28428918570048.68,
+    &quot;debtTrillionsUsd&quot;: 28.428919,
+    &quot;yoyDebtChangeUsd&quot;: 1483527375433.53,
+    &quot;yoyDebtGrowthPct&quot;: 5.5057,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2020-09-30&quot;,
+    &quot;fiscalYear&quot;: 2020,
+    &quot;calendarYear&quot;: 2020,
+    &quot;debtOutstandingUsd&quot;: 26945391194615.15,
+    &quot;debtTrillionsUsd&quot;: 26.945391,
+    &quot;yoyDebtChangeUsd&quot;: 4225989441181.37,
+    &quot;yoyDebtGrowthPct&quot;: 18.6008,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2019-09-30&quot;,
+    &quot;fiscalYear&quot;: 2019,
+    &quot;calendarYear&quot;: 2019,
+    &quot;debtOutstandingUsd&quot;: 22719401753433.78,
+    &quot;debtTrillionsUsd&quot;: 22.719402,
+    &quot;yoyDebtChangeUsd&quot;: 1203343570253.55,
+    &quot;yoyDebtGrowthPct&quot;: 5.5928,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2018-09-30&quot;,
+    &quot;fiscalYear&quot;: 2018,
+    &quot;calendarYear&quot;: 2018,
+    &quot;debtOutstandingUsd&quot;: 21516058183180.23,
+    &quot;debtTrillionsUsd&quot;: 21.516058,
+    &quot;yoyDebtChangeUsd&quot;: 1271158167126.72,
+    &quot;yoyDebtGrowthPct&quot;: 6.2789,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2017-09-30&quot;,
+    &quot;fiscalYear&quot;: 2017,
+    &quot;calendarYear&quot;: 2017,
+    &quot;debtOutstandingUsd&quot;: 20244900016053.51,
+    &quot;debtTrillionsUsd&quot;: 20.2449,
+    &quot;yoyDebtChangeUsd&quot;: 671455302116.72,
+    &quot;yoyDebtGrowthPct&quot;: 3.4304,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2016-09-30&quot;,
+    &quot;fiscalYear&quot;: 2016,
+    &quot;calendarYear&quot;: 2016,
+    &quot;debtOutstandingUsd&quot;: 19573444713936.79,
+    &quot;debtTrillionsUsd&quot;: 19.573445,
+    &quot;yoyDebtChangeUsd&quot;: 1422827047452.46,
+    &quot;yoyDebtGrowthPct&quot;: 7.839,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2015-09-30&quot;,
+    &quot;fiscalYear&quot;: 2015,
+    &quot;calendarYear&quot;: 2015,
+    &quot;debtOutstandingUsd&quot;: 18150617666484.33,
+    &quot;debtTrillionsUsd&quot;: 18.150618,
+    &quot;yoyDebtChangeUsd&quot;: 326546285750.51,
+    &quot;yoyDebtGrowthPct&quot;: 1.8321,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2014-09-30&quot;,
+    &quot;fiscalYear&quot;: 2014,
+    &quot;calendarYear&quot;: 2014,
+    &quot;debtOutstandingUsd&quot;: 17824071380733.82,
+    &quot;debtTrillionsUsd&quot;: 17.824071,
+    &quot;yoyDebtChangeUsd&quot;: 1085887854036.5,
+    &quot;yoyDebtGrowthPct&quot;: 6.4875,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2013-09-30&quot;,
+    &quot;fiscalYear&quot;: 2013,
+    &quot;calendarYear&quot;: 2013,
+    &quot;debtOutstandingUsd&quot;: 16738183526697.32,
+    &quot;debtTrillionsUsd&quot;: 16.738184,
+    &quot;yoyDebtChangeUsd&quot;: 671942119311.43,
+    &quot;yoyDebtGrowthPct&quot;: 4.1823,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2012-09-30&quot;,
+    &quot;fiscalYear&quot;: 2012,
+    &quot;calendarYear&quot;: 2012,
+    &quot;debtOutstandingUsd&quot;: 16066241407385.89,
+    &quot;debtTrillionsUsd&quot;: 16.066241,
+    &quot;yoyDebtChangeUsd&quot;: 1275901078828.74,
+    &quot;yoyDebtGrowthPct&quot;: 8.6266,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2011-09-30&quot;,
+    &quot;fiscalYear&quot;: 2011,
+    &quot;calendarYear&quot;: 2011,
+    &quot;debtOutstandingUsd&quot;: 14790340328557.15,
+    &quot;debtTrillionsUsd&quot;: 14.79034,
+    &quot;yoyDebtChangeUsd&quot;: 1228717297665.36,
+    &quot;yoyDebtGrowthPct&quot;: 9.0603,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2010-09-30&quot;,
+    &quot;fiscalYear&quot;: 2010,
+    &quot;calendarYear&quot;: 2010,
+    &quot;debtOutstandingUsd&quot;: 13561623030891.79,
+    &quot;debtTrillionsUsd&quot;: 13.561623,
+    &quot;yoyDebtChangeUsd&quot;: 1651794027380.04,
+    &quot;yoyDebtGrowthPct&quot;: 13.8692,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2009-09-30&quot;,
+    &quot;fiscalYear&quot;: 2009,
+    &quot;calendarYear&quot;: 2009,
+    &quot;debtOutstandingUsd&quot;: 11909829003511.75,
+    &quot;debtTrillionsUsd&quot;: 11.909829,
+    &quot;yoyDebtChangeUsd&quot;: 1885104106599.26,
+    &quot;yoyDebtGrowthPct&quot;: 18.8045,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2008-09-30&quot;,
+    &quot;fiscalYear&quot;: 2008,
+    &quot;calendarYear&quot;: 2008,
+    &quot;debtOutstandingUsd&quot;: 10024724896912.49,
+    &quot;debtTrillionsUsd&quot;: 10.024725,
+    &quot;yoyDebtChangeUsd&quot;: 1017071524650.01,
+    &quot;yoyDebtGrowthPct&quot;: 11.2912,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  },
+  {
+    &quot;recordDate&quot;: &quot;2007-09-30&quot;,
+    &quot;fiscalYear&quot;: 2007,
+    &quot;calendarYear&quot;: 2007,
+    &quot;debtOutstandingUsd&quot;: 9007653372262.48,
+    &quot;debtTrillionsUsd&quot;: 9.007653,
+    &quot;yoyDebtChangeUsd&quot;: 500679473047.25,
+    &quot;yoyDebtGrowthPct&quot;: 5.8855,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:58:56.177678+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-historical-debt</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-historical-debt/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;startYear&quot;: 1789, &quot;endYear&quot;: 2030, &quot;sortBy&quot;: &quot;DATE_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;startYear&quot;: 1789,
+  &quot;endYear&quot;: 2030,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-historical-debt&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;startYear&quot;: 1789,
+  &quot;endYear&quot;: 2030,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-historical-debt&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-historical-debt/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;startYear&quot;: 1789,
+  &quot;endYear&quot;: 2030,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-historical-debt&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-historical-debt/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;startYear&quot;: 1789,
+      &quot;endYear&quot;: 2030,
+      &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-historical-debt&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-historical-debt</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">startYear</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1789">1789</td><td>Inclusive minimum fiscal year to return (1789 to 2030). Chronological YoY deltas are still computed against prior fiscal years before filtering.</td></tr>
+<tr><td class="cell-mono">endYear</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="2030">2030</td><td>Inclusive maximum fiscal year to return (1789 to 2030).</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="DATE_DESC">DATE_DESC</td><td>Output chronological sort order: &#x27;DATE_DESC&#x27; (most recent fiscal year first) or &#x27;DATE_ASC&#x27; (oldest fiscal year first).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized US Treasury Historical Debt records to push to the dataset (1 to 300).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury Historical Debt Outstanding API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury Historical Debt Outstanding API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-historical-debt straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury Historical Debt Outstanding API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-historical-debt" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 168 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-fiscal-debt.html">U.S. Treasury Fiscal Data, Debt &amp; Auctions API</a></h3>
+    <p>Extract U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover), and Monthly Treasury Statement receipts &amp; outlays via the official Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-fiscal-debt.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-fiscal-debt" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-mts-outlays.html">US Treasury MTS Table 5 Federal Outlays API</a></h3>
+    <p>Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-mts-outlays.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-mts-outlays" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-buybacks-operations.html">US Treasury Buybacks Operations API</a></h3>
+    <p>Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons &amp; TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-buybacks-operations.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-buybacks-operations" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 168 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordDate": "2026-09-30",
+    "fiscalYear": 2026,
+    "calendarYear": 2026,
+    "debtOutstandingUsd": 40171825101340.31,
+    "debtTrillionsUsd": 40.171825,
+    "yoyDebtChangeUsd": 2534271606404.7,
+    "yoyDebtGrowthPct": 6.7334,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2025-09-30",
+    "fiscalYear": 2025,
+    "calendarYear": 2025,
+    "debtOutstandingUsd": 37637553494935.61,
+    "debtTrillionsUsd": 37.637553,
+    "yoyDebtChangeUsd": 2172879565763.92,
+    "yoyDebtGrowthPct": 6.1269,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2024-09-30",
+    "fiscalYear": 2024,
+    "calendarYear": 2024,
+    "debtOutstandingUsd": 35464673929171.69,
+    "debtTrillionsUsd": 35.464674,
+    "yoyDebtChangeUsd": 2297339884448.53,
+    "yoyDebtGrowthPct": 6.9265,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2023-09-30",
+    "fiscalYear": 2023,
+    "calendarYear": 2023,
+    "debtOutstandingUsd": 33167334044723.16,
+    "debtTrillionsUsd": 33.167334,
+    "yoyDebtChangeUsd": 2238422431416.43,
+    "yoyDebtGrowthPct": 7.2373,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2022-09-30",
+    "fiscalYear": 2022,
+    "calendarYear": 2022,
+    "debtOutstandingUsd": 30928911613306.73,
+    "debtTrillionsUsd": 30.928912,
+    "yoyDebtChangeUsd": 2499993043258.05,
+    "yoyDebtGrowthPct": 8.7938,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2021-09-30",
+    "fiscalYear": 2021,
+    "calendarYear": 2021,
+    "debtOutstandingUsd": 28428918570048.68,
+    "debtTrillionsUsd": 28.428919,
+    "yoyDebtChangeUsd": 1483527375433.53,
+    "yoyDebtGrowthPct": 5.5057,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2020-09-30",
+    "fiscalYear": 2020,
+    "calendarYear": 2020,
+    "debtOutstandingUsd": 26945391194615.15,
+    "debtTrillionsUsd": 26.945391,
+    "yoyDebtChangeUsd": 4225989441181.37,
+    "yoyDebtGrowthPct": 18.6008,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2019-09-30",
+    "fiscalYear": 2019,
+    "calendarYear": 2019,
+    "debtOutstandingUsd": 22719401753433.78,
+    "debtTrillionsUsd": 22.719402,
+    "yoyDebtChangeUsd": 1203343570253.55,
+    "yoyDebtGrowthPct": 5.5928,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2018-09-30",
+    "fiscalYear": 2018,
+    "calendarYear": 2018,
+    "debtOutstandingUsd": 21516058183180.23,
+    "debtTrillionsUsd": 21.516058,
+    "yoyDebtChangeUsd": 1271158167126.72,
+    "yoyDebtGrowthPct": 6.2789,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2017-09-30",
+    "fiscalYear": 2017,
+    "calendarYear": 2017,
+    "debtOutstandingUsd": 20244900016053.51,
+    "debtTrillionsUsd": 20.2449,
+    "yoyDebtChangeUsd": 671455302116.72,
+    "yoyDebtGrowthPct": 3.4304,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2016-09-30",
+    "fiscalYear": 2016,
+    "calendarYear": 2016,
+    "debtOutstandingUsd": 19573444713936.79,
+    "debtTrillionsUsd": 19.573445,
+    "yoyDebtChangeUsd": 1422827047452.46,
+    "yoyDebtGrowthPct": 7.839,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2015-09-30",
+    "fiscalYear": 2015,
+    "calendarYear": 2015,
+    "debtOutstandingUsd": 18150617666484.33,
+    "debtTrillionsUsd": 18.150618,
+    "yoyDebtChangeUsd": 326546285750.51,
+    "yoyDebtGrowthPct": 1.8321,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2014-09-30",
+    "fiscalYear": 2014,
+    "calendarYear": 2014,
+    "debtOutstandingUsd": 17824071380733.82,
+    "debtTrillionsUsd": 17.824071,
+    "yoyDebtChangeUsd": 1085887854036.5,
+    "yoyDebtGrowthPct": 6.4875,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2013-09-30",
+    "fiscalYear": 2013,
+    "calendarYear": 2013,
+    "debtOutstandingUsd": 16738183526697.32,
+    "debtTrillionsUsd": 16.738184,
+    "yoyDebtChangeUsd": 671942119311.43,
+    "yoyDebtGrowthPct": 4.1823,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2012-09-30",
+    "fiscalYear": 2012,
+    "calendarYear": 2012,
+    "debtOutstandingUsd": 16066241407385.89,
+    "debtTrillionsUsd": 16.066241,
+    "yoyDebtChangeUsd": 1275901078828.74,
+    "yoyDebtGrowthPct": 8.6266,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2011-09-30",
+    "fiscalYear": 2011,
+    "calendarYear": 2011,
+    "debtOutstandingUsd": 14790340328557.15,
+    "debtTrillionsUsd": 14.79034,
+    "yoyDebtChangeUsd": 1228717297665.36,
+    "yoyDebtGrowthPct": 9.0603,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2010-09-30",
+    "fiscalYear": 2010,
+    "calendarYear": 2010,
+    "debtOutstandingUsd": 13561623030891.79,
+    "debtTrillionsUsd": 13.561623,
+    "yoyDebtChangeUsd": 1651794027380.04,
+    "yoyDebtGrowthPct": 13.8692,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2009-09-30",
+    "fiscalYear": 2009,
+    "calendarYear": 2009,
+    "debtOutstandingUsd": 11909829003511.75,
+    "debtTrillionsUsd": 11.909829,
+    "yoyDebtChangeUsd": 1885104106599.26,
+    "yoyDebtGrowthPct": 18.8045,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2008-09-30",
+    "fiscalYear": 2008,
+    "calendarYear": 2008,
+    "debtOutstandingUsd": 10024724896912.49,
+    "debtTrillionsUsd": 10.024725,
+    "yoyDebtChangeUsd": 1017071524650.01,
+    "yoyDebtGrowthPct": 11.2912,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  },
+  {
+    "recordDate": "2007-09-30",
+    "fiscalYear": 2007,
+    "calendarYear": 2007,
+    "debtOutstandingUsd": 9007653372262.48,
+    "debtTrillionsUsd": 9.007653,
+    "yoyDebtChangeUsd": 500679473047.25,
+    "yoyDebtGrowthPct": 5.8855,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "scrapedAt": "2026-12-17T18:58:56.177678+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-historical-debt-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

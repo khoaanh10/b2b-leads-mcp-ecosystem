@@ -1,4 +1,4 @@
-"""Catalog of all 162 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 168 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -7049,6 +7049,266 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of deduplicated SEC Form 40-F records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-8a12b-exchange-listings",
+        method_name="scrape_sec_8a12b_exchange_listings",
+        title="SEC Form 8-A12B Exchange Listings & ETF Registrations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 8-A12B & 8-A12B/A national securities exchange listing registrations for IPOs, ETFs, debt & dual-listings via EFTS search and Archives HTML parsing with CIKs, tickers, SICs, target exchanges & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_8A12B",
+            "dateRange": "30d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_8A12B", "INITIAL_8A12B", "AMENDED_8A12B_A"],
+                    "description": "SEC Form 8-A Section 12(b) filing scope: 'ALL_8A12B' (8-A12B & 8-A12B/A amendments), 'INITIAL_8A12B' (initial 8-A12B registrations only), or 'AMENDED_8A12B_A' (8-A12B/A amendments only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., 'Nasdaq', 'New York Stock Exchange', 'Cboe', 'NYSE Arca', 'ETF', or issuer name). Leave empty to retrieve all recent Form 8-A12B listings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form 8-A12B filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect the target listing exchange (detectedExchange).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 8-A12B records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-n14-fund-mergers",
+        method_name="scrape_sec_n14_fund_mergers",
+        title="SEC Form N-14 Fund Mergers & Reorganizations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form N-14 & N-14/A mutual fund & ETF merger, reorganization and conversion filings via EFTS search and Archives HTML parsing with CIKs, fund trust names, tickers, locations & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_N14",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_N14", "INITIAL_N14", "AMENDED_N14_A"],
+                    "description": "Form N-14 filing scope: 'ALL_N14' (both initial N-14 and amended N-14/A filings), 'INITIAL_N14' (initial N-14 registrations only), or 'AMENDED_N14_A' (amended N-14/A filings only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'reorganization', 'ETF', 'acquiring', 'merger', 'conversion'). Leave empty to retrieve all matching Form N-14 filings.",
+                },
+                "trustFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against EFTS display_names and parsed fundTrustName (matches fund trust name, series registrant, or listed ticker).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and mentionsReorgOrConversion.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form N-14 fund merger registration records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-historical-debt",
+        method_name="fetch_treasury_historical_debt",
+        title="US Treasury Historical Debt Outstanding API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data REST API v2 for 238+ years of annual US national debt (1790-present) with USD & trillions scaling, chronological YoY dollar change, growth percentage, fiscal year filtering & sorting.",
+        default_input={
+            "startYear": 1789,
+            "endYear": 2030,
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "startYear": {
+                    "type": "integer",
+                    "minimum": 1789,
+                    "maximum": 2030,
+                    "description": "Inclusive minimum fiscal year to return (1789 to 2030). Chronological YoY deltas are still computed against prior fiscal years before filtering.",
+                },
+                "endYear": {
+                    "type": "integer",
+                    "minimum": 1789,
+                    "maximum": 2030,
+                    "description": "Inclusive maximum fiscal year to return (1789 to 2030).",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC"],
+                    "description": "Output chronological sort order: 'DATE_DESC' (most recent fiscal year first) or 'DATE_ASC' (oldest fiscal year first).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 300,
+                    "description": "Maximum number of normalized US Treasury Historical Debt records to push to the dataset (1 to 300).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-s8-employee-equity-plans",
+        method_name="scrape_sec_s8_employee_equity_plans",
+        title="SEC Form S-8 Employee Equity & ESPP Plans API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form S-8 & S-8 POS employee equity incentive, stock option, RSU and ESPP registration filings via EFTS search and Archives HTML parsing with CIKs, multi-tickers, SICs, plan flags & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_S8",
+            "dateRange": "30d",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_S8", "INITIAL_S8", "POST_EFF_POS"],
+                    "description": "SEC Form S-8 registration scope: 'ALL_S8' (both initial S-8 and post-effective S-8 POS), 'INITIAL_S8' (initial Form S-8 only), or 'POST_EFF_POS' (post-effective S-8 POS amendments only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'Omnibus', 'Equity Incentive', 'Employee Stock Purchase', or company/ticker). Leave empty for all matching S-8 filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against SEC EFTS display_names and parsed companyName (matches registrant name or listed ticker).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d"],
+                    "description": "Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1,500,000 bytes of each primary SEC Archives filing HTML document to extract summaryExcerpt (up to 450 chars) and mentionsIncentiveOrEspp.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form S-8 equity plan registration records to extract and push (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="aviationweather-sigmet-hazards",
+        method_name="fetch_aviationweather_sigmet_hazards",
+        title="Aviation Weather SIGMET & AIRMET Hazards API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US NOAA/FAA Aviation Weather Center API for live international SIGMETs and domestic US SIGMET/AIRMET flight hazards (volcanic ash, thunderstorms, turbulence, icing) with altitudes, polygon centroids & raw WMO bulletins.",
+        default_input={
+            "feedMode": "ALL_HAZARDS",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "feedMode": {
+                    "type": "string",
+                    "enum": ["ALL_HAZARDS", "INTERNATIONAL_SIGMET", "DOMESTIC_AIRSIGMET"],
+                    "description": "Select which NOAA Aviation Weather Center feed(s) to query: 'ALL_HAZARDS' (both international SIGMETs and domestic US SIGMET/AIRMETs), 'INTERNATIONAL_SIGMET' (/api/data/isigmet), or 'DOMESTIC_AIRSIGMET' (/api/data/airsigmet).",
+                },
+                "hazardFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against hazard code, qualifier, or raw WMO bulletin (e.g., 'VA', 'CONVECTIVE', 'TURB', 'ICE', 'MTW', 'TS', 'FUEGO').",
+                },
+                "icaoFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive filter matched against issuing MWO ICAO code, FIR ID, or FIR name (e.g., 'MHTG', 'KKCI', 'EGRR', 'SHANWICK', 'CENTRAL AMERICAN').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized, deduplicated SIGMET/AIRMET hazard records to push to the dataset, sorted newest receipt time first (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-11k-benefit-plan-reports",
+        method_name="scrape_sec_11k_benefit_plan_reports",
+        title="SEC Form 11-K Employee Benefit Plans API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 11-K & 11-K/A annual employee benefit, 401(k), savings and ESOP plan filings via EFTS search and Archives HTML parsing with CIKs, tickers, SICs, report periods, 401(k) flags & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_11K",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_11K", "INITIAL_11K", "AMENDED_11K_A"],
+                    "description": "SEC Form 11-K filing scope: 'ALL_11K' (11-K & 11-K/A amendments), 'INITIAL_11K' (initial 11-K filings only), or 'AMENDED_11K_A' (11-K/A amendments only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., '401(k)', 'Savings Plan', 'Retirement', 'Fidelity', 'Vanguard'). Leave empty to retrieve all recent Form 11-K filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form 11-K filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect 401(k), savings plan, profit sharing, or ESOP keywords (mentions401kOrSavingsPlan).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 11-K records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

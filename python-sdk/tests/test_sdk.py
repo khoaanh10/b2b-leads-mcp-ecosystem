@@ -200,6 +200,12 @@ EXPECTED_SLUGS = {
     "treasury-buybacks-operations",
     "sec-n8f-fund-liquidations",
     "sec-40f-canadian-filings",
+    "sec-8a12b-exchange-listings",
+    "sec-n14-fund-mergers",
+    "treasury-historical-debt",
+    "sec-s8-employee-equity-plans",
+    "aviationweather-sigmet-hazards",
+    "sec-11k-benefit-plan-reports",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -340,20 +346,26 @@ HARD_PROTOCOL_PRICES = {
     "treasury-buybacks-operations": 0.002,
     "sec-n8f-fund-liquidations": 0.003,
     "sec-40f-canadian-filings": 0.003,
+    "sec-8a12b-exchange-listings": 0.003,
+    "sec-n14-fund-mergers": 0.003,
+    "treasury-historical-debt": 0.002,
+    "sec-s8-employee-equity-plans": 0.003,
+    "aviationweather-sigmet-hazards": 0.002,
+    "sec-11k-benefit-plan-reports": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 162 Actors)
+# 1. Catalog & Client Method Coverage (All 168 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_162_actors() -> None:
-    assert len(ACTORS) == 162
+def test_catalog_contains_all_168_actors() -> None:
+    assert len(ACTORS) == 168
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 162
-    assert len(EXPECTED_SLUGS) == 162
-    assert len(HARD_PROTOCOL_PRICES) == 137
+    assert len({a.method_name for a in ACTORS}) == 168
+    assert len(EXPECTED_SLUGS) == 168
+    assert len(HARD_PROTOCOL_PRICES) == 143
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -364,7 +376,7 @@ def test_catalog_contains_all_162_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_162_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_168_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -402,9 +414,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 49
+    assert len(list_actors(category="Financial")) == 54
     assert len(list_actors(category="Healthcare")) == 24
-    assert len(list_actors(category="Government")) == 37
+    assert len(list_actors(category="Government")) == 38
     assert len(list_actors(category="B2B Enrichment")) == 12
     assert len(list_actors(category="Web & Crypto")) == 17
     assert len(list_actors(category="Creator")) == 8
@@ -481,7 +493,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_137_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_143_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1417,8 +1429,52 @@ def test_sync_client_all_137_hard_protocol_methods_mock_transport() -> None:
             include_html_summary=True,
             max_records=10,
         )
+        client.scrape_sec_8a12b_exchange_listings(
+            form_filter="ALL_8A12B",
+            search_query="Nasdaq",
+            company_filter="Victory Capital",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_n14_fund_mergers(
+            form_filter="ALL_N14",
+            search_query="reorganization",
+            trust_filter="NORTHERN FUNDS",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_treasury_historical_debt(
+            start_year=2000,
+            end_year=2026,
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_s8_employee_equity_plans(
+            form_filter="ALL_S8",
+            search_query="Equity Incentive",
+            company_filter="GOWell",
+            date_range="30d",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.fetch_aviationweather_sigmet_hazards(
+            feed_mode="ALL_HAZARDS",
+            hazard_filter="VA",
+            icao_filter="MHTG",
+            max_records=10,
+        )
+        client.scrape_sec_11k_benefit_plan_reports(
+            form_filter="ALL_11K",
+            search_query="401(k)",
+            company_filter="PROCTER",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 137
+    assert len(requests_log) == 143
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -2712,6 +2768,68 @@ def test_sync_client_all_137_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-8a12b-exchange-listings",
+            {
+                "formFilter": "ALL_8A12B",
+                "searchQuery": "Nasdaq",
+                "companyFilter": "Victory Capital",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-n14-fund-mergers",
+            {
+                "formFilter": "ALL_N14",
+                "searchQuery": "reorganization",
+                "trustFilter": "NORTHERN FUNDS",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-historical-debt",
+            {
+                "startYear": 2000,
+                "endYear": 2026,
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-s8-employee-equity-plans",
+            {
+                "formFilter": "ALL_S8",
+                "searchQuery": "Equity Incentive",
+                "companyFilter": "GOWell",
+                "dateRange": "30d",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "aviationweather-sigmet-hazards",
+            {
+                "feedMode": "ALL_HAZARDS",
+                "hazardFilter": "VA",
+                "icaoFilter": "MHTG",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-11k-benefit-plan-reports",
+            {
+                "formFilter": "ALL_11K",
+                "searchQuery": "401(k)",
+                "companyFilter": "PROCTER",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3650,9 +3768,53 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_html_summary=False,
                 max_records=5,
             )
+            await client.scrape_sec_8a12b_exchange_listings(
+                form_filter="INITIAL_8A12B",
+                search_query="Cboe",
+                company_filter="Tidal",
+                date_range="7d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_n14_fund_mergers(
+                form_filter="INITIAL_N14",
+                search_query="ETF",
+                trust_filter="Touchstone",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_treasury_historical_debt(
+                start_year=1990,
+                end_year=2025,
+                sort_by="DATE_ASC",
+                max_records=5,
+            )
+            await client.scrape_sec_s8_employee_equity_plans(
+                form_filter="POST_EFF_POS",
+                search_query="Omnibus",
+                company_filter="AYTU",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.fetch_aviationweather_sigmet_hazards(
+                feed_mode="INTERNATIONAL_SIGMET",
+                hazard_filter="TURB",
+                icao_filter="EGRR",
+                max_records=5,
+            )
+            await client.scrape_sec_11k_benefit_plan_reports(
+                form_filter="INITIAL_11K",
+                search_query="Savings Plan",
+                company_filter="NIKE",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 128
+    assert len(captured) == 134
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -4764,6 +4926,68 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-8a12b-exchange-listings",
+            {
+                "formFilter": "INITIAL_8A12B",
+                "searchQuery": "Cboe",
+                "companyFilter": "Tidal",
+                "dateRange": "7d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-n14-fund-mergers",
+            {
+                "formFilter": "INITIAL_N14",
+                "searchQuery": "ETF",
+                "trustFilter": "Touchstone",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-historical-debt",
+            {
+                "startYear": 1990,
+                "endYear": 2025,
+                "sortBy": "DATE_ASC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-s8-employee-equity-plans",
+            {
+                "formFilter": "POST_EFF_POS",
+                "searchQuery": "Omnibus",
+                "companyFilter": "AYTU",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "aviationweather-sigmet-hazards",
+            {
+                "feedMode": "INTERNATIONAL_SIGMET",
+                "hazardFilter": "TURB",
+                "icaoFilter": "EGRR",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-11k-benefit-plan-reports",
+            {
+                "formFilter": "INITIAL_11K",
+                "searchQuery": "Savings Plan",
+                "companyFilter": "NIKE",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4824,7 +5048,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 162
+    assert len(openai_tools) == 168
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -4833,7 +5057,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 162
+    assert len(anthropic_tools) == 168
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -5040,13 +5264,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0000930413-26-003638", "formType": "N-8F", "fundName": "LORD ABBETT GLOBAL FUND INC", "detectedDeregReason": "Liquidation"}])
         if "sec-40f-canadian-filings" in str(request.url):
             return httpx.Response(200, json=[{"accessionNumber": "0001628280-26-079885", "formType": "40-F", "companyName": "ORGANIGRAM GLOBAL INC.", "primaryTicker": "OGI", "detectedExchangeHint": "Nasdaq"}])
+        if "sec-8a12b-exchange-listings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001999371-26-027819", "formType": "8-A12B", "companyName": "Tidal Trust II", "detectedExchange": "Cboe BZX"}])
+        if "sec-n14-fund-mergers" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001193125-26-497879", "formType": "N-14/A", "fundTrustName": "NORTHERN FUNDS", "mentionsReorgOrConversion": True}])
+        if "treasury-historical-debt" in str(request.url):
+            return httpx.Response(200, json=[{"recordDate": "2026-09-30", "fiscalYear": 2026, "debtTrillionsUsd": 40.171825, "yoyDebtGrowthPct": 6.7334}])
+        if "sec-s8-employee-equity-plans" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001213900-26-130239", "formType": "S-8", "companyName": "GOWell Energy Technology", "primaryTicker": "GOW", "mentionsIncentiveOrEspp": True}])
+        if "aviationweather-sigmet-hazards" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "SIGMET:MHTG:4F:VA", "feedType": "SIGMET", "icaoId": "MHTG", "hazard": "VA", "qualifier": "FUEGO"}])
+        if "sec-11k-benefit-plan-reports" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0000080424-26-000284", "formType": "11-K", "companyName": "PROCTER & GAMBLE Co", "primaryTicker": "PG", "mentions401kOrSavingsPlan": True}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 162
-        assert len(build_langchain_tools(client)) == 162
-        assert len(build_crewai_tools(client)) == 162
+        assert len(agent_tools) == 168
+        assert len(build_langchain_tools(client)) == 168
+        assert len(build_crewai_tools(client)) == 168
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -5090,8 +5326,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 162
-        assert len(registered_map) == 162
+        assert len(names) == 168
+        assert len(registered_map) == 168
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -5292,6 +5528,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_n8f({"formFilter": "ALL_N8F"})[0]["detectedDeregReason"] == "Liquidation"
         _, mcp_40f = registered_map["scrape_sec_40f_canadian_filings"]
         assert mcp_40f({"formFilter": "ALL_40F"})[0]["primaryTicker"] == "OGI"
+        _, mcp_8a12b = registered_map["scrape_sec_8a12b_exchange_listings"]
+        assert mcp_8a12b({"formFilter": "ALL_8A12B"})[0]["detectedExchange"] == "Cboe BZX"
+        _, mcp_n14 = registered_map["scrape_sec_n14_fund_mergers"]
+        assert mcp_n14({"formFilter": "ALL_N14"})[0]["mentionsReorgOrConversion"] is True
+        _, mcp_hist_debt = registered_map["fetch_treasury_historical_debt"]
+        assert mcp_hist_debt({"sortBy": "DATE_DESC"})[0]["fiscalYear"] == 2026
+        _, mcp_s8 = registered_map["scrape_sec_s8_employee_equity_plans"]
+        assert mcp_s8({"formFilter": "ALL_S8"})[0]["primaryTicker"] == "GOW"
+        _, mcp_sigmet = registered_map["fetch_aviationweather_sigmet_hazards"]
+        assert mcp_sigmet({"feedMode": "ALL_HAZARDS"})[0]["hazard"] == "VA"
+        _, mcp_11k = registered_map["scrape_sec_11k_benefit_plan_reports"]
+        assert mcp_11k({"formFilter": "ALL_11K"})[0]["mentions401kOrSavingsPlan"] is True
 
 
 # ---------------------------------------------------------------------------
@@ -5424,12 +5672,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "treasury-buybacks-operations" in out
     assert "sec-n8f-fund-liquidations" in out
     assert "sec-40f-canadian-filings" in out
+    assert "sec-8a12b-exchange-listings" in out
+    assert "sec-n14-fund-mergers" in out
+    assert "treasury-historical-debt" in out
+    assert "sec-s8-employee-equity-plans" in out
+    assert "aviationweather-sigmet-hazards" in out
+    assert "sec-11k-benefit-plan-reports" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 162
+    assert len(catalog_json) == 168
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -5908,6 +6162,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     f40_cost_json = json.loads(capsys.readouterr().out)
     assert f40_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-8a12b-exchange-listings", "--items", "1000", "--json"])
+    assert rc == 0
+    f8a12b_cost_json = json.loads(capsys.readouterr().out)
+    assert f8a12b_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-n14-fund-mergers", "--items", "1000", "--json"])
+    assert rc == 0
+    n14_cost_json = json.loads(capsys.readouterr().out)
+    assert n14_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "treasury-historical-debt", "--items", "1000", "--json"])
+    assert rc == 0
+    hist_debt_cost_json = json.loads(capsys.readouterr().out)
+    assert hist_debt_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-s8-employee-equity-plans", "--items", "1000", "--json"])
+    assert rc == 0
+    s8_cost_json = json.loads(capsys.readouterr().out)
+    assert s8_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "aviationweather-sigmet-hazards", "--items", "1000", "--json"])
+    assert rc == 0
+    sigmet_cost_json = json.loads(capsys.readouterr().out)
+    assert sigmet_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-11k-benefit-plan-reports", "--items", "1000", "--json"])
+    assert rc == 0
+    f11k_cost_json = json.loads(capsys.readouterr().out)
+    assert f11k_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

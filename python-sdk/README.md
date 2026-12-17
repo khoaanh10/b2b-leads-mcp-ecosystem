@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **162 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **168 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **162 typed convenience methods:** Full autocomplete for every Actor.
+- **168 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 162 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 168 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 162 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 168 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 162 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 168 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 162 Actors in One Line)
+#### FastMCP Server (All 168 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 162 Actors with Pay-Per-Event pricing
+# List all 168 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 162 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 168 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -311,6 +311,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 160 | [`treasury-buybacks-operations`](https://apify.com/murmuring_booth/treasury-buybacks-operations) | `$0.0020` | `fetch_treasury_buybacks_operations` | Official US Treasury Fiscal Data API v1 for US Treasury buyback operations across Liquidity Support & Cash Management programs (Nominal Coupons & TIPS) with maturity buckets & bid-to-accept ratios |
 | 161 | [`sec-n8f-fund-liquidations`](https://apify.com/murmuring_booth/sec-n8f-fund-liquidations) | `$0.0030` | `scrape_sec_n8f_fund_liquidations` | Live US SEC EDGAR Form N-8F, N-8F/A, N-8F NTC & N-8F ORDR fund liquidation, merger & deregistration filings via EFTS search and Archives HTML parsing with CIKs, file numbers, closure reasons & excerpts |
 | 162 | [`sec-40f-canadian-filings`](https://apify.com/murmuring_booth/sec-40f-canadian-filings) | `$0.0030` | `scrape_sec_40f_canadian_filings` | Live US SEC EDGAR Form 40-F & 40-F/A Canadian MJDS annual reports and registrations via EFTS search and Archives HTML parsing with CIKs, tickers, SIC codes, exchange hints & cover excerpts |
+| 163 | [`sec-8a12b-exchange-listings`](https://apify.com/murmuring_booth/sec-8a12b-exchange-listings) | `$0.0030` | `scrape_sec_8a12b_exchange_listings` | Live US SEC EDGAR Form 8-A12B & 8-A12B/A national securities exchange listing registrations for IPOs, ETFs, debt & dual-listings via EFTS search and Archives HTML parsing with CIKs, tickers, SICs, target exchanges & cover excerpts |
+| 164 | [`sec-n14-fund-mergers`](https://apify.com/murmuring_booth/sec-n14-fund-mergers) | `$0.0030` | `scrape_sec_n14_fund_mergers` | Live US SEC EDGAR Form N-14 & N-14/A mutual fund & ETF merger, reorganization and conversion filings via EFTS search and Archives HTML parsing with CIKs, fund trust names, tickers, locations & cover excerpts |
+| 165 | [`treasury-historical-debt`](https://apify.com/murmuring_booth/treasury-historical-debt) | `$0.0020` | `fetch_treasury_historical_debt` | Official US Treasury Fiscal Data REST API v2 for 238+ years of annual US national debt (1790-present) with USD & trillions scaling, chronological YoY dollar change, growth percentage, fiscal year filtering & sorting |
+| 166 | [`sec-s8-employee-equity-plans`](https://apify.com/murmuring_booth/sec-s8-employee-equity-plans) | `$0.0030` | `scrape_sec_s8_employee_equity_plans` | Live US SEC EDGAR Form S-8 & S-8 POS employee equity incentive, stock option, RSU and ESPP registration filings via EFTS search and Archives HTML parsing with CIKs, multi-tickers, SICs, plan flags & cover excerpts |
+| 167 | [`aviationweather-sigmet-hazards`](https://apify.com/murmuring_booth/aviationweather-sigmet-hazards) | `$0.0020` | `fetch_aviationweather_sigmet_hazards` | Official US NOAA/FAA Aviation Weather Center API for live international SIGMETs and domestic US SIGMET/AIRMET flight hazards (volcanic ash, thunderstorms, turbulence, icing) with altitudes, polygon centroids & raw WMO bulletins |
+| 168 | [`sec-11k-benefit-plan-reports`](https://apify.com/murmuring_booth/sec-11k-benefit-plan-reports) | `$0.0030` | `scrape_sec_11k_benefit_plan_reports` | Live US SEC EDGAR Form 11-K & 11-K/A annual employee benefit, 401(k), savings and ESOP plan filings via EFTS search and Archives HTML parsing with CIKs, tickers, SICs, report periods, 401(k) flags & cover excerpts |
 
 ---
 

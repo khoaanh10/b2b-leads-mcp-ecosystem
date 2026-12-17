@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 162 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 168 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 162 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 168 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 162 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 168 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 162 Typed Convenience Methods ---
+    # --- 168 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -4179,9 +4179,151 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_8a12b_exchange_listings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-8a12b-exchange-listings`` for SEC EDGAR Form 8-A12B & 8-A12B/A national exchange listing & ETF registration filings."""
+        return self.run_actor(
+            "sec-8a12b-exchange-listings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n14_fund_mergers(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n14-fund-mergers`` for SEC EDGAR Form N-14 & N-14/A mutual fund & ETF merger and reorganization filings."""
+        return self.run_actor(
+            "sec-n14-fund-mergers",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_historical_debt(
+        self,
+        *,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-historical-debt`` for US Treasury Fiscal Data annual national debt outstanding (1790-present) & YoY growth."""
+        return self.run_actor(
+            "treasury-historical-debt",
+            _clean_camel_kwargs(
+                extra_input,
+                start_year=start_year,
+                end_year=end_year,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_s8_employee_equity_plans(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-s8-employee-equity-plans`` for SEC EDGAR Form S-8 & S-8 POS employee equity incentive and ESPP registration filings."""
+        return self.run_actor(
+            "sec-s8-employee-equity-plans",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_aviationweather_sigmet_hazards(
+        self,
+        *,
+        feed_mode: str | None = None,
+        hazard_filter: str | None = None,
+        icao_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``aviationweather-sigmet-hazards`` for NOAA/FAA Aviation Weather Center live international SIGMET and US AIRMET/SIGMET flight hazards."""
+        return self.run_actor(
+            "aviationweather-sigmet-hazards",
+            _clean_camel_kwargs(
+                extra_input,
+                feed_mode=feed_mode,
+                hazard_filter=hazard_filter,
+                icao_filter=icao_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_11k_benefit_plan_reports(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-11k-benefit-plan-reports`` for SEC EDGAR Form 11-K & 11-K/A annual employee benefit, 401(k) & stock savings plan filings."""
+        return self.run_actor(
+            "sec-11k-benefit-plan-reports",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 162 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 168 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -4274,7 +4416,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 162 Async Typed Convenience Methods ---
+    # --- 168 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -8122,6 +8264,148 @@ class AsyncB2BLeadsClient(_BaseClient):
         """Asynchronously run ``sec-40f-canadian-filings`` for SEC EDGAR Form 40-F & 40-F/A Canadian MJDS annual reports and registration filings."""
         return await self.run_actor(
             "sec-40f-canadian-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_8a12b_exchange_listings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-8a12b-exchange-listings`` for SEC EDGAR Form 8-A12B & 8-A12B/A national exchange listing & ETF registration filings."""
+        return await self.run_actor(
+            "sec-8a12b-exchange-listings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n14_fund_mergers(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        trust_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n14-fund-mergers`` for SEC EDGAR Form N-14 & N-14/A mutual fund & ETF merger and reorganization filings."""
+        return await self.run_actor(
+            "sec-n14-fund-mergers",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                trust_filter=trust_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_historical_debt(
+        self,
+        *,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-historical-debt`` for US Treasury Fiscal Data annual national debt outstanding (1790-present) & YoY growth."""
+        return await self.run_actor(
+            "treasury-historical-debt",
+            _clean_camel_kwargs(
+                extra_input,
+                start_year=start_year,
+                end_year=end_year,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_s8_employee_equity_plans(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-s8-employee-equity-plans`` for SEC EDGAR Form S-8 & S-8 POS employee equity incentive and ESPP registration filings."""
+        return await self.run_actor(
+            "sec-s8-employee-equity-plans",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_aviationweather_sigmet_hazards(
+        self,
+        *,
+        feed_mode: str | None = None,
+        hazard_filter: str | None = None,
+        icao_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``aviationweather-sigmet-hazards`` for NOAA/FAA Aviation Weather Center live international SIGMET and US AIRMET/SIGMET flight hazards."""
+        return await self.run_actor(
+            "aviationweather-sigmet-hazards",
+            _clean_camel_kwargs(
+                extra_input,
+                feed_mode=feed_mode,
+                hazard_filter=hazard_filter,
+                icao_filter=icao_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_11k_benefit_plan_reports(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-11k-benefit-plan-reports`` for SEC EDGAR Form 11-K & 11-K/A annual employee benefit, 401(k) & stock savings plan filings."""
+        return await self.run_actor(
+            "sec-11k-benefit-plan-reports",
             _clean_camel_kwargs(
                 extra_input,
                 form_filter=form_filter,

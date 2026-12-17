@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 162 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 168 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 80 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 73 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 83 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 76 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (80 Ready-to-Import Blueprints)
+## 1. n8n Workflows (83 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -103,10 +103,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 78 | [`78-usgs-streamflow-hydro-alerts.json`](./n8n/78-usgs-streamflow-hydro-alerts.json) | `usgs-water-streamflow` | Daily US Geological Survey (USGS) instantaneous river streamflow (`ft3/s`) & gage height (`ft`) telemetry with high-flow alerts synced to Sheets & Slack |
 | 79 | [`79-treasury-mts-buybacks-fiscal-ops.json`](./n8n/79-treasury-mts-buybacks-fiscal-ops.json) | `treasury-mts-outlays`, `treasury-buybacks-operations` | Daily parallel US Treasury MTS Table 5 federal outlays & receipts + US Treasury Buybacks operations (Liquidity Support & Cash Management) synced to Sheets & Slack |
 | 80 | [`80-defillama-options-sec-crossborder.json`](./n8n/80-defillama-options-sec-crossborder.json) | `defillama-options-volumes`, `sec-n8f-fund-liquidations`, `sec-40f-canadian-filings` | Daily 3-feed DefiLlama on-chain options volumes + SEC Form N-8F fund liquidations & deregistrations + SEC Form 40-F Canadian MJDS cross-border filings synced to Sheets & Slack |
+| 81 | [`81-sec-8a12b-s8-listings-equity.json`](./n8n/81-sec-8a12b-s8-listings-equity.json) | `sec-8a12b-exchange-listings`, `sec-s8-employee-equity-plans` | Daily parallel SEC Form 8-A12B exchange listings & ETF registrations + SEC Form S-8 employee equity incentive & ESPP plans synced to Sheets & Slack |
+| 82 | [`82-sec-n14-11k-fund-benefit.json`](./n8n/82-sec-n14-11k-fund-benefit.json) | `sec-n14-fund-mergers`, `sec-11k-benefit-plan-reports` | Daily parallel SEC Form N-14 fund mergers & ETF conversions + SEC Form 11-K 401(k) & employee benefit plan reports synced to Sheets & Slack |
+| 83 | [`83-aviation-sigmet-treasury-debt.json`](./n8n/83-aviation-sigmet-treasury-debt.json) | `aviationweather-sigmet-hazards`, `treasury-historical-debt` | Daily parallel NOAA/FAA Aviation Weather SIGMET/AIRMET hazards + US Treasury Historical Debt Outstanding (1790-present) synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (73 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (76 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -183,6 +186,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 71 | [`71-usgs-flood-gauge-webhook.json`](./make/71-usgs-flood-gauge-webhook.json) | `usgs-water-streamflow` | HTTP -> Iterator -> Router (USGS Streamflow Sheet + >=5,000 ft3/s Flood Webhook POST + Slack Alert) |
 | 72 | [`72-treasury-buybacks-bond-desk.json`](./make/72-treasury-buybacks-bond-desk.json) | `treasury-buybacks-operations` | HTTP -> Iterator -> Router (Treasury Buybacks Sheet + >=$5B Max Par or >=10x Bid-to-Accept Slack Alert) |
 | 73 | [`73-sec-40f-crossborder-radar.json`](./make/73-sec-40f-crossborder-radar.json) | `sec-40f-canadian-filings` | HTTP -> Iterator -> Router (SEC 40-F Cross-Border CRM Sheet + Form 40-F or Detected Exchange Slack Alert) |
+| 74 | [`74-sec-8a12b-new-listing-alerts.json`](./make/74-sec-8a12b-new-listing-alerts.json) | `sec-8a12b-exchange-listings` | HTTP -> Iterator -> Router (SEC 8-A12B Listings CRM Sheet + Form 8-A12B or Detected Target Exchange Slack Alert) |
+| 75 | [`75-aviationweather-sigmet-dispatch.json`](./make/75-aviationweather-sigmet-dispatch.json) | `aviationweather-sigmet-hazards` | HTTP -> Iterator -> Router (AviationWeather SIGMET Dispatch Sheet + VA/CONVECTIVE/TS/TURB/ICE Hazard Slack Alert) |
+| 76 | [`76-sec-11k-401k-compliance.json`](./make/76-sec-11k-401k-compliance.json) | `sec-11k-benefit-plan-reports` | HTTP -> Iterator -> Router (SEC 11-K Benefit Plans CRM Sheet + 401(k)/Savings Plan or Form 11-K Slack Alert) |
 
 ---
 
@@ -204,9 +210,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (137 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (143 APIs)
 
-All 137 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 143 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -349,8 +355,14 @@ All 137 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 135 | `treasury-buybacks-operations` | `$2.00` | `{"operationTypeFilter": "ALL", "securityTypeFilter": "ALL", "maturityFilter": "", "startDate": "", "endDate": "", "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-buybacks-operations.html) · [Store](https://apify.com/murmuring_booth/treasury-buybacks-operations) |
 | 136 | `sec-n8f-fund-liquidations` | `$3.00` | `{"formFilter": "ALL_N8F", "searchQuery": "", "fundFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n8f-fund-liquidations.html) · [Store](https://apify.com/murmuring_booth/sec-n8f-fund-liquidations) |
 | 137 | `sec-40f-canadian-filings` | `$3.00` | `{"formFilter": "ALL_40F", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-40f-canadian-filings.html) · [Store](https://apify.com/murmuring_booth/sec-40f-canadian-filings) |
+| 138 | `sec-8a12b-exchange-listings` | `$3.00` | `{"formFilter": "ALL_8A12B", "searchQuery": "", "companyFilter": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-8a12b-exchange-listings.html) · [Store](https://apify.com/murmuring_booth/sec-8a12b-exchange-listings) |
+| 139 | `sec-n14-fund-mergers` | `$3.00` | `{"formFilter": "ALL_N14", "searchQuery": "", "trustFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-n14-fund-mergers.html) · [Store](https://apify.com/murmuring_booth/sec-n14-fund-mergers) |
+| 140 | `treasury-historical-debt` | `$2.00` | `{"startYear": 1789, "endYear": 2030, "sortBy": "DATE_DESC", "maxRecords": 20}` | [Docs](../docs/tools/treasury-historical-debt.html) · [Store](https://apify.com/murmuring_booth/treasury-historical-debt) |
+| 141 | `sec-s8-employee-equity-plans` | `$3.00` | `{"formFilter": "ALL_S8", "searchQuery": "", "companyFilter": "", "dateRange": "30d", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-s8-employee-equity-plans.html) · [Store](https://apify.com/murmuring_booth/sec-s8-employee-equity-plans) |
+| 142 | `aviationweather-sigmet-hazards` | `$2.00` | `{"feedMode": "ALL_HAZARDS", "hazardFilter": "", "icaoFilter": "", "maxRecords": 20}` | [Docs](../docs/tools/aviationweather-sigmet-hazards.html) · [Store](https://apify.com/murmuring_booth/aviationweather-sigmet-hazards) |
+| 143 | `sec-11k-benefit-plan-reports` | `$3.00` | `{"formFilter": "ALL_11K", "searchQuery": "", "companyFilter": "", "dateRange": "1y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-11k-benefit-plan-reports.html) · [Store](https://apify.com/murmuring_booth/sec-11k-benefit-plan-reports) |
 
 ---
 
-## Explore All 162 Commercial Actors
+## Explore All 168 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

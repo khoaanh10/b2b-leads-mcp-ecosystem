@@ -1,0 +1,340 @@
+{
+  "id": "v23z1dc9-9d9c-q9bd-r5bd-83dcddyy8383",
+  "name": "83 - Aviation Weather SIGMET Hazards + US Treasury Historical Debt Desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a83a8301-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 SIGMET Hazards & Treasury Debt Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~aviationweather-sigmet-hazards/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"feedMode\": \"ALL_HAZARDS\", \"hazardFilter\": \"\", \"icaoFilter\": \"\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a83a8301-1000-5000-8000-000000000002",
+      "name": "Fetch Aviation Weather SIGMET Hazards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~treasury-historical-debt/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"startYear\": 1789, \"endYear\": 2030, \"sortBy\": \"DATE_DESC\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a83a8301-1000-5000-8000-000000000003",
+      "name": "Fetch US Treasury Historical Debt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a83a8301-1000-5000-8000-000000000004",
+      "name": "Merge SIGMET Hazards + Treasury Debt",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.hazard !== undefined) {\n    return {\n      json: {\n        feed: 'AviationWeather-SIGMET',\n        recordKey: d.recordId || '',\n        headline: `[${d.feedType || 'SIGMET'}] ${d.icaoId || ''} (${d.firName || d.firId || ''}) — ${d.hazard || ''} ${d.qualifier || ''}`.trim(),\n        telemetryMetrics: `Alt: ${d.altitudeLowFt ?? 'SFC'}-${d.altitudeHighFt ?? 'N/A'} ft | Centroid: ${d.centroidLat ?? ''}, ${d.centroidLon ?? ''}`,\n        scopeContext: `Valid: ${d.validFromUtc || ''} -> ${d.validToUtc || ''}`,\n        highPriority: ['VA', 'TS', 'CONVECTIVE', 'TURB', 'ICE'].includes(String(d.hazard || '').toUpperCase()),\n        recordDate: d.receiptTimeUtc || d.validFromUtc || '',\n        referenceUrl: d.sourceUrl || ''\n      }\n    };\n  }\n  const trillions = typeof d.debtTrillionsUsd === 'number' ? `$${d.debtTrillionsUsd.toFixed(2)}T` : 'N/A';\n  const yoyT = typeof d.yoyDebtChangeUsd === 'number' ? `$${(d.yoyDebtChangeUsd / 1e12).toFixed(2)}T` : 'N/A';\n  return {\n    json: {\n      feed: 'Treasury-Historical-Debt',\n      recordKey: `FY${d.fiscalYear ?? ''}`,\n      headline: `FY${d.fiscalYear ?? ''} US National Debt: ${trillions}`,\n      telemetryMetrics: `YoY Change: ${yoyT} (${d.yoyDebtGrowthPct ?? 'N/A'}%)`,\n      scopeContext: `Record Date: ${d.recordDate || ''} | Calendar Year: ${d.calendarYear ?? ''}`,\n      highPriority: typeof d.yoyDebtGrowthPct === 'number' && Math.abs(d.yoyDebtGrowthPct) >= 5,\n      recordDate: d.recordDate || '',\n      referenceUrl: d.sourceUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a83a8301-1000-5000-8000-000000000005",
+      "name": "Normalize SIGMET Hazards & Treasury Debt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a83a8301-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a83a8301-1000-5000-8000-000000000007",
+      "name": "Valid SIGMET or Treasury Debt Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Aviation_SIGMET_Treasury_Debt",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a83a8301-1000-5000-8000-000000000008",
+      "name": "Log SIGMET & Treasury Debt to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#aviation-macro-ops",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.telemetryMetrics} | ${$json.scopeContext} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a83a8301-1000-5000-8000-000000000009",
+      "name": "Alert #aviation-macro-ops",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 SIGMET Hazards & Treasury Debt Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch Aviation Weather SIGMET Hazards",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch US Treasury Historical Debt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Aviation Weather SIGMET Hazards": {
+      "main": [
+        [
+          {
+            "node": "Merge SIGMET Hazards + Treasury Debt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch US Treasury Historical Debt": {
+      "main": [
+        [
+          {
+            "node": "Merge SIGMET Hazards + Treasury Debt",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SIGMET Hazards + Treasury Debt": {
+      "main": [
+        [
+          {
+            "node": "Normalize SIGMET Hazards & Treasury Debt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize SIGMET Hazards & Treasury Debt": {
+      "main": [
+        [
+          {
+            "node": "Valid SIGMET or Treasury Debt Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid SIGMET or Treasury Debt Record": {
+      "main": [
+        [
+          {
+            "node": "Log SIGMET & Treasury Debt to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #aviation-macro-ops",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a83a8301-6301-6301-d404-000000000083",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel NOAA/FAA Aviation Weather Center SIGMET/AIRMET hazards + US Treasury Historical Debt Outstanding (1790-present) synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/aviationweather-sigmet-hazards"
+  },
+  "tags": [
+    {
+      "id": "a83a8301-5701-5000-8000-000000000001",
+      "name": "AviationWeather-SIGMET"
+    },
+    {
+      "id": "a83a8301-5701-5000-8000-000000000002",
+      "name": "Treasury-Historical-Debt"
+    },
+    {
+      "id": "a83a8301-5701-5000-8000-000000000003",
+      "name": "Macro-Geo-Ops"
+    },
+    {
+      "id": "a83a8301-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

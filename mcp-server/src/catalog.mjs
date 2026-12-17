@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 162 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 168 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -8530,6 +8530,306 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'sec_8a12b_exchange_listings',
+    slug: 'sec-8a12b-exchange-listings',
+    title: 'SEC Form 8-A12B Exchange Listings & ETF Registrations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 8-A12B and 8-A12B/A national securities exchange listing registrations for IPOs, ETFs, debt, and dual-listings with CIK, tickers, SIC, target exchange detection, and clean HTML summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form 8-A Section 12(b) filing scope: 'ALL_8A12B' (8-A12B & 8-A12B/A amendments), 'INITIAL_8A12B' (initial 8-A12B registrations only), or 'AMENDED_8A12B_A' (8-A12B/A amendments only).",
+          enum: ['ALL_8A12B', 'INITIAL_8A12B', 'AMENDED_8A12B_A'],
+          default: 'ALL_8A12B',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., 'Nasdaq', 'New York Stock Exchange', 'Cboe', 'NYSE Arca', 'ETF', or issuer name). Leave empty to retrieve all recent Form 8-A12B listings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form 8-A12B filing dates.',
+          enum: ['7d', '30d', '90d'],
+          default: '30d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect the target listing exchange (detectedExchange).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form 8-A12B records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_n14_fund_mergers',
+    slug: 'sec-n14-fund-mergers',
+    title: 'SEC Form N-14 Fund Mergers & Reorganizations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form N-14 and N-14/A mutual fund & ETF merger, reorganization, and conversion filings with CIK, fund trust names, ticker symbols, location metadata, cover-page summaries, and keyword detection via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Form N-14 filing scope: 'ALL_N14' (both initial N-14 and amended N-14/A filings), 'INITIAL_N14' (initial N-14 registrations only), or 'AMENDED_N14_A' (amended N-14/A filings only).",
+          enum: ['ALL_N14', 'INITIAL_N14', 'AMENDED_N14_A'],
+          default: 'ALL_N14',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'reorganization', 'ETF', 'acquiring', 'merger', 'conversion'). Leave empty to retrieve all matching Form N-14 filings.",
+          default: '',
+        },
+        trustFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against EFTS display_names and parsed fundTrustName (matches fund trust name, series registrant, or listed ticker).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1.5 MB of each primary SEC Archives filing document to extract summaryExcerpt (up to 450 chars) and mentionsReorgOrConversion.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form N-14 fund merger registration records to extract and push (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_historical_debt',
+    slug: 'treasury-historical-debt',
+    title: 'US Treasury Historical Debt Outstanding API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract 238+ years of official US national debt (1790-present) from the US Treasury Fiscal Data REST API v2 (debt_outstanding) with USD and trillions scaling, chronological YoY dollar change and growth percentage, fiscal year filtering, and sorting ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        startYear: {
+          type: 'integer',
+          description:
+            'Inclusive minimum fiscal year to return (1789 to 2030). Chronological YoY deltas are still computed against prior fiscal years before filtering.',
+          minimum: 1789,
+          maximum: 2030,
+          default: 1789,
+        },
+        endYear: {
+          type: 'integer',
+          description: 'Inclusive maximum fiscal year to return (1789 to 2030).',
+          minimum: 1789,
+          maximum: 2030,
+          default: 2030,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Output chronological sort order: 'DATE_DESC' (most recent fiscal year first) or 'DATE_ASC' (oldest fiscal year first).",
+          enum: ['DATE_DESC', 'DATE_ASC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized US Treasury Historical Debt records to push to the dataset (1 to 300).',
+          minimum: 1,
+          maximum: 300,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_s8_employee_equity_plans',
+    slug: 'sec-s8-employee-equity-plans',
+    title: 'SEC Form S-8 Employee Equity & ESPP Plans API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form S-8 and S-8 POS employee equity incentive, stock option, RSU, and ESPP registration statements with CIK, multi-ticker symbols, SIC, locations, cover-page summaries, and equity plan flags via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form S-8 registration scope: 'ALL_S8' (both initial S-8 and post-effective S-8 POS), 'INITIAL_S8' (initial Form S-8 only), or 'POST_EFF_POS' (post-effective S-8 POS amendments only).",
+          enum: ['ALL_S8', 'INITIAL_S8', 'POST_EFF_POS'],
+          default: 'ALL_S8',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional SEC EDGAR full-text query passed via EFTS q parameter (e.g., 'Omnibus', 'Equity Incentive', 'Employee Stock Purchase', or company/ticker). Leave empty for all matching S-8 filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against SEC EFTS display_names and parsed companyName (matches registrant name or listed ticker).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt.',
+          enum: ['7d', '30d', '90d'],
+          default: '30d',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            'When enabled, streams up to 1,500,000 bytes of each primary SEC Archives filing HTML document to extract summaryExcerpt (up to 450 chars) and mentionsIncentiveOrEspp.',
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of deduplicated SEC Form S-8 equity plan registration records to extract and push (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'aviationweather_sigmet_hazards',
+    slug: 'aviationweather-sigmet-hazards',
+    title: 'Aviation Weather SIGMET & AIRMET Hazards API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live international SIGMETs and US domestic SIGMET/AIRMET aviation weather hazards (volcanic ash, convective thunderstorms, turbulence, icing, mountain wave) with altitudes, polygon centroids, and raw WMO bulletins via the official NOAA Aviation Weather Center API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        feedMode: {
+          type: 'string',
+          description:
+            "Select which NOAA Aviation Weather Center feed(s) to query: 'ALL_HAZARDS' (both international SIGMETs and domestic US SIGMET/AIRMETs), 'INTERNATIONAL_SIGMET' (/api/data/isigmet), or 'DOMESTIC_AIRSIGMET' (/api/data/airsigmet).",
+          enum: ['ALL_HAZARDS', 'INTERNATIONAL_SIGMET', 'DOMESTIC_AIRSIGMET'],
+          default: 'ALL_HAZARDS',
+        },
+        hazardFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against hazard code, qualifier, or raw WMO bulletin (e.g., 'VA', 'CONVECTIVE', 'TURB', 'ICE', 'MTW', 'TS', 'FUEGO').",
+          default: '',
+        },
+        icaoFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive filter matched against issuing MWO ICAO code, FIR ID, or FIR name (e.g., 'MHTG', 'KKCI', 'EGRR', 'SHANWICK', 'CENTRAL AMERICAN').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized, deduplicated SIGMET/AIRMET hazard records to push to the dataset, sorted newest receipt time first (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_11k_benefit_plan_reports',
+    slug: 'sec-11k-benefit-plan-reports',
+    title: 'SEC Form 11-K Employee Benefit Plans API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form 11-K and 11-K/A employee benefit, 401(k), and stock savings plan filings with CIK, tickers, SIC, locations, period of report, filing URLs, plan-type detection flags, and clean HTML summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form 11-K filing scope: 'ALL_11K' (11-K & 11-K/A amendments), 'INITIAL_11K' (initial 11-K filings only), or 'AMENDED_11K_A' (11-K/A amendments only).",
+          enum: ['ALL_11K', 'INITIAL_11K', 'AMENDED_11K_A'],
+          default: 'ALL_11K',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., '401(k)', 'Savings Plan', 'Retirement', 'Fidelity', 'Vanguard'). Leave empty to retrieve all recent Form 11-K filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form 11-K filing dates.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML document to extract a clean summaryExcerpt (up to 450 chars) and detect 401(k), savings plan, profit sharing, or ESOP keywords (mentions401kOrSavingsPlan).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form 11-K records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -8574,7 +8874,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 162 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 168 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -8653,7 +8953,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 164 MCP tool definitions (2 helper meta-tools + 162 Apify Actor tools).
+ * Returns all 170 MCP tool definitions (2 helper meta-tools + 168 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({
