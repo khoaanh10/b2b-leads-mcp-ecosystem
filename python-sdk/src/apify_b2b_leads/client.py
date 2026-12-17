@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 102 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 108 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 102 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 108 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 102 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 108 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 102 Typed Convenience Methods ---
+    # --- 108 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2755,9 +2755,145 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def scrape_sec_ncen_fund_census(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        include_amendments: bool | None = None,
+        max_series_per_filing: int | None = None,
+        min_total_series: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n-cen-fund-census`` for SEC EDGAR Form N-CEN mutual fund & ETF census filings."""
+        return self.run_actor(
+            "sec-n-cen-fund-census",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                include_amendments=include_amendments,
+                max_series_per_filing=max_series_per_filing,
+                min_total_series=min_total_series,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_debt_auctions(
+        self,
+        *,
+        security_type: str | None = None,
+        cusip: str | None = None,
+        lookback_days: int | None = None,
+        min_bid_to_cover: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-debt-auctions`` for US Treasury debt auctions, yields, CUSIPs & bid-to-cover ratios."""
+        return self.run_actor(
+            "treasury-debt-auctions",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type=security_type,
+                cusip=cusip,
+                lookback_days=lookback_days,
+                min_bid_to_cover=min_bid_to_cover,
+                max_records=max_records,
+            ),
+        )
+
+    def search_epa_tri_facilities(
+        self,
+        *,
+        state_abbr: str | None = None,
+        search_query: str | None = None,
+        exclude_closed: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``epa-tri-facilities`` for US EPA Toxics Release Inventory (TRI) facilities & contacts."""
+        return self.run_actor(
+            "epa-tri-facilities",
+            _clean_camel_kwargs(
+                extra_input,
+                state_abbr=state_abbr,
+                search_query=search_query,
+                exclude_closed=exclude_closed,
+                max_records=max_records,
+            ),
+        )
+
+    def search_fdic_bank_failures(
+        self,
+        *,
+        min_fail_year: int | None = None,
+        state: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``fdic-bank-failures`` for US FDIC BankFind failed bank records, acquirers & resolution costs."""
+        return self.run_actor(
+            "fdic-bank-failures",
+            _clean_camel_kwargs(
+                extra_input,
+                min_fail_year=min_fail_year,
+                state=state,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_nt_late_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_narrative: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-nt-late-filings`` for SEC Form NT 10-K & NT 10-Q late filing notifications & narratives."""
+        return self.run_actor(
+            "sec-nt-late-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_narrative=include_narrative,
+                max_records=max_records,
+            ),
+        )
+
+    def search_hex_elixir_packages(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_total_downloads: int | None = None,
+        exclude_retired: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``hex-elixir-packages`` for Hex.pm Elixir & Erlang package metadata, downloads & licenses."""
+        return self.run_actor(
+            "hex-elixir-packages",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_total_downloads=min_total_downloads,
+                exclude_retired=exclude_retired,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 102 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 108 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2850,7 +2986,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 102 Async Typed Convenience Methods ---
+    # --- 108 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -5281,6 +5417,142 @@ class AsyncB2BLeadsClient(_BaseClient):
                 search_query=search_query,
                 min_installs=min_installs,
                 include_metadata=include_metadata,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_ncen_fund_census(
+        self,
+        *,
+        date_range: str | None = None,
+        search_query: str | None = None,
+        include_amendments: bool | None = None,
+        max_series_per_filing: int | None = None,
+        min_total_series: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n-cen-fund-census`` for SEC EDGAR Form N-CEN mutual fund & ETF census filings."""
+        return await self.run_actor(
+            "sec-n-cen-fund-census",
+            _clean_camel_kwargs(
+                extra_input,
+                date_range=date_range,
+                search_query=search_query,
+                include_amendments=include_amendments,
+                max_series_per_filing=max_series_per_filing,
+                min_total_series=min_total_series,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_debt_auctions(
+        self,
+        *,
+        security_type: str | None = None,
+        cusip: str | None = None,
+        lookback_days: int | None = None,
+        min_bid_to_cover: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-debt-auctions`` for US Treasury debt auctions, yields, CUSIPs & bid-to-cover ratios."""
+        return await self.run_actor(
+            "treasury-debt-auctions",
+            _clean_camel_kwargs(
+                extra_input,
+                security_type=security_type,
+                cusip=cusip,
+                lookback_days=lookback_days,
+                min_bid_to_cover=min_bid_to_cover,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_epa_tri_facilities(
+        self,
+        *,
+        state_abbr: str | None = None,
+        search_query: str | None = None,
+        exclude_closed: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``epa-tri-facilities`` for US EPA Toxics Release Inventory (TRI) facilities & contacts."""
+        return await self.run_actor(
+            "epa-tri-facilities",
+            _clean_camel_kwargs(
+                extra_input,
+                state_abbr=state_abbr,
+                search_query=search_query,
+                exclude_closed=exclude_closed,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_fdic_bank_failures(
+        self,
+        *,
+        min_fail_year: int | None = None,
+        state: str | None = None,
+        search_query: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``fdic-bank-failures`` for US FDIC BankFind failed bank records, acquirers & resolution costs."""
+        return await self.run_actor(
+            "fdic-bank-failures",
+            _clean_camel_kwargs(
+                extra_input,
+                min_fail_year=min_fail_year,
+                state=state,
+                search_query=search_query,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_nt_late_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        date_range: str | None = None,
+        include_narrative: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-nt-late-filings`` for SEC Form NT 10-K & NT 10-Q late filing notifications & narratives."""
+        return await self.run_actor(
+            "sec-nt-late-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                date_range=date_range,
+                include_narrative=include_narrative,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_hex_elixir_packages(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        min_total_downloads: int | None = None,
+        exclude_retired: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``hex-elixir-packages`` for Hex.pm Elixir & Erlang package metadata, downloads & licenses."""
+        return await self.run_actor(
+            "hex-elixir-packages",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                min_total_downloads=min_total_downloads,
+                exclude_retired=exclude_retired,
                 max_records=max_records,
             ),
         )

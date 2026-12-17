@@ -1,0 +1,169 @@
+{
+  "name": "44 - SEC Form N-CEN Mutual Fund & ETF Trust CRM Sync (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-n-cen-fund-census/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dateRange\": \"90d\", \"searchQuery\": \"ETF\", \"includeAmendments\": true, \"maxSeriesPerFiling\": 10, \"minTotalSeries\": 1, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-n-cen-fund-census synchronously via SEC EDGAR EFTS + Form N-CEN XML parsing for mutual fund and ETF trust/series census records."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form N-CEN fund census record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs Form N-CEN trust and series census records to Google Sheets and alerts Slack for multi-series trusts (>= 10 series)."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Record ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.recordId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_NCEN_Fund_Trust_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized recordId, formType, fileDate, registrantName, registrantLei, seriesName, totalSeries, ccoName, advisers, custodians, auditorName, and filingUrl into sheet 'SEC_NCEN_Fund_Trust_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Multi-Series Trust (>= 10 Series)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.totalSeries}}",
+                      "b": "10",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-ncen-fund-crm",
+                "text": "SEC {{2.formType}} [{{2.registrantName}}] | Series: {{2.seriesName}} ({{2.totalSeries}} total) | CCO: {{2.ccoName}} | Auditor: {{2.auditorName}} | Filed: {{2.fileDate}} | {{2.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends multi-series Form N-CEN trust and service-provider alerts to Slack channel #sec-ncen-fund-crm."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-n-cen-fund-census"
+  }
+}

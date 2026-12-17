@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 102 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 108 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 50 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 43 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 53 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 46 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (50 Ready-to-Import Blueprints)
+## 1. n8n Workflows (53 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -73,10 +73,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 48 | [`48-sec-nport-deribit-quant-hedge-feed.json`](./n8n/48-sec-nport-deribit-quant-hedge-feed.json) | `sec-nport-fund-holdings`, `deribit-crypto-options-iv` | Daily parallel SEC Form NPORT-P mutual fund & ETF portfolio holdings + Deribit BTC/ETH options chains & mark implied volatility quant hedge feed to Sheets & Slack |
 | 49 | [`49-fda-ndc-vet-pharma-monitoring.json`](./n8n/49-fda-ndc-vet-pharma-monitoring.json) | `openfda-ndc-directory`, `openfda-animal-vet-events` | Daily parallel OpenFDA Drug NDC Directory finished Rx product launches + serious OpenFDA Animal & Veterinary adverse event safety alerts to Sheets & Slack |
 | 50 | [`50-packagist-homebrew-devtools-vc.json`](./n8n/50-packagist-homebrew-devtools-vc.json) | `packagist-php-packages`, `homebrew-cli-analytics` | Weekly parallel Packagist PHP Composer download velocity & maintainers + Homebrew CLI install rankings & metadata DevTools VC scouting feed to Sheets & Slack |
+| 51 | [`51-sec-ncen-treasury-auctions-desk.json`](./n8n/51-sec-ncen-treasury-auctions-desk.json) | `sec-n-cen-fund-census`, `treasury-debt-auctions` | Daily parallel SEC Form N-CEN mutual fund & ETF trust/series census + US Treasury debt auction yields & bid-to-cover ratios institutional desk feed to Sheets & Slack |
+| 52 | [`52-fdic-failures-sec-nt-distress-alert.json`](./n8n/52-fdic-failures-sec-nt-distress-alert.json) | `fdic-bank-failures`, `sec-nt-late-filings` | Daily parallel FDIC bank failures & resolution transactions + SEC Form NT 10-K/NT 10-Q late filing alerts with Part III narratives to Sheets & Slack |
+| 53 | [`53-epa-tri-esg-compliance-outreach.json`](./n8n/53-epa-tri-esg-compliance-outreach.json) | `epa-tri-facilities` | Weekly US EPA Toxics Release Inventory (TRI) active industrial facilities with parent DUNS & public/technical EHS contacts outreach pipeline to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (43 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (46 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -123,6 +126,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 41 | [`41-sec-nport-etf-rebalance-sync.json`](./make/41-sec-nport-etf-rebalance-sync.json) | `sec-nport-fund-holdings` | HTTP -> Iterator -> Router (NPORT-P ETF Rebalance Sheet + >=$5M / >=5% NAV Holding Slack Alert) |
 | 42 | [`42-deribit-iv-options-slack-alerts.json`](./make/42-deribit-iv-options-slack-alerts.json) | `deribit-crypto-options-iv` | HTTP -> Iterator -> Router (Deribit Options IV Sheet + >=80% Mark IV / >=$100M OI Slack Alert) |
 | 43 | [`43-openfda-ndc-pharma-crm.json`](./make/43-openfda-ndc-pharma-crm.json) | `openfda-ndc-directory` | HTTP -> Iterator -> Router (OpenFDA NDC Pharma CRM Sheet + NDA/BLA Drug Launch Slack Alert) |
+| 44 | [`44-sec-ncen-fund-trust-crm.json`](./make/44-sec-ncen-fund-trust-crm.json) | `sec-n-cen-fund-census` | HTTP -> Iterator -> Router (SEC N-CEN Fund Trust CRM Sheet + >=10 Series Trust Slack Alert) |
+| 45 | [`45-sec-nt-short-distress-slack.json`](./make/45-sec-nt-short-distress-slack.json) | `sec-nt-late-filings` | HTTP -> Iterator -> Router (SEC Form NT Late Filings Sheet + Ticker / NT 10-K Distress Slack Alert) |
+| 46 | [`46-epa-tri-environmental-leads.json`](./make/46-epa-tri-environmental-leads.json) | `epa-tri-facilities` | HTTP -> Iterator -> Router (EPA TRI Environmental Leads Sheet + Active Facility Contact Slack Alert) |
 
 ---
 
@@ -144,9 +150,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (77 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (83 APIs)
 
-All 77 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 83 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -229,8 +235,14 @@ All 77 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 75 | `openfda-ndc-directory` | `$2.00` | `{"productType": "ALL", "searchQuery": "", "labelerName": "", "finishedOnly": true, "sortBy": "DEFAULT", "maxRecords": 20}` | [Docs](../docs/tools/openfda-ndc-directory.html) · [Store](https://apify.com/murmuring_booth/openfda-ndc-directory) |
 | 76 | `openfda-animal-vet-events` | `$2.00` | `{"species": "ALL", "searchQuery": "", "seriousOnly": false, "dateRange": "5y", "maxRecords": 20}` | [Docs](../docs/tools/openfda-animal-vet-events.html) · [Store](https://apify.com/murmuring_booth/openfda-animal-vet-events) |
 | 77 | `homebrew-cli-analytics` | `$2.00` | `{"packageKind": "FORMULA_ON_REQUEST", "window": "30d", "searchQuery": "", "minInstalls": 1000, "includeMetadata": true, "maxRecords": 20}` | [Docs](../docs/tools/homebrew-cli-analytics.html) · [Store](https://apify.com/murmuring_booth/homebrew-cli-analytics) |
+| 78 | `sec-n-cen-fund-census` | `$3.50` | `{"dateRange": "90d", "searchQuery": "", "includeAmendments": true, "maxSeriesPerFiling": 10, "minTotalSeries": 0, "maxRecords": 20}` | [Docs](../docs/tools/sec-n-cen-fund-census.html) · [Store](https://apify.com/murmuring_booth/sec-n-cen-fund-census) |
+| 79 | `treasury-debt-auctions` | `$2.00` | `{"securityType": "ALL", "cusip": "", "lookbackDays": 365, "minBidToCover": 0, "maxRecords": 20}` | [Docs](../docs/tools/treasury-debt-auctions.html) · [Store](https://apify.com/murmuring_booth/treasury-debt-auctions) |
+| 80 | `epa-tri-facilities` | `$2.00` | `{"stateAbbr": "ALL", "searchQuery": "", "excludeClosed": false, "maxRecords": 20}` | [Docs](../docs/tools/epa-tri-facilities.html) · [Store](https://apify.com/murmuring_booth/epa-tri-facilities) |
+| 81 | `fdic-bank-failures` | `$2.00` | `{"minFailYear": 2000, "state": "", "searchQuery": "", "maxRecords": 20}` | [Docs](../docs/tools/fdic-bank-failures.html) · [Store](https://apify.com/murmuring_booth/fdic-bank-failures) |
+| 82 | `sec-nt-late-filings` | `$3.00` | `{"formFilter": "ALL_NT", "searchQuery": "", "dateRange": "90d", "includeNarrative": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-nt-late-filings.html) · [Store](https://apify.com/murmuring_booth/sec-nt-late-filings) |
+| 83 | `hex-elixir-packages` | `$2.00` | `{"sortBy": "RECENT_DOWNLOADS", "searchQuery": "", "minTotalDownloads": 0, "excludeRetired": true, "maxRecords": 20}` | [Docs](../docs/tools/hex-elixir-packages.html) · [Store](https://apify.com/murmuring_booth/hex-elixir-packages) |
 
 ---
 
-## Explore All 102 Commercial Actors
+## Explore All 108 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

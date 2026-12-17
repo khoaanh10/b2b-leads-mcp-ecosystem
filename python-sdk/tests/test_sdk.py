@@ -140,6 +140,12 @@ EXPECTED_SLUGS = {
     "openfda-ndc-directory",
     "openfda-animal-vet-events",
     "homebrew-cli-analytics",
+    "sec-n-cen-fund-census",
+    "treasury-debt-auctions",
+    "epa-tri-facilities",
+    "fdic-bank-failures",
+    "sec-nt-late-filings",
+    "hex-elixir-packages",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -220,20 +226,26 @@ HARD_PROTOCOL_PRICES = {
     "openfda-ndc-directory": 0.002,
     "openfda-animal-vet-events": 0.002,
     "homebrew-cli-analytics": 0.002,
+    "sec-n-cen-fund-census": 0.0035,
+    "treasury-debt-auctions": 0.002,
+    "epa-tri-facilities": 0.002,
+    "fdic-bank-failures": 0.002,
+    "sec-nt-late-filings": 0.003,
+    "hex-elixir-packages": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 102 Actors)
+# 1. Catalog & Client Method Coverage (All 108 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_102_actors() -> None:
-    assert len(ACTORS) == 102
+def test_catalog_contains_all_108_actors() -> None:
+    assert len(ACTORS) == 108
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 102
-    assert len(EXPECTED_SLUGS) == 102
-    assert len(HARD_PROTOCOL_PRICES) == 77
+    assert len({a.method_name for a in ACTORS}) == 108
+    assert len(EXPECTED_SLUGS) == 108
+    assert len(HARD_PROTOCOL_PRICES) == 83
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -244,7 +256,7 @@ def test_catalog_contains_all_102_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_102_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_108_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -282,10 +294,10 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 18
+    assert len(list_actors(category="Financial")) == 22
     assert len(list_actors(category="Healthcare")) == 16
-    assert len(list_actors(category="Government")) == 27
-    assert len(list_actors(category="B2B Enrichment")) == 8
+    assert len(list_actors(category="Government")) == 28
+    assert len(list_actors(category="B2B Enrichment")) == 9
     assert len(list_actors(category="Web & Crypto")) == 10
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
@@ -361,7 +373,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_77_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_83_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -855,8 +867,49 @@ def test_sync_client_all_77_hard_protocol_methods_mock_transport() -> None:
             include_metadata=True,
             max_records=10,
         )
+        client.scrape_sec_ncen_fund_census(
+            date_range="90d",
+            search_query="Vanguard",
+            include_amendments=True,
+            max_series_per_filing=10,
+            min_total_series=5,
+            max_records=10,
+        )
+        client.fetch_treasury_debt_auctions(
+            security_type="Bill",
+            cusip="912797WF0",
+            lookback_days=365,
+            min_bid_to_cover=2.0,
+            max_records=10,
+        )
+        client.search_epa_tri_facilities(
+            state_abbr="PR",
+            search_query="BAXTER",
+            exclude_closed=True,
+            max_records=10,
+        )
+        client.search_fdic_bank_failures(
+            min_fail_year=2020,
+            state="CA",
+            search_query="NANO",
+            max_records=10,
+        )
+        client.scrape_sec_nt_late_filings(
+            form_filter="NT_10Q",
+            search_query="INNSUITES",
+            date_range="30d",
+            include_narrative=True,
+            max_records=10,
+        )
+        client.search_hex_elixir_packages(
+            sort_by="RECENT_DOWNLOADS",
+            search_query="phoenix",
+            min_total_downloads=100000,
+            exclude_retired=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 77
+    assert len(requests_log) == 83
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1528,6 +1581,65 @@ def test_sync_client_all_77_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "sec-n-cen-fund-census",
+            {
+                "dateRange": "90d",
+                "searchQuery": "Vanguard",
+                "includeAmendments": True,
+                "maxSeriesPerFiling": 10,
+                "minTotalSeries": 5,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-debt-auctions",
+            {
+                "securityType": "Bill",
+                "cusip": "912797WF0",
+                "lookbackDays": 365,
+                "minBidToCover": 2.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "epa-tri-facilities",
+            {
+                "stateAbbr": "PR",
+                "searchQuery": "BAXTER",
+                "excludeClosed": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "fdic-bank-failures",
+            {
+                "minFailYear": 2020,
+                "state": "CA",
+                "searchQuery": "NANO",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-nt-late-filings",
+            {
+                "formFilter": "NT_10Q",
+                "searchQuery": "INNSUITES",
+                "dateRange": "30d",
+                "includeNarrative": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "hex-elixir-packages",
+            {
+                "sortBy": "RECENT_DOWNLOADS",
+                "searchQuery": "phoenix",
+                "minTotalDownloads": 100000,
+                "excludeRetired": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2024,9 +2136,50 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 include_metadata=False,
                 max_records=5,
             )
+            await client.scrape_sec_ncen_fund_census(
+                date_range="30d",
+                search_query="Fidelity",
+                include_amendments=False,
+                max_series_per_filing=5,
+                min_total_series=0,
+                max_records=5,
+            )
+            await client.fetch_treasury_debt_auctions(
+                security_type="Note",
+                cusip="",
+                lookback_days=90,
+                min_bid_to_cover=0.0,
+                max_records=5,
+            )
+            await client.search_epa_tri_facilities(
+                state_abbr="ALL",
+                search_query="SHELL",
+                exclude_closed=False,
+                max_records=5,
+            )
+            await client.search_fdic_bank_failures(
+                min_fail_year=2000,
+                state="IN",
+                search_query="UNITED FIDELITY",
+                max_records=5,
+            )
+            await client.scrape_sec_nt_late_filings(
+                form_filter="ALL_NT",
+                search_query="going concern",
+                date_range="90d",
+                include_narrative=False,
+                max_records=5,
+            )
+            await client.search_hex_elixir_packages(
+                sort_by="TOTAL_DOWNLOADS",
+                search_query="jason",
+                min_total_downloads=0,
+                exclude_retired=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 68
+    assert len(captured) == 74
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -2516,6 +2669,65 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "sec-n-cen-fund-census",
+            {
+                "dateRange": "30d",
+                "searchQuery": "Fidelity",
+                "includeAmendments": False,
+                "maxSeriesPerFiling": 5,
+                "minTotalSeries": 0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-debt-auctions",
+            {
+                "securityType": "Note",
+                "cusip": "",
+                "lookbackDays": 90,
+                "minBidToCover": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "epa-tri-facilities",
+            {
+                "stateAbbr": "ALL",
+                "searchQuery": "SHELL",
+                "excludeClosed": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "fdic-bank-failures",
+            {
+                "minFailYear": 2000,
+                "state": "IN",
+                "searchQuery": "UNITED FIDELITY",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-nt-late-filings",
+            {
+                "formFilter": "ALL_NT",
+                "searchQuery": "going concern",
+                "dateRange": "90d",
+                "includeNarrative": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "hex-elixir-packages",
+            {
+                "sortBy": "TOTAL_DOWNLOADS",
+                "searchQuery": "jason",
+                "minTotalDownloads": 0,
+                "excludeRetired": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -2576,7 +2788,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 102
+    assert len(openai_tools) == 108
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -2585,7 +2797,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 102
+    assert len(anthropic_tools) == 108
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -2672,13 +2884,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"reportId": "USA-USFDACVM-2026-US-035715", "species": "Dog", "seriousAe": True, "activeIngredients": ["Ivermectin", "Pyrantel"]}])
         if "homebrew-cli-analytics" in str(request.url):
             return httpx.Response(200, json=[{"rank": 1, "packageName": "gh", "packageKind": "FORMULA_ON_REQUEST", "installsCount": 381644}])
+        if "sec-n-cen-fund-census" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "0000857490-26-000927:1", "formType": "N-CEN/A", "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS", "seriesId": "S000004390"}])
+        if "treasury-debt-auctions" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "912797WF0:2026-10-20:2026-10-15", "cusip": "912797WF0", "securityType": "Bill", "bidToCoverRatio": 2.26}])
+        if "epa-tri-facilities" in str(request.url):
+            return httpx.Response(200, json=[{"triFacilityId": "00602BXTRF111CO", "facilityName": "BAXTER HEALTHCARE CORP, FENWAL DIV", "stateAbbr": "PR", "facilityClosed": True}])
+        if "fdic-bank-failures" in str(request.url):
+            return httpx.Response(200, json=[{"failureId": "4120", "cert": 29566, "bankName": "UNITED FIDELITY BANK FSB", "state": "IN"}])
+        if "sec-nt-late-filings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001493152-26-057078", "formType": "NT 10-Q", "companyName": "INNSUITES HOSPITALITY TRUST", "ticker": "IHT"}])
+        if "hex-elixir-packages" in str(request.url):
+            return httpx.Response(200, json=[{"packageName": "jason", "latestStableVersion": "1.4.5", "totalDownloads": 222004702, "retired": False}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 102
-        assert len(build_langchain_tools(client)) == 102
-        assert len(build_crewai_tools(client)) == 102
+        assert len(agent_tools) == 108
+        assert len(build_langchain_tools(client)) == 108
+        assert len(build_crewai_tools(client)) == 108
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -2722,8 +2946,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 102
-        assert len(registered_map) == 102
+        assert len(names) == 108
+        assert len(registered_map) == 108
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -2804,6 +3028,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_vet({"species": "Dog"})[0]["reportId"] == "USA-USFDACVM-2026-US-035715"
         _, mcp_brew = registered_map["fetch_homebrew_cli_analytics"]
         assert mcp_brew({"packageKind": "FORMULA_ON_REQUEST"})[0]["packageName"] == "gh"
+        _, mcp_ncen = registered_map["scrape_sec_ncen_fund_census"]
+        assert mcp_ncen({"dateRange": "90d"})[0]["seriesId"] == "S000004390"
+        _, mcp_treas = registered_map["fetch_treasury_debt_auctions"]
+        assert mcp_treas({"securityType": "Bill"})[0]["cusip"] == "912797WF0"
+        _, mcp_tri = registered_map["search_epa_tri_facilities"]
+        assert mcp_tri({"stateAbbr": "PR"})[0]["triFacilityId"] == "00602BXTRF111CO"
+        _, mcp_fdic_fail = registered_map["search_fdic_bank_failures"]
+        assert mcp_fdic_fail({"minFailYear": 2000})[0]["bankName"] == "UNITED FIDELITY BANK FSB"
+        _, mcp_nt = registered_map["scrape_sec_nt_late_filings"]
+        assert mcp_nt({"formFilter": "ALL_NT"})[0]["ticker"] == "IHT"
+        _, mcp_hex = registered_map["search_hex_elixir_packages"]
+        assert mcp_hex({"sortBy": "RECENT_DOWNLOADS"})[0]["packageName"] == "jason"
 
 
 # ---------------------------------------------------------------------------
@@ -2876,12 +3112,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "openfda-ndc-directory" in out
     assert "openfda-animal-vet-events" in out
     assert "homebrew-cli-analytics" in out
+    assert "sec-n-cen-fund-census" in out
+    assert "treasury-debt-auctions" in out
+    assert "epa-tri-facilities" in out
+    assert "fdic-bank-failures" in out
+    assert "sec-nt-late-filings" in out
+    assert "hex-elixir-packages" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 102
+    assert len(catalog_json) == 108
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -3060,6 +3302,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     brew_cost_json = json.loads(capsys.readouterr().out)
     assert brew_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-n-cen-fund-census", "--items", "1000", "--json"])
+    assert rc == 0
+    ncen_cost_json = json.loads(capsys.readouterr().out)
+    assert ncen_cost_json["estimated_cost_usd"] == pytest.approx(3.5)
+
+    rc = cli_main(["cost", "treasury-debt-auctions", "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "epa-tri-facilities", "--items", "1000", "--json"])
+    assert rc == 0
+    tri_cost_json = json.loads(capsys.readouterr().out)
+    assert tri_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "fdic-bank-failures", "--items", "1000", "--json"])
+    assert rc == 0
+    fdic_fail_cost_json = json.loads(capsys.readouterr().out)
+    assert fdic_fail_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-nt-late-filings", "--items", "1000", "--json"])
+    assert rc == 0
+    nt_cost_json = json.loads(capsys.readouterr().out)
+    assert nt_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "hex-elixir-packages", "--items", "1000", "--json"])
+    assert rc == 0
+    hex_cost_json = json.loads(capsys.readouterr().out)
+    assert hex_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

@@ -1,0 +1,340 @@
+{
+  "id": "p31b9fc7-d9dc-5d5f-e35f-51fec9cdf051",
+  "name": "51 - SEC Form N-CEN Fund Census + US Treasury Debt Auctions Desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 Fund & Treasury Desk Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-n-cen-fund-census/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dateRange\": \"90d\", \"searchQuery\": \"\", \"includeAmendments\": true, \"maxSeriesPerFiling\": 10, \"minTotalSeries\": 1, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000002",
+      "name": "Fetch SEC N-CEN Fund Census",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~treasury-debt-auctions/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"securityType\": \"ALL\", \"cusip\": \"\", \"lookbackDays\": 90, \"minBidToCover\": 0, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000003",
+      "name": "Fetch US Treasury Debt Auctions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000004",
+      "name": "Merge SEC N-CEN + Treasury Auctions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.accessionNumber && d.registrantName) {\n    const advisers = Array.isArray(d.advisers) ? d.advisers.join(', ') : '';\n    const custodians = Array.isArray(d.custodians) ? d.custodians.slice(0, 3).join(', ') : '';\n    return {\n      json: {\n        feed: 'SEC-N-CEN',\n        recordKey: d.recordId || d.accessionNumber || '',\n        entityOrSecurity: `${d.registrantName || ''} (${d.formType || 'N-CEN'})`,\n        seriesOrCusip: d.seriesName ? `${d.seriesName} [${d.seriesId || ''}]` : `Trust Total Series: ${d.totalSeries ?? 0}`,\n        keyMetric: `${d.totalSeries ?? 0} series | CCO: ${d.ccoName || 'N/A'} | Auditor: ${d.auditorName || 'N/A'}`,\n        detailSummary: `Advisers: ${advisers || 'N/A'} | Custodians: ${custodians || 'N/A'} | LEI: ${d.registrantLei || 'N/A'}`,\n        priorityFlag: Number(d.totalSeries || 0) >= 10,\n        eventDate: d.fileDate || '',\n        referenceUrl: d.filingUrl || ''\n      }\n    };\n  }\n  const offeringB = Number(d.offeringAmountUsd || 0) / 1e9;\n  const btc = d.bidToCoverRatio !== null && d.bidToCoverRatio !== undefined ? `${d.bidToCoverRatio}x` : 'Pending';\n  const yld = d.highYieldPct !== null && d.highYieldPct !== undefined ? `${d.highYieldPct}%` : (d.intRatePct !== null && d.intRatePct !== undefined ? `${d.intRatePct}% coupon` : 'Pending');\n  return {\n    json: {\n      feed: 'US-Treasury-Auction',\n      recordKey: d.recordId || d.cusip || '',\n      entityOrSecurity: `${d.securityType || ''} ${d.securityTerm || ''} (CUSIP ${d.cusip || ''})`,\n      seriesOrCusip: `CUSIP ${d.cusip || ''} | Maturity ${d.maturityDate || ''}`,\n      keyMetric: `Offering $${offeringB.toFixed(1)}B | BTC ${btc} | Yield ${yld}`,\n      detailSummary: `Auction: ${d.auctionDate || ''} | Issue: ${d.issueDate || ''} | Reopening: ${Boolean(d.reopening)}`,\n      priorityFlag: Number(d.offeringAmountUsd || 0) >= 50000000000 || Number(d.bidToCoverRatio || 0) >= 2.5,\n      eventDate: d.auctionDate || d.recordDate || '',\n      referenceUrl: d.sourceUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000005",
+      "name": "Normalize Fund & Treasury Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a51a1b01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000007",
+      "name": "Valid Desk Signal",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_NCEN_Treasury_Auctions_Desk",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000008",
+      "name": "Log Fund & Treasury Signals to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#fund-treasury-desk",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.entityOrSecurity} | ${$json.seriesOrCusip} | ${$json.keyMetric} | ${$json.detailSummary} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a51a1b01-1000-5000-8000-000000000009",
+      "name": "Alert #fund-treasury-desk",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 Fund & Treasury Desk Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC N-CEN Fund Census",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch US Treasury Debt Auctions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC N-CEN Fund Census": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC N-CEN + Treasury Auctions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch US Treasury Debt Auctions": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC N-CEN + Treasury Auctions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC N-CEN + Treasury Auctions": {
+      "main": [
+        [
+          {
+            "node": "Normalize Fund & Treasury Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Fund & Treasury Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid Desk Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Desk Signal": {
+      "main": [
+        [
+          {
+            "node": "Log Fund & Treasury Signals to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #fund-treasury-desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a51a1b01-5101-5801-f916-51c00e4cf051",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel institutional fund & rates desk combining SEC Form N-CEN fund census filings with US Treasury debt auction yields and bid-to-cover ratios into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-n-cen-fund-census"
+  },
+  "tags": [
+    {
+      "id": "a51a1b01-5101-5000-8000-000000000001",
+      "name": "SEC-N-CEN"
+    },
+    {
+      "id": "a51a1b01-5101-5000-8000-000000000002",
+      "name": "Treasury-Auctions"
+    },
+    {
+      "id": "a51a1b01-5101-5000-8000-000000000003",
+      "name": "Fixed-Income"
+    },
+    {
+      "id": "a51a1b01-5101-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

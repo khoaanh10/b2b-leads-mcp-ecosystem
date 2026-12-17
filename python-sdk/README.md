@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **102 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **108 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **102 typed convenience methods:** Full autocomplete for every Actor.
+- **108 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 102 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 108 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 102 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 108 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 102 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 108 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 102 Actors in One Line)
+#### FastMCP Server (All 108 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 102 Actors with Pay-Per-Event pricing
+# List all 108 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 102 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 108 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -251,6 +251,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 100 | [`openfda-ndc-directory`](https://apify.com/murmuring_booth/openfda-ndc-directory) | `$0.0020` | `search_openfda_ndc_directory` | Official US FDA openFDA Drug NDC Directory API with product NDC codes, brand/generic names, labelers, NDA/OTC marketing categories, active ingredients, pharm classes, routes & dosage forms |
 | 101 | [`openfda-animal-vet-events`](https://apify.com/murmuring_booth/openfda-animal-vet-events) | `$0.0020` | `search_openfda_animal_vet_events` | Official US FDA openFDA Animal & Veterinary Adverse Events API by species, drug brand/active ingredient, VedDRA reactions, outcomes, seriousness flags & receive dates |
 | 102 | [`homebrew-cli-analytics`](https://apify.com/murmuring_booth/homebrew-cli-analytics) | `$0.0020` | `fetch_homebrew_cli_analytics` | Official Homebrew Formulae Analytics & Metadata JSON API across explicit CLI tool installs, total formula installs & macOS casks over 30d/90d/365d windows with install shares, licenses, versions & dependencies |
+| 103 | [`sec-n-cen-fund-census`](https://apify.com/murmuring_booth/sec-n-cen-fund-census) | `$0.0035` | `scrape_sec_ncen_fund_census` | Live US SEC EDGAR Form N-CEN & N-CEN/A annual registered investment company census filings via EFTS search and primary_doc.xml parsing with series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents & pricing services |
+| 104 | [`treasury-debt-auctions`](https://apify.com/murmuring_booth/treasury-debt-auctions) | `$0.0020` | `fetch_treasury_debt_auctions` | Official US Treasury Fiscal Data Auctions API for Bills, Notes, Bonds, TIPS, FRNs & CMBs with CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios & primary/indirect/direct bidder allocations |
+| 105 | [`epa-tri-facilities`](https://apify.com/murmuring_booth/epa-tri-facilities) | `$0.0020` | `search_epa_tri_facilities` | Official US EPA Envirofacts Toxics Release Inventory (TRI) REST API facility records with parent company hierarchies, DUNS numbers, public & technical contacts, coordinates, closure flags & EPA ECHO report URLs |
+| 106 | [`fdic-bank-failures`](https://apify.com/murmuring_booth/fdic-bank-failures) | `$0.0020` | `search_fdic_bank_failures` | Official US FDIC BankFind Suite Failures API historical & recent US bank failure records with acquiring institutions, resolution types, deposits, total assets & FDIC estimated resolution costs |
+| 107 | [`sec-nt-late-filings`](https://apify.com/murmuring_booth/sec-nt-late-filings) | `$0.0030` | `scrape_sec_nt_late_filings` | Live US SEC EDGAR Form NT 10-K & NT 10-Q (Rule 12b-25) late filing notifications via EFTS search and Archives HTML parsing with registrant CIK, ticker, SIC, locations, filing dates & Part III narrative delay explanations |
+| 108 | [`hex-elixir-packages`](https://apify.com/murmuring_booth/hex-elixir-packages) | `$0.0020` | `search_hex_elixir_packages` | Official Hex.pm Registry REST API Elixir & Erlang packages with semantic versions, total/recent/weekly/daily download metrics, licenses, GitHub/HexDocs links & retirement flags |
 
 ---
 

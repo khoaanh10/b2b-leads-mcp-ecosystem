@@ -1,4 +1,4 @@
-"""Catalog of all 102 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 108 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -4382,6 +4382,257 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized Homebrew package records to push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-n-cen-fund-census",
+        method_name="scrape_sec_ncen_fund_census",
+        title="SEC Form N-CEN Mutual Fund & ETF Census API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.0035,
+        description="Live US SEC EDGAR Form N-CEN & N-CEN/A annual registered investment company census filings via EFTS search and primary_doc.xml parsing with series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents & pricing services.",
+        default_input={
+            "dateRange": "90d",
+            "includeAmendments": True,
+            "maxSeriesPerFiling": 10,
+            "minTotalSeries": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["30d", "90d", "1y"],
+                    "description": "Lookback window mapped to SEC EFTS custom startdt/enddt bounds ('30d', '90d', or '1y').",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional keyword, fund family, trust name, or service provider searched via SEC EDGAR EFTS (e.g., 'Vanguard', 'Fidelity', 'BlackRock', 'ETF'). Leave empty for latest N-CEN filings.",
+                },
+                "includeAmendments": {
+                    "type": "boolean",
+                    "description": "When enabled, searches both original Form N-CEN filings and Form N-CEN/A amendments. Disable to exclude N-CEN/A filings.",
+                },
+                "maxSeriesPerFiling": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Maximum number of fund series records emitted per matched N-CEN filing (1 to 200).",
+                },
+                "minTotalSeries": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "description": "Optional filter keeping only filings whose registrant-level <totalSeries> count is at least this threshold (0 to 10,000). Set 0 to include all filings regardless of series count.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized N-CEN fund census records pushed to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-debt-auctions",
+        method_name="fetch_treasury_debt_auctions",
+        title="US Treasury Debt Auctions, Yields & Bid-to-Cover API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data Auctions API for Bills, Notes, Bonds, TIPS, FRNs & CMBs with CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios & primary/indirect/direct bidder allocations.",
+        default_input={
+            "securityType": "ALL",
+            "lookbackDays": 365,
+            "minBidToCover": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "securityType": {
+                    "type": "string",
+                    "enum": ["ALL", "Bill", "Note", "Bond", "TIPS", "FRN", "CMB"],
+                    "description": "Treasury security type to extract. 'Bill', 'Note', and 'Bond' filter security_type directly; 'TIPS', 'FRN', and 'CMB' filter Treasury's inflation-indexed, floating-rate, and cash management bill flags.",
+                },
+                "cusip": {
+                    "type": "string",
+                    "description": "Optional 9-character Treasury CUSIP identifier to filter auctions for a specific security (e.g., '912797WF0', '91282CRR4'). Leave empty to include all CUSIPs.",
+                },
+                "lookbackDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3650,
+                    "description": "Number of calendar days prior to today to filter auction record_date (1 to 3,650 days).",
+                },
+                "minBidToCover": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Optional minimum bid-to-cover demand ratio (0 to 100). Set to 0 to include all auctions, including upcoming announced auctions with pending bid-to-cover results.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized US Treasury auction records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="epa-tri-facilities",
+        method_name="search_epa_tri_facilities",
+        title="US EPA TRI Toxic Release Facilities & Contacts API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US EPA Envirofacts Toxics Release Inventory (TRI) REST API facility records with parent company hierarchies, DUNS numbers, public & technical contacts, coordinates, closure flags & EPA ECHO report URLs.",
+        default_input={
+            "stateAbbr": "ALL",
+            "excludeClosed": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "stateAbbr": {
+                    "type": "string",
+                    "description": "2-letter US state or territory code (e.g., 'CA', 'TX', 'NY', 'OH', 'PR'), or 'ALL' to extract TRI facilities nationwide.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring match across facility name, parent company name, city, and public contact name (e.g., 'BAXTER', 'LOS ANGELES', 'SHELL').",
+                },
+                "excludeClosed": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes facilities flagged as closed in EPA TRI (fac_closed_ind = '1' or 'Y'). Leave disabled to include all facilities.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized EPA TRI facility records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="fdic-bank-failures",
+        method_name="search_fdic_bank_failures",
+        title="FDIC Bank Failures & Resolutions API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US FDIC BankFind Suite Failures API historical & recent US bank failure records with acquiring institutions, resolution types, deposits, total assets & FDIC estimated resolution costs.",
+        default_input={
+            "minFailYear": 2000,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "minFailYear": {
+                    "type": "integer",
+                    "minimum": 1934,
+                    "maximum": 2030,
+                    "description": "Minimum bank failure year to include (1934 to 2030). Defaults to 2000 for modern FDIC failures; set to 1934 to include full historical records.",
+                },
+                "state": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or territory postal code (e.g., 'CA', 'NY', 'TX', 'IL'). Leave blank to include all states.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive filter matched across failed bank name (NAME), acquiring institution (BIDNAME), city/state (CITYST), CERT, or FIN (e.g., 'Silicon Valley', 'First-Citizens', 'Santa Clara').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized FDIC bank failure records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-nt-late-filings",
+        method_name="scrape_sec_nt_late_filings",
+        title="SEC Form NT Late Filings (NT 10-K & NT 10-Q) API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form NT 10-K & NT 10-Q (Rule 12b-25) late filing notifications via EFTS search and Archives HTML parsing with registrant CIK, ticker, SIC, locations, filing dates & Part III narrative delay explanations.",
+        default_input={
+            "formFilter": "ALL_NT",
+            "dateRange": "90d",
+            "includeNarrative": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_NT", "NT_10K", "NT_10Q"],
+                    "description": "SEC Form NT type to retrieve: 'ALL_NT' (NT 10-K, NT 10-K/A, NT 10-Q, NT 10-Q/A), 'NT_10K' (NT 10-K & NT 10-K/A), or 'NT_10Q' (NT 10-Q & NT 10-Q/A).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text query against SEC EDGAR Form NT filings (e.g., company name, ticker, 'audit', 'going concern', 'restatement', or 'material weakness'). Leave empty for all recent filings.",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["7d", "30d", "90d", "1y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form NT filing dates.",
+                },
+                "includeNarrative": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches each filing's primary SEC Archives HTML document to extract the Part III narrative excerpt and total clean character length.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized SEC Form NT records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="hex-elixir-packages",
+        method_name="search_hex_elixir_packages",
+        title="Hex.pm Elixir & Erlang Packages Registry API",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.002,
+        description="Official Hex.pm Registry REST API Elixir & Erlang packages with semantic versions, total/recent/weekly/daily download metrics, licenses, GitHub/HexDocs links & retirement flags.",
+        default_input={
+            "sortBy": "RECENT_DOWNLOADS",
+            "minTotalDownloads": 0,
+            "excludeRetired": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["RECENT_DOWNLOADS", "TOTAL_DOWNLOADS", "UPDATED_AT", "INSERTED_AT", "NAME"],
+                    "description": "Hex.pm package ranking order: RECENT_DOWNLOADS (trending/90-day downloads), TOTAL_DOWNLOADS (all-time), UPDATED_AT (most recently updated), INSERTED_AT (newly published), or NAME (alphabetical).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional Hex.pm package search query (e.g., 'phoenix', 'ecto', 'plug', 'telemetry'). Leave empty to browse all packages sorted by the chosen ranking.",
+                },
+                "minTotalDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000000,
+                    "description": "Filter out packages whose cumulative all-time downloads are below this threshold. Set to 0 to include all packages regardless of download count.",
+                },
+                "excludeRetired": {
+                    "type": "boolean",
+                    "description": "When enabled, excludes packages that have retired release entries (bool(retirements)). Disable to include packages with retirement notices.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Hex.pm package records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),
