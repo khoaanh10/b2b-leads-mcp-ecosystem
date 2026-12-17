@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 82 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 85 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 39 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 32 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 41 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 34 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (39 Ready-to-Import Blueprints)
+## 1. n8n Workflows (41 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -62,10 +62,12 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 37 | [`37-hn-hiring-yc-imf-macro-tracker.json`](./n8n/37-hn-hiring-yc-imf-macro-tracker.json) | `hackernews-yc-hiring-launches`, `imf-weo-macro-forecasts` | Parallel Hacker News Who's Hiring / Show HN startup lead stream + IMF World Economic Outlook (WEO) country GDP & inflation forecasts tracker |
 | 38 | [`38-sec-form-c-startup-raise-outreach.json`](./n8n/38-sec-form-c-startup-raise-outreach.json) | `sec-form-c-crowdfunding` | Daily SEC EDGAR Form C / C-A / C-U / C-AR Reg CF startup crowdfunding raises, financials, websites, portals & CEO signers outbound tracker |
 | 39 | [`39-fda-510k-medtech-geckoterminal-alerts.json`](./n8n/39-fda-510k-medtech-geckoterminal-alerts.json) | `openfda-device-510k`, `geckoterminal-dex-pools` | Parallel US FDA 510(k) medical device clearances feed + multi-chain GeckoTerminal v2 trending DEX liquidity pool alerts to Sheets & Slack |
+| 40 | [`40-kraken-vwap-spread-crypto-desk.json`](./n8n/40-kraken-vwap-spread-crypto-desk.json) | `kraken-spot-markets` | Hourly Kraken Pro spot orderbook spreads (`spreadBps`), 24h VWAP divergence, quote volume & trade count crypto desk monitor to Sheets & Slack |
+| 41 | [`41-orcid-biotech-kol-zenodo-radar.json`](./n8n/41-orcid-biotech-kol-zenodo-radar.json) | `orcid-research-scholars`, `zenodo-open-research` | Daily parallel ORCID Public API v3.0 Principal Investigators feed + CERN Zenodo open AI datasets, software & DOIs radar to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (32 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (34 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -101,6 +103,8 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 30 | [`30-dexscreener-solana-base-alerts.json`](./make/30-dexscreener-solana-base-alerts.json) | `dexscreener-token-pools` | HTTP -> Iterator -> Router (DexScreener Pools Sheet + >=$25k Solana/Base Liquidity Slack Alert) |
 | 31 | [`31-sec-form-c-founders-crm.json`](./make/31-sec-form-c-founders-crm.json) | `sec-form-c-crowdfunding` | HTTP -> Iterator -> Router (SEC Form C Founders CRM Sheet + >=$500k Raise / >=$100k Rev Slack Alert) |
 | 32 | [`32-openfda-510k-medtech-sales.json`](./make/32-openfda-510k-medtech-sales.json) | `openfda-device-510k` | HTTP -> Iterator -> Router (FDA 510(k) MedTech Leads Sheet + US/RA/CV Device Clearance Slack Alert) |
+| 33 | [`33-orcid-biotech-recruiting-crm.json`](./make/33-orcid-biotech-recruiting-crm.json) | `orcid-research-scholars` | HTTP -> Iterator -> Router (ORCID Biotech Recruiting CRM Sheet + Affiliated Investigator Slack Alert) |
+| 34 | [`34-zenodo-ai-datasets-tracker.json`](./make/34-zenodo-ai-datasets-tracker.json) | `zenodo-open-research` | HTTP -> Iterator -> Router (Zenodo AI Datasets Sheet + Open Dataset / >=50 Downloads Slack Alert) |
 
 ---
 
@@ -122,9 +126,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (57 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (60 APIs)
 
-All 57 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 60 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -187,8 +191,11 @@ All 57 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 55 | `sec-form-c-crowdfunding` | `$3.50` | `{"formFilter": "ALL_CROWDFUNDING", "dateRange": "90d", "parseXmlDetails": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-form-c-crowdfunding.html) · [Store](https://apify.com/murmuring_booth/sec-form-c-crowdfunding) |
 | 56 | `openfda-device-510k` | `$2.00` | `{"searchQuery": "", "advisoryCommittee": "", "countryCode": "", "maxRecords": 20}` | [Docs](../docs/tools/openfda-device-510k.html) · [Store](https://apify.com/murmuring_booth/openfda-device-510k) |
 | 57 | `geckoterminal-dex-pools` | `$2.00` | `{"mode": "TRENDING", "network": "ALL", "minLiquidityUsd": 1000, "maxRecords": 20}` | [Docs](../docs/tools/geckoterminal-dex-pools.html) · [Store](https://apify.com/murmuring_booth/geckoterminal-dex-pools) |
+| 58 | `kraken-spot-markets` | `$2.00` | `{"quoteCurrency": "USD", "onlineOnly": true, "sortBy": "TRADES_24H_DESC", "maxRecords": 20}` | [Docs](../docs/tools/kraken-spot-markets.html) · [Store](https://apify.com/murmuring_booth/kraken-spot-markets) |
+| 59 | `orcid-research-scholars` | `$2.00` | `{"searchQuery": "crispr", "requireAffiliation": false, "maxRecords": 20}` | [Docs](../docs/tools/orcid-research-scholars.html) · [Store](https://apify.com/murmuring_booth/orcid-research-scholars) |
+| 60 | `zenodo-open-research` | `$2.00` | `{"searchQuery": "llm benchmark", "resourceType": "ALL", "accessRight": "ALL", "sortBy": "bestmatch", "maxRecords": 20}` | [Docs](../docs/tools/zenodo-open-research.html) · [Store](https://apify.com/murmuring_booth/zenodo-open-research) |
 
 ---
 
-## Explore All 82 Commercial Actors
+## Explore All 85 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

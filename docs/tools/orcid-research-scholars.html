@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORCID Biotech &amp; Academic Principal Investigators API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract academic researcher profiles, ORCID iDs, verified public email addresses, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint with zero API keys. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/orcid-research-scholars.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ORCID Biotech &amp; Academic Principal Investigators API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract academic researcher profiles, ORCID iDs, verified public email addresses, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint with zero API keys. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/orcid-research-scholars.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ORCID Biotech &amp; Academic Principal Investigators API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract academic researcher profiles, ORCID iDs, verified public email addresses, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint with zero API keys. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ORCID Biotech & Academic Principal Investigators API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract academic researcher profiles, ORCID iDs, verified public email addresses, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint with zero API keys.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/orcid-research-scholars.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/orcid-research-scholars"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does ORCID Biotech & Academic Principal Investigators API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect ORCID Biotech & Academic Principal Investigators API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/orcid-research-scholars straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">85 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>orcid-research-scholars</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Developer &amp; Research</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">ORCID Biotech &amp; Academic Principal Investigators API</h1>
+      <p class="hero-subtitle">Extract academic researcher profiles, ORCID iDs, verified public email addresses, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint with zero API keys.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/orcid-research-scholars" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/orcid-research-scholars</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Zero-Auth ORCID Public API v3.0 Expanded Search — Queries pub.orcid.org/v3.0/expanded-search with mandatory Accept: application/json content negotiation and no OAuth credentials.</li><li>Solr Keyword &amp; Institutional Affiliation Targeting — Combines keyword, topic, or author Solr queries (searchQuery) with optional affiliationFilter institution scoping.</li><li>Normalized Identity &amp; Institution Arrays — Resolves fullName, givenNames, familyNames, creditName, otherNames, emails, primaryInstitution, deduplicated institutions, institutionCount, and canonical orcidUrl.</li><li>Affiliation Filtering &amp; Polite Rate Limiting — Supports requireAffiliation post-filtering (institutionCount &gt; 0), paces requests within &lt;= 4 req/sec limits, and retries transient 429/5xx responses.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/orcid-research-scholars</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>orcidId</th><th>fullName</th><th>primaryInstitution</th><th>institutionCount</th><th>institutions</th><th>orcidUrl</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="0000-0002-8925-1337">0000-0002-8925-1337</td><td class="cell-truncate" title="Kevin Davies">Kevin Davies</td><td class="cell-truncate" title="American Chemical Society">American Chemical Society</td><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="American Chemical Society, Cambridge Healthtech Institute, Cell Press, Howard Hughes Medical Institute, Mary Ann Liebert Inc, Nature Publishing Group, University of London, University of Oxford">American Chemical Society, Cambridge Healthtech Institute, Cell Press, Howard Hu...</td><td class="cell-truncate" title="https://orcid.org/0000-0002-8925-1337">https://orcid.org/0000-0002-8925-1337</td></tr>
+<tr><td class="cell-truncate" title="0000-0001-9297-5304">0000-0001-9297-5304</td><td class="cell-truncate" title="Blake Wiedenheft">Blake Wiedenheft</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="https://orcid.org/0000-0001-9297-5304">https://orcid.org/0000-0001-9297-5304</td></tr>
+<tr><td class="cell-truncate" title="0000-0002-0648-3504">0000-0002-0648-3504</td><td class="cell-truncate" title="Rodolphe Barrangou">Rodolphe Barrangou</td><td class="cell-truncate" title="OAE Publishing Inc.">OAE Publishing Inc.</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="OAE Publishing Inc.">OAE Publishing Inc.</td><td class="cell-truncate" title="https://orcid.org/0000-0002-0648-3504">https://orcid.org/0000-0002-0648-3504</td></tr>
+<tr><td class="cell-truncate" title="0000-0003-0147-0269">0000-0003-0147-0269</td><td class="cell-truncate" title="Jennifer Oki">Jennifer Oki</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="https://orcid.org/0000-0003-0147-0269">https://orcid.org/0000-0003-0147-0269</td></tr>
+<tr><td class="cell-truncate" title="0000-0003-4801-4770">0000-0003-4801-4770</td><td class="cell-truncate" title="Guillaume Levrier">Guillaume Levrier</td><td class="cell-truncate" title="CNRS Délégation Paris B">CNRS Délégation Paris B</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="CNRS Délégation Paris B, Sciences Po">CNRS Délégation Paris B, Sciences Po</td><td class="cell-truncate" title="https://orcid.org/0000-0003-4801-4770">https://orcid.org/0000-0003-4801-4770</td></tr>
+<tr><td class="cell-truncate" title="0000-0002-3130-9460">0000-0002-3130-9460</td><td class="cell-truncate" title="Kelly Banas">Kelly Banas</td><td class="cell-truncate" title="ChristianaCare Gene Editing Institute">ChristianaCare Gene Editing Institute</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="ChristianaCare Gene Editing Institute, University of Delaware">ChristianaCare Gene Editing Institute, University of Delaware</td><td class="cell-truncate" title="https://orcid.org/0000-0002-3130-9460">https://orcid.org/0000-0002-3130-9460</td></tr>
+<tr><td class="cell-truncate" title="0000-0001-5178-6953">0000-0001-5178-6953</td><td class="cell-truncate" title="Brett M. Sansbury">Brett M. Sansbury</td><td class="cell-truncate" title="American Association For Cancer Research">American Association For Cancer Research</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="American Association For Cancer Research">American Association For Cancer Research</td><td class="cell-truncate" title="https://orcid.org/0000-0001-5178-6953">https://orcid.org/0000-0001-5178-6953</td></tr>
+<tr><td class="cell-truncate" title="0000-0002-9494-5464">0000-0002-9494-5464</td><td class="cell-truncate" title="Michael Schelle">Michael Schelle</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="https://orcid.org/0000-0002-9494-5464">https://orcid.org/0000-0002-9494-5464</td></tr>
+<tr><td class="cell-truncate" title="0009-0005-7001-3813">0009-0005-7001-3813</td><td class="cell-truncate" title="Yiwen Zhang">Yiwen Zhang</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="https://orcid.org/0009-0005-7001-3813">https://orcid.org/0009-0005-7001-3813</td></tr>
+<tr><td class="cell-truncate" title="0009-0008-6850-3698">0009-0008-6850-3698</td><td class="cell-truncate" title="0009-0008-6850-3698">0009-0008-6850-3698</td><td class="cell-truncate" title="Universidad de Salamanca">Universidad de Salamanca</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="Universidad de Salamanca">Universidad de Salamanca</td><td class="cell-truncate" title="https://orcid.org/0009-0008-6850-3698">https://orcid.org/0009-0008-6850-3698</td></tr>
+<tr><td class="cell-truncate" title="0009-0004-0809-4096">0009-0004-0809-4096</td><td class="cell-truncate" title="Kimia Sadat Esfahani">Kimia Sadat Esfahani</td><td class="cell-truncate" title="Islamic Azad University Medical Branch of Tehran">Islamic Azad University Medical Branch of Tehran</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="Islamic Azad University Medical Branch of Tehran, Islamic Azad University, Science and Research Branch">Islamic Azad University Medical Branch of Tehran, Islamic Azad University, Scien...</td><td class="cell-truncate" title="https://orcid.org/0009-0004-0809-4096">https://orcid.org/0009-0004-0809-4096</td></tr>
+<tr><td class="cell-truncate" title="0009-0006-6188-0082">0009-0006-6188-0082</td><td class="cell-truncate" title="Nikola Knoll">Nikola Knoll</td><td class="cell-truncate" title="Georgetown University Lombardi Comprehensive Cancer Center">Georgetown University Lombardi Comprehensive Cancer Center</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="Georgetown University Lombardi Comprehensive Cancer Center">Georgetown University Lombardi Comprehensive Cancer Center</td><td class="cell-truncate" title="https://orcid.org/0009-0006-6188-0082">https://orcid.org/0009-0006-6188-0082</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;orcidId&quot;: &quot;0000-0002-8925-1337&quot;,
+    &quot;fullName&quot;: &quot;Kevin Davies&quot;,
+    &quot;givenNames&quot;: &quot;Kevin&quot;,
+    &quot;familyNames&quot;: &quot;Davies&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;American Chemical Society&quot;,
+    &quot;institutions&quot;: [
+      &quot;American Chemical Society&quot;,
+      &quot;Cambridge Healthtech Institute&quot;,
+      &quot;Cell Press&quot;,
+      &quot;Howard Hughes Medical Institute&quot;,
+      &quot;Mary Ann Liebert Inc&quot;,
+      &quot;Nature Publishing Group&quot;,
+      &quot;University of London&quot;,
+      &quot;University of Oxford&quot;
+    ],
+    &quot;institutionCount&quot;: 8,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0002-8925-1337&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0001-9297-5304&quot;,
+    &quot;fullName&quot;: &quot;Blake Wiedenheft&quot;,
+    &quot;givenNames&quot;: &quot;Blake&quot;,
+    &quot;familyNames&quot;: &quot;Wiedenheft&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0001-9297-5304&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0002-0648-3504&quot;,
+    &quot;fullName&quot;: &quot;Rodolphe Barrangou&quot;,
+    &quot;givenNames&quot;: &quot;Rodolphe&quot;,
+    &quot;familyNames&quot;: &quot;Barrangou&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;OAE Publishing Inc.&quot;,
+    &quot;institutions&quot;: [
+      &quot;OAE Publishing Inc.&quot;
+    ],
+    &quot;institutionCount&quot;: 1,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0002-0648-3504&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0003-0147-0269&quot;,
+    &quot;fullName&quot;: &quot;Jennifer Oki&quot;,
+    &quot;givenNames&quot;: &quot;Jennifer&quot;,
+    &quot;familyNames&quot;: &quot;Oki&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0003-0147-0269&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0003-4801-4770&quot;,
+    &quot;fullName&quot;: &quot;Guillaume Levrier&quot;,
+    &quot;givenNames&quot;: &quot;Guillaume&quot;,
+    &quot;familyNames&quot;: &quot;Levrier&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;CNRS Délégation Paris B&quot;,
+    &quot;institutions&quot;: [
+      &quot;CNRS Délégation Paris B&quot;,
+      &quot;Sciences Po&quot;
+    ],
+    &quot;institutionCount&quot;: 2,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0003-4801-4770&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0002-3130-9460&quot;,
+    &quot;fullName&quot;: &quot;Kelly Banas&quot;,
+    &quot;givenNames&quot;: &quot;Kelly&quot;,
+    &quot;familyNames&quot;: &quot;Banas&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [
+      &quot;Kelly H. Banas&quot;
+    ],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;ChristianaCare Gene Editing Institute&quot;,
+    &quot;institutions&quot;: [
+      &quot;ChristianaCare Gene Editing Institute&quot;,
+      &quot;University of Delaware&quot;
+    ],
+    &quot;institutionCount&quot;: 2,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0002-3130-9460&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0001-5178-6953&quot;,
+    &quot;fullName&quot;: &quot;Brett M. Sansbury&quot;,
+    &quot;givenNames&quot;: &quot;Brett&quot;,
+    &quot;familyNames&quot;: &quot;Sansbury&quot;,
+    &quot;creditName&quot;: &quot;Brett M. Sansbury&quot;,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;American Association For Cancer Research&quot;,
+    &quot;institutions&quot;: [
+      &quot;American Association For Cancer Research&quot;
+    ],
+    &quot;institutionCount&quot;: 1,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0001-5178-6953&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0002-9494-5464&quot;,
+    &quot;fullName&quot;: &quot;Michael Schelle&quot;,
+    &quot;givenNames&quot;: &quot;Michael&quot;,
+    &quot;familyNames&quot;: &quot;Schelle&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0002-9494-5464&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0005-7001-3813&quot;,
+    &quot;fullName&quot;: &quot;Yiwen Zhang&quot;,
+    &quot;givenNames&quot;: &quot;Yiwen&quot;,
+    &quot;familyNames&quot;: &quot;Zhang&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0005-7001-3813&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0008-6850-3698&quot;,
+    &quot;fullName&quot;: &quot;0009-0008-6850-3698&quot;,
+    &quot;givenNames&quot;: null,
+    &quot;familyNames&quot;: null,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;Universidad de Salamanca&quot;,
+    &quot;institutions&quot;: [
+      &quot;Universidad de Salamanca&quot;
+    ],
+    &quot;institutionCount&quot;: 1,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0008-6850-3698&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0004-0809-4096&quot;,
+    &quot;fullName&quot;: &quot;Kimia Sadat Esfahani&quot;,
+    &quot;givenNames&quot;: &quot;Kimia Sadat&quot;,
+    &quot;familyNames&quot;: &quot;Esfahani&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;Islamic Azad University Medical Branch of Tehran&quot;,
+    &quot;institutions&quot;: [
+      &quot;Islamic Azad University Medical Branch of Tehran&quot;,
+      &quot;Islamic Azad University, Science and Research Branch&quot;
+    ],
+    &quot;institutionCount&quot;: 2,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0004-0809-4096&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0006-6188-0082&quot;,
+    &quot;fullName&quot;: &quot;Nikola Knoll&quot;,
+    &quot;givenNames&quot;: &quot;Nikola&quot;,
+    &quot;familyNames&quot;: &quot;Knoll&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;Georgetown University Lombardi Comprehensive Cancer Center&quot;,
+    &quot;institutions&quot;: [
+      &quot;Georgetown University Lombardi Comprehensive Cancer Center&quot;
+    ],
+    &quot;institutionCount&quot;: 1,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0006-6188-0082&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0009-1788-0490&quot;,
+    &quot;fullName&quot;: &quot;Liang Chen&quot;,
+    &quot;givenNames&quot;: &quot;Liang&quot;,
+    &quot;familyNames&quot;: &quot;Chen&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0009-1788-0490&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0001-7981-7392&quot;,
+    &quot;fullName&quot;: &quot;Janani Raju&quot;,
+    &quot;givenNames&quot;: &quot;Janani&quot;,
+    &quot;familyNames&quot;: &quot;Raju&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;Universitätsklinikum Münster&quot;,
+    &quot;institutions&quot;: [
+      &quot;Universitätsklinikum Münster&quot;
+    ],
+    &quot;institutionCount&quot;: 1,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0001-7981-7392&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0002-4464-0152&quot;,
+    &quot;fullName&quot;: &quot;Andrés Lamsfus-Calle&quot;,
+    &quot;givenNames&quot;: &quot;Andrés&quot;,
+    &quot;familyNames&quot;: &quot;Lamsfus-Calle&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;Colegio Oficial de Biólogos de la Comunidad de Madrid, COBCM&quot;,
+    &quot;institutions&quot;: [
+      &quot;Colegio Oficial de Biólogos de la Comunidad de Madrid, COBCM&quot;,
+      &quot;Institute of Tropical Medicine&quot;,
+      &quot;Interfaculty Institute of Microbiology and Infection Medicine&quot;,
+      &quot;Natural and Medical Science Institute (NMI)&quot;,
+      &quot;Universidad Autónoma de Madrid&quot;,
+      &quot;University Children&#x27;s Hospital Tübingen&quot;,
+      &quot;University Children&#x27;s Hospital of Tübingen&quot;,
+      &quot;University of Tübingen&quot;,
+      &quot;VIVEbiotech&quot;
+    ],
+    &quot;institutionCount&quot;: 9,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0002-4464-0152&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0002-3786-2697&quot;,
+    &quot;fullName&quot;: &quot;Kyunghwan Kim&quot;,
+    &quot;givenNames&quot;: &quot;Kyunghwan&quot;,
+    &quot;familyNames&quot;: &quot;Kim&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0002-3786-2697&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0002-1947-9966&quot;,
+    &quot;fullName&quot;: &quot;Subin Choi&quot;,
+    &quot;givenNames&quot;: &quot;Subin&quot;,
+    &quot;familyNames&quot;: &quot;Choi&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0002-1947-9966&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0001-5168-2211&quot;,
+    &quot;fullName&quot;: &quot;Minjong Kim&quot;,
+    &quot;givenNames&quot;: &quot;Minjong&quot;,
+    &quot;familyNames&quot;: &quot;Kim&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0001-5168-2211&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0000-0003-0884-9562&quot;,
+    &quot;fullName&quot;: &quot;Zsolt Kasza&quot;,
+    &quot;givenNames&quot;: &quot;Zsolt&quot;,
+    &quot;familyNames&quot;: &quot;Kasza&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: &quot;Karolinska Institutet&quot;,
+    &quot;institutions&quot;: [
+      &quot;Karolinska Institutet&quot;,
+      &quot;Karolinska University Hospital&quot;
+    ],
+    &quot;institutionCount&quot;: 2,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0000-0003-0884-9562&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  },
+  {
+    &quot;orcidId&quot;: &quot;0009-0001-3480-5347&quot;,
+    &quot;fullName&quot;: &quot;Hélène Erasimus&quot;,
+    &quot;givenNames&quot;: &quot;Hélène&quot;,
+    &quot;familyNames&quot;: &quot;Erasimus&quot;,
+    &quot;creditName&quot;: null,
+    &quot;otherNames&quot;: [],
+    &quot;emails&quot;: [],
+    &quot;primaryInstitution&quot;: null,
+    &quot;institutions&quot;: [],
+    &quot;institutionCount&quot;: 0,
+    &quot;orcidUrl&quot;: &quot;https://orcid.org/0009-0001-3480-5347&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:38:05.107080+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/orcid-research-scholars</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~orcid-research-scholars/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchQuery&quot;: &quot;crispr&quot;, &quot;affiliationFilter&quot;: &quot;&quot;, &quot;requireAffiliation&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;searchQuery&quot;: &quot;crispr&quot;,
+  &quot;affiliationFilter&quot;: &quot;&quot;,
+  &quot;requireAffiliation&quot;: false,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/orcid-research-scholars&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;searchQuery&quot;: &quot;crispr&quot;,
+  &quot;affiliationFilter&quot;: &quot;&quot;,
+  &quot;requireAffiliation&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/orcid-research-scholars&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~orcid-research-scholars/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;searchQuery&quot;: &quot;crispr&quot;,
+  &quot;affiliationFilter&quot;: &quot;&quot;,
+  &quot;requireAffiliation&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run orcid-research-scholars&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~orcid-research-scholars/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;searchQuery&quot;: &quot;crispr&quot;,
+      &quot;affiliationFilter&quot;: &quot;&quot;,
+      &quot;requireAffiliation&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/orcid-research-scholars&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>orcid-research-scholars</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="crispr">crispr</td><td>ORCID Solr search query supporting keywords, research topics, author names, and boolean expressions (e.g., &#x27;crispr&#x27;, &#x27;machine learning&#x27;, &#x27;protein folding&#x27;, or &#x27;crispr OR cas9&#x27;).</td></tr>
+<tr><td class="cell-mono">affiliationFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional institution or organization name appended to the Solr query as AND affiliation-org-name:&quot;...&quot; (e.g., &#x27;Stanford&#x27;, &#x27;MIT&#x27;, &#x27;Harvard University&#x27;, &#x27;Oxford&#x27;).</td></tr>
+<tr><td class="cell-mono">requireAffiliation</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, post-filters extracted records to keep only researchers with at least one recorded institutional affiliation (institutionCount &gt; 0).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized ORCID researcher records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized ORCID researcher record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does ORCID Biotech &amp; Academic Principal Investigators API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect ORCID Biotech &amp; Academic Principal Investigators API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/orcid-research-scholars straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with ORCID Biotech &amp; Academic Principal Investigators API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/orcid-research-scholars" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 85 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="crossref-grant-funded-labs.html">Crossref Grant-Funded R&amp;D Labs &amp; Principal Investigators API</a></h3>
+    <p>Extract grant-funded research labs, Principal Investigators (PIs), ORCID profiles, grant award numbers, funder DOIs, and institutional affiliations from the Crossref Works API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="crossref-grant-funded-labs.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/crossref-grant-funded-labs" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="nih-reporter-biotech-grants.html">NIH RePORTER Funded Biotech Labs &amp; PI Grants API</a></h3>
+    <p>Extract NIH RePORTER funded biotech labs, Principal Investigators (PIs), SBIR/STTR small-business awards, grant dollar amounts, abstracts, and institution locations via the official NIH RePORTER v2 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nih-reporter-biotech-grants.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nih-reporter-biotech-grants" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="europepmc-biomed-publications.html">Europe PMC Biomedical Research &amp; Grants API</a></h3>
+    <p>Extract peer-reviewed biomedical literature, bioRxiv/medRxiv preprints, full abstracts, author lists, institutional affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="europepmc-biomed-publications.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/europepmc-biomed-publications" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 85 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "orcidId": "0000-0002-8925-1337",
+    "fullName": "Kevin Davies",
+    "givenNames": "Kevin",
+    "familyNames": "Davies",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "American Chemical Society",
+    "institutions": [
+      "American Chemical Society",
+      "Cambridge Healthtech Institute",
+      "Cell Press",
+      "Howard Hughes Medical Institute",
+      "Mary Ann Liebert Inc",
+      "Nature Publishing Group",
+      "University of London",
+      "University of Oxford"
+    ],
+    "institutionCount": 8,
+    "orcidUrl": "https://orcid.org/0000-0002-8925-1337",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0001-9297-5304",
+    "fullName": "Blake Wiedenheft",
+    "givenNames": "Blake",
+    "familyNames": "Wiedenheft",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0000-0001-9297-5304",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0002-0648-3504",
+    "fullName": "Rodolphe Barrangou",
+    "givenNames": "Rodolphe",
+    "familyNames": "Barrangou",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "OAE Publishing Inc.",
+    "institutions": [
+      "OAE Publishing Inc."
+    ],
+    "institutionCount": 1,
+    "orcidUrl": "https://orcid.org/0000-0002-0648-3504",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0003-0147-0269",
+    "fullName": "Jennifer Oki",
+    "givenNames": "Jennifer",
+    "familyNames": "Oki",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0000-0003-0147-0269",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0003-4801-4770",
+    "fullName": "Guillaume Levrier",
+    "givenNames": "Guillaume",
+    "familyNames": "Levrier",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "CNRS Délégation Paris B",
+    "institutions": [
+      "CNRS Délégation Paris B",
+      "Sciences Po"
+    ],
+    "institutionCount": 2,
+    "orcidUrl": "https://orcid.org/0000-0003-4801-4770",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0002-3130-9460",
+    "fullName": "Kelly Banas",
+    "givenNames": "Kelly",
+    "familyNames": "Banas",
+    "creditName": null,
+    "otherNames": [
+      "Kelly H. Banas"
+    ],
+    "emails": [],
+    "primaryInstitution": "ChristianaCare Gene Editing Institute",
+    "institutions": [
+      "ChristianaCare Gene Editing Institute",
+      "University of Delaware"
+    ],
+    "institutionCount": 2,
+    "orcidUrl": "https://orcid.org/0000-0002-3130-9460",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0001-5178-6953",
+    "fullName": "Brett M. Sansbury",
+    "givenNames": "Brett",
+    "familyNames": "Sansbury",
+    "creditName": "Brett M. Sansbury",
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "American Association For Cancer Research",
+    "institutions": [
+      "American Association For Cancer Research"
+    ],
+    "institutionCount": 1,
+    "orcidUrl": "https://orcid.org/0000-0001-5178-6953",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0002-9494-5464",
+    "fullName": "Michael Schelle",
+    "givenNames": "Michael",
+    "familyNames": "Schelle",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0000-0002-9494-5464",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0005-7001-3813",
+    "fullName": "Yiwen Zhang",
+    "givenNames": "Yiwen",
+    "familyNames": "Zhang",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0009-0005-7001-3813",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0008-6850-3698",
+    "fullName": "0009-0008-6850-3698",
+    "givenNames": null,
+    "familyNames": null,
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "Universidad de Salamanca",
+    "institutions": [
+      "Universidad de Salamanca"
+    ],
+    "institutionCount": 1,
+    "orcidUrl": "https://orcid.org/0009-0008-6850-3698",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0004-0809-4096",
+    "fullName": "Kimia Sadat Esfahani",
+    "givenNames": "Kimia Sadat",
+    "familyNames": "Esfahani",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "Islamic Azad University Medical Branch of Tehran",
+    "institutions": [
+      "Islamic Azad University Medical Branch of Tehran",
+      "Islamic Azad University, Science and Research Branch"
+    ],
+    "institutionCount": 2,
+    "orcidUrl": "https://orcid.org/0009-0004-0809-4096",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0006-6188-0082",
+    "fullName": "Nikola Knoll",
+    "givenNames": "Nikola",
+    "familyNames": "Knoll",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "Georgetown University Lombardi Comprehensive Cancer Center",
+    "institutions": [
+      "Georgetown University Lombardi Comprehensive Cancer Center"
+    ],
+    "institutionCount": 1,
+    "orcidUrl": "https://orcid.org/0009-0006-6188-0082",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0009-1788-0490",
+    "fullName": "Liang Chen",
+    "givenNames": "Liang",
+    "familyNames": "Chen",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0009-0009-1788-0490",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0001-7981-7392",
+    "fullName": "Janani Raju",
+    "givenNames": "Janani",
+    "familyNames": "Raju",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "Universitätsklinikum Münster",
+    "institutions": [
+      "Universitätsklinikum Münster"
+    ],
+    "institutionCount": 1,
+    "orcidUrl": "https://orcid.org/0009-0001-7981-7392",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0002-4464-0152",
+    "fullName": "Andrés Lamsfus-Calle",
+    "givenNames": "Andrés",
+    "familyNames": "Lamsfus-Calle",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "Colegio Oficial de Biólogos de la Comunidad de Madrid, COBCM",
+    "institutions": [
+      "Colegio Oficial de Biólogos de la Comunidad de Madrid, COBCM",
+      "Institute of Tropical Medicine",
+      "Interfaculty Institute of Microbiology and Infection Medicine",
+      "Natural and Medical Science Institute (NMI)",
+      "Universidad Autónoma de Madrid",
+      "University Children's Hospital Tübingen",
+      "University Children's Hospital of Tübingen",
+      "University of Tübingen",
+      "VIVEbiotech"
+    ],
+    "institutionCount": 9,
+    "orcidUrl": "https://orcid.org/0000-0002-4464-0152",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0002-3786-2697",
+    "fullName": "Kyunghwan Kim",
+    "givenNames": "Kyunghwan",
+    "familyNames": "Kim",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0000-0002-3786-2697",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0002-1947-9966",
+    "fullName": "Subin Choi",
+    "givenNames": "Subin",
+    "familyNames": "Choi",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0009-0002-1947-9966",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0001-5168-2211",
+    "fullName": "Minjong Kim",
+    "givenNames": "Minjong",
+    "familyNames": "Kim",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0009-0001-5168-2211",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0000-0003-0884-9562",
+    "fullName": "Zsolt Kasza",
+    "givenNames": "Zsolt",
+    "familyNames": "Kasza",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": "Karolinska Institutet",
+    "institutions": [
+      "Karolinska Institutet",
+      "Karolinska University Hospital"
+    ],
+    "institutionCount": 2,
+    "orcidUrl": "https://orcid.org/0000-0003-0884-9562",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  },
+  {
+    "orcidId": "0009-0001-3480-5347",
+    "fullName": "Hélène Erasimus",
+    "givenNames": "Hélène",
+    "familyNames": "Erasimus",
+    "creditName": null,
+    "otherNames": [],
+    "emails": [],
+    "primaryInstitution": null,
+    "institutions": [],
+    "institutionCount": 0,
+    "orcidUrl": "https://orcid.org/0009-0001-3480-5347",
+    "scrapedAt": "2026-12-17T17:38:05.107080+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'orcid-research-scholars-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

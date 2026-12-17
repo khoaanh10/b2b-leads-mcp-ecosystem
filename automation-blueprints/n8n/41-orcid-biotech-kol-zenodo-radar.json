@@ -1,0 +1,340 @@
+{
+  "id": "f23d9687-39f2-5356-a356-41b4a9e3d041",
+  "name": "41 - ORCID Biotech Principal Investigators + CERN Zenodo Open Research Radar",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000001",
+      "name": "Daily 09:00 ORCID & Zenodo Research Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~orcid-research-scholars/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQuery\": \"crispr OR gene therapy\", \"affiliationFilter\": \"\", \"requireAffiliation\": true, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000002",
+      "name": "Fetch ORCID Biotech Principal Investigators",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~zenodo-open-research/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQuery\": \"llm benchmark\", \"resourceType\": \"ALL\", \"accessRight\": \"open\", \"sortBy\": \"mostrecent\", \"minDownloads\": 10, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000003",
+      "name": "Fetch CERN Zenodo Open Datasets & DOIs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000004",
+      "name": "Merge ORCID + Zenodo Research Streams",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.orcidId) {\n    const insts = Array.isArray(d.institutions) ? d.institutions.slice(0, 4).join('; ') : '';\n    const emails = Array.isArray(d.emails) ? d.emails.join(', ') : '';\n    return {\n      json: {\n        feed: 'ORCID-Scholar-KOL',\n        recordKey: d.orcidId,\n        personOrCreators: d.fullName || d.orcidId,\n        titleOrRole: d.primaryInstitution || 'Affiliated Investigator',\n        affiliationSummary: insts,\n        signalDetail: `Institutions: ${d.institutionCount || 0}${emails ? ' | Emails: ' + emails : ''}`,\n        eventTimestamp: d.scrapedAt || '',\n        referenceUrl: d.orcidUrl || ''\n      }\n    };\n  }\n  const creators = Array.isArray(d.creators) ? d.creators.slice(0, 4).join('; ') : '';\n  const affs = Array.isArray(d.affiliations) ? d.affiliations.slice(0, 3).join('; ') : '';\n  return {\n    json: {\n      feed: `Zenodo-${d.resourceType || 'research'}`,\n      recordKey: d.doi || d.recordId || '',\n      personOrCreators: creators || 'Unknown Creator',\n      titleOrRole: d.title || '',\n      affiliationSummary: affs,\n      signalDetail: `Access: ${d.accessRight || 'open'} | Downloads: ${d.downloadsCount || 0} | Views: ${d.viewsCount || 0} | Files: ${d.filesCount || 0}`,\n      eventTimestamp: d.publicationDate || d.scrapedAt || '',\n      referenceUrl: d.zenodoUrl || d.doiUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000005",
+      "name": "Normalize ORCID & Zenodo Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a41b6d01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000007",
+      "name": "Valid Scholar or DOI Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ORCID_Biotech_KOL_Zenodo_Radar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000008",
+      "name": "Save Research Leads to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#biotech-kol-zenodo-radar",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.personOrCreators} | ${$json.titleOrRole} | ${$json.signalDetail} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a41b6d01-1000-5000-8000-000000000009",
+      "name": "Alert #biotech-kol-zenodo-radar",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 09:00 ORCID & Zenodo Research Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch ORCID Biotech Principal Investigators",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch CERN Zenodo Open Datasets & DOIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch ORCID Biotech Principal Investigators": {
+      "main": [
+        [
+          {
+            "node": "Merge ORCID + Zenodo Research Streams",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CERN Zenodo Open Datasets & DOIs": {
+      "main": [
+        [
+          {
+            "node": "Merge ORCID + Zenodo Research Streams",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge ORCID + Zenodo Research Streams": {
+      "main": [
+        [
+          {
+            "node": "Normalize ORCID & Zenodo Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize ORCID & Zenodo Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid Scholar or DOI Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Scholar or DOI Record": {
+      "main": [
+        [
+          {
+            "node": "Save Research Leads to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #biotech-kol-zenodo-radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "b2c3d4e5-4102-5102-f2af-41b007d5f041",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel scientific & biotech R&D intelligence stream merging ORCID Public API v3.0 researcher profiles with CERN Zenodo open AI datasets, software releases, and DOIs into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "b2c3d4e5-4102-5000-8000-000000000001",
+      "name": "ORCID-Scholars"
+    },
+    {
+      "id": "b2c3d4e5-4102-5000-8000-000000000002",
+      "name": "CERN-Zenodo"
+    },
+    {
+      "id": "b2c3d4e5-4102-5000-8000-000000000003",
+      "name": "Biotech-Research"
+    },
+    {
+      "id": "b2c3d4e5-4102-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

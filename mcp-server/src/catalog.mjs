@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 82 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 85 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -4373,6 +4373,147 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'kraken_spot_markets',
+    slug: 'kraken-spot-markets',
+    title: 'Kraken Pro Spot Orderbook, VWAP & Volume API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live Kraken Spot trading pairs, top-of-book bid/ask spreads (bps), 24h OHLCV, VWAP, trade counts, max margin leverage, and tick sizes via the official Kraken Spot Public REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        quoteCurrency: {
+          type: 'string',
+          description:
+            "Filter spot pairs by quote currency ('USD', 'EUR', 'USDC', 'USDT', 'BTC'), or select 'ALL' to include all Kraken quote currencies.",
+          enum: ['USD', 'EUR', 'USDC', 'USDT', 'BTC', 'ALL'],
+          default: 'USD',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive filter matched against Kraken pairKey, wsname, altname, baseAsset, or quoteAsset (e.g., 'BTC', 'XBT/USD', 'SOL', 'ETH').",
+          default: '',
+        },
+        onlineOnly: {
+          type: 'boolean',
+          description:
+            "When enabled, returns only actively trading spot pairs (status == 'online'). Disable to include cancel_only, post_only, or maintenance pairs.",
+          default: true,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort extracted spot markets by 24h trade count descending, estimated 24h quote volume descending, or pair symbol ascending.',
+          enum: ['TRADES_24H_DESC', 'VOLUME_24H_DESC', 'PAIR_ASC'],
+          default: 'TRADES_24H_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized Kraken spot market records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'orcid_research_scholars',
+    slug: 'orcid-research-scholars',
+    title: 'ORCID Biotech & Academic Principal Investigators API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live researcher profiles, ORCID iDs, verified public emails, alternate names, and institutional affiliations directly from the official ORCID Public API v3.0 Expanded Search endpoint ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            "ORCID Solr search query supporting keywords, research topics, author names, and boolean expressions (e.g., 'crispr', 'machine learning', 'protein folding', or 'crispr OR cas9').",
+          default: 'crispr',
+        },
+        affiliationFilter: {
+          type: 'string',
+          description:
+            'Optional institution or organization name appended to the Solr query as AND affiliation-org-name:"..." (e.g., \'Stanford\', \'MIT\', \'Harvard University\', \'Oxford\').',
+          default: '',
+        },
+        requireAffiliation: {
+          type: 'boolean',
+          description:
+            'When enabled, post-filters extracted records to keep only researchers with at least one recorded institutional affiliation (institutionCount > 0).',
+          default: false,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized ORCID researcher records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'zenodo_open_research',
+    slug: 'zenodo-open-research',
+    title: 'CERN Zenodo Open AI Datasets, Software & DOIs API',
+    category: 'Developer & Research',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract open research datasets, software repositories, preprints, DOIs, creator ORCIDs, affiliations, file counts, byte sizes, and download/view stats from the official CERN Zenodo REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        searchQuery: {
+          type: 'string',
+          description:
+            'Zenodo full-text or Lucene query string (e.g., \'llm benchmark\', \'genomics dataset\', \'title:"RAG"\'). Leave empty to browse all matching records by sort order.',
+          default: 'llm benchmark',
+        },
+        resourceType: {
+          type: 'string',
+          description: "Filter by Zenodo resource type: 'ALL', 'dataset', 'software', or 'publication'.",
+          enum: ['ALL', 'dataset', 'software', 'publication'],
+          default: 'ALL',
+        },
+        accessRight: {
+          type: 'string',
+          description: "Filter by Zenodo access status: 'ALL', 'open', or 'restricted'.",
+          enum: ['ALL', 'open', 'restricted'],
+          default: 'ALL',
+        },
+        sortBy: {
+          type: 'string',
+          description: "Zenodo API result sort order: 'bestmatch' (relevance) or 'mostrecent' (newest first).",
+          enum: ['bestmatch', 'mostrecent'],
+          default: 'bestmatch',
+        },
+        minDownloads: {
+          type: 'integer',
+          description: 'Minimum total Zenodo file downloads required to include a record (0 to 100,000,000). Set to 0 to include all records.',
+          minimum: 0,
+          maximum: 100000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized Zenodo research records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -4417,7 +4558,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 82 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 85 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -4496,7 +4637,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 84 MCP tool definitions (2 helper meta-tools + 82 Apify Actor tools).
+ * Returns all 87 MCP tool definitions (2 helper meta-tools + 85 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

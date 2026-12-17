@@ -1,4 +1,4 @@
-"""Catalog of all 82 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 85 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -3449,6 +3449,134 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 200,
                     "description": "Maximum number of normalized GeckoTerminal DEX pool records to extract and push to the dataset (1 to 200).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="kraken-spot-markets",
+        method_name="fetch_kraken_spot_markets",
+        title="Kraken Pro Spot Orderbook, VWAP & Volume API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official Kraken Spot Public REST API trading pairs, top-of-book bid/ask spreads in bps, 24h OHLCV, VWAP, trade counts, max margin leverage & tick sizes.",
+        default_input={
+            "quoteCurrency": "USD",
+            "onlineOnly": True,
+            "sortBy": "TRADES_24H_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "quoteCurrency": {
+                    "type": "string",
+                    "enum": ["USD", "EUR", "USDC", "USDT", "BTC", "ALL"],
+                    "description": "Filter spot pairs by quote currency ('USD', 'EUR', 'USDC', 'USDT', 'BTC'), or select 'ALL' to include all Kraken quote currencies.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive filter matched against Kraken pairKey, wsname, altname, baseAsset, or quoteAsset (e.g., 'BTC', 'XBT/USD', 'SOL', 'ETH').",
+                },
+                "onlineOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only actively trading spot pairs (status == 'online'). Disable to include cancel_only, post_only, or maintenance pairs.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["TRADES_24H_DESC", "VOLUME_24H_DESC", "PAIR_ASC"],
+                    "description": "Sort extracted spot markets by 24h trade count descending, estimated 24h quote volume descending, or pair symbol ascending.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized Kraken spot market records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="orcid-research-scholars",
+        method_name="search_orcid_scholars",
+        title="ORCID Biotech & Academic Principal Investigators API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official ORCID Public API v3.0 Expanded Search academic researchers, ORCID iDs, public emails, alternate names & institutional affiliations.",
+        default_input={
+            "searchQuery": "crispr",
+            "requireAffiliation": False,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "ORCID Solr search query supporting keywords, research topics, author names, and boolean expressions (e.g., 'crispr', 'machine learning', 'protein folding', or 'crispr OR cas9').",
+                },
+                "affiliationFilter": {
+                    "type": "string",
+                    "description": "Optional institution or organization name appended to the Solr query as AND affiliation-org-name:\"...\" (e.g., 'Stanford', 'MIT', 'Harvard University', 'Oxford').",
+                },
+                "requireAffiliation": {
+                    "type": "boolean",
+                    "description": "When enabled, post-filters extracted records to keep only researchers with at least one recorded institutional affiliation (institutionCount > 0).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized ORCID researcher records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="zenodo-open-research",
+        method_name="search_zenodo_research",
+        title="CERN Zenodo Open AI Datasets, Software & DOIs API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official CERN Zenodo REST API open AI datasets, software artifacts, publications, DOIs, creator ORCIDs, affiliations, file sizes & download/view metrics.",
+        default_input={
+            "searchQuery": "llm benchmark",
+            "resourceType": "ALL",
+            "accessRight": "ALL",
+            "sortBy": "bestmatch",
+            "minDownloads": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Zenodo full-text or Lucene query string (e.g., 'llm benchmark', 'genomics dataset', 'title:\"RAG\"'). Leave empty to browse all matching records by sort order.",
+                },
+                "resourceType": {
+                    "type": "string",
+                    "enum": ["ALL", "dataset", "software", "publication"],
+                    "description": "Filter by Zenodo resource type: 'ALL', 'dataset', 'software', or 'publication'.",
+                },
+                "accessRight": {
+                    "type": "string",
+                    "enum": ["ALL", "open", "restricted"],
+                    "description": "Filter by Zenodo access status: 'ALL', 'open', or 'restricted'.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["bestmatch", "mostrecent"],
+                    "description": "Zenodo API result sort order: 'bestmatch' (relevance) or 'mostrecent' (newest first).",
+                },
+                "minDownloads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000,
+                    "description": "Minimum total Zenodo file downloads required to include a record (0 to 100,000,000). Set to 0 to include all records.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized Zenodo research records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

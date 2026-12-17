@@ -120,6 +120,9 @@ EXPECTED_SLUGS = {
     "sec-form-c-crowdfunding",
     "openfda-device-510k",
     "geckoterminal-dex-pools",
+    "kraken-spot-markets",
+    "orcid-research-scholars",
+    "zenodo-open-research",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -180,20 +183,23 @@ HARD_PROTOCOL_PRICES = {
     "sec-form-c-crowdfunding": 0.0035,
     "openfda-device-510k": 0.002,
     "geckoterminal-dex-pools": 0.002,
+    "kraken-spot-markets": 0.002,
+    "orcid-research-scholars": 0.002,
+    "zenodo-open-research": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 82 Actors)
+# 1. Catalog & Client Method Coverage (All 85 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_82_actors() -> None:
-    assert len(ACTORS) == 82
+def test_catalog_contains_all_85_actors() -> None:
+    assert len(ACTORS) == 85
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 82
-    assert len(EXPECTED_SLUGS) == 82
-    assert len(HARD_PROTOCOL_PRICES) == 57
+    assert len({a.method_name for a in ACTORS}) == 85
+    assert len(EXPECTED_SLUGS) == 85
+    assert len(HARD_PROTOCOL_PRICES) == 60
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -204,7 +210,7 @@ def test_catalog_contains_all_82_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_82_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_85_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -244,9 +250,9 @@ def test_catalog_lookup_and_cost_estimation() -> None:
     assert len(list_actors(category="Startups")) == 6
     assert len(list_actors(category="Financial")) == 13
     assert len(list_actors(category="Healthcare")) == 13
-    assert len(list_actors(category="Government")) == 22
+    assert len(list_actors(category="Government")) == 24
     assert len(list_actors(category="B2B Enrichment")) == 6
-    assert len(list_actors(category="Web & Crypto")) == 6
+    assert len(list_actors(category="Web & Crypto")) == 7
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
@@ -320,7 +326,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_57_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_60_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -669,8 +675,29 @@ def test_sync_client_all_57_hard_protocol_methods_mock_transport() -> None:
             min_volume_24h_usd=10000,
             max_records=10,
         )
+        client.fetch_kraken_spot_markets(
+            quote_currency="USD",
+            search_query="XBT",
+            online_only=True,
+            sort_by="TRADES_24H_DESC",
+            max_records=10,
+        )
+        client.search_orcid_scholars(
+            search_query="crispr",
+            affiliation_filter="Stanford",
+            require_affiliation=True,
+            max_records=10,
+        )
+        client.search_zenodo_research(
+            search_query="llm benchmark",
+            resource_type="dataset",
+            access_right="open",
+            sort_by="bestmatch",
+            min_downloads=50,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 57
+    assert len(requests_log) == 60
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1137,6 +1164,36 @@ def test_sync_client_all_57_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "kraken-spot-markets",
+            {
+                "quoteCurrency": "USD",
+                "searchQuery": "XBT",
+                "onlineOnly": True,
+                "sortBy": "TRADES_24H_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "orcid-research-scholars",
+            {
+                "searchQuery": "crispr",
+                "affiliationFilter": "Stanford",
+                "requireAffiliation": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "zenodo-open-research",
+            {
+                "searchQuery": "llm benchmark",
+                "resourceType": "dataset",
+                "accessRight": "open",
+                "sortBy": "bestmatch",
+                "minDownloads": 50,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1488,9 +1545,30 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_volume_24h_usd=0,
                 max_records=5,
             )
+            await client.fetch_kraken_spot_markets(
+                quote_currency="EUR",
+                search_query="ETH",
+                online_only=False,
+                sort_by="VOLUME_24H_DESC",
+                max_records=5,
+            )
+            await client.search_orcid_scholars(
+                search_query="protein folding",
+                affiliation_filter="Oxford",
+                require_affiliation=False,
+                max_records=5,
+            )
+            await client.search_zenodo_research(
+                search_query="genomics dataset",
+                resource_type="software",
+                access_right="ALL",
+                sort_by="mostrecent",
+                min_downloads=10,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 48
+    assert len(captured) == 51
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1775,6 +1853,36 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "kraken-spot-markets",
+            {
+                "quoteCurrency": "EUR",
+                "searchQuery": "ETH",
+                "onlineOnly": False,
+                "sortBy": "VOLUME_24H_DESC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "orcid-research-scholars",
+            {
+                "searchQuery": "protein folding",
+                "affiliationFilter": "Oxford",
+                "requireAffiliation": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "zenodo-open-research",
+            {
+                "searchQuery": "genomics dataset",
+                "resourceType": "software",
+                "accessRight": "ALL",
+                "sortBy": "mostrecent",
+                "minDownloads": 10,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1835,7 +1943,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 82
+    assert len(openai_tools) == 85
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1844,7 +1952,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 82
+    assert len(anthropic_tools) == 85
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -1891,13 +1999,19 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"kNumber": "K260821", "deviceName": "IGNIS Coagulation Forceps", "countryCode": "CN"}])
         if "geckoterminal-dex-pools" in str(request.url):
             return httpx.Response(200, json=[{"poolId": "eth_0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2", "baseSymbol": "BROK", "liquidityUsd": 308225.2425}])
+        if "kraken-spot-markets" in str(request.url):
+            return httpx.Response(200, json=[{"pairKey": "XXBTZUSD", "wsname": "XBT/USD", "spreadBps": 2.38, "trades24h": 180855}])
+        if "orcid-research-scholars" in str(request.url):
+            return httpx.Response(200, json=[{"orcidId": "0000-0002-8925-1337", "fullName": "Kevin Davies", "institutionCount": 8}])
+        if "zenodo-open-research" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "24547484", "doi": "10.5281/zenodo.24547484", "resourceType": "dataset", "downloadsCount": 298}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 82
-        assert len(build_langchain_tools(client)) == 82
-        assert len(build_crewai_tools(client)) == 82
+        assert len(agent_tools) == 85
+        assert len(build_langchain_tools(client)) == 85
+        assert len(build_crewai_tools(client)) == 85
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -1941,8 +2055,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 82
-        assert len(registered_map) == 82
+        assert len(names) == 85
+        assert len(registered_map) == 85
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -1983,6 +2097,12 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_510k({"countryCode": "CN"})[0]["kNumber"] == "K260821"
         _, mcp_gecko = registered_map["fetch_geckoterminal_dex_pools"]
         assert mcp_gecko({"mode": "TRENDING"})[0]["baseSymbol"] == "BROK"
+        _, mcp_kraken = registered_map["fetch_kraken_spot_markets"]
+        assert mcp_kraken({"quoteCurrency": "USD"})[0]["wsname"] == "XBT/USD"
+        _, mcp_orcid = registered_map["search_orcid_scholars"]
+        assert mcp_orcid({"searchQuery": "crispr"})[0]["fullName"] == "Kevin Davies"
+        _, mcp_zenodo = registered_map["search_zenodo_research"]
+        assert mcp_zenodo({"searchQuery": "llm benchmark"})[0]["doi"] == "10.5281/zenodo.24547484"
 
 
 # ---------------------------------------------------------------------------
@@ -2035,12 +2155,15 @@ def test_cli_list_info_cost_and_export_csv(
     assert "sec-form-c-crowdfunding" in out
     assert "openfda-device-510k" in out
     assert "geckoterminal-dex-pools" in out
+    assert "kraken-spot-markets" in out
+    assert "orcid-research-scholars" in out
+    assert "zenodo-open-research" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 82
+    assert len(catalog_json) == 85
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -2119,6 +2242,21 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     gecko_cost_json = json.loads(capsys.readouterr().out)
     assert gecko_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "kraken-spot-markets", "--items", "1000", "--json"])
+    assert rc == 0
+    kraken_cost_json = json.loads(capsys.readouterr().out)
+    assert kraken_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "orcid-research-scholars", "--items", "1000", "--json"])
+    assert rc == 0
+    orcid_cost_json = json.loads(capsys.readouterr().out)
+    assert orcid_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "zenodo-open-research", "--items", "1000", "--json"])
+    assert rc == 0
+    zenodo_cost_json = json.loads(capsys.readouterr().out)
+    assert zenodo_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

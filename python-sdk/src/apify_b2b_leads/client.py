@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 82 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 85 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 82 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 85 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 82 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 85 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 82 Typed Convenience Methods ---
+    # --- 85 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2285,9 +2285,78 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_kraken_spot_markets(
+        self,
+        *,
+        quote_currency: str | None = None,
+        search_query: str | None = None,
+        online_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``kraken-spot-markets`` for Kraken Pro spot orderbook spreads, VWAP & 24h volume."""
+        return self.run_actor(
+            "kraken-spot-markets",
+            _clean_camel_kwargs(
+                extra_input,
+                quote_currency=quote_currency,
+                search_query=search_query,
+                online_only=online_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def search_orcid_scholars(
+        self,
+        *,
+        search_query: str | None = None,
+        affiliation_filter: str | None = None,
+        require_affiliation: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``orcid-research-scholars`` for ORCID biotech & academic principal investigator profiles."""
+        return self.run_actor(
+            "orcid-research-scholars",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                affiliation_filter=affiliation_filter,
+                require_affiliation=require_affiliation,
+                max_records=max_records,
+            ),
+        )
+
+    def search_zenodo_research(
+        self,
+        *,
+        search_query: str | None = None,
+        resource_type: str | None = None,
+        access_right: str | None = None,
+        sort_by: str | None = None,
+        min_downloads: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``zenodo-open-research`` for CERN Zenodo open AI datasets, software & DOIs."""
+        return self.run_actor(
+            "zenodo-open-research",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                resource_type=resource_type,
+                access_right=access_right,
+                sort_by=sort_by,
+                min_downloads=min_downloads,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 82 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 85 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2380,7 +2449,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 82 Async Typed Convenience Methods ---
+    # --- 85 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -4341,6 +4410,75 @@ class AsyncB2BLeadsClient(_BaseClient):
                 network=network,
                 min_liquidity_usd=min_liquidity_usd,
                 min_volume_24h_usd=min_volume_24h_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_kraken_spot_markets(
+        self,
+        *,
+        quote_currency: str | None = None,
+        search_query: str | None = None,
+        online_only: bool | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``kraken-spot-markets`` for Kraken Pro spot orderbook spreads, VWAP & 24h volume."""
+        return await self.run_actor(
+            "kraken-spot-markets",
+            _clean_camel_kwargs(
+                extra_input,
+                quote_currency=quote_currency,
+                search_query=search_query,
+                online_only=online_only,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_orcid_scholars(
+        self,
+        *,
+        search_query: str | None = None,
+        affiliation_filter: str | None = None,
+        require_affiliation: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``orcid-research-scholars`` for ORCID biotech & academic principal investigator profiles."""
+        return await self.run_actor(
+            "orcid-research-scholars",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                affiliation_filter=affiliation_filter,
+                require_affiliation=require_affiliation,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_zenodo_research(
+        self,
+        *,
+        search_query: str | None = None,
+        resource_type: str | None = None,
+        access_right: str | None = None,
+        sort_by: str | None = None,
+        min_downloads: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``zenodo-open-research`` for CERN Zenodo open AI datasets, software & DOIs."""
+        return await self.run_actor(
+            "zenodo-open-research",
+            _clean_camel_kwargs(
+                extra_input,
+                search_query=search_query,
+                resource_type=resource_type,
+                access_right=access_right,
+                sort_by=sort_by,
+                min_downloads=min_downloads,
                 max_records=max_records,
             ),
         )
