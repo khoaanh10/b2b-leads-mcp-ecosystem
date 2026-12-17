@@ -123,6 +123,11 @@ EXPECTED_SLUGS = {
     "kraken-spot-markets",
     "orcid-research-scholars",
     "zenodo-open-research",
+    "deps-dev-openssf-intel",
+    "openfda-food-enforcement",
+    "nws-active-weather-alerts",
+    "coinbase-spot-market",
+    "aviationweather-metar-ops",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -186,20 +191,25 @@ HARD_PROTOCOL_PRICES = {
     "kraken-spot-markets": 0.002,
     "orcid-research-scholars": 0.002,
     "zenodo-open-research": 0.002,
+    "deps-dev-openssf-intel": 0.003,
+    "openfda-food-enforcement": 0.002,
+    "nws-active-weather-alerts": 0.002,
+    "coinbase-spot-market": 0.002,
+    "aviationweather-metar-ops": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 85 Actors)
+# 1. Catalog & Client Method Coverage (All 90 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_85_actors() -> None:
-    assert len(ACTORS) == 85
+def test_catalog_contains_all_90_actors() -> None:
+    assert len(ACTORS) == 90
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 85
-    assert len(EXPECTED_SLUGS) == 85
-    assert len(HARD_PROTOCOL_PRICES) == 60
+    assert len({a.method_name for a in ACTORS}) == 90
+    assert len(EXPECTED_SLUGS) == 90
+    assert len(HARD_PROTOCOL_PRICES) == 65
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -210,7 +220,7 @@ def test_catalog_contains_all_85_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_85_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_90_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -249,10 +259,10 @@ def test_catalog_lookup_and_cost_estimation() -> None:
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
     assert len(list_actors(category="Financial")) == 13
-    assert len(list_actors(category="Healthcare")) == 13
-    assert len(list_actors(category="Government")) == 24
-    assert len(list_actors(category="B2B Enrichment")) == 6
-    assert len(list_actors(category="Web & Crypto")) == 7
+    assert len(list_actors(category="Healthcare")) == 14
+    assert len(list_actors(category="Government")) == 26
+    assert len(list_actors(category="B2B Enrichment")) == 7
+    assert len(list_actors(category="Web & Crypto")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
     for slug, expected_price in HARD_PROTOCOL_PRICES.items():
@@ -326,7 +336,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_60_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_65_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -696,8 +706,42 @@ def test_sync_client_all_60_hard_protocol_methods_mock_transport() -> None:
             min_downloads=50,
             max_records=10,
         )
+        client.inspect_deps_dev_openssf(
+            ecosystem="PYPI",
+            packages=["fastapi", "pydantic"],
+            include_dependencies=True,
+            max_records=10,
+        )
+        client.search_openfda_food_recalls(
+            classification="Class I",
+            status="Ongoing",
+            search_query="listeria",
+            state_filter="AZ",
+            max_records=10,
+        )
+        client.fetch_nws_weather_alerts(
+            severity="Severe",
+            certainty="Likely",
+            state_code="WA",
+            event_filter="Winter Storm Warning",
+            max_records=10,
+        )
+        client.fetch_coinbase_spot_markets(
+            quote_currency="USD",
+            search_query="BTC",
+            active_only=True,
+            min_volume_30d_usd=1000000.0,
+            max_records=10,
+        )
+        client.fetch_aviation_metar_weather(
+            airport_codes=["KJFK", "KORD"],
+            bbox="",
+            flight_category_filter="ALL",
+            hours_back=3,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 60
+    assert len(requests_log) == 65
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -1194,6 +1238,55 @@ def test_sync_client_all_60_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "deps-dev-openssf-intel",
+            {
+                "ecosystem": "PYPI",
+                "packages": ["fastapi", "pydantic"],
+                "includeDependencies": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "openfda-food-enforcement",
+            {
+                "classification": "Class I",
+                "status": "Ongoing",
+                "searchQuery": "listeria",
+                "stateFilter": "AZ",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "nws-active-weather-alerts",
+            {
+                "severity": "Severe",
+                "certainty": "Likely",
+                "stateCode": "WA",
+                "eventFilter": "Winter Storm Warning",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "coinbase-spot-market",
+            {
+                "quoteCurrency": "USD",
+                "searchQuery": "BTC",
+                "activeOnly": True,
+                "minVolume30dUsd": 1000000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "aviationweather-metar-ops",
+            {
+                "airportCodes": ["KJFK", "KORD"],
+                "bbox": "",
+                "flightCategoryFilter": "ALL",
+                "hoursBack": 3,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1566,9 +1659,43 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_downloads=10,
                 max_records=5,
             )
+            await client.inspect_deps_dev_openssf(
+                ecosystem="NPM",
+                packages=["@actions/core"],
+                include_dependencies=False,
+                max_records=5,
+            )
+            await client.search_openfda_food_recalls(
+                classification="Class II",
+                status="Completed",
+                search_query="salmonella",
+                state_filter="NY",
+                max_records=5,
+            )
+            await client.fetch_nws_weather_alerts(
+                severity="ALL",
+                certainty="Observed",
+                state_code="TX",
+                event_filter="Flood",
+                max_records=5,
+            )
+            await client.fetch_coinbase_spot_markets(
+                quote_currency="USDC",
+                search_query="ETH",
+                active_only=False,
+                min_volume_30d_usd=0.0,
+                max_records=5,
+            )
+            await client.fetch_aviation_metar_weather(
+                airport_codes=[],
+                bbox="24,-125,50,-66",
+                flight_category_filter="IFR_OR_WORSE",
+                hours_back=6,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 51
+    assert len(captured) == 56
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -1883,6 +2010,55 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "deps-dev-openssf-intel",
+            {
+                "ecosystem": "NPM",
+                "packages": ["@actions/core"],
+                "includeDependencies": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "openfda-food-enforcement",
+            {
+                "classification": "Class II",
+                "status": "Completed",
+                "searchQuery": "salmonella",
+                "stateFilter": "NY",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "nws-active-weather-alerts",
+            {
+                "severity": "ALL",
+                "certainty": "Observed",
+                "stateCode": "TX",
+                "eventFilter": "Flood",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "coinbase-spot-market",
+            {
+                "quoteCurrency": "USDC",
+                "searchQuery": "ETH",
+                "activeOnly": False,
+                "minVolume30dUsd": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "aviationweather-metar-ops",
+            {
+                "airportCodes": [],
+                "bbox": "24,-125,50,-66",
+                "flightCategoryFilter": "IFR_OR_WORSE",
+                "hoursBack": 6,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -1943,7 +2119,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 85
+    assert len(openai_tools) == 90
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -1952,7 +2128,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 85
+    assert len(anthropic_tools) == 90
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -2005,13 +2181,23 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"orcidId": "0000-0002-8925-1337", "fullName": "Kevin Davies", "institutionCount": 8}])
         if "zenodo-open-research" in str(request.url):
             return httpx.Response(200, json=[{"recordId": "24547484", "doi": "10.5281/zenodo.24547484", "resourceType": "dataset", "downloadsCount": 298}])
+        if "deps-dev-openssf-intel" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "PYPI:pydantic@2.14.4", "packageName": "pydantic", "scorecardOverall": 6.8, "ossFuzzTracked": True}])
+        if "openfda-food-enforcement" in str(request.url):
+            return httpx.Response(200, json=[{"recallNumber": "H-0247-2027", "classification": "Class I", "recallingFirm": "SK Food Group", "state": "AZ"}])
+        if "nws-active-weather-alerts" in str(request.url):
+            return httpx.Response(200, json=[{"event": "Winter Storm Warning", "severity": "Severe", "certainty": "Likely", "senderName": "NWS Seattle WA"}])
+        if "coinbase-spot-market" in str(request.url):
+            return httpx.Response(200, json=[{"productId": "BTC-USD", "baseCurrency": "BTC", "lastPrice": 46210.62, "volume24hUsd": 786357716.06}])
+        if "aviationweather-metar-ops" in str(request.url):
+            return httpx.Response(200, json=[{"icaoId": "KJFK", "flightCategory": "VFR", "windSpeedKt": 3, "altimeterHpa": 1025.1}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 85
-        assert len(build_langchain_tools(client)) == 85
-        assert len(build_crewai_tools(client)) == 85
+        assert len(agent_tools) == 90
+        assert len(build_langchain_tools(client)) == 90
+        assert len(build_crewai_tools(client)) == 90
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -2055,8 +2241,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 85
-        assert len(registered_map) == 85
+        assert len(names) == 90
+        assert len(registered_map) == 90
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -2103,6 +2289,16 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_orcid({"searchQuery": "crispr"})[0]["fullName"] == "Kevin Davies"
         _, mcp_zenodo = registered_map["search_zenodo_research"]
         assert mcp_zenodo({"searchQuery": "llm benchmark"})[0]["doi"] == "10.5281/zenodo.24547484"
+        _, mcp_depsdev = registered_map["inspect_deps_dev_openssf"]
+        assert mcp_depsdev({"ecosystem": "PYPI", "packages": ["pydantic"]})[0]["scorecardOverall"] == 6.8
+        _, mcp_food = registered_map["search_openfda_food_recalls"]
+        assert mcp_food({"classification": "Class I"})[0]["recallNumber"] == "H-0247-2027"
+        _, mcp_nws = registered_map["fetch_nws_weather_alerts"]
+        assert mcp_nws({"severity": "Severe"})[0]["event"] == "Winter Storm Warning"
+        _, mcp_coinbase = registered_map["fetch_coinbase_spot_markets"]
+        assert mcp_coinbase({"quoteCurrency": "USD"})[0]["productId"] == "BTC-USD"
+        _, mcp_metar = registered_map["fetch_aviation_metar_weather"]
+        assert mcp_metar({"airportCodes": ["KJFK"]})[0]["flightCategory"] == "VFR"
 
 
 # ---------------------------------------------------------------------------
@@ -2158,12 +2354,17 @@ def test_cli_list_info_cost_and_export_csv(
     assert "kraken-spot-markets" in out
     assert "orcid-research-scholars" in out
     assert "zenodo-open-research" in out
+    assert "deps-dev-openssf-intel" in out
+    assert "openfda-food-enforcement" in out
+    assert "nws-active-weather-alerts" in out
+    assert "coinbase-spot-market" in out
+    assert "aviationweather-metar-ops" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 85
+    assert len(catalog_json) == 90
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -2257,6 +2458,31 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     zenodo_cost_json = json.loads(capsys.readouterr().out)
     assert zenodo_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "deps-dev-openssf-intel", "--items", "1000", "--json"])
+    assert rc == 0
+    depsdev_cost_json = json.loads(capsys.readouterr().out)
+    assert depsdev_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "openfda-food-enforcement", "--items", "1000", "--json"])
+    assert rc == 0
+    food_cost_json = json.loads(capsys.readouterr().out)
+    assert food_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "nws-active-weather-alerts", "--items", "1000", "--json"])
+    assert rc == 0
+    nws_cost_json = json.loads(capsys.readouterr().out)
+    assert nws_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "coinbase-spot-market", "--items", "1000", "--json"])
+    assert rc == 0
+    coinbase_cost_json = json.loads(capsys.readouterr().out)
+    assert coinbase_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "aviationweather-metar-ops", "--items", "1000", "--json"])
+    assert rc == 0
+    metar_cost_json = json.loads(capsys.readouterr().out)
+    assert metar_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

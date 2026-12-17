@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_85_SLUGS = [
+const EXPECTED_90_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -107,9 +107,14 @@ const EXPECTED_85_SLUGS = [
   'kraken-spot-markets',
   'orcid-research-scholars',
   'zenodo-open-research',
+  'deps-dev-openssf-intel',
+  'openfda-food-enforcement',
+  'nws-active-weather-alerts',
+  'coinbase-spot-market',
+  'aviationweather-metar-ops',
 ];
 
-const EXPECTED_60_HARD_PROTOCOL_TOOLS = [
+const EXPECTED_65_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
   { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
   { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
@@ -170,17 +175,22 @@ const EXPECTED_60_HARD_PROTOCOL_TOOLS = [
   { slug: 'kraken-spot-markets', toolName: 'kraken_spot_markets', pricePerItemUsd: 0.002 },
   { slug: 'orcid-research-scholars', toolName: 'orcid_research_scholars', pricePerItemUsd: 0.002 },
   { slug: 'zenodo-open-research', toolName: 'zenodo_open_research', pricePerItemUsd: 0.002 },
+  { slug: 'deps-dev-openssf-intel', toolName: 'deps_dev_openssf_intel', pricePerItemUsd: 0.003 },
+  { slug: 'openfda-food-enforcement', toolName: 'openfda_food_enforcement', pricePerItemUsd: 0.002 },
+  { slug: 'nws-active-weather-alerts', toolName: 'nws_active_weather_alerts', pricePerItemUsd: 0.002 },
+  { slug: 'coinbase-spot-market', toolName: 'coinbase_spot_market', pricePerItemUsd: 0.002 },
+  { slug: 'aviationweather-metar-ops', toolName: 'aviationweather_metar_ops', pricePerItemUsd: 0.002 },
 ];
 
 const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
 
-test('Catalog completeness: all 85 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 85, 'Expected exactly 85 Actors in catalog');
+test('Catalog completeness: all 90 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 90, 'Expected exactly 90 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 87, 'Expected 87 total MCP tools');
+  assert.equal(getAllMcpTools().length, 92, 'Expected 92 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_85_SLUGS, 'Catalog slugs must match all 85 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_90_SLUGS, 'Catalog slugs must match all 90 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -237,8 +247,8 @@ test('Catalog completeness: all 85 Actors present with unique tool names, valid 
     assert.equal(getActor(actor.actorId), actor);
   }
 
-  // Verify all 60 Hard-Protocol Actors specifically
-  for (const expected of EXPECTED_60_HARD_PROTOCOL_TOOLS) {
+  // Verify all 65 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_65_HARD_PROTOCOL_TOOLS) {
     const actor = getActor(expected.slug);
     assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
     assert.equal(actor.toolName, expected.toolName);
@@ -247,7 +257,7 @@ test('Catalog completeness: all 85 Actors present with unique tool names, valid 
   }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (87 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (92 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -287,13 +297,13 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 87);
+  assert.equal(listRes.result.tools.length, 92);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
-  for (const expected of EXPECTED_60_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_65_HARD_PROTOCOL_TOOLS) {
     assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
   }
 });
@@ -313,7 +323,7 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 85);
+  assert.equal(listData.totalAvailable, 90);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
@@ -622,6 +632,32 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
     assert.equal(estWave13Data.formattedEstimate, formattedEstimate);
   }
 
+  const wave14Tools = [
+    ['deps_dev_openssf_intel', 'murmuring_booth/deps-dev-openssf-intel', 0.003, 3, '$3.0000'],
+    ['openfda_food_enforcement', 'murmuring_booth/openfda-food-enforcement', 0.002, 2, '$2.0000'],
+    ['nws_active_weather_alerts', 'murmuring_booth/nws-active-weather-alerts', 0.002, 2, '$2.0000'],
+    ['coinbase_spot_market', 'murmuring_booth/coinbase-spot-market', 0.002, 2, '$2.0000'],
+    ['aviationweather_metar_ops', 'murmuring_booth/aviationweather-metar-ops', 0.002, 2, '$2.0000'],
+  ];
+  for (const [idx, [toolName, actorId, pricePerItemUsd, pricePer1000Usd, formattedEstimate]] of wave14Tools.entries()) {
+    const estWave14Call = await server.handleMessage({
+      jsonrpc: '2.0',
+      id: 46 + idx,
+      method: 'tools/call',
+      params: {
+        name: 'estimate_b2b_lead_cost',
+        arguments: { toolName, itemCount: 1000 },
+      },
+    });
+    assert.equal(estWave14Call.result.isError, false);
+    const estWave14Data = JSON.parse(estWave14Call.result.content[0].text);
+    assert.equal(estWave14Data.actorId, actorId);
+    assert.equal(estWave14Data.pricePerItemUsd, pricePerItemUsd);
+    assert.equal(estWave14Data.pricePer1000Usd, pricePer1000Usd);
+    assert.equal(estWave14Data.estimatedUsd, pricePer1000Usd);
+    assert.equal(estWave14Data.formattedEstimate, formattedEstimate);
+  }
+
   // Direct helper check
   assert.equal(estimateCost('nonexistent_tool', 100), null);
 });
@@ -682,7 +718,7 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.deepEqual(parsedOutput.items, mockItems);
 });
 
-test('MCP tools/call on all 60 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+test('MCP tools/call on all 65 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
   const samplePayloads = {
     sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
     sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
@@ -744,9 +780,14 @@ test('MCP tools/call on all 60 Hard-Protocol Actors with mocked fetch verifies e
     kraken_spot_markets: { quoteCurrency: 'USD', onlineOnly: true, sortBy: 'TRADES_24H_DESC', maxRecords: 5 },
     orcid_research_scholars: { searchQuery: 'crispr', requireAffiliation: false, maxRecords: 5 },
     zenodo_open_research: { searchQuery: 'llm benchmark', resourceType: 'ALL', accessRight: 'open', maxRecords: 5 },
+    deps_dev_openssf_intel: { ecosystem: 'PYPI', packages: ['fastapi', 'pydantic'], includeDependencies: true, maxRecords: 5 },
+    openfda_food_enforcement: { classification: 'Class I', status: 'Ongoing', searchQuery: 'listeria', maxRecords: 5 },
+    nws_active_weather_alerts: { severity: 'ALL', certainty: 'ALL', stateCode: 'CA', maxRecords: 5 },
+    coinbase_spot_market: { quoteCurrency: 'USD', activeOnly: true, minVolume30dUsd: 10000000, maxRecords: 5 },
+    aviationweather_metar_ops: { airportCodes: ['KJFK', 'KLAX'], flightCategoryFilter: 'ALL', hoursBack: 3, maxRecords: 5 },
   };
 
-  for (const expected of EXPECTED_60_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_65_HARD_PROTOCOL_TOOLS) {
     const capturedCalls = [];
     const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
     const mockFetch = async (url, init) => {
@@ -851,7 +892,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const framedBody = JSON.stringify({ jsonrpc: '2.0', id: 102, method: 'ping' });
   input.write(`Content-Length: ${Buffer.byteLength(framedBody, 'utf8')}\r\n\r\n${framedBody}`);
 
-  // 3. Send newline-delimited tools/list to verify 87-tool catalog over transport
+  // 3. Send newline-delimited tools/list to verify 92-tool catalog over transport
   input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 103, method: 'tools/list' })}\n`);
 
   await transport.processing;
@@ -866,7 +907,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const idx103 = combined.indexOf('{"jsonrpc":"2.0","id":103,');
   assert.ok(idx103 !== -1, 'Expected newline-delimited tools/list response for id 103');
   const toolsListRes = JSON.parse(combined.slice(idx103).trim());
-  assert.equal(toolsListRes.result.tools.length, 87);
+  assert.equal(toolsListRes.result.tools.length, 92);
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'arxiv_ai_research_preprints'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'openfda_faers_drug_events'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'npm_registry_maintainer_leads'));
@@ -893,13 +934,18 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'kraken_spot_markets'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'orcid_research_scholars'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'zenodo_open_research'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'deps_dev_openssf_intel'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'openfda_food_enforcement'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'nws_active_weather_alerts'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'coinbase_spot_market'));
+  assert.ok(toolsListRes.result.tools.some((t) => t.name === 'aviationweather_metar_ops'));
 });
 
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 85);
-  assert.equal(listParsed.matched, 85);
+  assert.equal(listParsed.total, 90);
+  assert.equal(listParsed.matched, 90);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -1064,5 +1110,22 @@ test('CLI list and info commands execute cleanly', () => {
     assert.equal(wave13InfoParsed.actorId, `murmuring_booth/${slug}`);
     assert.equal(wave13InfoParsed.pricePerItemUsd, expectedPrice);
     assert.deepEqual(wave13InfoParsed.inputSchema.required, []);
+  }
+
+  for (const [slug, toolName, expectedPrice] of [
+    ['deps-dev-openssf-intel', 'deps_dev_openssf_intel', 0.003],
+    ['openfda-food-enforcement', 'openfda_food_enforcement', 0.002],
+    ['nws-active-weather-alerts', 'nws_active_weather_alerts', 0.002],
+    ['coinbase-spot-market', 'coinbase_spot_market', 0.002],
+    ['aviationweather-metar-ops', 'aviationweather_metar_ops', 0.002],
+  ]) {
+    const wave14InfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', slug, '--json'], {
+      encoding: 'utf8',
+    });
+    const wave14InfoParsed = JSON.parse(wave14InfoOut);
+    assert.equal(wave14InfoParsed.toolName, toolName);
+    assert.equal(wave14InfoParsed.actorId, `murmuring_booth/${slug}`);
+    assert.equal(wave14InfoParsed.pricePerItemUsd, expectedPrice);
+    assert.deepEqual(wave14InfoParsed.inputSchema.required, []);
   }
 });

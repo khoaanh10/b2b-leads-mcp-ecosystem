@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFDA Food Recalls &amp; Enforcement API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract structured US FDA food recall and enforcement reports directly from the official US FDA openFDA Food Enforcement API with Class I/II/III hazard filtering, recall status, recalling firm, distribution patterns, and normalized ISO dates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-food-enforcement.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenFDA Food Recalls &amp; Enforcement API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract structured US FDA food recall and enforcement reports directly from the official US FDA openFDA Food Enforcement API with Class I/II/III hazard filtering, recall status, recalling firm, distribution patterns, and normalized ISO dates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-food-enforcement.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFDA Food Recalls &amp; Enforcement API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract structured US FDA food recall and enforcement reports directly from the official US FDA openFDA Food Enforcement API with Class I/II/III hazard filtering, recall status, recalling firm, distribution patterns, and normalized ISO dates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenFDA Food Recalls & Enforcement API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract structured US FDA food recall and enforcement reports directly from the official US FDA openFDA Food Enforcement API with Class I/II/III hazard filtering, recall status, recalling firm, distribution patterns, and normalized ISO dates.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-food-enforcement.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-food-enforcement"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenFDA Food Recalls & Enforcement API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect OpenFDA Food Recalls & Enforcement API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-food-enforcement straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">90 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-food-enforcement</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">OpenFDA Food Recalls &amp; Enforcement API</h1>
+      <p class="hero-subtitle">Extract structured US FDA food recall and enforcement reports directly from the official US FDA openFDA Food Enforcement API with Class I/II/III hazard filtering, recall status, recalling firm, distribution patterns, and normalized ISO dates.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-food-enforcement" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-food-enforcement</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official openFDA Food Enforcement API — Queries api.fda.gov/food/enforcement.json sorted by report_date:desc with zero authentication required.</li><li>Keyword &amp; Raw Lucene Search — Expands plain keywords across reason_for_recall, product_description, and recalling_firm, or passes raw openFDA Lucene syntax when a field colon is present.</li><li>Hazard Classification, Status &amp; State Filters — Filters by Class I, Class II, Class III, status (Ongoing, Completed, Terminated), and 2-letter US state postal code.</li><li>Resilient Pagination &amp; Clean IRES Links — Converts YYYYMMDD dates to ISO YYYY-MM-DD, deduplicates by recallNumber, handles empty 404/400 boundaries cleanly, and links the FDA IRES portal.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-food-enforcement</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recallNumber</th><th>classification</th><th>status</th><th>recallingFirm</th><th>state</th><th>reasonForRecall</th><th>reportDate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="H-0239-2027">H-0239-2027</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="The H.T. Hackney Company">The H.T. Hackney Company</td><td class="cell-truncate" title="IN">IN</td><td class="cell-truncate" title="Foreign object: potential metal shavings">Foreign object: potential metal shavings</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0247-2027">H-0247-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="SK Food Group">SK Food Group</td><td class="cell-truncate" title="AZ">AZ</td><td class="cell-truncate" title="Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination">Product contains biscuits that were recalled by the supplier due to potential Li...</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0249-2027">H-0249-2027</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Van-Lang Enterprises, Inc.">Van-Lang Enterprises, Inc.</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="Potential listeria monocytogenes contamination">Potential listeria monocytogenes contamination</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0242-2027">H-0242-2027</td><td class="cell-truncate" title="Class III">Class III</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="SIMPLOT GLOBAL FOOD LLC">SIMPLOT GLOBAL FOOD LLC</td><td class="cell-truncate" title="ID">ID</td><td class="cell-truncate" title="Product contains pesticide residues above tolerance levels (Chlorfenapyr and Lufenuron)">Product contains pesticide residues above tolerance levels (Chlorfenapyr and Luf...</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0262-2027">H-0262-2027</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Completed">Completed</td><td class="cell-truncate" title="Family Farmstead Dairy, LLC">Family Farmstead Dairy, LLC</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="Product may be contaminated with Listeria monocytogenes.">Product may be contaminated with Listeria monocytogenes.</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0259-2027">H-0259-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Pioneer Frozen Foods, LLC">Pioneer Frozen Foods, LLC</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="Potential to be contaminated with Listeria monocytogenes">Potential to be contaminated with Listeria monocytogenes</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0248-2027">H-0248-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Armanino Foods of Distinction, Inc.">Armanino Foods of Distinction, Inc.</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="Undeclared tree nuts (pine nuts).">Undeclared tree nuts (pine nuts).</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0246-2027">H-0246-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Buddy&#x27;s Kitchen Inc">Buddy&#x27;s Kitchen Inc</td><td class="cell-truncate" title="MN">MN</td><td class="cell-truncate" title="Potential Listeria monocytogenes contamination.">Potential Listeria monocytogenes contamination.</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="H-0232-2027">H-0232-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="NATURAL FOOD INGREDIENTS INC">NATURAL FOOD INGREDIENTS INC</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="Organic Date Powder positive for Salmonella">Organic Date Powder positive for Salmonella</td><td class="cell-truncate" title="2026-12-02">2026-12-02</td></tr>
+<tr><td class="cell-truncate" title="H-0228-2027">H-0228-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Ana Salazar Modela Tu Cuerpo">Ana Salazar Modela Tu Cuerpo</td><td class="cell-truncate" title="FL">FL</td><td class="cell-truncate" title="Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-dinitrophenol in the nighttime (pm) tablets not listed on the product label.">Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets a...</td><td class="cell-truncate" title="2026-12-02">2026-12-02</td></tr>
+<tr><td class="cell-truncate" title="H-0231-2027">H-0231-2027</td><td class="cell-truncate" title="Class II">Class II</td><td class="cell-truncate" title="Completed">Completed</td><td class="cell-truncate" title="Salazar Tortilleria, LLC">Salazar Tortilleria, LLC</td><td class="cell-truncate" title="CO">CO</td><td class="cell-truncate" title="The ingredients statement declares flour but not wheat.">The ingredients statement declares flour but not wheat.</td><td class="cell-truncate" title="2026-12-02">2026-12-02</td></tr>
+<tr><td class="cell-truncate" title="H-0250-2027">H-0250-2027</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="ONCE UPON A FARM PBC">ONCE UPON A FARM PBC</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="Potential choking hazard due to product formulation.">Potential choking hazard due to product formulation.</td><td class="cell-truncate" title="2026-12-02">2026-12-02</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recallNumber&quot;: &quot;H-0239-2027&quot;,
+    &quot;eventId&quot;: &quot;100394&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;The H.T. Hackney Company&quot;,
+    &quot;city&quot;: &quot;Indianapolis&quot;,
+    &quot;state&quot;: &quot;IN&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;MI, IL, KY, MO&quot;,
+    &quot;productDescription&quot;: &quot;Fresh Location Edible Peanut Butter Cookie Dough Bites, 4.75 oz cup UPC 850036694694&quot;,
+    &quot;productQuantity&quot;: &quot;1763 cups&quot;,
+    &quot;reasonForRecall&quot;: &quot;Foreign object: potential metal shavings&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-17&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0247-2027&quot;,
+    &quot;eventId&quot;: &quot;100349&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;SK Food Group&quot;,
+    &quot;city&quot;: &quot;Tolleson&quot;,
+    &quot;state&quot;: &quot;AZ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;One distributor in VA&quot;,
+    &quot;productDescription&quot;: &quot;Aroma Joe&#x27;s Sausage Cheddar - Sausage Egg and Cheddar Cheese on Buttermilk Biscuit, 24 count case of 6.25 oz. individually wrapped sandwiches, Net Wt. 9.38 LB, Item #: 7093747, UPC: 1024683900379, Keep Frozen / Perishable, MFG By: SK Food Group Groveport, OH 43125, distributed for institutional/foodservice use only&quot;,
+    &quot;productQuantity&quot;: &quot;4,812 cases (115,488 sandwiches)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-11&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0249-2027&quot;,
+    &quot;eventId&quot;: &quot;100464&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Van-Lang Enterprises, Inc.&quot;,
+    &quot;city&quot;: &quot;Countryside&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;IL&quot;,
+    &quot;productDescription&quot;: &quot;Van Lang Foods Bacon, Egg and Cheese Biscuit Sandwich 4.5 oz., item number #332203, 50 count case, GTIN 00813945024945. Packaged in trays with clear plastic bags; five trays per case, ten sandwiches per tray, 50 sandwiches total per case.&quot;,
+    &quot;productQuantity&quot;: &quot;79 cases&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential listeria monocytogenes contamination&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-18&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0242-2027&quot;,
+    &quot;eventId&quot;: &quot;100386&quot;,
+    &quot;classification&quot;: &quot;Class III&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;SIMPLOT GLOBAL FOOD LLC&quot;,
+    &quot;city&quot;: &quot;Boise&quot;,
+    &quot;state&quot;: &quot;ID&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;27 distributors in AL, FL, GA, NC, OK, SC, TN, and TX&quot;,
+    &quot;productDescription&quot;: &quot;Simplot Simple Goodness Whole Edamame, frozen, Net Wt. 40 oz (2.5 lb) 1.13kg, in a poly bag with UPC: 071179003239, Distributed by J.R. Simplot Company Boise, ID 83707, Product of China; packed 6/2.5 lb bags per 15 lb case with SKU: 10071179003236 for institutional/food service distribution only (not for retail sale)&quot;,
+    &quot;productQuantity&quot;: &quot;3,145 cases&quot;,
+    &quot;reasonForRecall&quot;: &quot;Product contains pesticide residues above tolerance levels (Chlorfenapyr and Lufenuron)&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-13&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0262-2027&quot;,
+    &quot;eventId&quot;: &quot;100336&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;status&quot;: &quot;Completed&quot;,
+    &quot;recallingFirm&quot;: &quot;Family Farmstead Dairy, LLC&quot;,
+    &quot;city&quot;: &quot;Worcester&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;NY, NJ, VT, NH, MA, PA, RI, CT, DE, VA, WV, and TN&quot;,
+    &quot;productDescription&quot;: &quot;a.) FAMILY FARMSTEAD brand RAW CHEDDAR; MILD; AGED 3+ MONTHS; A2/A2: EASIER TO DIGEST; 100% GRASS FED; 8oz. (226g); INGREDIENTS: UNPASTEURIZED MILK*, SALT, CULTURES, AND ENZYMES. *NEVER HEATED OVER 103Fo; Family Farmstead Dairy, LLC 1644 County Highway 39 Worcester, NY 12197; Plant #36-1441 b.) FAMILY FARMSTEAD brand RAW SHARP CHEDDAR; AGED 9+ MONTHS; A2/A2; EASIER TO DIGEST; 100% GRASS FED; 8oz. (226g); INGREDIENTS: UNPASTEURIZED MILK*, SALT, CULTURES, AND ENZYMES. *NEVER HEATED OVER 103Fo; Family Farmstead Dairy, LLC 1644 County Highway 39 Worcester, NY 12197; Plant #36-1441&quot;,
+    &quot;productQuantity&quot;: &quot;~45,433 - 8oz units&quot;,
+    &quot;reasonForRecall&quot;: &quot;Product may be contaminated with Listeria monocytogenes.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-10&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0259-2027&quot;,
+    &quot;eventId&quot;: &quot;100288&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Pioneer Frozen Foods, LLC&quot;,
+    &quot;city&quot;: &quot;Dallas&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;FL, TN, GA&quot;,
+    &quot;productDescription&quot;: &quot;120/2.5 OZ SYS RDY SPLT BTRMLK BISC Baker&#x27;s Source (Sysco) SYSCO READY SPLIT BUTTERMILK BISCUIT 144/2.25 OZ CON RS CLSC SIMP SPLT BIS Conestoga (CHG) CONESTOGA REDUCED SODIUM CLASSIC SIMPLE SPLIT BISCUIT 144/2.25 OZ EL FRMS S SPLT BKD BISC Ellington Farms (BEK) ELLINGTON FARMS SIMPLE SPLIT BISCUIT 144/2.4 OZ SYS BKRSC RDY SPLT WFL BISC Baker&#x27;s Source (Sysco) SYSCO BAKER&#x27;S SOURCE READY SPLIT WAFFLE BISCUIT 90/3.0 OZ GH SIMP SPLIT BM BISC Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ GH SS BM BKD BISC Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK PREPAKED BISCUIT 90/2.75 OZ GH GLD FLK SS BISC Golden Harvest GOLDEN HARVEST GOLDEN FLAKE SIMPLE SPLIT BISCUIT 75/3 OZ. CL BTR S-SPT BM BISC Chef&#x27;s Line (US Foods) CHEF&#x27;S LINE BUTTER SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.5 OZ WENDY&#x27;S PRBKD BISC BUNDLE Wendy&#x27;s W WENDY&#x27;S PREBAKED BISCUIT BUNDLE 120/2.5 OZ SYS IMP BTRMLK BISC Sysco SYSCO IMPERIAL BUTTERMILK BISCUIT 75/3 OZ. SYS BKRSC BTRMLK RDY SPLT BISC Baker&#x27;s Source (Sysco) SYSCO BAKER&#x27;S SOURCE BUTTERMILK READY SPLIT BISCUIT 90/3.17 OZ BISCUIT PARBAKED FROZEN Baker&#x27;s Source (Sysco) BISCUIT PARBAKED FROZEN 90/3 OZ. CONESTOGA SIM SPLT BTRMLK BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ. TH PB BISC Tim Horton&#x27;s TIM HORTON&#x27;S PREBAKED BISCUIT 144/2.25 OZ 3\&quot; GH PRBK BISC Golden Harvest GOLDEN HARVEST PREBAKED BISCUIT 144/2.18 OZ 3\&quot; DQ BKD BIS DQ DAIRY QUEEN BAKED BISCUIT 144/2.1 OZ CON BTRMLK BISC Conestoga (CHG) CONESTOGA BUTTERMILK BISCUIT 90/4&#x27;&#x27;GOLDEN HARVEST SS BTMLK BISCUIT Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ GFS STH STL BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE SOUTHERN STYLE BAKED BISCUIT 120/2.5 OZ GFS BUTTERMILK BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE BUTTERMILK BAKED BISCUIT 120/2.0 OZ GFS BUTTERMILK BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE BUTTERMILK BAKED BISCUIT 90/3.0 OZ PIONEER SS WFL BISC CS Pioneer (CHG) PIONEER SIMPLE SPLIT WAFLE BISCUIT CASE 120/2.25 OZ SS YELLOW BONNET BKD BIS Yellow Bonnet (SGC) SOUTHERN STYLE YELLOW BONNET BAKED BISCUIT 90/4.0 OZ PIO SS BAKED BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT BAKED BISCUIT 90/4.5 OZ PIONEER SS PREBAKE BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT PREBAKED BISCUIT 120/2.85 OZ PIONEER SS 1851 BM BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT 1851 BUTTERMILK BISCUIT 144/2.5 OZ PIONEER SS WFL BISC NEW Pioneer (CHG) PIONEER SIMPLE SPLIT WAFFLE BISCUIT NEW 120/2.1 OZ CON BKD BISC Conestoga (CHG) CONESTOGA BAKED BISCUIT 144/2.25 OZ CON SIMPLE SPLT BKD BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BAKED BISCUIT 90/3.0 OZ CON SIMP SPLIT BKD BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BAKED BISCUIT 210/1.8 OZ CON BKD BISC Conestoga (CHG) CONESTOGA BAKED BISCUIT 144/2.25 OZ CHAMPS SS BISC Champs (PFS Brands) CHAMPS SIMPLE SPLIT BISCUIT 90/3.0 OZ GH PRBKD BISC Golden Harvest GOLDEN HARVEST PREBAKED BISCUIT 90/3.0 OZ WH SS BKD BISC Waffle House WAFFLE HOUSE SIMPLE SPLIT BAKED BISCUIT 120/2.1 OZ SYS BKR SRC BTRMLK BKD BISC Baker&#x27;s Source (Sysco) SYSCO BAKER&#x27;S SOURCE BUTTERMILK BAKED BISCUIT 144/2.25 OZ SYS BKR SRC RDY SPL BKD BISC Baker&#x27;s Source (Sysco) SYSCO BAKER&#x27;S SOURCE READY SPLIT BAKED BISCUIT 90/3.0 OZ GH SIMP SPLIT BM BISC 144/2.25 OZ GH SS BM BKD BISC 90/2.75 OZ GH GLD FLK SS BISC 75/3 OZ. CL BTR S-SPT BM BISC 144/2.5 OZ WENDY&#x27;S PRBKD BISC BUNDLE 120/2.5 OZ SYS IMP BTRMLK BISC 75/3 OZ. SYS BKRSC BTRMLK RDY SPLT BISC 90/3.17 OZ BISCUIT PARBAKED FROZEN 90/3 OZ. CONESTOGA SIM SPLT BTRMLK BISC 144/2.25 OZ. TH PB BISC 144/2.25 OZ 3\&quot; GH PRBK BISC 144/2.18 OZ 3\&quot; DQ BKD BIS 144/2.1 OZ CON BTRMLK BISC 90/4&#x27;&#x27;GOLDEN HARVEST SS BTMLK BISCUIT 144/2.25 OZ GFS STH STL BAKED BISCUIT 120/2.5 OZ GFS BUTTERMILK BAKED BISCUIT 120/2.0 OZ GFS BUTTERMILK BAKED BISCUIT 90/3.0 OZ PIONEER SS WFL BISC CS 120/2.25 OZ SS YELLOW BONNET BKD BIS 90/4.0 OZ PIO SS BAKED BISCUIT 90/4.5 OZ PIONEER SS PREBAKE BIS&quot;,
+    &quot;productQuantity&quot;: &quot;1,865,127.00 Cases&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential to be contaminated with Listeria monocytogenes&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-03&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0248-2027&quot;,
+    &quot;eventId&quot;: &quot;100317&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Armanino Foods of Distinction, Inc.&quot;,
+    &quot;city&quot;: &quot;Hayward&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: CA, IL, TX. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Roasted Garlic Pesto ---Plastic Lid (primary packaging)--- ARMANINO Brand INGREDIENTS: Roasted Garlic, Canola Oil, Parmesan Cheese (pasteurized part skim cows&#x27; milk, cheese culture, salt, enzymes), Garlic, Water, Parsley, Salt, Sugar, Spices, Xanthan Gum, Nisin. Allergen Alert: Contains Milk NET WT. 30 OZ Mfg by Armanino Foods of Distinction, Inc., Hayward, CA 94544 UPC: 041622018073 Basil Pesto with Nuts ---Plastic Lid (primary packaging)--- ARMANINO Brand INGREDIENTS: Basil, Water, Olive Oil, Canola Oil, Parmesan Cheese (pasteurized part-skim cows, milk, cheese cultures, salt, enzymes), Garlic, Pine Nuts, Saltt, Citric Acid, Xanthan Gum. Allergen Alert: Contains Milk and Tree Nuts. NET WT. 30 OZ Mfg by Armanino Foods of Distinction, Inc., Hayward, CA 94544 UPC: 041622018561 ---Cartons/cases (secondary packaging)--- Stick on Label: BASIL PESTO WITH NUTS UPC: 10041622018568 Cartons/cases: 3/30 oz. CONTAINERS Armanino Brand MFG. BY: ARMANINO FOODS OF DISTINCTION, INC., HAYWARD, CA 94544&quot;,
+    &quot;productQuantity&quot;: &quot;598 cases (3 units/case)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Undeclared tree nuts (pine nuts).&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-06&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0246-2027&quot;,
+    &quot;eventId&quot;: &quot;100342&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Buddy&#x27;s Kitchen Inc&quot;,
+    &quot;city&quot;: &quot;Burnsville&quot;,
+    &quot;state&quot;: &quot;MN&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;ME&quot;,
+    &quot;productDescription&quot;: &quot;Sausage, Egg and Cheese Biscuit, Item 97007, 24 - 6.25 oz portions, Net Wt. 9.38 lbs. Keep Frozen. For Institutional Use Only. UPC 10722652970070. Packed by: Buddy&#x27;s Kitchen, Inc. Burnsville, MN 55337.&quot;,
+    &quot;productQuantity&quot;: &quot;16,478 containers (395,472 sandwiches)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential Listeria monocytogenes contamination.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-11&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0232-2027&quot;,
+    &quot;eventId&quot;: &quot;100272&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;NATURAL FOOD INGREDIENTS INC&quot;,
+    &quot;city&quot;: &quot;Corona&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Product was packaged in bulk containers and distributed to 6 direct accounts located in North Carolina, California, Illinois, and Minnesota, and used for further processing.&quot;,
+    &quot;productDescription&quot;: &quot;Organic Fine Date Powder; Bulk packaging generic brown cardboard box; White generic label; Natural Food Ingredients Inc., Corona, CA 92878; NO UPC&quot;,
+    &quot;productQuantity&quot;: &quot;1,030 boxes&quot;,
+    &quot;reasonForRecall&quot;: &quot;Organic Date Powder positive for Salmonella&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-10&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0228-2027&quot;,
+    &quot;eventId&quot;: &quot;99809&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Ana Salazar Modela Tu Cuerpo&quot;,
+    &quot;city&quot;: &quot;Davie&quot;,
+    &quot;state&quot;: &quot;FL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Sold in the United States through direct-to-consumer online sales, according to the reconciled customer list.&quot;,
+    &quot;productDescription&quot;: &quot;Lipofit Extreme Fat Burner 2.0, 60 tablets per box. Label directions state: take 1 AM tablet in the morning with 8 oz. of water and 1 PM tablet at night before bedtime with 8 oz. of water; never exceed the recommended dose.&quot;,
+    &quot;productQuantity&quot;: &quot;50 units&quot;,
+    &quot;reasonForRecall&quot;: &quot;Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-dinitrophenol in the nighttime (pm) tablets not listed on the product label.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-08-27&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0231-2027&quot;,
+    &quot;eventId&quot;: &quot;100284&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;status&quot;: &quot;Completed&quot;,
+    &quot;recallingFirm&quot;: &quot;Salazar Tortilleria, LLC&quot;,
+    &quot;city&quot;: &quot;Rifle&quot;,
+    &quot;state&quot;: &quot;CO&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Recalled product was distributed to retail and restaurant consignees in CO.&quot;,
+    &quot;productDescription&quot;: &quot;Tortilleria Salazar Flour Tortillas. Ready-to-eat flour tortillas for human consumption. Refrigerated. Packaged in a Flexible plastic bag. 24oz (12 tortillas). UPC: 7 503007 867025&quot;,
+    &quot;productQuantity&quot;: &quot;4,187 packages&quot;,
+    &quot;reasonForRecall&quot;: &quot;The ingredients statement declares flour but not wheat.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-31&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0250-2027&quot;,
+    &quot;eventId&quot;: &quot;100264&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ONCE UPON A FARM PBC&quot;,
+    &quot;city&quot;: &quot;Berkeley&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Once Upon A Farm Tractor Wheels Strawberry, Pumpkin &amp; Beet (5 bars; 10 bars) UPC 5 bars/carton: 810003512611 UPC 10 bars/carton: 810003512932&quot;,
+    &quot;productQuantity&quot;: &quot;242,520 cases (8 cartons/case; 5 bars/carton); 131,210 cases (4 cartons/case; 10 bars/carton)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential choking hazard due to product formulation.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-30&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0254-2027&quot;,
+    &quot;eventId&quot;: &quot;100264&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ONCE UPON A FARM PBC&quot;,
+    &quot;city&quot;: &quot;Berkeley&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Once Upon A Farm Tractor Wheels Strawberry, Pumpkin &amp; Beet (10 bars) and Apple, Sweet Potato &amp; Spinach (10 bars) and Banana, Pumpkin &amp; Cauliflower (10 bars) Strawberry, Pumpkin &amp; Beet (16-5 bars) and Apple, Sweet Potato &amp; Spinach (16-5 bars) and Banana, Pumpkin &amp; Cauliflower (16-5 bars) UPC 30 bars/case: 810003512925 UPC 48 bars/case: 810003512949&quot;,
+    &quot;productQuantity&quot;: &quot;73,036 cases (30 bars/case); 859 cases (48 bars/case)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential choking hazard due to product formulation.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-30&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0237-2027&quot;,
+    &quot;eventId&quot;: &quot;100385&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Ethel&#x27;s Bakery, LLC&quot;,
+    &quot;city&quot;: &quot;Shelby Township&quot;,
+    &quot;state&quot;: &quot;MI&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;AR AZ CA CO CT FL GA HI IL IN KY MI MN MO NC NE NH NJ NV NY OH OK PA TX UT WI WY&quot;,
+    &quot;productDescription&quot;: &quot;Ethel&#x27;s Baking Company Pecan Dandy Dessert Bars, 6oz., UPC 850054166005, 6 retail units per case, case labeled as Turtle Dandy&quot;,
+    &quot;productQuantity&quot;: &quot;16,164 retail units&quot;,
+    &quot;reasonForRecall&quot;: &quot;Undeclared soy lecithin&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-13&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0251-2027&quot;,
+    &quot;eventId&quot;: &quot;100264&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ONCE UPON A FARM PBC&quot;,
+    &quot;city&quot;: &quot;Berkeley&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Once Upon A Farm Tractor Wheels Apple, Sweet Potato &amp; Spinach (5 bars; 10 bars) UPC 5 bars/carton: 810003512604 UPC 10 bars/carton: 810003512840&quot;,
+    &quot;productQuantity&quot;: &quot;337,340 cases (8 cartons/case; 5 bars/carton); 209,090 cases (4 cartons/case; 10 bars/carton)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential choking hazard due to product formulation.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-30&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0257-2027&quot;,
+    &quot;eventId&quot;: &quot;100264&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ONCE UPON A FARM PBC&quot;,
+    &quot;city&quot;: &quot;Berkeley&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Once Upon A Farm Organic Baby &amp; Toddler Ultimate Snack Sampler 15-Piece 3 Tractor Wheels: Strawberry, Pumpkin &amp; Beet (5 count) Apple, Sweet Potato &amp; Spinach (5 count) Banana, Pumpkin &amp; Cauliflower (5 count) 1 Smart Wheels: Rasp-Berry, Beet &amp;Kale 3 Organic Fruit &amp; Veggie Puffs: Strawberry, Sweet Potato &amp; Coconut Mango, Carrot &amp; Coconut Apple, Sweet Potato &amp; Coconut 3 Organic &amp; Dairy-Free Coconut Melts: Mango Ba-nilla Mixed Berry Strawberry Banana 2 Organic Smoothie Melts: Tropical Greens Blueberry Burst 3 Organic Soft-Baked Bar: Apple &amp; Oat Banana Chocolate Chip Mixed Berry UPC: 10810003513687&quot;,
+    &quot;productQuantity&quot;: &quot;192 kits&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential choking hazard due to product formulation.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-30&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0260-2027&quot;,
+    &quot;eventId&quot;: &quot;100383&quot;,
+    &quot;classification&quot;: &quot;Class II&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ALDI INC.&quot;,
+    &quot;city&quot;: &quot;Batavia&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;The recalled products were sold at select ALDI stores in Alabama, Georgia, North Carolina and South Carolina&quot;,
+    &quot;productDescription&quot;: &quot;Priano Protein Carbonara Tortelloni, 9 oz. plastic unit GTIN 4069366427872&quot;,
+    &quot;productQuantity&quot;: &quot;1236 units&quot;,
+    &quot;reasonForRecall&quot;: &quot;Product was exposed to temperatures that may allow growth of pathogens including Clostridium botulinum&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-13&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0226-2027&quot;,
+    &quot;eventId&quot;: &quot;99494&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;Gear Isle&quot;,
+    &quot;city&quot;: &quot;West Sacramento&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;The products were distribution nationwide through internet sales&quot;,
+    &quot;productDescription&quot;: &quot;ilum Sex Chocolate, UPC 1002448578911&quot;,
+    &quot;productQuantity&quot;: &quot;23 Orders&quot;,
+    &quot;reasonForRecall&quot;: &quot;FDA analysis has found the product to be tainted with tadalafil.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-03-19&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.401096+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0255-2027&quot;,
+    &quot;eventId&quot;: &quot;100264&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ONCE UPON A FARM PBC&quot;,
+    &quot;city&quot;: &quot;Berkeley&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Once Upon A Farm Organic Baby &amp; Toddler Snack Sampler 9-Piece 3 Tractor Wheels: Strawberry, Pumpkin &amp; Beet (5 count) Apple, Sweet Potato &amp; Spinach (5 count) Banana, Pumpkin &amp; Cauliflower (5 count) 3 Organic Fruit &amp; Veggie Puffs: Strawberry, Sweet Potato &amp; Coconut Mango, Carrot &amp; Coconut Apple, Sweet Potato &amp; Coconut 3 Organic &amp; Dairy-Free Coconut Melts: Mango Ba-nilla Mixed Berry Strawberry Banana UPC: 10810003513670&quot;,
+    &quot;productQuantity&quot;: &quot;1,073 kits&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential choking hazard due to product formulation.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-30&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.752739+00:00&quot;
+  },
+  {
+    &quot;recallNumber&quot;: &quot;H-0252-2027&quot;,
+    &quot;eventId&quot;: &quot;100264&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;recallingFirm&quot;: &quot;ONCE UPON A FARM PBC&quot;,
+    &quot;city&quot;: &quot;Berkeley&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;distributionPattern&quot;: &quot;Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.&quot;,
+    &quot;productDescription&quot;: &quot;Once Upon A Farm Tractor Wheels Banana, Pumpkin &amp; Cauliflower (5 bars) UPC 5 bars/carton: 810003512628&quot;,
+    &quot;productQuantity&quot;: &quot;125,760 cases (8 cartons/case; 5 bars/carton)&quot;,
+    &quot;reasonForRecall&quot;: &quot;Potential choking hazard due to product formulation.&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-30&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:43:40.752739+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-food-enforcement</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-food-enforcement/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;classification&quot;: &quot;ALL&quot;, &quot;status&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;stateFilter&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;classification&quot;: &quot;ALL&quot;,
+  &quot;status&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-food-enforcement&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;classification&quot;: &quot;ALL&quot;,
+  &quot;status&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-food-enforcement&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-food-enforcement/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;classification&quot;: &quot;ALL&quot;,
+  &quot;status&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-food-enforcement&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-food-enforcement/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;classification&quot;: &quot;ALL&quot;,
+      &quot;status&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;stateFilter&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-food-enforcement&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-food-enforcement</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">classification</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter by FDA recall hazard classification (Class I, Class II, Class III) or select &#x27;ALL&#x27; to include every classification.</td></tr>
+<tr><td class="cell-mono">status</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter by FDA food recall enforcement status (&#x27;Ongoing&#x27;, &#x27;Completed&#x27;, &#x27;Terminated&#x27;) or select &#x27;ALL&#x27; to include every status.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional food recall keyword/phrase (e.g., &#x27;listeria&#x27;, &#x27;salmonella&#x27;, &#x27;undeclared peanut&#x27;) or raw openFDA Lucene syntax when a field colon is present (e.g., &#x27;recalling_firm:&quot;Trader Joe&quot; AND distribution_pattern:CA&#x27;).</td></tr>
+<tr><td class="cell-mono">stateFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter US state or territory postal code filter (e.g., &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;, &#x27;IL&#x27;).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDA food enforcement recall records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized OpenFDA food enforcement recall record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does OpenFDA Food Recalls &amp; Enforcement API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect OpenFDA Food Recalls &amp; Enforcement API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-food-enforcement straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with OpenFDA Food Recalls &amp; Enforcement API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-food-enforcement" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 90 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-fda-recalls-events.html">OpenFDA Pharma &amp; Device Recalls + MAUDE API</a></h3>
+    <p>Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering, pagination, and ISO date normalization.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-fda-recalls-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-fda-recalls-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="cpsc-product-recalls.html">US CPSC Consumer Product Safety Recalls API</a></h3>
+    <p>Extract live US Consumer Product Safety Commission (CPSC) recalls, hazard reports, injuries, affected unit counts, manufacturers, importers, and retailers directly from the official SaferProducts.gov REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="cpsc-product-recalls.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/cpsc-product-recalls" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="openfda-recalls-intel.html">OpenFDA Drug, Device &amp; Food Recalls Intelligence API</a></h3>
+    <p>Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-recalls-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 90 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recallNumber": "H-0239-2027",
+    "eventId": "100394",
+    "classification": "Class II",
+    "status": "Ongoing",
+    "recallingFirm": "The H.T. Hackney Company",
+    "city": "Indianapolis",
+    "state": "IN",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "MI, IL, KY, MO",
+    "productDescription": "Fresh Location Edible Peanut Butter Cookie Dough Bites, 4.75 oz cup UPC 850036694694",
+    "productQuantity": "1763 cups",
+    "reasonForRecall": "Foreign object: potential metal shavings",
+    "recallInitiationDate": "2026-11-17",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0247-2027",
+    "eventId": "100349",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "SK Food Group",
+    "city": "Tolleson",
+    "state": "AZ",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "One distributor in VA",
+    "productDescription": "Aroma Joe's Sausage Cheddar - Sausage Egg and Cheddar Cheese on Buttermilk Biscuit, 24 count case of 6.25 oz. individually wrapped sandwiches, Net Wt. 9.38 LB, Item #: 7093747, UPC: 1024683900379, Keep Frozen / Perishable, MFG By: SK Food Group Groveport, OH 43125, distributed for institutional/foodservice use only",
+    "productQuantity": "4,812 cases (115,488 sandwiches)",
+    "reasonForRecall": "Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination",
+    "recallInitiationDate": "2026-11-11",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0249-2027",
+    "eventId": "100464",
+    "classification": "Class II",
+    "status": "Ongoing",
+    "recallingFirm": "Van-Lang Enterprises, Inc.",
+    "city": "Countryside",
+    "state": "IL",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "IL",
+    "productDescription": "Van Lang Foods Bacon, Egg and Cheese Biscuit Sandwich 4.5 oz., item number #332203, 50 count case, GTIN 00813945024945. Packaged in trays with clear plastic bags; five trays per case, ten sandwiches per tray, 50 sandwiches total per case.",
+    "productQuantity": "79 cases",
+    "reasonForRecall": "Potential listeria monocytogenes contamination",
+    "recallInitiationDate": "2026-11-18",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0242-2027",
+    "eventId": "100386",
+    "classification": "Class III",
+    "status": "Ongoing",
+    "recallingFirm": "SIMPLOT GLOBAL FOOD LLC",
+    "city": "Boise",
+    "state": "ID",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "27 distributors in AL, FL, GA, NC, OK, SC, TN, and TX",
+    "productDescription": "Simplot Simple Goodness Whole Edamame, frozen, Net Wt. 40 oz (2.5 lb) 1.13kg, in a poly bag with UPC: 071179003239, Distributed by J.R. Simplot Company Boise, ID 83707, Product of China; packed 6/2.5 lb bags per 15 lb case with SKU: 10071179003236 for institutional/food service distribution only (not for retail sale)",
+    "productQuantity": "3,145 cases",
+    "reasonForRecall": "Product contains pesticide residues above tolerance levels (Chlorfenapyr and Lufenuron)",
+    "recallInitiationDate": "2026-11-13",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0262-2027",
+    "eventId": "100336",
+    "classification": "Class II",
+    "status": "Completed",
+    "recallingFirm": "Family Farmstead Dairy, LLC",
+    "city": "Worcester",
+    "state": "NY",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "NY, NJ, VT, NH, MA, PA, RI, CT, DE, VA, WV, and TN",
+    "productDescription": "a.) FAMILY FARMSTEAD brand RAW CHEDDAR; MILD; AGED 3+ MONTHS; A2/A2: EASIER TO DIGEST; 100% GRASS FED; 8oz. (226g); INGREDIENTS: UNPASTEURIZED MILK*, SALT, CULTURES, AND ENZYMES. *NEVER HEATED OVER 103Fo; Family Farmstead Dairy, LLC 1644 County Highway 39 Worcester, NY 12197; Plant #36-1441 b.) FAMILY FARMSTEAD brand RAW SHARP CHEDDAR; AGED 9+ MONTHS; A2/A2; EASIER TO DIGEST; 100% GRASS FED; 8oz. (226g); INGREDIENTS: UNPASTEURIZED MILK*, SALT, CULTURES, AND ENZYMES. *NEVER HEATED OVER 103Fo; Family Farmstead Dairy, LLC 1644 County Highway 39 Worcester, NY 12197; Plant #36-1441",
+    "productQuantity": "~45,433 - 8oz units",
+    "reasonForRecall": "Product may be contaminated with Listeria monocytogenes.",
+    "recallInitiationDate": "2026-11-10",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0259-2027",
+    "eventId": "100288",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "Pioneer Frozen Foods, LLC",
+    "city": "Dallas",
+    "state": "TX",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "FL, TN, GA",
+    "productDescription": "120/2.5 OZ SYS RDY SPLT BTRMLK BISC Baker's Source (Sysco) SYSCO READY SPLIT BUTTERMILK BISCUIT 144/2.25 OZ CON RS CLSC SIMP SPLT BIS Conestoga (CHG) CONESTOGA REDUCED SODIUM CLASSIC SIMPLE SPLIT BISCUIT 144/2.25 OZ EL FRMS S SPLT BKD BISC Ellington Farms (BEK) ELLINGTON FARMS SIMPLE SPLIT BISCUIT 144/2.4 OZ SYS BKRSC RDY SPLT WFL BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE READY SPLIT WAFFLE BISCUIT 90/3.0 OZ GH SIMP SPLIT BM BISC Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ GH SS BM BKD BISC Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK PREPAKED BISCUIT 90/2.75 OZ GH GLD FLK SS BISC Golden Harvest GOLDEN HARVEST GOLDEN FLAKE SIMPLE SPLIT BISCUIT 75/3 OZ. CL BTR S-SPT BM BISC Chef's Line (US Foods) CHEF'S LINE BUTTER SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.5 OZ WENDY'S PRBKD BISC BUNDLE Wendy's W WENDY'S PREBAKED BISCUIT BUNDLE 120/2.5 OZ SYS IMP BTRMLK BISC Sysco SYSCO IMPERIAL BUTTERMILK BISCUIT 75/3 OZ. SYS BKRSC BTRMLK RDY SPLT BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE BUTTERMILK READY SPLIT BISCUIT 90/3.17 OZ BISCUIT PARBAKED FROZEN Baker's Source (Sysco) BISCUIT PARBAKED FROZEN 90/3 OZ. CONESTOGA SIM SPLT BTRMLK BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ. TH PB BISC Tim Horton's TIM HORTON'S PREBAKED BISCUIT 144/2.25 OZ 3\" GH PRBK BISC Golden Harvest GOLDEN HARVEST PREBAKED BISCUIT 144/2.18 OZ 3\" DQ BKD BIS DQ DAIRY QUEEN BAKED BISCUIT 144/2.1 OZ CON BTRMLK BISC Conestoga (CHG) CONESTOGA BUTTERMILK BISCUIT 90/4''GOLDEN HARVEST SS BTMLK BISCUIT Golden Harvest GOLDEN HARVEST SIMPLE SPLIT BUTTERMILK BISCUIT 144/2.25 OZ GFS STH STL BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE SOUTHERN STYLE BAKED BISCUIT 120/2.5 OZ GFS BUTTERMILK BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE BUTTERMILK BAKED BISCUIT 120/2.0 OZ GFS BUTTERMILK BAKED BISCUIT Gordon Choice (GFS) GORDON FOOD SERVICE BUTTERMILK BAKED BISCUIT 90/3.0 OZ PIONEER SS WFL BISC CS Pioneer (CHG) PIONEER SIMPLE SPLIT WAFLE BISCUIT CASE 120/2.25 OZ SS YELLOW BONNET BKD BIS Yellow Bonnet (SGC) SOUTHERN STYLE YELLOW BONNET BAKED BISCUIT 90/4.0 OZ PIO SS BAKED BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT BAKED BISCUIT 90/4.5 OZ PIONEER SS PREBAKE BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT PREBAKED BISCUIT 120/2.85 OZ PIONEER SS 1851 BM BISCUIT Pioneer (CHG) PIONEER SIMPLE SPLIT 1851 BUTTERMILK BISCUIT 144/2.5 OZ PIONEER SS WFL BISC NEW Pioneer (CHG) PIONEER SIMPLE SPLIT WAFFLE BISCUIT NEW 120/2.1 OZ CON BKD BISC Conestoga (CHG) CONESTOGA BAKED BISCUIT 144/2.25 OZ CON SIMPLE SPLT BKD BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BAKED BISCUIT 90/3.0 OZ CON SIMP SPLIT BKD BISC Conestoga (CHG) CONESTOGA SIMPLE SPLIT BAKED BISCUIT 210/1.8 OZ CON BKD BISC Conestoga (CHG) CONESTOGA BAKED BISCUIT 144/2.25 OZ CHAMPS SS BISC Champs (PFS Brands) CHAMPS SIMPLE SPLIT BISCUIT 90/3.0 OZ GH PRBKD BISC Golden Harvest GOLDEN HARVEST PREBAKED BISCUIT 90/3.0 OZ WH SS BKD BISC Waffle House WAFFLE HOUSE SIMPLE SPLIT BAKED BISCUIT 120/2.1 OZ SYS BKR SRC BTRMLK BKD BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE BUTTERMILK BAKED BISCUIT 144/2.25 OZ SYS BKR SRC RDY SPL BKD BISC Baker's Source (Sysco) SYSCO BAKER'S SOURCE READY SPLIT BAKED BISCUIT 90/3.0 OZ GH SIMP SPLIT BM BISC 144/2.25 OZ GH SS BM BKD BISC 90/2.75 OZ GH GLD FLK SS BISC 75/3 OZ. CL BTR S-SPT BM BISC 144/2.5 OZ WENDY'S PRBKD BISC BUNDLE 120/2.5 OZ SYS IMP BTRMLK BISC 75/3 OZ. SYS BKRSC BTRMLK RDY SPLT BISC 90/3.17 OZ BISCUIT PARBAKED FROZEN 90/3 OZ. CONESTOGA SIM SPLT BTRMLK BISC 144/2.25 OZ. TH PB BISC 144/2.25 OZ 3\" GH PRBK BISC 144/2.18 OZ 3\" DQ BKD BIS 144/2.1 OZ CON BTRMLK BISC 90/4''GOLDEN HARVEST SS BTMLK BISCUIT 144/2.25 OZ GFS STH STL BAKED BISCUIT 120/2.5 OZ GFS BUTTERMILK BAKED BISCUIT 120/2.0 OZ GFS BUTTERMILK BAKED BISCUIT 90/3.0 OZ PIONEER SS WFL BISC CS 120/2.25 OZ SS YELLOW BONNET BKD BIS 90/4.0 OZ PIO SS BAKED BISCUIT 90/4.5 OZ PIONEER SS PREBAKE BIS",
+    "productQuantity": "1,865,127.00 Cases",
+    "reasonForRecall": "Potential to be contaminated with Listeria monocytogenes",
+    "recallInitiationDate": "2026-11-03",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0248-2027",
+    "eventId": "100317",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "Armanino Foods of Distinction, Inc.",
+    "city": "Hayward",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: CA, IL, TX. Foreign: Not applicable.",
+    "productDescription": "Roasted Garlic Pesto ---Plastic Lid (primary packaging)--- ARMANINO Brand INGREDIENTS: Roasted Garlic, Canola Oil, Parmesan Cheese (pasteurized part skim cows' milk, cheese culture, salt, enzymes), Garlic, Water, Parsley, Salt, Sugar, Spices, Xanthan Gum, Nisin. Allergen Alert: Contains Milk NET WT. 30 OZ Mfg by Armanino Foods of Distinction, Inc., Hayward, CA 94544 UPC: 041622018073 Basil Pesto with Nuts ---Plastic Lid (primary packaging)--- ARMANINO Brand INGREDIENTS: Basil, Water, Olive Oil, Canola Oil, Parmesan Cheese (pasteurized part-skim cows, milk, cheese cultures, salt, enzymes), Garlic, Pine Nuts, Saltt, Citric Acid, Xanthan Gum. Allergen Alert: Contains Milk and Tree Nuts. NET WT. 30 OZ Mfg by Armanino Foods of Distinction, Inc., Hayward, CA 94544 UPC: 041622018561 ---Cartons/cases (secondary packaging)--- Stick on Label: BASIL PESTO WITH NUTS UPC: 10041622018568 Cartons/cases: 3/30 oz. CONTAINERS Armanino Brand MFG. BY: ARMANINO FOODS OF DISTINCTION, INC., HAYWARD, CA 94544",
+    "productQuantity": "598 cases (3 units/case)",
+    "reasonForRecall": "Undeclared tree nuts (pine nuts).",
+    "recallInitiationDate": "2026-11-06",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0246-2027",
+    "eventId": "100342",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "Buddy's Kitchen Inc",
+    "city": "Burnsville",
+    "state": "MN",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "ME",
+    "productDescription": "Sausage, Egg and Cheese Biscuit, Item 97007, 24 - 6.25 oz portions, Net Wt. 9.38 lbs. Keep Frozen. For Institutional Use Only. UPC 10722652970070. Packed by: Buddy's Kitchen, Inc. Burnsville, MN 55337.",
+    "productQuantity": "16,478 containers (395,472 sandwiches)",
+    "reasonForRecall": "Potential Listeria monocytogenes contamination.",
+    "recallInitiationDate": "2026-11-11",
+    "reportDate": "2026-12-09",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0232-2027",
+    "eventId": "100272",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "NATURAL FOOD INGREDIENTS INC",
+    "city": "Corona",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Product was packaged in bulk containers and distributed to 6 direct accounts located in North Carolina, California, Illinois, and Minnesota, and used for further processing.",
+    "productDescription": "Organic Fine Date Powder; Bulk packaging generic brown cardboard box; White generic label; Natural Food Ingredients Inc., Corona, CA 92878; NO UPC",
+    "productQuantity": "1,030 boxes",
+    "reasonForRecall": "Organic Date Powder positive for Salmonella",
+    "recallInitiationDate": "2026-10-10",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0228-2027",
+    "eventId": "99809",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "Ana Salazar Modela Tu Cuerpo",
+    "city": "Davie",
+    "state": "FL",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Sold in the United States through direct-to-consumer online sales, according to the reconciled customer list.",
+    "productDescription": "Lipofit Extreme Fat Burner 2.0, 60 tablets per box. Label directions state: take 1 AM tablet in the morning with 8 oz. of water and 1 PM tablet at night before bedtime with 8 oz. of water; never exceed the recommended dose.",
+    "productQuantity": "50 units",
+    "reasonForRecall": "Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-dinitrophenol in the nighttime (pm) tablets not listed on the product label.",
+    "recallInitiationDate": "2026-08-27",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0231-2027",
+    "eventId": "100284",
+    "classification": "Class II",
+    "status": "Completed",
+    "recallingFirm": "Salazar Tortilleria, LLC",
+    "city": "Rifle",
+    "state": "CO",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Recalled product was distributed to retail and restaurant consignees in CO.",
+    "productDescription": "Tortilleria Salazar Flour Tortillas. Ready-to-eat flour tortillas for human consumption. Refrigerated. Packaged in a Flexible plastic bag. 24oz (12 tortillas). UPC: 7 503007 867025",
+    "productQuantity": "4,187 packages",
+    "reasonForRecall": "The ingredients statement declares flour but not wheat.",
+    "recallInitiationDate": "2026-10-31",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0250-2027",
+    "eventId": "100264",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "ONCE UPON A FARM PBC",
+    "city": "Berkeley",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.",
+    "productDescription": "Once Upon A Farm Tractor Wheels Strawberry, Pumpkin & Beet (5 bars; 10 bars) UPC 5 bars/carton: 810003512611 UPC 10 bars/carton: 810003512932",
+    "productQuantity": "242,520 cases (8 cartons/case; 5 bars/carton); 131,210 cases (4 cartons/case; 10 bars/carton)",
+    "reasonForRecall": "Potential choking hazard due to product formulation.",
+    "recallInitiationDate": "2026-10-30",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0254-2027",
+    "eventId": "100264",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "ONCE UPON A FARM PBC",
+    "city": "Berkeley",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.",
+    "productDescription": "Once Upon A Farm Tractor Wheels Strawberry, Pumpkin & Beet (10 bars) and Apple, Sweet Potato & Spinach (10 bars) and Banana, Pumpkin & Cauliflower (10 bars) Strawberry, Pumpkin & Beet (16-5 bars) and Apple, Sweet Potato & Spinach (16-5 bars) and Banana, Pumpkin & Cauliflower (16-5 bars) UPC 30 bars/case: 810003512925 UPC 48 bars/case: 810003512949",
+    "productQuantity": "73,036 cases (30 bars/case); 859 cases (48 bars/case)",
+    "reasonForRecall": "Potential choking hazard due to product formulation.",
+    "recallInitiationDate": "2026-10-30",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0237-2027",
+    "eventId": "100385",
+    "classification": "Class II",
+    "status": "Ongoing",
+    "recallingFirm": "Ethel's Bakery, LLC",
+    "city": "Shelby Township",
+    "state": "MI",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "AR AZ CA CO CT FL GA HI IL IN KY MI MN MO NC NE NH NJ NV NY OH OK PA TX UT WI WY",
+    "productDescription": "Ethel's Baking Company Pecan Dandy Dessert Bars, 6oz., UPC 850054166005, 6 retail units per case, case labeled as Turtle Dandy",
+    "productQuantity": "16,164 retail units",
+    "reasonForRecall": "Undeclared soy lecithin",
+    "recallInitiationDate": "2026-11-13",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0251-2027",
+    "eventId": "100264",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "ONCE UPON A FARM PBC",
+    "city": "Berkeley",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.",
+    "productDescription": "Once Upon A Farm Tractor Wheels Apple, Sweet Potato & Spinach (5 bars; 10 bars) UPC 5 bars/carton: 810003512604 UPC 10 bars/carton: 810003512840",
+    "productQuantity": "337,340 cases (8 cartons/case; 5 bars/carton); 209,090 cases (4 cartons/case; 10 bars/carton)",
+    "reasonForRecall": "Potential choking hazard due to product formulation.",
+    "recallInitiationDate": "2026-10-30",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0257-2027",
+    "eventId": "100264",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "ONCE UPON A FARM PBC",
+    "city": "Berkeley",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.",
+    "productDescription": "Once Upon A Farm Organic Baby & Toddler Ultimate Snack Sampler 15-Piece 3 Tractor Wheels: Strawberry, Pumpkin & Beet (5 count) Apple, Sweet Potato & Spinach (5 count) Banana, Pumpkin & Cauliflower (5 count) 1 Smart Wheels: Rasp-Berry, Beet &Kale 3 Organic Fruit & Veggie Puffs: Strawberry, Sweet Potato & Coconut Mango, Carrot & Coconut Apple, Sweet Potato & Coconut 3 Organic & Dairy-Free Coconut Melts: Mango Ba-nilla Mixed Berry Strawberry Banana 2 Organic Smoothie Melts: Tropical Greens Blueberry Burst 3 Organic Soft-Baked Bar: Apple & Oat Banana Chocolate Chip Mixed Berry UPC: 10810003513687",
+    "productQuantity": "192 kits",
+    "reasonForRecall": "Potential choking hazard due to product formulation.",
+    "recallInitiationDate": "2026-10-30",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0260-2027",
+    "eventId": "100383",
+    "classification": "Class II",
+    "status": "Ongoing",
+    "recallingFirm": "ALDI INC.",
+    "city": "Batavia",
+    "state": "IL",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "The recalled products were sold at select ALDI stores in Alabama, Georgia, North Carolina and South Carolina",
+    "productDescription": "Priano Protein Carbonara Tortelloni, 9 oz. plastic unit GTIN 4069366427872",
+    "productQuantity": "1236 units",
+    "reasonForRecall": "Product was exposed to temperatures that may allow growth of pathogens including Clostridium botulinum",
+    "recallInitiationDate": "2026-11-13",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0226-2027",
+    "eventId": "99494",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "Gear Isle",
+    "city": "West Sacramento",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "The products were distribution nationwide through internet sales",
+    "productDescription": "ilum Sex Chocolate, UPC 1002448578911",
+    "productQuantity": "23 Orders",
+    "reasonForRecall": "FDA analysis has found the product to be tainted with tadalafil.",
+    "recallInitiationDate": "2026-03-19",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.401096+00:00"
+  },
+  {
+    "recallNumber": "H-0255-2027",
+    "eventId": "100264",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "ONCE UPON A FARM PBC",
+    "city": "Berkeley",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.",
+    "productDescription": "Once Upon A Farm Organic Baby & Toddler Snack Sampler 9-Piece 3 Tractor Wheels: Strawberry, Pumpkin & Beet (5 count) Apple, Sweet Potato & Spinach (5 count) Banana, Pumpkin & Cauliflower (5 count) 3 Organic Fruit & Veggie Puffs: Strawberry, Sweet Potato & Coconut Mango, Carrot & Coconut Apple, Sweet Potato & Coconut 3 Organic & Dairy-Free Coconut Melts: Mango Ba-nilla Mixed Berry Strawberry Banana UPC: 10810003513670",
+    "productQuantity": "1,073 kits",
+    "reasonForRecall": "Potential choking hazard due to product formulation.",
+    "recallInitiationDate": "2026-10-30",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.752739+00:00"
+  },
+  {
+    "recallNumber": "H-0252-2027",
+    "eventId": "100264",
+    "classification": "Class I",
+    "status": "Ongoing",
+    "recallingFirm": "ONCE UPON A FARM PBC",
+    "city": "Berkeley",
+    "state": "CA",
+    "country": "United States",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "distributionPattern": "Domestic: AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, and Puerto Rico. Foreign: Not applicable.",
+    "productDescription": "Once Upon A Farm Tractor Wheels Banana, Pumpkin & Cauliflower (5 bars) UPC 5 bars/carton: 810003512628",
+    "productQuantity": "125,760 cases (8 cartons/case; 5 bars/carton)",
+    "reasonForRecall": "Potential choking hazard due to product formulation.",
+    "recallInitiationDate": "2026-10-30",
+    "reportDate": "2026-12-02",
+    "fdaUrl": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+    "scrapedAt": "2026-12-17T17:43:40.752739+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-food-enforcement-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

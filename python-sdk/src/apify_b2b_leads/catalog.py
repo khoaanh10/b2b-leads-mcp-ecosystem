@@ -1,4 +1,4 @@
-"""Catalog of all 85 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 90 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -3577,6 +3577,262 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 1000,
                     "description": "Maximum number of normalized Zenodo research records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="deps-dev-openssf-intel",
+        method_name="inspect_deps_dev_openssf",
+        title="deps.dev OpenSSF Scorecard & Supply-Chain Risk Intel API",
+        category="B2B Enrichment & Security",
+        price_per_item_usd=0.003,
+        description="Official Google Open Source Insights (deps.dev API v3) package risk intel across PyPI, npm, Cargo, Go, Maven & NuGet with OpenSSF Scorecard, OSS-Fuzz, SLSA attestations, advisories, GitHub stars & dependency counts.",
+        default_input={
+            "ecosystem": "PYPI",
+            "packages": [
+                "fastapi",
+                "pydantic",
+                "httpx",
+                "requests",
+                "urllib3",
+                "cryptography",
+                "openai",
+                "anthropic",
+                "pytest",
+                "numpy",
+                "pandas",
+                "torch",
+                "sqlalchemy",
+                "uvicorn",
+                "aiohttp",
+                "celery",
+                "ruff",
+                "mypy",
+                "beautifulsoup4",
+                "lxml",
+                "boto3",
+                "flask",
+            ],
+            "includeDependencies": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "ecosystem": {
+                    "type": "string",
+                    "enum": ["PYPI", "NPM", "CARGO", "GO", "MAVEN", "NUGET"],
+                    "description": "Target open-source package ecosystem supported by deps.dev v3: PYPI, NPM, CARGO, GO, MAVEN, or NUGET.",
+                },
+                "packages": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Package names to inspect in the selected ecosystem (e.g., 'fastapi' for PYPI, '@actions/core' for NPM, 'github.com/gin-gonic/gin' for GO, 'org.apache.logging.log4j:log4j-core' for MAVEN).",
+                },
+                "includeDependencies": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches the deps.dev :dependencies graph for each package's default version to compute directDependenciesCount and totalDependenciesCount.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized package risk records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="openfda-food-enforcement",
+        method_name="search_openfda_food_recalls",
+        title="OpenFDA Food Recalls & Enforcement API",
+        category="Healthcare & Compliance",
+        price_per_item_usd=0.002,
+        description="Official US FDA openFDA Food Enforcement Recall API with hazard classifications (Class I/II/III), status, recalling firms, distribution patterns, reasons for recall, ISO dates & IRES links.",
+        default_input={
+            "classification": "ALL",
+            "status": "ALL",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "classification": {
+                    "type": "string",
+                    "enum": ["ALL", "Class I", "Class II", "Class III"],
+                    "description": "Filter by FDA recall hazard classification (Class I, Class II, Class III) or select 'ALL' to include every classification.",
+                },
+                "status": {
+                    "type": "string",
+                    "enum": ["ALL", "Ongoing", "Completed", "Terminated"],
+                    "description": "Filter by FDA food recall enforcement status ('Ongoing', 'Completed', 'Terminated') or select 'ALL' to include every status.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional food recall keyword/phrase (e.g., 'listeria', 'salmonella', 'undeclared peanut') or raw openFDA Lucene syntax when a field colon is present (e.g., 'recalling_firm:\"Trader Joe\" AND distribution_pattern:CA').",
+                },
+                "stateFilter": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state or territory postal code filter (e.g., 'CA', 'NY', 'TX', 'IL').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000,
+                    "description": "Maximum number of normalized FDA food enforcement recall records to extract and push to the dataset (1 to 2,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="nws-active-weather-alerts",
+        method_name="fetch_nws_weather_alerts",
+        title="NOAA NWS Active Weather Alerts & Warnings API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US National Weather Service (NOAA/NWS) active alerts GeoJSON API for real-time watches, warnings & advisories with severity, certainty, UGC geocodes & affected zones.",
+        default_input={
+            "severity": "ALL",
+            "certainty": "ALL",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "severity": {
+                    "type": "string",
+                    "enum": ["ALL", "Extreme", "Severe", "Moderate", "Minor"],
+                    "description": "Filter active NWS alerts by severity level ('ALL', 'Extreme', 'Severe', 'Moderate', 'Minor'). Keep 'ALL' to return all active US weather alerts.",
+                },
+                "certainty": {
+                    "type": "string",
+                    "enum": ["ALL", "Observed", "Likely", "Possible"],
+                    "description": "Filter active NWS alerts by forecast certainty ('ALL', 'Observed', 'Likely', 'Possible').",
+                },
+                "stateCode": {
+                    "type": "string",
+                    "description": "Optional 2-letter US state, territory, or NWS marine zone code (e.g., 'TX', 'CA', 'FL', 'AK', 'PZ'). Leave blank for nationwide active alerts.",
+                },
+                "eventFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring or comma-separated filter applied to alert event names (e.g., 'Tornado Warning', 'Flood', 'Gale Warning').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized NWS weather alert records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="coinbase-spot-market",
+        method_name="fetch_coinbase_spot_markets",
+        title="Coinbase Spot Market Data & Volume API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official Coinbase Exchange REST API live spot market pairs, 24h OHLC prices, percentage changes, 24h/30d spot & RFQ volumes and USD-normalized liquidity.",
+        default_input={
+            "quoteCurrency": "USD",
+            "activeOnly": True,
+            "minVolume30dUsd": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "quoteCurrency": {
+                    "type": "string",
+                    "enum": ["USD", "USDC", "EUR", "BTC", "ALL"],
+                    "description": "Filter spot markets by quote currency ('USD', 'USDC', 'EUR', 'BTC'), or select 'ALL' to include all Coinbase Exchange quote markets.",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive filter matched against product ID, base currency, or display name (e.g., 'BTC', 'SOL-USD', 'ETH'). Leave empty to rank top liquid pairs.",
+                },
+                "activeOnly": {
+                    "type": "boolean",
+                    "description": "When enabled, returns only actively trading spot pairs (status='online' and trading_disabled=false). Disable to include delisted or halted pairs.",
+                },
+                "minVolume30dUsd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000000,
+                    "description": "Minimum 30-day spot trading volume in USD (e.g., 10000000 for $10M+ 30d volume). Set to 0 to include markets of any volume.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Maximum number of normalized Coinbase spot market records to extract and push to the dataset (1 to 200).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="aviationweather-metar-ops",
+        method_name="fetch_aviation_metar_weather",
+        title="Aviation Weather METAR Airport Ops & Flight Categories API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US NOAA/NWS Aviation Weather Center API live airport METAR reports, VFR/MVFR/IFR/LIFR flight categories, wind, visibility, pressure, cloud cover & raw METAR strings.",
+        default_input={
+            "airportCodes": [
+                "KJFK",
+                "KLAX",
+                "KORD",
+                "KATL",
+                "KDFW",
+                "KDEN",
+                "KSFO",
+                "KSEA",
+                "KMIA",
+                "KBOS",
+                "KIAH",
+                "KEWR",
+                "KLAS",
+                "KPHX",
+                "KMEM",
+                "KSDF",
+                "PANC",
+                "CYYZ",
+                "EGLL",
+                "LFPG",
+                "EDDF",
+                "EHAM",
+                "OMDB",
+                "VHHH",
+                "RJTT",
+            ],
+            "flightCategoryFilter": "ALL",
+            "hoursBack": 3,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "airportCodes": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of 3-4 character ICAO/station codes (e.g., 'KJFK', 'EGLL', 'OMDB'). Automatically batched in chunks of up to 50 stations. Clear this list to use the geographic bounding box (bbox) instead.",
+                },
+                "bbox": {
+                    "type": "string",
+                    "description": "Optional geographic bounding box formatted as 'minLat,minLon,maxLat,maxLon' (e.g., '24,-125,50,-66' for US CONUS). Used when Airport ICAO Codes is explicitly empty.",
+                },
+                "flightCategoryFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "VFR", "MVFR", "IFR_OR_WORSE"],
+                    "description": "Filter stations after keeping the latest METAR per airport: ALL, VFR, MVFR, or IFR_OR_WORSE (matches IFR and LIFR low-visibility disruptions).",
+                },
+                "hoursBack": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 24,
+                    "description": "Hours back to query the Aviation Weather METAR archive (1 to 24). Deduplicated to keep only the freshest observation per airport.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of unique airport METAR records to push to the dataset (1 to 500).",
                 },
             }
         ),

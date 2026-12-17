@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOAA NWS Active Weather Alerts &amp; Warnings API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/nws-active-weather-alerts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOAA NWS Active Weather Alerts &amp; Warnings API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/nws-active-weather-alerts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOAA NWS Active Weather Alerts &amp; Warnings API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NOAA NWS Active Weather Alerts & Warnings API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/nws-active-weather-alerts.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/nws-active-weather-alerts"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does NOAA NWS Active Weather Alerts & Warnings API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect NOAA NWS Active Weather Alerts & Warnings API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/nws-active-weather-alerts straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">90 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>nws-active-weather-alerts</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">NOAA NWS Active Weather Alerts &amp; Warnings API</h1>
+      <p class="hero-subtitle">Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/nws-active-weather-alerts" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/nws-active-weather-alerts</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Zero-Auth NOAA/NWS CAP GeoJSON Feed — Queries api.weather.gov/alerts/active with status=actual and proper User-Agent compliance across US states, territories, and marine zones.</li><li>Severity, Certainty, State &amp; Event Filters — Supports filtering by severity (Extreme, Severe, Moderate, Minor), certainty (Observed, Likely, Possible), 2-letter stateCode, and eventFilter substrings.</li><li>Normalized UTC Timestamps — Converts regional NWS timezone offsets in effective, onset, and expires directly into canonical UTC ISO-8601 timestamps.</li><li>Affected Zone &amp; Geocode Extraction — Extracts affectedZonesCount, deduplicated ugcGeocodes, clean bounded description/instruction summaries, and canonical alert URLs.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/nws-active-weather-alerts</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>event</th><th>severity</th><th>certainty</th><th>senderName</th><th>areaDesc</th><th>affectedZonesCount</th><th>expires</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="Winter Weather Advisory">Winter Weather Advisory</td><td class="cell-truncate" title="Moderate">Moderate</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Seattle WA">NWS Seattle WA</td><td class="cell-truncate" title="Olympics">Olympics</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="2026-12-18T01:45:00+00:00">2026-12-18T01:45:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Winter Storm Warning">Winter Storm Warning</td><td class="cell-truncate" title="Severe">Severe</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Seattle WA">NWS Seattle WA</td><td class="cell-truncate" title="Cascades of Whatcom and Skagit Counties; Cascades of Snohomish and Northern King Counties; Cascades of Southern King County; Cascades of Pierce and Lewis Counties">Cascades of Whatcom and Skagit Counties; Cascades of Snohomish and Northern King...</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="2026-12-18T01:45:00+00:00">2026-12-18T01:45:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Small Craft Advisory">Small Craft Advisory</td><td class="cell-truncate" title="Minor">Minor</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Gray ME">NWS Gray ME</td><td class="cell-truncate" title="Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM">Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="2026-12-18T00:00:00+00:00">2026-12-18T00:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Small Craft Advisory">Small Craft Advisory</td><td class="cell-truncate" title="Minor">Minor</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Gray ME">NWS Gray ME</td><td class="cell-truncate" title="Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM">Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters f...</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="2026-12-18T05:00:00+00:00">2026-12-18T05:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Small Craft Advisory">Small Craft Advisory</td><td class="cell-truncate" title="Minor">Minor</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Gray ME">NWS Gray ME</td><td class="cell-truncate" title="Penobscot Bay; Casco Bay">Penobscot Bay; Casco Bay</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="2026-12-17T18:45:00+00:00">2026-12-17T18:45:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Winter Weather Advisory">Winter Weather Advisory</td><td class="cell-truncate" title="Moderate">Moderate</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Anchorage AK">NWS Anchorage AK</td><td class="cell-truncate" title="Thompson Pass">Thompson Pass</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="2026-12-17T18:45:00+00:00">2026-12-17T18:45:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Winter Storm Watch">Winter Storm Watch</td><td class="cell-truncate" title="Severe">Severe</td><td class="cell-truncate" title="Possible">Possible</td><td class="cell-truncate" title="NWS Pendleton OR">NWS Pendleton OR</td><td class="cell-truncate" title="East Slopes of the Oregon Cascades">East Slopes of the Oregon Cascades</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="2026-12-18T07:00:00+00:00">2026-12-18T07:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Winter Storm Watch">Winter Storm Watch</td><td class="cell-truncate" title="Severe">Severe</td><td class="cell-truncate" title="Possible">Possible</td><td class="cell-truncate" title="NWS Pendleton OR">NWS Pendleton OR</td><td class="cell-truncate" title="Upper Slopes of the Eastern Washington Cascades Crest; Lower Slopes of the Eastern Washington Cascades Crest">Upper Slopes of the Eastern Washington Cascades Crest; Lower Slopes of the Easte...</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="2026-12-18T07:00:00+00:00">2026-12-18T07:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Gale Warning">Gale Warning</td><td class="cell-truncate" title="Moderate">Moderate</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Seattle WA">NWS Seattle WA</td><td class="cell-truncate" title="East Entrance U.S. Waters Strait Of Juan De Fuca">East Entrance U.S. Waters Strait Of Juan De Fuca</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="2026-12-18T01:30:00+00:00">2026-12-18T01:30:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Small Craft Advisory">Small Craft Advisory</td><td class="cell-truncate" title="Minor">Minor</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Seattle WA">NWS Seattle WA</td><td class="cell-truncate" title="Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm">Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From...</td><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="2026-12-18T01:30:00+00:00">2026-12-18T01:30:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Gale Warning">Gale Warning</td><td class="cell-truncate" title="Moderate">Moderate</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Seattle WA">NWS Seattle WA</td><td class="cell-truncate" title="Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm">Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From...</td><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="2026-12-18T01:30:00+00:00">2026-12-18T01:30:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="Gale Warning">Gale Warning</td><td class="cell-truncate" title="Moderate">Moderate</td><td class="cell-truncate" title="Likely">Likely</td><td class="cell-truncate" title="NWS Seattle WA">NWS Seattle WA</td><td class="cell-truncate" title="Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm">Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James...</td><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="2026-12-18T01:30:00+00:00">2026-12-18T01:30:00+00:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.002.1&quot;,
+    &quot;event&quot;: &quot;Winter Weather Advisory&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Winter Weather Advisory issued December 17 at 9:41AM PST until December 20 at 10:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Olympics&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;WAZ328&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:41:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-18T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:45:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Snow expected. Total snow accumulations of 7 to 12 inches. * WHERE...Olympics. * WHEN...From 10 AM Friday to 10 AM PST Sunday. * IMPACTS...Travel could be very difficult to impossible. * ADDITIONAL DETAILS...Periods of snow Friday into Friday evening, with another round of heavier snow Saturday night. Snowfall accumulations of 1 to 2 feet are expected for the highest peaks of the Olympics.&quot;,
+    &quot;instruction&quot;: &quot;Slow down and use caution while traveling. The latest road conditions for the state you are calling from can be obtained by calling 5 1 1.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.002.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.001.2&quot;,
+    &quot;event&quot;: &quot;Winter Storm Warning&quot;,
+    &quot;severity&quot;: &quot;Severe&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Winter Storm Warning issued December 17 at 9:41AM PST until December 20 at 4:00PM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Cascades of Whatcom and Skagit Counties; Cascades of Snohomish and Northern King Counties; Cascades of Southern King County; Cascades of Pierce and Lewis Counties&quot;,
+    &quot;affectedZonesCount&quot;: 4,
+    &quot;ugcGeocodes&quot;: [
+      &quot;WAZ301&quot;,
+      &quot;WAZ302&quot;,
+      &quot;WAZ303&quot;,
+      &quot;WAZ304&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:41:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-18T00:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:45:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Heavy snow expected For elevations above 3, 500 feet. Total snow accumulations between 1 and 3 feet. Winds gusting as high as 45 mph. * WHERE...Cascades of Snohomish and Northern King Counties, Cascades of Whatcom and Skagit Counties, Cascades of Pierce and Lewis Counties, and Cascades of Southern King County. * WHEN...From 4 PM this afternoon to 4 PM PST Sunday. * IMPACTS...Travel could be very difficult. Gusty winds could bring down tree branches. * ADDITIONAL DETAILS...Periods of heavy snow are expected Friday night into Saturday morning and again on Sunday.&quot;,
+    &quot;instruction&quot;: &quot;If you must travel, keep an extra flashlight, food, and water in your vehicle in case of an emergency. The latest road conditions for the state you are calling from can be obtained by calling 5 1 1.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.001.2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.003.1&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Gray ME&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 12:40PM EST until December 17 at 7:00PM EST by NWS Gray ME&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;ANZ154&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:40:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:40:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T00:00:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Seas 3 to 6 ft. * WHERE...Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM. * WHEN...Until 7 PM EST this evening. * IMPACTS...Conditions will be hazardous to small craft.&quot;,
+    &quot;instruction&quot;: &quot;Inexperienced mariners, especially those operating smaller vessels, should avoid navigating in hazardous conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.003.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.002.1&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Gray ME&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 12:40PM EST until December 18 at 12:00AM EST by NWS Gray ME&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM&quot;,
+    &quot;affectedZonesCount&quot;: 2,
+    &quot;ugcGeocodes&quot;: [
+      &quot;ANZ150&quot;,
+      &quot;ANZ152&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:40:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:40:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T05:00:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Seas 5 to 8 ft. * WHERE...Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM and Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM. * WHEN...Until midnight EST tonight. * IMPACTS...Conditions will be hazardous to small craft.&quot;,
+    &quot;instruction&quot;: &quot;Inexperienced mariners, especially those operating smaller vessels, should avoid navigating in hazardous conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.002.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.001.1&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Gray ME&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 12:40PM EST until December 17 at 1:00PM EST by NWS Gray ME&quot;,
+    &quot;areaDesc&quot;: &quot;Penobscot Bay; Casco Bay&quot;,
+    &quot;affectedZonesCount&quot;: 2,
+    &quot;ugcGeocodes&quot;: [
+      &quot;ANZ151&quot;,
+      &quot;ANZ153&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:40:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:40:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-17T18:45:00+00:00&quot;,
+    &quot;description&quot;: null,
+    &quot;instruction&quot;: null,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.001.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.565867c2f442bb97cca8972f506845a1532899a5.002.1&quot;,
+    &quot;event&quot;: &quot;Winter Weather Advisory&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Anchorage AK&quot;,
+    &quot;headline&quot;: &quot;Winter Weather Advisory issued December 17 at 8:35AM AKST until December 17 at 9:00AM AKST by NWS Anchorage AK&quot;,
+    &quot;areaDesc&quot;: &quot;Thompson Pass&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;AKZ732&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:35:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:35:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-17T18:45:00+00:00&quot;,
+    &quot;description&quot;: &quot;Snow and winds have diminished through the pass, leading to improving visibilities. There may still be some localized areas of blowing snow near the top of the pass.&quot;,
+    &quot;instruction&quot;: null,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.565867c2f442bb97cca8972f506845a1532899a5.002.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.001.1&quot;,
+    &quot;event&quot;: &quot;Winter Storm Watch&quot;,
+    &quot;severity&quot;: &quot;Severe&quot;,
+    &quot;urgency&quot;: &quot;Future&quot;,
+    &quot;certainty&quot;: &quot;Possible&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Pendleton OR&quot;,
+    &quot;headline&quot;: &quot;Winter Storm Watch issued December 17 at 9:29AM PST until December 22 at 4:00AM PST by NWS Pendleton OR&quot;,
+    &quot;areaDesc&quot;: &quot;East Slopes of the Oregon Cascades&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;ORZ509&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:29:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-20T12:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T07:00:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Heavy snow possible. Total snow accumulations between 3 and 6 inches possible. Winds could gust as high as 40 mph. * WHERE...East Slopes of the Oregon Cascades. * WHEN...From late Saturday night through late Monday night. * IMPACTS...Moderate snowfall with periods of heavy snowfall rates will combine with low visibility to create very difficult driving conditions. Gusty winds could bring down tree branches.&quot;,
+    &quot;instruction&quot;: &quot;Persons should delay all travel if possible. If travel is absolutely necessary, drive with extreme caution and be prepared for sudden changes in visibility. Leave plenty of room between you and the motorist ahead of you, and allow extra time to reach your destination. Avoid sudden braking or acceleration, and be especially cautious on hills or when making turns. Make sure your car is winterized and in good working order. Persons should consider delaying all travel. If travel is absolutely necessary, drive with extreme caution. Consider taking a winter storm kit along with you, including...&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.001.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.002.1&quot;,
+    &quot;event&quot;: &quot;Winter Storm Watch&quot;,
+    &quot;severity&quot;: &quot;Severe&quot;,
+    &quot;urgency&quot;: &quot;Future&quot;,
+    &quot;certainty&quot;: &quot;Possible&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Pendleton OR&quot;,
+    &quot;headline&quot;: &quot;Winter Storm Watch issued December 17 at 9:29AM PST until December 20 at 4:00PM PST by NWS Pendleton OR&quot;,
+    &quot;areaDesc&quot;: &quot;Upper Slopes of the Eastern Washington Cascades Crest; Lower Slopes of the Eastern Washington Cascades Crest&quot;,
+    &quot;affectedZonesCount&quot;: 2,
+    &quot;ugcGeocodes&quot;: [
+      &quot;WAZ522&quot;,
+      &quot;WAZ523&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:29:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-18T12:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T07:00:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Heavy snow possible. Total snow accumulations of one to three feet possible. Winds could gust as high as 50 mph. * WHERE...Upper and Lower Slopes of the Eastern Washington Cascades Crest. * WHEN...From late tonight through Sunday afternoon. * IMPACTS...Heavy snowfall and very low visibility will create extremely dangerous driving conditions. Gusty winds could bring down tree branches. * ADDITIONAL DETAILS...Heaviest snowfall is currently forecast Friday evening through Sunday morning.&quot;,
+    &quot;instruction&quot;: &quot;Persons should consider delaying all travel. If travel is absolutely necessary, drive with extreme caution. Consider taking a winter storm kit along with you, including such items as tire chains, booster cables, flashlight, shovel, blankets and extra clothing. Also take water, a first aid kit, and anything else that would help you survive in case you become stranded.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.002.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.1&quot;,
+    &quot;event&quot;: &quot;Gale Warning&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Warning issued December 17 at 9:22AM PST until December 17 at 10:00PM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;East Entrance U.S. Waters Strait Of Juan De Fuca&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ132&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the Gale Warning, southeast winds 25 to 35 kt. For the Gale Watch, southwest winds 25 to 35 kt possible. * WHERE...East Entrance U. S. Waters Strait Of Juan De Fuca. * WHEN...For the Gale Warning, from 10 AM this morning to 10 PM PST this evening. For the Gale Watch, from this evening through Friday morning. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.1&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 9:22AM PST until December 17 at 10:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm&quot;,
+    &quot;affectedZonesCount&quot;: 3,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ150&quot;,
+      &quot;PZZ153&quot;,
+      &quot;PZZ156&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 10 to 15 ft. For the Gale Warning, south winds 25 to 35 kt and seas 14 to 19 ft. For the second Small Craft Advisory, southwest winds 20 to 30 kt and seas 12 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater out to 10 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.2&quot;,
+    &quot;event&quot;: &quot;Gale Warning&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Warning issued December 17 at 9:22AM PST until December 17 at 9:00PM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm&quot;,
+    &quot;affectedZonesCount&quot;: 3,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ150&quot;,
+      &quot;PZZ153&quot;,
+      &quot;PZZ156&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 10 to 15 ft. For the Gale Warning, south winds 25 to 35 kt and seas 14 to 19 ft. For the second Small Craft Advisory, southwest winds 20 to 30 kt and seas 12 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater out to 10 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.2&quot;,
+    &quot;event&quot;: &quot;Gale Warning&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Warning issued December 17 at 9:22AM PST until December 17 at 9:00PM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm&quot;,
+    &quot;affectedZonesCount&quot;: 3,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ170&quot;,
+      &quot;PZZ173&quot;,
+      &quot;PZZ176&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 12 to 17 ft. For the Gale Warning, south winds 25 to 35 kt and seas 15 to 19 ft. For the second Small Craft Advisory, west winds 15 to 25 kt and seas 15 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater 10 to 60 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.1&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 9:22AM PST until December 17 at 10:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm&quot;,
+    &quot;affectedZonesCount&quot;: 3,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ170&quot;,
+      &quot;PZZ173&quot;,
+      &quot;PZZ176&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 12 to 17 ft. For the Gale Warning, south winds 25 to 35 kt and seas 15 to 19 ft. For the second Small Craft Advisory, west winds 15 to 25 kt and seas 15 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater 10 to 60 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.3&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 9:22AM PST until December 18 at 4:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm&quot;,
+    &quot;affectedZonesCount&quot;: 3,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ150&quot;,
+      &quot;PZZ153&quot;,
+      &quot;PZZ156&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-18T05:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 10 to 15 ft. For the Gale Warning, south winds 25 to 35 kt and seas 14 to 19 ft. For the second Small Craft Advisory, southwest winds 20 to 30 kt and seas 12 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater out to 10 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.3&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.3&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 9:22AM PST until December 18 at 4:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm&quot;,
+    &quot;affectedZonesCount&quot;: 3,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ170&quot;,
+      &quot;PZZ173&quot;,
+      &quot;PZZ176&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-18T05:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 12 to 17 ft. For the Gale Warning, south winds 25 to 35 kt and seas 15 to 19 ft. For the second Small Craft Advisory, west winds 15 to 25 kt and seas 15 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater 10 to 60 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.3&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.004.1&quot;,
+    &quot;event&quot;: &quot;Gale Warning&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Warning issued December 17 at 9:22AM PST until December 17 at 9:00PM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;West Entrance U.S. Waters Strait Of Juan De Fuca&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ130&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...South winds 20 to 30 kt with gusts up to 35 kt and seas 7 to 12 ft. * WHERE...West Entrance U. S. Waters Strait Of Juan De Fuca. * WHEN...From 10 AM this morning to 9 PM PST this evening. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.004.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.2&quot;,
+    &quot;event&quot;: &quot;Gale Watch&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Future&quot;,
+    &quot;certainty&quot;: &quot;Possible&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Watch issued December 17 at 9:22AM PST until December 18 at 7:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;East Entrance U.S. Waters Strait Of Juan De Fuca&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ132&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-18T06:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...For the Gale Warning, southeast winds 25 to 35 kt. For the Gale Watch, southwest winds 25 to 35 kt possible. * WHERE...East Entrance U. S. Waters Strait Of Juan De Fuca. * WHEN...For the Gale Warning, from 10 AM this morning to 10 PM PST this evening. For the Gale Watch, from this evening through Friday morning. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.007.1&quot;,
+    &quot;event&quot;: &quot;Small Craft Advisory&quot;,
+    &quot;severity&quot;: &quot;Minor&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Small Craft Advisory issued December 17 at 9:22AM PST until December 18 at 4:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Grays Harbor Bar&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ110&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Combined seas building to 13 to 15 feet. Bar conditions rough becoming severe. Maximum ebb currents will occur around 1030 AM Thursday, 1015 PM Thursday, and 1115 AM Friday. * WHERE...Grays Harbor Bar. * WHEN...Until 4 AM PST Friday. * IMPACTS...Conditions will be hazardous to small craft especially when navigating in or near harbor entrances.&quot;,
+    &quot;instruction&quot;: &quot;A Small Craft Advisory for rough bar means that wave conditions are expected to be hazardous to small craft in or near harbor entrances.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.007.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.005.1&quot;,
+    &quot;event&quot;: &quot;Gale Warning&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Warning issued December 17 at 9:22AM PST until December 18 at 12:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Northern Inland Waters Including The San Juan Islands&quot;,
+    &quot;affectedZonesCount&quot;: 1,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ133&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...Southeast winds 25 to 35 kt. * WHERE...Northern Inland Waters Including The San Juan Islands. * WHEN...From 10 AM this morning to midnight PST tonight. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.005.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  },
+  {
+    &quot;alertId&quot;: &quot;urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.006.1&quot;,
+    &quot;event&quot;: &quot;Gale Warning&quot;,
+    &quot;severity&quot;: &quot;Moderate&quot;,
+    &quot;urgency&quot;: &quot;Expected&quot;,
+    &quot;certainty&quot;: &quot;Likely&quot;,
+    &quot;category&quot;: &quot;Met&quot;,
+    &quot;senderName&quot;: &quot;NWS Seattle WA&quot;,
+    &quot;headline&quot;: &quot;Gale Warning issued December 17 at 9:22AM PST until December 18 at 12:00AM PST by NWS Seattle WA&quot;,
+    &quot;areaDesc&quot;: &quot;Admiralty Inlet; Puget Sound and Hood Canal&quot;,
+    &quot;affectedZonesCount&quot;: 2,
+    &quot;ugcGeocodes&quot;: [
+      &quot;PZZ134&quot;,
+      &quot;PZZ135&quot;
+    ],
+    &quot;effective&quot;: &quot;2026-12-17T17:22:00+00:00&quot;,
+    &quot;onset&quot;: &quot;2026-12-17T18:00:00+00:00&quot;,
+    &quot;expires&quot;: &quot;2026-12-18T01:30:00+00:00&quot;,
+    &quot;description&quot;: &quot;* WHAT...South winds 25 to 35 kt. * WHERE...Admiralty Inlet and Puget Sound and Hood Canal. * WHEN...From 10 AM this morning to midnight PST tonight. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.&quot;,
+    &quot;instruction&quot;: &quot;A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.&quot;,
+    &quot;alertUrl&quot;: &quot;https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.006.1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:42:37.147265+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/nws-active-weather-alerts</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~nws-active-weather-alerts/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;severity&quot;: &quot;ALL&quot;, &quot;certainty&quot;: &quot;ALL&quot;, &quot;stateCode&quot;: &quot;&quot;, &quot;eventFilter&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;severity&quot;: &quot;ALL&quot;,
+  &quot;certainty&quot;: &quot;ALL&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;eventFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/nws-active-weather-alerts&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;severity&quot;: &quot;ALL&quot;,
+  &quot;certainty&quot;: &quot;ALL&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;eventFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/nws-active-weather-alerts&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~nws-active-weather-alerts/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;severity&quot;: &quot;ALL&quot;,
+  &quot;certainty&quot;: &quot;ALL&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;eventFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run nws-active-weather-alerts&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~nws-active-weather-alerts/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;severity&quot;: &quot;ALL&quot;,
+      &quot;certainty&quot;: &quot;ALL&quot;,
+      &quot;stateCode&quot;: &quot;&quot;,
+      &quot;eventFilter&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/nws-active-weather-alerts&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>nws-active-weather-alerts</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">severity</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter active NWS alerts by severity level (&#x27;ALL&#x27;, &#x27;Extreme&#x27;, &#x27;Severe&#x27;, &#x27;Moderate&#x27;, &#x27;Minor&#x27;). Keep &#x27;ALL&#x27; to return all active US weather alerts.</td></tr>
+<tr><td class="cell-mono">certainty</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter active NWS alerts by forecast certainty (&#x27;ALL&#x27;, &#x27;Observed&#x27;, &#x27;Likely&#x27;, &#x27;Possible&#x27;).</td></tr>
+<tr><td class="cell-mono">stateCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter US state, territory, or NWS marine zone code (e.g., &#x27;TX&#x27;, &#x27;CA&#x27;, &#x27;FL&#x27;, &#x27;AK&#x27;, &#x27;PZ&#x27;). Leave blank for nationwide active alerts.</td></tr>
+<tr><td class="cell-mono">eventFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring or comma-separated filter applied to alert event names (e.g., &#x27;Tornado Warning&#x27;, &#x27;Flood&#x27;, &#x27;Gale Warning&#x27;).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized NWS weather alert records to extract and push to the dataset (1 to 500).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized NOAA NWS weather alert record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does NOAA NWS Active Weather Alerts &amp; Warnings API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect NOAA NWS Active Weather Alerts &amp; Warnings API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/nws-active-weather-alerts straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with NOAA NWS Active Weather Alerts &amp; Warnings API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/nws-active-weather-alerts" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 90 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="aviationweather-metar-ops.html">Aviation Weather METAR Airport Ops &amp; Flight Categories API</a></h3>
+    <p>Extract live airport METAR/SPECI weather reports, flight categories (VFR, MVFR, IFR, LIFR), wind, visibility, and barometric pressure directly from the official US NOAA/NWS Aviation Weather Center API with freshest-observation deduplication.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="aviationweather-metar-ops.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/aviationweather-metar-ops" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nasa-eonet-natural-hazards.html">NASA EONET Live Wildfires, Cyclones &amp; Hazard API</a></h3>
+    <p>Extract near-real-time global wildfires, severe storms, volcanic eruptions, floods, landslides, and sea/lake ice events with WGS84 coordinates, magnitudes, and IRWIN/JTWC sources via the official NASA EONET v3 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nasa-eonet-natural-hazards.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nasa-eonet-natural-hazards" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="usgs-earthquakes-catastrophe.html">USGS Global Seismic &amp; Catastrophe Underwriting API</a></h3>
+    <p>Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="usgs-earthquakes-catastrophe.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 90 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.002.1",
+    "event": "Winter Weather Advisory",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Winter Weather Advisory issued December 17 at 9:41AM PST until December 20 at 10:00AM PST by NWS Seattle WA",
+    "areaDesc": "Olympics",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "WAZ328"
+    ],
+    "effective": "2026-12-17T17:41:00+00:00",
+    "onset": "2026-12-18T18:00:00+00:00",
+    "expires": "2026-12-18T01:45:00+00:00",
+    "description": "* WHAT...Snow expected. Total snow accumulations of 7 to 12 inches. * WHERE...Olympics. * WHEN...From 10 AM Friday to 10 AM PST Sunday. * IMPACTS...Travel could be very difficult to impossible. * ADDITIONAL DETAILS...Periods of snow Friday into Friday evening, with another round of heavier snow Saturday night. Snowfall accumulations of 1 to 2 feet are expected for the highest peaks of the Olympics.",
+    "instruction": "Slow down and use caution while traveling. The latest road conditions for the state you are calling from can be obtained by calling 5 1 1.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.002.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.001.2",
+    "event": "Winter Storm Warning",
+    "severity": "Severe",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Winter Storm Warning issued December 17 at 9:41AM PST until December 20 at 4:00PM PST by NWS Seattle WA",
+    "areaDesc": "Cascades of Whatcom and Skagit Counties; Cascades of Snohomish and Northern King Counties; Cascades of Southern King County; Cascades of Pierce and Lewis Counties",
+    "affectedZonesCount": 4,
+    "ugcGeocodes": [
+      "WAZ301",
+      "WAZ302",
+      "WAZ303",
+      "WAZ304"
+    ],
+    "effective": "2026-12-17T17:41:00+00:00",
+    "onset": "2026-12-18T00:00:00+00:00",
+    "expires": "2026-12-18T01:45:00+00:00",
+    "description": "* WHAT...Heavy snow expected For elevations above 3, 500 feet. Total snow accumulations between 1 and 3 feet. Winds gusting as high as 45 mph. * WHERE...Cascades of Snohomish and Northern King Counties, Cascades of Whatcom and Skagit Counties, Cascades of Pierce and Lewis Counties, and Cascades of Southern King County. * WHEN...From 4 PM this afternoon to 4 PM PST Sunday. * IMPACTS...Travel could be very difficult. Gusty winds could bring down tree branches. * ADDITIONAL DETAILS...Periods of heavy snow are expected Friday night into Saturday morning and again on Sunday.",
+    "instruction": "If you must travel, keep an extra flashlight, food, and water in your vehicle in case of an emergency. The latest road conditions for the state you are calling from can be obtained by calling 5 1 1.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.359e58bdf15002156f92baee272c52f94d4ce717.001.2",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.003.1",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Gray ME",
+    "headline": "Small Craft Advisory issued December 17 at 12:40PM EST until December 17 at 7:00PM EST by NWS Gray ME",
+    "areaDesc": "Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "ANZ154"
+    ],
+    "effective": "2026-12-17T17:40:00+00:00",
+    "onset": "2026-12-17T17:40:00+00:00",
+    "expires": "2026-12-18T00:00:00+00:00",
+    "description": "* WHAT...Seas 3 to 6 ft. * WHERE...Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM. * WHEN...Until 7 PM EST this evening. * IMPACTS...Conditions will be hazardous to small craft.",
+    "instruction": "Inexperienced mariners, especially those operating smaller vessels, should avoid navigating in hazardous conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.003.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.002.1",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Gray ME",
+    "headline": "Small Craft Advisory issued December 17 at 12:40PM EST until December 18 at 12:00AM EST by NWS Gray ME",
+    "areaDesc": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM",
+    "affectedZonesCount": 2,
+    "ugcGeocodes": [
+      "ANZ150",
+      "ANZ152"
+    ],
+    "effective": "2026-12-17T17:40:00+00:00",
+    "onset": "2026-12-17T17:40:00+00:00",
+    "expires": "2026-12-18T05:00:00+00:00",
+    "description": "* WHAT...Seas 5 to 8 ft. * WHERE...Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM and Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM. * WHEN...Until midnight EST tonight. * IMPACTS...Conditions will be hazardous to small craft.",
+    "instruction": "Inexperienced mariners, especially those operating smaller vessels, should avoid navigating in hazardous conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.002.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.001.1",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Gray ME",
+    "headline": "Small Craft Advisory issued December 17 at 12:40PM EST until December 17 at 1:00PM EST by NWS Gray ME",
+    "areaDesc": "Penobscot Bay; Casco Bay",
+    "affectedZonesCount": 2,
+    "ugcGeocodes": [
+      "ANZ151",
+      "ANZ153"
+    ],
+    "effective": "2026-12-17T17:40:00+00:00",
+    "onset": "2026-12-17T17:40:00+00:00",
+    "expires": "2026-12-17T18:45:00+00:00",
+    "description": null,
+    "instruction": null,
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.27f5479e296ef8b09ed2680117647784c2c79575.001.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.565867c2f442bb97cca8972f506845a1532899a5.002.1",
+    "event": "Winter Weather Advisory",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 17 at 8:35AM AKST until December 17 at 9:00AM AKST by NWS Anchorage AK",
+    "areaDesc": "Thompson Pass",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "AKZ732"
+    ],
+    "effective": "2026-12-17T17:35:00+00:00",
+    "onset": "2026-12-17T17:35:00+00:00",
+    "expires": "2026-12-17T18:45:00+00:00",
+    "description": "Snow and winds have diminished through the pass, leading to improving visibilities. There may still be some localized areas of blowing snow near the top of the pass.",
+    "instruction": null,
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.565867c2f442bb97cca8972f506845a1532899a5.002.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.001.1",
+    "event": "Winter Storm Watch",
+    "severity": "Severe",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "category": "Met",
+    "senderName": "NWS Pendleton OR",
+    "headline": "Winter Storm Watch issued December 17 at 9:29AM PST until December 22 at 4:00AM PST by NWS Pendleton OR",
+    "areaDesc": "East Slopes of the Oregon Cascades",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "ORZ509"
+    ],
+    "effective": "2026-12-17T17:29:00+00:00",
+    "onset": "2026-12-20T12:00:00+00:00",
+    "expires": "2026-12-18T07:00:00+00:00",
+    "description": "* WHAT...Heavy snow possible. Total snow accumulations between 3 and 6 inches possible. Winds could gust as high as 40 mph. * WHERE...East Slopes of the Oregon Cascades. * WHEN...From late Saturday night through late Monday night. * IMPACTS...Moderate snowfall with periods of heavy snowfall rates will combine with low visibility to create very difficult driving conditions. Gusty winds could bring down tree branches.",
+    "instruction": "Persons should delay all travel if possible. If travel is absolutely necessary, drive with extreme caution and be prepared for sudden changes in visibility. Leave plenty of room between you and the motorist ahead of you, and allow extra time to reach your destination. Avoid sudden braking or acceleration, and be especially cautious on hills or when making turns. Make sure your car is winterized and in good working order. Persons should consider delaying all travel. If travel is absolutely necessary, drive with extreme caution. Consider taking a winter storm kit along with you, including...",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.001.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.002.1",
+    "event": "Winter Storm Watch",
+    "severity": "Severe",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "category": "Met",
+    "senderName": "NWS Pendleton OR",
+    "headline": "Winter Storm Watch issued December 17 at 9:29AM PST until December 20 at 4:00PM PST by NWS Pendleton OR",
+    "areaDesc": "Upper Slopes of the Eastern Washington Cascades Crest; Lower Slopes of the Eastern Washington Cascades Crest",
+    "affectedZonesCount": 2,
+    "ugcGeocodes": [
+      "WAZ522",
+      "WAZ523"
+    ],
+    "effective": "2026-12-17T17:29:00+00:00",
+    "onset": "2026-12-18T12:00:00+00:00",
+    "expires": "2026-12-18T07:00:00+00:00",
+    "description": "* WHAT...Heavy snow possible. Total snow accumulations of one to three feet possible. Winds could gust as high as 50 mph. * WHERE...Upper and Lower Slopes of the Eastern Washington Cascades Crest. * WHEN...From late tonight through Sunday afternoon. * IMPACTS...Heavy snowfall and very low visibility will create extremely dangerous driving conditions. Gusty winds could bring down tree branches. * ADDITIONAL DETAILS...Heaviest snowfall is currently forecast Friday evening through Sunday morning.",
+    "instruction": "Persons should consider delaying all travel. If travel is absolutely necessary, drive with extreme caution. Consider taking a winter storm kit along with you, including such items as tire chains, booster cables, flashlight, shovel, blankets and extra clothing. Also take water, a first aid kit, and anything else that would help you survive in case you become stranded.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d369b92be953bb57ac2a1c5e2d167cbf28fd2ed8.002.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.1",
+    "event": "Gale Warning",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Warning issued December 17 at 9:22AM PST until December 17 at 10:00PM PST by NWS Seattle WA",
+    "areaDesc": "East Entrance U.S. Waters Strait Of Juan De Fuca",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "PZZ132"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T18:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the Gale Warning, southeast winds 25 to 35 kt. For the Gale Watch, southwest winds 25 to 35 kt possible. * WHERE...East Entrance U. S. Waters Strait Of Juan De Fuca. * WHEN...For the Gale Warning, from 10 AM this morning to 10 PM PST this evening. For the Gale Watch, from this evening through Friday morning. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.1",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Small Craft Advisory issued December 17 at 9:22AM PST until December 17 at 10:00AM PST by NWS Seattle WA",
+    "areaDesc": "Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm",
+    "affectedZonesCount": 3,
+    "ugcGeocodes": [
+      "PZZ150",
+      "PZZ153",
+      "PZZ156"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T17:22:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 10 to 15 ft. For the Gale Warning, south winds 25 to 35 kt and seas 14 to 19 ft. For the second Small Craft Advisory, southwest winds 20 to 30 kt and seas 12 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater out to 10 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.2",
+    "event": "Gale Warning",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Warning issued December 17 at 9:22AM PST until December 17 at 9:00PM PST by NWS Seattle WA",
+    "areaDesc": "Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm",
+    "affectedZonesCount": 3,
+    "ugcGeocodes": [
+      "PZZ150",
+      "PZZ153",
+      "PZZ156"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T18:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 10 to 15 ft. For the Gale Warning, south winds 25 to 35 kt and seas 14 to 19 ft. For the second Small Craft Advisory, southwest winds 20 to 30 kt and seas 12 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater out to 10 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.2",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.2",
+    "event": "Gale Warning",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Warning issued December 17 at 9:22AM PST until December 17 at 9:00PM PST by NWS Seattle WA",
+    "areaDesc": "Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm",
+    "affectedZonesCount": 3,
+    "ugcGeocodes": [
+      "PZZ170",
+      "PZZ173",
+      "PZZ176"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T18:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 12 to 17 ft. For the Gale Warning, south winds 25 to 35 kt and seas 15 to 19 ft. For the second Small Craft Advisory, west winds 15 to 25 kt and seas 15 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater 10 to 60 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.2",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.1",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Small Craft Advisory issued December 17 at 9:22AM PST until December 17 at 10:00AM PST by NWS Seattle WA",
+    "areaDesc": "Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm",
+    "affectedZonesCount": 3,
+    "ugcGeocodes": [
+      "PZZ170",
+      "PZZ173",
+      "PZZ176"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T17:22:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 12 to 17 ft. For the Gale Warning, south winds 25 to 35 kt and seas 15 to 19 ft. For the second Small Craft Advisory, west winds 15 to 25 kt and seas 15 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater 10 to 60 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.3",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Small Craft Advisory issued December 17 at 9:22AM PST until December 18 at 4:00AM PST by NWS Seattle WA",
+    "areaDesc": "Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm",
+    "affectedZonesCount": 3,
+    "ugcGeocodes": [
+      "PZZ150",
+      "PZZ153",
+      "PZZ156"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-18T05:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 10 to 15 ft. For the Gale Warning, south winds 25 to 35 kt and seas 14 to 19 ft. For the second Small Craft Advisory, southwest winds 20 to 30 kt and seas 12 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater out to 10 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.001.3",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.3",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Small Craft Advisory issued December 17 at 9:22AM PST until December 18 at 4:00AM PST by NWS Seattle WA",
+    "areaDesc": "Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm",
+    "affectedZonesCount": 3,
+    "ugcGeocodes": [
+      "PZZ170",
+      "PZZ173",
+      "PZZ176"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-18T05:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the first Small Craft Advisory, south winds 15 to 25 kt and seas 12 to 17 ft. For the Gale Warning, south winds 25 to 35 kt and seas 15 to 19 ft. For the second Small Craft Advisory, west winds 15 to 25 kt and seas 15 to 17 ft. * WHERE...Coastal Waters from Cape Flattery to Cape Shoalwater 10 to 60 nm. * WHEN...For the first Small Craft Advisory, until 10 AM PST this morning. For the Gale Warning, from 10 AM this morning to 9 PM PST this evening. For the second Small Craft Advisory, from 9 PM this evening to 4 AM PST Friday. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.002.3",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.004.1",
+    "event": "Gale Warning",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Warning issued December 17 at 9:22AM PST until December 17 at 9:00PM PST by NWS Seattle WA",
+    "areaDesc": "West Entrance U.S. Waters Strait Of Juan De Fuca",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "PZZ130"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T18:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...South winds 20 to 30 kt with gusts up to 35 kt and seas 7 to 12 ft. * WHERE...West Entrance U. S. Waters Strait Of Juan De Fuca. * WHEN...From 10 AM this morning to 9 PM PST this evening. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.004.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.2",
+    "event": "Gale Watch",
+    "severity": "Moderate",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Watch issued December 17 at 9:22AM PST until December 18 at 7:00AM PST by NWS Seattle WA",
+    "areaDesc": "East Entrance U.S. Waters Strait Of Juan De Fuca",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "PZZ132"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-18T06:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...For the Gale Warning, southeast winds 25 to 35 kt. For the Gale Watch, southwest winds 25 to 35 kt possible. * WHERE...East Entrance U. S. Waters Strait Of Juan De Fuca. * WHEN...For the Gale Warning, from 10 AM this morning to 10 PM PST this evening. For the Gale Watch, from this evening through Friday morning. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.003.2",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.007.1",
+    "event": "Small Craft Advisory",
+    "severity": "Minor",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Small Craft Advisory issued December 17 at 9:22AM PST until December 18 at 4:00AM PST by NWS Seattle WA",
+    "areaDesc": "Grays Harbor Bar",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "PZZ110"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T17:22:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...Combined seas building to 13 to 15 feet. Bar conditions rough becoming severe. Maximum ebb currents will occur around 1030 AM Thursday, 1015 PM Thursday, and 1115 AM Friday. * WHERE...Grays Harbor Bar. * WHEN...Until 4 AM PST Friday. * IMPACTS...Conditions will be hazardous to small craft especially when navigating in or near harbor entrances.",
+    "instruction": "A Small Craft Advisory for rough bar means that wave conditions are expected to be hazardous to small craft in or near harbor entrances.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.007.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.005.1",
+    "event": "Gale Warning",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Warning issued December 17 at 9:22AM PST until December 18 at 12:00AM PST by NWS Seattle WA",
+    "areaDesc": "Northern Inland Waters Including The San Juan Islands",
+    "affectedZonesCount": 1,
+    "ugcGeocodes": [
+      "PZZ133"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T18:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...Southeast winds 25 to 35 kt. * WHERE...Northern Inland Waters Including The San Juan Islands. * WHEN...From 10 AM this morning to midnight PST tonight. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.005.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  },
+  {
+    "alertId": "urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.006.1",
+    "event": "Gale Warning",
+    "severity": "Moderate",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "category": "Met",
+    "senderName": "NWS Seattle WA",
+    "headline": "Gale Warning issued December 17 at 9:22AM PST until December 18 at 12:00AM PST by NWS Seattle WA",
+    "areaDesc": "Admiralty Inlet; Puget Sound and Hood Canal",
+    "affectedZonesCount": 2,
+    "ugcGeocodes": [
+      "PZZ134",
+      "PZZ135"
+    ],
+    "effective": "2026-12-17T17:22:00+00:00",
+    "onset": "2026-12-17T18:00:00+00:00",
+    "expires": "2026-12-18T01:30:00+00:00",
+    "description": "* WHAT...South winds 25 to 35 kt. * WHERE...Admiralty Inlet and Puget Sound and Hood Canal. * WHEN...From 10 AM this morning to midnight PST tonight. * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.",
+    "instruction": "A Gale Warning means winds of 34 to 47 knots are imminent or occurring. Operating a vessel in gale conditions requires experience and properly equipped vessels. It is highly recommended that mariners without the proper experience seek safe harbor prior to the onset of gale conditions.",
+    "alertUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9fcea7dc77e2feae29ef16ea703eec7910f183ae.006.1",
+    "scrapedAt": "2026-12-17T17:42:37.147265+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'nws-active-weather-alerts-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

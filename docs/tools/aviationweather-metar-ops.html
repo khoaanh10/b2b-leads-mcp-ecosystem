@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviation Weather METAR Airport Ops &amp; Flight Categories API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live airport METAR/SPECI weather reports, flight categories (VFR, MVFR, IFR, LIFR), wind, visibility, and barometric pressure directly from the official US NOAA/NWS Aviation Weather Center API with freshest-observation deduplication. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/aviationweather-metar-ops.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aviation Weather METAR Airport Ops &amp; Flight Categories API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live airport METAR/SPECI weather reports, flight categories (VFR, MVFR, IFR, LIFR), wind, visibility, and barometric pressure directly from the official US NOAA/NWS Aviation Weather Center API with freshest-observation deduplication. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/aviationweather-metar-ops.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aviation Weather METAR Airport Ops &amp; Flight Categories API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live airport METAR/SPECI weather reports, flight categories (VFR, MVFR, IFR, LIFR), wind, visibility, and barometric pressure directly from the official US NOAA/NWS Aviation Weather Center API with freshest-observation deduplication. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Aviation Weather METAR Airport Ops & Flight Categories API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live airport METAR/SPECI weather reports, flight categories (VFR, MVFR, IFR, LIFR), wind, visibility, and barometric pressure directly from the official US NOAA/NWS Aviation Weather Center API with freshest-observation deduplication.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/aviationweather-metar-ops.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/aviationweather-metar-ops"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Aviation Weather METAR Airport Ops & Flight Categories API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Aviation Weather METAR Airport Ops & Flight Categories API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/aviationweather-metar-ops straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">90 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>aviationweather-metar-ops</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Aviation Weather METAR Airport Ops &amp; Flight Categories API</h1>
+      <p class="hero-subtitle">Extract live airport METAR/SPECI weather reports, flight categories (VFR, MVFR, IFR, LIFR), wind, visibility, and barometric pressure directly from the official US NOAA/NWS Aviation Weather Center API with freshest-observation deduplication.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/aviationweather-metar-ops" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/aviationweather-metar-ops</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Global Cargo &amp; Hub ICAO Batching — Defaults to 25 major global hubs (KJFK, KLAX, KORD, KMEM, KSDF, EGLL, EDDF, VHHH, RJTT, etc.) chunked automatically in batches of 50 ICAO IDs.</li><li>Regional Geographic Bounding Box (bbox) Sweep — Clear airportCodes to sweep all reporting weather stations within any minLat,minLon,maxLat,maxLon bounding box.</li><li>Freshest-Observation Deduplication &amp; Flight Category Filters — Keeps only the newest METAR/SPECI per icaoId over hoursBack and filters by ALL, VFR, MVFR, or IFR_OR_WORSE.</li><li>Aviation Edge-Case Normalization — Cleanly parses variable winds (VRB), fractional visibilities, negative airfield elevations (e.g. EHAM), sea-level pressure, and HTTP 204 empty responses.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/aviationweather-metar-ops</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>icaoId</th><th>airportName</th><th>flightCategory</th><th>tempC</th><th>windSpeedKt</th><th>visibilityRaw</th><th>reportTime</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="KJFK">KJFK</td><td class="cell-truncate" title="New York/JF Kennedy Intl, NY, US">New York/JF Kennedy Intl, NY, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="6.1">6.1</td><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KLAX">KLAX</td><td class="cell-truncate" title="Los Angeles Intl, CA, US">Los Angeles Intl, CA, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="16.7">16.7</td><td class="cell-truncate" title="6">6</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KORD">KORD</td><td class="cell-truncate" title="Chicago/O&#x27;Hare Intl, IL, US">Chicago/O&#x27;Hare Intl, IL, US</td><td class="cell-truncate" title="IFR">IFR</td><td class="cell-truncate" title="0.6">0.6</td><td class="cell-truncate" title="6">6</td><td class="cell-truncate" title="2.5">2.5</td><td class="cell-truncate" title="2026-12-17T17:19:00+00:00">2026-12-17T17:19:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KATL">KATL</td><td class="cell-truncate" title="Atlanta/Hartsfield-Jackson Intl, GA, US">Atlanta/Hartsfield-Jackson Intl, GA, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="10">10</td><td class="cell-truncate" title="13">13</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KDFW">KDFW</td><td class="cell-truncate" title="Dallas-Ft Worth Intl, TX, US">Dallas-Ft Worth Intl, TX, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="10">10</td><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KDEN">KDEN</td><td class="cell-truncate" title="Denver Intl, CO, US">Denver Intl, CO, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="7.8">7.8</td><td class="cell-truncate" title="14">14</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KSFO">KSFO</td><td class="cell-truncate" title="San Francisco Intl, CA, US">San Francisco Intl, CA, US</td><td class="cell-truncate" title="IFR">IFR</td><td class="cell-truncate" title="11.1">11.1</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KSEA">KSEA</td><td class="cell-truncate" title="Seattle-Tacoma Intl, WA, US">Seattle-Tacoma Intl, WA, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="7.8">7.8</td><td class="cell-truncate" title="7">7</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KMIA">KMIA</td><td class="cell-truncate" title="Miami Intl, FL, US">Miami Intl, FL, US</td><td class="cell-truncate" title="IFR">IFR</td><td class="cell-truncate" title="22.2">22.2</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KBOS">KBOS</td><td class="cell-truncate" title="Boston/Logan Intl, MA, US">Boston/Logan Intl, MA, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="5.6">5.6</td><td class="cell-truncate" title="9">9</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KIAH">KIAH</td><td class="cell-truncate" title="Houston/Bush Intl, TX, US">Houston/Bush Intl, TX, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="13.9">13.9</td><td class="cell-truncate" title="8">8</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="KEWR">KEWR</td><td class="cell-truncate" title="Newark Intl, NJ, US">Newark Intl, NJ, US</td><td class="cell-truncate" title="VFR">VFR</td><td class="cell-truncate" title="5.6">5.6</td><td class="cell-truncate" title="3">3</td><td class="cell-truncate" title="10+">10+</td><td class="cell-truncate" title="2026-12-17T17:00:00+00:00">2026-12-17T17:00:00+00:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;icaoId&quot;: &quot;KJFK&quot;,
+    &quot;airportName&quot;: &quot;New York/JF Kennedy Intl, NY, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 6.1,
+    &quot;dewpointC&quot;: -3.9,
+    &quot;windDirDeg&quot;: 250,
+    &quot;windSpeedKt&quot;: 3,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1025.1,
+    &quot;seaLevelPressureHpa&quot;: 1024.8,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 40.6392,
+    &quot;longitude&quot;: -73.7639,
+    &quot;elevationM&quot;: 3,
+    &quot;rawMetar&quot;: &quot;METAR KJFK 171651Z 25003KT 10SM FEW045 FEW250 06/M04 A3027 RMK AO2 SLP248 T00611039&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KJFK&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KLAX&quot;,
+    &quot;airportName&quot;: &quot;Los Angeles Intl, CA, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 16.7,
+    &quot;dewpointC&quot;: -2.8,
+    &quot;windDirDeg&quot;: 70,
+    &quot;windSpeedKt&quot;: 6,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1020.1,
+    &quot;seaLevelPressureHpa&quot;: 1019.8,
+    &quot;cloudCoverSummary&quot;: &quot;CLR&quot;,
+    &quot;latitude&quot;: 33.9382,
+    &quot;longitude&quot;: -118.3866,
+    &quot;elevationM&quot;: 30,
+    &quot;rawMetar&quot;: &quot;METAR KLAX 171653Z 07006KT 10SM CLR 17/M03 A3012 RMK AO2 SLP198 T01671028 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KLAX&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KORD&quot;,
+    &quot;airportName&quot;: &quot;Chicago/O&#x27;Hare Intl, IL, US&quot;,
+    &quot;flightCategory&quot;: &quot;IFR&quot;,
+    &quot;tempC&quot;: 0.6,
+    &quot;dewpointC&quot;: -1.1,
+    &quot;windDirDeg&quot;: 290,
+    &quot;windSpeedKt&quot;: 6,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;2.5&quot;,
+    &quot;altimeterHpa&quot;: 1014,
+    &quot;seaLevelPressureHpa&quot;: null,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 41.9602,
+    &quot;longitude&quot;: -87.9316,
+    &quot;elevationM&quot;: 202,
+    &quot;rawMetar&quot;: &quot;SPECI KORD 171719Z 29006KT 2 1/2SM -SN BR BKN008 OVC016 01/M01 A2994 RMK AO2 P0000 T00061011&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:19:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KORD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KATL&quot;,
+    &quot;airportName&quot;: &quot;Atlanta/Hartsfield-Jackson Intl, GA, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 10,
+    &quot;dewpointC&quot;: -2.2,
+    &quot;windDirDeg&quot;: 170,
+    &quot;windSpeedKt&quot;: 13,
+    &quot;windGustKt&quot;: 20,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1021.8,
+    &quot;seaLevelPressureHpa&quot;: 1022.2,
+    &quot;cloudCoverSummary&quot;: &quot;BKN&quot;,
+    &quot;latitude&quot;: 33.6297,
+    &quot;longitude&quot;: -84.4422,
+    &quot;elevationM&quot;: 309,
+    &quot;rawMetar&quot;: &quot;METAR KATL 171652Z 17013G20KT 10SM BKN032 BKN048 BKN085 10/M02 A3017 RMK AO2 SLP222 MDT CU SW-NW DSNT ALQDS T01001022 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KATL&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KDFW&quot;,
+    &quot;airportName&quot;: &quot;Dallas-Ft Worth Intl, TX, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 10,
+    &quot;dewpointC&quot;: 0.6,
+    &quot;windDirDeg&quot;: 320,
+    &quot;windSpeedKt&quot;: 8,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1028.5,
+    &quot;seaLevelPressureHpa&quot;: 1028.3,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 32.8974,
+    &quot;longitude&quot;: -97.022,
+    &quot;elevationM&quot;: 168,
+    &quot;rawMetar&quot;: &quot;METAR KDFW 171653Z 32008KT 10SM FEW250 10/01 A3037 RMK AO2 SLP283 T01000006&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KDFW&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KDEN&quot;,
+    &quot;airportName&quot;: &quot;Denver Intl, CO, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 7.8,
+    &quot;dewpointC&quot;: -15.6,
+    &quot;windDirDeg&quot;: 200,
+    &quot;windSpeedKt&quot;: 14,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1016.3,
+    &quot;seaLevelPressureHpa&quot;: 1017.1,
+    &quot;cloudCoverSummary&quot;: &quot;SCT&quot;,
+    &quot;latitude&quot;: 39.8466,
+    &quot;longitude&quot;: -104.6562,
+    &quot;elevationM&quot;: 1656,
+    &quot;rawMetar&quot;: &quot;METAR KDEN 171653Z 20014KT 10SM FEW140 SCT220 08/M16 A3001 RMK AO2 SLP171 T00781156&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KDEN&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KSFO&quot;,
+    &quot;airportName&quot;: &quot;San Francisco Intl, CA, US&quot;,
+    &quot;flightCategory&quot;: &quot;IFR&quot;,
+    &quot;tempC&quot;: 11.1,
+    &quot;dewpointC&quot;: 9.4,
+    &quot;windDirDeg&quot;: 0,
+    &quot;windSpeedKt&quot;: 0,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1025.8,
+    &quot;seaLevelPressureHpa&quot;: 1025.7,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 37.6196,
+    &quot;longitude&quot;: -122.3656,
+    &quot;elevationM&quot;: 2,
+    &quot;rawMetar&quot;: &quot;METAR KSFO 171656Z 00000KT 10SM FEW005 OVC009 11/09 A3029 RMK AO2 SLP257 T01110094 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KSFO&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KSEA&quot;,
+    &quot;airportName&quot;: &quot;Seattle-Tacoma Intl, WA, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 7.8,
+    &quot;dewpointC&quot;: 5,
+    &quot;windDirDeg&quot;: 190,
+    &quot;windSpeedKt&quot;: 7,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1024.1,
+    &quot;seaLevelPressureHpa&quot;: 1024.9,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 47.4447,
+    &quot;longitude&quot;: -122.3144,
+    &quot;elevationM&quot;: 115,
+    &quot;rawMetar&quot;: &quot;METAR KSEA 171653Z 19007KT 10SM SCT044 BKN100 OVC150 08/05 A3024 RMK AO2 SLP249 T00780050&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KSEA&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KMIA&quot;,
+    &quot;airportName&quot;: &quot;Miami Intl, FL, US&quot;,
+    &quot;flightCategory&quot;: &quot;IFR&quot;,
+    &quot;tempC&quot;: 22.2,
+    &quot;dewpointC&quot;: 21.7,
+    &quot;windDirDeg&quot;: 0,
+    &quot;windSpeedKt&quot;: 0,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;8&quot;,
+    &quot;altimeterHpa&quot;: 1018.7,
+    &quot;seaLevelPressureHpa&quot;: null,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 25.7881,
+    &quot;longitude&quot;: -80.3169,
+    &quot;elevationM&quot;: 1,
+    &quot;rawMetar&quot;: &quot;SPECI KMIA 171700Z 00000KT 8SM -RA BKN009 OVC020 22/22 A3008 RMK AO2 P0000 T02220217 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KMIA&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KBOS&quot;,
+    &quot;airportName&quot;: &quot;Boston/Logan Intl, MA, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 5.6,
+    &quot;dewpointC&quot;: -6.7,
+    &quot;windDirDeg&quot;: 300,
+    &quot;windSpeedKt&quot;: 9,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1023.5,
+    &quot;seaLevelPressureHpa&quot;: 1023.3,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 42.3606,
+    &quot;longitude&quot;: -71.0097,
+    &quot;elevationM&quot;: 4,
+    &quot;rawMetar&quot;: &quot;METAR KBOS 171654Z 30009KT 10SM FEW250 06/M07 A3022 RMK AO2 SLP233 T00561067&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KBOS&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KIAH&quot;,
+    &quot;airportName&quot;: &quot;Houston/Bush Intl, TX, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 13.9,
+    &quot;dewpointC&quot;: 3.3,
+    &quot;windDirDeg&quot;: 360,
+    &quot;windSpeedKt&quot;: 8,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1028.5,
+    &quot;seaLevelPressureHpa&quot;: 1028.3,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 29.9844,
+    &quot;longitude&quot;: -95.3607,
+    &quot;elevationM&quot;: 27,
+    &quot;rawMetar&quot;: &quot;METAR KIAH 171653Z 36008KT 10SM FEW250 14/03 A3037 RMK AO2 SLP283 T01390033&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KIAH&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KEWR&quot;,
+    &quot;airportName&quot;: &quot;Newark Intl, NJ, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 5.6,
+    &quot;dewpointC&quot;: -4.4,
+    &quot;windDirDeg&quot;: null,
+    &quot;windSpeedKt&quot;: 3,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1024.8,
+    &quot;seaLevelPressureHpa&quot;: 1024.5,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 40.6828,
+    &quot;longitude&quot;: -74.1692,
+    &quot;elevationM&quot;: 2,
+    &quot;rawMetar&quot;: &quot;METAR KEWR 171651Z VRB03KT 10SM FEW045 FEW250 06/M04 A3026 RMK AO2 SLP245 T00561044 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KEWR&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KLAS&quot;,
+    &quot;airportName&quot;: &quot;Las Vegas/Reid Intl, NV, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 7.8,
+    &quot;dewpointC&quot;: -4.4,
+    &quot;windDirDeg&quot;: 0,
+    &quot;windSpeedKt&quot;: 0,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1025.5,
+    &quot;seaLevelPressureHpa&quot;: 1025.5,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 36.0719,
+    &quot;longitude&quot;: -115.1634,
+    &quot;elevationM&quot;: 662,
+    &quot;rawMetar&quot;: &quot;METAR KLAS 171656Z 00000KT 10SM FEW250 08/M04 A3028 RMK AO2 SLP255 T00781044&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KLAS&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KPHX&quot;,
+    &quot;airportName&quot;: &quot;Phoenix/Sky Harbor Intl, AZ, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 11.7,
+    &quot;dewpointC&quot;: -0.6,
+    &quot;windDirDeg&quot;: 0,
+    &quot;windSpeedKt&quot;: 0,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1021.8,
+    &quot;seaLevelPressureHpa&quot;: 1020.9,
+    &quot;cloudCoverSummary&quot;: &quot;CLR&quot;,
+    &quot;latitude&quot;: 33.4278,
+    &quot;longitude&quot;: -112.0037,
+    &quot;elevationM&quot;: 338,
+    &quot;rawMetar&quot;: &quot;METAR KPHX 171651Z 00000KT 10SM CLR 12/M01 A3017 RMK AO2 SLP209 T01171006&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KPHX&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KMEM&quot;,
+    &quot;airportName&quot;: &quot;Memphis Intl, TN, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 11.1,
+    &quot;dewpointC&quot;: 3.3,
+    &quot;windDirDeg&quot;: 280,
+    &quot;windSpeedKt&quot;: 11,
+    &quot;windGustKt&quot;: 19,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1022.4,
+    &quot;seaLevelPressureHpa&quot;: 1022.4,
+    &quot;cloudCoverSummary&quot;: &quot;SCT&quot;,
+    &quot;latitude&quot;: 35.0564,
+    &quot;longitude&quot;: -89.9864,
+    &quot;elevationM&quot;: 78,
+    &quot;rawMetar&quot;: &quot;METAR KMEM 171654Z 28011G19KT 10SM SCT028 11/03 A3019 RMK AO2 SLP224 T01110033 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KMEM&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;KSDF&quot;,
+    &quot;airportName&quot;: &quot;Louisville Intl, KY, US&quot;,
+    &quot;flightCategory&quot;: &quot;IFR&quot;,
+    &quot;tempC&quot;: 2.2,
+    &quot;dewpointC&quot;: 1.1,
+    &quot;windDirDeg&quot;: 160,
+    &quot;windSpeedKt&quot;: 6,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;9&quot;,
+    &quot;altimeterHpa&quot;: 1017.4,
+    &quot;seaLevelPressureHpa&quot;: null,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 38.1774,
+    &quot;longitude&quot;: -85.7308,
+    &quot;elevationM&quot;: 146,
+    &quot;rawMetar&quot;: &quot;SPECI KSDF 171658Z 16006KT 9SM -RA OVC009 02/01 A3004 RMK AO2 SNE57 P0000 T00220011&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T16:58:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=KSDF&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;PANC&quot;,
+    &quot;airportName&quot;: &quot;Anchorage Intl, AK, US&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: -2.8,
+    &quot;dewpointC&quot;: -7.8,
+    &quot;windDirDeg&quot;: 10,
+    &quot;windSpeedKt&quot;: 9,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;9&quot;,
+    &quot;altimeterHpa&quot;: 969.9,
+    &quot;seaLevelPressureHpa&quot;: null,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 61.1691,
+    &quot;longitude&quot;: -150.0277,
+    &quot;elevationM&quot;: 39,
+    &quot;rawMetar&quot;: &quot;SPECI PANC 171711Z 01009KT 9SM -SN BKN049 OVC070 M03/M08 A2864 RMK AO2 FZRAE11SNB11 P0000 I1000 T10281078 $&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:11:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=PANC&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;CYYZ&quot;,
+    &quot;airportName&quot;: &quot;Toronto/Pearson Intl, ON, CA&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 2,
+    &quot;dewpointC&quot;: -3,
+    &quot;windDirDeg&quot;: 170,
+    &quot;windSpeedKt&quot;: 6,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;10+&quot;,
+    &quot;altimeterHpa&quot;: 1019,
+    &quot;seaLevelPressureHpa&quot;: 1020,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 43.679,
+    &quot;longitude&quot;: -79.629,
+    &quot;elevationM&quot;: 171,
+    &quot;rawMetar&quot;: &quot;METAR CYYZ 171700Z 17006KT 130V200 10SM SCT038 OVC130 02/M03 A3009 RMK SC3AC5 SLP200&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=CYYZ&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;EGLL&quot;,
+    &quot;airportName&quot;: &quot;London/Heathrow Intl, EN, GB&quot;,
+    &quot;flightCategory&quot;: &quot;VFR&quot;,
+    &quot;tempC&quot;: 9,
+    &quot;dewpointC&quot;: 7,
+    &quot;windDirDeg&quot;: 170,
+    &quot;windSpeedKt&quot;: 10,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;6+&quot;,
+    &quot;altimeterHpa&quot;: 1003,
+    &quot;seaLevelPressureHpa&quot;: null,
+    &quot;cloudCoverSummary&quot;: &quot;FEW&quot;,
+    &quot;latitude&quot;: 51.477,
+    &quot;longitude&quot;: -0.461,
+    &quot;elevationM&quot;: 26,
+    &quot;rawMetar&quot;: &quot;METAR EGLL 171720Z COR AUTO 17010KT 140V240 9999 FEW018 09/07 Q1003 NOSIG&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:20:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=EGLL&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  },
+  {
+    &quot;icaoId&quot;: &quot;LFPG&quot;,
+    &quot;airportName&quot;: &quot;Paris/De Gaulle Arpt, ID, FR&quot;,
+    &quot;flightCategory&quot;: &quot;MVFR&quot;,
+    &quot;tempC&quot;: 10,
+    &quot;dewpointC&quot;: 8,
+    &quot;windDirDeg&quot;: 160,
+    &quot;windSpeedKt&quot;: 7,
+    &quot;windGustKt&quot;: null,
+    &quot;visibilityRaw&quot;: &quot;6+&quot;,
+    &quot;altimeterHpa&quot;: 1009,
+    &quot;seaLevelPressureHpa&quot;: null,
+    &quot;cloudCoverSummary&quot;: &quot;OVC&quot;,
+    &quot;latitude&quot;: 49.015,
+    &quot;longitude&quot;: 2.534,
+    &quot;elevationM&quot;: 107,
+    &quot;rawMetar&quot;: &quot;METAR LFPG 171700Z 16007KT 9999 OVC010 10/08 Q1009 TEMPO 4000 -RADZ&quot;,
+    &quot;reportTime&quot;: &quot;2026-12-17T17:00:00+00:00&quot;,
+    &quot;aviationWeatherUrl&quot;: &quot;https://aviationweather.gov/data/metar/?ids=LFPG&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:32:06.559339+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/aviationweather-metar-ops</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~aviationweather-metar-ops/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;airportCodes&quot;: [&quot;KJFK&quot;, &quot;KLAX&quot;, &quot;KORD&quot;, &quot;KATL&quot;, &quot;KDFW&quot;, &quot;KDEN&quot;, &quot;KSFO&quot;, &quot;KSEA&quot;, &quot;KMIA&quot;, &quot;KBOS&quot;, &quot;KIAH&quot;, &quot;KEWR&quot;, &quot;KLAS&quot;, &quot;KPHX&quot;, &quot;KMEM&quot;, &quot;KSDF&quot;, &quot;PANC&quot;, &quot;CYYZ&quot;, &quot;EGLL&quot;, &quot;LFPG&quot;, &quot;EDDF&quot;, &quot;EHAM&quot;, &quot;OMDB&quot;, &quot;VHHH&quot;, &quot;RJTT&quot;], &quot;bbox&quot;: &quot;&quot;, &quot;flightCategoryFilter&quot;: &quot;ALL&quot;, &quot;hoursBack&quot;: 3, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;airportCodes&quot;: [
+    &quot;KJFK&quot;,
+    &quot;KLAX&quot;,
+    &quot;KORD&quot;,
+    &quot;KATL&quot;,
+    &quot;KDFW&quot;,
+    &quot;KDEN&quot;,
+    &quot;KSFO&quot;,
+    &quot;KSEA&quot;,
+    &quot;KMIA&quot;,
+    &quot;KBOS&quot;,
+    &quot;KIAH&quot;,
+    &quot;KEWR&quot;,
+    &quot;KLAS&quot;,
+    &quot;KPHX&quot;,
+    &quot;KMEM&quot;,
+    &quot;KSDF&quot;,
+    &quot;PANC&quot;,
+    &quot;CYYZ&quot;,
+    &quot;EGLL&quot;,
+    &quot;LFPG&quot;,
+    &quot;EDDF&quot;,
+    &quot;EHAM&quot;,
+    &quot;OMDB&quot;,
+    &quot;VHHH&quot;,
+    &quot;RJTT&quot;
+  ],
+  &quot;bbox&quot;: &quot;&quot;,
+  &quot;flightCategoryFilter&quot;: &quot;ALL&quot;,
+  &quot;hoursBack&quot;: 3,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/aviationweather-metar-ops&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;airportCodes&quot;: [
+    &quot;KJFK&quot;,
+    &quot;KLAX&quot;,
+    &quot;KORD&quot;,
+    &quot;KATL&quot;,
+    &quot;KDFW&quot;,
+    &quot;KDEN&quot;,
+    &quot;KSFO&quot;,
+    &quot;KSEA&quot;,
+    &quot;KMIA&quot;,
+    &quot;KBOS&quot;,
+    &quot;KIAH&quot;,
+    &quot;KEWR&quot;,
+    &quot;KLAS&quot;,
+    &quot;KPHX&quot;,
+    &quot;KMEM&quot;,
+    &quot;KSDF&quot;,
+    &quot;PANC&quot;,
+    &quot;CYYZ&quot;,
+    &quot;EGLL&quot;,
+    &quot;LFPG&quot;,
+    &quot;EDDF&quot;,
+    &quot;EHAM&quot;,
+    &quot;OMDB&quot;,
+    &quot;VHHH&quot;,
+    &quot;RJTT&quot;
+  ],
+  &quot;bbox&quot;: &quot;&quot;,
+  &quot;flightCategoryFilter&quot;: &quot;ALL&quot;,
+  &quot;hoursBack&quot;: 3,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/aviationweather-metar-ops&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~aviationweather-metar-ops/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;airportCodes&quot;: [
+    &quot;KJFK&quot;,
+    &quot;KLAX&quot;,
+    &quot;KORD&quot;,
+    &quot;KATL&quot;,
+    &quot;KDFW&quot;,
+    &quot;KDEN&quot;,
+    &quot;KSFO&quot;,
+    &quot;KSEA&quot;,
+    &quot;KMIA&quot;,
+    &quot;KBOS&quot;,
+    &quot;KIAH&quot;,
+    &quot;KEWR&quot;,
+    &quot;KLAS&quot;,
+    &quot;KPHX&quot;,
+    &quot;KMEM&quot;,
+    &quot;KSDF&quot;,
+    &quot;PANC&quot;,
+    &quot;CYYZ&quot;,
+    &quot;EGLL&quot;,
+    &quot;LFPG&quot;,
+    &quot;EDDF&quot;,
+    &quot;EHAM&quot;,
+    &quot;OMDB&quot;,
+    &quot;VHHH&quot;,
+    &quot;RJTT&quot;
+  ],
+  &quot;bbox&quot;: &quot;&quot;,
+  &quot;flightCategoryFilter&quot;: &quot;ALL&quot;,
+  &quot;hoursBack&quot;: 3,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run aviationweather-metar-ops&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~aviationweather-metar-ops/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;airportCodes&quot;: [
+        &quot;KJFK&quot;,
+        &quot;KLAX&quot;,
+        &quot;KORD&quot;,
+        &quot;KATL&quot;,
+        &quot;KDFW&quot;,
+        &quot;KDEN&quot;,
+        &quot;KSFO&quot;,
+        &quot;KSEA&quot;,
+        &quot;KMIA&quot;,
+        &quot;KBOS&quot;,
+        &quot;KIAH&quot;,
+        &quot;KEWR&quot;,
+        &quot;KLAS&quot;,
+        &quot;KPHX&quot;,
+        &quot;KMEM&quot;,
+        &quot;KSDF&quot;,
+        &quot;PANC&quot;,
+        &quot;CYYZ&quot;,
+        &quot;EGLL&quot;,
+        &quot;LFPG&quot;,
+        &quot;EDDF&quot;,
+        &quot;EHAM&quot;,
+        &quot;OMDB&quot;,
+        &quot;VHHH&quot;,
+        &quot;RJTT&quot;
+      ],
+      &quot;bbox&quot;: &quot;&quot;,
+      &quot;flightCategoryFilter&quot;: &quot;ALL&quot;,
+      &quot;hoursBack&quot;: 3,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/aviationweather-metar-ops&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>aviationweather-metar-ops</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">airportCodes</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;KJFK&quot;, &quot;KLAX&quot;, &quot;KORD&quot;, &quot;KATL&quot;, &quot;KDFW&quot;, &quot;KDEN&quot;, &quot;KSFO&quot;, &quot;KSEA&quot;, &quot;KMIA&quot;, &quot;KBOS&quot;, &quot;KIAH&quot;, &quot;KEWR&quot;, &quot;KLAS&quot;, &quot;KPHX&quot;, &quot;KMEM&quot;, &quot;KSDF&quot;, &quot;PANC&quot;, &quot;CYYZ&quot;, &quot;EGLL&quot;, &quot;LFPG&quot;, &quot;EDDF&quot;, &quot;EHAM&quot;, &quot;OMDB&quot;, &quot;VHHH&quot;, &quot;RJTT&quot;]">[&quot;KJFK&quot;, &quot;KLAX&quot;, &quot;KORD&quot;, &quot;KATL&quot;, &quot;KDFW&quot;, &quot;KDEN&quot;, &quot;KSFO&quot;, &quot;KSEA&quot;, &quot;KMIA&quot;, &quot;KBOS&quot;,...</td><td>List of 3-4 character ICAO/station codes (e.g., &#x27;KJFK&#x27;, &#x27;EGLL&#x27;, &#x27;OMDB&#x27;). Automatically batched in chunks of up to 50 stations. Clear this list to use the geographic bounding box (bbox) instead.</td></tr>
+<tr><td class="cell-mono">bbox</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional geographic bounding box formatted as &#x27;minLat,minLon,maxLat,maxLon&#x27; (e.g., &#x27;24,-125,50,-66&#x27; for US CONUS). Used when Airport ICAO Codes is explicitly empty.</td></tr>
+<tr><td class="cell-mono">flightCategoryFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter stations after keeping the latest METAR per airport: ALL, VFR, MVFR, or IFR_OR_WORSE (matches IFR and LIFR low-visibility disruptions).</td></tr>
+<tr><td class="cell-mono">hoursBack</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="3">3</td><td>Hours back to query the Aviation Weather METAR archive (1 to 24). Deduplicated to keep only the freshest observation per airport.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of unique airport METAR records to push to the dataset (1 to 500).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized airport METAR weather record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Aviation Weather METAR Airport Ops &amp; Flight Categories API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Aviation Weather METAR Airport Ops &amp; Flight Categories API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/aviationweather-metar-ops straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Aviation Weather METAR Airport Ops &amp; Flight Categories API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/aviationweather-metar-ops" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 90 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nws-active-weather-alerts.html">NOAA NWS Active Weather Alerts &amp; Warnings API</a></h3>
+    <p>Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nws-active-weather-alerts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nws-active-weather-alerts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nasa-eonet-natural-hazards.html">NASA EONET Live Wildfires, Cyclones &amp; Hazard API</a></h3>
+    <p>Extract near-real-time global wildfires, severe storms, volcanic eruptions, floods, landslides, and sea/lake ice events with WGS84 coordinates, magnitudes, and IRWIN/JTWC sources via the official NASA EONET v3 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nasa-eonet-natural-hazards.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nasa-eonet-natural-hazards" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="usgs-earthquakes-catastrophe.html">USGS Global Seismic &amp; Catastrophe Underwriting API</a></h3>
+    <p>Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="usgs-earthquakes-catastrophe.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 90 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "icaoId": "KJFK",
+    "airportName": "New York/JF Kennedy Intl, NY, US",
+    "flightCategory": "VFR",
+    "tempC": 6.1,
+    "dewpointC": -3.9,
+    "windDirDeg": 250,
+    "windSpeedKt": 3,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1025.1,
+    "seaLevelPressureHpa": 1024.8,
+    "cloudCoverSummary": "FEW",
+    "latitude": 40.6392,
+    "longitude": -73.7639,
+    "elevationM": 3,
+    "rawMetar": "METAR KJFK 171651Z 25003KT 10SM FEW045 FEW250 06/M04 A3027 RMK AO2 SLP248 T00611039",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KJFK",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KLAX",
+    "airportName": "Los Angeles Intl, CA, US",
+    "flightCategory": "VFR",
+    "tempC": 16.7,
+    "dewpointC": -2.8,
+    "windDirDeg": 70,
+    "windSpeedKt": 6,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1020.1,
+    "seaLevelPressureHpa": 1019.8,
+    "cloudCoverSummary": "CLR",
+    "latitude": 33.9382,
+    "longitude": -118.3866,
+    "elevationM": 30,
+    "rawMetar": "METAR KLAX 171653Z 07006KT 10SM CLR 17/M03 A3012 RMK AO2 SLP198 T01671028 $",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KLAX",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KORD",
+    "airportName": "Chicago/O'Hare Intl, IL, US",
+    "flightCategory": "IFR",
+    "tempC": 0.6,
+    "dewpointC": -1.1,
+    "windDirDeg": 290,
+    "windSpeedKt": 6,
+    "windGustKt": null,
+    "visibilityRaw": "2.5",
+    "altimeterHpa": 1014,
+    "seaLevelPressureHpa": null,
+    "cloudCoverSummary": "OVC",
+    "latitude": 41.9602,
+    "longitude": -87.9316,
+    "elevationM": 202,
+    "rawMetar": "SPECI KORD 171719Z 29006KT 2 1/2SM -SN BR BKN008 OVC016 01/M01 A2994 RMK AO2 P0000 T00061011",
+    "reportTime": "2026-12-17T17:19:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KORD",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KATL",
+    "airportName": "Atlanta/Hartsfield-Jackson Intl, GA, US",
+    "flightCategory": "VFR",
+    "tempC": 10,
+    "dewpointC": -2.2,
+    "windDirDeg": 170,
+    "windSpeedKt": 13,
+    "windGustKt": 20,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1021.8,
+    "seaLevelPressureHpa": 1022.2,
+    "cloudCoverSummary": "BKN",
+    "latitude": 33.6297,
+    "longitude": -84.4422,
+    "elevationM": 309,
+    "rawMetar": "METAR KATL 171652Z 17013G20KT 10SM BKN032 BKN048 BKN085 10/M02 A3017 RMK AO2 SLP222 MDT CU SW-NW DSNT ALQDS T01001022 $",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KATL",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KDFW",
+    "airportName": "Dallas-Ft Worth Intl, TX, US",
+    "flightCategory": "VFR",
+    "tempC": 10,
+    "dewpointC": 0.6,
+    "windDirDeg": 320,
+    "windSpeedKt": 8,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1028.5,
+    "seaLevelPressureHpa": 1028.3,
+    "cloudCoverSummary": "FEW",
+    "latitude": 32.8974,
+    "longitude": -97.022,
+    "elevationM": 168,
+    "rawMetar": "METAR KDFW 171653Z 32008KT 10SM FEW250 10/01 A3037 RMK AO2 SLP283 T01000006",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KDFW",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KDEN",
+    "airportName": "Denver Intl, CO, US",
+    "flightCategory": "VFR",
+    "tempC": 7.8,
+    "dewpointC": -15.6,
+    "windDirDeg": 200,
+    "windSpeedKt": 14,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1016.3,
+    "seaLevelPressureHpa": 1017.1,
+    "cloudCoverSummary": "SCT",
+    "latitude": 39.8466,
+    "longitude": -104.6562,
+    "elevationM": 1656,
+    "rawMetar": "METAR KDEN 171653Z 20014KT 10SM FEW140 SCT220 08/M16 A3001 RMK AO2 SLP171 T00781156",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KDEN",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KSFO",
+    "airportName": "San Francisco Intl, CA, US",
+    "flightCategory": "IFR",
+    "tempC": 11.1,
+    "dewpointC": 9.4,
+    "windDirDeg": 0,
+    "windSpeedKt": 0,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1025.8,
+    "seaLevelPressureHpa": 1025.7,
+    "cloudCoverSummary": "OVC",
+    "latitude": 37.6196,
+    "longitude": -122.3656,
+    "elevationM": 2,
+    "rawMetar": "METAR KSFO 171656Z 00000KT 10SM FEW005 OVC009 11/09 A3029 RMK AO2 SLP257 T01110094 $",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KSFO",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KSEA",
+    "airportName": "Seattle-Tacoma Intl, WA, US",
+    "flightCategory": "VFR",
+    "tempC": 7.8,
+    "dewpointC": 5,
+    "windDirDeg": 190,
+    "windSpeedKt": 7,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1024.1,
+    "seaLevelPressureHpa": 1024.9,
+    "cloudCoverSummary": "OVC",
+    "latitude": 47.4447,
+    "longitude": -122.3144,
+    "elevationM": 115,
+    "rawMetar": "METAR KSEA 171653Z 19007KT 10SM SCT044 BKN100 OVC150 08/05 A3024 RMK AO2 SLP249 T00780050",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KSEA",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KMIA",
+    "airportName": "Miami Intl, FL, US",
+    "flightCategory": "IFR",
+    "tempC": 22.2,
+    "dewpointC": 21.7,
+    "windDirDeg": 0,
+    "windSpeedKt": 0,
+    "windGustKt": null,
+    "visibilityRaw": "8",
+    "altimeterHpa": 1018.7,
+    "seaLevelPressureHpa": null,
+    "cloudCoverSummary": "OVC",
+    "latitude": 25.7881,
+    "longitude": -80.3169,
+    "elevationM": 1,
+    "rawMetar": "SPECI KMIA 171700Z 00000KT 8SM -RA BKN009 OVC020 22/22 A3008 RMK AO2 P0000 T02220217 $",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KMIA",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KBOS",
+    "airportName": "Boston/Logan Intl, MA, US",
+    "flightCategory": "VFR",
+    "tempC": 5.6,
+    "dewpointC": -6.7,
+    "windDirDeg": 300,
+    "windSpeedKt": 9,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1023.5,
+    "seaLevelPressureHpa": 1023.3,
+    "cloudCoverSummary": "FEW",
+    "latitude": 42.3606,
+    "longitude": -71.0097,
+    "elevationM": 4,
+    "rawMetar": "METAR KBOS 171654Z 30009KT 10SM FEW250 06/M07 A3022 RMK AO2 SLP233 T00561067",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KBOS",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KIAH",
+    "airportName": "Houston/Bush Intl, TX, US",
+    "flightCategory": "VFR",
+    "tempC": 13.9,
+    "dewpointC": 3.3,
+    "windDirDeg": 360,
+    "windSpeedKt": 8,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1028.5,
+    "seaLevelPressureHpa": 1028.3,
+    "cloudCoverSummary": "FEW",
+    "latitude": 29.9844,
+    "longitude": -95.3607,
+    "elevationM": 27,
+    "rawMetar": "METAR KIAH 171653Z 36008KT 10SM FEW250 14/03 A3037 RMK AO2 SLP283 T01390033",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KIAH",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KEWR",
+    "airportName": "Newark Intl, NJ, US",
+    "flightCategory": "VFR",
+    "tempC": 5.6,
+    "dewpointC": -4.4,
+    "windDirDeg": null,
+    "windSpeedKt": 3,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1024.8,
+    "seaLevelPressureHpa": 1024.5,
+    "cloudCoverSummary": "FEW",
+    "latitude": 40.6828,
+    "longitude": -74.1692,
+    "elevationM": 2,
+    "rawMetar": "METAR KEWR 171651Z VRB03KT 10SM FEW045 FEW250 06/M04 A3026 RMK AO2 SLP245 T00561044 $",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KEWR",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KLAS",
+    "airportName": "Las Vegas/Reid Intl, NV, US",
+    "flightCategory": "VFR",
+    "tempC": 7.8,
+    "dewpointC": -4.4,
+    "windDirDeg": 0,
+    "windSpeedKt": 0,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1025.5,
+    "seaLevelPressureHpa": 1025.5,
+    "cloudCoverSummary": "FEW",
+    "latitude": 36.0719,
+    "longitude": -115.1634,
+    "elevationM": 662,
+    "rawMetar": "METAR KLAS 171656Z 00000KT 10SM FEW250 08/M04 A3028 RMK AO2 SLP255 T00781044",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KLAS",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KPHX",
+    "airportName": "Phoenix/Sky Harbor Intl, AZ, US",
+    "flightCategory": "VFR",
+    "tempC": 11.7,
+    "dewpointC": -0.6,
+    "windDirDeg": 0,
+    "windSpeedKt": 0,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1021.8,
+    "seaLevelPressureHpa": 1020.9,
+    "cloudCoverSummary": "CLR",
+    "latitude": 33.4278,
+    "longitude": -112.0037,
+    "elevationM": 338,
+    "rawMetar": "METAR KPHX 171651Z 00000KT 10SM CLR 12/M01 A3017 RMK AO2 SLP209 T01171006",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KPHX",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KMEM",
+    "airportName": "Memphis Intl, TN, US",
+    "flightCategory": "VFR",
+    "tempC": 11.1,
+    "dewpointC": 3.3,
+    "windDirDeg": 280,
+    "windSpeedKt": 11,
+    "windGustKt": 19,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1022.4,
+    "seaLevelPressureHpa": 1022.4,
+    "cloudCoverSummary": "SCT",
+    "latitude": 35.0564,
+    "longitude": -89.9864,
+    "elevationM": 78,
+    "rawMetar": "METAR KMEM 171654Z 28011G19KT 10SM SCT028 11/03 A3019 RMK AO2 SLP224 T01110033 $",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KMEM",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "KSDF",
+    "airportName": "Louisville Intl, KY, US",
+    "flightCategory": "IFR",
+    "tempC": 2.2,
+    "dewpointC": 1.1,
+    "windDirDeg": 160,
+    "windSpeedKt": 6,
+    "windGustKt": null,
+    "visibilityRaw": "9",
+    "altimeterHpa": 1017.4,
+    "seaLevelPressureHpa": null,
+    "cloudCoverSummary": "OVC",
+    "latitude": 38.1774,
+    "longitude": -85.7308,
+    "elevationM": 146,
+    "rawMetar": "SPECI KSDF 171658Z 16006KT 9SM -RA OVC009 02/01 A3004 RMK AO2 SNE57 P0000 T00220011",
+    "reportTime": "2026-12-17T16:58:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=KSDF",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "PANC",
+    "airportName": "Anchorage Intl, AK, US",
+    "flightCategory": "VFR",
+    "tempC": -2.8,
+    "dewpointC": -7.8,
+    "windDirDeg": 10,
+    "windSpeedKt": 9,
+    "windGustKt": null,
+    "visibilityRaw": "9",
+    "altimeterHpa": 969.9,
+    "seaLevelPressureHpa": null,
+    "cloudCoverSummary": "OVC",
+    "latitude": 61.1691,
+    "longitude": -150.0277,
+    "elevationM": 39,
+    "rawMetar": "SPECI PANC 171711Z 01009KT 9SM -SN BKN049 OVC070 M03/M08 A2864 RMK AO2 FZRAE11SNB11 P0000 I1000 T10281078 $",
+    "reportTime": "2026-12-17T17:11:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=PANC",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "CYYZ",
+    "airportName": "Toronto/Pearson Intl, ON, CA",
+    "flightCategory": "VFR",
+    "tempC": 2,
+    "dewpointC": -3,
+    "windDirDeg": 170,
+    "windSpeedKt": 6,
+    "windGustKt": null,
+    "visibilityRaw": "10+",
+    "altimeterHpa": 1019,
+    "seaLevelPressureHpa": 1020,
+    "cloudCoverSummary": "OVC",
+    "latitude": 43.679,
+    "longitude": -79.629,
+    "elevationM": 171,
+    "rawMetar": "METAR CYYZ 171700Z 17006KT 130V200 10SM SCT038 OVC130 02/M03 A3009 RMK SC3AC5 SLP200",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=CYYZ",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "EGLL",
+    "airportName": "London/Heathrow Intl, EN, GB",
+    "flightCategory": "VFR",
+    "tempC": 9,
+    "dewpointC": 7,
+    "windDirDeg": 170,
+    "windSpeedKt": 10,
+    "windGustKt": null,
+    "visibilityRaw": "6+",
+    "altimeterHpa": 1003,
+    "seaLevelPressureHpa": null,
+    "cloudCoverSummary": "FEW",
+    "latitude": 51.477,
+    "longitude": -0.461,
+    "elevationM": 26,
+    "rawMetar": "METAR EGLL 171720Z COR AUTO 17010KT 140V240 9999 FEW018 09/07 Q1003 NOSIG",
+    "reportTime": "2026-12-17T17:20:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=EGLL",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  },
+  {
+    "icaoId": "LFPG",
+    "airportName": "Paris/De Gaulle Arpt, ID, FR",
+    "flightCategory": "MVFR",
+    "tempC": 10,
+    "dewpointC": 8,
+    "windDirDeg": 160,
+    "windSpeedKt": 7,
+    "windGustKt": null,
+    "visibilityRaw": "6+",
+    "altimeterHpa": 1009,
+    "seaLevelPressureHpa": null,
+    "cloudCoverSummary": "OVC",
+    "latitude": 49.015,
+    "longitude": 2.534,
+    "elevationM": 107,
+    "rawMetar": "METAR LFPG 171700Z 16007KT 9999 OVC010 10/08 Q1009 TEMPO 4000 -RADZ",
+    "reportTime": "2026-12-17T17:00:00+00:00",
+    "aviationWeatherUrl": "https://aviationweather.gov/data/metar/?ids=LFPG",
+    "scrapedAt": "2026-12-17T17:32:06.559339+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'aviationweather-metar-ops-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

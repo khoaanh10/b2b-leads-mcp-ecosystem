@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 85 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 90 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -4514,6 +4514,292 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'deps_dev_openssf_intel',
+    slug: 'deps-dev-openssf-intel',
+    title: 'deps.dev OpenSSF Scorecard & Supply-Chain Risk Intel API',
+    category: 'B2B Enrichment & Security',
+    pricePerItemUsd: 0.003,
+    description:
+      'Query the official Google Open Source Insights (deps.dev API v3) across PyPI, npm, Cargo, Go, Maven, and NuGet for package security advisories, SLSA/publish attestations, dependency graph counts, OpenSSF Scorecard scores, GitHub stars/forks, and OSS-Fuzz coverage ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ecosystem: {
+          type: 'string',
+          description:
+            'Target open-source package ecosystem supported by deps.dev v3: PYPI, NPM, CARGO, GO, MAVEN, or NUGET.',
+          enum: ['PYPI', 'NPM', 'CARGO', 'GO', 'MAVEN', 'NUGET'],
+          default: 'PYPI',
+        },
+        packages: {
+          type: 'array',
+          description:
+            "Package names to inspect in the selected ecosystem (e.g., 'fastapi' for PYPI, '@actions/core' for NPM, 'github.com/gin-gonic/gin' for GO, 'org.apache.logging.log4j:log4j-core' for MAVEN).",
+          items: { type: 'string' },
+          default: [
+            'fastapi',
+            'pydantic',
+            'httpx',
+            'requests',
+            'urllib3',
+            'cryptography',
+            'openai',
+            'anthropic',
+            'pytest',
+            'numpy',
+            'pandas',
+            'torch',
+            'sqlalchemy',
+            'uvicorn',
+            'aiohttp',
+            'celery',
+            'ruff',
+            'mypy',
+            'beautifulsoup4',
+            'lxml',
+            'boto3',
+            'flask',
+          ],
+        },
+        includeDependencies: {
+          type: 'boolean',
+          description:
+            "When enabled, fetches the deps.dev :dependencies graph for each package's default version to compute directDependenciesCount and totalDependenciesCount.",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized package risk records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'openfda_food_enforcement',
+    slug: 'openfda-food-enforcement',
+    title: 'OpenFDA Food Recalls & Enforcement API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US FDA openFDA Food Enforcement Recall API by keyword or Lucene syntax, hazard classification (Class I/II/III), recall status, recalling firm, distribution pattern, and US state ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        classification: {
+          type: 'string',
+          description:
+            "Filter by FDA recall hazard classification (Class I, Class II, Class III) or select 'ALL' to include every classification.",
+          enum: ['ALL', 'Class I', 'Class II', 'Class III'],
+          default: 'ALL',
+        },
+        status: {
+          type: 'string',
+          description:
+            "Filter by FDA food recall enforcement status ('Ongoing', 'Completed', 'Terminated') or select 'ALL' to include every status.",
+          enum: ['ALL', 'Ongoing', 'Completed', 'Terminated'],
+          default: 'ALL',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            'Optional food recall keyword/phrase (e.g., \'listeria\', \'salmonella\', \'undeclared peanut\') or raw openFDA Lucene syntax when a field colon is present (e.g., \'recalling_firm:"Trader Joe" AND distribution_pattern:CA\').',
+          default: '',
+        },
+        stateFilter: {
+          type: 'string',
+          description: "Optional 2-letter US state or territory postal code filter (e.g., 'CA', 'NY', 'TX', 'IL').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized FDA food enforcement recall records to extract and push to the dataset (1 to 2,000).',
+          minimum: 1,
+          maximum: 2000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'nws_active_weather_alerts',
+    slug: 'nws-active-weather-alerts',
+    title: 'NOAA NWS Active Weather Alerts & Warnings API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query the official US National Weather Service (NOAA/NWS) active alerts GeoJSON API for real-time watches, warnings, advisories, severity/urgency/certainty ratings, UGC geocodes, and effective/expiry windows across US states, territories, and marine zones ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        severity: {
+          type: 'string',
+          description:
+            "Filter active NWS alerts by severity level ('ALL', 'Extreme', 'Severe', 'Moderate', 'Minor'). Keep 'ALL' to return all active US weather alerts.",
+          enum: ['ALL', 'Extreme', 'Severe', 'Moderate', 'Minor'],
+          default: 'ALL',
+        },
+        certainty: {
+          type: 'string',
+          description: "Filter active NWS alerts by forecast certainty ('ALL', 'Observed', 'Likely', 'Possible').",
+          enum: ['ALL', 'Observed', 'Likely', 'Possible'],
+          default: 'ALL',
+        },
+        stateCode: {
+          type: 'string',
+          description:
+            "Optional 2-letter US state, territory, or NWS marine zone code (e.g., 'TX', 'CA', 'FL', 'AK', 'PZ'). Leave blank for nationwide active alerts.",
+          default: '',
+        },
+        eventFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring or comma-separated filter applied to alert event names (e.g., 'Tornado Warning', 'Flood', 'Gale Warning').",
+          default: '',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized NWS weather alert records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'coinbase_spot_market',
+    slug: 'coinbase-spot-market',
+    title: 'Coinbase Spot Market Data & Volume API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query live spot market pairs, 24h OHLC prices, 24h percentage change, and 24h/30d spot & RFQ volumes from the official Coinbase Exchange REST API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        quoteCurrency: {
+          type: 'string',
+          description:
+            "Filter spot markets by quote currency ('USD', 'USDC', 'EUR', 'BTC'), or select 'ALL' to include all Coinbase Exchange quote markets.",
+          enum: ['USD', 'USDC', 'EUR', 'BTC', 'ALL'],
+          default: 'USD',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive filter matched against product ID, base currency, or display name (e.g., 'BTC', 'SOL-USD', 'ETH'). Leave empty to rank top liquid pairs.",
+          default: '',
+        },
+        activeOnly: {
+          type: 'boolean',
+          description:
+            "When enabled, returns only actively trading spot pairs (status='online' and trading_disabled=false). Disable to include delisted or halted pairs.",
+          default: true,
+        },
+        minVolume30dUsd: {
+          type: 'number',
+          description:
+            'Minimum 30-day spot trading volume in USD (e.g., 10000000 for $10M+ 30d volume). Set to 0 to include markets of any volume.',
+          minimum: 0,
+          maximum: 10000000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description:
+            'Maximum number of normalized Coinbase spot market records to extract and push to the dataset (1 to 200).',
+          minimum: 1,
+          maximum: 200,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'aviationweather_metar_ops',
+    slug: 'aviationweather-metar-ops',
+    title: 'Aviation Weather METAR Airport Ops & Flight Categories API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Query live airport METAR weather reports, flight categories (VFR/MVFR/IFR/LIFR), temperature, dewpoint, wind speed/gusts, visibility, cloud cover, and altimeter pressure from the official US NOAA/NWS Aviation Weather Center API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        airportCodes: {
+          type: 'array',
+          description:
+            "List of 3-4 character ICAO/station codes (e.g., 'KJFK', 'EGLL', 'OMDB'). Automatically batched in chunks of up to 50 stations. Clear this list to use the geographic bounding box (bbox) instead.",
+          items: { type: 'string' },
+          default: [
+            'KJFK',
+            'KLAX',
+            'KORD',
+            'KATL',
+            'KDFW',
+            'KDEN',
+            'KSFO',
+            'KSEA',
+            'KMIA',
+            'KBOS',
+            'KIAH',
+            'KEWR',
+            'KLAS',
+            'KPHX',
+            'KMEM',
+            'KSDF',
+            'PANC',
+            'CYYZ',
+            'EGLL',
+            'LFPG',
+            'EDDF',
+            'EHAM',
+            'OMDB',
+            'VHHH',
+            'RJTT',
+          ],
+        },
+        bbox: {
+          type: 'string',
+          description:
+            "Optional geographic bounding box formatted as 'minLat,minLon,maxLat,maxLon' (e.g., '24,-125,50,-66' for US CONUS). Used when Airport ICAO Codes is explicitly empty.",
+          default: '',
+        },
+        flightCategoryFilter: {
+          type: 'string',
+          description:
+            'Filter stations after keeping the latest METAR per airport: ALL, VFR, MVFR, or IFR_OR_WORSE (matches IFR and LIFR low-visibility disruptions).',
+          enum: ['ALL', 'VFR', 'MVFR', 'IFR_OR_WORSE'],
+          default: 'ALL',
+        },
+        hoursBack: {
+          type: 'integer',
+          description:
+            'Hours back to query the Aviation Weather METAR archive (1 to 24). Deduplicated to keep only the freshest observation per airport.',
+          minimum: 1,
+          maximum: 24,
+          default: 3,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of unique airport METAR records to push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -4558,7 +4844,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 85 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 90 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -4637,7 +4923,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 87 MCP tool definitions (2 helper meta-tools + 85 Apify Actor tools).
+ * Returns all 92 MCP tool definitions (2 helper meta-tools + 90 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

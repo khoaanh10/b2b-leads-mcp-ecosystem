@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 85 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 90 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 85 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 90 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 85 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 90 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 85 Typed Convenience Methods ---
+    # --- 90 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -2354,9 +2354,122 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def inspect_deps_dev_openssf(
+        self,
+        *,
+        ecosystem: str | None = None,
+        packages: Sequence[str] | None = None,
+        include_dependencies: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``deps-dev-openssf-intel`` for Google deps.dev OpenSSF Scorecard & supply-chain risk intel."""
+        return self.run_actor(
+            "deps-dev-openssf-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                ecosystem=ecosystem,
+                packages=packages,
+                include_dependencies=include_dependencies,
+                max_records=max_records,
+            ),
+        )
+
+    def search_openfda_food_recalls(
+        self,
+        *,
+        classification: str | None = None,
+        status: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``openfda-food-enforcement`` for US FDA food recalls & enforcement actions."""
+        return self.run_actor(
+            "openfda-food-enforcement",
+            _clean_camel_kwargs(
+                extra_input,
+                classification=classification,
+                status=status,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_nws_weather_alerts(
+        self,
+        *,
+        severity: str | None = None,
+        certainty: str | None = None,
+        state_code: str | None = None,
+        event_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``nws-active-weather-alerts`` for live NOAA NWS active weather alerts & warnings."""
+        return self.run_actor(
+            "nws-active-weather-alerts",
+            _clean_camel_kwargs(
+                extra_input,
+                severity=severity,
+                certainty=certainty,
+                state_code=state_code,
+                event_filter=event_filter,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_coinbase_spot_markets(
+        self,
+        *,
+        quote_currency: str | None = None,
+        search_query: str | None = None,
+        active_only: bool | None = None,
+        min_volume_30d_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``coinbase-spot-market`` for Coinbase Exchange live spot markets, OHLC & 24h/30d volumes."""
+        return self.run_actor(
+            "coinbase-spot-market",
+            _clean_camel_kwargs(
+                extra_input,
+                quote_currency=quote_currency,
+                search_query=search_query,
+                active_only=active_only,
+                min_volume_30d_usd=min_volume_30d_usd,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_aviation_metar_weather(
+        self,
+        *,
+        airport_codes: Sequence[str] | None = None,
+        bbox: str | None = None,
+        flight_category_filter: str | None = None,
+        hours_back: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``aviationweather-metar-ops`` for NOAA/NWS airport METAR weather & VFR/IFR flight categories."""
+        return self.run_actor(
+            "aviationweather-metar-ops",
+            _clean_camel_kwargs(
+                extra_input,
+                airport_codes=airport_codes,
+                bbox=bbox,
+                flight_category_filter=flight_category_filter,
+                hours_back=hours_back,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 85 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 90 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -2449,7 +2562,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 85 Async Typed Convenience Methods ---
+    # --- 90 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -4479,6 +4592,119 @@ class AsyncB2BLeadsClient(_BaseClient):
                 access_right=access_right,
                 sort_by=sort_by,
                 min_downloads=min_downloads,
+                max_records=max_records,
+            ),
+        )
+
+    async def inspect_deps_dev_openssf(
+        self,
+        *,
+        ecosystem: str | None = None,
+        packages: Sequence[str] | None = None,
+        include_dependencies: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``deps-dev-openssf-intel`` for Google deps.dev OpenSSF Scorecard & supply-chain risk intel."""
+        return await self.run_actor(
+            "deps-dev-openssf-intel",
+            _clean_camel_kwargs(
+                extra_input,
+                ecosystem=ecosystem,
+                packages=packages,
+                include_dependencies=include_dependencies,
+                max_records=max_records,
+            ),
+        )
+
+    async def search_openfda_food_recalls(
+        self,
+        *,
+        classification: str | None = None,
+        status: str | None = None,
+        search_query: str | None = None,
+        state_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``openfda-food-enforcement`` for US FDA food recalls & enforcement actions."""
+        return await self.run_actor(
+            "openfda-food-enforcement",
+            _clean_camel_kwargs(
+                extra_input,
+                classification=classification,
+                status=status,
+                search_query=search_query,
+                state_filter=state_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_nws_weather_alerts(
+        self,
+        *,
+        severity: str | None = None,
+        certainty: str | None = None,
+        state_code: str | None = None,
+        event_filter: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``nws-active-weather-alerts`` for live NOAA NWS active weather alerts & warnings."""
+        return await self.run_actor(
+            "nws-active-weather-alerts",
+            _clean_camel_kwargs(
+                extra_input,
+                severity=severity,
+                certainty=certainty,
+                state_code=state_code,
+                event_filter=event_filter,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_coinbase_spot_markets(
+        self,
+        *,
+        quote_currency: str | None = None,
+        search_query: str | None = None,
+        active_only: bool | None = None,
+        min_volume_30d_usd: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``coinbase-spot-market`` for Coinbase Exchange live spot markets, OHLC & 24h/30d volumes."""
+        return await self.run_actor(
+            "coinbase-spot-market",
+            _clean_camel_kwargs(
+                extra_input,
+                quote_currency=quote_currency,
+                search_query=search_query,
+                active_only=active_only,
+                min_volume_30d_usd=min_volume_30d_usd,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_aviation_metar_weather(
+        self,
+        *,
+        airport_codes: Sequence[str] | None = None,
+        bbox: str | None = None,
+        flight_category_filter: str | None = None,
+        hours_back: int | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``aviationweather-metar-ops`` for NOAA/NWS airport METAR weather & VFR/IFR flight categories."""
+        return await self.run_actor(
+            "aviationweather-metar-ops",
+            _clean_camel_kwargs(
+                extra_input,
+                airport_codes=airport_codes,
+                bbox=bbox,
+                flight_category_filter=flight_category_filter,
+                hours_back=hours_back,
                 max_records=max_records,
             ),
         )

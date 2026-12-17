@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 85 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 90 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 41 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 34 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 44 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 37 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (41 Ready-to-Import Blueprints)
+## 1. n8n Workflows (44 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -64,10 +64,13 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 39 | [`39-fda-510k-medtech-geckoterminal-alerts.json`](./n8n/39-fda-510k-medtech-geckoterminal-alerts.json) | `openfda-device-510k`, `geckoterminal-dex-pools` | Parallel US FDA 510(k) medical device clearances feed + multi-chain GeckoTerminal v2 trending DEX liquidity pool alerts to Sheets & Slack |
 | 40 | [`40-kraken-vwap-spread-crypto-desk.json`](./n8n/40-kraken-vwap-spread-crypto-desk.json) | `kraken-spot-markets` | Hourly Kraken Pro spot orderbook spreads (`spreadBps`), 24h VWAP divergence, quote volume & trade count crypto desk monitor to Sheets & Slack |
 | 41 | [`41-orcid-biotech-kol-zenodo-radar.json`](./n8n/41-orcid-biotech-kol-zenodo-radar.json) | `orcid-research-scholars`, `zenodo-open-research` | Daily parallel ORCID Public API v3.0 Principal Investigators feed + CERN Zenodo open AI datasets, software & DOIs radar to Sheets & Slack |
+| 42 | [`42-deps-dev-openssf-supply-chain-audit.json`](./n8n/42-deps-dev-openssf-supply-chain-audit.json) | `deps-dev-openssf-intel` | Daily Google `deps.dev` v3 PyPI + npm OpenSSF Scorecard, SLSA provenance, dependency count & advisory supply-chain risk audit to Sheets & Slack |
+| 43 | [`43-nws-aviation-weather-logistics-ops.json`](./n8n/43-nws-aviation-weather-logistics-ops.json) | `nws-active-weather-alerts`, `aviationweather-metar-ops` | Hourly parallel NOAA NWS active severe weather alerts + Aviation Weather Center airport METAR flight categories (`VFR`/`MVFR`/`IFR`/`LIFR`) ops radar to Sheets & Slack |
+| 44 | [`44-coinbase-spot-fda-recalls-digest.json`](./n8n/44-coinbase-spot-fda-recalls-digest.json) | `coinbase-spot-market`, `openfda-food-enforcement` | Daily parallel Coinbase Exchange spot OHLC/volume feeds + ongoing OpenFDA food enforcement recall alerts digest to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (34 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (37 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -105,6 +108,9 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 32 | [`32-openfda-510k-medtech-sales.json`](./make/32-openfda-510k-medtech-sales.json) | `openfda-device-510k` | HTTP -> Iterator -> Router (FDA 510(k) MedTech Leads Sheet + US/RA/CV Device Clearance Slack Alert) |
 | 33 | [`33-orcid-biotech-recruiting-crm.json`](./make/33-orcid-biotech-recruiting-crm.json) | `orcid-research-scholars` | HTTP -> Iterator -> Router (ORCID Biotech Recruiting CRM Sheet + Affiliated Investigator Slack Alert) |
 | 34 | [`34-zenodo-ai-datasets-tracker.json`](./make/34-zenodo-ai-datasets-tracker.json) | `zenodo-open-research` | HTTP -> Iterator -> Router (Zenodo AI Datasets Sheet + Open Dataset / >=50 Downloads Slack Alert) |
+| 35 | [`35-deps-dev-appsec-scorecard-crm.json`](./make/35-deps-dev-appsec-scorecard-crm.json) | `deps-dev-openssf-intel` | HTTP -> Iterator -> Router (`deps.dev` AppSec CRM Sheet + Advisory / Deprecated / Scorecard <7.0 Slack Alert) |
+| 36 | [`36-openfda-food-recall-compliance.json`](./make/36-openfda-food-recall-compliance.json) | `openfda-food-enforcement` | HTTP -> Iterator -> Router (FDA Food Recall Sheet + Class I / Ongoing Recall Slack Alert) |
+| 37 | [`37-nws-weather-claims-dispatch.json`](./make/37-nws-weather-claims-dispatch.json) | `nws-active-weather-alerts` | HTTP -> Iterator -> Router (NWS Claims Dispatch Sheet + Extreme/Severe/Warning Slack Alert) |
 
 ---
 
@@ -126,9 +132,9 @@ Adds a **`B2B Lead Suite (Apify)`** menu directly inside Google Sheets with `Pro
 
 ---
 
-## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (60 APIs)
+## 5. Hard-Protocol Synchronous HTTP Endpoint Reference (65 APIs)
 
-All 60 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
+All 65 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph Actors support zero-config synchronous `POST` calls from **n8n HTTP Request**, **Make HTTP**, **Clay HTTP API Columns**, or **Zapier Webhooks** via:
 
 `POST https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items?token=<APIFY_TOKEN>`
 
@@ -194,8 +200,13 @@ All 60 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph A
 | 58 | `kraken-spot-markets` | `$2.00` | `{"quoteCurrency": "USD", "onlineOnly": true, "sortBy": "TRADES_24H_DESC", "maxRecords": 20}` | [Docs](../docs/tools/kraken-spot-markets.html) · [Store](https://apify.com/murmuring_booth/kraken-spot-markets) |
 | 59 | `orcid-research-scholars` | `$2.00` | `{"searchQuery": "crispr", "requireAffiliation": false, "maxRecords": 20}` | [Docs](../docs/tools/orcid-research-scholars.html) · [Store](https://apify.com/murmuring_booth/orcid-research-scholars) |
 | 60 | `zenodo-open-research` | `$2.00` | `{"searchQuery": "llm benchmark", "resourceType": "ALL", "accessRight": "ALL", "sortBy": "bestmatch", "maxRecords": 20}` | [Docs](../docs/tools/zenodo-open-research.html) · [Store](https://apify.com/murmuring_booth/zenodo-open-research) |
+| 61 | `deps-dev-openssf-intel` | `$3.00` | `{"ecosystem": "PYPI", "packages": ["fastapi", "pydantic", "requests"], "includeDependencies": true, "maxRecords": 20}` | [Docs](../docs/tools/deps-dev-openssf-intel.html) · [Store](https://apify.com/murmuring_booth/deps-dev-openssf-intel) |
+| 62 | `openfda-food-enforcement` | `$2.00` | `{"classification": "ALL", "status": "Ongoing", "searchQuery": "", "stateFilter": "", "maxRecords": 20}` | [Docs](../docs/tools/openfda-food-enforcement.html) · [Store](https://apify.com/murmuring_booth/openfda-food-enforcement) |
+| 63 | `nws-active-weather-alerts` | `$2.00` | `{"severity": "ALL", "certainty": "ALL", "stateCode": "", "eventFilter": "", "maxRecords": 20}` | [Docs](../docs/tools/nws-active-weather-alerts.html) · [Store](https://apify.com/murmuring_booth/nws-active-weather-alerts) |
+| 64 | `coinbase-spot-market` | `$2.00` | `{"quoteCurrency": "USD", "searchQuery": "", "activeOnly": true, "minVolume30dUsd": 0, "maxRecords": 20}` | [Docs](../docs/tools/coinbase-spot-market.html) · [Store](https://apify.com/murmuring_booth/coinbase-spot-market) |
+| 65 | `aviationweather-metar-ops` | `$2.00` | `{"airportCodes": ["KJFK", "KLAX", "KORD", "KMEM", "EGLL"], "bbox": "", "flightCategoryFilter": "ALL", "hoursBack": 3, "maxRecords": 20}` | [Docs](../docs/tools/aviationweather-metar-ops.html) · [Store](https://apify.com/murmuring_booth/aviationweather-metar-ops) |
 
 ---
 
-## Explore All 85 Commercial Actors
+## Explore All 90 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)

@@ -1,15 +1,15 @@
-# B2B Leads & Hard-Protocol Intelligence Ecosystem — 85 Pure-HTTP Apify Actors, MCP Server, Python SDK, n8n/Make/Clay & Google Sheets Add-on
+# B2B Leads & Hard-Protocol Intelligence Ecosystem — 90 Pure-HTTP Apify Actors, MCP Server, Python SDK, n8n/Make/Clay & Google Sheets Add-on
 
-[![Live Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-85_Tool_Docs_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
-[![Apify Store 85 Actors](https://img.shields.io/badge/Apify_Store-85_Pure--HTTP_%26_Hard--Protocol_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
-[![66 Free Live Sample Packs](https://img.shields.io/badge/Free_Sample_Packs-66_Live_CSV_%26_JSON_Datasets-a855f7?style=for-the-badge)](./free-sample-packs/)
+[![Live Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-90_Tool_Docs_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
+[![Apify Store 90 Actors](https://img.shields.io/badge/Apify_Store-90_Pure--HTTP_%26_Hard--Protocol_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
+[![71 Free Live Sample Packs](https://img.shields.io/badge/Free_Sample_Packs-71_Live_CSV_%26_JSON_Datasets-a855f7?style=for-the-badge)](./free-sample-packs/)
 
-Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI (`apify-b2b-leads`)**, **75 n8n & Make.com Workflows** (`41 n8n` + `34 Make`), **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **66 Free Live Sample Packs** powered by **85 fast, pure-HTTP & Hard-Protocol Apify Store Actors** (`25 B2B Lead Actors` + `60 Quantitative Financial, Tender, Compliance & Entity-Graph APIs`) starting at **`$1.00–$4.00` per 1,000 results** — replacing `$200–$2,000/mo` B2B & financial data subscriptions.
+Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI (`apify-b2b-leads`)**, **81 n8n & Make.com Workflows** (`44 n8n` + `37 Make`), **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **71 Free Live Sample Packs** powered by **90 fast, pure-HTTP & Hard-Protocol Apify Store Actors** (`25 B2B Lead Actors` + `65 Quantitative Financial, Tender, Compliance & Entity-Graph APIs`) starting at **`$1.00–$4.00` per 1,000 results** — replacing `$200–$2,000/mo` B2B & financial data subscriptions.
 
 - **Live Interactive Portal, Live Sample Explorer & 15 Deep B2B Playbooks:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/
 - **Interactive MCP Config Generator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/mcp-config-generator.html
 - **B2B Lead ROI & Margin Calculator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/roi-calculator.html
-- **Full 85-Actor Apify Store Catalog:** https://apify.com/murmuring_booth
+- **Full 90-Actor Apify Store Catalog:** https://apify.com/murmuring_booth
 
 ---
 
@@ -17,18 +17,18 @@ Open-source **MCP Server (`@murmuring-booth/b2b-leads-mcp`)**, **Python SDK/CLI 
 
 | Folder | Description | Best For |
 | :--- | :--- | :--- |
-| [`mcp-server/`](./mcp-server/) | Zero-dependency Node.js/ESM MCP Server (`@murmuring-booth/b2b-leads-mcp`) exposing all **85 Actors + 2 discovery/cost tools** (`87` MCP tools) + `smithery.yaml` & `glama.json` | Claude Desktop, Cursor, Windsurf, Antigravity, AI Agents |
-| [`python-sdk/`](./python-sdk/) | Installable Python Sync/Async SDK (`apify-b2b-leads`), CLI (`b2b-leads`), 85 typed methods, CSV/JSONL exporter & OpenAI/Anthropic/LangChain/CrewAI/FastMCP tool generators | Python engineers, quants & AI agent pipelines |
-| [`automation-blueprints/n8n/`](./automation-blueprints/n8n/) | **41 ready-to-import n8n workflow JSONs** for B2B outbound, Kraken Pro VWAP & orderbook spread crypto desk, ORCID biotech KOLs + CERN Zenodo open AI datasets & DOIs, SEC Form C startup crowdfunding raises, FDA 510(k) MedTech clearances + GeckoTerminal multi-chain DEX pools, DexScreener DEX liquidity momentum, HN Who's Hiring + IMF WEO macro forecasts, PyPI AI SDK growth velocity, DefiLlama TVL + NASA EONET catastrophe monitor, NHTSA vehicle recalls & insurance risk, Wikimedia quant attention momentum, SEC DEF 14A proxy & merger vote tracker, Docker Hub + NuGet CVE radar, SEC Schedule 13D/13G activist stake radar, Crates.io Rust + ROR enterprise enrichment, npm maintainer DevRel outreach, SEC 10-K/10-Q + PubChem R&D monitor, SEC S-1 IPO + HuggingFace tracker, OpenFDA Drugs@FDA + FAERS safety monitor, SEC Reg D + GLEIF investor radar, CPSC recalls & DefiLlama + arXiv quant feeds | n8n automation builders & RevOps |
-| [`automation-blueprints/make/`](./automation-blueprints/make/) | **34 ready-to-import Make.com blueprint JSONs** (`$1.00–$4.00/1k` Pay-Per-Event triggers) | Make.com agencies & ops teams |
+| [`mcp-server/`](./mcp-server/) | Zero-dependency Node.js/ESM MCP Server (`@murmuring-booth/b2b-leads-mcp`) exposing all **90 Actors + 2 discovery/cost tools** (`92` MCP tools) + `smithery.yaml` & `glama.json` | Claude Desktop, Cursor, Windsurf, Antigravity, AI Agents |
+| [`python-sdk/`](./python-sdk/) | Installable Python Sync/Async SDK (`apify-b2b-leads`), CLI (`b2b-leads`), 90 typed methods, CSV/JSONL exporter & OpenAI/Anthropic/LangChain/CrewAI/FastMCP tool generators | Python engineers, quants & AI agent pipelines |
+| [`automation-blueprints/n8n/`](./automation-blueprints/n8n/) | **44 ready-to-import n8n workflow JSONs** for B2B outbound, Google `deps.dev` OpenSSF Scorecard supply-chain audits, NOAA NWS active weather alerts + Aviation Weather METAR airport ops, Coinbase Exchange spot OHLC/volume + OpenFDA food enforcement digests, Kraken Pro VWAP & orderbook spread crypto desk, ORCID biotech KOLs + CERN Zenodo open AI datasets & DOIs, SEC Form C startup crowdfunding raises, FDA 510(k) MedTech clearances + GeckoTerminal multi-chain DEX pools, DexScreener DEX liquidity momentum, HN Who's Hiring + IMF WEO macro forecasts, PyPI AI SDK growth velocity, DefiLlama TVL + NASA EONET catastrophe monitor, NHTSA vehicle recalls & insurance risk, Wikimedia quant attention momentum, SEC DEF 14A proxy & merger vote tracker, Docker Hub + NuGet CVE radar, SEC Schedule 13D/13G activist stake radar, Crates.io Rust + ROR enterprise enrichment, npm maintainer DevRel outreach, SEC 10-K/10-Q + PubChem R&D monitor, SEC S-1 IPO + HuggingFace tracker, OpenFDA Drugs@FDA + FAERS safety monitor, SEC Reg D + GLEIF investor radar, CPSC recalls & DefiLlama + arXiv quant feeds | n8n automation builders & RevOps |
+| [`automation-blueprints/make/`](./automation-blueprints/make/) | **37 ready-to-import Make.com blueprint JSONs** (`$1.00–$4.00/1k` Pay-Per-Event triggers) | Make.com agencies & ops teams |
 | [`automation-blueprints/clay/`](./automation-blueprints/clay/) | **10 Clay.com HTTP API enrichment column configs** (`$1.50/1k` vs expensive Clay credits) | Clay outbound agencies |
 | [`automation-blueprints/google-sheets/`](./automation-blueprints/google-sheets/) | 1-paste `Code.gs` Apps Script adding a **B2B Lead Suite** 12-action menu directly inside Google Sheets | Non-coder marketers, recruiters & founders |
-| [`free-sample-packs/`](./free-sample-packs/) | **66 real, live-extracted CSV + JSON sample packs** (`1,387` verified records across B2B leads, Kraken spot markets & spreads, ORCID biotech & academic investigators, CERN Zenodo open AI datasets & DOIs, SEC Form C startup crowdfunding, FDA 510(k) medical device clearances, GeckoTerminal multi-chain DEX pools, DexScreener DEX liquidity pools, IMF WEO macro forecasts, Hacker News Who's Hiring & Show HN launches, PyPI Python downloads, DefiLlama protocols TVL, NASA EONET wildfires & cyclones, NHTSA vehicle recalls, Wikipedia brand attention momentum, RubyGems MFA & maintainers, SEC DEF 14A proxies, Docker Hub container pulls, NuGet .NET packages & CVEs, SEC 13D/13G activist holdings, Crates.io Rust maintainers, ROR research org graphs, npm Registry maintainers, SEC Form 4/13F/8-K/10-K/10-Q/XBRL/Reg D/S-1 IPOs, PubChem pharma compounds, GLEIF LEI, ProPublica 990, Europe PMC, DefiLlama TVL & Yields, CPSC recalls, arXiv preprints, HuggingFace Hub, OSV.dev CVEs, USGS seismic events, OpenFDA Drugs@FDA & FAERS, ClinicalTrials.gov, USAspending, CMS Open Payments, FDIC banks, U.S. Treasury, World Bank & EU TED tenders, NVD/CISA KEV, NIH grants & Wikidata) | Immediate data inspection & testing |
-| [`docs/`](./docs/) | Static SEO Web Portal featuring **85 Actor documentation pages** (`docs/tools/`), **15 GTM playbooks**, live daily B2B signals feed, MCP Config Generator & ROI Calculator | Self-hostable docs & interactive exploration |
+| [`free-sample-packs/`](./free-sample-packs/) | **71 real, live-extracted CSV + JSON sample packs** (`1,487` verified records across B2B leads, `deps.dev` OpenSSF Scorecards, OpenFDA food recalls, NOAA NWS weather alerts, Coinbase spot markets, Aviation Weather METAR airport ops, Kraken spot markets & spreads, ORCID biotech & academic investigators, CERN Zenodo open AI datasets & DOIs, SEC Form C startup crowdfunding, FDA 510(k) medical device clearances, GeckoTerminal multi-chain DEX pools, DexScreener DEX liquidity pools, IMF WEO macro forecasts, Hacker News Who's Hiring & Show HN launches, PyPI Python downloads, DefiLlama protocols TVL, NASA EONET wildfires & cyclones, NHTSA vehicle recalls, Wikipedia brand attention momentum, RubyGems MFA & maintainers, SEC DEF 14A proxies, Docker Hub container pulls, NuGet .NET packages & CVEs, SEC 13D/13G activist holdings, Crates.io Rust maintainers, ROR research org graphs, npm Registry maintainers, SEC Form 4/13F/8-K/10-K/10-Q/XBRL/Reg D/S-1 IPOs, PubChem pharma compounds, GLEIF LEI, ProPublica 990, Europe PMC, DefiLlama TVL & Yields, CPSC recalls, arXiv preprints, HuggingFace Hub, OSV.dev CVEs, USGS seismic events, OpenFDA Drugs@FDA & FAERS, ClinicalTrials.gov, USAspending, CMS Open Payments, FDIC banks, U.S. Treasury, World Bank & EU TED tenders, NVD/CISA KEV, NIH grants & Wikidata) | Immediate data inspection & testing |
+| [`docs/`](./docs/) | Static SEO Web Portal featuring **90 Actor documentation pages** (`docs/tools/`), **15 GTM playbooks**, live daily B2B signals feed, MCP Config Generator & ROI Calculator | Self-hostable docs & interactive exploration |
 
 ---
 
-## 60 Quantitative Financial, Tender, Compliance & Entity-Graph APIs (Hard-Protocol Suite)
+## 65 Quantitative Financial, Tender, Compliance & Entity-Graph APIs (Hard-Protocol Suite)
 
 Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, quant research, GovTech bid intelligence, CISO/SOC triage, ESG/MedTech compliance, R&D grant sourcing, and corporate entity resolution. Every Actor runs synchronously at `https://api.apify.com/v2/acts/murmuring_booth~<slug>/run-sync-get-dataset-items`.
 
@@ -94,6 +94,11 @@ Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, q
 | 83 | `kraken-spot-markets` | Web3 & Social | `$2.00` | Official Kraken Spot Public REST API (`AssetPairs` + `Ticker`) live spot pairs, bid/ask `spreadBps`, 24h OHLCV, `vwap24h`, quote volume, trade counts, `maxLeverageBuy` & `tickSize` | [Docs](./docs/tools/kraken-spot-markets.html) · [Apify](https://apify.com/murmuring_booth/kraken-spot-markets) |
 | 84 | `orcid-research-scholars` | Developer & Research | `$2.00` | Official ORCID Public API v3.0 Expanded Search researcher profiles, ORCID iDs, verified public emails, alternate names & institutional affiliation lists | [Docs](./docs/tools/orcid-research-scholars.html) · [Apify](https://apify.com/murmuring_booth/orcid-research-scholars) |
 | 85 | `zenodo-open-research` | Developer & Research | `$2.00` | Official CERN Zenodo REST API open AI datasets, software artifacts, publications, DOIs, creator ORCIDs, affiliations, file sizes, downloads & plain-text abstracts | [Docs](./docs/tools/zenodo-open-research.html) · [Apify](https://apify.com/murmuring_booth/zenodo-open-research) |
+| 86 | `deps-dev-openssf-intel` | B2B Enrichment & Security | `$3.00` | Official Google Open Source Insights (`deps.dev` API v3) PyPI, npm, Cargo, Go, Maven & NuGet package risk intel: security advisories, SLSA provenance, dependency graph counts, OpenSSF Scorecard scores & OSS-Fuzz tracking | [Docs](./docs/tools/deps-dev-openssf-intel.html) · [Apify](https://apify.com/murmuring_booth/deps-dev-openssf-intel) |
+| 87 | `openfda-food-enforcement` | Compliance & GovTech | `$2.00` | Official US FDA openFDA Food Enforcement API Class I/II/III food recalls, enforcement status, recalling firms, distribution patterns, product quantities, normalized ISO dates & Lucene filtering | [Docs](./docs/tools/openfda-food-enforcement.html) · [Apify](https://apify.com/murmuring_booth/openfda-food-enforcement) |
+| 88 | `nws-active-weather-alerts` | Compliance & GovTech | `$2.00` | Official US NOAA/NWS GeoJSON API real-time severe weather warnings, watches, advisories & marine alerts with severity/certainty filters, UTC timestamps, affected zones & UGC geocodes | [Docs](./docs/tools/nws-active-weather-alerts.html) · [Apify](https://apify.com/murmuring_booth/nws-active-weather-alerts) |
+| 89 | `coinbase-spot-market` | Web3 & Social | `$2.00` | Official Coinbase Exchange Public REST API live spot pairs, 24h OHLC prices, `change24hPct`, USD-normalized 24h/30d spot volumes & institutional RFQ volume metrics | [Docs](./docs/tools/coinbase-spot-market.html) · [Apify](https://apify.com/murmuring_booth/coinbase-spot-market) |
+| 90 | `aviationweather-metar-ops` | Compliance & GovTech | `$2.00` | Official NOAA/NWS Aviation Weather Center METAR/SPECI API global airport weather reports, flight categories (`VFR`/`MVFR`/`IFR`/`LIFR`), wind gusts, visibility & pressure with freshest-observation deduplication | [Docs](./docs/tools/aviationweather-metar-ops.html) · [Apify](https://apify.com/murmuring_booth/aviationweather-metar-ops) |
 
 ---
 
@@ -129,9 +134,9 @@ Pure-HTTP, primary-source API & XML protocol extractors built for hedge funds, q
 
 ---
 
-## 66 Free Live Sample Packs (`./free-sample-packs/`)
+## 71 Free Live Sample Packs (`./free-sample-packs/`)
 
-Inspect **1,387 live-extracted, verified CSV + JSON records** right inside the repo before spending a single Apify credit:
+Inspect **1,487 live-extracted, verified CSV + JSON records** right inside the repo before spending a single Apify credit:
 
 | # | Sample Pack Folder | Rows | Source Actor | Formats |
 |---:|---|---:|---|---|
@@ -201,6 +206,11 @@ Inspect **1,387 live-extracted, verified CSV + JSON records** right inside the r
 | 64 | [`64-kraken-spot-markets`](./free-sample-packs/64-kraken-spot-markets/) | 20 | `kraken-spot-markets` | CSV + JSON |
 | 65 | [`65-orcid-research-scholars`](./free-sample-packs/65-orcid-research-scholars/) | 20 | `orcid-research-scholars` | CSV + JSON |
 | 66 | [`66-zenodo-open-research`](./free-sample-packs/66-zenodo-open-research/) | 20 | `zenodo-open-research` | CSV + JSON |
+| 67 | [`67-deps-dev-openssf-intel`](./free-sample-packs/67-deps-dev-openssf-intel/) | 20 | `deps-dev-openssf-intel` | CSV + JSON |
+| 68 | [`68-openfda-food-enforcement`](./free-sample-packs/68-openfda-food-enforcement/) | 20 | `openfda-food-enforcement` | CSV + JSON |
+| 69 | [`69-nws-active-weather-alerts`](./free-sample-packs/69-nws-active-weather-alerts/) | 20 | `nws-active-weather-alerts` | CSV + JSON |
+| 70 | [`70-coinbase-spot-market`](./free-sample-packs/70-coinbase-spot-market/) | 20 | `coinbase-spot-market` | CSV + JSON |
+| 71 | [`71-aviationweather-metar-ops`](./free-sample-packs/71-aviationweather-metar-ops/) | 20 | `aviationweather-metar-ops` | CSV + JSON |
 
 ---
 
@@ -220,4 +230,4 @@ Inspect **1,387 live-extracted, verified CSV + JSON records** right inside the r
 }
 ```
 
-Get your free Apify API token (includes `$5/mo` free usage to test all 85 Actors immediately) at [console.apify.com](https://console.apify.com) and explore the live catalog at [apify.com/murmuring_booth](https://apify.com/murmuring_booth).
+Get your free Apify API token (includes `$5/mo` free usage to test all 90 Actors immediately) at [console.apify.com](https://console.apify.com) and explore the live catalog at [apify.com/murmuring_booth](https://apify.com/murmuring_booth).

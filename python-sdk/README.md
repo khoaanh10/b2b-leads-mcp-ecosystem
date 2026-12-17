@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **85 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **90 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **85 typed convenience methods:** Full autocomplete for every Actor.
+- **90 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 85 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 90 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 85 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 90 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 85 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 90 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 85 Actors in One Line)
+#### FastMCP Server (All 90 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 85 Actors with Pay-Per-Event pricing
+# List all 90 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 85 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 90 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -234,6 +234,11 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 83 | [`kraken-spot-markets`](https://apify.com/murmuring_booth/kraken-spot-markets) | `$0.0020` | `fetch_kraken_spot_markets` | Official Kraken Spot Public REST API trading pairs, top-of-book bid/ask spreads in bps, 24h OHLCV, VWAP, trade counts, max margin leverage & tick sizes |
 | 84 | [`orcid-research-scholars`](https://apify.com/murmuring_booth/orcid-research-scholars) | `$0.0020` | `search_orcid_scholars` | Official ORCID Public API v3.0 Expanded Search academic researchers, ORCID iDs, public emails, alternate names & institutional affiliations |
 | 85 | [`zenodo-open-research`](https://apify.com/murmuring_booth/zenodo-open-research) | `$0.0020` | `search_zenodo_research` | Official CERN Zenodo REST API open AI datasets, software artifacts, publications, DOIs, creator ORCIDs, affiliations, file sizes & download/view metrics |
+| 86 | [`deps-dev-openssf-intel`](https://apify.com/murmuring_booth/deps-dev-openssf-intel) | `$0.0030` | `inspect_deps_dev_openssf` | Official Google Open Source Insights (deps.dev API v3) package risk intel across PyPI, npm, Cargo, Go, Maven & NuGet with OpenSSF Scorecard, OSS-Fuzz, SLSA attestations, advisories, GitHub stars & dependency counts |
+| 87 | [`openfda-food-enforcement`](https://apify.com/murmuring_booth/openfda-food-enforcement) | `$0.0020` | `search_openfda_food_recalls` | Official US FDA openFDA Food Enforcement Recall API with hazard classifications (Class I/II/III), status, recalling firms, distribution patterns, reasons for recall, ISO dates & IRES links |
+| 88 | [`nws-active-weather-alerts`](https://apify.com/murmuring_booth/nws-active-weather-alerts) | `$0.0020` | `fetch_nws_weather_alerts` | Official US National Weather Service (NOAA/NWS) active alerts GeoJSON API for real-time watches, warnings & advisories with severity, certainty, UGC geocodes & affected zones |
+| 89 | [`coinbase-spot-market`](https://apify.com/murmuring_booth/coinbase-spot-market) | `$0.0020` | `fetch_coinbase_spot_markets` | Official Coinbase Exchange REST API live spot market pairs, 24h OHLC prices, percentage changes, 24h/30d spot & RFQ volumes and USD-normalized liquidity |
+| 90 | [`aviationweather-metar-ops`](https://apify.com/murmuring_booth/aviationweather-metar-ops) | `$0.0020` | `fetch_aviation_metar_weather` | Official US NOAA/NWS Aviation Weather Center API live airport METAR reports, VFR/MVFR/IFR/LIFR flight categories, wind, visibility, pressure, cloud cover & raw METAR strings |
 
 ---
 
