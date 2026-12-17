@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury Buybacks Operations API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons &amp; TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-buybacks-operations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury Buybacks Operations API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons &amp; TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-buybacks-operations.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury Buybacks Operations API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons &amp; TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury Buybacks Operations API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons & TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-buybacks-operations.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-buybacks-operations"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury Buybacks Operations API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury Buybacks Operations API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-buybacks-operations straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">162 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-buybacks-operations</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury Buybacks Operations API</h1>
+      <p class="hero-subtitle">Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons &amp; TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-buybacks-operations" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-buybacks-operations</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official US Treasury Buybacks Fiscal Data API v1 — Extracts live and historical US Treasury securities buyback operations across Liquidity Support and Cash Management programs with zero API keys.</li><li>Program, Security &amp; Maturity Bucket Filtering — Filters server-side by operationTypeFilter, securityTypeFilter (Nominal Coupons, TIPS), operationDate bounds, and case-insensitive maturityFilter (5Y to 7Y, 10Y to 20Y, 20Y to 30Y).</li><li>Computed Bid-to-Accept Demand Ratio — Automatically computes bidToAcceptRatio (totalParAmtOfferedUsd / totalParAmtAcceptedUsd) while coercing &quot;null&quot; sentinels cleanly for pending operations.</li><li>Complete Operation &amp; Settlement Telemetry — Outputs operationDate, settlementDate, EST window timestamps, nbrIssuesEligible, nbrIssuesAccepted, maxParAmtRedeemedUsd, and resultsPdf links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-buybacks-operations</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>operationDate</th><th>operationType</th><th>securityType</th><th>maturityBucket</th><th>maxParAmtRedeemedUsd</th><th>totalParAmtAcceptedUsd</th><th>bidToAcceptRatio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="5Y to 7Y">5Y to 7Y</td><td class="cell-truncate" title="4000000000.0">4000000000.0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="Cash Management">Cash Management</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="1Mo to 2Y">1Mo to 2Y</td><td class="cell-truncate" title="12500000000.0">12500000000.0</td><td class="cell-truncate" title="12500000000.0">12500000000.0</td><td class="cell-truncate" title="2.3084">2.3084</td></tr>
+<tr><td class="cell-truncate" title="2026-12-08">2026-12-08</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="20Y to 30Y">20Y to 30Y</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="910000000.0">910000000.0</td><td class="cell-truncate" title="17.5505">17.5505</td></tr>
+<tr><td class="cell-truncate" title="2026-12-03">2026-12-03</td><td class="cell-truncate" title="Cash Management">Cash Management</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="1Mo to 2Y">1Mo to 2Y</td><td class="cell-truncate" title="12500000000.0">12500000000.0</td><td class="cell-truncate" title="12500000000.0">12500000000.0</td><td class="cell-truncate" title="2.0522">2.0522</td></tr>
+<tr><td class="cell-truncate" title="2026-12-02">2026-12-02</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="10Y to 20Y">10Y to 20Y</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="12.6292">12.6292</td></tr>
+<tr><td class="cell-truncate" title="2026-11-19">2026-11-19</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="7Y to 10Y">7Y to 10Y</td><td class="cell-truncate" title="4000000000.0">4000000000.0</td><td class="cell-truncate" title="254000000.0">254000000.0</td><td class="cell-truncate" title="12.1181">12.1181</td></tr>
+<tr><td class="cell-truncate" title="2026-11-17">2026-11-17</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="20Y to 30Y">20Y to 30Y</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="1183000000.0">1183000000.0</td><td class="cell-truncate" title="3.8445">3.8445</td></tr>
+<tr><td class="cell-truncate" title="2026-11-12">2026-11-12</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="TIPS">TIPS</td><td class="cell-truncate" title="1Y to 10Y">1Y to 10Y</td><td class="cell-truncate" title="750000000.0">750000000.0</td><td class="cell-truncate" title="556000000.0">556000000.0</td><td class="cell-truncate" title="5.7986">5.7986</td></tr>
+<tr><td class="cell-truncate" title="2026-11-05">2026-11-05</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="1Mo to 2Y">1Mo to 2Y</td><td class="cell-truncate" title="4000000000.0">4000000000.0</td><td class="cell-truncate" title="4000000000.0">4000000000.0</td><td class="cell-truncate" title="11.8298">11.8298</td></tr>
+<tr><td class="cell-truncate" title="2026-11-04">2026-11-04</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="10Y to 20Y">10Y to 20Y</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="6.606">6.606</td></tr>
+<tr><td class="cell-truncate" title="2026-10-27">2026-10-27</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="Nominal Coupons">Nominal Coupons</td><td class="cell-truncate" title="20Y to 30Y">20Y to 30Y</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="6000000000.0">6000000000.0</td><td class="cell-truncate" title="1.791">1.791</td></tr>
+<tr><td class="cell-truncate" title="2026-10-21">2026-10-21</td><td class="cell-truncate" title="Liquidity Support">Liquidity Support</td><td class="cell-truncate" title="TIPS">TIPS</td><td class="cell-truncate" title="1Y to 10Y">1Y to 10Y</td><td class="cell-truncate" title="750000000.0">750000000.0</td><td class="cell-truncate" title="750000000.0">750000000.0</td><td class="cell-truncate" title="6.3347">6.3347</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;2026-12-17:Nominal Coupons:5Y to 7Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-17&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-18&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;5Y to 7Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 25,
+    &quot;nbrIssuesAccepted&quot;: null,
+    &quot;maxParAmtRedeemedUsd&quot;: 4000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: null,
+    &quot;totalParAmtAcceptedUsd&quot;: null,
+    &quot;bidToAcceptRatio&quot;: null,
+    &quot;resultsPdf&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:Nominal Coupons:1Mo to 2Y:Cash Management&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-16&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-17&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Cash Management&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;1Mo to 2Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 35,
+    &quot;nbrIssuesAccepted&quot;: 12,
+    &quot;maxParAmtRedeemedUsd&quot;: 12500000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 28855000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 12500000000.0,
+    &quot;bidToAcceptRatio&quot;: 2.3084,
+    &quot;resultsPdf&quot;: &quot;BBR_20261216184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-08:Nominal Coupons:20Y to 30Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-08&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-09&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;20Y to 30Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 36,
+    &quot;nbrIssuesAccepted&quot;: 6,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 15971000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 910000000.0,
+    &quot;bidToAcceptRatio&quot;: 17.5505,
+    &quot;resultsPdf&quot;: &quot;BBR_20261208184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-03:Nominal Coupons:1Mo to 2Y:Cash Management&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-03&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-04&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Cash Management&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;1Mo to 2Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 39,
+    &quot;nbrIssuesAccepted&quot;: 22,
+    &quot;maxParAmtRedeemedUsd&quot;: 12500000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 25653000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 12500000000.0,
+    &quot;bidToAcceptRatio&quot;: 2.0522,
+    &quot;resultsPdf&quot;: &quot;BBR_20261203184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-02:Nominal Coupons:10Y to 20Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-12-02&quot;,
+    &quot;settlementDate&quot;: &quot;2026-12-03&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;10Y to 20Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 42,
+    &quot;nbrIssuesAccepted&quot;: 2,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 75775000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 6000000000.0,
+    &quot;bidToAcceptRatio&quot;: 12.6292,
+    &quot;resultsPdf&quot;: &quot;BBR_20261202184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-19:Nominal Coupons:7Y to 10Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-11-19&quot;,
+    &quot;settlementDate&quot;: &quot;2026-11-20&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;7Y to 10Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 9,
+    &quot;nbrIssuesAccepted&quot;: 2,
+    &quot;maxParAmtRedeemedUsd&quot;: 4000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 3078000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 254000000.0,
+    &quot;bidToAcceptRatio&quot;: 12.1181,
+    &quot;resultsPdf&quot;: &quot;BBR_20261119184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-17:Nominal Coupons:20Y to 30Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-11-17&quot;,
+    &quot;settlementDate&quot;: &quot;2026-11-18&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;20Y to 30Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 35,
+    &quot;nbrIssuesAccepted&quot;: 8,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 4548000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 1183000000.0,
+    &quot;bidToAcceptRatio&quot;: 3.8445,
+    &quot;resultsPdf&quot;: &quot;BBR_20261117184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-12:TIPS:1Y to 10Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-11-12&quot;,
+    &quot;settlementDate&quot;: &quot;2026-11-13&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;TIPS&quot;,
+    &quot;maturityBucket&quot;: &quot;1Y to 10Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 28,
+    &quot;nbrIssuesAccepted&quot;: 8,
+    &quot;maxParAmtRedeemedUsd&quot;: 750000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 3224000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 556000000.0,
+    &quot;bidToAcceptRatio&quot;: 5.7986,
+    &quot;resultsPdf&quot;: &quot;BBR_20261112184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-05:Nominal Coupons:1Mo to 2Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-11-05&quot;,
+    &quot;settlementDate&quot;: &quot;2026-11-06&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;1Mo to 2Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 65,
+    &quot;nbrIssuesAccepted&quot;: 4,
+    &quot;maxParAmtRedeemedUsd&quot;: 4000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 47319000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 4000000000.0,
+    &quot;bidToAcceptRatio&quot;: 11.8298,
+    &quot;resultsPdf&quot;: &quot;BBR_20261105184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-04:Nominal Coupons:10Y to 20Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-11-04&quot;,
+    &quot;settlementDate&quot;: &quot;2026-11-05&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;10Y to 20Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 40,
+    &quot;nbrIssuesAccepted&quot;: 7,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 39636000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 6000000000.0,
+    &quot;bidToAcceptRatio&quot;: 6.606,
+    &quot;resultsPdf&quot;: &quot;BBR_20261104184000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-10-27:Nominal Coupons:20Y to 30Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-10-27&quot;,
+    &quot;settlementDate&quot;: &quot;2026-10-28&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;20Y to 30Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 35,
+    &quot;nbrIssuesAccepted&quot;: 6,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 10746000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 6000000000.0,
+    &quot;bidToAcceptRatio&quot;: 1.791,
+    &quot;resultsPdf&quot;: &quot;BBR_20261027174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-10-21:TIPS:1Y to 10Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-10-21&quot;,
+    &quot;settlementDate&quot;: &quot;2026-10-22&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;TIPS&quot;,
+    &quot;maturityBucket&quot;: &quot;1Y to 10Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 27,
+    &quot;nbrIssuesAccepted&quot;: 8,
+    &quot;maxParAmtRedeemedUsd&quot;: 750000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 4751000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 750000000.0,
+    &quot;bidToAcceptRatio&quot;: 6.3347,
+    &quot;resultsPdf&quot;: &quot;BBR_20261021174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-10-15:Nominal Coupons:10Y to 20Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-10-15&quot;,
+    &quot;settlementDate&quot;: &quot;2026-10-16&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;10Y to 20Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 42,
+    &quot;nbrIssuesAccepted&quot;: 3,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 40836000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 6000000000.0,
+    &quot;bidToAcceptRatio&quot;: 6.806,
+    &quot;resultsPdf&quot;: &quot;BBR_20261015174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-10-08:Nominal Coupons:20Y to 30Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-10-08&quot;,
+    &quot;settlementDate&quot;: &quot;2026-10-09&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;20Y to 30Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 34,
+    &quot;nbrIssuesAccepted&quot;: 10,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 14886000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 6000000000.0,
+    &quot;bidToAcceptRatio&quot;: 2.481,
+    &quot;resultsPdf&quot;: &quot;BBR_20261008174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-10-06:Nominal Coupons:2Y to 3Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-10-06&quot;,
+    &quot;settlementDate&quot;: &quot;2026-10-07&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;2Y to 3Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 33,
+    &quot;nbrIssuesAccepted&quot;: 12,
+    &quot;maxParAmtRedeemedUsd&quot;: 4000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 14763000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 1327000000.0,
+    &quot;bidToAcceptRatio&quot;: 11.1251,
+    &quot;resultsPdf&quot;: &quot;BBR_20261006174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-10-01:Nominal Coupons:10Y to 20Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-10-01&quot;,
+    &quot;settlementDate&quot;: &quot;2026-10-02&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;10Y to 20Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 41,
+    &quot;nbrIssuesAccepted&quot;: 2,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 46391000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 6000000000.0,
+    &quot;bidToAcceptRatio&quot;: 7.7318,
+    &quot;resultsPdf&quot;: &quot;BBR_20261001174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-29:TIPS:1Y to 10Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-09-29&quot;,
+    &quot;settlementDate&quot;: &quot;2026-09-30&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;TIPS&quot;,
+    &quot;maturityBucket&quot;: &quot;1Y to 10Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 28,
+    &quot;nbrIssuesAccepted&quot;: 7,
+    &quot;maxParAmtRedeemedUsd&quot;: 750000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 3981000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 605000000.0,
+    &quot;bidToAcceptRatio&quot;: 6.5802,
+    &quot;resultsPdf&quot;: &quot;BBR_20260929174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-24:Nominal Coupons:20Y to 30Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-09-24&quot;,
+    &quot;settlementDate&quot;: &quot;2026-09-25&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;20Y to 30Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 35,
+    &quot;nbrIssuesAccepted&quot;: 12,
+    &quot;maxParAmtRedeemedUsd&quot;: 6000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 10468000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 4078000000.0,
+    &quot;bidToAcceptRatio&quot;: 2.5669,
+    &quot;resultsPdf&quot;: &quot;BBR_20260924174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-17:Nominal Coupons:7Y to 10Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-09-17&quot;,
+    &quot;settlementDate&quot;: &quot;2026-09-18&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;Nominal Coupons&quot;,
+    &quot;maturityBucket&quot;: &quot;7Y to 10Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 10,
+    &quot;nbrIssuesAccepted&quot;: 6,
+    &quot;maxParAmtRedeemedUsd&quot;: 4000000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 9740000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 2385000000.0,
+    &quot;bidToAcceptRatio&quot;: 4.0839,
+    &quot;resultsPdf&quot;: &quot;BBR_20260917174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-09-15:TIPS:10Y to 30Y:Liquidity Support&quot;,
+    &quot;operationDate&quot;: &quot;2026-09-15&quot;,
+    &quot;settlementDate&quot;: &quot;2026-09-16&quot;,
+    &quot;operationStartTimeEst&quot;: &quot;01:40 PM&quot;,
+    &quot;operationCloseTimeEst&quot;: &quot;02:00 PM&quot;,
+    &quot;operationType&quot;: &quot;Liquidity Support&quot;,
+    &quot;securityType&quot;: &quot;TIPS&quot;,
+    &quot;maturityBucket&quot;: &quot;10Y to 30Y&quot;,
+    &quot;nbrIssuesEligible&quot;: 16,
+    &quot;nbrIssuesAccepted&quot;: 6,
+    &quot;maxParAmtRedeemedUsd&quot;: 500000000.0,
+    &quot;totalParAmtOfferedUsd&quot;: 2088000000.0,
+    &quot;totalParAmtAcceptedUsd&quot;: 500000000.0,
+    &quot;bidToAcceptRatio&quot;: 4.176,
+    &quot;resultsPdf&quot;: &quot;BBR_20260915174000.pdf&quot;,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:59:44.186871+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-buybacks-operations</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-buybacks-operations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;operationTypeFilter&quot;: &quot;ALL&quot;, &quot;securityTypeFilter&quot;: &quot;ALL&quot;, &quot;maturityFilter&quot;: &quot;&quot;, &quot;startDate&quot;: &quot;&quot;, &quot;endDate&quot;: &quot;&quot;, &quot;sortBy&quot;: &quot;DATE_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;operationTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;securityTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;maturityFilter&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-buybacks-operations&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;operationTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;securityTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;maturityFilter&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-buybacks-operations&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-buybacks-operations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;operationTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;securityTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;maturityFilter&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-buybacks-operations&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-buybacks-operations/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;operationTypeFilter&quot;: &quot;ALL&quot;,
+      &quot;securityTypeFilter&quot;: &quot;ALL&quot;,
+      &quot;maturityFilter&quot;: &quot;&quot;,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;,
+      &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-buybacks-operations&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-buybacks-operations</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">operationTypeFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter buyback operations by program type: &#x27;ALL&#x27;, &#x27;Liquidity Support&#x27;, or &#x27;Cash Management&#x27;.</td></tr>
+<tr><td class="cell-mono">securityTypeFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter buyback operations by eligible US Treasury security class: &#x27;ALL&#x27;, &#x27;Nominal Coupons&#x27;, or &#x27;TIPS&#x27;.</td></tr>
+<tr><td class="cell-mono">maturityFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring match against maturity_bucket (e.g., &#x27;5Y to 7Y&#x27;, &#x27;10Y to 20Y&#x27;, &#x27;20Y to 30Y&#x27;, &#x27;1Mo to 2Y&#x27;). Leave blank for all maturity buckets.</td></tr>
+<tr><td class="cell-mono">startDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional inclusive minimum operation_date in YYYY-MM-DD format (e.g., &#x27;2024-05-01&#x27;). Leave blank for no lower date bound.</td></tr>
+<tr><td class="cell-mono">endDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional inclusive maximum operation_date in YYYY-MM-DD format (e.g., &#x27;2026-12-31&#x27;). Leave blank for no upper date bound.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="DATE_DESC">DATE_DESC</td><td>Server-side Fiscal Data sort order: &#x27;DATE_DESC&#x27; (newest operation_date first) or &#x27;DATE_ASC&#x27; (oldest operation_date first).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized US Treasury buyback operation records to extract and push to the dataset (1 to 500).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury Buybacks Operations API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury Buybacks Operations API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-buybacks-operations straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury Buybacks Operations API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-buybacks-operations" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 162 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-mts-outlays.html">US Treasury MTS Table 5 Federal Outlays API</a></h3>
+    <p>Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-mts-outlays.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-mts-outlays" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-debt-auctions.html">US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API</a></h3>
+    <p>Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-debt-auctions.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-debt-auctions" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="fed-h15-interest-rates.html">Federal Reserve H.15 Treasury Yield Curve &amp; Rates API</a></h3>
+    <p>Extract daily US Treasury Constant Maturity yield curve rates (1Mo to 30Yr) and 10Y-2Y curve spread in bps directly from the official Federal Reserve Board H.15 Data Download Program (DDP) CSV endpoint with holiday filtering and ISO date normalization.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="fed-h15-interest-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/fed-h15-interest-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 162 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "2026-12-17:Nominal Coupons:5Y to 7Y:Liquidity Support",
+    "operationDate": "2026-12-17",
+    "settlementDate": "2026-12-18",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "5Y to 7Y",
+    "nbrIssuesEligible": 25,
+    "nbrIssuesAccepted": null,
+    "maxParAmtRedeemedUsd": 4000000000.0,
+    "totalParAmtOfferedUsd": null,
+    "totalParAmtAcceptedUsd": null,
+    "bidToAcceptRatio": null,
+    "resultsPdf": null,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-12-16:Nominal Coupons:1Mo to 2Y:Cash Management",
+    "operationDate": "2026-12-16",
+    "settlementDate": "2026-12-17",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Cash Management",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "1Mo to 2Y",
+    "nbrIssuesEligible": 35,
+    "nbrIssuesAccepted": 12,
+    "maxParAmtRedeemedUsd": 12500000000.0,
+    "totalParAmtOfferedUsd": 28855000000.0,
+    "totalParAmtAcceptedUsd": 12500000000.0,
+    "bidToAcceptRatio": 2.3084,
+    "resultsPdf": "BBR_20261216184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-12-08:Nominal Coupons:20Y to 30Y:Liquidity Support",
+    "operationDate": "2026-12-08",
+    "settlementDate": "2026-12-09",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "20Y to 30Y",
+    "nbrIssuesEligible": 36,
+    "nbrIssuesAccepted": 6,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 15971000000.0,
+    "totalParAmtAcceptedUsd": 910000000.0,
+    "bidToAcceptRatio": 17.5505,
+    "resultsPdf": "BBR_20261208184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-12-03:Nominal Coupons:1Mo to 2Y:Cash Management",
+    "operationDate": "2026-12-03",
+    "settlementDate": "2026-12-04",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Cash Management",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "1Mo to 2Y",
+    "nbrIssuesEligible": 39,
+    "nbrIssuesAccepted": 22,
+    "maxParAmtRedeemedUsd": 12500000000.0,
+    "totalParAmtOfferedUsd": 25653000000.0,
+    "totalParAmtAcceptedUsd": 12500000000.0,
+    "bidToAcceptRatio": 2.0522,
+    "resultsPdf": "BBR_20261203184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-12-02:Nominal Coupons:10Y to 20Y:Liquidity Support",
+    "operationDate": "2026-12-02",
+    "settlementDate": "2026-12-03",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "10Y to 20Y",
+    "nbrIssuesEligible": 42,
+    "nbrIssuesAccepted": 2,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 75775000000.0,
+    "totalParAmtAcceptedUsd": 6000000000.0,
+    "bidToAcceptRatio": 12.6292,
+    "resultsPdf": "BBR_20261202184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-11-19:Nominal Coupons:7Y to 10Y:Liquidity Support",
+    "operationDate": "2026-11-19",
+    "settlementDate": "2026-11-20",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "7Y to 10Y",
+    "nbrIssuesEligible": 9,
+    "nbrIssuesAccepted": 2,
+    "maxParAmtRedeemedUsd": 4000000000.0,
+    "totalParAmtOfferedUsd": 3078000000.0,
+    "totalParAmtAcceptedUsd": 254000000.0,
+    "bidToAcceptRatio": 12.1181,
+    "resultsPdf": "BBR_20261119184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-11-17:Nominal Coupons:20Y to 30Y:Liquidity Support",
+    "operationDate": "2026-11-17",
+    "settlementDate": "2026-11-18",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "20Y to 30Y",
+    "nbrIssuesEligible": 35,
+    "nbrIssuesAccepted": 8,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 4548000000.0,
+    "totalParAmtAcceptedUsd": 1183000000.0,
+    "bidToAcceptRatio": 3.8445,
+    "resultsPdf": "BBR_20261117184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-11-12:TIPS:1Y to 10Y:Liquidity Support",
+    "operationDate": "2026-11-12",
+    "settlementDate": "2026-11-13",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "TIPS",
+    "maturityBucket": "1Y to 10Y",
+    "nbrIssuesEligible": 28,
+    "nbrIssuesAccepted": 8,
+    "maxParAmtRedeemedUsd": 750000000.0,
+    "totalParAmtOfferedUsd": 3224000000.0,
+    "totalParAmtAcceptedUsd": 556000000.0,
+    "bidToAcceptRatio": 5.7986,
+    "resultsPdf": "BBR_20261112184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-11-05:Nominal Coupons:1Mo to 2Y:Liquidity Support",
+    "operationDate": "2026-11-05",
+    "settlementDate": "2026-11-06",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "1Mo to 2Y",
+    "nbrIssuesEligible": 65,
+    "nbrIssuesAccepted": 4,
+    "maxParAmtRedeemedUsd": 4000000000.0,
+    "totalParAmtOfferedUsd": 47319000000.0,
+    "totalParAmtAcceptedUsd": 4000000000.0,
+    "bidToAcceptRatio": 11.8298,
+    "resultsPdf": "BBR_20261105184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-11-04:Nominal Coupons:10Y to 20Y:Liquidity Support",
+    "operationDate": "2026-11-04",
+    "settlementDate": "2026-11-05",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "10Y to 20Y",
+    "nbrIssuesEligible": 40,
+    "nbrIssuesAccepted": 7,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 39636000000.0,
+    "totalParAmtAcceptedUsd": 6000000000.0,
+    "bidToAcceptRatio": 6.606,
+    "resultsPdf": "BBR_20261104184000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-10-27:Nominal Coupons:20Y to 30Y:Liquidity Support",
+    "operationDate": "2026-10-27",
+    "settlementDate": "2026-10-28",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "20Y to 30Y",
+    "nbrIssuesEligible": 35,
+    "nbrIssuesAccepted": 6,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 10746000000.0,
+    "totalParAmtAcceptedUsd": 6000000000.0,
+    "bidToAcceptRatio": 1.791,
+    "resultsPdf": "BBR_20261027174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-10-21:TIPS:1Y to 10Y:Liquidity Support",
+    "operationDate": "2026-10-21",
+    "settlementDate": "2026-10-22",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "TIPS",
+    "maturityBucket": "1Y to 10Y",
+    "nbrIssuesEligible": 27,
+    "nbrIssuesAccepted": 8,
+    "maxParAmtRedeemedUsd": 750000000.0,
+    "totalParAmtOfferedUsd": 4751000000.0,
+    "totalParAmtAcceptedUsd": 750000000.0,
+    "bidToAcceptRatio": 6.3347,
+    "resultsPdf": "BBR_20261021174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-10-15:Nominal Coupons:10Y to 20Y:Liquidity Support",
+    "operationDate": "2026-10-15",
+    "settlementDate": "2026-10-16",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "10Y to 20Y",
+    "nbrIssuesEligible": 42,
+    "nbrIssuesAccepted": 3,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 40836000000.0,
+    "totalParAmtAcceptedUsd": 6000000000.0,
+    "bidToAcceptRatio": 6.806,
+    "resultsPdf": "BBR_20261015174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-10-08:Nominal Coupons:20Y to 30Y:Liquidity Support",
+    "operationDate": "2026-10-08",
+    "settlementDate": "2026-10-09",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "20Y to 30Y",
+    "nbrIssuesEligible": 34,
+    "nbrIssuesAccepted": 10,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 14886000000.0,
+    "totalParAmtAcceptedUsd": 6000000000.0,
+    "bidToAcceptRatio": 2.481,
+    "resultsPdf": "BBR_20261008174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-10-06:Nominal Coupons:2Y to 3Y:Liquidity Support",
+    "operationDate": "2026-10-06",
+    "settlementDate": "2026-10-07",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "2Y to 3Y",
+    "nbrIssuesEligible": 33,
+    "nbrIssuesAccepted": 12,
+    "maxParAmtRedeemedUsd": 4000000000.0,
+    "totalParAmtOfferedUsd": 14763000000.0,
+    "totalParAmtAcceptedUsd": 1327000000.0,
+    "bidToAcceptRatio": 11.1251,
+    "resultsPdf": "BBR_20261006174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-10-01:Nominal Coupons:10Y to 20Y:Liquidity Support",
+    "operationDate": "2026-10-01",
+    "settlementDate": "2026-10-02",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "10Y to 20Y",
+    "nbrIssuesEligible": 41,
+    "nbrIssuesAccepted": 2,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 46391000000.0,
+    "totalParAmtAcceptedUsd": 6000000000.0,
+    "bidToAcceptRatio": 7.7318,
+    "resultsPdf": "BBR_20261001174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-09-29:TIPS:1Y to 10Y:Liquidity Support",
+    "operationDate": "2026-09-29",
+    "settlementDate": "2026-09-30",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "TIPS",
+    "maturityBucket": "1Y to 10Y",
+    "nbrIssuesEligible": 28,
+    "nbrIssuesAccepted": 7,
+    "maxParAmtRedeemedUsd": 750000000.0,
+    "totalParAmtOfferedUsd": 3981000000.0,
+    "totalParAmtAcceptedUsd": 605000000.0,
+    "bidToAcceptRatio": 6.5802,
+    "resultsPdf": "BBR_20260929174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-09-24:Nominal Coupons:20Y to 30Y:Liquidity Support",
+    "operationDate": "2026-09-24",
+    "settlementDate": "2026-09-25",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "20Y to 30Y",
+    "nbrIssuesEligible": 35,
+    "nbrIssuesAccepted": 12,
+    "maxParAmtRedeemedUsd": 6000000000.0,
+    "totalParAmtOfferedUsd": 10468000000.0,
+    "totalParAmtAcceptedUsd": 4078000000.0,
+    "bidToAcceptRatio": 2.5669,
+    "resultsPdf": "BBR_20260924174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-09-17:Nominal Coupons:7Y to 10Y:Liquidity Support",
+    "operationDate": "2026-09-17",
+    "settlementDate": "2026-09-18",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "Nominal Coupons",
+    "maturityBucket": "7Y to 10Y",
+    "nbrIssuesEligible": 10,
+    "nbrIssuesAccepted": 6,
+    "maxParAmtRedeemedUsd": 4000000000.0,
+    "totalParAmtOfferedUsd": 9740000000.0,
+    "totalParAmtAcceptedUsd": 2385000000.0,
+    "bidToAcceptRatio": 4.0839,
+    "resultsPdf": "BBR_20260917174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  },
+  {
+    "recordId": "2026-09-15:TIPS:10Y to 30Y:Liquidity Support",
+    "operationDate": "2026-09-15",
+    "settlementDate": "2026-09-16",
+    "operationStartTimeEst": "01:40 PM",
+    "operationCloseTimeEst": "02:00 PM",
+    "operationType": "Liquidity Support",
+    "securityType": "TIPS",
+    "maturityBucket": "10Y to 30Y",
+    "nbrIssuesEligible": 16,
+    "nbrIssuesAccepted": 6,
+    "maxParAmtRedeemedUsd": 500000000.0,
+    "totalParAmtOfferedUsd": 2088000000.0,
+    "totalParAmtAcceptedUsd": 500000000.0,
+    "bidToAcceptRatio": 4.176,
+    "resultsPdf": "BBR_20260915174000.pdf",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-buybacks/",
+    "scrapedAt": "2026-12-17T18:59:44.186871+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-buybacks-operations-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -194,6 +194,12 @@ EXPECTED_SLUGS = {
     "defillama-fees-revenue",
     "sec-497k-fund-prospectuses",
     "noaa-ndbc-marine-buoys",
+    "usgs-water-streamflow",
+    "treasury-mts-outlays",
+    "defillama-options-volumes",
+    "treasury-buybacks-operations",
+    "sec-n8f-fund-liquidations",
+    "sec-40f-canadian-filings",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -328,20 +334,26 @@ HARD_PROTOCOL_PRICES = {
     "defillama-fees-revenue": 0.002,
     "sec-497k-fund-prospectuses": 0.003,
     "noaa-ndbc-marine-buoys": 0.002,
+    "usgs-water-streamflow": 0.002,
+    "treasury-mts-outlays": 0.002,
+    "defillama-options-volumes": 0.002,
+    "treasury-buybacks-operations": 0.002,
+    "sec-n8f-fund-liquidations": 0.003,
+    "sec-40f-canadian-filings": 0.003,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 156 Actors)
+# 1. Catalog & Client Method Coverage (All 162 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_156_actors() -> None:
-    assert len(ACTORS) == 156
+def test_catalog_contains_all_162_actors() -> None:
+    assert len(ACTORS) == 162
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 156
-    assert len(EXPECTED_SLUGS) == 156
-    assert len(HARD_PROTOCOL_PRICES) == 131
+    assert len({a.method_name for a in ACTORS}) == 162
+    assert len(EXPECTED_SLUGS) == 162
+    assert len(HARD_PROTOCOL_PRICES) == 137
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -352,7 +364,7 @@ def test_catalog_contains_all_156_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_156_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_162_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -390,11 +402,11 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 45
+    assert len(list_actors(category="Financial")) == 49
     assert len(list_actors(category="Healthcare")) == 24
-    assert len(list_actors(category="Government")) == 36
+    assert len(list_actors(category="Government")) == 37
     assert len(list_actors(category="B2B Enrichment")) == 12
-    assert len(list_actors(category="Web & Crypto")) == 16
+    assert len(list_actors(category="Web & Crypto")) == 17
     assert len(list_actors(category="Creator")) == 8
     assert len(list_actors(category="Jobs & Recruiting")) == 3
 
@@ -469,7 +481,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_131_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_137_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1357,8 +1369,56 @@ def test_sync_client_all_131_hard_protocol_methods_mock_transport() -> None:
             min_wind_speed_mps=10.0,
             max_records=10,
         )
+        client.fetch_usgs_water_streamflow(
+            state_code="CA",
+            parameter_type="DISCHARGE_CFS",
+            search_query="SACRAMENTO",
+            min_value=100.0,
+            sort_by="VALUE_DESC",
+            max_records=10,
+        )
+        client.fetch_treasury_mts_outlays(
+            data_type_filter="DETAIL_D",
+            classification_filter="Senate",
+            start_date="2026-01-01",
+            end_date="2026-11-30",
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.fetch_defillama_options_volumes(
+            sort_by="VOLUME_30D_DESC",
+            search_query="Derive",
+            chain_filter="Ethereum",
+            min_volume_30d=100_000.0,
+            max_records=10,
+        )
+        client.fetch_treasury_buybacks_operations(
+            operation_type_filter="Cash Management",
+            security_type_filter="Nominal Coupons",
+            maturity_filter="1Mo to 2Y",
+            start_date="2026-01-01",
+            end_date="2026-12-31",
+            sort_by="DATE_DESC",
+            max_records=10,
+        )
+        client.scrape_sec_n8f_fund_liquidations(
+            form_filter="ALL_N8F",
+            search_query="liquidation",
+            fund_filter="Lord Abbett",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
+        client.scrape_sec_40f_canadian_filings(
+            form_filter="ALL_40F",
+            search_query="Royal Bank",
+            company_filter="ORGANIGRAM",
+            date_range="1y",
+            include_html_summary=True,
+            max_records=10,
+        )
 
-    assert len(requests_log) == 131
+    assert len(requests_log) == 137
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -2586,6 +2646,72 @@ def test_sync_client_all_131_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 10,
             },
         ),
+        (
+            "usgs-water-streamflow",
+            {
+                "stateCode": "CA",
+                "parameterType": "DISCHARGE_CFS",
+                "searchQuery": "SACRAMENTO",
+                "minValue": 100.0,
+                "sortBy": "VALUE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-mts-outlays",
+            {
+                "dataTypeFilter": "DETAIL_D",
+                "classificationFilter": "Senate",
+                "startDate": "2026-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "defillama-options-volumes",
+            {
+                "sortBy": "VOLUME_30D_DESC",
+                "searchQuery": "Derive",
+                "chainFilter": "Ethereum",
+                "minVolume30d": 100_000.0,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "treasury-buybacks-operations",
+            {
+                "operationTypeFilter": "Cash Management",
+                "securityTypeFilter": "Nominal Coupons",
+                "maturityFilter": "1Mo to 2Y",
+                "startDate": "2026-01-01",
+                "endDate": "2026-12-31",
+                "sortBy": "DATE_DESC",
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-n8f-fund-liquidations",
+            {
+                "formFilter": "ALL_N8F",
+                "searchQuery": "liquidation",
+                "fundFilter": "Lord Abbett",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
+        (
+            "sec-40f-canadian-filings",
+            {
+                "formFilter": "ALL_40F",
+                "searchQuery": "Royal Bank",
+                "companyFilter": "ORGANIGRAM",
+                "dateRange": "1y",
+                "includeHtmlSummary": True,
+                "maxRecords": 10,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -3476,9 +3602,57 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 min_wind_speed_mps=0.0,
                 max_records=5,
             )
+            await client.fetch_usgs_water_streamflow(
+                state_code="TX",
+                parameter_type="GAGE_HEIGHT_FT",
+                search_query="1142",
+                min_value=0.0,
+                sort_by="SITE_ASC",
+                max_records=5,
+            )
+            await client.fetch_treasury_mts_outlays(
+                data_type_filter="TOTAL_T",
+                classification_filter="Defense",
+                start_date="2025-01-01",
+                end_date="2026-11-30",
+                sort_by="DATE_ASC",
+                max_records=5,
+            )
+            await client.fetch_defillama_options_volumes(
+                sort_by="VOLUME_24H_DESC",
+                search_query="Paradex",
+                chain_filter="Base",
+                min_volume_30d=0.0,
+                max_records=5,
+            )
+            await client.fetch_treasury_buybacks_operations(
+                operation_type_filter="Liquidity Support",
+                security_type_filter="TIPS",
+                maturity_filter="5Y to 7Y",
+                start_date="2024-05-01",
+                end_date="2026-12-31",
+                sort_by="DATE_ASC",
+                max_records=5,
+            )
+            await client.scrape_sec_n8f_fund_liquidations(
+                form_filter="INITIAL_N_8F",
+                search_query="Merger",
+                fund_filter="Trust",
+                date_range="90d",
+                include_html_summary=False,
+                max_records=5,
+            )
+            await client.scrape_sec_40f_canadian_filings(
+                form_filter="AMENDED_40F_A",
+                search_query="mining",
+                company_filter="BANK OF NOVA SCOTIA",
+                date_range="3y",
+                include_html_summary=False,
+                max_records=5,
+            )
 
     asyncio.run(_run())
-    assert len(captured) == 122
+    assert len(captured) == 128
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -4524,6 +4698,72 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
                 "maxRecords": 5,
             },
         ),
+        (
+            "usgs-water-streamflow",
+            {
+                "stateCode": "TX",
+                "parameterType": "GAGE_HEIGHT_FT",
+                "searchQuery": "1142",
+                "minValue": 0.0,
+                "sortBy": "SITE_ASC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-mts-outlays",
+            {
+                "dataTypeFilter": "TOTAL_T",
+                "classificationFilter": "Defense",
+                "startDate": "2025-01-01",
+                "endDate": "2026-11-30",
+                "sortBy": "DATE_ASC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "defillama-options-volumes",
+            {
+                "sortBy": "VOLUME_24H_DESC",
+                "searchQuery": "Paradex",
+                "chainFilter": "Base",
+                "minVolume30d": 0.0,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "treasury-buybacks-operations",
+            {
+                "operationTypeFilter": "Liquidity Support",
+                "securityTypeFilter": "TIPS",
+                "maturityFilter": "5Y to 7Y",
+                "startDate": "2024-05-01",
+                "endDate": "2026-12-31",
+                "sortBy": "DATE_ASC",
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-n8f-fund-liquidations",
+            {
+                "formFilter": "INITIAL_N_8F",
+                "searchQuery": "Merger",
+                "fundFilter": "Trust",
+                "dateRange": "90d",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
+        (
+            "sec-40f-canadian-filings",
+            {
+                "formFilter": "AMENDED_40F_A",
+                "searchQuery": "mining",
+                "companyFilter": "BANK OF NOVA SCOTIA",
+                "dateRange": "3y",
+                "includeHtmlSummary": False,
+                "maxRecords": 5,
+            },
+        ),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -4584,7 +4824,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 156
+    assert len(openai_tools) == 162
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -4593,7 +4833,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 156
+    assert len(anthropic_tools) == 162
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -4788,13 +5028,25 @@ def test_agent_tool_schemas_and_dispatch() -> None:
             return httpx.Response(200, json=[{"accessionNumber": "0001214659-26-015552", "formType": "497K", "fundTrustName": "WisdomTree Trust", "detectedExpenseHint": "0.68%"}])
         if "noaa-ndbc-marine-buoys" in str(request.url):
             return httpx.Response(200, json=[{"stationId": "44137", "observationTimeUtc": "2026-12-17T18:00:00Z", "waveHeightMeters": 8.5, "windSpeedMps": 13.0}])
+        if "usgs-water-streamflow" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "usgs-11425500-00060", "siteCode": "11425500", "siteName": "SACRAMENTO R A VERONA CA", "latestValue": 7460.0}])
+        if "treasury-mts-outlays" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-11-30:59899401:1.1", "recordDate": "2026-11-30", "classificationDesc": "Senate", "currentMonthNetOutlayUsd": 110447551.67}])
+        if "defillama-options-volumes" in str(request.url):
+            return httpx.Response(200, json=[{"protocolSlug": "derive-v3-options", "name": "Derive V3 Options", "volume24hUsd": 2124751.0, "volume30dUsd": 145364993.0}])
+        if "treasury-buybacks-operations" in str(request.url):
+            return httpx.Response(200, json=[{"recordId": "2026-12-16:Nominal Coupons:1Mo to 2Y:Cash Management", "operationDate": "2026-12-16", "operationType": "Cash Management", "bidToAcceptRatio": 2.3084}])
+        if "sec-n8f-fund-liquidations" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0000930413-26-003638", "formType": "N-8F", "fundName": "LORD ABBETT GLOBAL FUND INC", "detectedDeregReason": "Liquidation"}])
+        if "sec-40f-canadian-filings" in str(request.url):
+            return httpx.Response(200, json=[{"accessionNumber": "0001628280-26-079885", "formType": "40-F", "companyName": "ORGANIGRAM GLOBAL INC.", "primaryTicker": "OGI", "detectedExchangeHint": "Nasdaq"}])
         return httpx.Response(200, json=[{"podcast": "SaaS Weekly", "email": "host@saasweekly.fm"}])
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 156
-        assert len(build_langchain_tools(client)) == 156
-        assert len(build_crewai_tools(client)) == 156
+        assert len(agent_tools) == 162
+        assert len(build_langchain_tools(client)) == 162
+        assert len(build_crewai_tools(client)) == 162
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -4838,8 +5090,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 156
-        assert len(registered_map) == 156
+        assert len(names) == 162
+        assert len(registered_map) == 162
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -5028,6 +5280,18 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert mcp_497k({"dateRange": "7d"})[0]["detectedExpenseHint"] == "0.68%"
         _, mcp_buoys = registered_map["fetch_noaa_ndbc_marine_buoys"]
         assert mcp_buoys({"sortBy": "WAVE_HEIGHT_DESC"})[0]["waveHeightMeters"] == 8.5
+        _, mcp_usgs_water = registered_map["fetch_usgs_water_streamflow"]
+        assert mcp_usgs_water({"stateCode": "CA"})[0]["siteCode"] == "11425500"
+        _, mcp_mts = registered_map["fetch_treasury_mts_outlays"]
+        assert mcp_mts({"dataTypeFilter": "ALL"})[0]["classificationDesc"] == "Senate"
+        _, mcp_opt = registered_map["fetch_defillama_options_volumes"]
+        assert mcp_opt({"sortBy": "VOLUME_30D_DESC"})[0]["protocolSlug"] == "derive-v3-options"
+        _, mcp_buybacks = registered_map["fetch_treasury_buybacks_operations"]
+        assert mcp_buybacks({"operationTypeFilter": "ALL"})[0]["bidToAcceptRatio"] == pytest.approx(2.3084)
+        _, mcp_n8f = registered_map["scrape_sec_n8f_fund_liquidations"]
+        assert mcp_n8f({"formFilter": "ALL_N8F"})[0]["detectedDeregReason"] == "Liquidation"
+        _, mcp_40f = registered_map["scrape_sec_40f_canadian_filings"]
+        assert mcp_40f({"formFilter": "ALL_40F"})[0]["primaryTicker"] == "OGI"
 
 
 # ---------------------------------------------------------------------------
@@ -5154,12 +5418,18 @@ def test_cli_list_info_cost_and_export_csv(
     assert "defillama-fees-revenue" in out
     assert "sec-497k-fund-prospectuses" in out
     assert "noaa-ndbc-marine-buoys" in out
+    assert "usgs-water-streamflow" in out
+    assert "treasury-mts-outlays" in out
+    assert "defillama-options-volumes" in out
+    assert "treasury-buybacks-operations" in out
+    assert "sec-n8f-fund-liquidations" in out
+    assert "sec-40f-canadian-filings" in out
 
     # list (--json)
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 156
+    assert len(catalog_json) == 162
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -5608,6 +5878,36 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     buoys_cost_json = json.loads(capsys.readouterr().out)
     assert buoys_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "usgs-water-streamflow", "--items", "1000", "--json"])
+    assert rc == 0
+    usgs_water_cost_json = json.loads(capsys.readouterr().out)
+    assert usgs_water_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-mts-outlays", "--items", "1000", "--json"])
+    assert rc == 0
+    mts_cost_json = json.loads(capsys.readouterr().out)
+    assert mts_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "defillama-options-volumes", "--items", "1000", "--json"])
+    assert rc == 0
+    options_cost_json = json.loads(capsys.readouterr().out)
+    assert options_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "treasury-buybacks-operations", "--items", "1000", "--json"])
+    assert rc == 0
+    buybacks_cost_json = json.loads(capsys.readouterr().out)
+    assert buybacks_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", "sec-n8f-fund-liquidations", "--items", "1000", "--json"])
+    assert rc == 0
+    n8f_cost_json = json.loads(capsys.readouterr().out)
+    assert n8f_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", "sec-40f-canadian-filings", "--items", "1000", "--json"])
+    assert rc == 0
+    f40_cost_json = json.loads(capsys.readouterr().out)
+    assert f40_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

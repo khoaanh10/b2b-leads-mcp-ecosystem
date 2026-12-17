@@ -1,4 +1,4 @@
-"""Catalog of all 156 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
+"""Catalog of all 162 commercial Pay-Per-Event Apify Actors by ``murmuring_booth``."""
 
 from __future__ import annotations
 
@@ -6771,6 +6771,284 @@ ACTORS: tuple[ActorSpec, ...] = (
                     "minimum": 1,
                     "maximum": 800,
                     "description": "Maximum number of normalized marine buoy observation records to extract and push to the dataset (1 to 800).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="usgs-water-streamflow",
+        method_name="fetch_usgs_water_streamflow",
+        title="USGS Water Streamflow & River Gauge API",
+        category="Government & Research",
+        price_per_item_usd=0.002,
+        description="Official US Geological Survey (USGS) Water Services Instantaneous Values API for live US river streamflow (discharge ft3/s) & gage height (ft) telemetry, coordinates, timestamps & quality flags.",
+        default_input={
+            "stateCode": "CA",
+            "parameterType": "DISCHARGE_CFS",
+            "minValue": 0,
+            "sortBy": "VALUE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "stateCode": {
+                    "type": "string",
+                    "description": "2-letter ASCII US state code (e.g., 'CA', 'TX', 'WA', 'NY', 'FL'). Defaults to 'CA'.",
+                },
+                "parameterType": {
+                    "type": "string",
+                    "enum": ["DISCHARGE_CFS", "GAGE_HEIGHT_FT"],
+                    "description": "USGS instantaneous parameter to retrieve: 'DISCHARGE_CFS' (parameterCd 00060, streamflow in ft3/s) or 'GAGE_HEIGHT_FT' (parameterCd 00065, water stage in ft).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against station name (siteName) or 8-digit+ USGS station identifier (siteCode), e.g., 'SACRAMENTO' or '11447650'.",
+                },
+                "minValue": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Optional minimum threshold for latestValue (in ft3/s for discharge or ft for gage height). Values > 0 filter to stations with a finite reading >= minValue; set to 0 to include all stations.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["VALUE_DESC", "SITE_ASC"],
+                    "description": "Order returned gauge records by highest reading first ('VALUE_DESC', with null readings placed last) or ascending USGS site code ('SITE_ASC').",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized USGS water gauge records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-mts-outlays",
+        method_name="fetch_treasury_mts_outlays",
+        title="US Treasury MTS Table 5 Federal Outlays API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 for monthly US federal government outlays, applicable receipts & net outlays by agency and budget classification.",
+        default_input={
+            "dataTypeFilter": "ALL",
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "dataTypeFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "DETAIL_D", "TOTAL_T"],
+                    "description": "Filter MTS Table 5 rows by Fiscal Data data_type_cd: 'ALL' (Details, Totals & Section Headers), 'DETAIL_D' (Detail line items only, data_type_cd=D), or 'TOTAL_T' (Subtotal and total rows only, data_type_cd=T).",
+                },
+                "classificationFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against classification_desc (e.g., 'Defense', 'Medicare', 'Social Security', 'Interest', 'Energy'). Leave blank for all classifications.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2025-01-01'). Leave blank for no lower date bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC"],
+                    "description": "Server-side Fiscal Data sort order: 'DATE_DESC' (-record_date,print_order_nbr) or 'DATE_ASC' (record_date,print_order_nbr).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of normalized US Treasury MTS Table 5 outlay records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="defillama-options-volumes",
+        method_name="fetch_defillama_options_volumes",
+        title="DefiLlama On-Chain Options Volumes & Protocol Metrics API",
+        category="Web & Crypto",
+        price_per_item_usd=0.002,
+        description="Official DefiLlama Options Overview REST API for live 24h, 7d, 30d & all-time on-chain options trading volumes, % changes & multi-chain coverage across decentralized options protocols.",
+        default_input={
+            "sortBy": "VOLUME_30D_DESC",
+            "minVolume30d": 0,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["VOLUME_30D_DESC", "VOLUME_24H_DESC", "VOLUME_7D_DESC", "VOLUME_ALL_TIME_DESC"],
+                    "description": "Sort matched on-chain options protocols descending by 30d volume, 24h volume, 7d volume, or all-time volume (nulls placed last).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional case-insensitive keyword filter matching protocol name, displayName, slug, module, or category (e.g., 'Derive', 'Paradex', 'Aevo', 'Hegic').",
+                },
+                "chainFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive blockchain filter matching the protocol's chains list (e.g., 'Ethereum', 'Arbitrum', 'Base', 'Hyperliquid L1').",
+                },
+                "minVolume30d": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "description": "Minimum trailing 30-day trading volume in USD (0 or greater). Set to 0 to include protocols of all volume tiers.",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Maximum number of normalized DefiLlama options volume records to push to the dataset (1 to 200).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="treasury-buybacks-operations",
+        method_name="fetch_treasury_buybacks_operations",
+        title="US Treasury Buybacks Operations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.002,
+        description="Official US Treasury Fiscal Data API v1 for US Treasury buyback operations across Liquidity Support & Cash Management programs (Nominal Coupons & TIPS) with maturity buckets & bid-to-accept ratios.",
+        default_input={
+            "operationTypeFilter": "ALL",
+            "securityTypeFilter": "ALL",
+            "sortBy": "DATE_DESC",
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "operationTypeFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "Liquidity Support", "Cash Management"],
+                    "description": "Filter buyback operations by program type: 'ALL', 'Liquidity Support', or 'Cash Management'.",
+                },
+                "securityTypeFilter": {
+                    "type": "string",
+                    "enum": ["ALL", "Nominal Coupons", "TIPS"],
+                    "description": "Filter buyback operations by eligible US Treasury security class: 'ALL', 'Nominal Coupons', or 'TIPS'.",
+                },
+                "maturityFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring match against maturity_bucket (e.g., '5Y to 7Y', '10Y to 20Y', '20Y to 30Y', '1Mo to 2Y'). Leave blank for all maturity buckets.",
+                },
+                "startDate": {
+                    "type": "string",
+                    "description": "Optional inclusive minimum operation_date in YYYY-MM-DD format (e.g., '2024-05-01'). Leave blank for no lower date bound.",
+                },
+                "endDate": {
+                    "type": "string",
+                    "description": "Optional inclusive maximum operation_date in YYYY-MM-DD format (e.g., '2026-12-31'). Leave blank for no upper date bound.",
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": ["DATE_DESC", "DATE_ASC"],
+                    "description": "Server-side Fiscal Data sort order: 'DATE_DESC' (newest operation_date first) or 'DATE_ASC' (oldest operation_date first).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Maximum number of normalized US Treasury buyback operation records to extract and push to the dataset (1 to 500).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-n8f-fund-liquidations",
+        method_name="scrape_sec_n8f_fund_liquidations",
+        title="SEC Form N-8F Fund Liquidations & Deregistrations API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form N-8F, N-8F/A, N-8F NTC & N-8F ORDR fund liquidation, merger & deregistration filings via EFTS search and Archives HTML parsing with CIKs, file numbers, closure reasons & excerpts.",
+        default_input={
+            "formFilter": "ALL_N8F",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_N8F", "INITIAL_N_8F", "AMENDED_N_8F_A", "NOTICE_N_8F_NTC"],
+                    "description": "SEC Form N-8F scope: 'ALL_N8F' (N-8F, N-8F/A, N-8F NTC, and N-8F ORDR), 'INITIAL_N_8F' (initial Form N-8F applications only), 'AMENDED_N_8F_A' (Form N-8F/A amendments only), or 'NOTICE_N_8F_NTC' (SEC staff N-8F NTC notices only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query (e.g., 'ETF', 'liquidation', 'merger', 'Trust', or advisor name). Leave empty to retrieve all recent Form N-8F filings.",
+                },
+                "fundFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against fundName and EFTS display_names (e.g., 'BlackRock', 'Lord Abbett', 'Trust').",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) for SEC Form N-8F filing dates.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML/XML document to extract a clean summaryExcerpt (up to 450 chars) and detect closure reason hint (Liquidation, Merger / Reorganization, or Fewer than 100 Shareholders).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form N-8F records to extract and push to the dataset (1 to 1,000).",
+                },
+            }
+        ),
+    ),
+    ActorSpec(
+        slug="sec-40f-canadian-filings",
+        method_name="scrape_sec_40f_canadian_filings",
+        title="SEC Form 40-F Canadian Filings & MJDS API",
+        category="Financial & SEC Filings",
+        price_per_item_usd=0.003,
+        description="Live US SEC EDGAR Form 40-F & 40-F/A Canadian MJDS annual reports and registrations via EFTS search and Archives HTML parsing with CIKs, tickers, SIC codes, exchange hints & cover excerpts.",
+        default_input={
+            "formFilter": "ALL_40F",
+            "dateRange": "1y",
+            "includeHtmlSummary": True,
+            "maxRecords": 20,
+        },
+        input_schema=_schema(
+            {
+                "formFilter": {
+                    "type": "string",
+                    "enum": ["ALL_40F", "INITIAL_40F", "AMENDED_40F_A"],
+                    "description": "Form 40-F scope to extract: 'ALL_40F' (40-F & 40-F/A), 'INITIAL_40F' (initial 40-F annual reports & registrations only), or 'AMENDED_40F_A' (40-F/A amendments only).",
+                },
+                "searchQuery": {
+                    "type": "string",
+                    "description": "Optional full-text EFTS search query ('q' parameter), such as 'mining', 'Royal Bank', 'oil', 'Shopify', or a ticker symbol. Leave empty to retrieve all recent Form 40-F filings.",
+                },
+                "companyFilter": {
+                    "type": "string",
+                    "description": "Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers and co-registrant names).",
+                },
+                "dateRange": {
+                    "type": "string",
+                    "enum": ["90d", "1y", "3y"],
+                    "description": "Lookback window relative to today (UTC) mapped to custom startdt/enddt parameters on SEC EDGAR EFTS.",
+                },
+                "includeHtmlSummary": {
+                    "type": "boolean",
+                    "description": "When enabled, fetches each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3)) to extract cover-page summaryExcerpt (up to 450 chars) and detectedExchangeHint (New York Stock Exchange, Nasdaq, NYSE American, or Toronto Stock Exchange).",
+                },
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of deduplicated SEC Form 40-F records to extract and push to the dataset (1 to 1,000).",
                 },
             }
         ),

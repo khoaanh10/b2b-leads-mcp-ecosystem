@@ -1,4 +1,4 @@
-"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 156 Apify Actors."""
+"""Synchronous and asynchronous Python clients for ``murmuring_booth``'s 162 Apify Actors."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ class _BaseClient:
         if not resolved_token or not resolved_token.strip():
             raise ApifyAuthError(
                 "Missing Apify API token. Pass token='apify_api_...' or set the APIFY_TOKEN environment variable. "
-                f"Browse all 156 Actors at {APIFY_STORE_PROFILE_URL}."
+                f"Browse all 162 Actors at {APIFY_STORE_PROFILE_URL}."
             )
         self.token = resolved_token.strip()
         self.base_url = base_url.rstrip("/")
@@ -202,7 +202,7 @@ class _BaseClient:
 
 
 class B2BLeadsClient(_BaseClient):
-    """Synchronous Python SDK client for all 156 ``murmuring_booth`` Apify Actors."""
+    """Synchronous Python SDK client for all 162 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -295,7 +295,7 @@ class B2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 156 Typed Convenience Methods ---
+    # --- 162 Typed Convenience Methods ---
 
     def scrape_unified_ats_jobs(
         self,
@@ -4029,9 +4029,159 @@ class B2BLeadsClient(_BaseClient):
             ),
         )
 
+    def fetch_usgs_water_streamflow(
+        self,
+        *,
+        state_code: str | None = None,
+        parameter_type: str | None = None,
+        search_query: str | None = None,
+        min_value: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``usgs-water-streamflow`` for USGS Water Services live river streamflow (discharge ft3/s) & gage height telemetry."""
+        return self.run_actor(
+            "usgs-water-streamflow",
+            _clean_camel_kwargs(
+                extra_input,
+                state_code=state_code,
+                parameter_type=parameter_type,
+                search_query=search_query,
+                min_value=min_value,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_mts_outlays(
+        self,
+        *,
+        data_type_filter: str | None = None,
+        classification_filter: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-mts-outlays`` for US Treasury Fiscal Data MTS Table 5 monthly federal outlays, receipts & net outlays."""
+        return self.run_actor(
+            "treasury-mts-outlays",
+            _clean_camel_kwargs(
+                extra_input,
+                data_type_filter=data_type_filter,
+                classification_filter=classification_filter,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_defillama_options_volumes(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_volume_30d: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``defillama-options-volumes`` for DefiLlama on-chain options 24h/7d/30d/all-time trading volumes & protocol metrics."""
+        return self.run_actor(
+            "defillama-options-volumes",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_volume_30d=min_volume_30d,
+                max_records=max_records,
+            ),
+        )
+
+    def fetch_treasury_buybacks_operations(
+        self,
+        *,
+        operation_type_filter: str | None = None,
+        security_type_filter: str | None = None,
+        maturity_filter: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``treasury-buybacks-operations`` for US Treasury buyback operations across Liquidity Support & Cash Management programs."""
+        return self.run_actor(
+            "treasury-buybacks-operations",
+            _clean_camel_kwargs(
+                extra_input,
+                operation_type_filter=operation_type_filter,
+                security_type_filter=security_type_filter,
+                maturity_filter=maturity_filter,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_n8f_fund_liquidations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-n8f-fund-liquidations`` for SEC EDGAR Form N-8F, N-8F/A, N-8F NTC & N-8F ORDR fund liquidation & deregistration filings."""
+        return self.run_actor(
+            "sec-n8f-fund-liquidations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    def scrape_sec_40f_canadian_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Run ``sec-40f-canadian-filings`` for SEC EDGAR Form 40-F & 40-F/A Canadian MJDS annual reports and registration filings."""
+        return self.run_actor(
+            "sec-40f-canadian-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
 
 class AsyncB2BLeadsClient(_BaseClient):
-    """Asynchronous Python SDK client for all 156 ``murmuring_booth`` Apify Actors."""
+    """Asynchronous Python SDK client for all 162 ``murmuring_booth`` Apify Actors."""
 
     def __init__(
         self,
@@ -4124,7 +4274,7 @@ class AsyncB2BLeadsClient(_BaseClient):
             actor_slug=spec.slug,
         ) from last_exc
 
-    # --- 156 Async Typed Convenience Methods ---
+    # --- 162 Async Typed Convenience Methods ---
 
     async def scrape_unified_ats_jobs(
         self,
@@ -7829,6 +7979,156 @@ class AsyncB2BLeadsClient(_BaseClient):
                 station_filter=station_filter,
                 min_wave_height_meters=min_wave_height_meters,
                 min_wind_speed_mps=min_wind_speed_mps,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_usgs_water_streamflow(
+        self,
+        *,
+        state_code: str | None = None,
+        parameter_type: str | None = None,
+        search_query: str | None = None,
+        min_value: float | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``usgs-water-streamflow`` for USGS Water Services live river streamflow (discharge ft3/s) & gage height telemetry."""
+        return await self.run_actor(
+            "usgs-water-streamflow",
+            _clean_camel_kwargs(
+                extra_input,
+                state_code=state_code,
+                parameter_type=parameter_type,
+                search_query=search_query,
+                min_value=min_value,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_mts_outlays(
+        self,
+        *,
+        data_type_filter: str | None = None,
+        classification_filter: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-mts-outlays`` for US Treasury Fiscal Data MTS Table 5 monthly federal outlays, receipts & net outlays."""
+        return await self.run_actor(
+            "treasury-mts-outlays",
+            _clean_camel_kwargs(
+                extra_input,
+                data_type_filter=data_type_filter,
+                classification_filter=classification_filter,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_defillama_options_volumes(
+        self,
+        *,
+        sort_by: str | None = None,
+        search_query: str | None = None,
+        chain_filter: str | None = None,
+        min_volume_30d: float | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``defillama-options-volumes`` for DefiLlama on-chain options 24h/7d/30d/all-time trading volumes & protocol metrics."""
+        return await self.run_actor(
+            "defillama-options-volumes",
+            _clean_camel_kwargs(
+                extra_input,
+                sort_by=sort_by,
+                search_query=search_query,
+                chain_filter=chain_filter,
+                min_volume_30d=min_volume_30d,
+                max_records=max_records,
+            ),
+        )
+
+    async def fetch_treasury_buybacks_operations(
+        self,
+        *,
+        operation_type_filter: str | None = None,
+        security_type_filter: str | None = None,
+        maturity_filter: str | None = None,
+        start_date: str | None = None,
+        end_date: str | None = None,
+        sort_by: str | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``treasury-buybacks-operations`` for US Treasury buyback operations across Liquidity Support & Cash Management programs."""
+        return await self.run_actor(
+            "treasury-buybacks-operations",
+            _clean_camel_kwargs(
+                extra_input,
+                operation_type_filter=operation_type_filter,
+                security_type_filter=security_type_filter,
+                maturity_filter=maturity_filter,
+                start_date=start_date,
+                end_date=end_date,
+                sort_by=sort_by,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_n8f_fund_liquidations(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        fund_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-n8f-fund-liquidations`` for SEC EDGAR Form N-8F, N-8F/A, N-8F NTC & N-8F ORDR fund liquidation & deregistration filings."""
+        return await self.run_actor(
+            "sec-n8f-fund-liquidations",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                fund_filter=fund_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
+                max_records=max_records,
+            ),
+        )
+
+    async def scrape_sec_40f_canadian_filings(
+        self,
+        *,
+        form_filter: str | None = None,
+        search_query: str | None = None,
+        company_filter: str | None = None,
+        date_range: str | None = None,
+        include_html_summary: bool | None = None,
+        max_records: int | None = None,
+        **extra_input: Any,
+    ) -> list[dict[str, Any]]:
+        """Asynchronously run ``sec-40f-canadian-filings`` for SEC EDGAR Form 40-F & 40-F/A Canadian MJDS annual reports and registration filings."""
+        return await self.run_actor(
+            "sec-40f-canadian-filings",
+            _clean_camel_kwargs(
+                extra_input,
+                form_filter=form_filter,
+                search_query=search_query,
+                company_filter=company_filter,
+                date_range=date_range,
+                include_html_summary=include_html_summary,
                 max_records=max_records,
             ),
         )

@@ -1,15 +1,15 @@
 # apify-b2b-leads
 
-Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **156 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
+Official Python SDK, CLI & AI Agent Tool Kit (**OpenAI Function Calling**, **Anthropic Claude**, **LangChain**, **CrewAI**, and **FastMCP**) for [`murmuring_booth`](https://apify.com/murmuring_booth)'s **162 commercial Pay-Per-Event B2B Lead Generation & Intelligence Apify Actors**.
 
 - **Zero bloat:** Only `httpx>=0.27.0` and `pydantic>=2.0.0`.
 - **Sync & Async clients:** Built-in exponential backoff retries on `429` / `5xx` / transient network errors.
-- **156 typed convenience methods:** Full autocomplete for every Actor.
+- **162 typed convenience methods:** Full autocomplete for every Actor.
 - **CRM & Excel-ready exports:** Flattens nested dicts & lists cleanly to UTF-8 BOM CSV or JSONL.
-- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 156 Actors on a FastMCP server in one line.
+- **Drop-in AI Agent Tools:** Generate tool schemas for OpenAI, Anthropic, LangChain, CrewAI, or register all 162 Actors on a FastMCP server in one line.
 - **CLI included:** `b2b-leads list`, `info`, `cost`, `run`, and `export-csv`.
 
-Browse all 156 Actors on Apify Store: **https://apify.com/murmuring_booth**
+Browse all 162 Actors on Apify Store: **https://apify.com/murmuring_booth**
 
 ---
 
@@ -85,7 +85,7 @@ export_jsonl(items, "leads.jsonl") # One JSON object per line for data pipelines
 ```python
 from apify_b2b_leads import B2BLeadsClient, get_openai_tools, dispatch_tool_call
 
-# Pass all 156 (or a subset of) B2B lead-gen tools directly to OpenAI
+# Pass all 162 (or a subset of) B2B lead-gen tools directly to OpenAI
 tools = get_openai_tools([
     "sec-form-d-startup-leads",
     "domain-contact-tech-leads",
@@ -107,7 +107,7 @@ lc_tools = build_langchain_tools(client)      # StructuredTool if langchain-core
 crew_tools = build_crewai_tools(client)       # Ready-to-use AgentTool wrappers
 ```
 
-#### FastMCP Server (All 156 Actors in One Line)
+#### FastMCP Server (All 162 Actors in One Line)
 
 ```python
 from apify_b2b_leads import B2BLeadsClient, register_fastmcp_tools
@@ -121,7 +121,7 @@ register_fastmcp_tools(mcp, client=B2BLeadsClient())
 ## CLI Usage (`b2b-leads`)
 
 ```bash
-# List all 156 Actors with Pay-Per-Event pricing
+# List all 162 Actors with Pay-Per-Event pricing
 b2b-leads list
 
 # Filter by category or keyword
@@ -143,7 +143,7 @@ b2b-leads export-csv raw_leads.jsonl -o crm_leads.csv
 
 ---
 
-## All 156 Apify Pay-Per-Event Actors (`murmuring_booth`)
+## All 162 Apify Pay-Per-Event Actors (`murmuring_booth`)
 
 All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription required. Explore the full store at [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth).
 
@@ -305,6 +305,12 @@ All Actors run on Apify's Pay-Per-Event pricing — no monthly subscription requ
 | 154 | [`defillama-fees-revenue`](https://apify.com/murmuring_booth/defillama-fees-revenue) | `$0.0020` | `fetch_defillama_fees_revenue` | Official DefiLlama Fees & Revenue REST API across 3,400+ DeFi protocols and blockchains with 24h/7d/30d/all-time USD protocol fees & revenue, 1d/7d % changes & multi-chain breakdowns |
 | 155 | [`sec-497k-fund-prospectuses`](https://apify.com/murmuring_booth/sec-497k-fund-prospectuses) | `$0.0030` | `scrape_sec_497k_fund_prospectuses` | Live US SEC EDGAR Form 497K mutual fund and ETF summary prospectuses via EFTS search and Archives HTML parsing with CIKs, trust names, tickers, file numbers, expense ratio hints & cover excerpts |
 | 156 | [`noaa-ndbc-marine-buoys`](https://apify.com/murmuring_booth/noaa-ndbc-marine-buoys) | `$0.0020` | `fetch_noaa_ndbc_marine_buoys` | Official NOAA National Data Buoy Center (NDBC) live global marine buoy observations with wave heights, dominant wave periods, wind speeds/gusts, barometric pressure, air/water temperatures & coordinates |
+| 157 | [`usgs-water-streamflow`](https://apify.com/murmuring_booth/usgs-water-streamflow) | `$0.0020` | `fetch_usgs_water_streamflow` | Official US Geological Survey (USGS) Water Services Instantaneous Values API for live US river streamflow (discharge ft3/s) & gage height (ft) telemetry, coordinates, timestamps & quality flags |
+| 158 | [`treasury-mts-outlays`](https://apify.com/murmuring_booth/treasury-mts-outlays) | `$0.0020` | `fetch_treasury_mts_outlays` | Official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 for monthly US federal government outlays, applicable receipts & net outlays by agency and budget classification |
+| 159 | [`defillama-options-volumes`](https://apify.com/murmuring_booth/defillama-options-volumes) | `$0.0020` | `fetch_defillama_options_volumes` | Official DefiLlama Options Overview REST API for live 24h, 7d, 30d & all-time on-chain options trading volumes, % changes & multi-chain coverage across decentralized options protocols |
+| 160 | [`treasury-buybacks-operations`](https://apify.com/murmuring_booth/treasury-buybacks-operations) | `$0.0020` | `fetch_treasury_buybacks_operations` | Official US Treasury Fiscal Data API v1 for US Treasury buyback operations across Liquidity Support & Cash Management programs (Nominal Coupons & TIPS) with maturity buckets & bid-to-accept ratios |
+| 161 | [`sec-n8f-fund-liquidations`](https://apify.com/murmuring_booth/sec-n8f-fund-liquidations) | `$0.0030` | `scrape_sec_n8f_fund_liquidations` | Live US SEC EDGAR Form N-8F, N-8F/A, N-8F NTC & N-8F ORDR fund liquidation, merger & deregistration filings via EFTS search and Archives HTML parsing with CIKs, file numbers, closure reasons & excerpts |
+| 162 | [`sec-40f-canadian-filings`](https://apify.com/murmuring_booth/sec-40f-canadian-filings) | `$0.0030` | `scrape_sec_40f_canadian_filings` | Live US SEC EDGAR Form 40-F & 40-F/A Canadian MJDS annual reports and registrations via EFTS search and Archives HTML parsing with CIKs, tickers, SIC codes, exchange hints & cover excerpts |
 
 ---
 

@@ -1,5 +1,5 @@
 /**
- * Complete registry of all 156 commercial Pay-Per-Event Apify Actors by murmuring_booth,
+ * Complete registry of all 162 commercial Pay-Per-Event Apify Actors by murmuring_booth,
  * plus 2 MCP helper meta-tools for discovery and cost estimation.
  *
  * All inputSchemas are derived directly from each Actor's .actor/input_schema.json.
@@ -8208,6 +8208,328 @@ const rawActors = [
       required: [],
     },
   },
+  {
+    toolName: 'usgs_water_streamflow',
+    slug: 'usgs-water-streamflow',
+    title: 'USGS Water Streamflow & River Gauge API',
+    category: 'Compliance & GovTech',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US river streamflow (discharge ft3/s) and gage height (ft) telemetry, coordinates, observation timestamps, and quality flags from the official US Geological Survey (USGS) Water Services Instantaneous Values API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        stateCode: {
+          type: 'string',
+          description: "2-letter ASCII US state code (e.g., 'CA', 'TX', 'WA', 'NY', 'FL'). Defaults to 'CA'.",
+          default: 'CA',
+        },
+        parameterType: {
+          type: 'string',
+          description:
+            "USGS instantaneous parameter to retrieve: 'DISCHARGE_CFS' (parameterCd 00060, streamflow in ft3/s) or 'GAGE_HEIGHT_FT' (parameterCd 00065, water stage in ft).",
+          enum: ['DISCHARGE_CFS', 'GAGE_HEIGHT_FT'],
+          default: 'DISCHARGE_CFS',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against station name (siteName) or 8-digit+ USGS station identifier (siteCode), e.g., 'SACRAMENTO' or '11447650'.",
+          default: '',
+        },
+        minValue: {
+          type: 'number',
+          description:
+            'Optional minimum threshold for latestValue (in ft3/s for discharge or ft for gage height). Values > 0 filter to stations with a finite reading >= minValue; set to 0 to include all stations.',
+          minimum: 0,
+          default: 0,
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Order returned gauge records by highest reading first ('VALUE_DESC', with null readings placed last) or ascending USGS site code ('SITE_ASC').",
+          enum: ['VALUE_DESC', 'SITE_ASC'],
+          default: 'VALUE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized USGS water gauge records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_mts_outlays',
+    slug: 'treasury-mts-outlays',
+    title: 'US Treasury MTS Table 5 Federal Outlays API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        dataTypeFilter: {
+          type: 'string',
+          description:
+            "Filter MTS Table 5 rows by Fiscal Data data_type_cd: 'ALL' (Details, Totals & Section Headers), 'DETAIL_D' (Detail line items only, data_type_cd=D), or 'TOTAL_T' (Subtotal and total rows only, data_type_cd=T).",
+          enum: ['ALL', 'DETAIL_D', 'TOTAL_T'],
+          default: 'ALL',
+        },
+        classificationFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against classification_desc (e.g., 'Defense', 'Medicare', 'Social Security', 'Interest', 'Energy'). Leave blank for all classifications.",
+          default: '',
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., '2025-01-01'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., '2026-11-30'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Server-side Fiscal Data sort order: 'DATE_DESC' (-record_date,print_order_nbr) or 'DATE_ASC' (record_date,print_order_nbr).",
+          enum: ['DATE_DESC', 'DATE_ASC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized US Treasury MTS Table 5 outlay records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'defillama_options_volumes',
+    slug: 'defillama-options-volumes',
+    title: 'DefiLlama On-Chain Options Volumes & Protocol Metrics API',
+    category: 'Web3 & Social',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live 24h, 7d, 30d, and all-time on-chain options trading volumes, 1d/7d/30d percentage changes, and multi-chain coverage across decentralized options protocols from the official DefiLlama Options Overview API ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sortBy: {
+          type: 'string',
+          description:
+            'Sort matched on-chain options protocols descending by 30d volume, 24h volume, 7d volume, or all-time volume (nulls placed last).',
+          enum: ['VOLUME_30D_DESC', 'VOLUME_24H_DESC', 'VOLUME_7D_DESC', 'VOLUME_ALL_TIME_DESC'],
+          default: 'VOLUME_30D_DESC',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional case-insensitive keyword filter matching protocol name, displayName, slug, module, or category (e.g., 'Derive', 'Paradex', 'Aevo', 'Hegic').",
+          default: '',
+        },
+        chainFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive blockchain filter matching the protocol's chains list (e.g., 'Ethereum', 'Arbitrum', 'Base', 'Hyperliquid L1').",
+          default: '',
+        },
+        minVolume30d: {
+          type: 'number',
+          description:
+            'Minimum trailing 30-day trading volume in USD (0 or greater). Set to 0 to include protocols of all volume tiers.',
+          minimum: 0,
+          maximum: 1000000000000,
+          default: 0,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized DefiLlama options volume records to push to the dataset (1 to 200).',
+          minimum: 1,
+          maximum: 200,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'treasury_buybacks_operations',
+    slug: 'treasury-buybacks-operations',
+    title: 'US Treasury Buybacks Operations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.002,
+    description:
+      'Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons & TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios ($2.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        operationTypeFilter: {
+          type: 'string',
+          description: "Filter buyback operations by program type: 'ALL', 'Liquidity Support', or 'Cash Management'.",
+          enum: ['ALL', 'Liquidity Support', 'Cash Management'],
+          default: 'ALL',
+        },
+        securityTypeFilter: {
+          type: 'string',
+          description: "Filter buyback operations by eligible US Treasury security class: 'ALL', 'Nominal Coupons', or 'TIPS'.",
+          enum: ['ALL', 'Nominal Coupons', 'TIPS'],
+          default: 'ALL',
+        },
+        maturityFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring match against maturity_bucket (e.g., '5Y to 7Y', '10Y to 20Y', '20Y to 30Y', '1Mo to 2Y'). Leave blank for all maturity buckets.",
+          default: '',
+        },
+        startDate: {
+          type: 'string',
+          description:
+            "Optional inclusive minimum operation_date in YYYY-MM-DD format (e.g., '2024-05-01'). Leave blank for no lower date bound.",
+          default: '',
+        },
+        endDate: {
+          type: 'string',
+          description:
+            "Optional inclusive maximum operation_date in YYYY-MM-DD format (e.g., '2026-12-31'). Leave blank for no upper date bound.",
+          default: '',
+        },
+        sortBy: {
+          type: 'string',
+          description:
+            "Server-side Fiscal Data sort order: 'DATE_DESC' (newest operation_date first) or 'DATE_ASC' (oldest operation_date first).",
+          enum: ['DATE_DESC', 'DATE_ASC'],
+          default: 'DATE_DESC',
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of normalized US Treasury buyback operation records to extract and push to the dataset (1 to 500).',
+          minimum: 1,
+          maximum: 500,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_n8f_fund_liquidations',
+    slug: 'sec-n8f-fund-liquidations',
+    title: 'SEC Form N-8F Fund Liquidations & Deregistrations API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live US SEC Form N-8F, N-8F/A, N-8F NTC, and N-8F ORDR fund liquidation, merger, and deregistration filings with CIK, file number, location, filing URL, closure reason detection, and HTML summaries via official SEC EDGAR EFTS & Archives ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "SEC Form N-8F scope: 'ALL_N8F' (N-8F, N-8F/A, N-8F NTC, and N-8F ORDR), 'INITIAL_N_8F' (initial Form N-8F applications only), 'AMENDED_N_8F_A' (Form N-8F/A amendments only), or 'NOTICE_N_8F_NTC' (SEC staff N-8F NTC notices only).",
+          enum: ['ALL_N8F', 'INITIAL_N_8F', 'AMENDED_N_8F_A', 'NOTICE_N_8F_NTC'],
+          default: 'ALL_N8F',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query (e.g., 'ETF', 'liquidation', 'merger', 'Trust', or advisor name). Leave empty to retrieve all recent Form N-8F filings.",
+          default: '',
+        },
+        fundFilter: {
+          type: 'string',
+          description:
+            "Optional case-insensitive substring filter matched against fundName and EFTS display_names (e.g., 'BlackRock', 'Lord Abbett', 'Trust').",
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) for SEC Form N-8F filing dates.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, streams up to 1.5 MB of each filing's primary SEC Archives HTML/XML document to extract a clean summaryExcerpt (up to 450 chars) and detect closure reason hint (Liquidation, Merger / Reorganization, or Fewer than 100 Shareholders).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form N-8F records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    toolName: 'sec_40f_canadian_filings',
+    slug: 'sec-40f-canadian-filings',
+    title: 'SEC Form 40-F Canadian Filings & MJDS API',
+    category: 'Financial & SEC Filings',
+    pricePerItemUsd: 0.003,
+    description:
+      'Extract live SEC Form 40-F and 40-F/A Canadian MJDS annual reports and registrations via the official SEC EDGAR EFTS API and Archives HTML, with CIK, tickers, SIC, locations, period of report, file numbers, exchange hints, and cover-page excerpts ($3.00 / 1,000 items).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        formFilter: {
+          type: 'string',
+          description:
+            "Form 40-F scope to extract: 'ALL_40F' (40-F & 40-F/A), 'INITIAL_40F' (initial 40-F annual reports & registrations only), or 'AMENDED_40F_A' (40-F/A amendments only).",
+          enum: ['ALL_40F', 'INITIAL_40F', 'AMENDED_40F_A'],
+          default: 'ALL_40F',
+        },
+        searchQuery: {
+          type: 'string',
+          description:
+            "Optional full-text EFTS search query ('q' parameter), such as 'mining', 'Royal Bank', 'oil', 'Shopify', or a ticker symbol. Leave empty to retrieve all recent Form 40-F filings.",
+          default: '',
+        },
+        companyFilter: {
+          type: 'string',
+          description:
+            'Optional case-insensitive substring filter matched against registrant companyName and EFTS display_names (including stock tickers and co-registrant names).',
+          default: '',
+        },
+        dateRange: {
+          type: 'string',
+          description: 'Lookback window relative to today (UTC) mapped to custom startdt/enddt parameters on SEC EDGAR EFTS.',
+          enum: ['90d', '1y', '3y'],
+          default: '1y',
+        },
+        includeHtmlSummary: {
+          type: 'boolean',
+          description:
+            "When enabled, fetches each filing's primary SEC Archives HTML document (<= 5 req/sec, Semaphore(3)) to extract cover-page summaryExcerpt (up to 450 chars) and detectedExchangeHint (New York Stock Exchange, Nasdaq, NYSE American, or Toronto Stock Exchange).",
+          default: true,
+        },
+        maxRecords: {
+          type: 'integer',
+          description: 'Maximum number of deduplicated SEC Form 40-F records to extract and push to the dataset (1 to 1,000).',
+          minimum: 1,
+          maximum: 1000,
+          default: 20,
+        },
+      },
+      required: [],
+    },
+  },
 ];
 
 export const ACTOR_CATALOG = Object.freeze(
@@ -8252,7 +8574,7 @@ export const META_TOOLS = Object.freeze([
   Object.freeze({
     name: 'estimate_b2b_lead_cost',
     description:
-      'Estimate the exact Pay-Per-Event USD cost for running any of the 156 murmuring_booth Apify Actors for a given number of items.',
+      'Estimate the exact Pay-Per-Event USD cost for running any of the 162 murmuring_booth Apify Actors for a given number of items.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -8331,7 +8653,7 @@ export function estimateCost(identifier, itemCount = 1000) {
 }
 
 /**
- * Returns all 158 MCP tool definitions (2 helper meta-tools + 156 Apify Actor tools).
+ * Returns all 164 MCP tool definitions (2 helper meta-tools + 162 Apify Actor tools).
  */
 export function getAllMcpTools() {
   const actorTools = ACTOR_CATALOG.map((actor) => ({

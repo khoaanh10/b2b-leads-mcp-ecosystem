@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury MTS Table 5 Federal Outlays API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-mts-outlays.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury MTS Table 5 Federal Outlays API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-mts-outlays.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury MTS Table 5 Federal Outlays API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury MTS Table 5 Federal Outlays API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-mts-outlays.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-mts-outlays"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury MTS Table 5 Federal Outlays API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury MTS Table 5 Federal Outlays API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-mts-outlays straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">162 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-mts-outlays</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury MTS Table 5 Federal Outlays API</h1>
+      <p class="hero-subtitle">Extract monthly US federal government outlays, applicable receipts, and net outlays by agency and budget classification from the official US Treasury Fiscal Data Monthly Treasury Statement (MTS Table 5) REST API v1 with date, data type, and classification filtering.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-mts-outlays" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-mts-outlays</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official US Treasury MTS Table 5 REST API v1 — Extracts monthly US federal government gross outlays, applicable receipts, and net outlays across 112,000+ agency and budget classification rows with zero API keys.</li><li>Server-Side Date, Row-Type &amp; Agency Filtering — Filters by record_date (startDate/endDate), dataTypeFilter (ALL, DETAIL_D, TOTAL_T), and case-insensitive classificationFilter (Defense, Medicare, Social Security, Interest).</li><li>Typed USD &amp; Fiscal Calendar Normalization — Coerces Treasury string-encoded &quot;null&quot; amounts to JSON null, outputs numeric USD fields alongside fiscalYear and calendarMonth, and generates deterministic recordId keys.</li><li>FYTD &amp; Prior-Year Comparisons — Delivers currentMonthGrossOutlayUsd, currentMonthAppReceiptsUsd, currentMonthNetOutlayUsd, currentFytdGrossOutlayUsd, currentFytdNetOutlayUsd, and priorFytdNetOutlayUsd.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-mts-outlays</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordDate</th><th>classificationDesc</th><th>dataTypeCd</th><th>currentMonthGrossOutlayUsd</th><th>currentMonthNetOutlayUsd</th><th>currentFytdNetOutlayUsd</th><th>fiscalYear</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Legislative Branch:">Legislative Branch:</td><td class="cell-truncate" title="S">S</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Senate">Senate</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="110644558.42">110644558.42</td><td class="cell-truncate" title="110447551.67">110447551.67</td><td class="cell-truncate" title="249014198.74">249014198.74</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="House of Representatives">House of Representatives</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="198503614.56">198503614.56</td><td class="cell-truncate" title="198068377.72">198068377.72</td><td class="cell-truncate" title="364709719.32">364709719.32</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Joint Items">Joint Items</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="2595693.06">2595693.06</td><td class="cell-truncate" title="2595693.06">2595693.06</td><td class="cell-truncate" title="4527696.07">4527696.07</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Capitol Police">Capitol Police</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="65959882.97">65959882.97</td><td class="cell-truncate" title="65959882.97">65959882.97</td><td class="cell-truncate" title="139706890.27">139706890.27</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Congressional Budget Office">Congressional Budget Office</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="5645514.37">5645514.37</td><td class="cell-truncate" title="5645514.37">5645514.37</td><td class="cell-truncate" title="11143202.72">11143202.72</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Architect of the Capitol">Architect of the Capitol</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="67688905.53">67688905.53</td><td class="cell-truncate" title="67060124.26">67060124.26</td><td class="cell-truncate" title="145657163.43">145657163.43</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Library of Congress">Library of Congress</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="62706631.07">62706631.07</td><td class="cell-truncate" title="62127536.27">62127536.27</td><td class="cell-truncate" title="137792132.93">137792132.93</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Government Publishing Office">Government Publishing Office</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="94637196.17">94637196.17</td><td class="cell-truncate" title="94637196.17">94637196.17</td><td class="cell-truncate" title="118709158.73">118709158.73</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Government Accountability Office">Government Accountability Office</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="57538528.7">57538528.7</td><td class="cell-truncate" title="57538528.7">57538528.7</td><td class="cell-truncate" title="120152322.06">120152322.06</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="United States Tax Court">United States Tax Court</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="6360411.96">6360411.96</td><td class="cell-truncate" title="6360411.96">6360411.96</td><td class="cell-truncate" title="13330220.99">13330220.99</td><td class="cell-truncate" title="2027">2027</td></tr>
+<tr><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Other Legislative Branch Agencies">Other Legislative Branch Agencies</td><td class="cell-truncate" title="D">D</td><td class="cell-truncate" title="6149413.5">6149413.5</td><td class="cell-truncate" title="6149413.5">6149413.5</td><td class="cell-truncate" title="11656082.12">11656082.12</td><td class="cell-truncate" title="2027">2027</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899399:1&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899399&quot;,
+    &quot;classificationDesc&quot;: &quot;Legislative Branch:&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1&quot;,
+    &quot;dataTypeCd&quot;: &quot;S&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: null,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: null,
+    &quot;currentFytdGrossOutlayUsd&quot;: null,
+    &quot;currentFytdNetOutlayUsd&quot;: null,
+    &quot;priorFytdNetOutlayUsd&quot;: null,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899401:1.1&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899401&quot;,
+    &quot;classificationDesc&quot;: &quot;Senate&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.1&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 110644558.42,
+    &quot;currentMonthAppReceiptsUsd&quot;: 197006.75,
+    &quot;currentMonthNetOutlayUsd&quot;: 110447551.67,
+    &quot;currentFytdGrossOutlayUsd&quot;: 249377569.14,
+    &quot;currentFytdNetOutlayUsd&quot;: 249014198.74,
+    &quot;priorFytdNetOutlayUsd&quot;: 205741767.46,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899403:1.2&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899403&quot;,
+    &quot;classificationDesc&quot;: &quot;House of Representatives&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.2&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 198503614.56,
+    &quot;currentMonthAppReceiptsUsd&quot;: 435236.84,
+    &quot;currentMonthNetOutlayUsd&quot;: 198068377.72,
+    &quot;currentFytdGrossOutlayUsd&quot;: 365761058.24,
+    &quot;currentFytdNetOutlayUsd&quot;: 364709719.32,
+    &quot;priorFytdNetOutlayUsd&quot;: 317125906.53,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899407:1.3&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899407&quot;,
+    &quot;classificationDesc&quot;: &quot;Joint Items&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.3&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 2595693.06,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 2595693.06,
+    &quot;currentFytdGrossOutlayUsd&quot;: 4527696.07,
+    &quot;currentFytdNetOutlayUsd&quot;: 4527696.07,
+    &quot;priorFytdNetOutlayUsd&quot;: 3814718.38,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899412:1.4&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899412&quot;,
+    &quot;classificationDesc&quot;: &quot;Capitol Police&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.4&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 65959882.97,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 65959882.97,
+    &quot;currentFytdGrossOutlayUsd&quot;: 139706890.27,
+    &quot;currentFytdNetOutlayUsd&quot;: 139706890.27,
+    &quot;priorFytdNetOutlayUsd&quot;: 113113006.48,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899416:1.5&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899416&quot;,
+    &quot;classificationDesc&quot;: &quot;Congressional Budget Office&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.5&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 5645514.37,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 5645514.37,
+    &quot;currentFytdGrossOutlayUsd&quot;: 11143202.72,
+    &quot;currentFytdNetOutlayUsd&quot;: 11143202.72,
+    &quot;priorFytdNetOutlayUsd&quot;: 10205449.46,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899419:1.6&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899419&quot;,
+    &quot;classificationDesc&quot;: &quot;Architect of the Capitol&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.6&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 67688905.53,
+    &quot;currentMonthAppReceiptsUsd&quot;: 628781.27,
+    &quot;currentMonthNetOutlayUsd&quot;: 67060124.26,
+    &quot;currentFytdGrossOutlayUsd&quot;: 147064738.11,
+    &quot;currentFytdNetOutlayUsd&quot;: 145657163.43,
+    &quot;priorFytdNetOutlayUsd&quot;: 140041775.63,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899422:1.7&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899422&quot;,
+    &quot;classificationDesc&quot;: &quot;Library of Congress&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.7&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 62706631.07,
+    &quot;currentMonthAppReceiptsUsd&quot;: 579094.8,
+    &quot;currentMonthNetOutlayUsd&quot;: 62127536.27,
+    &quot;currentFytdGrossOutlayUsd&quot;: 139597211.9,
+    &quot;currentFytdNetOutlayUsd&quot;: 137792132.93,
+    &quot;priorFytdNetOutlayUsd&quot;: 118625334.19,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899425:1.8&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899425&quot;,
+    &quot;classificationDesc&quot;: &quot;Government Publishing Office&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.8&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 94637196.17,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 94637196.17,
+    &quot;currentFytdGrossOutlayUsd&quot;: 118709158.73,
+    &quot;currentFytdNetOutlayUsd&quot;: 118709158.73,
+    &quot;priorFytdNetOutlayUsd&quot;: 99778122.69,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899429:1.9&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899429&quot;,
+    &quot;classificationDesc&quot;: &quot;Government Accountability Office&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.9&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 57538528.7,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 57538528.7,
+    &quot;currentFytdGrossOutlayUsd&quot;: 120152322.06,
+    &quot;currentFytdNetOutlayUsd&quot;: 120152322.06,
+    &quot;priorFytdNetOutlayUsd&quot;: 122925859.23,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899433:1.10&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899433&quot;,
+    &quot;classificationDesc&quot;: &quot;United States Tax Court&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.10&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 6360411.96,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 6360411.96,
+    &quot;currentFytdGrossOutlayUsd&quot;: 13330220.99,
+    &quot;currentFytdNetOutlayUsd&quot;: 13330220.99,
+    &quot;priorFytdNetOutlayUsd&quot;: 9773032.62,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899437:1.11&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899437&quot;,
+    &quot;classificationDesc&quot;: &quot;Other Legislative Branch Agencies&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.11&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 6149413.5,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 6149413.5,
+    &quot;currentFytdGrossOutlayUsd&quot;: 11656082.12,
+    &quot;currentFytdNetOutlayUsd&quot;: 11656082.12,
+    &quot;priorFytdNetOutlayUsd&quot;: 18651572.01,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899440:1.12&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899440&quot;,
+    &quot;classificationDesc&quot;: &quot;Proprietary Receipts from the Public&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.12&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: null,
+    &quot;currentMonthAppReceiptsUsd&quot;: 469386.71,
+    &quot;currentMonthNetOutlayUsd&quot;: -469386.71,
+    &quot;currentFytdGrossOutlayUsd&quot;: null,
+    &quot;currentFytdNetOutlayUsd&quot;: -2940390.23,
+    &quot;priorFytdNetOutlayUsd&quot;: -2847668.51,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899444:1.13&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899444&quot;,
+    &quot;classificationDesc&quot;: &quot;Intrabudgetary Transactions&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.13&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: -3528.51,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: -3528.51,
+    &quot;currentFytdGrossOutlayUsd&quot;: -1502557.82,
+    &quot;currentFytdNetOutlayUsd&quot;: -1502557.82,
+    &quot;priorFytdNetOutlayUsd&quot;: -6005905.59,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899455:1.14&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899455&quot;,
+    &quot;classificationDesc&quot;: &quot;Total--Legislative Branch&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;1.14&quot;,
+    &quot;dataTypeCd&quot;: &quot;T&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 678426821.8,
+    &quot;currentMonthAppReceiptsUsd&quot;: 2309506.37,
+    &quot;currentMonthNetOutlayUsd&quot;: 676117315.43,
+    &quot;currentFytdGrossOutlayUsd&quot;: 1319523592.53,
+    &quot;currentFytdNetOutlayUsd&quot;: 1311955839.33,
+    &quot;priorFytdNetOutlayUsd&quot;: 1150942970.58,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899459:2&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899459&quot;,
+    &quot;classificationDesc&quot;: &quot;Judicial Branch:&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;2&quot;,
+    &quot;dataTypeCd&quot;: &quot;S&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: null,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: null,
+    &quot;currentFytdGrossOutlayUsd&quot;: null,
+    &quot;currentFytdNetOutlayUsd&quot;: null,
+    &quot;priorFytdNetOutlayUsd&quot;: null,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899462:2.1&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899462&quot;,
+    &quot;classificationDesc&quot;: &quot;Supreme Court of the United States&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;2.1&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 15662121.71,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 15662121.71,
+    &quot;currentFytdGrossOutlayUsd&quot;: 32253279.27,
+    &quot;currentFytdNetOutlayUsd&quot;: 32253279.27,
+    &quot;priorFytdNetOutlayUsd&quot;: 16299794.79,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899465:2.2&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899465&quot;,
+    &quot;classificationDesc&quot;: &quot;Courts of Appeals, District Courts, and Other Judicial Services&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;2.2&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 739163985.78,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 739163985.78,
+    &quot;currentFytdGrossOutlayUsd&quot;: 1579579908.6,
+    &quot;currentFytdNetOutlayUsd&quot;: 1579579908.6,
+    &quot;priorFytdNetOutlayUsd&quot;: 1283345813.18,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899470:2.3&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899470&quot;,
+    &quot;classificationDesc&quot;: &quot;Other&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;2.3&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: 36791901.87,
+    &quot;currentMonthAppReceiptsUsd&quot;: null,
+    &quot;currentMonthNetOutlayUsd&quot;: 36791901.87,
+    &quot;currentFytdGrossOutlayUsd&quot;: 140693851.95,
+    &quot;currentFytdNetOutlayUsd&quot;: 140693851.95,
+    &quot;priorFytdNetOutlayUsd&quot;: 175260534.62,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-11-30:59899473:2.4&quot;,
+    &quot;recordDate&quot;: &quot;2026-11-30&quot;,
+    &quot;classificationId&quot;: &quot;59899473&quot;,
+    &quot;classificationDesc&quot;: &quot;Proprietary Receipts from the Public&quot;,
+    &quot;sequenceNumberCd&quot;: &quot;2.4&quot;,
+    &quot;dataTypeCd&quot;: &quot;D&quot;,
+    &quot;currentMonthGrossOutlayUsd&quot;: null,
+    &quot;currentMonthAppReceiptsUsd&quot;: -7054410.56,
+    &quot;currentMonthNetOutlayUsd&quot;: 7054410.56,
+    &quot;currentFytdGrossOutlayUsd&quot;: null,
+    &quot;currentFytdNetOutlayUsd&quot;: -6052235.05,
+    &quot;priorFytdNetOutlayUsd&quot;: -56551594.36,
+    &quot;fiscalYear&quot;: 2027,
+    &quot;calendarMonth&quot;: 11,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:55:40.402249+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-mts-outlays</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-mts-outlays/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dataTypeFilter&quot;: &quot;ALL&quot;, &quot;classificationFilter&quot;: &quot;&quot;, &quot;startDate&quot;: &quot;&quot;, &quot;endDate&quot;: &quot;&quot;, &quot;sortBy&quot;: &quot;DATE_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dataTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;classificationFilter&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-mts-outlays&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dataTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;classificationFilter&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-mts-outlays&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-mts-outlays/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dataTypeFilter&quot;: &quot;ALL&quot;,
+  &quot;classificationFilter&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-mts-outlays&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-mts-outlays/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dataTypeFilter&quot;: &quot;ALL&quot;,
+      &quot;classificationFilter&quot;: &quot;&quot;,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;,
+      &quot;sortBy&quot;: &quot;DATE_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-mts-outlays&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-mts-outlays</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dataTypeFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter MTS Table 5 rows by Fiscal Data data_type_cd: &#x27;ALL&#x27; (Details, Totals &amp; Section Headers), &#x27;DETAIL_D&#x27; (Detail line items only, data_type_cd=D), or &#x27;TOTAL_T&#x27; (Subtotal and total rows only, data_type_cd=T).</td></tr>
+<tr><td class="cell-mono">classificationFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against classification_desc (e.g., &#x27;Defense&#x27;, &#x27;Medicare&#x27;, &#x27;Social Security&#x27;, &#x27;Interest&#x27;, &#x27;Energy&#x27;). Leave blank for all classifications.</td></tr>
+<tr><td class="cell-mono">startDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional inclusive lower bound on record_date in YYYY-MM-DD format (e.g., &#x27;2025-01-01&#x27;). Leave blank for no lower date bound.</td></tr>
+<tr><td class="cell-mono">endDate</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional inclusive upper bound on record_date in YYYY-MM-DD format (e.g., &#x27;2026-11-30&#x27;). Leave blank for no upper date bound.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="DATE_DESC">DATE_DESC</td><td>Server-side Fiscal Data sort order: &#x27;DATE_DESC&#x27; (-record_date,print_order_nbr) or &#x27;DATE_ASC&#x27; (record_date,print_order_nbr).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized US Treasury MTS Table 5 outlay records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury MTS Table 5 Federal Outlays API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury MTS Table 5 Federal Outlays API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-mts-outlays straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury MTS Table 5 Federal Outlays API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-mts-outlays" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 162 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-buybacks-operations.html">US Treasury Buybacks Operations API</a></h3>
+    <p>Extract live US Treasury buyback operations across Liquidity Support and Cash Management programs (Nominal Coupons &amp; TIPS) from the official US Treasury Fiscal Data API v1 with date filtering, maturity bucket matching, and bid-to-accept ratios.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-buybacks-operations.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-buybacks-operations" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-daily-yield-curve.html">US Treasury Daily Par Yield Curve &amp; Spreads API</a></h3>
+    <p>Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-daily-yield-curve.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-daily-yield-curve" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-tga-liquidity.html">US Treasury TGA Daily Liquidity &amp; Deposits API</a></h3>
+    <p>Extract daily US Treasury General Account (TGA) opening and closing cash balances, total deposits, and withdrawals in millions of USD directly from the official US Treasury Fiscal Data Daily Treasury Statement (DTS) API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-tga-liquidity.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-tga-liquidity" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 162 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "2026-11-30:59899399:1",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899399",
+    "classificationDesc": "Legislative Branch:",
+    "sequenceNumberCd": "1",
+    "dataTypeCd": "S",
+    "currentMonthGrossOutlayUsd": null,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": null,
+    "currentFytdGrossOutlayUsd": null,
+    "currentFytdNetOutlayUsd": null,
+    "priorFytdNetOutlayUsd": null,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899401:1.1",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899401",
+    "classificationDesc": "Senate",
+    "sequenceNumberCd": "1.1",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 110644558.42,
+    "currentMonthAppReceiptsUsd": 197006.75,
+    "currentMonthNetOutlayUsd": 110447551.67,
+    "currentFytdGrossOutlayUsd": 249377569.14,
+    "currentFytdNetOutlayUsd": 249014198.74,
+    "priorFytdNetOutlayUsd": 205741767.46,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899403:1.2",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899403",
+    "classificationDesc": "House of Representatives",
+    "sequenceNumberCd": "1.2",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 198503614.56,
+    "currentMonthAppReceiptsUsd": 435236.84,
+    "currentMonthNetOutlayUsd": 198068377.72,
+    "currentFytdGrossOutlayUsd": 365761058.24,
+    "currentFytdNetOutlayUsd": 364709719.32,
+    "priorFytdNetOutlayUsd": 317125906.53,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899407:1.3",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899407",
+    "classificationDesc": "Joint Items",
+    "sequenceNumberCd": "1.3",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 2595693.06,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 2595693.06,
+    "currentFytdGrossOutlayUsd": 4527696.07,
+    "currentFytdNetOutlayUsd": 4527696.07,
+    "priorFytdNetOutlayUsd": 3814718.38,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899412:1.4",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899412",
+    "classificationDesc": "Capitol Police",
+    "sequenceNumberCd": "1.4",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 65959882.97,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 65959882.97,
+    "currentFytdGrossOutlayUsd": 139706890.27,
+    "currentFytdNetOutlayUsd": 139706890.27,
+    "priorFytdNetOutlayUsd": 113113006.48,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899416:1.5",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899416",
+    "classificationDesc": "Congressional Budget Office",
+    "sequenceNumberCd": "1.5",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 5645514.37,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 5645514.37,
+    "currentFytdGrossOutlayUsd": 11143202.72,
+    "currentFytdNetOutlayUsd": 11143202.72,
+    "priorFytdNetOutlayUsd": 10205449.46,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899419:1.6",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899419",
+    "classificationDesc": "Architect of the Capitol",
+    "sequenceNumberCd": "1.6",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 67688905.53,
+    "currentMonthAppReceiptsUsd": 628781.27,
+    "currentMonthNetOutlayUsd": 67060124.26,
+    "currentFytdGrossOutlayUsd": 147064738.11,
+    "currentFytdNetOutlayUsd": 145657163.43,
+    "priorFytdNetOutlayUsd": 140041775.63,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899422:1.7",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899422",
+    "classificationDesc": "Library of Congress",
+    "sequenceNumberCd": "1.7",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 62706631.07,
+    "currentMonthAppReceiptsUsd": 579094.8,
+    "currentMonthNetOutlayUsd": 62127536.27,
+    "currentFytdGrossOutlayUsd": 139597211.9,
+    "currentFytdNetOutlayUsd": 137792132.93,
+    "priorFytdNetOutlayUsd": 118625334.19,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899425:1.8",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899425",
+    "classificationDesc": "Government Publishing Office",
+    "sequenceNumberCd": "1.8",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 94637196.17,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 94637196.17,
+    "currentFytdGrossOutlayUsd": 118709158.73,
+    "currentFytdNetOutlayUsd": 118709158.73,
+    "priorFytdNetOutlayUsd": 99778122.69,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899429:1.9",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899429",
+    "classificationDesc": "Government Accountability Office",
+    "sequenceNumberCd": "1.9",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 57538528.7,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 57538528.7,
+    "currentFytdGrossOutlayUsd": 120152322.06,
+    "currentFytdNetOutlayUsd": 120152322.06,
+    "priorFytdNetOutlayUsd": 122925859.23,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899433:1.10",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899433",
+    "classificationDesc": "United States Tax Court",
+    "sequenceNumberCd": "1.10",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 6360411.96,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 6360411.96,
+    "currentFytdGrossOutlayUsd": 13330220.99,
+    "currentFytdNetOutlayUsd": 13330220.99,
+    "priorFytdNetOutlayUsd": 9773032.62,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899437:1.11",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899437",
+    "classificationDesc": "Other Legislative Branch Agencies",
+    "sequenceNumberCd": "1.11",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 6149413.5,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 6149413.5,
+    "currentFytdGrossOutlayUsd": 11656082.12,
+    "currentFytdNetOutlayUsd": 11656082.12,
+    "priorFytdNetOutlayUsd": 18651572.01,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899440:1.12",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899440",
+    "classificationDesc": "Proprietary Receipts from the Public",
+    "sequenceNumberCd": "1.12",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": null,
+    "currentMonthAppReceiptsUsd": 469386.71,
+    "currentMonthNetOutlayUsd": -469386.71,
+    "currentFytdGrossOutlayUsd": null,
+    "currentFytdNetOutlayUsd": -2940390.23,
+    "priorFytdNetOutlayUsd": -2847668.51,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899444:1.13",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899444",
+    "classificationDesc": "Intrabudgetary Transactions",
+    "sequenceNumberCd": "1.13",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": -3528.51,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": -3528.51,
+    "currentFytdGrossOutlayUsd": -1502557.82,
+    "currentFytdNetOutlayUsd": -1502557.82,
+    "priorFytdNetOutlayUsd": -6005905.59,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899455:1.14",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899455",
+    "classificationDesc": "Total--Legislative Branch",
+    "sequenceNumberCd": "1.14",
+    "dataTypeCd": "T",
+    "currentMonthGrossOutlayUsd": 678426821.8,
+    "currentMonthAppReceiptsUsd": 2309506.37,
+    "currentMonthNetOutlayUsd": 676117315.43,
+    "currentFytdGrossOutlayUsd": 1319523592.53,
+    "currentFytdNetOutlayUsd": 1311955839.33,
+    "priorFytdNetOutlayUsd": 1150942970.58,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899459:2",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899459",
+    "classificationDesc": "Judicial Branch:",
+    "sequenceNumberCd": "2",
+    "dataTypeCd": "S",
+    "currentMonthGrossOutlayUsd": null,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": null,
+    "currentFytdGrossOutlayUsd": null,
+    "currentFytdNetOutlayUsd": null,
+    "priorFytdNetOutlayUsd": null,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899462:2.1",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899462",
+    "classificationDesc": "Supreme Court of the United States",
+    "sequenceNumberCd": "2.1",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 15662121.71,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 15662121.71,
+    "currentFytdGrossOutlayUsd": 32253279.27,
+    "currentFytdNetOutlayUsd": 32253279.27,
+    "priorFytdNetOutlayUsd": 16299794.79,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899465:2.2",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899465",
+    "classificationDesc": "Courts of Appeals, District Courts, and Other Judicial Services",
+    "sequenceNumberCd": "2.2",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 739163985.78,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 739163985.78,
+    "currentFytdGrossOutlayUsd": 1579579908.6,
+    "currentFytdNetOutlayUsd": 1579579908.6,
+    "priorFytdNetOutlayUsd": 1283345813.18,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899470:2.3",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899470",
+    "classificationDesc": "Other",
+    "sequenceNumberCd": "2.3",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": 36791901.87,
+    "currentMonthAppReceiptsUsd": null,
+    "currentMonthNetOutlayUsd": 36791901.87,
+    "currentFytdGrossOutlayUsd": 140693851.95,
+    "currentFytdNetOutlayUsd": 140693851.95,
+    "priorFytdNetOutlayUsd": 175260534.62,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  },
+  {
+    "recordId": "2026-11-30:59899473:2.4",
+    "recordDate": "2026-11-30",
+    "classificationId": "59899473",
+    "classificationDesc": "Proprietary Receipts from the Public",
+    "sequenceNumberCd": "2.4",
+    "dataTypeCd": "D",
+    "currentMonthGrossOutlayUsd": null,
+    "currentMonthAppReceiptsUsd": -7054410.56,
+    "currentMonthNetOutlayUsd": 7054410.56,
+    "currentFytdGrossOutlayUsd": null,
+    "currentFytdNetOutlayUsd": -6052235.05,
+    "priorFytdNetOutlayUsd": -56551594.36,
+    "fiscalYear": 2027,
+    "calendarMonth": 11,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government",
+    "scrapedAt": "2026-12-17T18:55:40.402249+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-mts-outlays-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

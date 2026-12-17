@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live 24h, 7d, 30d, and all-time on-chain options trading volumes, 1d/7d/30d percentage changes, and multi-chain coverage across decentralized options protocols from the official DefiLlama Options Overview API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-options-volumes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live 24h, 7d, 30d, and all-time on-chain options trading volumes, 1d/7d/30d percentage changes, and multi-chain coverage across decentralized options protocols from the official DefiLlama Options Overview API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-options-volumes.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live 24h, 7d, 30d, and all-time on-chain options trading volumes, 1d/7d/30d percentage changes, and multi-chain coverage across decentralized options protocols from the official DefiLlama Options Overview API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DefiLlama On-Chain Options Volumes & Protocol Metrics API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live 24h, 7d, 30d, and all-time on-chain options trading volumes, 1d/7d/30d percentage changes, and multi-chain coverage across decentralized options protocols from the official DefiLlama Options Overview API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-options-volumes.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/defillama-options-volumes"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does DefiLlama On-Chain Options Volumes & Protocol Metrics API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect DefiLlama On-Chain Options Volumes & Protocol Metrics API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-options-volumes straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">162 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>defillama-options-volumes</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API</h1>
+      <p class="hero-subtitle">Extract live 24h, 7d, 30d, and all-time on-chain options trading volumes, 1d/7d/30d percentage changes, and multi-chain coverage across decentralized options protocols from the official DefiLlama Options Overview API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-options-volumes" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/defillama-options-volumes</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official DefiLlama Options Overview REST API — Extracts 24h, 7d, 30d, and all-time decentralized options trading volumes (volume24hUsd, volume7dUsd, volume30dUsd, volumeAllTimeUsd) across tracked protocols.</li><li>Nulls-Last Volume Sorting Modes — Ranks protocols cleanly by VOLUME_30D_DESC, VOLUME_24H_DESC, VOLUME_7D_DESC, or VOLUME_ALL_TIME_DESC while placing missing (null) readings strictly last.</li><li>Momentum &amp; Multi-Chain Coverage Metrics — Computes 1d, 7d, and 30d percentage volume momentum (change1dPct, change7dPct, change30dPct) alongside deduplicated chains arrays and chainCount totals.</li><li>Targeted Protocol &amp; Blockchain Filtering — Filters cleanly by searchQuery (Derive, Paradex, Aevo, Hegic), chainFilter (Ethereum, Arbitrum, Base, Hyperliquid L1), and minVolume30d thresholds.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/defillama-options-volumes</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>protocolSlug</th><th>displayName</th><th>volume24hUsd</th><th>volume7dUsd</th><th>volume30dUsd</th><th>change7dPct</th><th>chainCount</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="derive-v3-options">derive-v3-options</td><td class="cell-truncate" title="Derive V3 Options">Derive V3 Options</td><td class="cell-truncate" title="2124751.0">2124751.0</td><td class="cell-truncate" title="30462108.0">30462108.0</td><td class="cell-truncate" title="145364993.0">145364993.0</td><td class="cell-truncate" title="3.18">3.18</td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="paradex-options">paradex-options</td><td class="cell-truncate" title="Paradex Options">Paradex Options</td><td class="cell-truncate" title="106662.0">106662.0</td><td class="cell-truncate" title="10491844.0">10491844.0</td><td class="cell-truncate" title="25854176.0">25854176.0</td><td class="cell-truncate" title="-92.33">-92.33</td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="aevo-options">aevo-options</td><td class="cell-truncate" title="Aevo Options">Aevo Options</td><td class="cell-truncate" title="1572.0">1572.0</td><td class="cell-truncate" title="541562.0">541562.0</td><td class="cell-truncate" title="2679123.0">2679123.0</td><td class="cell-truncate" title="-83.5">-83.5</td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="rysk-v12">rysk-v12</td><td class="cell-truncate" title="Rysk V12">Rysk V12</td><td class="cell-truncate" title="84466.0">84466.0</td><td class="cell-truncate" title="205714.0">205714.0</td><td class="cell-truncate" title="908591.0">908591.0</td><td class="cell-truncate" title="725.99">725.99</td><td class="cell-truncate" title="2">2</td></tr>
+<tr><td class="cell-truncate" title="callput">callput</td><td class="cell-truncate" title="CallPut">CallPut</td><td class="cell-truncate" title="1360.0">1360.0</td><td class="cell-truncate" title="74382.0">74382.0</td><td class="cell-truncate" title="456268.57">456268.57</td><td class="cell-truncate" title="-98.32">-98.32</td><td class="cell-truncate" title="2">2</td></tr>
+<tr><td class="cell-truncate" title="hypercall">hypercall</td><td class="cell-truncate" title="Hypercall">Hypercall</td><td class="cell-truncate" title="84985.0">84985.0</td><td class="cell-truncate" title="92278.0">92278.0</td><td class="cell-truncate" title="402120.0">402120.0</td><td class="cell-truncate" title="286.51">286.51</td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="pacifica-options">pacifica-options</td><td class="cell-truncate" title="Pacifica Options">Pacifica Options</td><td class="cell-truncate" title="4147.0">4147.0</td><td class="cell-truncate" title="23057.0">23057.0</td><td class="cell-truncate" title="109829.0">109829.0</td><td class="cell-truncate" title="118.95">118.95</td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="deri-v4">deri-v4</td><td class="cell-truncate" title="Deri V4">Deri V4</td><td class="cell-truncate" title="950.0">950.0</td><td class="cell-truncate" title="6214.0">6214.0</td><td class="cell-truncate" title="40051.0">40051.0</td><td class="cell-truncate" title="1361.54">1361.54</td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="hypersurface">hypersurface</td><td class="cell-truncate" title="Hypersurface">Hypersurface</td><td class="cell-truncate" title="897.0">897.0</td><td class="cell-truncate" title="18963.0">18963.0</td><td class="cell-truncate" title="36216.87">36216.87</td><td class="cell-truncate" title="-79.86">-79.86</td><td class="cell-truncate" title="2">2</td></tr>
+<tr><td class="cell-truncate" title="hegic">hegic</td><td class="cell-truncate" title="Hegic">Hegic</td><td class="cell-truncate" title="0.0">0.0</td><td class="cell-truncate" title="0.0">0.0</td><td class="cell-truncate" title="21864.0">21864.0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="1">1</td></tr>
+<tr><td class="cell-truncate" title="panoptic-v2">panoptic-v2</td><td class="cell-truncate" title="Panoptic V2">Panoptic V2</td><td class="cell-truncate" title="715.0">715.0</td><td class="cell-truncate" title="3784.0">3784.0</td><td class="cell-truncate" title="19770.0">19770.0</td><td class="cell-truncate" title="-28.0">-28.0</td><td class="cell-truncate" title="2">2</td></tr>
+<tr><td class="cell-truncate" title="thetanuts-finance">thetanuts-finance</td><td class="cell-truncate" title="Thetanuts Finance">Thetanuts Finance</td><td class="cell-truncate" title="154.0">154.0</td><td class="cell-truncate" title="1693.0">1693.0</td><td class="cell-truncate" title="7846.0">7846.0</td><td class="cell-truncate" title="-46.71">-46.71</td><td class="cell-truncate" title="3">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;protocolSlug&quot;: &quot;derive-v3-options&quot;,
+    &quot;defillamaId&quot;: &quot;8931&quot;,
+    &quot;name&quot;: &quot;Derive V3 Options&quot;,
+    &quot;displayName&quot;: &quot;Derive V3 Options&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 2124751.0,
+    &quot;volume7dUsd&quot;: 30462108.0,
+    &quot;volume30dUsd&quot;: 145364993.0,
+    &quot;volumeAllTimeUsd&quot;: 300990288.0,
+    &quot;change1dPct&quot;: -21.23,
+    &quot;change7dPct&quot;: 3.18,
+    &quot;change30dPct&quot;: -5.1,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Derive V3&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/derive-v3-options&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;paradex-options&quot;,
+    &quot;defillamaId&quot;: &quot;7652&quot;,
+    &quot;name&quot;: &quot;Paradex Options&quot;,
+    &quot;displayName&quot;: &quot;Paradex Options&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 106662.0,
+    &quot;volume7dUsd&quot;: 10491844.0,
+    &quot;volume30dUsd&quot;: 25854176.0,
+    &quot;volumeAllTimeUsd&quot;: 40861073.75,
+    &quot;change1dPct&quot;: -79.11,
+    &quot;change7dPct&quot;: -92.33,
+    &quot;change30dPct&quot;: 279.99,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Paradex&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/paradex-options&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;aevo-options&quot;,
+    &quot;defillamaId&quot;: &quot;5059&quot;,
+    &quot;name&quot;: &quot;Aevo Options&quot;,
+    &quot;displayName&quot;: &quot;Aevo Options&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 1572.0,
+    &quot;volume7dUsd&quot;: 541562.0,
+    &quot;volume30dUsd&quot;: 2679123.0,
+    &quot;volumeAllTimeUsd&quot;: 127168837.0,
+    &quot;change1dPct&quot;: 44.35,
+    &quot;change7dPct&quot;: -83.5,
+    &quot;change30dPct&quot;: -97.43,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/aevo-options&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;rysk-v12&quot;,
+    &quot;defillamaId&quot;: &quot;6415&quot;,
+    &quot;name&quot;: &quot;Rysk V12&quot;,
+    &quot;displayName&quot;: &quot;Rysk V12&quot;,
+    &quot;category&quot;: &quot;Options Vault&quot;,
+    &quot;volume24hUsd&quot;: 84466.0,
+    &quot;volume7dUsd&quot;: 205714.0,
+    &quot;volume30dUsd&quot;: 908591.0,
+    &quot;volumeAllTimeUsd&quot;: 22817419.0,
+    &quot;change1dPct&quot;: 171.39,
+    &quot;change7dPct&quot;: 725.99,
+    &quot;change30dPct&quot;: 762.07,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Hyperliquid L1&quot;,
+      &quot;Ethereum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/rysk-v12&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;callput&quot;,
+    &quot;defillamaId&quot;: &quot;7562&quot;,
+    &quot;name&quot;: &quot;CallPut&quot;,
+    &quot;displayName&quot;: &quot;CallPut&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 1360.0,
+    &quot;volume7dUsd&quot;: 74382.0,
+    &quot;volume30dUsd&quot;: 456268.57,
+    &quot;volumeAllTimeUsd&quot;: 2433471.59,
+    &quot;change1dPct&quot;: -68.19,
+    &quot;change7dPct&quot;: -98.32,
+    &quot;change30dPct&quot;: -70.87,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Base&quot;,
+      &quot;Robinhood Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/callput&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;hypercall&quot;,
+    &quot;defillamaId&quot;: &quot;8128&quot;,
+    &quot;name&quot;: &quot;Hypercall&quot;,
+    &quot;displayName&quot;: &quot;Hypercall&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 84985.0,
+    &quot;volume7dUsd&quot;: 92278.0,
+    &quot;volume30dUsd&quot;: 402120.0,
+    &quot;volumeAllTimeUsd&quot;: 1770591.74,
+    &quot;change1dPct&quot;: 6352.92,
+    &quot;change7dPct&quot;: 286.51,
+    &quot;change30dPct&quot;: 1207.86,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Off Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/hypercall&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;pacifica-options&quot;,
+    &quot;defillamaId&quot;: &quot;9369&quot;,
+    &quot;name&quot;: &quot;Pacifica Options&quot;,
+    &quot;displayName&quot;: &quot;Pacifica Options&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 4147.0,
+    &quot;volume7dUsd&quot;: 23057.0,
+    &quot;volume30dUsd&quot;: 109829.0,
+    &quot;volumeAllTimeUsd&quot;: 496178.25,
+    &quot;change1dPct&quot;: -17.19,
+    &quot;change7dPct&quot;: 118.95,
+    &quot;change30dPct&quot;: 86.47,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Off Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/pacifica-options&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;deri-v4&quot;,
+    &quot;defillamaId&quot;: &quot;3857&quot;,
+    &quot;name&quot;: &quot;Deri V4&quot;,
+    &quot;displayName&quot;: &quot;Deri V4&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 950.0,
+    &quot;volume7dUsd&quot;: 6214.0,
+    &quot;volume30dUsd&quot;: 40051.0,
+    &quot;volumeAllTimeUsd&quot;: 486790.0,
+    &quot;change1dPct&quot;: 127.82,
+    &quot;change7dPct&quot;: 1361.54,
+    &quot;change30dPct&quot;: 7816.67,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Deri Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/deri-v4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;hypersurface&quot;,
+    &quot;defillamaId&quot;: &quot;7189&quot;,
+    &quot;name&quot;: &quot;Hypersurface&quot;,
+    &quot;displayName&quot;: &quot;Hypersurface&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 897.0,
+    &quot;volume7dUsd&quot;: 18963.0,
+    &quot;volume30dUsd&quot;: 36216.87,
+    &quot;volumeAllTimeUsd&quot;: 2041941.56,
+    &quot;change1dPct&quot;: -45.27,
+    &quot;change7dPct&quot;: -79.86,
+    &quot;change30dPct&quot;: -91.52,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Hyperliquid L1&quot;,
+      &quot;Base&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/hypersurface&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;hegic&quot;,
+    &quot;defillamaId&quot;: &quot;128&quot;,
+    &quot;name&quot;: &quot;Hegic&quot;,
+    &quot;displayName&quot;: &quot;Hegic&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 0.0,
+    &quot;volume30dUsd&quot;: 21864.0,
+    &quot;volumeAllTimeUsd&quot;: 11460866.98,
+    &quot;change1dPct&quot;: null,
+    &quot;change7dPct&quot;: null,
+    &quot;change30dPct&quot;: -100.0,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Arbitrum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/hegic&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;panoptic-v2&quot;,
+    &quot;defillamaId&quot;: &quot;8039&quot;,
+    &quot;name&quot;: &quot;Panoptic V2&quot;,
+    &quot;displayName&quot;: &quot;Panoptic V2&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 715.0,
+    &quot;volume7dUsd&quot;: 3784.0,
+    &quot;volume30dUsd&quot;: 19770.0,
+    &quot;volumeAllTimeUsd&quot;: 84871.8,
+    &quot;change1dPct&quot;: -1.11,
+    &quot;change7dPct&quot;: -28.0,
+    &quot;change30dPct&quot;: 760.72,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Robinhood Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/panoptic-v2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;thetanuts-finance&quot;,
+    &quot;defillamaId&quot;: &quot;1085&quot;,
+    &quot;name&quot;: &quot;Thetanuts Finance&quot;,
+    &quot;displayName&quot;: &quot;Thetanuts Finance&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 154.0,
+    &quot;volume7dUsd&quot;: 1693.0,
+    &quot;volume30dUsd&quot;: 7846.0,
+    &quot;volumeAllTimeUsd&quot;: 407276.36,
+    &quot;change1dPct&quot;: -62.8,
+    &quot;change7dPct&quot;: -46.71,
+    &quot;change30dPct&quot;: -64.76,
+    &quot;chainCount&quot;: 3,
+    &quot;chains&quot;: [
+      &quot;Base&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Robinhood Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/thetanuts-finance&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;odette&quot;,
+    &quot;defillamaId&quot;: &quot;8843&quot;,
+    &quot;name&quot;: &quot;Odette&quot;,
+    &quot;displayName&quot;: &quot;Odette&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 160.0,
+    &quot;volume7dUsd&quot;: 1662.0,
+    &quot;volume30dUsd&quot;: 7828.0,
+    &quot;volumeAllTimeUsd&quot;: 151709.08,
+    &quot;change1dPct&quot;: -61.07,
+    &quot;change7dPct&quot;: -44.64,
+    &quot;change30dPct&quot;: -63.39,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Base&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/odette&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;stryke-rfq&quot;,
+    &quot;defillamaId&quot;: &quot;9320&quot;,
+    &quot;name&quot;: &quot;Stryke RFQ&quot;,
+    &quot;displayName&quot;: &quot;Stryke RFQ&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 1331.0,
+    &quot;volume30dUsd&quot;: 6813.17,
+    &quot;volumeAllTimeUsd&quot;: 17795.97,
+    &quot;change1dPct&quot;: null,
+    &quot;change7dPct&quot;: -100.0,
+    &quot;change30dPct&quot;: -100.0,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Robinhood Chain&quot;,
+      &quot;Arbitrum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/stryke-rfq&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;olive-exchange-options&quot;,
+    &quot;defillamaId&quot;: &quot;9276&quot;,
+    &quot;name&quot;: &quot;Olive Exchange Options&quot;,
+    &quot;displayName&quot;: &quot;Olive Exchange Options&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 23.0,
+    &quot;volume30dUsd&quot;: 5598.55,
+    &quot;volumeAllTimeUsd&quot;: 10761.35,
+    &quot;change1dPct&quot;: null,
+    &quot;change7dPct&quot;: -100.0,
+    &quot;change30dPct&quot;: -100.0,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Solana&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/olive-exchange-options&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;hedgehood-stock-yield&quot;,
+    &quot;defillamaId&quot;: &quot;9100&quot;,
+    &quot;name&quot;: &quot;HedgeHood Stock Yield&quot;,
+    &quot;displayName&quot;: &quot;HedgeHood Stock Yield&quot;,
+    &quot;category&quot;: &quot;Options Vault&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 0.0,
+    &quot;volume30dUsd&quot;: 2712.0,
+    &quot;volumeAllTimeUsd&quot;: 4730.67,
+    &quot;change1dPct&quot;: null,
+    &quot;change7dPct&quot;: null,
+    &quot;change30dPct&quot;: -100.0,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Robinhood Chain&quot;,
+      &quot;BSC&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/hedgehood-stock-yield&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;sofa.org&quot;,
+    &quot;defillamaId&quot;: &quot;4779&quot;,
+    &quot;name&quot;: &quot;SOFA.org&quot;,
+    &quot;displayName&quot;: &quot;SOFA.org&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 43.31,
+    &quot;volume7dUsd&quot;: 703.47,
+    &quot;volume30dUsd&quot;: 2539.27,
+    &quot;volumeAllTimeUsd&quot;: 19599998.27,
+    &quot;change1dPct&quot;: -65.07,
+    &quot;change7dPct&quot;: -77.44,
+    &quot;change30dPct&quot;: null,
+    &quot;chainCount&quot;: 5,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;BSC&quot;,
+      &quot;Polygon&quot;,
+      &quot;Sei&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/sofa.org&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;toros-options&quot;,
+    &quot;defillamaId&quot;: &quot;7654&quot;,
+    &quot;name&quot;: &quot;Toros Options&quot;,
+    &quot;displayName&quot;: &quot;Toros Options&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 0.0,
+    &quot;volume30dUsd&quot;: 1048.0,
+    &quot;volumeAllTimeUsd&quot;: 6999277.35,
+    &quot;change1dPct&quot;: null,
+    &quot;change7dPct&quot;: null,
+    &quot;change30dPct&quot;: -100.0,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Arbitrum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/toros-options&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;prodigy.fi-v2&quot;,
+    &quot;defillamaId&quot;: &quot;8574&quot;,
+    &quot;name&quot;: &quot;Prodigy.Fi V2&quot;,
+    &quot;displayName&quot;: &quot;Prodigy.Fi V2&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 0.59,
+    &quot;volume30dUsd&quot;: 27.31,
+    &quot;volumeAllTimeUsd&quot;: 458.04,
+    &quot;change1dPct&quot;: -100.0,
+    &quot;change7dPct&quot;: null,
+    &quot;change30dPct&quot;: -100.0,
+    &quot;chainCount&quot;: 4,
+    &quot;chains&quot;: [
+      &quot;Hyperliquid L1&quot;,
+      &quot;Berachain&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Base&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/prodigy.fi-v2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  },
+  {
+    &quot;protocolSlug&quot;: &quot;ithaca-protocol&quot;,
+    &quot;defillamaId&quot;: &quot;4418&quot;,
+    &quot;name&quot;: &quot;Ithaca Protocol&quot;,
+    &quot;displayName&quot;: &quot;Ithaca Protocol&quot;,
+    &quot;category&quot;: &quot;Options&quot;,
+    &quot;volume24hUsd&quot;: 0.0,
+    &quot;volume7dUsd&quot;: 0.0,
+    &quot;volume30dUsd&quot;: 0.0,
+    &quot;volumeAllTimeUsd&quot;: 49823747.58,
+    &quot;change1dPct&quot;: null,
+    &quot;change7dPct&quot;: null,
+    &quot;change30dPct&quot;: null,
+    &quot;chainCount&quot;: 1,
+    &quot;chains&quot;: [
+      &quot;Arbitrum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/protocol/ithaca-protocol&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:53:21.128931+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/defillama-options-volumes</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-options-volumes/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;sortBy&quot;: &quot;VOLUME_30D_DESC&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;chainFilter&quot;: &quot;&quot;, &quot;minVolume30d&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;sortBy&quot;: &quot;VOLUME_30D_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;chainFilter&quot;: &quot;&quot;,
+  &quot;minVolume30d&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/defillama-options-volumes&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;sortBy&quot;: &quot;VOLUME_30D_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;chainFilter&quot;: &quot;&quot;,
+  &quot;minVolume30d&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/defillama-options-volumes&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~defillama-options-volumes/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;sortBy&quot;: &quot;VOLUME_30D_DESC&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;chainFilter&quot;: &quot;&quot;,
+  &quot;minVolume30d&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run defillama-options-volumes&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-options-volumes/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;sortBy&quot;: &quot;VOLUME_30D_DESC&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;chainFilter&quot;: &quot;&quot;,
+      &quot;minVolume30d&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/defillama-options-volumes&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>defillama-options-volumes</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="VOLUME_30D_DESC">VOLUME_30D_DESC</td><td>Sort matched on-chain options protocols descending by 30d volume, 24h volume, 7d volume, or all-time volume (nulls placed last).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive keyword filter matching protocol name, displayName, slug, module, or category (e.g., &#x27;Derive&#x27;, &#x27;Paradex&#x27;, &#x27;Aevo&#x27;, &#x27;Hegic&#x27;).</td></tr>
+<tr><td class="cell-mono">chainFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive blockchain filter matching the protocol&#x27;s chains list (e.g., &#x27;Ethereum&#x27;, &#x27;Arbitrum&#x27;, &#x27;Base&#x27;, &#x27;Hyperliquid L1&#x27;).</td></tr>
+<tr><td class="cell-mono">minVolume30d</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum trailing 30-day trading volume in USD (0 or greater). Set to 0 to include protocols of all volume tiers.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized DefiLlama options volume records to push to the dataset (1 to 200).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-options-volumes straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with DefiLlama On-Chain Options Volumes &amp; Protocol Metrics API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-options-volumes" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 162 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-fees-revenue.html">DefiLlama Protocol Fees &amp; Revenue API</a></h3>
+    <p>Extract live 24h, 7d, 30d, and all-time protocol fees, protocol revenue, 1d/7d percentage changes, categories, and multi-chain coverage across 3,400+ DeFi protocols and blockchains from the official DefiLlama Fees &amp; Revenue API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-fees-revenue.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-fees-revenue" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-dex-volumes.html">DefiLlama DEX Volumes &amp; Protocol Metrics API</a></h3>
+    <p>Extract live 24h, prior-24h, 7d, 30d, and all-time DEX trading volumes, 1d/7d/30d percentage changes, protocol types, and multi-chain deployments across 1,700+ decentralized exchanges, aggregators, and prediction venues from the official DefiLlama DEXs Overview REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-dex-volumes.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-dex-volumes" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="deribit-crypto-options-iv.html">Deribit Crypto Options &amp; Implied Volatility API</a></h3>
+    <p>Extract live BTC, ETH, and SOL options chain orderbooks, implied volatility (mark IV), bid/ask/mark prices, open interest (contracts &amp; USD), and 24h volume directly from the official Deribit public market data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="deribit-crypto-options-iv.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/deribit-crypto-options-iv" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 162 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "protocolSlug": "derive-v3-options",
+    "defillamaId": "8931",
+    "name": "Derive V3 Options",
+    "displayName": "Derive V3 Options",
+    "category": "Options",
+    "volume24hUsd": 2124751.0,
+    "volume7dUsd": 30462108.0,
+    "volume30dUsd": 145364993.0,
+    "volumeAllTimeUsd": 300990288.0,
+    "change1dPct": -21.23,
+    "change7dPct": 3.18,
+    "change30dPct": -5.1,
+    "chainCount": 1,
+    "chains": [
+      "Derive V3"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/derive-v3-options",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "paradex-options",
+    "defillamaId": "7652",
+    "name": "Paradex Options",
+    "displayName": "Paradex Options",
+    "category": "Options",
+    "volume24hUsd": 106662.0,
+    "volume7dUsd": 10491844.0,
+    "volume30dUsd": 25854176.0,
+    "volumeAllTimeUsd": 40861073.75,
+    "change1dPct": -79.11,
+    "change7dPct": -92.33,
+    "change30dPct": 279.99,
+    "chainCount": 1,
+    "chains": [
+      "Paradex"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/paradex-options",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "aevo-options",
+    "defillamaId": "5059",
+    "name": "Aevo Options",
+    "displayName": "Aevo Options",
+    "category": "Options",
+    "volume24hUsd": 1572.0,
+    "volume7dUsd": 541562.0,
+    "volume30dUsd": 2679123.0,
+    "volumeAllTimeUsd": 127168837.0,
+    "change1dPct": 44.35,
+    "change7dPct": -83.5,
+    "change30dPct": -97.43,
+    "chainCount": 1,
+    "chains": [
+      "Ethereum"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/aevo-options",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "rysk-v12",
+    "defillamaId": "6415",
+    "name": "Rysk V12",
+    "displayName": "Rysk V12",
+    "category": "Options Vault",
+    "volume24hUsd": 84466.0,
+    "volume7dUsd": 205714.0,
+    "volume30dUsd": 908591.0,
+    "volumeAllTimeUsd": 22817419.0,
+    "change1dPct": 171.39,
+    "change7dPct": 725.99,
+    "change30dPct": 762.07,
+    "chainCount": 2,
+    "chains": [
+      "Hyperliquid L1",
+      "Ethereum"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/rysk-v12",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "callput",
+    "defillamaId": "7562",
+    "name": "CallPut",
+    "displayName": "CallPut",
+    "category": "Options",
+    "volume24hUsd": 1360.0,
+    "volume7dUsd": 74382.0,
+    "volume30dUsd": 456268.57,
+    "volumeAllTimeUsd": 2433471.59,
+    "change1dPct": -68.19,
+    "change7dPct": -98.32,
+    "change30dPct": -70.87,
+    "chainCount": 2,
+    "chains": [
+      "Base",
+      "Robinhood Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/callput",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "hypercall",
+    "defillamaId": "8128",
+    "name": "Hypercall",
+    "displayName": "Hypercall",
+    "category": "Options",
+    "volume24hUsd": 84985.0,
+    "volume7dUsd": 92278.0,
+    "volume30dUsd": 402120.0,
+    "volumeAllTimeUsd": 1770591.74,
+    "change1dPct": 6352.92,
+    "change7dPct": 286.51,
+    "change30dPct": 1207.86,
+    "chainCount": 1,
+    "chains": [
+      "Off Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/hypercall",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "pacifica-options",
+    "defillamaId": "9369",
+    "name": "Pacifica Options",
+    "displayName": "Pacifica Options",
+    "category": "Options",
+    "volume24hUsd": 4147.0,
+    "volume7dUsd": 23057.0,
+    "volume30dUsd": 109829.0,
+    "volumeAllTimeUsd": 496178.25,
+    "change1dPct": -17.19,
+    "change7dPct": 118.95,
+    "change30dPct": 86.47,
+    "chainCount": 1,
+    "chains": [
+      "Off Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/pacifica-options",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "deri-v4",
+    "defillamaId": "3857",
+    "name": "Deri V4",
+    "displayName": "Deri V4",
+    "category": "Options",
+    "volume24hUsd": 950.0,
+    "volume7dUsd": 6214.0,
+    "volume30dUsd": 40051.0,
+    "volumeAllTimeUsd": 486790.0,
+    "change1dPct": 127.82,
+    "change7dPct": 1361.54,
+    "change30dPct": 7816.67,
+    "chainCount": 1,
+    "chains": [
+      "Deri Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/deri-v4",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "hypersurface",
+    "defillamaId": "7189",
+    "name": "Hypersurface",
+    "displayName": "Hypersurface",
+    "category": "Options",
+    "volume24hUsd": 897.0,
+    "volume7dUsd": 18963.0,
+    "volume30dUsd": 36216.87,
+    "volumeAllTimeUsd": 2041941.56,
+    "change1dPct": -45.27,
+    "change7dPct": -79.86,
+    "change30dPct": -91.52,
+    "chainCount": 2,
+    "chains": [
+      "Hyperliquid L1",
+      "Base"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/hypersurface",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "hegic",
+    "defillamaId": "128",
+    "name": "Hegic",
+    "displayName": "Hegic",
+    "category": "Options",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 0.0,
+    "volume30dUsd": 21864.0,
+    "volumeAllTimeUsd": 11460866.98,
+    "change1dPct": null,
+    "change7dPct": null,
+    "change30dPct": -100.0,
+    "chainCount": 1,
+    "chains": [
+      "Arbitrum"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/hegic",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "panoptic-v2",
+    "defillamaId": "8039",
+    "name": "Panoptic V2",
+    "displayName": "Panoptic V2",
+    "category": "Options",
+    "volume24hUsd": 715.0,
+    "volume7dUsd": 3784.0,
+    "volume30dUsd": 19770.0,
+    "volumeAllTimeUsd": 84871.8,
+    "change1dPct": -1.11,
+    "change7dPct": -28.0,
+    "change30dPct": 760.72,
+    "chainCount": 2,
+    "chains": [
+      "Ethereum",
+      "Robinhood Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/panoptic-v2",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "thetanuts-finance",
+    "defillamaId": "1085",
+    "name": "Thetanuts Finance",
+    "displayName": "Thetanuts Finance",
+    "category": "Options",
+    "volume24hUsd": 154.0,
+    "volume7dUsd": 1693.0,
+    "volume30dUsd": 7846.0,
+    "volumeAllTimeUsd": 407276.36,
+    "change1dPct": -62.8,
+    "change7dPct": -46.71,
+    "change30dPct": -64.76,
+    "chainCount": 3,
+    "chains": [
+      "Base",
+      "Ethereum",
+      "Robinhood Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/thetanuts-finance",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "odette",
+    "defillamaId": "8843",
+    "name": "Odette",
+    "displayName": "Odette",
+    "category": "Options",
+    "volume24hUsd": 160.0,
+    "volume7dUsd": 1662.0,
+    "volume30dUsd": 7828.0,
+    "volumeAllTimeUsd": 151709.08,
+    "change1dPct": -61.07,
+    "change7dPct": -44.64,
+    "change30dPct": -63.39,
+    "chainCount": 1,
+    "chains": [
+      "Base"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/odette",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "stryke-rfq",
+    "defillamaId": "9320",
+    "name": "Stryke RFQ",
+    "displayName": "Stryke RFQ",
+    "category": "Options",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 1331.0,
+    "volume30dUsd": 6813.17,
+    "volumeAllTimeUsd": 17795.97,
+    "change1dPct": null,
+    "change7dPct": -100.0,
+    "change30dPct": -100.0,
+    "chainCount": 2,
+    "chains": [
+      "Robinhood Chain",
+      "Arbitrum"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/stryke-rfq",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "olive-exchange-options",
+    "defillamaId": "9276",
+    "name": "Olive Exchange Options",
+    "displayName": "Olive Exchange Options",
+    "category": "Options",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 23.0,
+    "volume30dUsd": 5598.55,
+    "volumeAllTimeUsd": 10761.35,
+    "change1dPct": null,
+    "change7dPct": -100.0,
+    "change30dPct": -100.0,
+    "chainCount": 1,
+    "chains": [
+      "Solana"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/olive-exchange-options",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "hedgehood-stock-yield",
+    "defillamaId": "9100",
+    "name": "HedgeHood Stock Yield",
+    "displayName": "HedgeHood Stock Yield",
+    "category": "Options Vault",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 0.0,
+    "volume30dUsd": 2712.0,
+    "volumeAllTimeUsd": 4730.67,
+    "change1dPct": null,
+    "change7dPct": null,
+    "change30dPct": -100.0,
+    "chainCount": 2,
+    "chains": [
+      "Robinhood Chain",
+      "BSC"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/hedgehood-stock-yield",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "sofa.org",
+    "defillamaId": "4779",
+    "name": "SOFA.org",
+    "displayName": "SOFA.org",
+    "category": "Options",
+    "volume24hUsd": 43.31,
+    "volume7dUsd": 703.47,
+    "volume30dUsd": 2539.27,
+    "volumeAllTimeUsd": 19599998.27,
+    "change1dPct": -65.07,
+    "change7dPct": -77.44,
+    "change30dPct": null,
+    "chainCount": 5,
+    "chains": [
+      "Ethereum",
+      "Arbitrum",
+      "BSC",
+      "Polygon",
+      "Sei"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/sofa.org",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "toros-options",
+    "defillamaId": "7654",
+    "name": "Toros Options",
+    "displayName": "Toros Options",
+    "category": "Options",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 0.0,
+    "volume30dUsd": 1048.0,
+    "volumeAllTimeUsd": 6999277.35,
+    "change1dPct": null,
+    "change7dPct": null,
+    "change30dPct": -100.0,
+    "chainCount": 1,
+    "chains": [
+      "Arbitrum"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/toros-options",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "prodigy.fi-v2",
+    "defillamaId": "8574",
+    "name": "Prodigy.Fi V2",
+    "displayName": "Prodigy.Fi V2",
+    "category": "Options",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 0.59,
+    "volume30dUsd": 27.31,
+    "volumeAllTimeUsd": 458.04,
+    "change1dPct": -100.0,
+    "change7dPct": null,
+    "change30dPct": -100.0,
+    "chainCount": 4,
+    "chains": [
+      "Hyperliquid L1",
+      "Berachain",
+      "Ethereum",
+      "Base"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/prodigy.fi-v2",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  },
+  {
+    "protocolSlug": "ithaca-protocol",
+    "defillamaId": "4418",
+    "name": "Ithaca Protocol",
+    "displayName": "Ithaca Protocol",
+    "category": "Options",
+    "volume24hUsd": 0.0,
+    "volume7dUsd": 0.0,
+    "volume30dUsd": 0.0,
+    "volumeAllTimeUsd": 49823747.58,
+    "change1dPct": null,
+    "change7dPct": null,
+    "change30dPct": null,
+    "chainCount": 1,
+    "chains": [
+      "Arbitrum"
+    ],
+    "defillamaUrl": "https://defillama.com/protocol/ithaca-protocol",
+    "scrapedAt": "2026-12-17T18:53:21.128931+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'defillama-options-volumes-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>
