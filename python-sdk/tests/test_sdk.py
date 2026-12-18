@@ -316,6 +316,15 @@ EXPECTED_SLUGS = {
     "sec-s3d-drip-plans",
     "treasury-dts-tax-deposits",
     "treasury-mspd-debt-held-public",
+    "sec-form5-annual-insiders",
+    "sec-424b7-resale-prospectuses",
+    "treasury-dts-debt-limit",
+    "treasury-dts-cash-investments",
+    "treasury-mts-budget-results",
+    "sec-delam-ipo-delays",
+    "sec-18k-sovereign-debt",
+    "sec-497ad-fund-ads",
+    "treasury-mts-receipts-outlays",
 }
 
 HARD_PROTOCOL_PRICES = {
@@ -572,20 +581,29 @@ HARD_PROTOCOL_PRICES = {
     "sec-s3d-drip-plans": 0.003,
     "treasury-dts-tax-deposits": 0.002,
     "treasury-mspd-debt-held-public": 0.002,
+    "sec-form5-annual-insiders": 0.003,
+    "sec-424b7-resale-prospectuses": 0.003,
+    "treasury-dts-debt-limit": 0.002,
+    "treasury-dts-cash-investments": 0.002,
+    "treasury-mts-budget-results": 0.002,
+    "sec-delam-ipo-delays": 0.003,
+    "sec-18k-sovereign-debt": 0.003,
+    "sec-497ad-fund-ads": 0.003,
+    "treasury-mts-receipts-outlays": 0.002,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Catalog & Client Method Coverage (All 278 Actors)
+# 1. Catalog & Client Method Coverage (All 287 Actors)
 # ---------------------------------------------------------------------------
 
 
-def test_catalog_contains_all_278_actors() -> None:
-    assert len(ACTORS) == 278
+def test_catalog_contains_all_287_actors() -> None:
+    assert len(ACTORS) == 287
     assert set(ACTORS_BY_SLUG.keys()) == EXPECTED_SLUGS
-    assert len({a.method_name for a in ACTORS}) == 278
-    assert len(EXPECTED_SLUGS) == 278
-    assert len(HARD_PROTOCOL_PRICES) == 253
+    assert len({a.method_name for a in ACTORS}) == 287
+    assert len(EXPECTED_SLUGS) == 287
+    assert len(HARD_PROTOCOL_PRICES) == 262
     for actor in ACTORS:
         assert actor.actor_id == f"{APIFY_USERNAME}~{actor.slug}"
         assert actor.store_url == f"https://apify.com/{APIFY_USERNAME}/{actor.slug}"
@@ -596,7 +614,7 @@ def test_catalog_contains_all_278_actors() -> None:
         assert actor.input_schema.get("type") == "object"
 
 
-def test_all_278_typed_methods_exist_on_sync_and_async_clients() -> None:
+def test_all_287_typed_methods_exist_on_sync_and_async_clients() -> None:
     import inspect
 
     for actor in ACTORS:
@@ -634,7 +652,7 @@ def test_catalog_lookup_and_cost_estimation() -> None:
 
     assert len(list_actors(search="dmarc")) >= 1
     assert len(list_actors(category="Startups")) == 6
-    assert len(list_actors(category="Financial")) == 142
+    assert len(list_actors(category="Financial")) == 151
     assert len(list_actors(category="Healthcare")) == 24
     assert len(list_actors(category="Government")) == 46
     assert len(list_actors(category="B2B Enrichment")) == 13
@@ -713,7 +731,7 @@ def test_sync_client_typed_methods_hit_exact_actor_endpoints() -> None:
     ]
 
 
-def test_sync_client_all_253_hard_protocol_methods_mock_transport() -> None:
+def test_sync_client_all_262_hard_protocol_methods_mock_transport() -> None:
     requests_log: list[tuple[str, dict[str, Any], str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -2110,7 +2128,17 @@ def test_sync_client_all_253_hard_protocol_methods_mock_transport() -> None:
         client.fetch_treasury_dts_tax_deposits(sort_by='DATE_DESC', deposit_type_filter='', start_date='', max_records=5)
         client.fetch_treasury_mspd_debt_held_public(sort_by='DATE_DESC', security_class_filter='', start_date='', max_records=5)
 
-    assert len(requests_log) == 253
+        client.scrape_sec_form5_annual_insiders(form_filter='ALL_FORM5', search_query='', ticker_or_company='', date_range='90d', max_records=5)
+        client.scrape_sec_424b7_resale_prospectuses(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+        client.fetch_treasury_dts_debt_limit(sort_by='DATE_DESC', category_filter='', start_date='', max_records=5)
+        client.fetch_treasury_dts_cash_investments(sort_by='DATE_DESC', transaction_filter='', start_date='', max_records=5)
+        client.fetch_treasury_mts_budget_results(sort_by='DATE_DESC', classification_filter='', start_date='', max_records=5)
+        client.scrape_sec_delam_ipo_delays(date_range='3y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+        client.scrape_sec_18k_sovereign_debt(form_filter='ALL_18K', search_query='', sovereign_filter='', date_range='3y', include_html_summary=True, max_records=5)
+        client.scrape_sec_497ad_fund_ads(date_range='1y', search_query='', fund_filter='', include_html_summary=True, max_records=5)
+        client.fetch_treasury_mts_receipts_outlays(sort_by='DATE_DESC', classification_filter='', start_date='', max_records=5)
+
+    assert len(requests_log) == 262
     expected_calls = [
         ("sec-form4-insider-trading", {"tickers": ["NVDA"], "minTransactionValueUsd": 100000, "daysBack": 45}),
         ("sec-13f-hedge-fund-holdings", {"managerCiks": ["0001067983"], "issuerFilter": "APPLE", "maxFilings": 1}),
@@ -4024,6 +4052,15 @@ def test_sync_client_all_253_hard_protocol_methods_mock_transport() -> None:
         ('sec-s3d-drip-plans', {'formFilter': 'ALL_S3D', 'searchQuery': '', 'companyFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
         ('treasury-dts-tax-deposits', {'sortBy': 'DATE_DESC', 'depositTypeFilter': '', 'startDate': '', 'maxRecords': 5}),
         ('treasury-mspd-debt-held-public', {'sortBy': 'DATE_DESC', 'securityClassFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('sec-form5-annual-insiders', {'formFilter': 'ALL_FORM5', 'searchQuery': '', 'tickerOrCompany': '', 'dateRange': '90d', 'maxRecords': 5}),
+        ('sec-424b7-resale-prospectuses', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-dts-debt-limit', {'sortBy': 'DATE_DESC', 'categoryFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('treasury-dts-cash-investments', {'sortBy': 'DATE_DESC', 'transactionFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('treasury-mts-budget-results', {'sortBy': 'DATE_DESC', 'classificationFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('sec-delam-ipo-delays', {'dateRange': '3y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-18k-sovereign-debt', {'formFilter': 'ALL_18K', 'searchQuery': '', 'sovereignFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-497ad-fund-ads', {'dateRange': '1y', 'searchQuery': '', 'fundFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mts-receipts-outlays', {'sortBy': 'DATE_DESC', 'classificationFilter': '', 'startDate': '', 'maxRecords': 5}),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(requests_log, expected_calls):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -5420,11 +5457,21 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
             await client.scrape_sec_s3d_drip_plans(form_filter='ALL_S3D', search_query='', company_filter='', date_range='3y', include_html_summary=True, max_records=5)
             await client.fetch_treasury_dts_tax_deposits(sort_by='DATE_DESC', deposit_type_filter='', start_date='', max_records=5)
             await client.fetch_treasury_mspd_debt_held_public(sort_by='DATE_DESC', security_class_filter='', start_date='', max_records=5)
+            await client.scrape_sec_form5_annual_insiders(form_filter='ALL_FORM5', search_query='', ticker_or_company='', date_range='90d', max_records=5)
+            await client.scrape_sec_424b7_resale_prospectuses(date_range='1y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_dts_debt_limit(sort_by='DATE_DESC', category_filter='', start_date='', max_records=5)
+            await client.fetch_treasury_dts_cash_investments(sort_by='DATE_DESC', transaction_filter='', start_date='', max_records=5)
+            await client.fetch_treasury_mts_budget_results(sort_by='DATE_DESC', classification_filter='', start_date='', max_records=5)
+            await client.scrape_sec_delam_ipo_delays(date_range='3y', search_query='', company_filter='', include_html_summary=True, max_records=5)
+            await client.scrape_sec_18k_sovereign_debt(form_filter='ALL_18K', search_query='', sovereign_filter='', date_range='3y', include_html_summary=True, max_records=5)
+            await client.scrape_sec_497ad_fund_ads(date_range='1y', search_query='', fund_filter='', include_html_summary=True, max_records=5)
+            await client.fetch_treasury_mts_receipts_outlays(sort_by='DATE_DESC', classification_filter='', start_date='', max_records=5)
+
 
 
 
     asyncio.run(_run())
-    assert len(captured) == 244
+    assert len(captured) == 253
     expected = [
         ("sec-form4-insider-trading", {"searchQuery": "10b5-1", "maxTransactions": 10}),
         ("eu-ted-public-tenders", {"countryCode": "FRA", "daysBack": 30}),
@@ -7156,6 +7203,15 @@ def test_async_client_hard_protocol_methods_mock_transport() -> None:
         ('sec-s3d-drip-plans', {'formFilter': 'ALL_S3D', 'searchQuery': '', 'companyFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
         ('treasury-dts-tax-deposits', {'sortBy': 'DATE_DESC', 'depositTypeFilter': '', 'startDate': '', 'maxRecords': 5}),
         ('treasury-mspd-debt-held-public', {'sortBy': 'DATE_DESC', 'securityClassFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('sec-form5-annual-insiders', {'formFilter': 'ALL_FORM5', 'searchQuery': '', 'tickerOrCompany': '', 'dateRange': '90d', 'maxRecords': 5}),
+        ('sec-424b7-resale-prospectuses', {'dateRange': '1y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-dts-debt-limit', {'sortBy': 'DATE_DESC', 'categoryFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('treasury-dts-cash-investments', {'sortBy': 'DATE_DESC', 'transactionFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('treasury-mts-budget-results', {'sortBy': 'DATE_DESC', 'classificationFilter': '', 'startDate': '', 'maxRecords': 5}),
+        ('sec-delam-ipo-delays', {'dateRange': '3y', 'searchQuery': '', 'companyFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-18k-sovereign-debt', {'formFilter': 'ALL_18K', 'searchQuery': '', 'sovereignFilter': '', 'dateRange': '3y', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('sec-497ad-fund-ads', {'dateRange': '1y', 'searchQuery': '', 'fundFilter': '', 'includeHtmlSummary': True, 'maxRecords': 5}),
+        ('treasury-mts-receipts-outlays', {'sortBy': 'DATE_DESC', 'classificationFilter': '', 'startDate': '', 'maxRecords': 5}),
     ]
     for (url, payload, auth), (slug, expected_subset) in zip(captured, expected):
         assert url == f"https://api.apify.com/v2/acts/murmuring_booth~{slug}/run-sync-get-dataset-items"
@@ -7216,7 +7272,7 @@ def test_exporters_flatten_csv_and_jsonl(tmp_path: Path) -> None:
 
 def test_agent_tool_schemas_and_dispatch() -> None:
     openai_tools = get_openai_tools()
-    assert len(openai_tools) == 278
+    assert len(openai_tools) == 287
     for tool in openai_tools:
         assert tool["type"] == "function"
         fn = tool["function"]
@@ -7225,7 +7281,7 @@ def test_agent_tool_schemas_and_dispatch() -> None:
         assert fn["parameters"]["type"] == "object"
 
     anthropic_tools = get_anthropic_tools()
-    assert len(anthropic_tools) == 278
+    assert len(anthropic_tools) == 287
     assert all("input_schema" in t for t in anthropic_tools)
 
     dispatched_urls: list[str] = []
@@ -7544,9 +7600,9 @@ def test_agent_tool_schemas_and_dispatch() -> None:
 
     with B2BLeadsClient(token="tok_agent", transport=httpx.MockTransport(handler)) as client:
         agent_tools = build_agent_tools(client)
-        assert len(agent_tools) == 278
-        assert len(build_langchain_tools(client)) == 278
-        assert len(build_crewai_tools(client)) == 278
+        assert len(agent_tools) == 287
+        assert len(build_langchain_tools(client)) == 287
+        assert len(build_crewai_tools(client)) == 287
 
         # Dispatch from JSON string arguments (like OpenAI tool_calls)
         res = dispatch_tool_call(
@@ -7590,8 +7646,8 @@ def test_agent_tool_schemas_and_dispatch() -> None:
                 return decorator
 
         names = register_fastmcp_tools(MockFastMCP(), client=client)
-        assert len(names) == 278
-        assert len(registered_map) == 278
+        assert len(names) == 287
+        assert len(registered_map) == 287
         _, mcp_fn = registered_map["find_podcast_host_emails"]
         assert mcp_fn({"queries": ["founders"]})[0]["podcast"] == "SaaS Weekly"
         _, mcp_sec = registered_map["fetch_sec_form4_insider_trades"]
@@ -8091,7 +8147,7 @@ def test_cli_list_info_cost_and_export_csv(
     rc = cli_main(["list", "--json"])
     assert rc == 0
     catalog_json = json.loads(capsys.readouterr().out)
-    assert len(catalog_json) == 278
+    assert len(catalog_json) == 287
 
     # info
     rc = cli_main(["info", "sec-form-d-startup-leads"])
@@ -9152,6 +9208,52 @@ def test_cli_list_info_cost_and_export_csv(
     assert rc == 0
     treasury_mspd_debt_held_public_cost_json = json.loads(capsys.readouterr().out)
     assert treasury_mspd_debt_held_public_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+
+    rc = cli_main(["cost", 'sec-form5-annual-insiders', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_form5_annual_insiders_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_form5_annual_insiders_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-424b7-resale-prospectuses', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_424b7_resale_prospectuses_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_424b7_resale_prospectuses_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-dts-debt-limit', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_dts_debt_limit_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_dts_debt_limit_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'treasury-dts-cash-investments', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_dts_cash_investments_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_dts_cash_investments_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'treasury-mts-budget-results', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_mts_budget_results_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_mts_budget_results_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
+
+    rc = cli_main(["cost", 'sec-delam-ipo-delays', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_delam_ipo_delays_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_delam_ipo_delays_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-18k-sovereign-debt', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_18k_sovereign_debt_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_18k_sovereign_debt_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'sec-497ad-fund-ads', "--items", "1000", "--json"])
+    assert rc == 0
+    sec_497ad_fund_ads_cost_json = json.loads(capsys.readouterr().out)
+    assert sec_497ad_fund_ads_cost_json["estimated_cost_usd"] == pytest.approx(3.0)
+
+    rc = cli_main(["cost", 'treasury-mts-receipts-outlays', "--items", "1000", "--json"])
+    assert rc == 0
+    treasury_mts_receipts_outlays_cost_json = json.loads(capsys.readouterr().out)
+    assert treasury_mts_receipts_outlays_cost_json["estimated_cost_usd"] == pytest.approx(2.0)
 
     # export-csv from local JSON file
     src_json = tmp_path / "raw.json"

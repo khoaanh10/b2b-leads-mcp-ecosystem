@@ -1,0 +1,340 @@
+{
+  "id": "sync-n8n-142-treasury-mts",
+  "name": "142 - US Treasury MTS Budget Results API + SEC Form DEL AM IPO Delays API",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a107a10701-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 DefiLlama TVL & Flows Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~treasury-mts-budget-results/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"sortBy\": \"DATE_DESC\", \"classificationFilter\": \"\", \"startDate\": \"\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a107a10701-1000-5000-8000-000000000002",
+      "name": "Fetch DefiLlama Historical TVL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-delam-ipo-delays/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dateRange\": \"3y\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"includeHtmlSummary\": true, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a107a10701-1000-5000-8000-000000000003",
+      "name": "Fetch DefiLlama Stablecoin Flows",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a107a10701-1000-5000-8000-000000000004",
+      "name": "Merge DefiLlama TVL + Stablecoin Flows",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.tvlUsd !== undefined) {\n    const tvlB = typeof d.tvlBilUsd === 'number' ? `$${d.tvlBilUsd.toFixed(2)}B` : 'N/A';\n    const chg1d = typeof d.change1dPct === 'number' ? `${d.change1dPct >= 0 ? '+' : ''}${d.change1dPct.toFixed(2)}%` : 'N/A';\n    const chg7d = typeof d.change7dPct === 'number' ? `${d.change7dPct >= 0 ? '+' : ''}${d.change7dPct.toFixed(2)}%` : 'N/A';\n    const dd = typeof d.drawdownFromAthPct === 'number' ? `${d.drawdownFromAthPct.toFixed(2)}%` : 'N/A';\n    return {\n      json: {\n        feed: 'DefiLlama-TVL-History',\n        recordKey: `${d.chain || 'ALL'}:${d.date || ''}`,\n        headline: `[${d.chain || 'ALL'}] DeFi TVL ${tvlB}`,\n        signalMetrics: `1D: ${chg1d} | 7D: ${chg7d} | ATH Drawdown: ${dd}`,\n        scopeContext: `30D: ${typeof d.change30dPct === 'number' ? `${d.change30dPct.toFixed(2)}%` : 'N/A'}`,\n        highPriority: (typeof d.change1dPct === 'number' && Math.abs(d.change1dPct) >= 3) || (typeof d.drawdownFromAthPct === 'number' && d.drawdownFromAthPct <= -50),\n        recordDate: d.date || '',\n        referenceUrl: d.sourceUrl || ''\n      }\n    };\n  }\n  const supB = typeof d.totalAllPegsBilUsd === 'number' ? `$${d.totalAllPegsBilUsd.toFixed(2)}B` : 'N/A';\n  const flw1dM = typeof d.change1dUsd === 'number' ? `${d.change1dUsd >= 0 ? '+' : ''}$${(d.change1dUsd / 1e6).toFixed(1)}M` : 'N/A';\n  const flw7dM = typeof d.change7dUsd === 'number' ? `${d.change7dUsd >= 0 ? '+' : ''}$${(d.change7dUsd / 1e6).toFixed(1)}M` : 'N/A';\n  const usdB = typeof d.peggedUsdSupply === 'number' ? `$${(d.peggedUsdSupply / 1e9).toFixed(2)}B` : 'N/A';\n  return {\n    json: {\n      feed: 'DefiLlama-Stablecoin-Flows',\n      recordKey: `${d.chain || 'ALL'}:${d.date || ''}`,\n      headline: `[${d.chain || 'ALL'}] Stablecoin Supply ${supB}`,\n      signalMetrics: `1D Flow: ${flw1dM} (${typeof d.change1dPct === 'number' ? `${d.change1dPct.toFixed(3)}%` : 'N/A'}) | 7D: ${flw7dM}`,\n      scopeContext: `USD Peg Supply: ${usdB}`,\n      highPriority: typeof d.change1dUsd === 'number' && Math.abs(d.change1dUsd) >= 250000000,\n      recordDate: d.date || '',\n      referenceUrl: d.sourceUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a107a10701-1000-5000-8000-000000000005",
+      "name": "Normalize DefiLlama TVL & Flow Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a107a10701-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a107a10701-1000-5000-8000-000000000007",
+      "name": "Valid DefiLlama TVL or Flow Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DefiLlama_TVL_Stablecoin_Flows",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a107a10701-1000-5000-8000-000000000008",
+      "name": "Log DefiLlama TVL & Flows to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#defillama-macro-liquidity",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.signalMetrics} | ${$json.scopeContext} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a107a10701-1000-5000-8000-000000000009",
+      "name": "Alert #defillama-macro-liquidity",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 DefiLlama TVL & Flows Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch DefiLlama Historical TVL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch DefiLlama Stablecoin Flows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch DefiLlama Historical TVL": {
+      "main": [
+        [
+          {
+            "node": "Merge DefiLlama TVL + Stablecoin Flows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch DefiLlama Stablecoin Flows": {
+      "main": [
+        [
+          {
+            "node": "Merge DefiLlama TVL + Stablecoin Flows",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge DefiLlama TVL + Stablecoin Flows": {
+      "main": [
+        [
+          {
+            "node": "Normalize DefiLlama TVL & Flow Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize DefiLlama TVL & Flow Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid DefiLlama TVL or Flow Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid DefiLlama TVL or Flow Record": {
+      "main": [
+        [
+          {
+            "node": "Log DefiLlama TVL & Flows to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #defillama-macro-liquidity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a107a10701-6301-6301-d404-000000000107",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel DefiLlama historical chain TVL, rolling returns & ATH drawdown + global/chain stablecoin circulating supply & 1D/7D/30D USD capital flows synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/defillama-tvl-history"
+  },
+  "tags": [
+    {
+      "id": "a107a10701-5701-5000-8000-000000000001",
+      "name": "DefiLlama-TVL"
+    },
+    {
+      "id": "a107a10701-5701-5000-8000-000000000002",
+      "name": "Stablecoin-Flows"
+    },
+    {
+      "id": "a107a10701-5701-5000-8000-000000000003",
+      "name": "Macro-Liquidity"
+    },
+    {
+      "id": "a107a10701-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}
