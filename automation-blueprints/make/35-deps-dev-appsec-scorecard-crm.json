@@ -1,0 +1,183 @@
+{
+  "name": "35 - deps.dev OpenSSF Scorecard & AppSec Supply-Chain CRM (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~deps-dev-openssf-intel/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"ecosystem\": \"PYPI\", \"packages\": [\"fastapi\", \"pydantic\", \"httpx\", \"requests\", \"urllib3\", \"cryptography\", \"openai\", \"anthropic\", \"pytest\", \"numpy\", \"pandas\", \"torch\", \"sqlalchemy\", \"uvicorn\", \"aiohttp\", \"celery\", \"ruff\", \"mypy\", \"beautifulsoup4\", \"lxml\"], \"includeDependencies\": true, \"maxRecords\": 20}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~deps-dev-openssf-intel synchronously via Google deps.dev API v3 for package advisories, SLSA provenance counts, dependency graph totals, OpenSSF Scorecard scores, and OSS-Fuzz tracking."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized deps.dev package risk record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Routes deps.dev OpenSSF Scorecard records to Google Sheets AppSec CRM and dispatches Slack alerts for packages with advisories, deprecation flags, or Scorecard < 7.0."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid deps.dev Record ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.recordId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "DepsDev_AppSec_Scorecard_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized recordId, ecosystem, packageName, defaultVersion, advisoryCount, slsaProvenanceCount, scorecardOverall, ossFuzzTracked, and depsDevUrl into sheet 'DepsDev_AppSec_Scorecard_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Advisory, Deprecated, or Scorecard < 7.0",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.advisoryCount}}",
+                      "b": "1",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.isDeprecated}}",
+                      "b": "true",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.scorecardOverall}}",
+                      "b": "7",
+                      "o": "number:less"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#deps-dev-appsec-scorecard",
+                "text": "deps.dev Risk [{{2.recordId}}] Scorecard: {{2.scorecardOverall}} | Advisories: {{2.advisoryCount}} | SLSA: {{2.slsaProvenanceCount}} | OSS-Fuzz: {{2.ossFuzzTracked}} | Stars: {{2.githubStars}} | {{2.depsDevUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends OpenSSF Scorecard and package risk alerts to Slack channel #deps-dev-appsec-scorecard."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/deps-dev-openssf-intel"
+  }
+}

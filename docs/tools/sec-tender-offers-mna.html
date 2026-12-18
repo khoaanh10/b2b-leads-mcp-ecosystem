@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API — $3.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Schedule TO-T third-party M&amp;A tender offers, Schedule TO-I issuer buybacks, and Schedule 13E-3 going-private transaction statements with counterparty entities, conservative offer-price detection, and Archives HTML cover summaries. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-tender-offers-mna.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Schedule TO-T third-party M&amp;A tender offers, Schedule TO-I issuer buybacks, and Schedule 13E-3 going-private transaction statements with counterparty entities, conservative offer-price detection, and Archives HTML cover summaries. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-tender-offers-mna.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Schedule TO-T third-party M&amp;A tender offers, Schedule TO-I issuer buybacks, and Schedule 13E-3 going-private transaction statements with counterparty entities, conservative offer-price detection, and Archives HTML cover summaries. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC EDGAR M&A Tender Offers & Going-Private API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Schedule TO-T third-party M&A tender offers, Schedule TO-I issuer buybacks, and Schedule 13E-3 going-private transaction statements with counterparty entities, conservative offer-price detection, and Archives HTML cover summaries.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-tender-offers-mna.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.50",
+    "priceCurrency": "USD",
+    "description": "$3.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-tender-offers-mna"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC EDGAR M&A Tender Offers & Going-Private API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC EDGAR M&A Tender Offers & Going-Private API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-tender-offers-mna straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">126 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-tender-offers-mna</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.50 / 1,000 results ($0.0035 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Schedule TO-T third-party M&amp;A tender offers, Schedule TO-I issuer buybacks, and Schedule 13E-3 going-private transaction statements with counterparty entities, conservative offer-price detection, and Archives HTML cover summaries.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-tender-offers-mna" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-tender-offers-mna</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Unified M&amp;A &amp; Tender Offer Coverage — Queries Schedule TO-T / TO-T/A third-party acquisitions, TO-I / TO-I/A issuer self-tenders, and 13E-3 / 13E-3/A going-private statements across 7d, 30d, 90d, or 1y windows.</li><li>Multi-Party Counterparty Extraction — Resolves target issuer subjectCompany, subjectCik, and ticker alongside acquirer, merger-sub, and offeror coFilingEntities cleanly.</li><li>Archives HTML Cover Summary &amp; Offer-Price Detection — Fetches primary .htm filings with multi-CIK 404 fallback to extract clean summaryExcerpt (up to 450 chars), documentCharLength, and conservative detectedOfferPriceText.</li><li>Accession-Level Deduplication — Deduplicates multi-exhibit EFTS hits by accessionNumber while prioritizing primary sequence=1 HTML filings.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-tender-offers-mna</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>subjectCik</th><th>subjectCompany</th><th>ticker</th><th>fileNumber</th><th>detectedOfferPriceText</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="SC 13E3/A">SC 13E3/A</td><td class="cell-truncate" title="0001876183">0001876183</td><td class="cell-truncate" title="IHS Holding Ltd">IHS Holding Ltd</td><td class="cell-truncate" title="IHS">IHS</td><td class="cell-truncate" title="005-93484">005-93484</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="SC TO-T/A">SC TO-T/A</td><td class="cell-truncate" title="0001385818">0001385818</td><td class="cell-truncate" title="AYTU BIOPHARMA, INC">AYTU BIOPHARMA, INC</td><td class="cell-truncate" title="AYTU">AYTU</td><td class="cell-truncate" title="005-88813">005-88813</td><td class="cell-truncate" title="$2.70 per Share">$2.70 per Share</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0001554625">0001554625</td><td class="cell-truncate" title="Priority Income Fund, Inc.">Priority Income Fund, Inc.</td><td class="cell-truncate" title="PRIF-PD">PRIF-PD</td><td class="cell-truncate" title="005-88851">005-88851</td><td class="cell-truncate" title="$2.97 per Share">$2.97 per Share</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0002054995">0002054995</td><td class="cell-truncate" title="Lincoln Partners Group Royalty Fund">Lincoln Partners Group Royalty Fund</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="005-95444">005-95444</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0000896493">0000896493</td><td class="cell-truncate" title="Hyperscale Data, Inc.">Hyperscale Data, Inc.</td><td class="cell-truncate" title="GPUS">GPUS</td><td class="cell-truncate" title="005-50273">005-50273</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0001816389">0001816389</td><td class="cell-truncate" title="BlackRock Private Investments Fund">BlackRock Private Investments Fund</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="005-94022">005-94022</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0001819574">0001819574</td><td class="cell-truncate" title="Bark, Inc.">Bark, Inc.</td><td class="cell-truncate" title="BARK">BARK</td><td class="cell-truncate" title="005-91845">005-91845</td><td class="cell-truncate" title="$10.50 per share">$10.50 per share</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I">SC TO-I</td><td class="cell-truncate" title="0001186641">0001186641</td><td class="cell-truncate" title="A&amp;Q Long/Short Strategies Fund LLC">A&amp;Q Long/Short Strategies Fund LLC</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="005-78754">005-78754</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I">SC TO-I</td><td class="cell-truncate" title="0001506707">0001506707</td><td class="cell-truncate" title="A&amp;Q Multi-Strategy Fund">A&amp;Q Multi-Strategy Fund</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="005-86283">005-86283</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0001506707">0001506707</td><td class="cell-truncate" title="A&amp;Q Multi-Strategy Fund">A&amp;Q Multi-Strategy Fund</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="005-86283">005-86283</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0001186641">0001186641</td><td class="cell-truncate" title="A&amp;Q Long/Short Strategies Fund LLC">A&amp;Q Long/Short Strategies Fund LLC</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="005-78754">005-78754</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SC TO-I/A">SC TO-I/A</td><td class="cell-truncate" title="0000930236">0000930236</td><td class="cell-truncate" title="REDWOOD TRUST INC">REDWOOD TRUST INC</td><td class="cell-truncate" title="RWT">RWT</td><td class="cell-truncate" title="005-45335">005-45335</td><td class="cell-truncate" title=""></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137998&quot;,
+    &quot;formType&quot;: &quot;SC 13E3/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001876183&quot;,
+    &quot;subjectCompany&quot;: &quot;IHS Holding Ltd&quot;,
+    &quot;ticker&quot;: &quot;IHS&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;4812&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;O4&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;005-93484&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 13E-3 (Amendment No. 4) RULE 13e-3 TRANSACTION STATEMENT (Pursuant to Section 13(e) of the Securities Exchange Act of 1934) IHS Holding Limited (Name of the Issuer) IHS Holding Limited MTN Group Limited Mobile Telephone Networks (Netherlands) B.V. Sub-Merger Co (Names of Persons Filing Statement) Ordinary Shares, par value $0.30 per share (Title of Class of...&quot;,
+    &quot;documentCharLength&quot;: 10476,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1876183/000110465926137998/tm2629304-5_sc13e3a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137980&quot;,
+    &quot;formType&quot;: &quot;SC TO-T/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001385818&quot;,
+    &quot;subjectCompany&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;ticker&quot;: &quot;AYTU&quot;,
+    &quot;coFilingEntities&quot;: [
+      &quot;RoseApollo Merger Sub, Inc.&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;detectedOfferPriceText&quot;: &quot;$2.70 per Share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 1) AYTU BIOPHARMA, INC. (Name of Subject Company (issuer)) ROSEAPOLLO MERGER SUB, INC. (Offeror) a direct wholly-owned subsidiary of Rosemont Pharmaceuticals Holdings, Inc. (Parent of Offeror) (Names of Filing Persons (identifying status as offeror,...&quot;,
+    &quot;documentCharLength&quot;: 5861,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000110465926137980/tm2632072d1_sctota.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001554625-26-000038&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001554625&quot;,
+    &quot;subjectCompany&quot;: &quot;Priority Income Fund, Inc.&quot;,
+    &quot;ticker&quot;: &quot;PRIF-PD&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-88851&quot;,
+    &quot;detectedOfferPriceText&quot;: &quot;$2.97 per Share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 2) PRIORITY INCOME FUND, INC. (Name of Subject Company (Issuer) AND Filing Person (Offeror)) Common Stock, Par Value $0.01 per share (Title of Class of Securities) 74272V107 – Class R...&quot;,
+    &quot;documentCharLength&quot;: 5515,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1554625/000155462526000038/a20261216-prisxscheduletoa.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001398344-26-021878&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0002054995&quot;,
+    &quot;subjectCompany&quot;: &quot;Lincoln Partners Group Royalty Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;IN&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-95444&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO TENDER OFFER STATEMENT UNDER SECTION 14(d)(1) OR 13(e)(1) OF THE SECURITIES EXCHANGE ACT OF 1934 FINAL AMENDMENT Lincoln Partners Group Royalty Fund (Name of Subject Company (Issuer)) Lincoln Partners Group Royalty Fund (Name of Filing Person(s) (Issuer)) SHARES OF BENEFICIAL INTEREST (Title of Class of Securities) N/A (CUSIP Number of Class of Securities)...&quot;,
+    &quot;documentCharLength&quot;: 3741,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2054995/000139834426021878/fp0102090-1_sctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193805-26-001627&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0000896493&quot;,
+    &quot;subjectCompany&quot;: &quot;Hyperscale Data, Inc.&quot;,
+    &quot;ticker&quot;: &quot;GPUS&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3533&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-50273&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 4) TENDER OFFER STATEMENT UNDER SECTION 14(d)(1) OR 13(e)(1) OF THE SECURITIES EXCHANGE ACT OF 1934 Hyperscale Data, Inc. (Name of Subject Company (Issuer)) Hyperscale Data, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, $0.001 par value per share (Title of Class of Securities) 09175M879 (CUSIP Number of Class of Securities) Henry...&quot;,
+    &quot;documentCharLength&quot;: 11764,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/896493/000119380526001627/e665971_sctoia-hyperscale.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-498577&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001816389&quot;,
+    &quot;subjectCompany&quot;: &quot;BlackRock Private Investments Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;DE&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-94022&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO TENDER OFFER STATEMENT Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 1) BlackRock Private Investments Fund (Name of Subject Company (Issuer)) BlackRock Private Investments Fund (Names of Filing Person(s) (Issuer)) Common Shares of Beneficial Interest, Par Value $0.001 per Share (Title of Class of Securities) Institutional Shares –...&quot;,
+    &quot;documentCharLength&quot;: 3313,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1816389/000119312526498577/d198339dsctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048361&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001819574&quot;,
+    &quot;subjectCompany&quot;: &quot;Bark, Inc.&quot;,
+    &quot;ticker&quot;: &quot;BARK&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;5990&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-91845&quot;,
+    &quot;detectedOfferPriceText&quot;: &quot;$10.50 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 1) BARK, INC. (Name of Subject Company (Issuer)) BARK, INC. (Name of Filing Person (Offeror and Issuer)) Common Stock, par value $0.0001 per share (Title of Class of...&quot;,
+    &quot;documentCharLength&quot;: 3596,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1819574/000114036126048361/ny20087596x2_sctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137939&quot;,
+    &quot;formType&quot;: &quot;SC TO-I&quot;,
+    &quot;subjectCik&quot;: &quot;0001186641&quot;,
+    &quot;subjectCompany&quot;: &quot;A&amp;Q Long/Short Strategies Fund LLC&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-78754&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION W ashington , DC 20549 SCHEDULE TO (Rule 14d-100) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 A&amp;Q Long/Short Strategies Fund LLC (Name of Issuer) A&amp;Q Long/Short Strategies Fund LLC (Name of Person(s) Filing Statement) Limited Liability Company Interests (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset...&quot;,
+    &quot;documentCharLength&quot;: 5684,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1186641/000110465926137939/tm2632107d1_sctoi.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137938&quot;,
+    &quot;formType&quot;: &quot;SC TO-I&quot;,
+    &quot;subjectCik&quot;: &quot;0001506707&quot;,
+    &quot;subjectCompany&quot;: &quot;A&amp;Q Multi-Strategy Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-86283&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION W ashington , DC 20549 SCHEDULE TO (Rule 14d-100) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 A&amp;Q Multi-Strategy Fund (Name of Issuer) A&amp;Q Multi-Strategy Fund (Name of Person(s) Filing Statement) Shares of Beneficial Interest (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset Management (Americas) LLC 1285...&quot;,
+    &quot;documentCharLength&quot;: 5376,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1506707/000110465926137938/tm2632107d2_sctoi.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137930&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001506707&quot;,
+    &quot;subjectCompany&quot;: &quot;A&amp;Q Multi-Strategy Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-86283&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION Washington , DC 20549 SCHEDULE TO Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Final Amendment) A&amp;Q Multi-Strategy Fund (Name of Issuer) A&amp;Q Multi-Strategy Fund (Name of Person(s) Filing Statement) Shares of Beneficial Interest (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset Management (Americas) LLC 1285...&quot;,
+    &quot;documentCharLength&quot;: 2859,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1506707/000110465926137930/tm2632107d4_sctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137929&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001186641&quot;,
+    &quot;subjectCompany&quot;: &quot;A&amp;Q Long/Short Strategies Fund LLC&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-78754&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION Washington , DC 20549 SCHEDULE TO Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Final Amendment) A&amp;Q Long/Short Strategies Fund LLC (Name of Issuer) A&amp;Q Long/Short Strategies Fund LLC (Name of Person(s) Filing Statement) Limited Liability Company Interests (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset...&quot;,
+    &quot;documentCharLength&quot;: 2923,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1186641/000110465926137929/tm2632107d3_sctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137561&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0000930236&quot;,
+    &quot;subjectCompany&quot;: &quot;REDWOOD TRUST INC&quot;,
+    &quot;ticker&quot;: &quot;RWT&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;MD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-45335&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 3) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 REDWOOD TRUST, INC. (Name of Subject Company (Issuer)) Redwood Trust, Inc. (Name of Filing Person (Issuer)) Common Stock, par value $0.01 per share (Title of Class of...&quot;,
+    &quot;documentCharLength&quot;: 13612,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/930236/000110465926137561/tm2629603-7_sctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193805-26-001624&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0000896493&quot;,
+    &quot;subjectCompany&quot;: &quot;Hyperscale Data, Inc.&quot;,
+    &quot;ticker&quot;: &quot;GPUS&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3533&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;005-50273&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 3) TENDER OFFER STATEMENT UNDER SECTION 14(d)(1) OR 13(e)(1) OF THE SECURITIES EXCHANGE ACT OF 1934 Hyperscale Data, Inc. (Name of Subject Company (Issuer)) Hyperscale Data, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, $0.001 par value per share (Title of Class of Securities) 09175M879 (CUSIP Number of Class of Securities) Henry...&quot;,
+    &quot;documentCharLength&quot;: 11400,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/896493/000119380526001624/e665969_sctoia-hyperscale.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-497542&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001816389&quot;,
+    &quot;subjectCompany&quot;: &quot;BlackRock Private Investments Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: null,
+    &quot;bizState&quot;: &quot;DE&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;005-94022&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO TENDER OFFER STATEMENT Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 2) BlackRock Private Investments Fund (Name of Subject Company (Issuer)) BlackRock Private Investments Fund (Names of Filing Person(s) (Issuer)) Common Shares of Beneficial Interest, Par Value $0.001 per Share (Title of Class of Securities) Institutional Shares –...&quot;,
+    &quot;documentCharLength&quot;: 4929,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1816389/000119312526497542/d126124dsctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001823878-26-000085&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001823878&quot;,
+    &quot;subjectCompany&quot;: &quot;PLAYSTUDIOS, Inc.&quot;,
+    &quot;ticker&quot;: &quot;MYPS&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7372&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;005-91799&quot;,
+    &quot;detectedOfferPriceText&quot;: &quot;$5.50 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 3 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 PLAYSTUDIOS, Inc. (Name of Subject Company (Issuer) and Filing Person (Offeror)) Class A Common Stock, Par Value $0.0001 per share (Title of Class of Securities) 72815G306 (CUSIP Number of Class of Securities) Scott Peterson Chief Financial Officer PLAYSTUDIOS,...&quot;,
+    &quot;documentCharLength&quot;: 5169,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1823878/000182387826000085/myps-12142026xsctoxia3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-495976&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001726445&quot;,
+    &quot;subjectCompany&quot;: &quot;Seer, Inc.&quot;,
+    &quot;ticker&quot;: &quot;SEER&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3826&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;005-91912&quot;,
+    &quot;detectedOfferPriceText&quot;: &quot;$2.35 per Share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 1 to SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 SEER, INC. (Name of Subject Company (Issuer)) Seer, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, par value $0.00001 per share (Title of Class of Securities) 81578P106 (CUSIP Number of Class of Securities) Omid Farokhzad, M.D....&quot;,
+    &quot;documentCharLength&quot;: 19374,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-495326&quot;,
+    &quot;formType&quot;: &quot;SC 13E3/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001830043&quot;,
+    &quot;subjectCompany&quot;: &quot;Bumble Inc.&quot;,
+    &quot;ticker&quot;: &quot;BMBL&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7370&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;005-92294&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 13E-3 (Amendment No. 1) RULE 13E-3 TRANSACTION STATEMENT UNDER SECTION 13(E) OF THE SECURITIES EXCHANGE ACT OF 1934 Bumble Inc. (Name of the Issuer) Bumble Inc. Ithaca Holdco, Inc. Buzz Holdings L.P. Oak Merger Sub 1, Inc. Oak Merger Sub 2, LLC Oak Topco, Inc. Oak Intermediate, Inc. Ithaca Topco, L.P. Ithaca Topco GP, LLC Ravi Gupta John Hegeman Whitney Wolfe Herd Beehive...&quot;,
+    &quot;documentCharLength&quot;: 46641,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1830043/000119312526495326/d123773dsc13e3a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-047914&quot;,
+    &quot;formType&quot;: &quot;SC TO-I&quot;,
+    &quot;subjectCik&quot;: &quot;0001819574&quot;,
+    &quot;subjectCompany&quot;: &quot;Bark, Inc.&quot;,
+    &quot;ticker&quot;: &quot;BARK&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;5990&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;005-91845&quot;,
+    &quot;detectedOfferPriceText&quot;: &quot;$10.50 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 BARK, INC. (Name of Subject Company (Issuer)) BARK, INC. (Name of Filing Person (Offeror and Issuer)) Common Stock, par value $0.0001 per share (Title of Class of Securities) 68622E203...&quot;,
+    &quot;documentCharLength&quot;: 11689,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1819574/000114036126047914/ny20087596x1_sctoi.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-136623&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0000930236&quot;,
+    &quot;subjectCompany&quot;: &quot;REDWOOD TRUST INC&quot;,
+    &quot;ticker&quot;: &quot;RWT&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;MD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;005-45335&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 11, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 2) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 REDWOOD TRUST, INC. (Name of Subject Company (Issuer)) Redwood Trust, Inc. (Name of Filing Person (Issuer)) Common Stock, par value $0.01 per share (Title of Class of...&quot;,
+    &quot;documentCharLength&quot;: 10420,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/930236/000110465926136623/tm2629603-6_sctoia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001823878-26-000082&quot;,
+    &quot;formType&quot;: &quot;SC TO-I/A&quot;,
+    &quot;subjectCik&quot;: &quot;0001823878&quot;,
+    &quot;subjectCompany&quot;: &quot;PLAYSTUDIOS, Inc.&quot;,
+    &quot;ticker&quot;: &quot;MYPS&quot;,
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7372&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;005-91799&quot;,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 2 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 PLAYSTUDIOS, Inc. (Name of Subject Company (Issuer) and Filing Person (Offeror)) Class A Common Stock, Par Value $0.0001 per share (Title of Class of Securities) 72815G306 (CUSIP Number of Class of Securities) Scott Peterson Chief Financial Officer PLAYSTUDIOS,...&quot;,
+    &quot;documentCharLength&quot;: 4312,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1823878/000182387826000082/myps-12112026xsctoxia.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:25:58.977174+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-tender-offers-mna</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-tender-offers-mna/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_TENDER_MNA&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;90d&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_TENDER_MNA&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;includeHtmlSummary&quot;: True,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-tender-offers-mna&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_TENDER_MNA&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-tender-offers-mna&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-tender-offers-mna/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_TENDER_MNA&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-tender-offers-mna&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-tender-offers-mna/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_TENDER_MNA&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;90d&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-tender-offers-mna&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-tender-offers-mna</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_TENDER_MNA">ALL_TENDER_MNA</td><td>SEC EDGAR M&amp;A tender offer and going-private form category to query (automatically includes initial filings and &#x27;/A&#x27; amendments).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC EDGAR EFTS full-text search query (e.g., company name, acquirer, ticker, or deal keyword like &#x27;merger&#x27; or &#x27;cash&#x27;). Leave empty for all recent filings.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="90d">90d</td><td>Lookback window mapped to SEC EFTS custom UTC date bounds (startdt to enddt).</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, fetches the primary filing HTML document from SEC EDGAR Archives (with multi-CIK 404 fallback) to extract summaryExcerpt, documentCharLength, and conservative detectedOfferPriceText.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of unique accession records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-tender-offers-mna straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API</h3>
+          <p>Run on Apify Store for $3.50 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-tender-offers-mna" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 126 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-13d-activist-holdings.html">SEC 13D &amp; 13G Activist Ownership XML Filings</a></h3>
+    <p>Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13d-activist-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-def14a-proxy-comp.html">SEC DEF 14A Proxy Governance &amp; Executive Filings</a></h3>
+    <p>Extract live US SEC EDGAR proxy statements (DEF 14A, DEFM14A merger votes, DFAN14A contested activist fights, PRE 14A) via EFTS search: CIK, ticker, file number, annual meeting period, SIC codes, business/incorporation states, and direct EDGAR URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-def14a-proxy-comp.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-def14a-proxy-comp" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-rw-withdrawn-offerings.html">SEC Form RW &amp; AW Withdrawn IPOs &amp; Offerings API</a></h3>
+    <p>Extract live US SEC Form RW, RW WD, AW, and AW WD withdrawn IPO and offering filings with registrant CIK, ticker, SIC, Rule 477 flags, and clean withdrawal letter summaries via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-rw-withdrawn-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-rw-withdrawn-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 126 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001104659-26-137998",
+    "formType": "SC 13E3/A",
+    "subjectCik": "0001876183",
+    "subjectCompany": "IHS Holding Ltd",
+    "ticker": "IHS",
+    "coFilingEntities": [],
+    "sic": "4812",
+    "bizState": null,
+    "incState": "O4",
+    "fileDate": "2026-12-17",
+    "fileNumber": "005-93484",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 13E-3 (Amendment No. 4) RULE 13e-3 TRANSACTION STATEMENT (Pursuant to Section 13(e) of the Securities Exchange Act of 1934) IHS Holding Limited (Name of the Issuer) IHS Holding Limited MTN Group Limited Mobile Telephone Networks (Netherlands) B.V. Sub-Merger Co (Names of Persons Filing Statement) Ordinary Shares, par value $0.30 per share (Title of Class of...",
+    "documentCharLength": 10476,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1876183/000110465926137998/tm2629304-5_sc13e3a.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137980",
+    "formType": "SC TO-T/A",
+    "subjectCik": "0001385818",
+    "subjectCompany": "AYTU BIOPHARMA, INC",
+    "ticker": "AYTU",
+    "coFilingEntities": [
+      "RoseApollo Merger Sub, Inc."
+    ],
+    "sic": "2834",
+    "bizState": "CO",
+    "incState": "DE",
+    "fileDate": "2026-12-17",
+    "fileNumber": "005-88813",
+    "detectedOfferPriceText": "$2.70 per Share",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 1) AYTU BIOPHARMA, INC. (Name of Subject Company (issuer)) ROSEAPOLLO MERGER SUB, INC. (Offeror) a direct wholly-owned subsidiary of Rosemont Pharmaceuticals Holdings, Inc. (Parent of Offeror) (Names of Filing Persons (identifying status as offeror,...",
+    "documentCharLength": 5861,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926137980/tm2632072d1_sctota.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001554625-26-000038",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001554625",
+    "subjectCompany": "Priority Income Fund, Inc.",
+    "ticker": "PRIF-PD",
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "NY",
+    "incState": null,
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-88851",
+    "detectedOfferPriceText": "$2.97 per Share",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 2) PRIORITY INCOME FUND, INC. (Name of Subject Company (Issuer) AND Filing Person (Offeror)) Common Stock, Par Value $0.01 per share (Title of Class of Securities) 74272V107 – Class R...",
+    "documentCharLength": 5515,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1554625/000155462526000038/a20261216-prisxscheduletoa.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001398344-26-021878",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0002054995",
+    "subjectCompany": "Lincoln Partners Group Royalty Fund",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "IN",
+    "incState": null,
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-95444",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO TENDER OFFER STATEMENT UNDER SECTION 14(d)(1) OR 13(e)(1) OF THE SECURITIES EXCHANGE ACT OF 1934 FINAL AMENDMENT Lincoln Partners Group Royalty Fund (Name of Subject Company (Issuer)) Lincoln Partners Group Royalty Fund (Name of Filing Person(s) (Issuer)) SHARES OF BENEFICIAL INTEREST (Title of Class of Securities) N/A (CUSIP Number of Class of Securities)...",
+    "documentCharLength": 3741,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2054995/000139834426021878/fp0102090-1_sctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001193805-26-001627",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0000896493",
+    "subjectCompany": "Hyperscale Data, Inc.",
+    "ticker": "GPUS",
+    "coFilingEntities": [],
+    "sic": "3533",
+    "bizState": "NV",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-50273",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 4) TENDER OFFER STATEMENT UNDER SECTION 14(d)(1) OR 13(e)(1) OF THE SECURITIES EXCHANGE ACT OF 1934 Hyperscale Data, Inc. (Name of Subject Company (Issuer)) Hyperscale Data, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, $0.001 par value per share (Title of Class of Securities) 09175M879 (CUSIP Number of Class of Securities) Henry...",
+    "documentCharLength": 11764,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/896493/000119380526001627/e665971_sctoia-hyperscale.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-498577",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001816389",
+    "subjectCompany": "BlackRock Private Investments Fund",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "DE",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-94022",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO TENDER OFFER STATEMENT Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 1) BlackRock Private Investments Fund (Name of Subject Company (Issuer)) BlackRock Private Investments Fund (Names of Filing Person(s) (Issuer)) Common Shares of Beneficial Interest, Par Value $0.001 per Share (Title of Class of Securities) Institutional Shares –...",
+    "documentCharLength": 3313,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1816389/000119312526498577/d198339dsctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-048361",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001819574",
+    "subjectCompany": "Bark, Inc.",
+    "ticker": "BARK",
+    "coFilingEntities": [],
+    "sic": "5990",
+    "bizState": "NY",
+    "incState": null,
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-91845",
+    "detectedOfferPriceText": "$10.50 per share",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 1) BARK, INC. (Name of Subject Company (Issuer)) BARK, INC. (Name of Filing Person (Offeror and Issuer)) Common Stock, par value $0.0001 per share (Title of Class of...",
+    "documentCharLength": 3596,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126048361/ny20087596x2_sctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137939",
+    "formType": "SC TO-I",
+    "subjectCik": "0001186641",
+    "subjectCompany": "A&Q Long/Short Strategies Fund LLC",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "NY",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-78754",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION W ashington , DC 20549 SCHEDULE TO (Rule 14d-100) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 A&Q Long/Short Strategies Fund LLC (Name of Issuer) A&Q Long/Short Strategies Fund LLC (Name of Person(s) Filing Statement) Limited Liability Company Interests (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset...",
+    "documentCharLength": 5684,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1186641/000110465926137939/tm2632107d1_sctoi.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137938",
+    "formType": "SC TO-I",
+    "subjectCik": "0001506707",
+    "subjectCompany": "A&Q Multi-Strategy Fund",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "NY",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-86283",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION W ashington , DC 20549 SCHEDULE TO (Rule 14d-100) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 A&Q Multi-Strategy Fund (Name of Issuer) A&Q Multi-Strategy Fund (Name of Person(s) Filing Statement) Shares of Beneficial Interest (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset Management (Americas) LLC 1285...",
+    "documentCharLength": 5376,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1506707/000110465926137938/tm2632107d2_sctoi.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137930",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001506707",
+    "subjectCompany": "A&Q Multi-Strategy Fund",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "NY",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-86283",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION Washington , DC 20549 SCHEDULE TO Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Final Amendment) A&Q Multi-Strategy Fund (Name of Issuer) A&Q Multi-Strategy Fund (Name of Person(s) Filing Statement) Shares of Beneficial Interest (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset Management (Americas) LLC 1285...",
+    "documentCharLength": 2859,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1506707/000110465926137930/tm2632107d4_sctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137929",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001186641",
+    "subjectCompany": "A&Q Long/Short Strategies Fund LLC",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "NY",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-78754",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION Washington , DC 20549 SCHEDULE TO Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Final Amendment) A&Q Long/Short Strategies Fund LLC (Name of Issuer) A&Q Long/Short Strategies Fund LLC (Name of Person(s) Filing Statement) Limited Liability Company Interests (Title of Class of Securities) N/A (CUSIP Number of Class of Securities) Peter Thiede UBS Asset...",
+    "documentCharLength": 2923,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1186641/000110465926137929/tm2632107d3_sctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137561",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0000930236",
+    "subjectCompany": "REDWOOD TRUST INC",
+    "ticker": "RWT",
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizState": "CA",
+    "incState": "MD",
+    "fileDate": "2026-12-16",
+    "fileNumber": "005-45335",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 3) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 REDWOOD TRUST, INC. (Name of Subject Company (Issuer)) Redwood Trust, Inc. (Name of Filing Person (Issuer)) Common Stock, par value $0.01 per share (Title of Class of...",
+    "documentCharLength": 13612,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/930236/000110465926137561/tm2629603-7_sctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001193805-26-001624",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0000896493",
+    "subjectCompany": "Hyperscale Data, Inc.",
+    "ticker": "GPUS",
+    "coFilingEntities": [],
+    "sic": "3533",
+    "bizState": "NV",
+    "incState": "DE",
+    "fileDate": "2026-12-15",
+    "fileNumber": "005-50273",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 3) TENDER OFFER STATEMENT UNDER SECTION 14(d)(1) OR 13(e)(1) OF THE SECURITIES EXCHANGE ACT OF 1934 Hyperscale Data, Inc. (Name of Subject Company (Issuer)) Hyperscale Data, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, $0.001 par value per share (Title of Class of Securities) 09175M879 (CUSIP Number of Class of Securities) Henry...",
+    "documentCharLength": 11400,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/896493/000119380526001624/e665969_sctoia-hyperscale.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-497542",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001816389",
+    "subjectCompany": "BlackRock Private Investments Fund",
+    "ticker": null,
+    "coFilingEntities": [],
+    "sic": null,
+    "bizState": "DE",
+    "incState": "DE",
+    "fileDate": "2026-12-15",
+    "fileNumber": "005-94022",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO TENDER OFFER STATEMENT Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 2) BlackRock Private Investments Fund (Name of Subject Company (Issuer)) BlackRock Private Investments Fund (Names of Filing Person(s) (Issuer)) Common Shares of Beneficial Interest, Par Value $0.001 per Share (Title of Class of Securities) Institutional Shares –...",
+    "documentCharLength": 4929,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1816389/000119312526497542/d126124dsctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001823878-26-000085",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001823878",
+    "subjectCompany": "PLAYSTUDIOS, Inc.",
+    "ticker": "MYPS",
+    "coFilingEntities": [],
+    "sic": "7372",
+    "bizState": "NV",
+    "incState": null,
+    "fileDate": "2026-12-14",
+    "fileNumber": "005-91799",
+    "detectedOfferPriceText": "$5.50 per share",
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 3 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 PLAYSTUDIOS, Inc. (Name of Subject Company (Issuer) and Filing Person (Offeror)) Class A Common Stock, Par Value $0.0001 per share (Title of Class of Securities) 72815G306 (CUSIP Number of Class of Securities) Scott Peterson Chief Financial Officer PLAYSTUDIOS,...",
+    "documentCharLength": 5169,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1823878/000182387826000085/myps-12142026xsctoxia3.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-495976",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001726445",
+    "subjectCompany": "Seer, Inc.",
+    "ticker": "SEER",
+    "coFilingEntities": [],
+    "sic": "3826",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "005-91912",
+    "detectedOfferPriceText": "$2.35 per Share",
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 1 to SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 SEER, INC. (Name of Subject Company (Issuer)) Seer, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, par value $0.00001 per share (Title of Class of Securities) 81578P106 (CUSIP Number of Class of Securities) Omid Farokhzad, M.D....",
+    "documentCharLength": 19374,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-495326",
+    "formType": "SC 13E3/A",
+    "subjectCik": "0001830043",
+    "subjectCompany": "Bumble Inc.",
+    "ticker": "BMBL",
+    "coFilingEntities": [],
+    "sic": "7370",
+    "bizState": "TX",
+    "incState": null,
+    "fileDate": "2026-12-14",
+    "fileNumber": "005-92294",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 13E-3 (Amendment No. 1) RULE 13E-3 TRANSACTION STATEMENT UNDER SECTION 13(E) OF THE SECURITIES EXCHANGE ACT OF 1934 Bumble Inc. (Name of the Issuer) Bumble Inc. Ithaca Holdco, Inc. Buzz Holdings L.P. Oak Merger Sub 1, Inc. Oak Merger Sub 2, LLC Oak Topco, Inc. Oak Intermediate, Inc. Ithaca Topco, L.P. Ithaca Topco GP, LLC Ravi Gupta John Hegeman Whitney Wolfe Herd Beehive...",
+    "documentCharLength": 46641,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1830043/000119312526495326/d123773dsc13e3a.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-047914",
+    "formType": "SC TO-I",
+    "subjectCik": "0001819574",
+    "subjectCompany": "Bark, Inc.",
+    "ticker": "BARK",
+    "coFilingEntities": [],
+    "sic": "5990",
+    "bizState": "NY",
+    "incState": null,
+    "fileDate": "2026-12-14",
+    "fileNumber": "005-91845",
+    "detectedOfferPriceText": "$10.50 per share",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 BARK, INC. (Name of Subject Company (Issuer)) BARK, INC. (Name of Filing Person (Offeror and Issuer)) Common Stock, par value $0.0001 per share (Title of Class of Securities) 68622E203...",
+    "documentCharLength": 11689,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126047914/ny20087596x1_sctoi.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-136623",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0000930236",
+    "subjectCompany": "REDWOOD TRUST INC",
+    "ticker": "RWT",
+    "coFilingEntities": [],
+    "sic": "6798",
+    "bizState": "CA",
+    "incState": "MD",
+    "fileDate": "2026-12-14",
+    "fileNumber": "005-45335",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 11, 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 SCHEDULE TO (Amendment No. 2) Tender Offer Statement Under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 REDWOOD TRUST, INC. (Name of Subject Company (Issuer)) Redwood Trust, Inc. (Name of Filing Person (Issuer)) Common Stock, par value $0.01 per share (Title of Class of...",
+    "documentCharLength": 10420,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/930236/000110465926136623/tm2629603-6_sctoia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  },
+  {
+    "accessionNumber": "0001823878-26-000082",
+    "formType": "SC TO-I/A",
+    "subjectCik": "0001823878",
+    "subjectCompany": "PLAYSTUDIOS, Inc.",
+    "ticker": "MYPS",
+    "coFilingEntities": [],
+    "sic": "7372",
+    "bizState": "NV",
+    "incState": null,
+    "fileDate": "2026-12-11",
+    "fileNumber": "005-91799",
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 2 SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 PLAYSTUDIOS, Inc. (Name of Subject Company (Issuer) and Filing Person (Offeror)) Class A Common Stock, Par Value $0.0001 per share (Title of Class of Securities) 72815G306 (CUSIP Number of Class of Securities) Scott Peterson Chief Financial Officer PLAYSTUDIOS,...",
+    "documentCharLength": 4312,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1823878/000182387826000082/myps-12112026xsctoxia.htm",
+    "scrapedAt": "2026-12-17T18:25:58.977174+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-tender-offers-mna-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

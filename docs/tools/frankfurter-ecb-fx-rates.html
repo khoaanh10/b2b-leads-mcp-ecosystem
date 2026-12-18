@@ -1,0 +1,5041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frankfurter ECB Foreign Exchange Rates &amp; Analytics API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/frankfurter-ecb-fx-rates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Frankfurter ECB Foreign Exchange Rates &amp; Analytics API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/frankfurter-ecb-fx-rates.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Frankfurter ECB Foreign Exchange Rates &amp; Analytics API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Frankfurter ECB Foreign Exchange Rates & Analytics API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/frankfurter-ecb-fx-rates.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Frankfurter ECB Foreign Exchange Rates & Analytics API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Frankfurter ECB Foreign Exchange Rates & Analytics API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/frankfurter-ecb-fx-rates straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">96 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>frankfurter-ecb-fx-rates</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Frankfurter ECB Foreign Exchange Rates &amp; Analytics API</h1>
+      <p class="hero-subtitle">Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/frankfurter-ecb-fx-rates</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Zero-Auth Official ECB Eurosystem Data — Queries Frankfurter /v1/currencies and /v1/{start}..{end} time-series endpoints with no API keys required.</li><li>Full Currency Universe or Targeted Pairs — Pulls all ~29 ECB quote currencies against your chosen baseCurrency (USD, EUR, GBP, JPY, etc.) or filters to explicit targetCurrencies.</li><li>Computed Period Analytics &amp; Daily Series — Calculates startRate, latestRate, periodChangePct, periodHigh, periodLow, rangeVolatilityPct, observationsCount, and sorted dailyRates arrays.</li><li>Multi-Mode Ranking &amp; History Guardrails — Ranks by CODE_ASC, CHANGE_ABS_DESC, or VOLATILITY_DESC and clamps lookback windows safely to ECB history (1999-01-04 onward).</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/frankfurter-ecb-fx-rates</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>pairCode</th><th>targetCurrencyName</th><th>latestDate</th><th>latestRate</th><th>periodChangePct</th><th>rangeVolatilityPct</th><th>observationsCount</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="USD/AUD">USD/AUD</td><td class="cell-truncate" title="Australian Dollar">Australian Dollar</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.5527">1.5527</td><td class="cell-truncate" title="4.573">4.573</td><td class="cell-truncate" title="5.2196">5.2196</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/BRL">USD/BRL</td><td class="cell-truncate" title="Brazilian Real">Brazilian Real</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="5.7207">5.7207</td><td class="cell-truncate" title="-1.0619">-1.0619</td><td class="cell-truncate" title="9.0845">9.0845</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/CAD">USD/CAD</td><td class="cell-truncate" title="Canadian Dollar">Canadian Dollar</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="1.4438">1.4438</td><td class="cell-truncate" title="1.0286">1.0286</td><td class="cell-truncate" title="1.5967">1.5967</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/CHF">USD/CHF</td><td class="cell-truncate" title="Swiss Franc">Swiss Franc</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.86845">0.86845</td><td class="cell-truncate" title="3.3623">3.3623</td><td class="cell-truncate" title="4.8675">4.8675</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/CNY">USD/CNY</td><td class="cell-truncate" title="Chinese Renminbi Yuan">Chinese Renminbi Yuan</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="6.7051">6.7051</td><td class="cell-truncate" title="0.585">0.585</td><td class="cell-truncate" title="0.8914">0.8914</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/CZK">USD/CZK</td><td class="cell-truncate" title="Czech Koruna">Czech Koruna</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="22.869">22.869</td><td class="cell-truncate" title="3.0506">3.0506</td><td class="cell-truncate" title="3.2174">3.2174</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/DKK">USD/DKK</td><td class="cell-truncate" title="Danish Krone">Danish Krone</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="6.9796">6.9796</td><td class="cell-truncate" title="2.608">2.608</td><td class="cell-truncate" title="2.7119">2.7119</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/EUR">USD/EUR</td><td class="cell-truncate" title="Euro">Euro</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.93362">0.93362</td><td class="cell-truncate" title="2.5956">2.5956</td><td class="cell-truncate" title="2.6908">2.6908</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/GBP">USD/GBP</td><td class="cell-truncate" title="British Pound">British Pound</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="0.78282">0.78282</td><td class="cell-truncate" title="3.2635">3.2635</td><td class="cell-truncate" title="3.377">3.377</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/HKD">USD/HKD</td><td class="cell-truncate" title="Hong Kong Dollar">Hong Kong Dollar</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="7.8334">7.8334</td><td class="cell-truncate" title="-0.1619">-0.1619</td><td class="cell-truncate" title="0.244">0.244</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/HUF">USD/HUF</td><td class="cell-truncate" title="Hungarian Forint">Hungarian Forint</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="341.41">341.41</td><td class="cell-truncate" title="2.8065">2.8065</td><td class="cell-truncate" title="3.3786">3.3786</td><td class="cell-truncate" title="23">23</td></tr>
+<tr><td class="cell-truncate" title="USD/IDR">USD/IDR</td><td class="cell-truncate" title="Indonesian Rupiah">Indonesian Rupiah</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="18447.0">18447.0</td><td class="cell-truncate" title="0.9633">0.9633</td><td class="cell-truncate" title="1.2348">1.2348</td><td class="cell-truncate" title="23">23</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;pairCode&quot;: &quot;USD/AUD&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;AUD&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Australian Dollar&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 1.5527,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 1.4848,
+    &quot;periodChangePct&quot;: 4.573,
+    &quot;periodHigh&quot;: 1.5623,
+    &quot;periodLow&quot;: 1.4848,
+    &quot;rangeVolatilityPct&quot;: 5.2196,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 1.4848
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 1.4856
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 1.49
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 1.5002
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 1.5113
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 1.5057
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 1.5221
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 1.5071
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 1.4996
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 1.5127
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 1.5039
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 1.5094
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 1.5113
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 1.5225
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 1.517
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 1.5202
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 1.5172
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 1.5187
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 1.5306
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 1.542
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 1.5523
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 1.5623
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 1.5527
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/BRL&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;BRL&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Brazilian Real&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 5.7207,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 5.7821,
+    &quot;periodChangePct&quot;: -1.0619,
+    &quot;periodHigh&quot;: 5.9979,
+    &quot;periodLow&quot;: 5.4984,
+    &quot;rangeVolatilityPct&quot;: 9.0845,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 5.7821
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 5.8186
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 5.892
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 5.938
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 5.9979
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 5.8697
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 5.9013
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 5.7651
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 5.4984
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 5.5593
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 5.5566
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 5.5928
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 5.6228
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 5.7035
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 5.6878
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 5.7637
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 5.6887
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 5.7119
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 5.7373
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 5.7655
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 5.7825
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 5.7535
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 5.7207
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/CAD&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;CAD&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Canadian Dollar&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 1.4438,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 1.4291,
+    &quot;periodChangePct&quot;: 1.0286,
+    &quot;periodHigh&quot;: 1.4444,
+    &quot;periodLow&quot;: 1.4217,
+    &quot;rangeVolatilityPct&quot;: 1.5967,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 1.4291
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 1.4305
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 1.43
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 1.4307
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 1.4362
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 1.4327
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 1.4258
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 1.423
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 1.4245
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 1.4278
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 1.4257
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 1.4257
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 1.426
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 1.4269
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 1.4217
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 1.4262
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 1.4238
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 1.4307
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 1.4348
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 1.442
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 1.4432
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 1.4444
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 1.4438
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/CHF&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;CHF&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Swiss Franc&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 0.86845,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 0.8402,
+    &quot;periodChangePct&quot;: 3.3623,
+    &quot;periodHigh&quot;: 0.87126,
+    &quot;periodLow&quot;: 0.83082,
+    &quot;rangeVolatilityPct&quot;: 4.8675,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 0.8402
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 0.84272
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 0.84261
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 0.83922
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 0.83975
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 0.83764
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 0.83082
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 0.83399
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 0.83572
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 0.84019
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 0.84285
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 0.84958
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 0.84853
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 0.8539
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 0.85219
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 0.85543
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 0.85506
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 0.85896
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 0.85924
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 0.86535
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 0.86844
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 0.87126
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 0.86845
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/CNY&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;CNY&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Chinese Renminbi Yuan&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 6.7051,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 6.6661,
+    &quot;periodChangePct&quot;: 0.585,
+    &quot;periodHigh&quot;: 6.7118,
+    &quot;periodLow&quot;: 6.6525,
+    &quot;rangeVolatilityPct&quot;: 0.8914,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 6.6661
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 6.6672
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 6.6667
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 6.6777
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 6.6647
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 6.6645
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 6.6757
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 6.6602
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 6.6544
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 6.6525
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 6.6646
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 6.6605
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 6.6587
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 6.6706
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 6.6657
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 6.6735
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 6.6744
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 6.6722
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 6.6806
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 6.692
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 6.6986
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 6.7118
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 6.7051
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/CZK&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;CZK&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Czech Koruna&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 22.869,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 22.192,
+    &quot;periodChangePct&quot;: 3.0506,
+    &quot;periodHigh&quot;: 22.906,
+    &quot;periodLow&quot;: 22.192,
+    &quot;rangeVolatilityPct&quot;: 3.2174,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 22.192
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 22.234
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 22.223
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 22.265
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 22.356
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 22.282
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 22.346
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 22.281
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 22.301
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 22.406
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 22.332
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 22.418
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 22.473
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 22.589
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 22.445
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 22.575
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 22.475
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 22.546
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 22.639
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 22.796
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 22.821
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 22.906
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 22.869
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/DKK&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;DKK&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Danish Krone&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 6.9796,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 6.8022,
+    &quot;periodChangePct&quot;: 2.608,
+    &quot;periodHigh&quot;: 6.9841,
+    &quot;periodLow&quot;: 6.7997,
+    &quot;rangeVolatilityPct&quot;: 2.7119,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 6.8022
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 6.8147
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 6.7997
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 6.8013
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 6.833
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 6.8178
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 6.8352
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 6.8097
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 6.8209
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 6.8603
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 6.8522
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 6.8841
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 6.9025
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 6.9189
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 6.8784
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 6.8909
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 6.8697
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 6.8853
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 6.9086
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 6.9513
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 6.9652
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 6.9841
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 6.9796
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/EUR&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;EUR&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Euro&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 0.93362,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 0.91,
+    &quot;periodChangePct&quot;: 2.5956,
+    &quot;periodHigh&quot;: 0.93423,
+    &quot;periodLow&quot;: 0.90975,
+    &quot;rangeVolatilityPct&quot;: 2.6908,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 0.91
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 0.91174
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 0.90975
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 0.90992
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 0.91416
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 0.91216
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 0.91449
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 0.91116
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 0.91266
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 0.91794
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 0.91684
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 0.92115
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 0.92362
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 0.92584
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 0.92039
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 0.922
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 0.91912
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 0.92123
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 0.92421
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 0.92989
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 0.93171
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 0.93423
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 0.93362
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/GBP&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;GBP&quot;,
+    &quot;targetCurrencyName&quot;: &quot;British Pound&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 0.78282,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 0.75808,
+    &quot;periodChangePct&quot;: 3.2635,
+    &quot;periodHigh&quot;: 0.78368,
+    &quot;periodLow&quot;: 0.75808,
+    &quot;rangeVolatilityPct&quot;: 3.377,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 0.75808
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 0.75939
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 0.76038
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 0.76192
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 0.76491
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 0.76348
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 0.76571
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 0.76314
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 0.76211
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 0.76639
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 0.76596
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 0.7681
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 0.7703
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 0.77227
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 0.77009
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 0.76978
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 0.76645
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 0.76848
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 0.77177
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 0.77681
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 0.7797
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 0.78368
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 0.78282
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/HKD&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;HKD&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Hong Kong Dollar&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 7.8334,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 7.8461,
+    &quot;periodChangePct&quot;: -0.1619,
+    &quot;periodHigh&quot;: 7.8467,
+    &quot;periodLow&quot;: 7.8276,
+    &quot;rangeVolatilityPct&quot;: 0.244,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 7.8461
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 7.8467
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 7.8456
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 7.8389
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 7.8409
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 7.8418
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 7.838
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 7.8374
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 7.8282
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 7.8324
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 7.8377
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 7.8364
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 7.8329
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 7.8338
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 7.834
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 7.8314
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 7.8276
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 7.8311
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 7.8328
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 7.833
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 7.8338
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 7.8343
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 7.8334
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/HUF&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;HUF&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Hungarian Forint&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 341.41,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 332.09,
+    &quot;periodChangePct&quot;: 2.8065,
+    &quot;periodHigh&quot;: 343.31,
+    &quot;periodLow&quot;: 332.09,
+    &quot;rangeVolatilityPct&quot;: 3.3786,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 332.09
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 335.89
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 336.09
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 339.9
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 340.32
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 337.23
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 341.51
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 339.16
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 337.44
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 339.32
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 337.9
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 339.75
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 341.26
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 342.24
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 339.94
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 340.03
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 338.31
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 338.67
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 340.51
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 342.34
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 343.29
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 343.31
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 341.41
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/IDR&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;IDR&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Indonesian Rupiah&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 18447.0,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 18271.0,
+    &quot;periodChangePct&quot;: 0.9633,
+    &quot;periodHigh&quot;: 18447.0,
+    &quot;periodLow&quot;: 18222.0,
+    &quot;rangeVolatilityPct&quot;: 1.2348,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 18271.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 18254.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 18261.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 18263.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 18222.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 18229.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 18341.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 18394.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 18378.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 18395.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 18361.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 18412.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 18405.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 18407.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 18375.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 18398.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 18375.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 18382.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 18391.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 18417.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 18416.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 18412.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 18447.0
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/ILS&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;ILS&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Israeli New Shekel&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 3.3641,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 3.2463,
+    &quot;periodChangePct&quot;: 3.6287,
+    &quot;periodHigh&quot;: 3.3789,
+    &quot;periodLow&quot;: 3.2435,
+    &quot;rangeVolatilityPct&quot;: 4.1745,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 3.2463
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 3.2639
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 3.2887
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 3.3428
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 3.3498
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 3.3401
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 3.3789
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 3.3273
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 3.3094
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 3.3109
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 3.2435
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 3.2645
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 3.2668
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 3.2856
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 3.2968
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 3.2691
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 3.2767
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 3.2828
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 3.3212
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 3.3221
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 3.3565
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 3.3787
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 3.3641
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/INR&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;INR&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Indian Rupee&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 92.3,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 93.48,
+    &quot;periodChangePct&quot;: -1.2623,
+    &quot;periodHigh&quot;: 93.48,
+    &quot;periodLow&quot;: 92.0,
+    &quot;rangeVolatilityPct&quot;: 1.6087,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 93.48
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 93.44
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 93.3
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 92.68
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 92.92
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 92.92
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 92.24
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 92.45
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 93.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 92.31
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 92.5
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 92.99
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 92.97
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 92.98
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 92.73
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 92.54
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 92.5
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 92.78
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 92.42
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 92.19
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 92.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 92.1
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 92.3
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/ISK&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;ISK&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Icelandic Króna&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 127.35,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 124.67,
+    &quot;periodChangePct&quot;: 2.1497,
+    &quot;periodHigh&quot;: 127.62,
+    &quot;periodLow&quot;: 124.67,
+    &quot;rangeVolatilityPct&quot;: 2.3662,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 124.67
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 124.91
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 124.82
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 124.84
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 125.42
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 125.15
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 125.47
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 124.83
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 125.22
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 125.94
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 125.79
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 126.2
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 126.54
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 126.84
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 126.09
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 126.31
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 125.74
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 126.02
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 126.43
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 127.21
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 127.27
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 127.62
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 127.35
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/JPY&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;JPY&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Japanese Yen&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 161.19,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 159.3,
+    &quot;periodChangePct&quot;: 1.1864,
+    &quot;periodHigh&quot;: 162.04,
+    &quot;periodLow&quot;: 158.64,
+    &quot;rangeVolatilityPct&quot;: 2.1432,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 159.3
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 159.42
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 159.97
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 158.64
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 159.07
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 159.07
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 159.32
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 159.26
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 159.54
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 159.64
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 159.87
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 161.36
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 160.35
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 161.05
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 160.43
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 160.66
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 161.19
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 161.2
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 161.2
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 161.87
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 162.04
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 162.01
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 161.19
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/KRW&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;KRW&quot;,
+    &quot;targetCurrencyName&quot;: &quot;South Korean Won&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 1344.58,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 1336.21,
+    &quot;periodChangePct&quot;: 0.6264,
+    &quot;periodHigh&quot;: 1351.5,
+    &quot;periodLow&quot;: 1312.32,
+    &quot;rangeVolatilityPct&quot;: 2.9856,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 1336.21
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 1332.33
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 1328.45
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 1339.44
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 1348.85
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 1344.51
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 1345.4
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 1344.65
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 1334.9
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 1330.89
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 1327.45
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 1327.39
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 1321.5
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 1319.85
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 1312.32
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 1318.96
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 1319.41
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 1322.24
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 1325.5
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 1325.38
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 1341.55
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 1351.5
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 1344.58
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/MXN&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;MXN&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Mexican Peso&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 19.8562,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 18.4639,
+    &quot;periodChangePct&quot;: 7.5407,
+    &quot;periodHigh&quot;: 19.9321,
+    &quot;periodLow&quot;: 18.4639,
+    &quot;rangeVolatilityPct&quot;: 7.9517,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 18.4639
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 18.5759
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 18.9183
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 19.0673
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 19.2458
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 19.2684
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 19.7
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 19.6711
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 19.5117
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 19.6989
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 19.5819
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 19.6104
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 19.6536
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 19.8037
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 19.804
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 19.8958
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 19.796
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 19.8204
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 19.9094
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 19.9321
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 19.782
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 19.8645
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 19.8562
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/MYR&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;MYR&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Malaysian Ringgit&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 4.1825,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 4.0935,
+    &quot;periodChangePct&quot;: 2.1742,
+    &quot;periodHigh&quot;: 4.188,
+    &quot;periodLow&quot;: 4.0935,
+    &quot;rangeVolatilityPct&quot;: 2.3085,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 4.0935
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 4.116
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 4.1125
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 4.1125
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 4.123
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 4.1155
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 4.1195
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 4.1175
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 4.1225
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 4.125
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 4.133
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 4.163
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 4.1685
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 4.188
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 4.163
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 4.1425
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 4.1335
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 4.147
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 4.173
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 4.174
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 4.18
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 4.181
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 4.1825
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  },
+  {
+    &quot;pairCode&quot;: &quot;USD/NOK&quot;,
+    &quot;baseCurrency&quot;: &quot;USD&quot;,
+    &quot;targetCurrency&quot;: &quot;NOK&quot;,
+    &quot;targetCurrencyName&quot;: &quot;Norwegian Krone&quot;,
+    &quot;latestDate&quot;: &quot;2026-12-17&quot;,
+    &quot;latestRate&quot;: 10.0457,
+    &quot;startDate&quot;: &quot;2026-11-17&quot;,
+    &quot;startRate&quot;: 9.6237,
+    &quot;periodChangePct&quot;: 4.385,
+    &quot;periodHigh&quot;: 10.1238,
+    &quot;periodLow&quot;: 9.6237,
+    &quot;rangeVolatilityPct&quot;: 5.1965,
+    &quot;observationsCount&quot;: 23,
+    &quot;dailyRates&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;rate&quot;: 9.6237
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;rate&quot;: 9.6686
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;rate&quot;: 9.6866
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;rate&quot;: 9.7525
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;rate&quot;: 9.8076
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;rate&quot;: 9.792
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;rate&quot;: 9.8562
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;rate&quot;: 9.7658
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;rate&quot;: 9.7518
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;rate&quot;: 9.8343
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;rate&quot;: 9.7977
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;rate&quot;: 9.8416
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;rate&quot;: 9.8615
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;rate&quot;: 9.9514
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;rate&quot;: 9.8886
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;rate&quot;: 9.8612
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;rate&quot;: 9.8373
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;rate&quot;: 9.8093
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;rate&quot;: 9.9131
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;rate&quot;: 10.0144
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;rate&quot;: 10.1044
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;rate&quot;: 10.1238
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;rate&quot;: 10.0457
+      }
+    ],
+    &quot;sourceUrl&quot;: &quot;https://www.frankfurter.dev/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:49:44.239838+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/frankfurter-ecb-fx-rates</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~frankfurter-ecb-fx-rates/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;baseCurrency&quot;: &quot;USD&quot;, &quot;targetCurrencies&quot;: [], &quot;lookbackDays&quot;: 30, &quot;sortBy&quot;: &quot;CODE_ASC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;baseCurrency&quot;: &quot;USD&quot;,
+  &quot;targetCurrencies&quot;: [],
+  &quot;lookbackDays&quot;: 30,
+  &quot;sortBy&quot;: &quot;CODE_ASC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/frankfurter-ecb-fx-rates&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;baseCurrency&quot;: &quot;USD&quot;,
+  &quot;targetCurrencies&quot;: [],
+  &quot;lookbackDays&quot;: 30,
+  &quot;sortBy&quot;: &quot;CODE_ASC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/frankfurter-ecb-fx-rates&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~frankfurter-ecb-fx-rates/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;baseCurrency&quot;: &quot;USD&quot;,
+  &quot;targetCurrencies&quot;: [],
+  &quot;lookbackDays&quot;: 30,
+  &quot;sortBy&quot;: &quot;CODE_ASC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run frankfurter-ecb-fx-rates&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~frankfurter-ecb-fx-rates/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;baseCurrency&quot;: &quot;USD&quot;,
+      &quot;targetCurrencies&quot;: [],
+      &quot;lookbackDays&quot;: 30,
+      &quot;sortBy&quot;: &quot;CODE_ASC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/frankfurter-ecb-fx-rates&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>frankfurter-ecb-fx-rates</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">baseCurrency</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="USD">USD</td><td>3-letter ISO 4217 base currency code supported by the ECB / Frankfurter API (e.g., &#x27;USD&#x27;, &#x27;EUR&#x27;, &#x27;GBP&#x27;, &#x27;JPY&#x27;).</td></tr>
+<tr><td class="cell-mono">targetCurrencies</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[]">[]</td><td>Optional list of 3-letter ISO 4217 target currency codes (e.g., [&#x27;EUR&#x27;, &#x27;GBP&#x27;, &#x27;JPY&#x27;]). Leave empty to extract all available ECB quote currencies.</td></tr>
+<tr><td class="cell-mono">lookbackDays</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30">30</td><td>Number of calendar days ending today (UTC) to retrieve daily ECB reference rates and compute period change and range volatility (2 to 3,650 days).</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="CODE_ASC">CODE_ASC</td><td>Sort extracted currency pairs by currency code alphabetically, largest absolute period % change, or highest period range volatility %.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized ECB currency pair analytics records to push to the dataset (1 to 200).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized ECB currency pair analytics record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Frankfurter ECB Foreign Exchange Rates &amp; Analytics API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Frankfurter ECB Foreign Exchange Rates &amp; Analytics API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/frankfurter-ecb-fx-rates straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Frankfurter ECB Foreign Exchange Rates &amp; Analytics API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 96 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nyfed-reference-rates.html">NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</a></h3>
+    <p>Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nyfed-reference-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-fiscal-debt.html">U.S. Treasury Fiscal Data, Debt &amp; Auctions API</a></h3>
+    <p>Extract U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover), and Monthly Treasury Statement receipts &amp; outlays via the official Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-fiscal-debt.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-fiscal-debt" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="imf-weo-macro-forecasts.html">IMF World Economic Outlook Macro Forecasts API</a></h3>
+    <p>Extract structured IMF World Economic Outlook (WEO) country macroeconomic forecasts (real GDP growth, CPI inflation, nominal GDP, GDP per capita, government debt, unemployment, current account) via the official IMF DataMapper API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="imf-weo-macro-forecasts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/imf-weo-macro-forecasts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 96 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "pairCode": "USD/AUD",
+    "baseCurrency": "USD",
+    "targetCurrency": "AUD",
+    "targetCurrencyName": "Australian Dollar",
+    "latestDate": "2026-12-17",
+    "latestRate": 1.5527,
+    "startDate": "2026-11-17",
+    "startRate": 1.4848,
+    "periodChangePct": 4.573,
+    "periodHigh": 1.5623,
+    "periodLow": 1.4848,
+    "rangeVolatilityPct": 5.2196,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 1.4848
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 1.4856
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 1.49
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 1.5002
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 1.5113
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 1.5057
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 1.5221
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 1.5071
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 1.4996
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 1.5127
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 1.5039
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 1.5094
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 1.5113
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 1.5225
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 1.517
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 1.5202
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 1.5172
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 1.5187
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 1.5306
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 1.542
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 1.5523
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 1.5623
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 1.5527
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/BRL",
+    "baseCurrency": "USD",
+    "targetCurrency": "BRL",
+    "targetCurrencyName": "Brazilian Real",
+    "latestDate": "2026-12-17",
+    "latestRate": 5.7207,
+    "startDate": "2026-11-17",
+    "startRate": 5.7821,
+    "periodChangePct": -1.0619,
+    "periodHigh": 5.9979,
+    "periodLow": 5.4984,
+    "rangeVolatilityPct": 9.0845,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 5.7821
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 5.8186
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 5.892
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 5.938
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 5.9979
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 5.8697
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 5.9013
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 5.7651
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 5.4984
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 5.5593
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 5.5566
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 5.5928
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 5.6228
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 5.7035
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 5.6878
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 5.7637
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 5.6887
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 5.7119
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 5.7373
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 5.7655
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 5.7825
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 5.7535
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 5.7207
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/CAD",
+    "baseCurrency": "USD",
+    "targetCurrency": "CAD",
+    "targetCurrencyName": "Canadian Dollar",
+    "latestDate": "2026-12-17",
+    "latestRate": 1.4438,
+    "startDate": "2026-11-17",
+    "startRate": 1.4291,
+    "periodChangePct": 1.0286,
+    "periodHigh": 1.4444,
+    "periodLow": 1.4217,
+    "rangeVolatilityPct": 1.5967,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 1.4291
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 1.4305
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 1.43
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 1.4307
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 1.4362
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 1.4327
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 1.4258
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 1.423
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 1.4245
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 1.4278
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 1.4257
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 1.4257
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 1.426
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 1.4269
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 1.4217
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 1.4262
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 1.4238
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 1.4307
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 1.4348
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 1.442
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 1.4432
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 1.4444
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 1.4438
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/CHF",
+    "baseCurrency": "USD",
+    "targetCurrency": "CHF",
+    "targetCurrencyName": "Swiss Franc",
+    "latestDate": "2026-12-17",
+    "latestRate": 0.86845,
+    "startDate": "2026-11-17",
+    "startRate": 0.8402,
+    "periodChangePct": 3.3623,
+    "periodHigh": 0.87126,
+    "periodLow": 0.83082,
+    "rangeVolatilityPct": 4.8675,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 0.8402
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 0.84272
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 0.84261
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 0.83922
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 0.83975
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 0.83764
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 0.83082
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 0.83399
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 0.83572
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 0.84019
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 0.84285
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 0.84958
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 0.84853
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 0.8539
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 0.85219
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 0.85543
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 0.85506
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 0.85896
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 0.85924
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 0.86535
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 0.86844
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 0.87126
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 0.86845
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/CNY",
+    "baseCurrency": "USD",
+    "targetCurrency": "CNY",
+    "targetCurrencyName": "Chinese Renminbi Yuan",
+    "latestDate": "2026-12-17",
+    "latestRate": 6.7051,
+    "startDate": "2026-11-17",
+    "startRate": 6.6661,
+    "periodChangePct": 0.585,
+    "periodHigh": 6.7118,
+    "periodLow": 6.6525,
+    "rangeVolatilityPct": 0.8914,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 6.6661
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 6.6672
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 6.6667
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 6.6777
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 6.6647
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 6.6645
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 6.6757
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 6.6602
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 6.6544
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 6.6525
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 6.6646
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 6.6605
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 6.6587
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 6.6706
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 6.6657
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 6.6735
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 6.6744
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 6.6722
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 6.6806
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 6.692
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 6.6986
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 6.7118
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 6.7051
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/CZK",
+    "baseCurrency": "USD",
+    "targetCurrency": "CZK",
+    "targetCurrencyName": "Czech Koruna",
+    "latestDate": "2026-12-17",
+    "latestRate": 22.869,
+    "startDate": "2026-11-17",
+    "startRate": 22.192,
+    "periodChangePct": 3.0506,
+    "periodHigh": 22.906,
+    "periodLow": 22.192,
+    "rangeVolatilityPct": 3.2174,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 22.192
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 22.234
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 22.223
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 22.265
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 22.356
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 22.282
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 22.346
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 22.281
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 22.301
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 22.406
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 22.332
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 22.418
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 22.473
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 22.589
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 22.445
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 22.575
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 22.475
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 22.546
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 22.639
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 22.796
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 22.821
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 22.906
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 22.869
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/DKK",
+    "baseCurrency": "USD",
+    "targetCurrency": "DKK",
+    "targetCurrencyName": "Danish Krone",
+    "latestDate": "2026-12-17",
+    "latestRate": 6.9796,
+    "startDate": "2026-11-17",
+    "startRate": 6.8022,
+    "periodChangePct": 2.608,
+    "periodHigh": 6.9841,
+    "periodLow": 6.7997,
+    "rangeVolatilityPct": 2.7119,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 6.8022
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 6.8147
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 6.7997
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 6.8013
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 6.833
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 6.8178
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 6.8352
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 6.8097
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 6.8209
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 6.8603
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 6.8522
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 6.8841
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 6.9025
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 6.9189
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 6.8784
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 6.8909
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 6.8697
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 6.8853
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 6.9086
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 6.9513
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 6.9652
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 6.9841
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 6.9796
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/EUR",
+    "baseCurrency": "USD",
+    "targetCurrency": "EUR",
+    "targetCurrencyName": "Euro",
+    "latestDate": "2026-12-17",
+    "latestRate": 0.93362,
+    "startDate": "2026-11-17",
+    "startRate": 0.91,
+    "periodChangePct": 2.5956,
+    "periodHigh": 0.93423,
+    "periodLow": 0.90975,
+    "rangeVolatilityPct": 2.6908,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 0.91
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 0.91174
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 0.90975
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 0.90992
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 0.91416
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 0.91216
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 0.91449
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 0.91116
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 0.91266
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 0.91794
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 0.91684
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 0.92115
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 0.92362
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 0.92584
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 0.92039
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 0.922
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 0.91912
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 0.92123
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 0.92421
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 0.92989
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 0.93171
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 0.93423
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 0.93362
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/GBP",
+    "baseCurrency": "USD",
+    "targetCurrency": "GBP",
+    "targetCurrencyName": "British Pound",
+    "latestDate": "2026-12-17",
+    "latestRate": 0.78282,
+    "startDate": "2026-11-17",
+    "startRate": 0.75808,
+    "periodChangePct": 3.2635,
+    "periodHigh": 0.78368,
+    "periodLow": 0.75808,
+    "rangeVolatilityPct": 3.377,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 0.75808
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 0.75939
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 0.76038
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 0.76192
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 0.76491
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 0.76348
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 0.76571
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 0.76314
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 0.76211
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 0.76639
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 0.76596
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 0.7681
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 0.7703
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 0.77227
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 0.77009
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 0.76978
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 0.76645
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 0.76848
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 0.77177
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 0.77681
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 0.7797
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 0.78368
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 0.78282
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/HKD",
+    "baseCurrency": "USD",
+    "targetCurrency": "HKD",
+    "targetCurrencyName": "Hong Kong Dollar",
+    "latestDate": "2026-12-17",
+    "latestRate": 7.8334,
+    "startDate": "2026-11-17",
+    "startRate": 7.8461,
+    "periodChangePct": -0.1619,
+    "periodHigh": 7.8467,
+    "periodLow": 7.8276,
+    "rangeVolatilityPct": 0.244,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 7.8461
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 7.8467
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 7.8456
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 7.8389
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 7.8409
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 7.8418
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 7.838
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 7.8374
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 7.8282
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 7.8324
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 7.8377
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 7.8364
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 7.8329
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 7.8338
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 7.834
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 7.8314
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 7.8276
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 7.8311
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 7.8328
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 7.833
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 7.8338
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 7.8343
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 7.8334
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/HUF",
+    "baseCurrency": "USD",
+    "targetCurrency": "HUF",
+    "targetCurrencyName": "Hungarian Forint",
+    "latestDate": "2026-12-17",
+    "latestRate": 341.41,
+    "startDate": "2026-11-17",
+    "startRate": 332.09,
+    "periodChangePct": 2.8065,
+    "periodHigh": 343.31,
+    "periodLow": 332.09,
+    "rangeVolatilityPct": 3.3786,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 332.09
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 335.89
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 336.09
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 339.9
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 340.32
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 337.23
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 341.51
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 339.16
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 337.44
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 339.32
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 337.9
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 339.75
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 341.26
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 342.24
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 339.94
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 340.03
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 338.31
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 338.67
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 340.51
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 342.34
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 343.29
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 343.31
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 341.41
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/IDR",
+    "baseCurrency": "USD",
+    "targetCurrency": "IDR",
+    "targetCurrencyName": "Indonesian Rupiah",
+    "latestDate": "2026-12-17",
+    "latestRate": 18447.0,
+    "startDate": "2026-11-17",
+    "startRate": 18271.0,
+    "periodChangePct": 0.9633,
+    "periodHigh": 18447.0,
+    "periodLow": 18222.0,
+    "rangeVolatilityPct": 1.2348,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 18271.0
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 18254.0
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 18261.0
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 18263.0
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 18222.0
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 18229.0
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 18341.0
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 18394.0
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 18378.0
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 18395.0
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 18361.0
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 18412.0
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 18405.0
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 18407.0
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 18375.0
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 18398.0
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 18375.0
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 18382.0
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 18391.0
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 18417.0
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 18416.0
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 18412.0
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 18447.0
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/ILS",
+    "baseCurrency": "USD",
+    "targetCurrency": "ILS",
+    "targetCurrencyName": "Israeli New Shekel",
+    "latestDate": "2026-12-17",
+    "latestRate": 3.3641,
+    "startDate": "2026-11-17",
+    "startRate": 3.2463,
+    "periodChangePct": 3.6287,
+    "periodHigh": 3.3789,
+    "periodLow": 3.2435,
+    "rangeVolatilityPct": 4.1745,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 3.2463
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 3.2639
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 3.2887
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 3.3428
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 3.3498
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 3.3401
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 3.3789
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 3.3273
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 3.3094
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 3.3109
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 3.2435
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 3.2645
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 3.2668
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 3.2856
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 3.2968
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 3.2691
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 3.2767
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 3.2828
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 3.3212
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 3.3221
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 3.3565
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 3.3787
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 3.3641
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/INR",
+    "baseCurrency": "USD",
+    "targetCurrency": "INR",
+    "targetCurrencyName": "Indian Rupee",
+    "latestDate": "2026-12-17",
+    "latestRate": 92.3,
+    "startDate": "2026-11-17",
+    "startRate": 93.48,
+    "periodChangePct": -1.2623,
+    "periodHigh": 93.48,
+    "periodLow": 92.0,
+    "rangeVolatilityPct": 1.6087,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 93.48
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 93.44
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 93.3
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 92.68
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 92.92
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 92.92
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 92.24
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 92.45
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 93.0
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 92.31
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 92.5
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 92.99
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 92.97
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 92.98
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 92.73
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 92.54
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 92.5
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 92.78
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 92.42
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 92.19
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 92.0
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 92.1
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 92.3
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/ISK",
+    "baseCurrency": "USD",
+    "targetCurrency": "ISK",
+    "targetCurrencyName": "Icelandic Króna",
+    "latestDate": "2026-12-17",
+    "latestRate": 127.35,
+    "startDate": "2026-11-17",
+    "startRate": 124.67,
+    "periodChangePct": 2.1497,
+    "periodHigh": 127.62,
+    "periodLow": 124.67,
+    "rangeVolatilityPct": 2.3662,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 124.67
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 124.91
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 124.82
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 124.84
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 125.42
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 125.15
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 125.47
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 124.83
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 125.22
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 125.94
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 125.79
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 126.2
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 126.54
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 126.84
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 126.09
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 126.31
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 125.74
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 126.02
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 126.43
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 127.21
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 127.27
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 127.62
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 127.35
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/JPY",
+    "baseCurrency": "USD",
+    "targetCurrency": "JPY",
+    "targetCurrencyName": "Japanese Yen",
+    "latestDate": "2026-12-17",
+    "latestRate": 161.19,
+    "startDate": "2026-11-17",
+    "startRate": 159.3,
+    "periodChangePct": 1.1864,
+    "periodHigh": 162.04,
+    "periodLow": 158.64,
+    "rangeVolatilityPct": 2.1432,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 159.3
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 159.42
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 159.97
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 158.64
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 159.07
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 159.07
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 159.32
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 159.26
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 159.54
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 159.64
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 159.87
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 161.36
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 160.35
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 161.05
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 160.43
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 160.66
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 161.19
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 161.2
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 161.2
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 161.87
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 162.04
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 162.01
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 161.19
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/KRW",
+    "baseCurrency": "USD",
+    "targetCurrency": "KRW",
+    "targetCurrencyName": "South Korean Won",
+    "latestDate": "2026-12-17",
+    "latestRate": 1344.58,
+    "startDate": "2026-11-17",
+    "startRate": 1336.21,
+    "periodChangePct": 0.6264,
+    "periodHigh": 1351.5,
+    "periodLow": 1312.32,
+    "rangeVolatilityPct": 2.9856,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 1336.21
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 1332.33
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 1328.45
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 1339.44
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 1348.85
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 1344.51
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 1345.4
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 1344.65
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 1334.9
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 1330.89
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 1327.45
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 1327.39
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 1321.5
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 1319.85
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 1312.32
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 1318.96
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 1319.41
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 1322.24
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 1325.5
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 1325.38
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 1341.55
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 1351.5
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 1344.58
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/MXN",
+    "baseCurrency": "USD",
+    "targetCurrency": "MXN",
+    "targetCurrencyName": "Mexican Peso",
+    "latestDate": "2026-12-17",
+    "latestRate": 19.8562,
+    "startDate": "2026-11-17",
+    "startRate": 18.4639,
+    "periodChangePct": 7.5407,
+    "periodHigh": 19.9321,
+    "periodLow": 18.4639,
+    "rangeVolatilityPct": 7.9517,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 18.4639
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 18.5759
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 18.9183
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 19.0673
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 19.2458
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 19.2684
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 19.7
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 19.6711
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 19.5117
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 19.6989
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 19.5819
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 19.6104
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 19.6536
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 19.8037
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 19.804
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 19.8958
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 19.796
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 19.8204
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 19.9094
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 19.9321
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 19.782
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 19.8645
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 19.8562
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/MYR",
+    "baseCurrency": "USD",
+    "targetCurrency": "MYR",
+    "targetCurrencyName": "Malaysian Ringgit",
+    "latestDate": "2026-12-17",
+    "latestRate": 4.1825,
+    "startDate": "2026-11-17",
+    "startRate": 4.0935,
+    "periodChangePct": 2.1742,
+    "periodHigh": 4.188,
+    "periodLow": 4.0935,
+    "rangeVolatilityPct": 2.3085,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 4.0935
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 4.116
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 4.1125
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 4.1125
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 4.123
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 4.1155
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 4.1195
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 4.1175
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 4.1225
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 4.125
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 4.133
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 4.163
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 4.1685
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 4.188
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 4.163
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 4.1425
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 4.1335
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 4.147
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 4.173
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 4.174
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 4.18
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 4.181
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 4.1825
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  },
+  {
+    "pairCode": "USD/NOK",
+    "baseCurrency": "USD",
+    "targetCurrency": "NOK",
+    "targetCurrencyName": "Norwegian Krone",
+    "latestDate": "2026-12-17",
+    "latestRate": 10.0457,
+    "startDate": "2026-11-17",
+    "startRate": 9.6237,
+    "periodChangePct": 4.385,
+    "periodHigh": 10.1238,
+    "periodLow": 9.6237,
+    "rangeVolatilityPct": 5.1965,
+    "observationsCount": 23,
+    "dailyRates": [
+      {
+        "date": "2026-11-17",
+        "rate": 9.6237
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 9.6686
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 9.6866
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 9.7525
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 9.8076
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 9.792
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 9.8562
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 9.7658
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 9.7518
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 9.8343
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 9.7977
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 9.8416
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 9.8615
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 9.9514
+      },
+      {
+        "date": "2026-12-07",
+        "rate": 9.8886
+      },
+      {
+        "date": "2026-12-08",
+        "rate": 9.8612
+      },
+      {
+        "date": "2026-12-09",
+        "rate": 9.8373
+      },
+      {
+        "date": "2026-12-10",
+        "rate": 9.8093
+      },
+      {
+        "date": "2026-12-11",
+        "rate": 9.9131
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 10.0144
+      },
+      {
+        "date": "2026-12-15",
+        "rate": 10.1044
+      },
+      {
+        "date": "2026-12-16",
+        "rate": 10.1238
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 10.0457
+      }
+    ],
+    "sourceUrl": "https://www.frankfurter.dev/",
+    "scrapedAt": "2026-12-17T17:49:44.239838+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'frankfurter-ecb-fx-rates-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

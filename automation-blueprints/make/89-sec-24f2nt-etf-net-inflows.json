@@ -1,0 +1,183 @@
+{
+  "name": "89 - SEC Form 24F-2NT Mutual Fund & ETF Net Inflows (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-24f2nt-fund-sales/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"formFilter\": \"ALL_24F2NT\", \"searchQuery\": \"\", \"issuerFilter\": \"\", \"dateRange\": \"90d\", \"minNetSalesUsd\": 0, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-24f2nt-fund-sales synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form 24F-2NT & 24F-2NT/A fund sales record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs SEC Form 24F-2NT mutual fund & ETF sales filings to Google Sheets CRM and routes >=$100M net inflows, >=$10K fees, or 24F-2NT/A amendments to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Accession Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.accessionNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_24F2NT_ETF_Net_Inflows_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized accessionNumber, formType, cik, companyName, investmentCompanyType, issuerCity, issuerState, fiscalYearEnd, seriesCount, shareClassCount, aggregateSalesUsd, aggregateRedemptionsUsd, netSalesUsd, totalFeeDueUsd, fileDate, and filingUrl into sheet 'SEC_24F2NT_ETF_Net_Inflows_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Net Sales >= $100M, Fee >= $10K, or 24F-2NT/A",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.netSalesUsd}}",
+                      "b": "100000000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.totalFeeDueUsd}}",
+                      "b": "10000",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.formType}}",
+                      "b": "24F-2NT/A",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-24f2nt-fund-inflows",
+                "text": "SEC {{2.formType}} [{{2.investmentCompanyType}}] {{2.companyName}} (CIK: {{2.cik}}) | Net Sales: ${{2.netSalesUsd}} | Gross Sales: ${{2.aggregateSalesUsd}} | Fee Due: ${{2.totalFeeDueUsd}} | Series: {{2.seriesCount}} | {{2.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches high-inflow mutual fund & ETF Form 24F-2NT alerts to Slack channel #sec-24f2nt-fund-inflows."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-24f2nt-fund-sales"
+  }
+}

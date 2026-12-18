@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-s3-shelf-registrations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-s3-shelf-registrations.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form S-3 & F-3 Shelf Registrations & Dilution API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-s3-shelf-registrations.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-s3-shelf-registrations"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form S-3 & F-3 Shelf Registrations & Dilution API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form S-3 & F-3 Shelf Registrations & Dilution API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-s3-shelf-registrations straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">114 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-s3-shelf-registrations</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-s3-shelf-registrations" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-s3-shelf-registrations</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR Form S-3 Shelf Search — Queries S-3, S-3ASR (WKSI automatic shelves), S-3/A, and S-3D filings across 7d, 30d, 90d, or 1y windows with formFilter, searchQuery, and sicCode prefix filtering.</li><li>Accession-Level Deduplication &amp; Primary HTML Ranking — Deduplicates multi-document EFTS hits by accessionNumber and prioritizes primary .htm registration statements over exhibits.</li><li>Multi-Ticker &amp; Issuer Entity Normalization — Parses companyName, full tickers array, primary ticker, 10-digit zero-padded cik, sic, bizLocation, bizState, incState, fileNumber, and canonical SEC Archives filingUrl.</li><li>Cover-Page Offering Size &amp; ATM Offering Detection — Optionally fetches primary HTML filings to extract coverOfferingAmountText, boolean mentionsAtmOffering flags, and clean 500-character summaryExcerpt text.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-s3-shelf-registrations</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>ticker</th><th>companyName</th><th>sic</th><th>mentionsAtmOffering</th><th>coverOfferingAmountText</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="S-3ASR">S-3ASR</td><td class="cell-truncate" title="AVRX">AVRX</td><td class="cell-truncate" title="Avere Therapeutics, Inc.">Avere Therapeutics, Inc.</td><td class="cell-truncate" title="2834">2834</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="OABI">OABI</td><td class="cell-truncate" title="OmniAb, Inc.">OmniAb, Inc.</td><td class="cell-truncate" title="8731">8731</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="$300,000,000">$300,000,000</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="CVEO">CVEO</td><td class="cell-truncate" title="Civeo Corp">Civeo Corp</td><td class="cell-truncate" title="7000">7000</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="$300,000,000">$300,000,000</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="EPRT">EPRT</td><td class="cell-truncate" title="ESSENTIAL PROPERTIES REALTY TRUST, INC.">ESSENTIAL PROPERTIES REALTY TRUST, INC.</td><td class="cell-truncate" title="6798">6798</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="$517,500,000">$517,500,000</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="BNGO">BNGO</td><td class="cell-truncate" title="Bionano Genomics, Inc.">Bionano Genomics, Inc.</td><td class="cell-truncate" title="3826">3826</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="EGHT">EGHT</td><td class="cell-truncate" title="8X8 INC /DE/">8X8 INC /DE/</td><td class="cell-truncate" title="7374">7374</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="$75,000,000">$75,000,000</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="S-3ASR">S-3ASR</td><td class="cell-truncate" title="SNUS-PH">SNUS-PH</td><td class="cell-truncate" title="Santander Holdings USA, Inc.">Santander Holdings USA, Inc.</td><td class="cell-truncate" title="6021">6021</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="BSVN">BSVN</td><td class="cell-truncate" title="Bank7 Corp.">Bank7 Corp.</td><td class="cell-truncate" title="6022">6022</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="S-3/A">S-3/A</td><td class="cell-truncate" title="PDSB">PDSB</td><td class="cell-truncate" title="PDS Biotechnology Corp">PDS Biotechnology Corp</td><td class="cell-truncate" title="2834">2834</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="S-3">S-3</td><td class="cell-truncate" title="KDK">KDK</td><td class="cell-truncate" title="Kodiak AI, Inc.">Kodiak AI, Inc.</td><td class="cell-truncate" title="7373">7373</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title="$350,000,000">$350,000,000</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="S-3ASR">S-3ASR</td><td class="cell-truncate" title="HPE">HPE</td><td class="cell-truncate" title="Hewlett Packard Enterprise Co">Hewlett Packard Enterprise Co</td><td class="cell-truncate" title="3570">3570</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="S-3/A">S-3/A</td><td class="cell-truncate" title="JSPR">JSPR</td><td class="cell-truncate" title="Jasper Therapeutics, Inc.">Jasper Therapeutics, Inc.</td><td class="cell-truncate" title="2836">2836</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-500444&quot;,
+    &quot;formType&quot;: &quot;S-3ASR&quot;,
+    &quot;cik&quot;: &quot;0001661059&quot;,
+    &quot;companyName&quot;: &quot;Avere Therapeutics, Inc.&quot;,
+    &quot;ticker&quot;: &quot;AVRX&quot;,
+    &quot;tickers&quot;: [
+      &quot;AVRX&quot;,
+      &quot;NXTC&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Burlington, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;incState&quot;: &quot;TX&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-300616&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 17, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Avere Therapeutics, Inc. (Exact name of registrant as specified in its charter) Texas 47-5231247 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 1500 District Avenue Burlington, MA 01803 (617) 299-9298...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1661059/000119312526500444/d195963ds3asr.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-500370&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001846253&quot;,
+    &quot;companyName&quot;: &quot;OmniAb, Inc.&quot;,
+    &quot;ticker&quot;: &quot;OABI&quot;,
+    &quot;tickers&quot;: [
+      &quot;OABI&quot;,
+      &quot;OABIW&quot;
+    ],
+    &quot;sic&quot;: &quot;8731&quot;,
+    &quot;bizLocation&quot;: &quot;Emeryville, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-300614&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$300,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 17, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 OMNIAB, INC. (Exact Name of Registrant as Specified in Its Charter) Delaware 5980 Horton Street, Suite 600 Emeryville, CA 94608 (510) 250-7800 98-1584818 (State or other jurisdiction of incorporation or organization) (Address, including zip code, and telephone...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1846253/000119312526500370/d110657ds3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-079733&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001590584&quot;,
+    &quot;companyName&quot;: &quot;Civeo Corp&quot;,
+    &quot;ticker&quot;: &quot;CVEO&quot;,
+    &quot;tickers&quot;: [
+      &quot;CVEO&quot;
+    ],
+    &quot;sic&quot;: &quot;7000&quot;,
+    &quot;bizLocation&quot;: &quot;Houston, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: &quot;A1&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-300602&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$300,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT Under THE SECURITIES ACT OF 1933 CIVEO CORPORATION (Exact name of registrant as specified in its charter) British Columbia, Canada (State or other jurisdiction of incorporation or organization) Three Allen Center 333 Clay Street, Suite 4400 Houston, Texas 77002 (713) 510-2400 (Address, including zip code,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1590584/000162828026079733/civeo2026forms-3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-079708&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001728951&quot;,
+    &quot;companyName&quot;: &quot;ESSENTIAL PROPERTIES REALTY TRUST, INC.&quot;,
+    &quot;ticker&quot;: &quot;EPRT&quot;,
+    &quot;tickers&quot;: [
+      &quot;EPRT&quot;
+    ],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Princeton, NJ&quot;,
+    &quot;bizState&quot;: &quot;NJ&quot;,
+    &quot;incState&quot;: &quot;MD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-300599&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$517,500,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 ESSENTIAL PROPERTIES REALTY TRUST, INC. (Exact name of registrant as specified in its charter) Maryland 82-4005693 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 5 Vaughn Drive, Suite 202 Princeton, New...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1728951/000162828026079708/eprt-sx3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001411690-26-000067&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001411690&quot;,
+    &quot;companyName&quot;: &quot;Bionano Genomics, Inc.&quot;,
+    &quot;ticker&quot;: &quot;BNGO&quot;,
+    &quot;tickers&quot;: [
+      &quot;BNGO&quot;
+    ],
+    &quot;sic&quot;: &quot;3826&quot;,
+    &quot;bizLocation&quot;: &quot;San Diego, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-300601&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Bionano Genomics, Inc. (Exact Name of Registrant as Specified in Its Charter) Delaware 26-1756290 (State or Other Jurisdiction of Incorporation or Organization) (I.R.S. Employer Identification No.) Bionano Genomics, Inc. 9540 Towne Centre Drive, Suite 100 San...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1411690/000141169026000067/bngo-20261216.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001023731-26-000196&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001023731&quot;,
+    &quot;companyName&quot;: &quot;8X8 INC /DE/&quot;,
+    &quot;ticker&quot;: &quot;EGHT&quot;,
+    &quot;tickers&quot;: [
+      &quot;EGHT&quot;
+    ],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Campbell, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-300609&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$75,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- _____ UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 8x8, INC. (Exact name of Registrant as Specified in its Charter) Delaware 77-0142404 (State or Other Jurisdiction of Incorporation or Organization) (I.R.S. Employer Identification Number) 675 Creekside Way Campbell, CA 95008 (408) 727-1885 (Address,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1023731/000102373126000196/a8x8_s-3december2026.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-497661&quot;,
+    &quot;formType&quot;: &quot;S-3ASR&quot;,
+    &quot;cik&quot;: &quot;0000811830&quot;,
+    &quot;companyName&quot;: &quot;Santander Holdings USA, Inc.&quot;,
+    &quot;ticker&quot;: &quot;SNUS-PH&quot;,
+    &quot;tickers&quot;: [
+      &quot;SNUS-PH&quot;
+    ],
+    &quot;sic&quot;: &quot;6021&quot;,
+    &quot;bizLocation&quot;: &quot;Boston, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;incState&quot;: &quot;VA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-300571&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 15, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, DC 20549 Form S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SANTANDER HOLDINGS USA, INC. (Exact name of registrant as specified in its charter) Virginia 6035 23-2453088 (State or other jurisdiction of incorporation or organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/811830/000119312526497661/d167209ds3asr.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048187&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001746129&quot;,
+    &quot;companyName&quot;: &quot;Bank7 Corp.&quot;,
+    &quot;ticker&quot;: &quot;BSVN&quot;,
+    &quot;tickers&quot;: [
+      &quot;BSVN&quot;
+    ],
+    &quot;sic&quot;: &quot;6022&quot;,
+    &quot;bizLocation&quot;: &quot;Oklahoma City, OK&quot;,
+    &quot;bizState&quot;: &quot;OK&quot;,
+    &quot;incState&quot;: &quot;OK&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-300572&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 15, 2026 Registration No. [•] UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 BANK7 CORP. (Exact name of registrant as specified in its charter) Oklahoma 20-0763496 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 1039 N.W. 63 rd Street Oklahoma City, Oklahoma 73116 (405) 810-8600...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1746129/000114036126048187/ny20087582x1_s3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048068&quot;,
+    &quot;formType&quot;: &quot;S-3/A&quot;,
+    &quot;cik&quot;: &quot;0001472091&quot;,
+    &quot;companyName&quot;: &quot;PDS Biotechnology Corp&quot;,
+    &quot;ticker&quot;: &quot;PDSB&quot;,
+    &quot;tickers&quot;: [
+      &quot;PDSB&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Princeton, NJ&quot;,
+    &quot;bizState&quot;: &quot;NJ&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-299455&quot;,
+    &quot;mentionsAtmOffering&quot;: true,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333-299455 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 PDS Biotechnology Corporation (Exact name of registrant as specified in its charter) Delaware 26-4231384 (State or Other Jurisdiction of Incorporation or Organization) (I.R.S. Employer Identification Number) 303A College Road East...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1472091/000114036126048068/ny20083600x2_s3a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-078947&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001853138&quot;,
+    &quot;companyName&quot;: &quot;Kodiak AI, Inc.&quot;,
+    &quot;ticker&quot;: &quot;KDK&quot;,
+    &quot;tickers&quot;: [
+      &quot;KDK&quot;,
+      &quot;KDKRW&quot;
+    ],
+    &quot;sic&quot;: &quot;7373&quot;,
+    &quot;bizLocation&quot;: &quot;Mountain View, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-300555&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$350,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Kodiak AI, Inc. (Exact name of registrant as specified in its charter) Delaware (State or other jurisdiction of incorporation or organization) 98-1592112 (I.R.S. Employer Identification Number) 1049 Terra Bella Avenue Mountain View, California 94043 (650)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1853138/000162828026078947/kodiak-s3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-078738&quot;,
+    &quot;formType&quot;: &quot;S-3ASR&quot;,
+    &quot;cik&quot;: &quot;0001645590&quot;,
+    &quot;companyName&quot;: &quot;Hewlett Packard Enterprise Co&quot;,
+    &quot;ticker&quot;: &quot;HPE&quot;,
+    &quot;tickers&quot;: [
+      &quot;HPE&quot;,
+      &quot;HPE-PC&quot;
+    ],
+    &quot;sic&quot;: &quot;3570&quot;,
+    &quot;bizLocation&quot;: &quot;Spring, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-300548&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 HEWLETT PACKARD ENTERPRISE COMPANY (Exact name of registrant as specified in its charter) DELAWARE 47-3298624 (State of incorporation) (IRS Employer Identification Number) 1701 East Mossy Oaks Road Spring, Texas 77389 (678) 259-9860 (Address, including zip code,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1645590/000162828026078738/forms-32026.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-129017&quot;,
+    &quot;formType&quot;: &quot;S-3/A&quot;,
+    &quot;cik&quot;: &quot;0001788028&quot;,
+    &quot;companyName&quot;: &quot;Jasper Therapeutics, Inc.&quot;,
+    &quot;ticker&quot;: &quot;JSPR&quot;,
+    &quot;tickers&quot;: [
+      &quot;JSPR&quot;
+    ],
+    &quot;sic&quot;: &quot;2836&quot;,
+    &quot;bizLocation&quot;: &quot;Redwood City, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-299459&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333-299459 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 AMENDMENT NO. 2 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Jasper Therapeutics, Inc. (Exact name of registrant as specified in its charter) Delaware 84-2984849 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 2200 Bridge Pkwy Suite #102...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1788028/000121390026129017/ea0315216-s3a2_jasper.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137025&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001476045&quot;,
+    &quot;companyName&quot;: &quot;Chatham Lodging Trust&quot;,
+    &quot;ticker&quot;: &quot;CLDT&quot;,
+    &quot;tickers&quot;: [
+      &quot;CLDT&quot;,
+      &quot;CLDT-PA&quot;
+    ],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;West Palm Beach, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;incState&quot;: &quot;MD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-300560&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$500,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 CHATHAM LODGING TRUST (Exact name of registrant as specified in its charter) Maryland 27-1200777 (State or other jurisdiction of incorporation or organization) (IRS Employer Identification Number) 1475 Centrepark Boulevard, Suite 300 West Palm Beach, Florida...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1476045/000110465926137025/tm2631609-1_s3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-137023&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001476045&quot;,
+    &quot;companyName&quot;: &quot;Chatham Lodging Trust&quot;,
+    &quot;ticker&quot;: &quot;CLDT&quot;,
+    &quot;tickers&quot;: [
+      &quot;CLDT&quot;,
+      &quot;CLDT-PA&quot;
+    ],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;West Palm Beach, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;incState&quot;: &quot;MD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-300559&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$50,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 CHATHAM LODGING TRUST (Exact name of registrant as specified in its charter) Maryland (State or other jurisdiction of incorporation or organization) 27-1200777 (IRS Employer Identification Number) 1475 Centrepark Boulevard, Suite 300 West Palm Beach, Florida...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1476045/000110465926137023/tm2631609-2_s3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-136984&quot;,
+    &quot;formType&quot;: &quot;S-3/A&quot;,
+    &quot;cik&quot;: &quot;0002055592&quot;,
+    &quot;companyName&quot;: &quot;Gemini Space Station, Inc.&quot;,
+    &quot;ticker&quot;: &quot;GEMI&quot;,
+    &quot;tickers&quot;: [
+      &quot;GEMI&quot;
+    ],
+    &quot;sic&quot;: &quot;6199&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;NV&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-300291&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$50,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 14, 2026. Registration No. 333-300291 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Gemini Space Station, Inc. (Exact name of registrant as specified in its charter) Nevada (State or other jurisdiction of incorporation or organization) 33-3263417 (I.R.S. Employer Identification Number) 600 Third Avenue, 2nd Floor New...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2055592/000110465926136984/tm2630565-4_s3a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-039526&quot;,
+    &quot;formType&quot;: &quot;S-3ASR&quot;,
+    &quot;cik&quot;: &quot;0001001385&quot;,
+    &quot;companyName&quot;: &quot;NWPX Infrastructure, Inc.&quot;,
+    &quot;ticker&quot;: &quot;NWPX&quot;,
+    &quot;tickers&quot;: [
+      &quot;NWPX&quot;
+    ],
+    &quot;sic&quot;: &quot;3317&quot;,
+    &quot;bizLocation&quot;: &quot;Vancouver, WA&quot;,
+    &quot;bizState&quot;: &quot;WA&quot;,
+    &quot;incState&quot;: &quot;OR&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;333-300538&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 NWPX INFRASTRUCTURE, INC. (Exact name of registrant as specified in its charter) OREGON (State or other jurisdiction of incorporation or organization) 93-0557988 (I.R.S. Employer Identification Number) 201 NE Park Plaza Drive, Suite 100 Vancouver, Washington...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1001385/000143774926039526/nwpx20261208_s3asr.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-039505&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001145255&quot;,
+    &quot;companyName&quot;: &quot;HENNESSY ADVISORS INC&quot;,
+    &quot;ticker&quot;: &quot;HNNA&quot;,
+    &quot;tickers&quot;: [
+      &quot;HNNA&quot;
+    ],
+    &quot;sic&quot;: &quot;6282&quot;,
+    &quot;bizLocation&quot;: &quot;Novato, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;333-300533&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$49,432,828&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333-_______________ UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 HENNESSY ADVISORS, INC. (Exact name of registrant as specified in its charter) California 68-0176227 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 7250 Redwood Blvd., Suite 200 Novato,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1145255/000143774926039505/hnna20261209_s3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-128911&quot;,
+    &quot;formType&quot;: &quot;S-3/A&quot;,
+    &quot;cik&quot;: &quot;0001946563&quot;,
+    &quot;companyName&quot;: &quot;60 DEGREES PHARMACEUTICALS, INC.&quot;,
+    &quot;ticker&quot;: &quot;SXTP&quot;,
+    &quot;tickers&quot;: [
+      &quot;SXTP&quot;,
+      &quot;SXTPW&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Washington, DC&quot;,
+    &quot;bizState&quot;: &quot;DC&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;333-300466&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333-300466 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 60 DEGREES PHARMACEUTICALS, INC. (Exact name of registrant as specified in its charter) Delaware 45-2406880 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 1025 Connecticut Avenue NW...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1946563/000121390026128911/ea0315181-s3a1_60degrees.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-493856&quot;,
+    &quot;formType&quot;: &quot;S-3ASR&quot;,
+    &quot;cik&quot;: &quot;0001400118&quot;,
+    &quot;companyName&quot;: &quot;Sagimet Biosciences Inc.&quot;,
+    &quot;ticker&quot;: &quot;SGMT&quot;,
+    &quot;tickers&quot;: [
+      &quot;SGMT&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Foster City, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;333-300526&quot;,
+    &quot;mentionsAtmOffering&quot;: false,
+    &quot;coverOfferingAmountText&quot;: &quot;$150,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Sagimet Biosciences Inc. (Exact name of registrant as specified in its charter) Delaware 20-5991472 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) Sagimet Biosciences Inc. 950 Tower Lane, Suite 1500 Foster...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1400118/000119312526493856/d39445ds3asr.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-039395&quot;,
+    &quot;formType&quot;: &quot;S-3&quot;,
+    &quot;cik&quot;: &quot;0001786248&quot;,
+    &quot;companyName&quot;: &quot;NexPoint Real Estate Finance, Inc.&quot;,
+    &quot;ticker&quot;: &quot;NREF&quot;,
+    &quot;tickers&quot;: [
+      &quot;NREF&quot;,
+      &quot;NREF-PA&quot;
+    ],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;Dallas, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;incState&quot;: &quot;MD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-10&quot;,
+    &quot;fileNumber&quot;: &quot;333-300525&quot;,
+    &quot;mentionsAtmOffering&quot;: true,
+    &quot;coverOfferingAmountText&quot;: &quot;$750,000,000&quot;,
+    &quot;summaryExcerpt&quot;: &quot;As filed with the Securities and Exchange Commission on December 10, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 NexPoint Real Estate Finance, Inc. (Exact name of registrant as specified in its charter) Maryland 84-2178264 (State or other jurisdiction of Incorporation or organization) (I.R.S. Employer Identification No.) 300 Crescent Court, Suite 700 Dallas, Texas 75201...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1786248/000143774926039395/nref20261208_s3.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:18:47.014726+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-s3-shelf-registrations</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-s3-shelf-registrations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_S3&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;sicCode&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;30d&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_S3&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sicCode&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-s3-shelf-registrations&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_S3&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sicCode&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-s3-shelf-registrations&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-s3-shelf-registrations/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_S3&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sicCode&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-s3-shelf-registrations&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-s3-shelf-registrations/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_S3&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;sicCode&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;30d&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-s3-shelf-registrations&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-s3-shelf-registrations</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_S3">ALL_S3</td><td>SEC Form S-3 shelf registration subset to query: &#x27;ALL_S3&#x27; (S-3, S-3ASR, S-3/A, S-3D), &#x27;S3_ONLY&#x27; (S-3 and S-3/A), or &#x27;S3ASR_WKSI_ONLY&#x27; (automatic S-3ASR WKSI shelves only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC EDGAR full-text query (e.g., &#x27;at-the-market&#x27;, &#x27;Biotech&#x27;, &#x27;Therapeutics&#x27;, company name, or ticker). Leave empty for all matching S-3 shelf filings.</td></tr>
+<tr><td class="cell-mono">sicCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 1-to-4-digit SIC prefix or substring filter (e.g., &#x27;2834&#x27; for Pharmaceutical Preparations, &#x27;283&#x27; for Drugs/Biotech, or &#x27;6798&#x27; for REITs). Leave empty for all industries.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30d">30d</td><td>Lookback window relative to today (UTC) for SEC Form S-3 filing dates.</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, downloads each primary S-3 HTML filing from SEC Archives to extract coverOfferingAmountText, mentionsAtmOffering, and a 500-char summaryExcerpt.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of deduplicated SEC Form S-3 shelf registration records to extract and push (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-s3-shelf-registrations straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-s3-shelf-registrations" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 114 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-s1-ipo-filings.html">SEC EDGAR S-1 / F-1 IPO Registration Filings API</a></h3>
+    <p>Extract live US SEC EDGAR IPO registration statements and final prospectuses (S-1, S-1/A, F-1, F-1/A, 424B4) directly from the official SEC EDGAR EFTS API with CIK, ticker, SIC codes, business/incorporation states, and direct EDGAR filing URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-s1-ipo-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-s1-ipo-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-25-nse-delistings.html">SEC Form 25-NSE Exchange Delistings XML API</a></h3>
+    <p>Extract live US SEC EDGAR Form 25, Form 25-NSE, and amendment stock exchange delisting notices with exchange/issuer CIKs, security classes, CFR rule provisions, and signer metadata via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-25-nse-delistings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-25-nse-delistings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-form-d-reg-d-offerings.html">SEC Form D Private Placements &amp; VC Fundraising</a></h3>
+    <p>Query live US SEC EDGAR Form D and Form D/A Regulation D private placement filings via official EFTS search and primary XML parsing: issuer details, offering amounts, amount sold, minimum investment, investor count, exemptions, and executives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form-d-reg-d-offerings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form-d-reg-d-offerings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 114 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001193125-26-500444",
+    "formType": "S-3ASR",
+    "cik": "0001661059",
+    "companyName": "Avere Therapeutics, Inc.",
+    "ticker": "AVRX",
+    "tickers": [
+      "AVRX",
+      "NXTC"
+    ],
+    "sic": "2834",
+    "bizLocation": "Burlington, MA",
+    "bizState": "MA",
+    "incState": "TX",
+    "fileDate": "2026-12-17",
+    "fileNumber": "333-300616",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 17, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Avere Therapeutics, Inc. (Exact name of registrant as specified in its charter) Texas 47-5231247 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 1500 District Avenue Burlington, MA 01803 (617) 299-9298...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1661059/000119312526500444/d195963ds3asr.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-500370",
+    "formType": "S-3",
+    "cik": "0001846253",
+    "companyName": "OmniAb, Inc.",
+    "ticker": "OABI",
+    "tickers": [
+      "OABI",
+      "OABIW"
+    ],
+    "sic": "8731",
+    "bizLocation": "Emeryville, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-17",
+    "fileNumber": "333-300614",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$300,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 17, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 OMNIAB, INC. (Exact Name of Registrant as Specified in Its Charter) Delaware 5980 Horton Street, Suite 600 Emeryville, CA 94608 (510) 250-7800 98-1584818 (State or other jurisdiction of incorporation or organization) (Address, including zip code, and telephone...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1846253/000119312526500370/d110657ds3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-079733",
+    "formType": "S-3",
+    "cik": "0001590584",
+    "companyName": "Civeo Corp",
+    "ticker": "CVEO",
+    "tickers": [
+      "CVEO"
+    ],
+    "sic": "7000",
+    "bizLocation": "Houston, TX",
+    "bizState": "TX",
+    "incState": "A1",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-300602",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$300,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT Under THE SECURITIES ACT OF 1933 CIVEO CORPORATION (Exact name of registrant as specified in its charter) British Columbia, Canada (State or other jurisdiction of incorporation or organization) Three Allen Center 333 Clay Street, Suite 4400 Houston, Texas 77002 (713) 510-2400 (Address, including zip code,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1590584/000162828026079733/civeo2026forms-3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-079708",
+    "formType": "S-3",
+    "cik": "0001728951",
+    "companyName": "ESSENTIAL PROPERTIES REALTY TRUST, INC.",
+    "ticker": "EPRT",
+    "tickers": [
+      "EPRT"
+    ],
+    "sic": "6798",
+    "bizLocation": "Princeton, NJ",
+    "bizState": "NJ",
+    "incState": "MD",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-300599",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$517,500,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 ESSENTIAL PROPERTIES REALTY TRUST, INC. (Exact name of registrant as specified in its charter) Maryland 82-4005693 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 5 Vaughn Drive, Suite 202 Princeton, New...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1728951/000162828026079708/eprt-sx3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001411690-26-000067",
+    "formType": "S-3",
+    "cik": "0001411690",
+    "companyName": "Bionano Genomics, Inc.",
+    "ticker": "BNGO",
+    "tickers": [
+      "BNGO"
+    ],
+    "sic": "3826",
+    "bizLocation": "San Diego, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-300601",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Bionano Genomics, Inc. (Exact Name of Registrant as Specified in Its Charter) Delaware 26-1756290 (State or Other Jurisdiction of Incorporation or Organization) (I.R.S. Employer Identification No.) Bionano Genomics, Inc. 9540 Towne Centre Drive, Suite 100 San...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000067/bngo-20261216.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001023731-26-000196",
+    "formType": "S-3",
+    "cik": "0001023731",
+    "companyName": "8X8 INC /DE/",
+    "ticker": "EGHT",
+    "tickers": [
+      "EGHT"
+    ],
+    "sic": "7374",
+    "bizLocation": "Campbell, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-300609",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$75,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 16, 2026 Registration No. 333- _____ UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 8x8, INC. (Exact name of Registrant as Specified in its Charter) Delaware 77-0142404 (State or Other Jurisdiction of Incorporation or Organization) (I.R.S. Employer Identification Number) 675 Creekside Way Campbell, CA 95008 (408) 727-1885 (Address,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000196/a8x8_s-3december2026.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-497661",
+    "formType": "S-3ASR",
+    "cik": "0000811830",
+    "companyName": "Santander Holdings USA, Inc.",
+    "ticker": "SNUS-PH",
+    "tickers": [
+      "SNUS-PH"
+    ],
+    "sic": "6021",
+    "bizLocation": "Boston, MA",
+    "bizState": "MA",
+    "incState": "VA",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-300571",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 15, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, DC 20549 Form S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SANTANDER HOLDINGS USA, INC. (Exact name of registrant as specified in its charter) Virginia 6035 23-2453088 (State or other jurisdiction of incorporation or organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/811830/000119312526497661/d167209ds3asr.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-048187",
+    "formType": "S-3",
+    "cik": "0001746129",
+    "companyName": "Bank7 Corp.",
+    "ticker": "BSVN",
+    "tickers": [
+      "BSVN"
+    ],
+    "sic": "6022",
+    "bizLocation": "Oklahoma City, OK",
+    "bizState": "OK",
+    "incState": "OK",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-300572",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 15, 2026 Registration No. [•] UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 BANK7 CORP. (Exact name of registrant as specified in its charter) Oklahoma 20-0763496 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 1039 N.W. 63 rd Street Oklahoma City, Oklahoma 73116 (405) 810-8600...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1746129/000114036126048187/ny20087582x1_s3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-048068",
+    "formType": "S-3/A",
+    "cik": "0001472091",
+    "companyName": "PDS Biotechnology Corp",
+    "ticker": "PDSB",
+    "tickers": [
+      "PDSB"
+    ],
+    "sic": "2834",
+    "bizLocation": "Princeton, NJ",
+    "bizState": "NJ",
+    "incState": "DE",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-299455",
+    "mentionsAtmOffering": true,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333-299455 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 PDS Biotechnology Corporation (Exact name of registrant as specified in its charter) Delaware 26-4231384 (State or Other Jurisdiction of Incorporation or Organization) (I.R.S. Employer Identification Number) 303A College Road East...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126048068/ny20083600x2_s3a.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-078947",
+    "formType": "S-3",
+    "cik": "0001853138",
+    "companyName": "Kodiak AI, Inc.",
+    "ticker": "KDK",
+    "tickers": [
+      "KDK",
+      "KDKRW"
+    ],
+    "sic": "7373",
+    "bizLocation": "Mountain View, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-300555",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$350,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Kodiak AI, Inc. (Exact name of registrant as specified in its charter) Delaware (State or other jurisdiction of incorporation or organization) 98-1592112 (I.R.S. Employer Identification Number) 1049 Terra Bella Avenue Mountain View, California 94043 (650)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1853138/000162828026078947/kodiak-s3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-078738",
+    "formType": "S-3ASR",
+    "cik": "0001645590",
+    "companyName": "Hewlett Packard Enterprise Co",
+    "ticker": "HPE",
+    "tickers": [
+      "HPE",
+      "HPE-PC"
+    ],
+    "sic": "3570",
+    "bizLocation": "Spring, TX",
+    "bizState": "TX",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-300548",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 HEWLETT PACKARD ENTERPRISE COMPANY (Exact name of registrant as specified in its charter) DELAWARE 47-3298624 (State of incorporation) (IRS Employer Identification Number) 1701 East Mossy Oaks Road Spring, Texas 77389 (678) 259-9860 (Address, including zip code,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1645590/000162828026078738/forms-32026.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-129017",
+    "formType": "S-3/A",
+    "cik": "0001788028",
+    "companyName": "Jasper Therapeutics, Inc.",
+    "ticker": "JSPR",
+    "tickers": [
+      "JSPR"
+    ],
+    "sic": "2836",
+    "bizLocation": "Redwood City, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-299459",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333-299459 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 AMENDMENT NO. 2 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Jasper Therapeutics, Inc. (Exact name of registrant as specified in its charter) Delaware 84-2984849 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 2200 Bridge Pkwy Suite #102...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1788028/000121390026129017/ea0315216-s3a2_jasper.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137025",
+    "formType": "S-3",
+    "cik": "0001476045",
+    "companyName": "Chatham Lodging Trust",
+    "ticker": "CLDT",
+    "tickers": [
+      "CLDT",
+      "CLDT-PA"
+    ],
+    "sic": "6798",
+    "bizLocation": "West Palm Beach, FL",
+    "bizState": "FL",
+    "incState": "MD",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-300560",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$500,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 CHATHAM LODGING TRUST (Exact name of registrant as specified in its charter) Maryland 27-1200777 (State or other jurisdiction of incorporation or organization) (IRS Employer Identification Number) 1475 Centrepark Boulevard, Suite 300 West Palm Beach, Florida...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1476045/000110465926137025/tm2631609-1_s3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-137023",
+    "formType": "S-3",
+    "cik": "0001476045",
+    "companyName": "Chatham Lodging Trust",
+    "ticker": "CLDT",
+    "tickers": [
+      "CLDT",
+      "CLDT-PA"
+    ],
+    "sic": "6798",
+    "bizLocation": "West Palm Beach, FL",
+    "bizState": "FL",
+    "incState": "MD",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-300559",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$50,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 CHATHAM LODGING TRUST (Exact name of registrant as specified in its charter) Maryland (State or other jurisdiction of incorporation or organization) 27-1200777 (IRS Employer Identification Number) 1475 Centrepark Boulevard, Suite 300 West Palm Beach, Florida...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1476045/000110465926137023/tm2631609-2_s3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-136984",
+    "formType": "S-3/A",
+    "cik": "0002055592",
+    "companyName": "Gemini Space Station, Inc.",
+    "ticker": "GEMI",
+    "tickers": [
+      "GEMI"
+    ],
+    "sic": "6199",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "incState": "NV",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-300291",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$50,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 14, 2026. Registration No. 333-300291 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Gemini Space Station, Inc. (Exact name of registrant as specified in its charter) Nevada (State or other jurisdiction of incorporation or organization) 33-3263417 (I.R.S. Employer Identification Number) 600 Third Avenue, 2nd Floor New...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2055592/000110465926136984/tm2630565-4_s3a.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-039526",
+    "formType": "S-3ASR",
+    "cik": "0001001385",
+    "companyName": "NWPX Infrastructure, Inc.",
+    "ticker": "NWPX",
+    "tickers": [
+      "NWPX"
+    ],
+    "sic": "3317",
+    "bizLocation": "Vancouver, WA",
+    "bizState": "WA",
+    "incState": "OR",
+    "fileDate": "2026-12-11",
+    "fileNumber": "333-300538",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 NWPX INFRASTRUCTURE, INC. (Exact name of registrant as specified in its charter) OREGON (State or other jurisdiction of incorporation or organization) 93-0557988 (I.R.S. Employer Identification Number) 201 NE Park Plaza Drive, Suite 100 Vancouver, Washington...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1001385/000143774926039526/nwpx20261208_s3asr.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-039505",
+    "formType": "S-3",
+    "cik": "0001145255",
+    "companyName": "HENNESSY ADVISORS INC",
+    "ticker": "HNNA",
+    "tickers": [
+      "HNNA"
+    ],
+    "sic": "6282",
+    "bizLocation": "Novato, CA",
+    "bizState": "CA",
+    "incState": null,
+    "fileDate": "2026-12-11",
+    "fileNumber": "333-300533",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$49,432,828",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333-_______________ UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 HENNESSY ADVISORS, INC. (Exact name of registrant as specified in its charter) California 68-0176227 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 7250 Redwood Blvd., Suite 200 Novato,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1145255/000143774926039505/hnna20261209_s3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-128911",
+    "formType": "S-3/A",
+    "cik": "0001946563",
+    "companyName": "60 DEGREES PHARMACEUTICALS, INC.",
+    "ticker": "SXTP",
+    "tickers": [
+      "SXTP",
+      "SXTPW"
+    ],
+    "sic": "2834",
+    "bizLocation": "Washington, DC",
+    "bizState": "DC",
+    "incState": "DE",
+    "fileDate": "2026-12-11",
+    "fileNumber": "333-300466",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": null,
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333-300466 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 AMENDMENT NO. 1 TO FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 60 DEGREES PHARMACEUTICALS, INC. (Exact name of registrant as specified in its charter) Delaware 45-2406880 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) 1025 Connecticut Avenue NW...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026128911/ea0315181-s3a1_60degrees.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-493856",
+    "formType": "S-3ASR",
+    "cik": "0001400118",
+    "companyName": "Sagimet Biosciences Inc.",
+    "ticker": "SGMT",
+    "tickers": [
+      "SGMT"
+    ],
+    "sic": "2834",
+    "bizLocation": "Foster City, CA",
+    "bizState": "CA",
+    "incState": "DE",
+    "fileDate": "2026-12-11",
+    "fileNumber": "333-300526",
+    "mentionsAtmOffering": false,
+    "coverOfferingAmountText": "$150,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 11, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Sagimet Biosciences Inc. (Exact name of registrant as specified in its charter) Delaware 20-5991472 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification Number) Sagimet Biosciences Inc. 950 Tower Lane, Suite 1500 Foster...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1400118/000119312526493856/d39445ds3asr.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-039395",
+    "formType": "S-3",
+    "cik": "0001786248",
+    "companyName": "NexPoint Real Estate Finance, Inc.",
+    "ticker": "NREF",
+    "tickers": [
+      "NREF",
+      "NREF-PA"
+    ],
+    "sic": "6798",
+    "bizLocation": "Dallas, TX",
+    "bizState": "TX",
+    "incState": "MD",
+    "fileDate": "2026-12-10",
+    "fileNumber": "333-300525",
+    "mentionsAtmOffering": true,
+    "coverOfferingAmountText": "$750,000,000",
+    "summaryExcerpt": "As filed with the Securities and Exchange Commission on December 10, 2026 Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-3 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 NexPoint Real Estate Finance, Inc. (Exact name of registrant as specified in its charter) Maryland 84-2178264 (State or other jurisdiction of Incorporation or organization) (I.R.S. Employer Identification No.) 300 Crescent Court, Suite 700 Dallas, Texas 75201...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1786248/000143774926039395/nref20261208_s3.htm",
+    "scrapedAt": "2026-12-17T18:18:47.014726+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-s3-shelf-registrations-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

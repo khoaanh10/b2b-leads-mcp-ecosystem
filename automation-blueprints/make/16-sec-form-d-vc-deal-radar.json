@@ -1,0 +1,169 @@
+{
+  "name": "16 - SEC Form D & Reg D Private Placement VC Deal Radar (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-reg-d-offerings/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dateRange\": \"30d\", \"searchQuery\": \"\", \"stateFilter\": \"\", \"includeAmendments\": true, \"minOfferingUsd\": 1000000, \"maxRecords\": 20}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-form-d-reg-d-offerings synchronously for $1M+ Reg D offerings."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form D / Reg D filing returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Routes >= $1M Reg D filings to Google Sheets VC deal log and Slack deal alerts."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Offering >= $1M",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.totalOfferingUsd}}",
+                      "b": "1000000",
+                      "o": "number:greaterequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_Form_D_Reg_D",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends qualified Reg D private placements into sheet 'SEC_Form_D_Reg_D'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Offering >= $1M",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.totalOfferingUsd}}",
+                      "b": "1000000",
+                      "o": "number:greaterequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#vc-deal-radar",
+                "text": "SEC Form {{2.formType}} Offering: {{2.entityName}} ({{2.industryGroup}}, {{2.city}}, {{2.state}}) | Offering: ${{2.totalOfferingUsd}} | Sold: ${{2.totalAmountSoldUsd}} | Investors: {{2.totalInvestors}} | {{2.xmlUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends Reg D private placement alert to Slack channel #vc-deal-radar."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-form-d-reg-d-offerings"
+  }
+}

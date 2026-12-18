@@ -1,0 +1,340 @@
+{
+  "id": "p74u2yx0-0y0x-l0wy-m6wy-104yxxsss0104",
+  "name": "104 - SEC Form TA-2 Transfer Agents + US Treasury Statement of Net Cost",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a104a10401-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 SEC TA-2 & Net Cost Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-ta2-transfer-agents/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_TA2\", \"searchQuery\": \"\", \"dateRange\": \"1y\", \"minAccounts\": 0, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a104a10401-1000-5000-8000-000000000002",
+      "name": "Fetch SEC Form TA-2 Transfer Agents",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~treasury-net-cost/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"sortBy\": \"DATE_DESC\", \"fiscalYear\": \"\", \"agencyFilter\": \"\", \"minNetCostBilUsd\": 0, \"excludeRestated\": false, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a104a10401-1000-5000-8000-000000000003",
+      "name": "Fetch US Treasury Statement of Net Cost",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a104a10401-1000-5000-8000-000000000004",
+      "name": "Merge SEC TA-2 + Treasury Net Cost",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.entityName !== undefined || d.regulatoryAgency !== undefined) {\n    const divUsd = typeof d.dividendAmountIssuesUsd === 'number' ? `$${d.dividendAmountIssuesUsd.toLocaleString('en-US')}` : 'N/A';\n    return {\n      json: {\n        feed: 'SEC-Form-TA2',\n        recordKey: d.accessionNumber || '',\n        headline: `[${d.formType || 'TA-2'}] ${d.entityName || ''} (${d.regulatoryAgency || 'SEC'})`,\n        signalMetrics: `Accts: ${d.individualAccountsCount ?? 0} | Transfers: ${d.itemsReceivedForTransfer ?? 0} | Div: ${divUsd}`,\n        scopeContext: `File #: ${d.fileNumber || 'N/A'} | Compliant: ${d.alwaysCompliant || 'N/A'} | ServiceCo: ${d.engagedServiceCompany || 'None'}`,\n        highPriority: (typeof d.individualAccountsCount === 'number' && d.individualAccountsCount >= 10000) || d.alwaysCompliant === 'No' || d.formType === 'TA-2/A',\n        recordDate: d.fileDate || '',\n        referenceUrl: d.filingUrl || ''\n      }\n    };\n  }\n  const netB = typeof d.netCostBilUsd === 'number' ? `$${d.netCostBilUsd.toFixed(1)}B` : 'N/A';\n  const grossB = typeof d.grossCostBilUsd === 'number' ? `$${d.grossCostBilUsd.toFixed(1)}B` : 'N/A';\n  const revB = typeof d.earnedRevenueBilUsd === 'number' ? `$${d.earnedRevenueBilUsd.toFixed(1)}B` : 'N/A';\n  return {\n    json: {\n      feed: 'Treasury-Net-Cost',\n      recordKey: d.recordId || '',\n      headline: `[FY${d.fiscalYear || ''}] ${d.agencyName || ''}`,\n      signalMetrics: `Net Cost: ${netB} | Gross: ${grossB} | Earned Rev: ${revB}`,\n      scopeContext: `Restated: ${d.restatedFlag || 'N'} | Line: ${d.srcLineNbr ?? 'N/A'}`,\n      highPriority: typeof d.netCostBilUsd === 'number' && d.netCostBilUsd >= 100 && d.restatedFlag !== 'Y',\n      recordDate: d.recordDate || '',\n      referenceUrl: d.sourceUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a104a10401-1000-5000-8000-000000000005",
+      "name": "Normalize SEC TA-2 & Net Cost Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a104a10401-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a104a10401-1000-5000-8000-000000000007",
+      "name": "Valid SEC TA-2 or Net Cost Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_TA2_Treasury_Net_Cost",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a104a10401-1000-5000-8000-000000000008",
+      "name": "Log SEC TA-2 & Net Cost to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ta2-treasury-fiscal-ops",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.signalMetrics} | ${$json.scopeContext} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a104a10401-1000-5000-8000-000000000009",
+      "name": "Alert #ta2-treasury-fiscal-ops",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 SEC TA-2 & Net Cost Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC Form TA-2 Transfer Agents",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch US Treasury Statement of Net Cost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form TA-2 Transfer Agents": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC TA-2 + Treasury Net Cost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch US Treasury Statement of Net Cost": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC TA-2 + Treasury Net Cost",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC TA-2 + Treasury Net Cost": {
+      "main": [
+        [
+          {
+            "node": "Normalize SEC TA-2 & Net Cost Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize SEC TA-2 & Net Cost Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid SEC TA-2 or Net Cost Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid SEC TA-2 or Net Cost Record": {
+      "main": [
+        [
+          {
+            "node": "Log SEC TA-2 & Net Cost to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #ta2-treasury-fiscal-ops",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a104a10401-6301-6301-d404-000000000104",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel SEC Form TA-2/TA-2A registered transfer agent annual disclosures (shareholder accounts, dividend disbursements, turnaround compliance) + US Treasury Statement of Net Cost federal agency financials synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-ta2-transfer-agents"
+  },
+  "tags": [
+    {
+      "id": "a104a10401-5701-5000-8000-000000000001",
+      "name": "SEC-TA2"
+    },
+    {
+      "id": "a104a10401-5701-5000-8000-000000000002",
+      "name": "Treasury-Net-Cost"
+    },
+    {
+      "id": "a104a10401-5701-5000-8000-000000000003",
+      "name": "GovCon"
+    },
+    {
+      "id": "a104a10401-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "name": "81 - OpenFDA PMA Approvals & UDI/GUDID Hospital Procurement CRM (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-device-pma/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"decisionCodeFilter\": \"ALL\", \"searchQuery\": \"\", \"expeditedOnly\": false, \"dateRange\": \"3y\", \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~openfda-device-pma synchronously via official openFDA Device PMA API."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-device-udi/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"mriSafetyFilter\": \"ALL\", \"searchQuery\": \"\", \"commercialStatusFilter\": \"ALL\", \"rxOnly\": false, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 260,
+          "y": 0
+        },
+        "notes": "Fetches live US FDA GUDID medical device UDI records (brand, model, MRI safety, commercial status) via murmuring_booth~openfda-device-udi."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 520,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized OpenFDA Class III Premarket Approval (PMA) record returned in module 1."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 780,
+          "y": 0
+        },
+        "notes": "Syncs Class III FDA PMA approvals to Google Sheets hospital CRM and routes approved, expedited, or cardiovascular devices enriched with latest GUDID UDI telemetry to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid PMA Record ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.recordId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "OpenFDA_PMA_UDI_Hospital_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{3}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": -120
+                },
+                "notes": "Appends normalized recordId, pmaNumber, supplementNumber, applicant, tradeName, genericName, productCode, advisoryCommitteeDesc, decisionCode, decisionDate, and fdaUrl into sheet 'OpenFDA_PMA_UDI_Hospital_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Approved PMA, Expedited Review, or Cardiovascular Panel",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.decisionCode}}",
+                      "b": "APPR",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.expeditedReviewFlag}}",
+                      "b": "true",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.advisoryCommittee}}",
+                      "b": "CV",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#medtech-hospital-crm",
+                "text": "FDA PMA [{{3.recordId}}] {{3.tradeName}} ({{3.applicant}}) | Decision: {{3.decisionCode}} ({{3.decisionDate}}) | Panel: {{3.advisoryCommitteeDesc}} | Latest UDI: {{2.data[1].brandName}} by {{2.data[1].companyName}} ({{2.data[1].mriSafety}}) | {{3.fdaUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": 120
+                },
+                "notes": "Dispatches Class III FDA PMA approval + latest GUDID UDI device safety digest to Slack channel #medtech-hospital-crm."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/openfda-device-pma"
+  }
+}

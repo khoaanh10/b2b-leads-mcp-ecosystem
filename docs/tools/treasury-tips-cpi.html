@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury TIPS &amp; CPI Data Summary API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract US Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules, and active status from the official US Treasury Fiscal Data TIPS CPI Summary REST API v1. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-tips-cpi.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury TIPS &amp; CPI Data Summary API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract US Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules, and active status from the official US Treasury Fiscal Data TIPS CPI Summary REST API v1. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-tips-cpi.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury TIPS &amp; CPI Data Summary API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract US Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules, and active status from the official US Treasury Fiscal Data TIPS CPI Summary REST API v1. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury TIPS & CPI Data Summary API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract US Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules, and active status from the official US Treasury Fiscal Data TIPS CPI Summary REST API v1.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-tips-cpi.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-tips-cpi"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury TIPS & CPI Data Summary API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury TIPS & CPI Data Summary API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-tips-cpi straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">198 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-tips-cpi</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury TIPS &amp; CPI Data Summary API</h1>
+      <p class="hero-subtitle">Extract US Treasury Inflation-Protected Securities (TIPS) CUSIPs, real coupon rates, Reference CPI on dated dates, auction/issue/maturity schedules, and active status from the official US Treasury Fiscal Data TIPS CPI Summary REST API v1.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-tips-cpi" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-tips-cpi</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official US Treasury Fiscal Data TIPS CPI v1 API — Queries official Treasury Inflation-Protected Securities CUSIPs, series, real coupon interestRatePct, and Reference CPI-U levels (refCpiOnDatedDate).</li><li>Term, CUSIP &amp; Active Maturity Filters — Filters by original securityTerm (5-Year, 10-Year, 20-Year, 30-Year), 9-char CUSIP or prefix (cusipFilter), minInterestRatePct, and includeMatured toggle.</li><li>Deterministic Server-Side Sorting — Supports AUCTION_DESC, MATURITY_DESC, COUPON_DESC, and REF_CPI_DESC server-side ordering with duplicate (cusip, datedDate) removal.</li><li>Clean Numeric Typing &amp; Auction Schedules — Normalizes originalAuctionDate, originalIssueDate, datedDate, maturityDate, and additionalIssueDate to ISO YYYY-MM-DD with derived isActiveOutstanding flags.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-tips-cpi</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>cusip</th><th>series</th><th>securityTerm</th><th>interestRatePct</th><th>refCpiOnDatedDate</th><th>originalAuctionDate</th><th>maturityDate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="91282CRE3">91282CRE3</td><td class="cell-truncate" title="D-2036">D-2036</td><td class="cell-truncate" title="10-Year">10-Year</td><td class="cell-truncate" title="2.375">2.375</td><td class="cell-truncate" title="333.96974">333.96974</td><td class="cell-truncate" title="2026-07-23">2026-07-23</td><td class="cell-truncate" title="2036-07-15">2036-07-15</td></tr>
+<tr><td class="cell-truncate" title="91282CQP9">91282CQP9</td><td class="cell-truncate" title="X-2031">X-2031</td><td class="cell-truncate" title="5-Year">5-Year</td><td class="cell-truncate" title="1.25">1.25</td><td class="cell-truncate" title="325.9674">325.9674</td><td class="cell-truncate" title="2026-04-23">2026-04-23</td><td class="cell-truncate" title="2031-04-15">2031-04-15</td></tr>
+<tr><td class="cell-truncate" title="912810US5">912810US5</td><td class="cell-truncate" title="TIPS of February 2056">TIPS of February 2056</td><td class="cell-truncate" title="30-Year">30-Year</td><td class="cell-truncate" title="2.375">2.375</td><td class="cell-truncate" title="324.088">324.088</td><td class="cell-truncate" title="2026-02-19">2026-02-19</td><td class="cell-truncate" title="2056-02-15">2056-02-15</td></tr>
+<tr><td class="cell-truncate" title="91282CPU9">91282CPU9</td><td class="cell-truncate" title="A-2036">A-2036</td><td class="cell-truncate" title="10-Year">10-Year</td><td class="cell-truncate" title="1.875">1.875</td><td class="cell-truncate" title="324.93471">324.93471</td><td class="cell-truncate" title="2026-01-22">2026-01-22</td><td class="cell-truncate" title="2036-01-15">2036-01-15</td></tr>
+<tr><td class="cell-truncate" title="91282CPH8">91282CPH8</td><td class="cell-truncate" title="AE-2030">AE-2030</td><td class="cell-truncate" title="5-Year">5-Year</td><td class="cell-truncate" title="1.125">1.125</td><td class="cell-truncate" title="323.4671">323.4671</td><td class="cell-truncate" title="2025-10-23">2025-10-23</td><td class="cell-truncate" title="2030-10-15">2030-10-15</td></tr>
+<tr><td class="cell-truncate" title="91282CNS6">91282CNS6</td><td class="cell-truncate" title="D-2035">D-2035</td><td class="cell-truncate" title="10-Year">10-Year</td><td class="cell-truncate" title="1.875">1.875</td><td class="cell-truncate" title="321.09758">321.09758</td><td class="cell-truncate" title="2025-07-24">2025-07-24</td><td class="cell-truncate" title="2035-07-15">2035-07-15</td></tr>
+<tr><td class="cell-truncate" title="91282CNB3">91282CNB3</td><td class="cell-truncate" title="X-2030">X-2030</td><td class="cell-truncate" title="5-Year">5-Year</td><td class="cell-truncate" title="1.625">1.625</td><td class="cell-truncate" title="318.32947">318.32947</td><td class="cell-truncate" title="2025-04-17">2025-04-17</td><td class="cell-truncate" title="2030-04-15">2030-04-15</td></tr>
+<tr><td class="cell-truncate" title="912810UH9">912810UH9</td><td class="cell-truncate" title="TIPS of February 2055">TIPS of February 2055</td><td class="cell-truncate" title="30-Year">30-Year</td><td class="cell-truncate" title="2.375">2.375</td><td class="cell-truncate" title="315.549">315.549</td><td class="cell-truncate" title="2025-02-20">2025-02-20</td><td class="cell-truncate" title="2055-02-15">2055-02-15</td></tr>
+<tr><td class="cell-truncate" title="91282CML2">91282CML2</td><td class="cell-truncate" title="A-2035">A-2035</td><td class="cell-truncate" title="10-Year">10-Year</td><td class="cell-truncate" title="2.125">2.125</td><td class="cell-truncate" title="315.58677">315.58677</td><td class="cell-truncate" title="2025-01-23">2025-01-23</td><td class="cell-truncate" title="2035-01-15">2035-01-15</td></tr>
+<tr><td class="cell-truncate" title="91282CLV1">91282CLV1</td><td class="cell-truncate" title="AE-2029">AE-2029</td><td class="cell-truncate" title="5-Year">5-Year</td><td class="cell-truncate" title="1.625">1.625</td><td class="cell-truncate" title="314.65561">314.65561</td><td class="cell-truncate" title="2024-10-24">2024-10-24</td><td class="cell-truncate" title="2029-10-15">2029-10-15</td></tr>
+<tr><td class="cell-truncate" title="91282CLE9">91282CLE9</td><td class="cell-truncate" title="D-2034">D-2034</td><td class="cell-truncate" title="10-Year">10-Year</td><td class="cell-truncate" title="1.875">1.875</td><td class="cell-truncate" title="313.78329">313.78329</td><td class="cell-truncate" title="2024-07-18">2024-07-18</td><td class="cell-truncate" title="2034-07-15">2034-07-15</td></tr>
+<tr><td class="cell-truncate" title="91282CKL4">91282CKL4</td><td class="cell-truncate" title="X-2029">X-2029</td><td class="cell-truncate" title="5-Year">5-Year</td><td class="cell-truncate" title="2.125">2.125</td><td class="cell-truncate" title="309.30787">309.30787</td><td class="cell-truncate" title="2024-04-18">2024-04-18</td><td class="cell-truncate" title="2029-04-15">2029-04-15</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;cusip&quot;: &quot;91282CRE3&quot;,
+    &quot;series&quot;: &quot;D-2036&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 2.375,
+    &quot;refCpiOnDatedDate&quot;: 333.96974,
+    &quot;originalAuctionDate&quot;: &quot;2026-07-23&quot;,
+    &quot;originalIssueDate&quot;: &quot;2026-07-31&quot;,
+    &quot;datedDate&quot;: &quot;2026-07-15&quot;,
+    &quot;maturityDate&quot;: &quot;2036-07-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CQP9&quot;,
+    &quot;series&quot;: &quot;X-2031&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 1.25,
+    &quot;refCpiOnDatedDate&quot;: 325.9674,
+    &quot;originalAuctionDate&quot;: &quot;2026-04-23&quot;,
+    &quot;originalIssueDate&quot;: &quot;2026-04-30&quot;,
+    &quot;datedDate&quot;: &quot;2026-04-15&quot;,
+    &quot;maturityDate&quot;: &quot;2031-04-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;912810US5&quot;,
+    &quot;series&quot;: &quot;TIPS of February 2056&quot;,
+    &quot;securityTerm&quot;: &quot;30-Year&quot;,
+    &quot;interestRatePct&quot;: 2.375,
+    &quot;refCpiOnDatedDate&quot;: 324.088,
+    &quot;originalAuctionDate&quot;: &quot;2026-02-19&quot;,
+    &quot;originalIssueDate&quot;: &quot;2026-02-27&quot;,
+    &quot;datedDate&quot;: &quot;2026-02-15&quot;,
+    &quot;maturityDate&quot;: &quot;2056-02-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CPU9&quot;,
+    &quot;series&quot;: &quot;A-2036&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 1.875,
+    &quot;refCpiOnDatedDate&quot;: 324.93471,
+    &quot;originalAuctionDate&quot;: &quot;2026-01-22&quot;,
+    &quot;originalIssueDate&quot;: &quot;2026-01-30&quot;,
+    &quot;datedDate&quot;: &quot;2026-01-15&quot;,
+    &quot;maturityDate&quot;: &quot;2036-01-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CPH8&quot;,
+    &quot;series&quot;: &quot;AE-2030&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 1.125,
+    &quot;refCpiOnDatedDate&quot;: 323.4671,
+    &quot;originalAuctionDate&quot;: &quot;2025-10-23&quot;,
+    &quot;originalIssueDate&quot;: &quot;2025-10-31&quot;,
+    &quot;datedDate&quot;: &quot;2025-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2030-10-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CNS6&quot;,
+    &quot;series&quot;: &quot;D-2035&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 1.875,
+    &quot;refCpiOnDatedDate&quot;: 321.09758,
+    &quot;originalAuctionDate&quot;: &quot;2025-07-24&quot;,
+    &quot;originalIssueDate&quot;: &quot;2025-07-31&quot;,
+    &quot;datedDate&quot;: &quot;2025-07-15&quot;,
+    &quot;maturityDate&quot;: &quot;2035-07-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CNB3&quot;,
+    &quot;series&quot;: &quot;X-2030&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 1.625,
+    &quot;refCpiOnDatedDate&quot;: 318.32947,
+    &quot;originalAuctionDate&quot;: &quot;2025-04-17&quot;,
+    &quot;originalIssueDate&quot;: &quot;2025-04-30&quot;,
+    &quot;datedDate&quot;: &quot;2025-04-15&quot;,
+    &quot;maturityDate&quot;: &quot;2030-04-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;912810UH9&quot;,
+    &quot;series&quot;: &quot;TIPS of February 2055&quot;,
+    &quot;securityTerm&quot;: &quot;30-Year&quot;,
+    &quot;interestRatePct&quot;: 2.375,
+    &quot;refCpiOnDatedDate&quot;: 315.549,
+    &quot;originalAuctionDate&quot;: &quot;2025-02-20&quot;,
+    &quot;originalIssueDate&quot;: &quot;2025-02-28&quot;,
+    &quot;datedDate&quot;: &quot;2025-02-15&quot;,
+    &quot;maturityDate&quot;: &quot;2055-02-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CML2&quot;,
+    &quot;series&quot;: &quot;A-2035&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 2.125,
+    &quot;refCpiOnDatedDate&quot;: 315.58677,
+    &quot;originalAuctionDate&quot;: &quot;2025-01-23&quot;,
+    &quot;originalIssueDate&quot;: &quot;2025-01-31&quot;,
+    &quot;datedDate&quot;: &quot;2025-01-15&quot;,
+    &quot;maturityDate&quot;: &quot;2035-01-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CLV1&quot;,
+    &quot;series&quot;: &quot;AE-2029&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 1.625,
+    &quot;refCpiOnDatedDate&quot;: 314.65561,
+    &quot;originalAuctionDate&quot;: &quot;2024-10-24&quot;,
+    &quot;originalIssueDate&quot;: &quot;2024-10-31&quot;,
+    &quot;datedDate&quot;: &quot;2024-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2029-10-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CLE9&quot;,
+    &quot;series&quot;: &quot;D-2034&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 1.875,
+    &quot;refCpiOnDatedDate&quot;: 313.78329,
+    &quot;originalAuctionDate&quot;: &quot;2024-07-18&quot;,
+    &quot;originalIssueDate&quot;: &quot;2024-07-31&quot;,
+    &quot;datedDate&quot;: &quot;2024-07-15&quot;,
+    &quot;maturityDate&quot;: &quot;2034-07-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CKL4&quot;,
+    &quot;series&quot;: &quot;X-2029&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 2.125,
+    &quot;refCpiOnDatedDate&quot;: 309.30787,
+    &quot;originalAuctionDate&quot;: &quot;2024-04-18&quot;,
+    &quot;originalIssueDate&quot;: &quot;2024-04-30&quot;,
+    &quot;datedDate&quot;: &quot;2024-04-15&quot;,
+    &quot;maturityDate&quot;: &quot;2029-04-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;912810TY4&quot;,
+    &quot;series&quot;: &quot;TIPS of February 2054&quot;,
+    &quot;securityTerm&quot;: &quot;30-Year&quot;,
+    &quot;interestRatePct&quot;: 2.125,
+    &quot;refCpiOnDatedDate&quot;: 306.90376,
+    &quot;originalAuctionDate&quot;: &quot;2024-02-22&quot;,
+    &quot;originalIssueDate&quot;: &quot;2024-02-29&quot;,
+    &quot;datedDate&quot;: &quot;2024-02-15&quot;,
+    &quot;maturityDate&quot;: &quot;2054-02-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CJY8&quot;,
+    &quot;series&quot;: &quot;A-2034&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 1.75,
+    &quot;refCpiOnDatedDate&quot;: 307.391,
+    &quot;originalAuctionDate&quot;: &quot;2024-01-18&quot;,
+    &quot;originalIssueDate&quot;: &quot;2024-01-31&quot;,
+    &quot;datedDate&quot;: &quot;2024-01-15&quot;,
+    &quot;maturityDate&quot;: &quot;2034-01-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CJH5&quot;,
+    &quot;series&quot;: &quot;AE-2028&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 2.375,
+    &quot;refCpiOnDatedDate&quot;: 306.2939,
+    &quot;originalAuctionDate&quot;: &quot;2023-10-19&quot;,
+    &quot;originalIssueDate&quot;: &quot;2023-10-31&quot;,
+    &quot;datedDate&quot;: &quot;2023-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2028-10-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CHP9&quot;,
+    &quot;series&quot;: &quot;D-2033&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 1.375,
+    &quot;refCpiOnDatedDate&quot;: 303.70803,
+    &quot;originalAuctionDate&quot;: &quot;2023-07-20&quot;,
+    &quot;originalIssueDate&quot;: &quot;2023-07-31&quot;,
+    &quot;datedDate&quot;: &quot;2023-07-15&quot;,
+    &quot;maturityDate&quot;: &quot;2033-07-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CGW5&quot;,
+    &quot;series&quot;: &quot;X-2028&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 1.25,
+    &quot;refCpiOnDatedDate&quot;: 299.94933,
+    &quot;originalAuctionDate&quot;: &quot;2023-04-20&quot;,
+    &quot;originalIssueDate&quot;: &quot;2023-04-28&quot;,
+    &quot;datedDate&quot;: &quot;2023-04-15&quot;,
+    &quot;maturityDate&quot;: &quot;2028-04-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;912810TP3&quot;,
+    &quot;series&quot;: &quot;TIPS of February 2053&quot;,
+    &quot;securityTerm&quot;: &quot;30-Year&quot;,
+    &quot;interestRatePct&quot;: 1.5,
+    &quot;refCpiOnDatedDate&quot;: 297.254,
+    &quot;originalAuctionDate&quot;: &quot;2023-02-16&quot;,
+    &quot;originalIssueDate&quot;: &quot;2023-02-28&quot;,
+    &quot;datedDate&quot;: &quot;2023-02-15&quot;,
+    &quot;maturityDate&quot;: &quot;2053-02-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CGK1&quot;,
+    &quot;series&quot;: &quot;A-2033&quot;,
+    &quot;securityTerm&quot;: &quot;10-Year&quot;,
+    &quot;interestRatePct&quot;: 1.125,
+    &quot;refCpiOnDatedDate&quot;: 297.87606,
+    &quot;originalAuctionDate&quot;: &quot;2023-01-19&quot;,
+    &quot;originalIssueDate&quot;: &quot;2023-01-31&quot;,
+    &quot;datedDate&quot;: &quot;2023-01-15&quot;,
+    &quot;maturityDate&quot;: &quot;2033-01-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  },
+  {
+    &quot;cusip&quot;: &quot;91282CFR7&quot;,
+    &quot;series&quot;: &quot;AE-2027&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;interestRatePct&quot;: 1.625,
+    &quot;refCpiOnDatedDate&quot;: 296.22858,
+    &quot;originalAuctionDate&quot;: &quot;2022-10-20&quot;,
+    &quot;originalIssueDate&quot;: &quot;2022-10-31&quot;,
+    &quot;datedDate&quot;: &quot;2022-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2027-10-15&quot;,
+    &quot;additionalIssueDate&quot;: null,
+    &quot;isActiveOutstanding&quot;: true,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:48:37.997423+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-tips-cpi</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-tips-cpi/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;securityTerm&quot;: &quot;ALL&quot;, &quot;cusipFilter&quot;: &quot;&quot;, &quot;minInterestRatePct&quot;: 0, &quot;includeMatured&quot;: true, &quot;sortBy&quot;: &quot;AUCTION_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;securityTerm&quot;: &quot;ALL&quot;,
+  &quot;cusipFilter&quot;: &quot;&quot;,
+  &quot;minInterestRatePct&quot;: 0,
+  &quot;includeMatured&quot;: True,
+  &quot;sortBy&quot;: &quot;AUCTION_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-tips-cpi&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;securityTerm&quot;: &quot;ALL&quot;,
+  &quot;cusipFilter&quot;: &quot;&quot;,
+  &quot;minInterestRatePct&quot;: 0,
+  &quot;includeMatured&quot;: true,
+  &quot;sortBy&quot;: &quot;AUCTION_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-tips-cpi&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-tips-cpi/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;securityTerm&quot;: &quot;ALL&quot;,
+  &quot;cusipFilter&quot;: &quot;&quot;,
+  &quot;minInterestRatePct&quot;: 0,
+  &quot;includeMatured&quot;: true,
+  &quot;sortBy&quot;: &quot;AUCTION_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-tips-cpi&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-tips-cpi/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;securityTerm&quot;: &quot;ALL&quot;,
+      &quot;cusipFilter&quot;: &quot;&quot;,
+      &quot;minInterestRatePct&quot;: 0,
+      &quot;includeMatured&quot;: true,
+      &quot;sortBy&quot;: &quot;AUCTION_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-tips-cpi&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-tips-cpi</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">securityTerm</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter US Treasury TIPS by original security term (&#x27;ALL&#x27;, &#x27;5-Year&#x27;, &#x27;10-Year&#x27;, &#x27;20-Year&#x27;, or &#x27;30-Year&#x27;).</td></tr>
+<tr><td class="cell-mono">cusipFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional exact 9-character CUSIP or CUSIP prefix filter (case-insensitive, e.g., &#x27;91282CRE3&#x27; or &#x27;912810&#x27;). Leave blank for all CUSIPs.</td></tr>
+<tr><td class="cell-mono">minInterestRatePct</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum real annual coupon interest rate percentage (e.g., 1.25 or 2.0). Set to 0 to include all coupon rates.</td></tr>
+<tr><td class="cell-mono">includeMatured</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, includes matured TIPS issues alongside active outstanding TIPS. Disable to return only active TIPS with maturityDate &gt;= today UTC.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="AUCTION_DESC">AUCTION_DESC</td><td>Server-side Fiscal Data sort order: &#x27;AUCTION_DESC&#x27; (-original_auction_date), &#x27;MATURITY_DESC&#x27; (-maturity_date), &#x27;COUPON_DESC&#x27; (-interest_rate), or &#x27;REF_CPI_DESC&#x27; (-ref_cpi_on_dated_date).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized US Treasury TIPS CPI Summary records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury TIPS &amp; CPI Data Summary API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury TIPS &amp; CPI Data Summary API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-tips-cpi straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury TIPS &amp; CPI Data Summary API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-tips-cpi" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 198 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-debt-auctions.html">US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API</a></h3>
+    <p>Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-debt-auctions.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-debt-auctions" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-daily-yield-curve.html">US Treasury Daily Par Yield Curve &amp; Spreads API</a></h3>
+    <p>Extract structured daily US Treasury Par Yield Curve rates (1 Mo through 30 Yr) and computed 10Y-2Y and 10Y-3M spreads (bps) directly from the official US Department of the Treasury Daily Par Yield Curve CSV API with automatic multi-year walking, date filtering, and sorting.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-daily-yield-curve.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-daily-yield-curve" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nyfed-reference-rates.html">NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</a></h3>
+    <p>Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nyfed-reference-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 198 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "cusip": "91282CRE3",
+    "series": "D-2036",
+    "securityTerm": "10-Year",
+    "interestRatePct": 2.375,
+    "refCpiOnDatedDate": 333.96974,
+    "originalAuctionDate": "2026-07-23",
+    "originalIssueDate": "2026-07-31",
+    "datedDate": "2026-07-15",
+    "maturityDate": "2036-07-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CQP9",
+    "series": "X-2031",
+    "securityTerm": "5-Year",
+    "interestRatePct": 1.25,
+    "refCpiOnDatedDate": 325.9674,
+    "originalAuctionDate": "2026-04-23",
+    "originalIssueDate": "2026-04-30",
+    "datedDate": "2026-04-15",
+    "maturityDate": "2031-04-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "912810US5",
+    "series": "TIPS of February 2056",
+    "securityTerm": "30-Year",
+    "interestRatePct": 2.375,
+    "refCpiOnDatedDate": 324.088,
+    "originalAuctionDate": "2026-02-19",
+    "originalIssueDate": "2026-02-27",
+    "datedDate": "2026-02-15",
+    "maturityDate": "2056-02-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CPU9",
+    "series": "A-2036",
+    "securityTerm": "10-Year",
+    "interestRatePct": 1.875,
+    "refCpiOnDatedDate": 324.93471,
+    "originalAuctionDate": "2026-01-22",
+    "originalIssueDate": "2026-01-30",
+    "datedDate": "2026-01-15",
+    "maturityDate": "2036-01-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CPH8",
+    "series": "AE-2030",
+    "securityTerm": "5-Year",
+    "interestRatePct": 1.125,
+    "refCpiOnDatedDate": 323.4671,
+    "originalAuctionDate": "2025-10-23",
+    "originalIssueDate": "2025-10-31",
+    "datedDate": "2025-10-15",
+    "maturityDate": "2030-10-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CNS6",
+    "series": "D-2035",
+    "securityTerm": "10-Year",
+    "interestRatePct": 1.875,
+    "refCpiOnDatedDate": 321.09758,
+    "originalAuctionDate": "2025-07-24",
+    "originalIssueDate": "2025-07-31",
+    "datedDate": "2025-07-15",
+    "maturityDate": "2035-07-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CNB3",
+    "series": "X-2030",
+    "securityTerm": "5-Year",
+    "interestRatePct": 1.625,
+    "refCpiOnDatedDate": 318.32947,
+    "originalAuctionDate": "2025-04-17",
+    "originalIssueDate": "2025-04-30",
+    "datedDate": "2025-04-15",
+    "maturityDate": "2030-04-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "912810UH9",
+    "series": "TIPS of February 2055",
+    "securityTerm": "30-Year",
+    "interestRatePct": 2.375,
+    "refCpiOnDatedDate": 315.549,
+    "originalAuctionDate": "2025-02-20",
+    "originalIssueDate": "2025-02-28",
+    "datedDate": "2025-02-15",
+    "maturityDate": "2055-02-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CML2",
+    "series": "A-2035",
+    "securityTerm": "10-Year",
+    "interestRatePct": 2.125,
+    "refCpiOnDatedDate": 315.58677,
+    "originalAuctionDate": "2025-01-23",
+    "originalIssueDate": "2025-01-31",
+    "datedDate": "2025-01-15",
+    "maturityDate": "2035-01-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CLV1",
+    "series": "AE-2029",
+    "securityTerm": "5-Year",
+    "interestRatePct": 1.625,
+    "refCpiOnDatedDate": 314.65561,
+    "originalAuctionDate": "2024-10-24",
+    "originalIssueDate": "2024-10-31",
+    "datedDate": "2024-10-15",
+    "maturityDate": "2029-10-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CLE9",
+    "series": "D-2034",
+    "securityTerm": "10-Year",
+    "interestRatePct": 1.875,
+    "refCpiOnDatedDate": 313.78329,
+    "originalAuctionDate": "2024-07-18",
+    "originalIssueDate": "2024-07-31",
+    "datedDate": "2024-07-15",
+    "maturityDate": "2034-07-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CKL4",
+    "series": "X-2029",
+    "securityTerm": "5-Year",
+    "interestRatePct": 2.125,
+    "refCpiOnDatedDate": 309.30787,
+    "originalAuctionDate": "2024-04-18",
+    "originalIssueDate": "2024-04-30",
+    "datedDate": "2024-04-15",
+    "maturityDate": "2029-04-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "912810TY4",
+    "series": "TIPS of February 2054",
+    "securityTerm": "30-Year",
+    "interestRatePct": 2.125,
+    "refCpiOnDatedDate": 306.90376,
+    "originalAuctionDate": "2024-02-22",
+    "originalIssueDate": "2024-02-29",
+    "datedDate": "2024-02-15",
+    "maturityDate": "2054-02-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CJY8",
+    "series": "A-2034",
+    "securityTerm": "10-Year",
+    "interestRatePct": 1.75,
+    "refCpiOnDatedDate": 307.391,
+    "originalAuctionDate": "2024-01-18",
+    "originalIssueDate": "2024-01-31",
+    "datedDate": "2024-01-15",
+    "maturityDate": "2034-01-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CJH5",
+    "series": "AE-2028",
+    "securityTerm": "5-Year",
+    "interestRatePct": 2.375,
+    "refCpiOnDatedDate": 306.2939,
+    "originalAuctionDate": "2023-10-19",
+    "originalIssueDate": "2023-10-31",
+    "datedDate": "2023-10-15",
+    "maturityDate": "2028-10-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CHP9",
+    "series": "D-2033",
+    "securityTerm": "10-Year",
+    "interestRatePct": 1.375,
+    "refCpiOnDatedDate": 303.70803,
+    "originalAuctionDate": "2023-07-20",
+    "originalIssueDate": "2023-07-31",
+    "datedDate": "2023-07-15",
+    "maturityDate": "2033-07-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CGW5",
+    "series": "X-2028",
+    "securityTerm": "5-Year",
+    "interestRatePct": 1.25,
+    "refCpiOnDatedDate": 299.94933,
+    "originalAuctionDate": "2023-04-20",
+    "originalIssueDate": "2023-04-28",
+    "datedDate": "2023-04-15",
+    "maturityDate": "2028-04-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "912810TP3",
+    "series": "TIPS of February 2053",
+    "securityTerm": "30-Year",
+    "interestRatePct": 1.5,
+    "refCpiOnDatedDate": 297.254,
+    "originalAuctionDate": "2023-02-16",
+    "originalIssueDate": "2023-02-28",
+    "datedDate": "2023-02-15",
+    "maturityDate": "2053-02-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CGK1",
+    "series": "A-2033",
+    "securityTerm": "10-Year",
+    "interestRatePct": 1.125,
+    "refCpiOnDatedDate": 297.87606,
+    "originalAuctionDate": "2023-01-19",
+    "originalIssueDate": "2023-01-31",
+    "datedDate": "2023-01-15",
+    "maturityDate": "2033-01-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  },
+  {
+    "cusip": "91282CFR7",
+    "series": "AE-2027",
+    "securityTerm": "5-Year",
+    "interestRatePct": 1.625,
+    "refCpiOnDatedDate": 296.22858,
+    "originalAuctionDate": "2022-10-20",
+    "originalIssueDate": "2022-10-31",
+    "datedDate": "2022-10-15",
+    "maturityDate": "2027-10-15",
+    "additionalIssueDate": null,
+    "isActiveOutstanding": true,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/tips-cpi-data-summary",
+    "scrapedAt": "2026-12-17T19:48:37.997423+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-tips-cpi-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

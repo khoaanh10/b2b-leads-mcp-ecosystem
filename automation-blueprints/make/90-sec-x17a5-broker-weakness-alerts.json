@@ -1,0 +1,183 @@
+{
+  "name": "90 - SEC Form X-17A-5 Broker-Dealer Weakness Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-x17a5-broker-dealers/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"formFilter\": \"ALL_X17A5\", \"searchQuery\": \"\", \"brokerFilter\": \"\", \"dateRange\": \"1y\", \"onlyMaterialWeakness\": false, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-x17a5-broker-dealers synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form X-17A-5 & X-17A-5/A broker-dealer audit record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs SEC Form X-17A-5 broker-dealer annual audits to Google Sheets CRM and routes material weakness disclosures, X-17A-5/A amendments, or swap dealers to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Accession Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.accessionNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_X17A5_Broker_Dealer_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized accessionNumber, formType, cik, brokerDealerName, registrantType, materialWeakness, periodBegin, periodEnd, businessCity, businessState, contactPersonName, accountantName, signPersonName, oathTitle, fileDate, and filingUrl into sheet 'SEC_X17A5_Broker_Dealer_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Material Weakness, X-17A-5/A Amendment, or Swap Dealer",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.materialWeakness}}",
+                      "b": "true",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.formType}}",
+                      "b": "X-17A-5/A",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.registrantType}}",
+                      "b": "Security-based swap dealer",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-x17a5-broker-weakness",
+                "text": "SEC {{2.formType}} [{{2.registrantType}}] {{2.brokerDealerName}} (CIK: {{2.cik}}) | Material Weakness: {{2.materialWeakness}} | CPA: {{2.accountantName}} ({{2.accountantState}}) | Signer: {{2.signPersonName}} ({{2.oathTitle}}) | {{2.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Dispatches SEC Form X-17A-5 material weakness & compliance alerts to Slack channel #sec-x17a5-broker-weakness."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-x17a5-broker-dealers"
+  }
+}

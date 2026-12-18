@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US EPA TRI Toxic Release Facilities &amp; Contacts API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US EPA Toxics Release Inventory (TRI) facility records, parent company hierarchies, DUNS numbers, public &amp; technical contacts, coordinates, closure flags, and EPA ECHO report URLs from the official US EPA Envirofacts REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/epa-tri-facilities.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US EPA TRI Toxic Release Facilities &amp; Contacts API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US EPA Toxics Release Inventory (TRI) facility records, parent company hierarchies, DUNS numbers, public &amp; technical contacts, coordinates, closure flags, and EPA ECHO report URLs from the official US EPA Envirofacts REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/epa-tri-facilities.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US EPA TRI Toxic Release Facilities &amp; Contacts API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US EPA Toxics Release Inventory (TRI) facility records, parent company hierarchies, DUNS numbers, public &amp; technical contacts, coordinates, closure flags, and EPA ECHO report URLs from the official US EPA Envirofacts REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US EPA TRI Toxic Release Facilities & Contacts API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US EPA Toxics Release Inventory (TRI) facility records, parent company hierarchies, DUNS numbers, public & technical contacts, coordinates, closure flags, and EPA ECHO report URLs from the official US EPA Envirofacts REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/epa-tri-facilities.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/epa-tri-facilities"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US EPA TRI Toxic Release Facilities & Contacts API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US EPA TRI Toxic Release Facilities & Contacts API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/epa-tri-facilities straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">108 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>epa-tri-facilities</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US EPA TRI Toxic Release Facilities &amp; Contacts API</h1>
+      <p class="hero-subtitle">Extract live US EPA Toxics Release Inventory (TRI) facility records, parent company hierarchies, DUNS numbers, public &amp; technical contacts, coordinates, closure flags, and EPA ECHO report URLs from the official US EPA Envirofacts REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/epa-tri-facilities" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/epa-tri-facilities</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Nationwide or State/Territory TRI Queries — Queries the official US EPA Envirofacts tri_facility REST API across 65,000+ registered EPCRA Section 313 industrial facilities by 2-letter stateAbbr or nationwide (ALL).</li><li>Corporate Ownership &amp; DUNS Hierarchies — Normalizes standardized parentCompanyName, 9-digit parentCompanyDunns, and foreignParentCompany alongside street address, county, ZIP, and EPA Region.</li><li>Public &amp; Technical EHS Contact Extraction — Captures facility publicContactName, publicContactEmail, publicContactPhone, technicalContactName, and technicalContactEmail for ESG and industrial outreach.</li><li>WGS84 Geolocation, Closure Filtering &amp; ECHO Links — Converts EPA positive-west longitudes to signed WGS84 latitude/longitude, supports excludeClosed filtering, and builds direct epaEchoUrl links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/epa-tri-facilities</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>triFacilityId</th><th>facilityName</th><th>city</th><th>stateAbbr</th><th>parentCompanyName</th><th>publicContactName</th><th>facilityClosed</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="00602BXTRF111CO">00602BXTRF111CO</td><td class="cell-truncate" title="BAXTER HEALTHCARE CORP, FENWAL DIV">BAXTER HEALTHCARE CORP, FENWAL DIV</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="BAXTER SALES CORP">BAXTER SALES CORP</td><td class="cell-truncate" title="MARIO LUCENA">MARIO LUCENA</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="00602BXTRHRD115">00602BXTRHRD115</td><td class="cell-truncate" title="DADE DIAGNOSTICS OF PR INC">DADE DIAGNOSTICS OF PR INC</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="DADE INTERNATIONAL INC">DADE INTERNATIONAL INC</td><td class="cell-truncate" title="ALEIDA HERNANDEZ">ALEIDA HERNANDEZ</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00602DSCFPPOBOA">00602DSCFPPOBOA</td><td class="cell-truncate" title="DSC OF PUERTO RICO INC BLDG 9">DSC OF PUERTO RICO INC BLDG 9</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="DSC COMMUNICATION CORP">DSC COMMUNICATION CORP</td><td class="cell-truncate" title="MARISELLE OJEDA">MARISELLE OJEDA</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00602DSCFPPOBOX">00602DSCFPPOBOX</td><td class="cell-truncate" title="DSC OF PUERTO RICO INC BLDG 1">DSC OF PUERTO RICO INC BLDG 1</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="DSC COMMUNICATION CORP">DSC COMMUNICATION CORP</td><td class="cell-truncate" title="MARISELLE OJEDA">MARISELLE OJEDA</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00602GRNGRAGUAD">00602GRNGRAGUAD</td><td class="cell-truncate" title="DSC OF PUERTO RICO INC BLDG 8">DSC OF PUERTO RICO INC BLDG 8</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="DSC COMMUNICATION CORP">DSC COMMUNICATION CORP</td><td class="cell-truncate" title="ENG. MARISELLE OJEDA">ENG. MARISELLE OJEDA</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00602SMRTMRD115">00602SMRTMRD115</td><td class="cell-truncate" title="SMART MODULAR TECHNOLOGIES OF PUERTO RICO">SMART MODULAR TECHNOLOGIES OF PUERTO RICO</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="SMART MODULAR TECHNOLOGIES">SMART MODULAR TECHNOLOGIES</td><td class="cell-truncate" title="JOSE R. RODRIGUEZ">JOSE R. RODRIGUEZ</td><td class="cell-truncate" title="true">true</td></tr>
+<tr><td class="cell-truncate" title="00602ZLTXDURBIN">00602ZLTXDURBIN</td><td class="cell-truncate" title="ZELTEX PR INC">ZELTEX PR INC</td><td class="cell-truncate" title="AGUADA">AGUADA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="SILICON GENERAL INC">SILICON GENERAL INC</td><td class="cell-truncate" title="MILTON MITJANS">MILTON MITJANS</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00603DSCFPRD459">00603DSCFPRD459</td><td class="cell-truncate" title="DSC OF PUERTO RICO INC">DSC OF PUERTO RICO INC</td><td class="cell-truncate" title="AGUADILLA">AGUADILLA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="DSC COMMUNICATION CORP">DSC COMMUNICATION CORP</td><td class="cell-truncate" title="ENG MARISELLE OJEDA">ENG MARISELLE OJEDA</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00603HWLTTSTATE">00603HWLTTSTATE</td><td class="cell-truncate" title="HEWLETT-PACKARD CARIBE BV SITE">HEWLETT-PACKARD CARIBE BV SITE</td><td class="cell-truncate" title="AGUADILLA">AGUADILLA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="HEWLETT-PACKARD CO">HEWLETT-PACKARD CO</td><td class="cell-truncate" title="DAVID TRABAL">DAVID TRABAL</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00603MCRNTRD11K">00603MCRNTRD11K</td><td class="cell-truncate" title="MICRON TECHNOLOGY PUERTO RICO INC">MICRON TECHNOLOGY PUERTO RICO INC</td><td class="cell-truncate" title="AGUADILLA">AGUADILLA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="MICRON TECHNOLOGY INC">MICRON TECHNOLOGY INC</td><td class="cell-truncate" title="TRUDY SULLIVAN">TRUDY SULLIVAN</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00603SYMMTLAMNT">00603SYMMTLAMNT</td><td class="cell-truncate" title="SYMMETRICON PUERTO RICO LIMITED">SYMMETRICON PUERTO RICO LIMITED</td><td class="cell-truncate" title="AGUADILLA">AGUADILLA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="SYMMETRICON INC">SYMMETRICON INC</td><td class="cell-truncate" title="EILEEN RIVERA">EILEEN RIVERA</td><td class="cell-truncate" title="false">false</td></tr>
+<tr><td class="cell-truncate" title="00605BRNQNPR467">00605BRNQNPR467</td><td class="cell-truncate" title="BORINQUEN DAIRY DIV OF SUIZA DAIRY INC">BORINQUEN DAIRY DIV OF SUIZA DAIRY INC</td><td class="cell-truncate" title="AGUADILLA">AGUADILLA</td><td class="cell-truncate" title="PR">PR</td><td class="cell-truncate" title="SUIZA DAIRY CORP">SUIZA DAIRY CORP</td><td class="cell-truncate" title="NORBERTO QUINONES">NORBERTO QUINONES</td><td class="cell-truncate" title="false">false</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;triFacilityId&quot;: &quot;00602BXTRF111CO&quot;,
+    &quot;epaRegistryId&quot;: &quot;110002085207&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;BAXTER HEALTHCARE CORP, FENWAL DIV&quot;,
+    &quot;streetAddress&quot;: &quot;111 COLON ST&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00602&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;BAXTER SALES CORP&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;080532250&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;MARIO LUCENA&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;8098383000&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.48,
+    &quot;longitude&quot;: -67.185,
+    &quot;facilityClosed&quot;: true,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110002085207&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00602BXTRHRD115&quot;,
+    &quot;epaRegistryId&quot;: &quot;110007807258&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;DADE DIAGNOSTICS OF PR INC&quot;,
+    &quot;streetAddress&quot;: &quot;RD 115 KM 226&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00602&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;DADE INTERNATIONAL INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;626532535&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;ALEIDA HERNANDEZ&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;7878685500&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.391667,
+    &quot;longitude&quot;: -67.191667,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110007807258&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00602DSCFPPOBOA&quot;,
+    &quot;epaRegistryId&quot;: &quot;110007809737&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;DSC OF PUERTO RICO INC BLDG 9&quot;,
+    &quot;streetAddress&quot;: &quot;W INDUSTRIAL SITE&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;006020580&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;DSC COMMUNICATION CORP&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;MARISELLE OJEDA&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;8098684141&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.375,
+    &quot;longitude&quot;: -67.208333,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110007809737&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00602DSCFPPOBOX&quot;,
+    &quot;epaRegistryId&quot;: &quot;110007807711&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;DSC OF PUERTO RICO INC BLDG 1&quot;,
+    &quot;streetAddress&quot;: &quot;AGUADA WEST INDUSTRIAL SITE&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;006020580&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;DSC COMMUNICATION CORP&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;MARISELLE OJEDA&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;8098684141&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.375,
+    &quot;longitude&quot;: -67.208333,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110007807711&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00602GRNGRAGUAD&quot;,
+    &quot;epaRegistryId&quot;: &quot;110012794431&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;DSC OF PUERTO RICO INC BLDG 8&quot;,
+    &quot;streetAddress&quot;: &quot;W INDUSTRIAL SITE&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;006020580&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;DSC COMMUNICATION CORP&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;ENG. MARISELLE OJEDA&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;8098828282&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.375,
+    &quot;longitude&quot;: -67.208333,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110012794431&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00602SMRTMRD115&quot;,
+    &quot;epaRegistryId&quot;: &quot;110041992742&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;SMART MODULAR TECHNOLOGIES OF PUERTO RICO&quot;,
+    &quot;streetAddress&quot;: &quot;RD 115 KM 226 AGUADA INDUSTRIAL PARK&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00602&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;SMART MODULAR TECHNOLOGIES&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;JOSE R. RODRIGUEZ&quot;,
+    &quot;publicContactEmail&quot;: &quot;JOSE.RODRIGUEZ@SMARTM.COM&quot;,
+    &quot;publicContactPhone&quot;: &quot;7872520500&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: true,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110041992742&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00602ZLTXDURBIN&quot;,
+    &quot;epaRegistryId&quot;: &quot;110002085216&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;ZELTEX PR INC&quot;,
+    &quot;streetAddress&quot;: &quot;INDUSTRIAL PARK BLDG T 0993&quot;,
+    &quot;city&quot;: &quot;AGUADA&quot;,
+    &quot;county&quot;: &quot;AGUADA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00602&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;SILICON GENERAL INC&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;MILTON MITJANS&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;8098683535&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.384167,
+    &quot;longitude&quot;: -67.195833,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110002085216&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00603DSCFPRD459&quot;,
+    &quot;epaRegistryId&quot;: &quot;110007442428&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;DSC OF PUERTO RICO INC&quot;,
+    &quot;streetAddress&quot;: &quot;RD 459 KM 06 LOT 10 MONTANA INDUSTRIAL SITE&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;DSC COMMUNICATION CORP&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;ENG MARISELLE OJEDA&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;8098828282&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.446389,
+    &quot;longitude&quot;: -67.143056,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110007442428&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00603HWLTTSTATE&quot;,
+    &quot;epaRegistryId&quot;: &quot;110063174808&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;HEWLETT-PACKARD CARIBE BV SITE&quot;,
+    &quot;streetAddress&quot;: &quot;HWY 110 N KM 5.1&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;HEWLETT-PACKARD CO&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;009122532&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;DAVID TRABAL&quot;,
+    &quot;publicContactEmail&quot;: &quot;DAVID.TRABAL@HPE.COM&quot;,
+    &quot;publicContactPhone&quot;: &quot;7876584687&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.488889,
+    &quot;longitude&quot;: -67.111667,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110063174808&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00603MCRNTRD11K&quot;,
+    &quot;epaRegistryId&quot;: &quot;110020514807&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;MICRON TECHNOLOGY PUERTO RICO INC&quot;,
+    &quot;streetAddress&quot;: &quot;RD 110 KM 5.9 LOT # 10&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;MICRON TECHNOLOGY INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;093120871&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;TRUDY SULLIVAN&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;2083684969&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110020514807&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00603SYMMTLAMNT&quot;,
+    &quot;epaRegistryId&quot;: &quot;110020514816&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;SYMMETRICON PUERTO RICO LIMITED&quot;,
+    &quot;streetAddress&quot;: &quot;LA MONTANA INDUSTRIAL PARK ST B LOT 52&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;SYMMETRICON INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;008248593&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;EILEEN RIVERA&quot;,
+    &quot;publicContactEmail&quot;: &quot;ERIVERA@SYMMETRICON.COM&quot;,
+    &quot;publicContactPhone&quot;: &quot;9392683812&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110020514816&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00605BRNQNPR467&quot;,
+    &quot;epaRegistryId&quot;: &quot;110000580363&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;BORINQUEN DAIRY DIV OF SUIZA DAIRY INC&quot;,
+    &quot;streetAddress&quot;: &quot;PR 467 BO CAMASEYES KM 09&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;006050434&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;SUIZA DAIRY CORP&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;NORBERTO QUINONES&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;7878910230&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.458611,
+    &quot;longitude&quot;: -67.140278,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110000580363&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00605SLCTRLOT10&quot;,
+    &quot;epaRegistryId&quot;: &quot;110013288735&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;SOLECTRON PUERTO RICO AGUADILLA PLANT&quot;,
+    &quot;streetAddress&quot;: &quot;LOT 10 &amp; 12 MONTANA INDUSTRIAL RD 459 KM 0.6&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00605&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;SOLECTRON INTERNATIONAL&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;843723284&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;ABRAHAM RODRGUEZ&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;7878828600&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110013288735&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00605VNMRBMONTA&quot;,
+    &quot;epaRegistryId&quot;: &quot;110008472125&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;AVON MIRABELLA INC&quot;,
+    &quot;streetAddress&quot;: &quot;MONTANA INDL PARK A ST, LOT 26/27&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;AVON PRODUCTS INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;001468693&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;SIXTO RODRIGUEZ&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;7878913066&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.455556,
+    &quot;longitude&quot;: -67.133333,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110008472125&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00607WSTNGRD174&quot;,
+    &quot;epaRegistryId&quot;: &quot;110004889050&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;CUTLER-HAMMER OF PR AGUAS BUENAS PLANT&quot;,
+    &quot;streetAddress&quot;: &quot;RTE 174 KM 225&quot;,
+    &quot;city&quot;: &quot;AGUAS BUENAS&quot;,
+    &quot;county&quot;: &quot;AGUAS BUENAS MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00703&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;EATON CORP&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;004155818&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;MARIO ZEDA&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;7876567791&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.25,
+    &quot;longitude&quot;: -66.125,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110004889050&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00608DCRBNRD3KM&quot;,
+    &quot;epaRegistryId&quot;: &quot;110001991480&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;IDI CARIBE INC&quot;,
+    &quot;streetAddress&quot;: &quot;PR3 KM 151.8 AGUIRRE&quot;,
+    &quot;city&quot;: &quot;SALINAS&quot;,
+    &quot;county&quot;: &quot;SALINAS MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00751&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;IDI CARIBE INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;131437717&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;ROYNNIE MURILLO&quot;,
+    &quot;publicContactEmail&quot;: &quot;RMURILLO@IDICOMPOSITES.COM&quot;,
+    &quot;publicContactPhone&quot;: &quot;7878532186&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.033333,
+    &quot;longitude&quot;: -66.783333,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110001991480&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;00609BRYLCBOLLA&quot;,
+    &quot;epaRegistryId&quot;: &quot;110007818362&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;HARVEY HUBBELL CARIBE INC&quot;,
+    &quot;streetAddress&quot;: &quot;STATE RD 725 KM 0.4&quot;,
+    &quot;city&quot;: &quot;AIBONITO&quot;,
+    &quot;county&quot;: &quot;AIBONITO MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00705&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;HUBBELL INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;001181858&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;TOM CONLIN&quot;,
+    &quot;publicContactEmail&quot;: null,
+    &quot;publicContactPhone&quot;: &quot;2037994100&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: 18.138056,
+    &quot;longitude&quot;: -66.2675,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110007818362&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;0060WCSTGR99WES&quot;,
+    &quot;epaRegistryId&quot;: &quot;110071140092&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;COAST GUARD EXCHENGE (CGX)&quot;,
+    &quot;streetAddress&quot;: &quot;990 WEST PARADE ROAD&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;US DEPARTMENT OF HOMELAND SECURITY&quot;,
+    &quot;parentCompanyDunns&quot;: null,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;WILLIAM GONZALEZ&quot;,
+    &quot;publicContactEmail&quot;: &quot;WILLIAM.GONZALEZHERNANDEZ@USCG.MIL&quot;,
+    &quot;publicContactPhone&quot;: &quot;7878908400&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110071140092&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;0060WHPNTRCARR1&quot;,
+    &quot;epaRegistryId&quot;: &quot;110067272365&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;HP INTERNATIONAL TRADING BV (PUERTO RICO BRANCH) LLC&quot;,
+    &quot;streetAddress&quot;: &quot;CARR 110 KM. 5.1&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;HP INC&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;080006092&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;EDGARDO AVILES&quot;,
+    &quot;publicContactEmail&quot;: &quot;EDGARDO.AVILES@HP.COM&quot;,
+    &quot;publicContactPhone&quot;: &quot;7872143717&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110067272365&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  },
+  {
+    &quot;triFacilityId&quot;: &quot;0060WSZDRYPR467&quot;,
+    &quot;epaRegistryId&quot;: &quot;110070813520&quot;,
+    &quot;frsId&quot;: null,
+    &quot;facilityName&quot;: &quot;SUIZA DAIRY CORP&quot;,
+    &quot;streetAddress&quot;: &quot;PR#467 KM 0.9 BO. CAMACEYES&quot;,
+    &quot;city&quot;: &quot;AGUADILLA&quot;,
+    &quot;county&quot;: &quot;AGUADILLA MUNICIPIO&quot;,
+    &quot;stateAbbr&quot;: &quot;PR&quot;,
+    &quot;zipCode&quot;: &quot;00603&quot;,
+    &quot;epaRegion&quot;: &quot;2&quot;,
+    &quot;parentCompanyName&quot;: &quot;GRUPO GLORIA HOLDING CO&quot;,
+    &quot;parentCompanyDunns&quot;: &quot;934000241&quot;,
+    &quot;foreignParentCompany&quot;: null,
+    &quot;publicContactName&quot;: &quot;JANICE RAMIREZ&quot;,
+    &quot;publicContactEmail&quot;: &quot;JANICE.RAMIREZ@SUIZAPR.COM&quot;,
+    &quot;publicContactPhone&quot;: &quot;7875094972&quot;,
+    &quot;technicalContactName&quot;: null,
+    &quot;technicalContactEmail&quot;: null,
+    &quot;latitude&quot;: null,
+    &quot;longitude&quot;: null,
+    &quot;facilityClosed&quot;: false,
+    &quot;epaEchoUrl&quot;: &quot;https://echo.epa.gov/detailed-facility-report?fid=110070813520&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:39.908396+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/epa-tri-facilities</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~epa-tri-facilities/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;stateAbbr&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;excludeClosed&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;stateAbbr&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;excludeClosed&quot;: false,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/epa-tri-facilities&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;stateAbbr&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;excludeClosed&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/epa-tri-facilities&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~epa-tri-facilities/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;stateAbbr&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;excludeClosed&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run epa-tri-facilities&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~epa-tri-facilities/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;stateAbbr&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;excludeClosed&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/epa-tri-facilities&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>epa-tri-facilities</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">stateAbbr</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>2-letter US state or territory code (e.g., &#x27;CA&#x27;, &#x27;TX&#x27;, &#x27;NY&#x27;, &#x27;OH&#x27;, &#x27;PR&#x27;), or &#x27;ALL&#x27; to extract TRI facilities nationwide.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring match across facility name, parent company name, city, and public contact name (e.g., &#x27;BAXTER&#x27;, &#x27;LOS ANGELES&#x27;, &#x27;SHELL&#x27;).</td></tr>
+<tr><td class="cell-mono">excludeClosed</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, excludes facilities flagged as closed in EPA TRI (fac_closed_ind = &#x27;1&#x27; or &#x27;Y&#x27;). Leave disabled to include all facilities.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized EPA TRI facility records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized US EPA Envirofacts TRI facility record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US EPA TRI Toxic Release Facilities &amp; Contacts API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US EPA TRI Toxic Release Facilities &amp; Contacts API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/epa-tri-facilities straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US EPA TRI Toxic Release Facilities &amp; Contacts API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/epa-tri-facilities" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 108 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="epa-echo-compliance-intel.html">US EPA ECHO Facility Violations &amp; Enforcement Intel API</a></h3>
+    <p>US EPA ECHO Clean Water Act (ICIS-NPDES) facility violations, significant noncompliance flags, formal enforcement actions, penalties, SIC/NAICS codes, and geolocation for ESG and legal compliance.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="epa-echo-compliance-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/epa-echo-compliance-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="federal-register-reg-intel.html">US Federal Register Rules, Executive Orders &amp; Dockets API</a></h3>
+    <p>Real-time US Federal Register regulatory compliance intelligence API extracting Final Rules, Proposed Rules, Executive Orders, Notices, CFR citations, agency slugs, dockets, RINs, and public comment deadlines.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="federal-register-reg-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/federal-register-reg-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="usaspending-gov-contracts.html">USAspending.gov Federal Contracts &amp; Awards API</a></h3>
+    <p>Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="usaspending-gov-contracts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/usaspending-gov-contracts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 108 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "triFacilityId": "00602BXTRF111CO",
+    "epaRegistryId": "110002085207",
+    "frsId": null,
+    "facilityName": "BAXTER HEALTHCARE CORP, FENWAL DIV",
+    "streetAddress": "111 COLON ST",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00602",
+    "epaRegion": "2",
+    "parentCompanyName": "BAXTER SALES CORP",
+    "parentCompanyDunns": "080532250",
+    "foreignParentCompany": null,
+    "publicContactName": "MARIO LUCENA",
+    "publicContactEmail": null,
+    "publicContactPhone": "8098383000",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.48,
+    "longitude": -67.185,
+    "facilityClosed": true,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110002085207",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00602BXTRHRD115",
+    "epaRegistryId": "110007807258",
+    "frsId": null,
+    "facilityName": "DADE DIAGNOSTICS OF PR INC",
+    "streetAddress": "RD 115 KM 226",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00602",
+    "epaRegion": "2",
+    "parentCompanyName": "DADE INTERNATIONAL INC",
+    "parentCompanyDunns": "626532535",
+    "foreignParentCompany": null,
+    "publicContactName": "ALEIDA HERNANDEZ",
+    "publicContactEmail": null,
+    "publicContactPhone": "7878685500",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.391667,
+    "longitude": -67.191667,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110007807258",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00602DSCFPPOBOA",
+    "epaRegistryId": "110007809737",
+    "frsId": null,
+    "facilityName": "DSC OF PUERTO RICO INC BLDG 9",
+    "streetAddress": "W INDUSTRIAL SITE",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "006020580",
+    "epaRegion": "2",
+    "parentCompanyName": "DSC COMMUNICATION CORP",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "MARISELLE OJEDA",
+    "publicContactEmail": null,
+    "publicContactPhone": "8098684141",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.375,
+    "longitude": -67.208333,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110007809737",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00602DSCFPPOBOX",
+    "epaRegistryId": "110007807711",
+    "frsId": null,
+    "facilityName": "DSC OF PUERTO RICO INC BLDG 1",
+    "streetAddress": "AGUADA WEST INDUSTRIAL SITE",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "006020580",
+    "epaRegion": "2",
+    "parentCompanyName": "DSC COMMUNICATION CORP",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "MARISELLE OJEDA",
+    "publicContactEmail": null,
+    "publicContactPhone": "8098684141",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.375,
+    "longitude": -67.208333,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110007807711",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00602GRNGRAGUAD",
+    "epaRegistryId": "110012794431",
+    "frsId": null,
+    "facilityName": "DSC OF PUERTO RICO INC BLDG 8",
+    "streetAddress": "W INDUSTRIAL SITE",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "006020580",
+    "epaRegion": "2",
+    "parentCompanyName": "DSC COMMUNICATION CORP",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "ENG. MARISELLE OJEDA",
+    "publicContactEmail": null,
+    "publicContactPhone": "8098828282",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.375,
+    "longitude": -67.208333,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110012794431",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00602SMRTMRD115",
+    "epaRegistryId": "110041992742",
+    "frsId": null,
+    "facilityName": "SMART MODULAR TECHNOLOGIES OF PUERTO RICO",
+    "streetAddress": "RD 115 KM 226 AGUADA INDUSTRIAL PARK",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00602",
+    "epaRegion": "2",
+    "parentCompanyName": "SMART MODULAR TECHNOLOGIES",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "JOSE R. RODRIGUEZ",
+    "publicContactEmail": "JOSE.RODRIGUEZ@SMARTM.COM",
+    "publicContactPhone": "7872520500",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": true,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110041992742",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00602ZLTXDURBIN",
+    "epaRegistryId": "110002085216",
+    "frsId": null,
+    "facilityName": "ZELTEX PR INC",
+    "streetAddress": "INDUSTRIAL PARK BLDG T 0993",
+    "city": "AGUADA",
+    "county": "AGUADA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00602",
+    "epaRegion": "2",
+    "parentCompanyName": "SILICON GENERAL INC",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "MILTON MITJANS",
+    "publicContactEmail": null,
+    "publicContactPhone": "8098683535",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.384167,
+    "longitude": -67.195833,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110002085216",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00603DSCFPRD459",
+    "epaRegistryId": "110007442428",
+    "frsId": null,
+    "facilityName": "DSC OF PUERTO RICO INC",
+    "streetAddress": "RD 459 KM 06 LOT 10 MONTANA INDUSTRIAL SITE",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "DSC COMMUNICATION CORP",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "ENG MARISELLE OJEDA",
+    "publicContactEmail": null,
+    "publicContactPhone": "8098828282",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.446389,
+    "longitude": -67.143056,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110007442428",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00603HWLTTSTATE",
+    "epaRegistryId": "110063174808",
+    "frsId": null,
+    "facilityName": "HEWLETT-PACKARD CARIBE BV SITE",
+    "streetAddress": "HWY 110 N KM 5.1",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "HEWLETT-PACKARD CO",
+    "parentCompanyDunns": "009122532",
+    "foreignParentCompany": null,
+    "publicContactName": "DAVID TRABAL",
+    "publicContactEmail": "DAVID.TRABAL@HPE.COM",
+    "publicContactPhone": "7876584687",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.488889,
+    "longitude": -67.111667,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110063174808",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00603MCRNTRD11K",
+    "epaRegistryId": "110020514807",
+    "frsId": null,
+    "facilityName": "MICRON TECHNOLOGY PUERTO RICO INC",
+    "streetAddress": "RD 110 KM 5.9 LOT # 10",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "MICRON TECHNOLOGY INC",
+    "parentCompanyDunns": "093120871",
+    "foreignParentCompany": null,
+    "publicContactName": "TRUDY SULLIVAN",
+    "publicContactEmail": null,
+    "publicContactPhone": "2083684969",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110020514807",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00603SYMMTLAMNT",
+    "epaRegistryId": "110020514816",
+    "frsId": null,
+    "facilityName": "SYMMETRICON PUERTO RICO LIMITED",
+    "streetAddress": "LA MONTANA INDUSTRIAL PARK ST B LOT 52",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "SYMMETRICON INC",
+    "parentCompanyDunns": "008248593",
+    "foreignParentCompany": null,
+    "publicContactName": "EILEEN RIVERA",
+    "publicContactEmail": "ERIVERA@SYMMETRICON.COM",
+    "publicContactPhone": "9392683812",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110020514816",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00605BRNQNPR467",
+    "epaRegistryId": "110000580363",
+    "frsId": null,
+    "facilityName": "BORINQUEN DAIRY DIV OF SUIZA DAIRY INC",
+    "streetAddress": "PR 467 BO CAMASEYES KM 09",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "006050434",
+    "epaRegion": "2",
+    "parentCompanyName": "SUIZA DAIRY CORP",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "NORBERTO QUINONES",
+    "publicContactEmail": null,
+    "publicContactPhone": "7878910230",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.458611,
+    "longitude": -67.140278,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110000580363",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00605SLCTRLOT10",
+    "epaRegistryId": "110013288735",
+    "frsId": null,
+    "facilityName": "SOLECTRON PUERTO RICO AGUADILLA PLANT",
+    "streetAddress": "LOT 10 & 12 MONTANA INDUSTRIAL RD 459 KM 0.6",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00605",
+    "epaRegion": "2",
+    "parentCompanyName": "SOLECTRON INTERNATIONAL",
+    "parentCompanyDunns": "843723284",
+    "foreignParentCompany": null,
+    "publicContactName": "ABRAHAM RODRGUEZ",
+    "publicContactEmail": null,
+    "publicContactPhone": "7878828600",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110013288735",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00605VNMRBMONTA",
+    "epaRegistryId": "110008472125",
+    "frsId": null,
+    "facilityName": "AVON MIRABELLA INC",
+    "streetAddress": "MONTANA INDL PARK A ST, LOT 26/27",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "AVON PRODUCTS INC",
+    "parentCompanyDunns": "001468693",
+    "foreignParentCompany": null,
+    "publicContactName": "SIXTO RODRIGUEZ",
+    "publicContactEmail": null,
+    "publicContactPhone": "7878913066",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.455556,
+    "longitude": -67.133333,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110008472125",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00607WSTNGRD174",
+    "epaRegistryId": "110004889050",
+    "frsId": null,
+    "facilityName": "CUTLER-HAMMER OF PR AGUAS BUENAS PLANT",
+    "streetAddress": "RTE 174 KM 225",
+    "city": "AGUAS BUENAS",
+    "county": "AGUAS BUENAS MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00703",
+    "epaRegion": "2",
+    "parentCompanyName": "EATON CORP",
+    "parentCompanyDunns": "004155818",
+    "foreignParentCompany": null,
+    "publicContactName": "MARIO ZEDA",
+    "publicContactEmail": null,
+    "publicContactPhone": "7876567791",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.25,
+    "longitude": -66.125,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110004889050",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00608DCRBNRD3KM",
+    "epaRegistryId": "110001991480",
+    "frsId": null,
+    "facilityName": "IDI CARIBE INC",
+    "streetAddress": "PR3 KM 151.8 AGUIRRE",
+    "city": "SALINAS",
+    "county": "SALINAS MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00751",
+    "epaRegion": "2",
+    "parentCompanyName": "IDI CARIBE INC",
+    "parentCompanyDunns": "131437717",
+    "foreignParentCompany": null,
+    "publicContactName": "ROYNNIE MURILLO",
+    "publicContactEmail": "RMURILLO@IDICOMPOSITES.COM",
+    "publicContactPhone": "7878532186",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.033333,
+    "longitude": -66.783333,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110001991480",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "00609BRYLCBOLLA",
+    "epaRegistryId": "110007818362",
+    "frsId": null,
+    "facilityName": "HARVEY HUBBELL CARIBE INC",
+    "streetAddress": "STATE RD 725 KM 0.4",
+    "city": "AIBONITO",
+    "county": "AIBONITO MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00705",
+    "epaRegion": "2",
+    "parentCompanyName": "HUBBELL INC",
+    "parentCompanyDunns": "001181858",
+    "foreignParentCompany": null,
+    "publicContactName": "TOM CONLIN",
+    "publicContactEmail": null,
+    "publicContactPhone": "2037994100",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": 18.138056,
+    "longitude": -66.2675,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110007818362",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "0060WCSTGR99WES",
+    "epaRegistryId": "110071140092",
+    "frsId": null,
+    "facilityName": "COAST GUARD EXCHENGE (CGX)",
+    "streetAddress": "990 WEST PARADE ROAD",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "US DEPARTMENT OF HOMELAND SECURITY",
+    "parentCompanyDunns": null,
+    "foreignParentCompany": null,
+    "publicContactName": "WILLIAM GONZALEZ",
+    "publicContactEmail": "WILLIAM.GONZALEZHERNANDEZ@USCG.MIL",
+    "publicContactPhone": "7878908400",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110071140092",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "0060WHPNTRCARR1",
+    "epaRegistryId": "110067272365",
+    "frsId": null,
+    "facilityName": "HP INTERNATIONAL TRADING BV (PUERTO RICO BRANCH) LLC",
+    "streetAddress": "CARR 110 KM. 5.1",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "HP INC",
+    "parentCompanyDunns": "080006092",
+    "foreignParentCompany": null,
+    "publicContactName": "EDGARDO AVILES",
+    "publicContactEmail": "EDGARDO.AVILES@HP.COM",
+    "publicContactPhone": "7872143717",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110067272365",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  },
+  {
+    "triFacilityId": "0060WSZDRYPR467",
+    "epaRegistryId": "110070813520",
+    "frsId": null,
+    "facilityName": "SUIZA DAIRY CORP",
+    "streetAddress": "PR#467 KM 0.9 BO. CAMACEYES",
+    "city": "AGUADILLA",
+    "county": "AGUADILLA MUNICIPIO",
+    "stateAbbr": "PR",
+    "zipCode": "00603",
+    "epaRegion": "2",
+    "parentCompanyName": "GRUPO GLORIA HOLDING CO",
+    "parentCompanyDunns": "934000241",
+    "foreignParentCompany": null,
+    "publicContactName": "JANICE RAMIREZ",
+    "publicContactEmail": "JANICE.RAMIREZ@SUIZAPR.COM",
+    "publicContactPhone": "7875094972",
+    "technicalContactName": null,
+    "technicalContactEmail": null,
+    "latitude": null,
+    "longitude": null,
+    "facilityClosed": false,
+    "epaEchoUrl": "https://echo.epa.gov/detailed-facility-report?fid=110070813520",
+    "scrapedAt": "2026-12-17T18:09:39.908396+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'epa-tri-facilities-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

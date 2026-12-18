@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index). Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/nyfed-reference-rates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index). Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/nyfed-reference-rates.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index). Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages & SOFR Index).",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/nyfed-reference-rates.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/nyfed-reference-rates"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/nyfed-reference-rates straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">96 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>nyfed-reference-rates</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</h1>
+      <p class="hero-subtitle">Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index).</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/nyfed-reference-rates</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Six Official NY Fed Benchmarks — Unifies SOFR, EFFR, OBFR, TGCR, BGCR, and SOFRAI into a single normalized schema with exact percentiles (1st/25th/75th/99th) and USD repo volumes.</li><li>FOMC Target &amp; Compounded SOFR Coverage — Captures targetRateFrom/targetRateTo on EFFR records and 8-decimal sofrIndex plus 30/90/180-day compounded averages on SOFRAI rows.</li><li>Zero-Gap Weekend &amp; Holiday Fallback — Automatically falls back to NY Fed /latest.json when lookbackDays=1 hits a weekend, bank holiday, or pre-publication window.</li><li>Deterministic Ordering &amp; Clean Typing — Generates canonical {effectiveDate}:{rateType} recordId keys sorted descending by date and rate benchmark.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/nyfed-reference-rates</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordId</th><th>effectiveDate</th><th>rateType</th><th>percentRate</th><th>volumeInBillions</th><th>sofrIndex</th><th>average30day</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17:SOFRAI">2026-12-17:SOFRAI</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="SOFRAI">SOFRAI</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="1.27165217">1.27165217</td><td class="cell-truncate" title="3.99556">3.99556</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16:TGCR">2026-12-16:TGCR</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="TGCR">TGCR</td><td class="cell-truncate" title="4.15">4.15</td><td class="cell-truncate" title="1311">1311</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16:SOFRAI">2026-12-16:SOFRAI</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SOFRAI">SOFRAI</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="1.27150454">1.27150454</td><td class="cell-truncate" title="3.9872">3.9872</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16:SOFR">2026-12-16:SOFR</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="SOFR">SOFR</td><td class="cell-truncate" title="4.18">4.18</td><td class="cell-truncate" title="3297">3297</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16:OBFR">2026-12-16:OBFR</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="OBFR">OBFR</td><td class="cell-truncate" title="4.13">4.13</td><td class="cell-truncate" title="165">165</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16:EFFR">2026-12-16:EFFR</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="EFFR">EFFR</td><td class="cell-truncate" title="4.14">4.14</td><td class="cell-truncate" title="82">82</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16:BGCR">2026-12-16:BGCR</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="BGCR">BGCR</td><td class="cell-truncate" title="4.15">4.15</td><td class="cell-truncate" title="1345">1345</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-15:TGCR">2026-12-15:TGCR</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="TGCR">TGCR</td><td class="cell-truncate" title="4.17">4.17</td><td class="cell-truncate" title="1300">1300</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-15:SOFRAI">2026-12-15:SOFRAI</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="SOFRAI">SOFRAI</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="1.27135621">1.27135621</td><td class="cell-truncate" title="3.97717">3.97717</td></tr>
+<tr><td class="cell-truncate" title="2026-12-15:SOFR">2026-12-15:SOFR</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="SOFR">SOFR</td><td class="cell-truncate" title="4.2">4.2</td><td class="cell-truncate" title="3336">3336</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-15:OBFR">2026-12-15:OBFR</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="OBFR">OBFR</td><td class="cell-truncate" title="4.13">4.13</td><td class="cell-truncate" title="165">165</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-15:EFFR">2026-12-15:EFFR</td><td class="cell-truncate" title="2026-12-15">2026-12-15</td><td class="cell-truncate" title="EFFR">EFFR</td><td class="cell-truncate" title="4.14">4.14</td><td class="cell-truncate" title="87">87</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;2026-12-17:SOFRAI&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-17&quot;,
+    &quot;rateType&quot;: &quot;SOFRAI&quot;,
+    &quot;percentRate&quot;: null,
+    &quot;volumeInBillions&quot;: null,
+    &quot;percentPercentile1&quot;: null,
+    &quot;percentPercentile25&quot;: null,
+    &quot;percentPercentile75&quot;: null,
+    &quot;percentPercentile99&quot;: null,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: 1.27165217,
+    &quot;average30day&quot;: 3.99556,
+    &quot;average90day&quot;: 3.94614,
+    &quot;average180day&quot;: 3.81544,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:TGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rateType&quot;: &quot;TGCR&quot;,
+    &quot;percentRate&quot;: 4.15,
+    &quot;volumeInBillions&quot;: 1311,
+    &quot;percentPercentile1&quot;: 4.07,
+    &quot;percentPercentile25&quot;: 4.15,
+    &quot;percentPercentile75&quot;: 4.16,
+    &quot;percentPercentile99&quot;: 4.21,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:SOFRAI&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rateType&quot;: &quot;SOFRAI&quot;,
+    &quot;percentRate&quot;: null,
+    &quot;volumeInBillions&quot;: null,
+    &quot;percentPercentile1&quot;: null,
+    &quot;percentPercentile25&quot;: null,
+    &quot;percentPercentile75&quot;: null,
+    &quot;percentPercentile99&quot;: null,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: 1.27150454,
+    &quot;average30day&quot;: 3.9872,
+    &quot;average90day&quot;: 3.94244,
+    &quot;average180day&quot;: 3.81226,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:SOFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rateType&quot;: &quot;SOFR&quot;,
+    &quot;percentRate&quot;: 4.18,
+    &quot;volumeInBillions&quot;: 3297,
+    &quot;percentPercentile1&quot;: 4.12,
+    &quot;percentPercentile25&quot;: 4.15,
+    &quot;percentPercentile75&quot;: 4.23,
+    &quot;percentPercentile99&quot;: 4.25,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:OBFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rateType&quot;: &quot;OBFR&quot;,
+    &quot;percentRate&quot;: 4.13,
+    &quot;volumeInBillions&quot;: 165,
+    &quot;percentPercentile1&quot;: 4.03,
+    &quot;percentPercentile25&quot;: 4.13,
+    &quot;percentPercentile75&quot;: 4.14,
+    &quot;percentPercentile99&quot;: 4.2,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:EFFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rateType&quot;: &quot;EFFR&quot;,
+    &quot;percentRate&quot;: 4.14,
+    &quot;volumeInBillions&quot;: 82,
+    &quot;percentPercentile1&quot;: 4.11,
+    &quot;percentPercentile25&quot;: 4.13,
+    &quot;percentPercentile75&quot;: 4.15,
+    &quot;percentPercentile99&quot;: 4.2,
+    &quot;targetRateFrom&quot;: 4.0,
+    &quot;targetRateTo&quot;: 4.25,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-16:BGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-16&quot;,
+    &quot;rateType&quot;: &quot;BGCR&quot;,
+    &quot;percentRate&quot;: 4.15,
+    &quot;volumeInBillions&quot;: 1345,
+    &quot;percentPercentile1&quot;: 4.07,
+    &quot;percentPercentile25&quot;: 4.15,
+    &quot;percentPercentile75&quot;: 4.16,
+    &quot;percentPercentile99&quot;: 4.21,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-15:TGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rateType&quot;: &quot;TGCR&quot;,
+    &quot;percentRate&quot;: 4.17,
+    &quot;volumeInBillions&quot;: 1300,
+    &quot;percentPercentile1&quot;: 4.09,
+    &quot;percentPercentile25&quot;: 4.17,
+    &quot;percentPercentile75&quot;: 4.18,
+    &quot;percentPercentile99&quot;: 4.19,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-15:SOFRAI&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rateType&quot;: &quot;SOFRAI&quot;,
+    &quot;percentRate&quot;: null,
+    &quot;volumeInBillions&quot;: null,
+    &quot;percentPercentile1&quot;: null,
+    &quot;percentPercentile25&quot;: null,
+    &quot;percentPercentile75&quot;: null,
+    &quot;percentPercentile99&quot;: null,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: 1.27135621,
+    &quot;average30day&quot;: 3.97717,
+    &quot;average90day&quot;: 3.93593,
+    &quot;average180day&quot;: 3.80897,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-15:SOFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rateType&quot;: &quot;SOFR&quot;,
+    &quot;percentRate&quot;: 4.2,
+    &quot;volumeInBillions&quot;: 3336,
+    &quot;percentPercentile1&quot;: 4.1,
+    &quot;percentPercentile25&quot;: 4.17,
+    &quot;percentPercentile75&quot;: 4.25,
+    &quot;percentPercentile99&quot;: 4.27,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-15:OBFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rateType&quot;: &quot;OBFR&quot;,
+    &quot;percentRate&quot;: 4.13,
+    &quot;volumeInBillions&quot;: 165,
+    &quot;percentPercentile1&quot;: 4.05,
+    &quot;percentPercentile25&quot;: 4.13,
+    &quot;percentPercentile75&quot;: 4.14,
+    &quot;percentPercentile99&quot;: 4.2,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-15:EFFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rateType&quot;: &quot;EFFR&quot;,
+    &quot;percentRate&quot;: 4.14,
+    &quot;volumeInBillions&quot;: 87,
+    &quot;percentPercentile1&quot;: 4.11,
+    &quot;percentPercentile25&quot;: 4.13,
+    &quot;percentPercentile75&quot;: 4.15,
+    &quot;percentPercentile99&quot;: 4.2,
+    &quot;targetRateFrom&quot;: 4.0,
+    &quot;targetRateTo&quot;: 4.25,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-15:BGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-15&quot;,
+    &quot;rateType&quot;: &quot;BGCR&quot;,
+    &quot;percentRate&quot;: 4.17,
+    &quot;volumeInBillions&quot;: 1334,
+    &quot;percentPercentile1&quot;: 4.09,
+    &quot;percentPercentile25&quot;: 4.17,
+    &quot;percentPercentile75&quot;: 4.18,
+    &quot;percentPercentile99&quot;: 4.23,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-14:TGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rateType&quot;: &quot;TGCR&quot;,
+    &quot;percentRate&quot;: 4.12,
+    &quot;volumeInBillions&quot;: 1307,
+    &quot;percentPercentile1&quot;: 4.05,
+    &quot;percentPercentile25&quot;: 4.12,
+    &quot;percentPercentile75&quot;: 4.13,
+    &quot;percentPercentile99&quot;: 4.14,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-14:SOFRAI&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rateType&quot;: &quot;SOFRAI&quot;,
+    &quot;percentRate&quot;: null,
+    &quot;volumeInBillions&quot;: null,
+    &quot;percentPercentile1&quot;: null,
+    &quot;percentPercentile25&quot;: null,
+    &quot;percentPercentile75&quot;: null,
+    &quot;percentPercentile99&quot;: null,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: 1.27121002,
+    &quot;average30day&quot;: 3.96913,
+    &quot;average90day&quot;: 3.93032,
+    &quot;average180day&quot;: 3.80609,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-14:SOFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rateType&quot;: &quot;SOFR&quot;,
+    &quot;percentRate&quot;: 4.14,
+    &quot;volumeInBillions&quot;: 3270,
+    &quot;percentPercentile1&quot;: 4.09,
+    &quot;percentPercentile25&quot;: 4.12,
+    &quot;percentPercentile75&quot;: 4.19,
+    &quot;percentPercentile99&quot;: 4.22,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-14:OBFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rateType&quot;: &quot;OBFR&quot;,
+    &quot;percentRate&quot;: 4.13,
+    &quot;volumeInBillions&quot;: 182,
+    &quot;percentPercentile1&quot;: 4.03,
+    &quot;percentPercentile25&quot;: 4.12,
+    &quot;percentPercentile75&quot;: 4.14,
+    &quot;percentPercentile99&quot;: 4.2,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-14:EFFR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rateType&quot;: &quot;EFFR&quot;,
+    &quot;percentRate&quot;: 4.14,
+    &quot;volumeInBillions&quot;: 87,
+    &quot;percentPercentile1&quot;: 4.11,
+    &quot;percentPercentile25&quot;: 4.13,
+    &quot;percentPercentile75&quot;: 4.15,
+    &quot;percentPercentile99&quot;: 4.2,
+    &quot;targetRateFrom&quot;: 4.0,
+    &quot;targetRateTo&quot;: 4.25,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-14:BGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-14&quot;,
+    &quot;rateType&quot;: &quot;BGCR&quot;,
+    &quot;percentRate&quot;: 4.12,
+    &quot;volumeInBillions&quot;: 1334,
+    &quot;percentPercentile1&quot;: 4.05,
+    &quot;percentPercentile25&quot;: 4.12,
+    &quot;percentPercentile75&quot;: 4.13,
+    &quot;percentPercentile99&quot;: 4.18,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;2026-12-11:TGCR&quot;,
+    &quot;effectiveDate&quot;: &quot;2026-12-11&quot;,
+    &quot;rateType&quot;: &quot;TGCR&quot;,
+    &quot;percentRate&quot;: 4.1,
+    &quot;volumeInBillions&quot;: 1298,
+    &quot;percentPercentile1&quot;: 4.04,
+    &quot;percentPercentile25&quot;: 4.1,
+    &quot;percentPercentile75&quot;: 4.11,
+    &quot;percentPercentile99&quot;: 4.16,
+    &quot;targetRateFrom&quot;: null,
+    &quot;targetRateTo&quot;: null,
+    &quot;sofrIndex&quot;: null,
+    &quot;average30day&quot;: null,
+    &quot;average90day&quot;: null,
+    &quot;average180day&quot;: null,
+    &quot;revisionIndicator&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://www.newyorkfed.org/markets/reference-rates&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:02.168892+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/nyfed-reference-rates</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~nyfed-reference-rates/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;rateType&quot;: &quot;ALL&quot;, &quot;lookbackDays&quot;: 30, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;rateType&quot;: &quot;ALL&quot;,
+  &quot;lookbackDays&quot;: 30,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/nyfed-reference-rates&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;rateType&quot;: &quot;ALL&quot;,
+  &quot;lookbackDays&quot;: 30,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/nyfed-reference-rates&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~nyfed-reference-rates/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;rateType&quot;: &quot;ALL&quot;,
+  &quot;lookbackDays&quot;: 30,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run nyfed-reference-rates&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~nyfed-reference-rates/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;rateType&quot;: &quot;ALL&quot;,
+      &quot;lookbackDays&quot;: 30,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/nyfed-reference-rates&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>nyfed-reference-rates</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">rateType</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>NY Fed reference rate benchmark to extract: &#x27;ALL&#x27; returns all published rate types, or filter to a single benchmark (&#x27;SOFR&#x27;, &#x27;EFFR&#x27;, &#x27;OBFR&#x27;, &#x27;TGCR&#x27;, &#x27;BGCR&#x27;, or &#x27;SOFRAI&#x27;).</td></tr>
+<tr><td class="cell-mono">lookbackDays</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30">30</td><td>Number of UTC calendar days to look back from today (1 to 365). When set to 1, automatically falls back to the NY Fed latest rates endpoint if the 1-day search window has no matching published rates (such as weekends or holidays).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized NY Fed reference rate records to extract and push to the dataset (1 to 2,000), sorted descending by effectiveDate and rateType.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized NY Fed reference rate record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR) directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/nyfed-reference-rates straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 96 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="frankfurter-ecb-fx-rates.html">Frankfurter ECB Foreign Exchange Rates &amp; Analytics API</a></h3>
+    <p>Extract live and historical European Central Bank (ECB) foreign exchange reference rates, daily time series, period % change, high/low bounds, and range volatility analytics across 30+ ISO 4217 currencies directly from the official zero-auth Frankfurter v1 REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="frankfurter-ecb-fx-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/frankfurter-ecb-fx-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-fiscal-debt.html">U.S. Treasury Fiscal Data, Debt &amp; Auctions API</a></h3>
+    <p>Extract U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover), and Monthly Treasury Statement receipts &amp; outlays via the official Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-fiscal-debt.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-fiscal-debt" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="fdic-bank-financials.html">FDIC Bank Financials, Institutions &amp; Failures API</a></h3>
+    <p>Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="fdic-bank-financials.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/fdic-bank-financials" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 96 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "2026-12-17:SOFRAI",
+    "effectiveDate": "2026-12-17",
+    "rateType": "SOFRAI",
+    "percentRate": null,
+    "volumeInBillions": null,
+    "percentPercentile1": null,
+    "percentPercentile25": null,
+    "percentPercentile75": null,
+    "percentPercentile99": null,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": 1.27165217,
+    "average30day": 3.99556,
+    "average90day": 3.94614,
+    "average180day": 3.81544,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-16:TGCR",
+    "effectiveDate": "2026-12-16",
+    "rateType": "TGCR",
+    "percentRate": 4.15,
+    "volumeInBillions": 1311,
+    "percentPercentile1": 4.07,
+    "percentPercentile25": 4.15,
+    "percentPercentile75": 4.16,
+    "percentPercentile99": 4.21,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-16:SOFRAI",
+    "effectiveDate": "2026-12-16",
+    "rateType": "SOFRAI",
+    "percentRate": null,
+    "volumeInBillions": null,
+    "percentPercentile1": null,
+    "percentPercentile25": null,
+    "percentPercentile75": null,
+    "percentPercentile99": null,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": 1.27150454,
+    "average30day": 3.9872,
+    "average90day": 3.94244,
+    "average180day": 3.81226,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-16:SOFR",
+    "effectiveDate": "2026-12-16",
+    "rateType": "SOFR",
+    "percentRate": 4.18,
+    "volumeInBillions": 3297,
+    "percentPercentile1": 4.12,
+    "percentPercentile25": 4.15,
+    "percentPercentile75": 4.23,
+    "percentPercentile99": 4.25,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-16:OBFR",
+    "effectiveDate": "2026-12-16",
+    "rateType": "OBFR",
+    "percentRate": 4.13,
+    "volumeInBillions": 165,
+    "percentPercentile1": 4.03,
+    "percentPercentile25": 4.13,
+    "percentPercentile75": 4.14,
+    "percentPercentile99": 4.2,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-16:EFFR",
+    "effectiveDate": "2026-12-16",
+    "rateType": "EFFR",
+    "percentRate": 4.14,
+    "volumeInBillions": 82,
+    "percentPercentile1": 4.11,
+    "percentPercentile25": 4.13,
+    "percentPercentile75": 4.15,
+    "percentPercentile99": 4.2,
+    "targetRateFrom": 4.0,
+    "targetRateTo": 4.25,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-16:BGCR",
+    "effectiveDate": "2026-12-16",
+    "rateType": "BGCR",
+    "percentRate": 4.15,
+    "volumeInBillions": 1345,
+    "percentPercentile1": 4.07,
+    "percentPercentile25": 4.15,
+    "percentPercentile75": 4.16,
+    "percentPercentile99": 4.21,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-15:TGCR",
+    "effectiveDate": "2026-12-15",
+    "rateType": "TGCR",
+    "percentRate": 4.17,
+    "volumeInBillions": 1300,
+    "percentPercentile1": 4.09,
+    "percentPercentile25": 4.17,
+    "percentPercentile75": 4.18,
+    "percentPercentile99": 4.19,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-15:SOFRAI",
+    "effectiveDate": "2026-12-15",
+    "rateType": "SOFRAI",
+    "percentRate": null,
+    "volumeInBillions": null,
+    "percentPercentile1": null,
+    "percentPercentile25": null,
+    "percentPercentile75": null,
+    "percentPercentile99": null,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": 1.27135621,
+    "average30day": 3.97717,
+    "average90day": 3.93593,
+    "average180day": 3.80897,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-15:SOFR",
+    "effectiveDate": "2026-12-15",
+    "rateType": "SOFR",
+    "percentRate": 4.2,
+    "volumeInBillions": 3336,
+    "percentPercentile1": 4.1,
+    "percentPercentile25": 4.17,
+    "percentPercentile75": 4.25,
+    "percentPercentile99": 4.27,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-15:OBFR",
+    "effectiveDate": "2026-12-15",
+    "rateType": "OBFR",
+    "percentRate": 4.13,
+    "volumeInBillions": 165,
+    "percentPercentile1": 4.05,
+    "percentPercentile25": 4.13,
+    "percentPercentile75": 4.14,
+    "percentPercentile99": 4.2,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-15:EFFR",
+    "effectiveDate": "2026-12-15",
+    "rateType": "EFFR",
+    "percentRate": 4.14,
+    "volumeInBillions": 87,
+    "percentPercentile1": 4.11,
+    "percentPercentile25": 4.13,
+    "percentPercentile75": 4.15,
+    "percentPercentile99": 4.2,
+    "targetRateFrom": 4.0,
+    "targetRateTo": 4.25,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-15:BGCR",
+    "effectiveDate": "2026-12-15",
+    "rateType": "BGCR",
+    "percentRate": 4.17,
+    "volumeInBillions": 1334,
+    "percentPercentile1": 4.09,
+    "percentPercentile25": 4.17,
+    "percentPercentile75": 4.18,
+    "percentPercentile99": 4.23,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-14:TGCR",
+    "effectiveDate": "2026-12-14",
+    "rateType": "TGCR",
+    "percentRate": 4.12,
+    "volumeInBillions": 1307,
+    "percentPercentile1": 4.05,
+    "percentPercentile25": 4.12,
+    "percentPercentile75": 4.13,
+    "percentPercentile99": 4.14,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-14:SOFRAI",
+    "effectiveDate": "2026-12-14",
+    "rateType": "SOFRAI",
+    "percentRate": null,
+    "volumeInBillions": null,
+    "percentPercentile1": null,
+    "percentPercentile25": null,
+    "percentPercentile75": null,
+    "percentPercentile99": null,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": 1.27121002,
+    "average30day": 3.96913,
+    "average90day": 3.93032,
+    "average180day": 3.80609,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-14:SOFR",
+    "effectiveDate": "2026-12-14",
+    "rateType": "SOFR",
+    "percentRate": 4.14,
+    "volumeInBillions": 3270,
+    "percentPercentile1": 4.09,
+    "percentPercentile25": 4.12,
+    "percentPercentile75": 4.19,
+    "percentPercentile99": 4.22,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-14:OBFR",
+    "effectiveDate": "2026-12-14",
+    "rateType": "OBFR",
+    "percentRate": 4.13,
+    "volumeInBillions": 182,
+    "percentPercentile1": 4.03,
+    "percentPercentile25": 4.12,
+    "percentPercentile75": 4.14,
+    "percentPercentile99": 4.2,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-14:EFFR",
+    "effectiveDate": "2026-12-14",
+    "rateType": "EFFR",
+    "percentRate": 4.14,
+    "volumeInBillions": 87,
+    "percentPercentile1": 4.11,
+    "percentPercentile25": 4.13,
+    "percentPercentile75": 4.15,
+    "percentPercentile99": 4.2,
+    "targetRateFrom": 4.0,
+    "targetRateTo": 4.25,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-14:BGCR",
+    "effectiveDate": "2026-12-14",
+    "rateType": "BGCR",
+    "percentRate": 4.12,
+    "volumeInBillions": 1334,
+    "percentPercentile1": 4.05,
+    "percentPercentile25": 4.12,
+    "percentPercentile75": 4.13,
+    "percentPercentile99": 4.18,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  },
+  {
+    "recordId": "2026-12-11:TGCR",
+    "effectiveDate": "2026-12-11",
+    "rateType": "TGCR",
+    "percentRate": 4.1,
+    "volumeInBillions": 1298,
+    "percentPercentile1": 4.04,
+    "percentPercentile25": 4.1,
+    "percentPercentile75": 4.11,
+    "percentPercentile99": 4.16,
+    "targetRateFrom": null,
+    "targetRateTo": null,
+    "sofrIndex": null,
+    "average30day": null,
+    "average90day": null,
+    "average180day": null,
+    "revisionIndicator": null,
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates",
+    "scrapedAt": "2026-12-17T17:59:02.168892+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'nyfed-reference-rates-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

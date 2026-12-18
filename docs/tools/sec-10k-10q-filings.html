@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC EDGAR 10-K / 10-Q Public Earnings Filings — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR annual and quarterly periodic filings (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) directly from the official SEC EDGAR Full-Text Search (EFTS) API with CIK, ticker, SIC codes, business/incorporation states, period ending dates, and direct EDGAR filing URLs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-10k-10q-filings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC EDGAR 10-K / 10-Q Public Earnings Filings — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR annual and quarterly periodic filings (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) directly from the official SEC EDGAR Full-Text Search (EFTS) API with CIK, ticker, SIC codes, business/incorporation states, period ending dates, and direct EDGAR filing URLs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-10k-10q-filings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC EDGAR 10-K / 10-Q Public Earnings Filings — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR annual and quarterly periodic filings (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) directly from the official SEC EDGAR Full-Text Search (EFTS) API with CIK, ticker, SIC codes, business/incorporation states, period ending dates, and direct EDGAR filing URLs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC EDGAR 10-K / 10-Q Public Earnings Filings",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR annual and quarterly periodic filings (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) directly from the official SEC EDGAR Full-Text Search (EFTS) API with CIK, ticker, SIC codes, business/incorporation states, period ending dates, and direct EDGAR filing URLs.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-10k-10q-filings.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-10k-10q-filings"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC EDGAR 10-K / 10-Q Public Earnings Filings cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC EDGAR 10-K / 10-Q Public Earnings Filings directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-10k-10q-filings straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">64 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-10k-10q-filings</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC EDGAR 10-K / 10-Q Public Earnings Filings</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR annual and quarterly periodic filings (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) directly from the official SEC EDGAR Full-Text Search (EFTS) API with CIK, ticker, SIC codes, business/incorporation states, period ending dates, and direct EDGAR filing URLs.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-10k-10q-filings" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-10k-10q-filings</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>All Periodic Filing Forms — Query ALL_PERIODIC (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F) together or isolate original 10-K, 10-Q, or 20-F reports with server-side amendment exclusion.</li><li>Primary Document Selection &amp; Accession Deduplication — Ranks matched hits by primary filing document (file_type == formType, lowest sequence) and deduplicates by accessionNumber across EFTS pages.</li><li>Clean Entity, Ticker &amp; Jurisdiction Parsing — Parses SEC display_names into entityName, primary ticker, and 10-digit zero-padded cik alongside sicCodes, bizLocations, bizStates, incStates, and periodEnding.</li><li>Full-Text Disclosure Search &amp; SEC Rate Guard — Search inside filings for keywords such as &#x27;artificial intelligence&#x27;, &#x27;tariff&#x27;, &#x27;cybersecurity&#x27;, or &#x27;going concern&#x27;, with ~5 req/s throttling and direct filingUrl / edgarIndexUrl links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-10k-10q-filings</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>accessionNumber</th><th>formType</th><th>entityName</th><th>ticker</th><th>fileDate</th><th>periodEnding</th><th>bizLocations</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="0002159541-26-000051">0002159541-26-000051</td><td class="cell-truncate" title="10-Q">10-Q</td><td class="cell-truncate" title="ALEXANDER TECH CORP">ALEXANDER TECH CORP</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-07-31">2026-07-31</td><td class="cell-truncate" title="San Jose, CA">San Jose, CA</td></tr>
+<tr><td class="cell-truncate" title="0001974793-26-000018">0001974793-26-000018</td><td class="cell-truncate" title="10-K">10-K</td><td class="cell-truncate" title="Oaktree Gardens OLP, LLC">Oaktree Gardens OLP, LLC</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Los Angeles, CA">Los Angeles, CA</td></tr>
+<tr><td class="cell-truncate" title="0001872371-26-000019">0001872371-26-000019</td><td class="cell-truncate" title="10-K">10-K</td><td class="cell-truncate" title="Oaktree Strategic Credit Fund">Oaktree Strategic Credit Fund</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Los Angeles, CA">Los Angeles, CA</td></tr>
+<tr><td class="cell-truncate" title="0001467373-26-000057">0001467373-26-000057</td><td class="cell-truncate" title="10-Q">10-Q</td><td class="cell-truncate" title="Accenture plc">Accenture plc</td><td class="cell-truncate" title="ACN">ACN</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Dublin, L2">Dublin, L2</td></tr>
+<tr><td class="cell-truncate" title="0001213900-26-130265">0001213900-26-130265</td><td class="cell-truncate" title="10-K">10-K</td><td class="cell-truncate" title="NEUROONE MEDICAL TECHNOLOGIES Corp">NEUROONE MEDICAL TECHNOLOGIES Corp</td><td class="cell-truncate" title="NMTC">NMTC</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Eden Prairie, MN">Eden Prairie, MN</td></tr>
+<tr><td class="cell-truncate" title="0001104659-26-138268">0001104659-26-138268</td><td class="cell-truncate" title="10-K">10-K</td><td class="cell-truncate" title="DEERE &amp; CO">DEERE &amp; CO</td><td class="cell-truncate" title="DE">DE</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-11-01">2026-11-01</td><td class="cell-truncate" title="Moline, IL">Moline, IL</td></tr>
+<tr><td class="cell-truncate" title="0001104659-26-138101">0001104659-26-138101</td><td class="cell-truncate" title="20-F">20-F</td><td class="cell-truncate" title="Arqit Quantum Inc.">Arqit Quantum Inc.</td><td class="cell-truncate" title="ARQQ">ARQQ</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="London, X0">London, X0</td></tr>
+<tr><td class="cell-truncate" title="0001730168-26-000094">0001730168-26-000094</td><td class="cell-truncate" title="10-K">10-K</td><td class="cell-truncate" title="Broadcom Inc.">Broadcom Inc.</td><td class="cell-truncate" title="AVGO">AVGO</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="2026-11-01">2026-11-01</td><td class="cell-truncate" title="Palo Alto, CA">Palo Alto, CA</td></tr>
+<tr><td class="cell-truncate" title="0001683168-26-009582">0001683168-26-009582</td><td class="cell-truncate" title="10-Q">10-Q</td><td class="cell-truncate" title="Natics Corp.">Natics Corp.</td><td class="cell-truncate" title="NTCS">NTCS</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="2026-10-31">2026-10-31</td><td class="cell-truncate" title="Shenzhen">Shenzhen</td></tr>
+<tr><td class="cell-truncate" title="0001683168-26-009556">0001683168-26-009556</td><td class="cell-truncate" title="10-Q">10-Q</td><td class="cell-truncate" title="Somitos Corp.">Somitos Corp.</td><td class="cell-truncate" title="SMIO">SMIO</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="2026-11-30">2026-11-30</td><td class="cell-truncate" title="Tbilisi">Tbilisi</td></tr>
+<tr><td class="cell-truncate" title="0001628280-26-079773">0001628280-26-079773</td><td class="cell-truncate" title="10-K">10-K</td><td class="cell-truncate" title="Veradigm Inc.">Veradigm Inc.</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="2025-12-31">2025-12-31</td><td class="cell-truncate" title="Chicago, IL">Chicago, IL</td></tr>
+<tr><td class="cell-truncate" title="0001493152-26-056963">0001493152-26-056963</td><td class="cell-truncate" title="10-Q">10-Q</td><td class="cell-truncate" title="Sports Entertainment Gaming Global Corp">Sports Entertainment Gaming Global Corp</td><td class="cell-truncate" title="SEGG">SEGG</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="2026-09-30">2026-09-30</td><td class="cell-truncate" title="Ft. Worth, TX">Ft. Worth, TX</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;0002159541-26-000051:alexander_atc6-10q.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0002159541-26-000051&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001347491&quot;,
+    &quot;entityName&quot;: &quot;ALEXANDER TECH CORP&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-07-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;6770&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;San Jose, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-Q&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/alexander_atc6-10q.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/0002159541-26-000051-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001974793-26-000018:olp-20260930.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001974793-26-000018&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001974793&quot;,
+    &quot;entityName&quot;: &quot;Oaktree Gardens OLP, LLC&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-09-30&quot;,
+    &quot;sicCodes&quot;: [],
+    &quot;bizLocations&quot;: [
+      &quot;Los Angeles, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1974793/000197479326000018/olp-20260930.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1974793/000197479326000018/0001974793-26-000018-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001872371-26-000019:oscf-20260930.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001872371-26-000019&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001872371&quot;,
+    &quot;entityName&quot;: &quot;Oaktree Strategic Credit Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-09-30&quot;,
+    &quot;sicCodes&quot;: [],
+    &quot;bizLocations&quot;: [
+      &quot;Los Angeles, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [],
+    &quot;fileDescription&quot;: &quot;10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872371/000187237126000019/oscf-20260930.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872371/000187237126000019/0001872371-26-000019-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001467373-26-000057:acn-20261130.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001467373-26-000057&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001467373&quot;,
+    &quot;entityName&quot;: &quot;Accenture plc&quot;,
+    &quot;ticker&quot;: &quot;ACN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-11-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7389&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Dublin, L2&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;L2&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;L2&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-Q&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/0001467373-26-000057-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001213900-26-130265:ea0314621-10k_neuroone.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130265&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001500198&quot;,
+    &quot;entityName&quot;: &quot;NEUROONE MEDICAL TECHNOLOGIES Corp&quot;,
+    &quot;ticker&quot;: &quot;NMTC&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-09-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;3841&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Eden Prairie, MN&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;MN&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;ANNUAL REPORT&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1500198/000121390026130265/ea0314621-10k_neuroone.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1500198/000121390026130265/0001213900-26-130265-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001104659-26-138268:de-20261101x10k.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001104659-26-138268&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0000315189&quot;,
+    &quot;entityName&quot;: &quot;DEERE &amp; CO&quot;,
+    &quot;ticker&quot;: &quot;DE&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-11-01&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;3523&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Moline, IL&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;IL&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/de-20261101x10k.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/0001104659-26-138268-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001104659-26-138101:arqq-20260930x20f.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001104659-26-138101&quot;,
+    &quot;formType&quot;: &quot;20-F&quot;,
+    &quot;cik&quot;: &quot;0001859690&quot;,
+    &quot;entityName&quot;: &quot;Arqit Quantum Inc.&quot;,
+    &quot;ticker&quot;: &quot;ARQQ&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;periodEnding&quot;: &quot;2026-09-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7372&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;London, X0&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;X0&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;E9&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;20-F&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1859690/000110465926138101/arqq-20260930x20f.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1859690/000110465926138101/0001104659-26-138101-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001730168-26-000094:avgo-20261101.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001730168-26-000094&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001730168&quot;,
+    &quot;entityName&quot;: &quot;Broadcom Inc.&quot;,
+    &quot;ticker&quot;: &quot;AVGO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-11-01&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;3674&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Palo Alto, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [],
+    &quot;fileDescription&quot;: &quot;10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/0001730168-26-000094-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001683168-26-009582:natics_10q-103126.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009582&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001933359&quot;,
+    &quot;entityName&quot;: &quot;Natics Corp.&quot;,
+    &quot;ticker&quot;: &quot;NTCS&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-10-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7374&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Shenzhen&quot;
+    ],
+    &quot;bizStates&quot;: [],
+    &quot;incStates&quot;: [
+      &quot;WY&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;FORM 10-Q FOR OCT 2026&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1933359/000168316826009582/natics_10q-103126.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1933359/000168316826009582/0001683168-26-009582-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001683168-26-009556:somitos_10q-113026.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009556&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0002074643&quot;,
+    &quot;entityName&quot;: &quot;Somitos Corp.&quot;,
+    &quot;ticker&quot;: &quot;SMIO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-11-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;8200&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Tbilisi&quot;
+    ],
+    &quot;bizStates&quot;: [],
+    &quot;incStates&quot;: [
+      &quot;WY&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;FORM 10-Q FOR NOV 2026&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2074643/000168316826009556/somitos_10q-113026.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2074643/000168316826009556/0001683168-26-009556-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001628280-26-079773:mdrx-20251231.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001628280-26-079773&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001124804&quot;,
+    &quot;entityName&quot;: &quot;Veradigm Inc.&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2025-12-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7373&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Chicago, IL&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;IL&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1124804/000162828026079773/mdrx-20251231.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1124804/000162828026079773/0001628280-26-079773-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001493152-26-056963:form10-q.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056963&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001673481&quot;,
+    &quot;entityName&quot;: &quot;Sports Entertainment Gaming Global Corp&quot;,
+    &quot;ticker&quot;: &quot;SEGG&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-09-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7372&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Ft. Worth, TX&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;TX&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-Q&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1673481/000149315226056963/form10-q.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1673481/000149315226056963/0001493152-26-056963-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001493152-26-056935:form10-ka.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056935&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;cik&quot;: &quot;0002076192&quot;,
+    &quot;entityName&quot;: &quot;Westin Acquisition Corp&quot;,
+    &quot;ticker&quot;: &quot;WSTN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-06-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;8011&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Singapore&quot;
+    ],
+    &quot;bizStates&quot;: [],
+    &quot;incStates&quot;: [
+      &quot;E9&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-K/A&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2076192/000149315226056935/form10-ka.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2076192/000149315226056935/0001493152-26-056935-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001477932-26-007593:qtzm_10ka.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001477932-26-007593&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;cik&quot;: &quot;0001663038&quot;,
+    &quot;entityName&quot;: &quot;Quantum Genesis AI Corp.&quot;,
+    &quot;ticker&quot;: &quot;QGAI&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-07-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;2860&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;San Diego, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;NV&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;FORM 10-K/A&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1663038/000147793226007593/qtzm_10ka.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1663038/000147793226007593/0001477932-26-007593-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001477932-26-007581:kcrd_10q.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001477932-26-007581&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001696025&quot;,
+    &quot;entityName&quot;: &quot;Kindcard, Inc.&quot;,
+    &quot;ticker&quot;: &quot;KCRD&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-10-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;5940&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Boca Raton, FL&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;FL&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;NV&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;FORM 10-Q&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1696025/000147793226007581/kcrd_10q.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1696025/000147793226007581/0001477932-26-007581-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001213900-26-130193:ea0315520-10ka1_biorestor.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130193&quot;,
+    &quot;formType&quot;: &quot;10-K/A&quot;,
+    &quot;cik&quot;: &quot;0001505497&quot;,
+    &quot;entityName&quot;: &quot;BioRestorative Therapies, Inc.&quot;,
+    &quot;ticker&quot;: &quot;BRTX&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2025-12-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;8090&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Melville, NY&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;NY&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;NV&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;AMENDMENT NO. 1 TO FORM 10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1505497/000121390026130193/ea0315520-10ka1_biorestor.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1505497/000121390026130193/0001213900-26-130193-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001193125-26-498520:lesl-20261003.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001193125-26-498520&quot;,
+    &quot;formType&quot;: &quot;10-K&quot;,
+    &quot;cik&quot;: &quot;0001821806&quot;,
+    &quot;entityName&quot;: &quot;Leslie&#x27;s, Inc.&quot;,
+    &quot;ticker&quot;: &quot;LESLQ&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-10-03&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;5990&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Phoenix, AZ&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;AZ&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;10-K&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1821806/000119312526498520/lesl-20261003.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1821806/000119312526498520/0001193125-26-498520-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001096906-26-002010:bkuh-20260430_10q.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001096906-26-002010&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001440153&quot;,
+    &quot;entityName&quot;: &quot;Bakhu Holdings, Corp.&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-04-30&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;6794&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Long Beach, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;NV&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;BAKHU HOLDINGS, CORP. - FORM 10-Q SEC FILING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1440153/000109690626002010/bkuh-20260430_10q.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1440153/000109690626002010/0001096906-26-002010-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001096906-26-002009:bkuh-20260131_10q.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001096906-26-002009&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001440153&quot;,
+    &quot;entityName&quot;: &quot;Bakhu Holdings, Corp.&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2026-01-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;6794&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Long Beach, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;NV&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;BAKHU HOLDINGS, CORP. - FORM 10-Q SEC FILING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1440153/000109690626002009/bkuh-20260131_10q.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1440153/000109690626002009/0001096906-26-002009-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0001096906-26-002008:bkuh-20251031_10q.htm&quot;,
+    &quot;accessionNumber&quot;: &quot;0001096906-26-002008&quot;,
+    &quot;formType&quot;: &quot;10-Q&quot;,
+    &quot;cik&quot;: &quot;0001440153&quot;,
+    &quot;entityName&quot;: &quot;Bakhu Holdings, Corp.&quot;,
+    &quot;ticker&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;periodEnding&quot;: &quot;2025-10-31&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;6794&quot;
+    ],
+    &quot;bizLocations&quot;: [
+      &quot;Long Beach, CA&quot;
+    ],
+    &quot;bizStates&quot;: [
+      &quot;CA&quot;
+    ],
+    &quot;incStates&quot;: [
+      &quot;NV&quot;
+    ],
+    &quot;fileDescription&quot;: &quot;BAKHU HOLDINGS, CORP. - FORM 10-Q SEC FILING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1440153/000109690626002008/bkuh-20251031_10q.htm&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1440153/000109690626002008/0001096906-26-002008-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:34:24.940429+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-10k-10q-filings</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-10k-10q-filings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_PERIODIC&quot;, &quot;dateRange&quot;: &quot;30d&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;stateFilter&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_PERIODIC&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-10k-10q-filings&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_PERIODIC&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-10k-10q-filings&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-10k-10q-filings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_PERIODIC&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-10k-10q-filings&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-10k-10q-filings/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_PERIODIC&quot;,
+      &quot;dateRange&quot;: &quot;30d&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;stateFilter&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-10k-10q-filings&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-10k-10q-filings</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_PERIODIC">ALL_PERIODIC</td><td>SEC periodic filing form type to retrieve: &#x27;ALL_PERIODIC&#x27; (10-K, 10-K/A, 10-Q, 10-Q/A, 20-F), &#x27;10-K&#x27; (excluding amendments), &#x27;10-Q&#x27; (excluding amendments), or &#x27;20-F&#x27; (excluding amendments).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30d">30d</td><td>Lookback window relative to today (UTC) for SEC filing dates.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text query against SEC EDGAR filings (company name, ticker, or risk/MD&amp;A keywords such as &#x27;artificial intelligence&#x27;, &#x27;tariff&#x27;, &#x27;cybersecurity&#x27;, or &#x27;going concern&#x27;).</td></tr>
+<tr><td class="cell-mono">stateFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter US state or SEC EDGAR location code filter (e.g., &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;, &#x27;IL&#x27;, &#x27;DE&#x27;). Leave empty for all jurisdictions.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC EDGAR periodic filing records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized SEC EDGAR 10-K / 10-Q / 20-F filing record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC EDGAR 10-K / 10-Q Public Earnings Filings cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC EDGAR 10-K / 10-Q Public Earnings Filings directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-10k-10q-filings straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC EDGAR 10-K / 10-Q Public Earnings Filings</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-10k-10q-filings" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 64 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-xbrl-financial-facts.html">SEC EDGAR XBRL Company Facts &amp; Financials API</a></h3>
+    <p>Extract normalized SEC EDGAR XBRL company financial facts (revenue, net income, operating income, EPS, assets, cash) from official 10-K and 10-Q filings via data.sec.gov.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-xbrl-financial-facts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-xbrl-financial-facts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-8k-material-events.html">SEC Form 8-K Material Events, M&amp;A &amp; Exec Changes API</a></h3>
+    <p>Real-time SEC EDGAR Form 8-K extractor for material corporate events, M&amp;A agreements (Item 1.01/2.01), cybersecurity incidents (Item 1.05), executive changes (Item 5.02), and clean filing snippets by ticker or EFTS search.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-8k-material-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-8k-material-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Startup &amp; Funding</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-s1-ipo-filings.html">SEC EDGAR S-1 / F-1 IPO Registration Filings API</a></h3>
+    <p>Extract live US SEC EDGAR IPO registration statements and final prospectuses (S-1, S-1/A, F-1, F-1/A, 424B4) directly from the official SEC EDGAR EFTS API with CIK, ticker, SIC codes, business/incorporation states, and direct EDGAR filing URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-s1-ipo-filings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-s1-ipo-filings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 64 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "0002159541-26-000051:alexander_atc6-10q.htm",
+    "accessionNumber": "0002159541-26-000051",
+    "formType": "10-Q",
+    "cik": "0001347491",
+    "entityName": "ALEXANDER TECH CORP",
+    "ticker": null,
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-07-31",
+    "sicCodes": [
+      "6770"
+    ],
+    "bizLocations": [
+      "San Jose, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "10-Q",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/alexander_atc6-10q.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/0002159541-26-000051-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001974793-26-000018:olp-20260930.htm",
+    "accessionNumber": "0001974793-26-000018",
+    "formType": "10-K",
+    "cik": "0001974793",
+    "entityName": "Oaktree Gardens OLP, LLC",
+    "ticker": null,
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-09-30",
+    "sicCodes": [],
+    "bizLocations": [
+      "Los Angeles, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1974793/000197479326000018/olp-20260930.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1974793/000197479326000018/0001974793-26-000018-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001872371-26-000019:oscf-20260930.htm",
+    "accessionNumber": "0001872371-26-000019",
+    "formType": "10-K",
+    "cik": "0001872371",
+    "entityName": "Oaktree Strategic Credit Fund",
+    "ticker": null,
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-09-30",
+    "sicCodes": [],
+    "bizLocations": [
+      "Los Angeles, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [],
+    "fileDescription": "10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1872371/000187237126000019/oscf-20260930.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1872371/000187237126000019/0001872371-26-000019-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001467373-26-000057:acn-20261130.htm",
+    "accessionNumber": "0001467373-26-000057",
+    "formType": "10-Q",
+    "cik": "0001467373",
+    "entityName": "Accenture plc",
+    "ticker": "ACN",
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-11-30",
+    "sicCodes": [
+      "7389"
+    ],
+    "bizLocations": [
+      "Dublin, L2"
+    ],
+    "bizStates": [
+      "L2"
+    ],
+    "incStates": [
+      "L2"
+    ],
+    "fileDescription": "10-Q",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/0001467373-26-000057-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001213900-26-130265:ea0314621-10k_neuroone.htm",
+    "accessionNumber": "0001213900-26-130265",
+    "formType": "10-K",
+    "cik": "0001500198",
+    "entityName": "NEUROONE MEDICAL TECHNOLOGIES Corp",
+    "ticker": "NMTC",
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-09-30",
+    "sicCodes": [
+      "3841"
+    ],
+    "bizLocations": [
+      "Eden Prairie, MN"
+    ],
+    "bizStates": [
+      "MN"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "ANNUAL REPORT",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1500198/000121390026130265/ea0314621-10k_neuroone.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1500198/000121390026130265/0001213900-26-130265-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001104659-26-138268:de-20261101x10k.htm",
+    "accessionNumber": "0001104659-26-138268",
+    "formType": "10-K",
+    "cik": "0000315189",
+    "entityName": "DEERE & CO",
+    "ticker": "DE",
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-11-01",
+    "sicCodes": [
+      "3523"
+    ],
+    "bizLocations": [
+      "Moline, IL"
+    ],
+    "bizStates": [
+      "IL"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/de-20261101x10k.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/0001104659-26-138268-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001104659-26-138101:arqq-20260930x20f.htm",
+    "accessionNumber": "0001104659-26-138101",
+    "formType": "20-F",
+    "cik": "0001859690",
+    "entityName": "Arqit Quantum Inc.",
+    "ticker": "ARQQ",
+    "fileDate": "2026-12-17",
+    "periodEnding": "2026-09-30",
+    "sicCodes": [
+      "7372"
+    ],
+    "bizLocations": [
+      "London, X0"
+    ],
+    "bizStates": [
+      "X0"
+    ],
+    "incStates": [
+      "E9"
+    ],
+    "fileDescription": "20-F",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1859690/000110465926138101/arqq-20260930x20f.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1859690/000110465926138101/0001104659-26-138101-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001730168-26-000094:avgo-20261101.htm",
+    "accessionNumber": "0001730168-26-000094",
+    "formType": "10-K",
+    "cik": "0001730168",
+    "entityName": "Broadcom Inc.",
+    "ticker": "AVGO",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-11-01",
+    "sicCodes": [
+      "3674"
+    ],
+    "bizLocations": [
+      "Palo Alto, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [],
+    "fileDescription": "10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/0001730168-26-000094-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001683168-26-009582:natics_10q-103126.htm",
+    "accessionNumber": "0001683168-26-009582",
+    "formType": "10-Q",
+    "cik": "0001933359",
+    "entityName": "Natics Corp.",
+    "ticker": "NTCS",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-10-31",
+    "sicCodes": [
+      "7374"
+    ],
+    "bizLocations": [
+      "Shenzhen"
+    ],
+    "bizStates": [],
+    "incStates": [
+      "WY"
+    ],
+    "fileDescription": "FORM 10-Q FOR OCT 2026",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1933359/000168316826009582/natics_10q-103126.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1933359/000168316826009582/0001683168-26-009582-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001683168-26-009556:somitos_10q-113026.htm",
+    "accessionNumber": "0001683168-26-009556",
+    "formType": "10-Q",
+    "cik": "0002074643",
+    "entityName": "Somitos Corp.",
+    "ticker": "SMIO",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-11-30",
+    "sicCodes": [
+      "8200"
+    ],
+    "bizLocations": [
+      "Tbilisi"
+    ],
+    "bizStates": [],
+    "incStates": [
+      "WY"
+    ],
+    "fileDescription": "FORM 10-Q FOR NOV 2026",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2074643/000168316826009556/somitos_10q-113026.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/2074643/000168316826009556/0001683168-26-009556-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001628280-26-079773:mdrx-20251231.htm",
+    "accessionNumber": "0001628280-26-079773",
+    "formType": "10-K",
+    "cik": "0001124804",
+    "entityName": "Veradigm Inc.",
+    "ticker": null,
+    "fileDate": "2026-12-16",
+    "periodEnding": "2025-12-31",
+    "sicCodes": [
+      "7373"
+    ],
+    "bizLocations": [
+      "Chicago, IL"
+    ],
+    "bizStates": [
+      "IL"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1124804/000162828026079773/mdrx-20251231.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1124804/000162828026079773/0001628280-26-079773-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001493152-26-056963:form10-q.htm",
+    "accessionNumber": "0001493152-26-056963",
+    "formType": "10-Q",
+    "cik": "0001673481",
+    "entityName": "Sports Entertainment Gaming Global Corp",
+    "ticker": "SEGG",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-09-30",
+    "sicCodes": [
+      "7372"
+    ],
+    "bizLocations": [
+      "Ft. Worth, TX"
+    ],
+    "bizStates": [
+      "TX"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "10-Q",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1673481/000149315226056963/form10-q.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1673481/000149315226056963/0001493152-26-056963-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001493152-26-056935:form10-ka.htm",
+    "accessionNumber": "0001493152-26-056935",
+    "formType": "10-K/A",
+    "cik": "0002076192",
+    "entityName": "Westin Acquisition Corp",
+    "ticker": "WSTN",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-06-30",
+    "sicCodes": [
+      "8011"
+    ],
+    "bizLocations": [
+      "Singapore"
+    ],
+    "bizStates": [],
+    "incStates": [
+      "E9"
+    ],
+    "fileDescription": "10-K/A",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2076192/000149315226056935/form10-ka.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/2076192/000149315226056935/0001493152-26-056935-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001477932-26-007593:qtzm_10ka.htm",
+    "accessionNumber": "0001477932-26-007593",
+    "formType": "10-K/A",
+    "cik": "0001663038",
+    "entityName": "Quantum Genesis AI Corp.",
+    "ticker": "QGAI",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-07-31",
+    "sicCodes": [
+      "2860"
+    ],
+    "bizLocations": [
+      "San Diego, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [
+      "NV"
+    ],
+    "fileDescription": "FORM 10-K/A",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1663038/000147793226007593/qtzm_10ka.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1663038/000147793226007593/0001477932-26-007593-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001477932-26-007581:kcrd_10q.htm",
+    "accessionNumber": "0001477932-26-007581",
+    "formType": "10-Q",
+    "cik": "0001696025",
+    "entityName": "Kindcard, Inc.",
+    "ticker": "KCRD",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-10-31",
+    "sicCodes": [
+      "5940"
+    ],
+    "bizLocations": [
+      "Boca Raton, FL"
+    ],
+    "bizStates": [
+      "FL"
+    ],
+    "incStates": [
+      "NV"
+    ],
+    "fileDescription": "FORM 10-Q",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1696025/000147793226007581/kcrd_10q.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1696025/000147793226007581/0001477932-26-007581-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001213900-26-130193:ea0315520-10ka1_biorestor.htm",
+    "accessionNumber": "0001213900-26-130193",
+    "formType": "10-K/A",
+    "cik": "0001505497",
+    "entityName": "BioRestorative Therapies, Inc.",
+    "ticker": "BRTX",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2025-12-31",
+    "sicCodes": [
+      "8090"
+    ],
+    "bizLocations": [
+      "Melville, NY"
+    ],
+    "bizStates": [
+      "NY"
+    ],
+    "incStates": [
+      "NV"
+    ],
+    "fileDescription": "AMENDMENT NO. 1 TO FORM 10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1505497/000121390026130193/ea0315520-10ka1_biorestor.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1505497/000121390026130193/0001213900-26-130193-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001193125-26-498520:lesl-20261003.htm",
+    "accessionNumber": "0001193125-26-498520",
+    "formType": "10-K",
+    "cik": "0001821806",
+    "entityName": "Leslie's, Inc.",
+    "ticker": "LESLQ",
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-10-03",
+    "sicCodes": [
+      "5990"
+    ],
+    "bizLocations": [
+      "Phoenix, AZ"
+    ],
+    "bizStates": [
+      "AZ"
+    ],
+    "incStates": [
+      "DE"
+    ],
+    "fileDescription": "10-K",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526498520/lesl-20261003.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526498520/0001193125-26-498520-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001096906-26-002010:bkuh-20260430_10q.htm",
+    "accessionNumber": "0001096906-26-002010",
+    "formType": "10-Q",
+    "cik": "0001440153",
+    "entityName": "Bakhu Holdings, Corp.",
+    "ticker": null,
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-04-30",
+    "sicCodes": [
+      "6794"
+    ],
+    "bizLocations": [
+      "Long Beach, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [
+      "NV"
+    ],
+    "fileDescription": "BAKHU HOLDINGS, CORP. - FORM 10-Q SEC FILING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1440153/000109690626002010/bkuh-20260430_10q.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1440153/000109690626002010/0001096906-26-002010-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001096906-26-002009:bkuh-20260131_10q.htm",
+    "accessionNumber": "0001096906-26-002009",
+    "formType": "10-Q",
+    "cik": "0001440153",
+    "entityName": "Bakhu Holdings, Corp.",
+    "ticker": null,
+    "fileDate": "2026-12-16",
+    "periodEnding": "2026-01-31",
+    "sicCodes": [
+      "6794"
+    ],
+    "bizLocations": [
+      "Long Beach, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [
+      "NV"
+    ],
+    "fileDescription": "BAKHU HOLDINGS, CORP. - FORM 10-Q SEC FILING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1440153/000109690626002009/bkuh-20260131_10q.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1440153/000109690626002009/0001096906-26-002009-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  },
+  {
+    "recordId": "0001096906-26-002008:bkuh-20251031_10q.htm",
+    "accessionNumber": "0001096906-26-002008",
+    "formType": "10-Q",
+    "cik": "0001440153",
+    "entityName": "Bakhu Holdings, Corp.",
+    "ticker": null,
+    "fileDate": "2026-12-16",
+    "periodEnding": "2025-10-31",
+    "sicCodes": [
+      "6794"
+    ],
+    "bizLocations": [
+      "Long Beach, CA"
+    ],
+    "bizStates": [
+      "CA"
+    ],
+    "incStates": [
+      "NV"
+    ],
+    "fileDescription": "BAKHU HOLDINGS, CORP. - FORM 10-Q SEC FILING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1440153/000109690626002008/bkuh-20251031_10q.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1440153/000109690626002008/0001096906-26-002008-index.htm",
+    "scrapedAt": "2026-12-17T16:34:24.940429+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-10k-10q-filings-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+{
+  "id": "a28e6ih4-4i4h-v4gi-w0gi-88ihhddd8888",
+  "name": "88 - OpenFDA Device PMA Approvals + UDI/GUDID MedTech Radar",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a88a8801-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 OpenFDA PMA & UDI Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-device-pma/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"decisionCodeFilter\": \"ALL\", \"searchQuery\": \"\", \"expeditedOnly\": false, \"dateRange\": \"3y\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a88a8801-1000-5000-8000-000000000002",
+      "name": "Fetch OpenFDA Device PMA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-device-udi/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"mriSafetyFilter\": \"ALL\", \"searchQuery\": \"\", \"commercialStatusFilter\": \"ALL\", \"rxOnly\": false, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a88a8801-1000-5000-8000-000000000003",
+      "name": "Fetch OpenFDA Device UDI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a88a8801-1000-5000-8000-000000000004",
+      "name": "Merge OpenFDA PMA + UDI",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.pmaNumber !== undefined) {\n    return {\n      json: {\n        feed: 'OpenFDA-Device-PMA',\n        recordKey: d.recordId || '',\n        headline: `[${d.decisionCode || ''} | ${d.recordId || ''}] ${d.tradeName || d.genericName || ''} \u2014 ${d.applicant || ''}`,\n        signalMetrics: `Committee: ${d.advisoryCommitteeDesc || d.advisoryCommittee || 'N/A'} | Product Code: ${d.productCode || ''} | Expedited: ${d.expeditedReviewFlag ? 'Yes' : 'No'}`,\n        scopeContext: `Supplement: ${d.supplementType || 'Original'} | Reason: ${d.supplementReason || 'N/A'}`,\n        highPriority: d.decisionCode === 'APPR' || Boolean(d.expeditedReviewFlag),\n        recordDate: d.decisionDate || '',\n        referenceUrl: d.fdaUrl || ''\n      }\n    };\n  }\n  const codes = Array.isArray(d.productCodes) ? d.productCodes.join(', ') : '';\n  return {\n    json: {\n      feed: 'OpenFDA-Device-UDI',\n      recordKey: d.recordKey || '',\n      headline: `[${d.mriSafety || 'UDI'}] ${d.brandName || ''} \u2014 ${d.companyName || ''}`,\n      signalMetrics: `Model: ${d.modelNumber || 'N/A'} | Status: ${d.commercialStatus || ''} | Rx: ${d.isRx ? 'Yes' : 'No'} | SingleUse: ${d.isSingleUse ? 'Yes' : 'No'}`,\n      scopeContext: `Product Codes: ${codes || 'N/A'} | Catalog: ${d.catalogNumber || 'N/A'}`,\n      highPriority: d.mriSafety === 'MR Unsafe' || d.mriSafety === 'MR Conditional' || Boolean(d.isRx),\n      recordDate: d.publicVersionDate || '',\n      referenceUrl: d.gudidUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a88a8801-1000-5000-8000-000000000005",
+      "name": "Normalize OpenFDA PMA & UDI MedTech Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a88a8801-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a88a8801-1000-5000-8000-000000000007",
+      "name": "Valid OpenFDA PMA or UDI Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "OpenFDA_PMA_UDI_MedTech",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a88a8801-1000-5000-8000-000000000008",
+      "name": "Log OpenFDA PMA & UDI to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#openfda-medtech-radar",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.signalMetrics} | ${$json.scopeContext} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a88a8801-1000-5000-8000-000000000009",
+      "name": "Alert #openfda-medtech-radar",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 OpenFDA PMA & UDI Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch OpenFDA Device PMA",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch OpenFDA Device UDI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OpenFDA Device PMA": {
+      "main": [
+        [
+          {
+            "node": "Merge OpenFDA PMA + UDI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OpenFDA Device UDI": {
+      "main": [
+        [
+          {
+            "node": "Merge OpenFDA PMA + UDI",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge OpenFDA PMA + UDI": {
+      "main": [
+        [
+          {
+            "node": "Normalize OpenFDA PMA & UDI MedTech Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize OpenFDA PMA & UDI MedTech Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid OpenFDA PMA or UDI Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid OpenFDA PMA or UDI Record": {
+      "main": [
+        [
+          {
+            "node": "Log OpenFDA PMA & UDI to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #openfda-medtech-radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a88a8801-6301-6301-d404-000000000088",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel US FDA openFDA Class III Premarket Approval (PMA) decisions + openFDA GUDID Unique Device Identification (UDI) MRI safety & commercial status records synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/openfda-device-pma"
+  },
+  "tags": [
+    {
+      "id": "a88a8801-5701-5000-8000-000000000001",
+      "name": "OpenFDA-PMA"
+    },
+    {
+      "id": "a88a8801-5701-5000-8000-000000000002",
+      "name": "OpenFDA-UDI"
+    },
+    {
+      "id": "a88a8801-5701-5000-8000-000000000003",
+      "name": "MedTech-GUDID"
+    },
+    {
+      "id": "a88a8801-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

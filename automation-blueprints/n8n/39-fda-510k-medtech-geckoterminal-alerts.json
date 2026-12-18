@@ -1,0 +1,338 @@
+{
+  "id": "d01b7465-17d0-5134-8134-39f2e7c1b039",
+  "name": "39 - FDA 510(k) MedTech Clearances + GeckoTerminal Multi-Chain DEX Alerts",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000001",
+      "name": "Every 6h FDA 510(k) & DEX Pool Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-device-510k/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"maxRecords\": 25, \"searchQuery\": \"\", \"advisoryCommittee\": \"\", \"countryCode\": \"\"}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000002",
+      "name": "Fetch FDA 510(k) Device Clearances",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~geckoterminal-dex-pools/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"mode\": \"TRENDING\", \"network\": \"ALL\", \"minLiquidityUsd\": 10000, \"minVolume24hUsd\": 5000, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000003",
+      "name": "Fetch GeckoTerminal Trending Pools",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000004",
+      "name": "Merge FDA 510(k) + GeckoTerminal",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.kNumber) {\n    const location = [d.city, d.state, d.countryCode].filter(Boolean).join(', ');\n    return {\n      json: {\n        feed: 'FDA-510k-Clearance',\n        recordKey: d.kNumber,\n        entityOrPair: d.applicant || 'Unknown Applicant',\n        titleOrPool: d.deviceName || '',\n        categoryOrNetwork: `${d.advisoryCommittee || ''} — ${d.advisoryCommitteeName || ''}`,\n        signalDetail: `Code: ${d.productCode || ''} | Contact: ${d.contactName || 'N/A'} | ${d.decisionDescription || ''} (${d.clearanceType || ''}) | ${location}`,\n        eventTimestamp: d.decisionDate || d.scrapedAt || '',\n        referenceUrl: d.fdaUrl || ''\n      }\n    };\n  }\n  const liq = Math.round(Number(d.liquidityUsd || 0));\n  const vol24 = Math.round(Number(d.volumeH24Usd || 0));\n  const chg24 = Number(d.priceChangeH24Pct || 0);\n  return {\n    json: {\n      feed: 'GeckoTerminal-DEX-Pool',\n      recordKey: d.poolId || d.poolAddress || '',\n      entityOrPair: `${d.baseSymbol || ''} (${d.baseName || ''})`,\n      titleOrPool: d.poolName || '',\n      categoryOrNetwork: `${d.networkId || ''} / ${d.dexName || d.dexId || ''}`,\n      signalDetail: `Price: $${d.baseTokenPriceUsd ?? 'N/A'} (24h: ${chg24}%) | Liq: $${liq.toLocaleString()} | 24h Vol: $${vol24.toLocaleString()} | Buys/Sells: ${d.buysH24 || 0}/${d.sellsH24 || 0}`,\n      eventTimestamp: d.poolCreatedAt || d.scrapedAt || '',\n      referenceUrl: d.geckoterminalUrl || ''\n    }\n  };\n});"
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000005",
+      "name": "Normalize MedTech & DEX Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "e39f4b01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000007",
+      "name": "Valid 510(k) or Pool Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "FDA_510k_GeckoTerminal_Signals",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000008",
+      "name": "Save Signals to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#medtech-dex-alerts",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.entityOrPair} | ${$json.titleOrPool} (${$json.categoryOrNetwork}) | ${$json.signalDetail} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "e39f4b01-1000-5000-8000-000000000009",
+      "name": "Alert #medtech-dex-alerts",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Every 6h FDA 510(k) & DEX Pool Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch FDA 510(k) Device Clearances",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch GeckoTerminal Trending Pools",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch FDA 510(k) Device Clearances": {
+      "main": [
+        [
+          {
+            "node": "Merge FDA 510(k) + GeckoTerminal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch GeckoTerminal Trending Pools": {
+      "main": [
+        [
+          {
+            "node": "Merge FDA 510(k) + GeckoTerminal",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge FDA 510(k) + GeckoTerminal": {
+      "main": [
+        [
+          {
+            "node": "Normalize MedTech & DEX Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize MedTech & DEX Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid 510(k) or Pool Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid 510(k) or Pool Record": {
+      "main": [
+        [
+          {
+            "node": "Save Signals to Google Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #medtech-dex-alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "f6a7b8c9-3902-5902-e19e-39a005c3d039",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Parallel 6-hour monitor combining US FDA 510(k) premarket medical device clearances via openFDA with multi-chain GeckoTerminal v2 trending DEX liquidity pools into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "f2a3b4c5-3902-5000-8000-000000000001",
+      "name": "OpenFDA-510k"
+    },
+    {
+      "id": "f2a3b4c5-3902-5000-8000-000000000002",
+      "name": "GeckoTerminal"
+    },
+    {
+      "id": "f2a3b4c5-3902-5000-8000-000000000003",
+      "name": "MedTech-DeFi"
+    },
+    {
+      "id": "f2a3b4c5-3902-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

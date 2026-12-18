@@ -1,0 +1,253 @@
+{
+  "id": "c24a0d98-40c9-5a67-14cd-32e570b4a732",
+  "name": "32 - NHTSA Vehicle Recalls & Safety Complaints Insurance Alerts",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "d32e6a01-1000-5000-8000-000000000001",
+      "name": "Daily 07:00 NHTSA Fleet Safety Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~nhtsa-vehicle-recalls/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dataType\": \"BOTH\", \"makes\": [\"TESLA\", \"FORD\", \"TOYOTA\"], \"models\": [], \"modelYears\": [2024, 2023], \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "d32e6a01-1000-5000-8000-000000000002",
+      "name": "Fetch NHTSA Recalls & Complaints",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  const comps = Array.isArray(d.components) ? d.components : [];\n  const isHighHazard = Boolean(d.parkIt) || Boolean(d.parkOutside) || Boolean(d.fire) || Boolean(d.crash) || Number(d.injuries || 0) > 0 || Number(d.deaths || 0) > 0;\n  const riskTier = isHighHazard ? 'HIGH-HAZARD' : (d.overTheAirUpdate ? 'OTA-REMEDY' : 'STANDARD');\n  return {\n    json: {\n      recordId: d.recordId || '',\n      recordType: d.recordType || 'RECALL',\n      campaignOrOdiNumber: d.campaignOrOdiNumber || '',\n      manufacturer: d.manufacturer || '',\n      make: d.make || '',\n      model: d.model || '',\n      modelYear: Number(d.modelYear || 0),\n      reportDate: d.reportDate || '',\n      components: comps.join('; '),\n      riskTier,\n      parkIt: Boolean(d.parkIt),\n      parkOutside: Boolean(d.parkOutside),\n      overTheAirUpdate: Boolean(d.overTheAirUpdate),\n      crash: Boolean(d.crash),\n      fire: Boolean(d.fire),\n      injuries: Number(d.injuries || 0),\n      deaths: Number(d.deaths || 0),\n      summary: (d.summary || '').slice(0, 260),\n      remedy: (d.remedy || '').slice(0, 220),\n      nhtsaUrl: d.nhtsaUrl || ''\n    }\n  };\n});"
+      },
+      "id": "d32e6a01-1000-5000-8000-000000000003",
+      "name": "Score Insurance Hazard Severity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "d32e6a01-1000-5000-8000-000000000004",
+              "leftValue": "={{ Boolean($json.campaignOrOdiNumber) && Boolean($json.nhtsaUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d32e6a01-1000-5000-8000-000000000005",
+      "name": "Valid NHTSA Safety Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "NHTSA_Recall_Insurance_Alerts",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "d32e6a01-1000-5000-8000-000000000006",
+      "name": "Log Fleet Safety to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#nhtsa-recall-insurance-alerts",
+          "mode": "name"
+        },
+        "text": "={{ `[NHTSA-${$json.riskTier}] ${$json.make} ${$json.model} (${$json.modelYear}) | ${$json.recordType} #${$json.campaignOrOdiNumber} | Component: ${$json.components || 'N/A'} | ParkIt: ${$json.parkIt} | ParkOutside: ${$json.parkOutside} | OTA: ${$json.overTheAirUpdate} | ${$json.nhtsaUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "d32e6a01-1000-5000-8000-000000000007",
+      "name": "Alert #nhtsa-recall-insurance-alerts",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1220,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 07:00 NHTSA Fleet Safety Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch NHTSA Recalls & Complaints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch NHTSA Recalls & Complaints": {
+      "main": [
+        [
+          {
+            "node": "Score Insurance Hazard Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Insurance Hazard Severity": {
+      "main": [
+        [
+          {
+            "node": "Valid NHTSA Safety Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid NHTSA Safety Record": {
+      "main": [
+        [
+          {
+            "node": "Log Fleet Safety to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #nhtsa-recall-insurance-alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "e7f8a9b0-3201-52f1-d427-32f338b6c432",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Monitors official US DOT NHTSA vehicle safety recalls and owner ODI complaints for insurtech underwriting and fleet risk management, scoring park-it, park-outside, fire/crash, and OTA remedy indicators into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/nhtsa-vehicle-recalls"
+  },
+  "tags": [
+    {
+      "id": "e5f6a7b8-3201-5000-8000-000000000001",
+      "name": "NHTSA"
+    },
+    {
+      "id": "e5f6a7b8-3201-5000-8000-000000000002",
+      "name": "InsurTech"
+    },
+    {
+      "id": "e5f6a7b8-3201-5000-8000-000000000003",
+      "name": "Fleet-Compliance"
+    },
+    {
+      "id": "e5f6a7b8-3201-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

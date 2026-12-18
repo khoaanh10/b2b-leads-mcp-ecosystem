@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-debt-auctions.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-debt-auctions.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "US Treasury Debt Auctions, Yields & Bid-to-Cover API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/treasury-debt-auctions.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/treasury-debt-auctions"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does US Treasury Debt Auctions, Yields & Bid-to-Cover API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect US Treasury Debt Auctions, Yields & Bid-to-Cover API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-debt-auctions straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">108 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>treasury-debt-auctions</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API</h1>
+      <p class="hero-subtitle">Extract live US Treasury securities auctions (Bills, Notes, Bonds, TIPS, FRNs, CMBs), CUSIPs, high/median yields, coupon rates, bid-to-cover demand ratios, and primary/indirect/direct bidder allocations via the official US Treasury Fiscal Data API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-debt-auctions" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/treasury-debt-auctions</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Full Treasury Security Coverage (Bill, Note, Bond, TIPS, FRN, CMB) — Filters Bill, Note, and Bond directly via security_type and maps TIPS, FRN, and CMB to Treasury&#x27;s inflation_index_security, floating_rate, and cash_management_bill_cmb flags.</li><li>Native Server-Side Filtering &amp; Constant-Page Pagination — Filters natively on record_date, cusip, and bid_to_cover_ratio with constant page[size] pagination and automatic recordId deduplication.</li><li>Bidder Allocation &amp; Yield Breakdown — Normalizes offeringAmountUsd, totalAcceptedUsd, totalTenderedUsd, bidToCoverRatio, highYieldPct, avgMedYieldPct, intRatePct, pricePer100, and primary/indirect/direct bidder acceptances.</li><li>Clean Type Normalization &amp; Retry Resilience — Coerces Fiscal Data &quot;null&quot; and &quot;N/A&quot; sentinels into proper nulls, parses reopening booleans and ISO dates, and enforces bounded retries on 429/5xx responses.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/treasury-debt-auctions</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>cusip</th><th>securityType</th><th>securityTerm</th><th>auctionDate</th><th>issueDate</th><th>offeringAmountUsd</th><th>bidToCoverRatio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="91282CRR4">91282CRR4</td><td class="cell-truncate" title="Note">Note</td><td class="cell-truncate" title="5-Year">5-Year</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td><td class="cell-truncate" title="2026-10-30">2026-10-30</td><td class="cell-truncate" title="26000000000.0">26000000000.0</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="912810UX4">912810UX4</td><td class="cell-truncate" title="Bond">Bond</td><td class="cell-truncate" title="19-Year 10-Month">19-Year 10-Month</td><td class="cell-truncate" title="2026-10-21">2026-10-21</td><td class="cell-truncate" title="2026-10-23">2026-10-23</td><td class="cell-truncate" title="13000000000.0">13000000000.0</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="912797TM9">912797TM9</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="13-Week">13-Week</td><td class="cell-truncate" title="2026-10-19">2026-10-19</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td><td class="cell-truncate" title="95000000000.0">95000000000.0</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="912797VA2">912797VA2</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="6-Week">6-Week</td><td class="cell-truncate" title="2026-10-20">2026-10-20</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td><td class="cell-truncate" title="95000000000.0">95000000000.0</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="912797WV5">912797WV5</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="26-Week">26-Week</td><td class="cell-truncate" title="2026-10-19">2026-10-19</td><td class="cell-truncate" title="2026-10-22">2026-10-22</td><td class="cell-truncate" title="82000000000.0">82000000000.0</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="912797WF0">912797WF0</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="8-Week">8-Week</td><td class="cell-truncate" title="2026-10-15">2026-10-15</td><td class="cell-truncate" title="2026-10-20">2026-10-20</td><td class="cell-truncate" title="105000000000.0">105000000000.0</td><td class="cell-truncate" title="2.26">2.26</td></tr>
+<tr><td class="cell-truncate" title="912797WZ6">912797WZ6</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="17-Week">17-Week</td><td class="cell-truncate" title="2026-10-14">2026-10-14</td><td class="cell-truncate" title="2026-10-20">2026-10-20</td><td class="cell-truncate" title="75000000000.0">75000000000.0</td><td class="cell-truncate" title="2.79">2.79</td></tr>
+<tr><td class="cell-truncate" title="912797VX2">912797VX2</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="4-Week">4-Week</td><td class="cell-truncate" title="2026-10-15">2026-10-15</td><td class="cell-truncate" title="2026-10-20">2026-10-20</td><td class="cell-truncate" title="110000000000.0">110000000000.0</td><td class="cell-truncate" title="2.56">2.56</td></tr>
+<tr><td class="cell-truncate" title="91282CRQ6">91282CRQ6</td><td class="cell-truncate" title="Note">Note</td><td class="cell-truncate" title="3-Year">3-Year</td><td class="cell-truncate" title="2026-10-06">2026-10-06</td><td class="cell-truncate" title="2026-10-15">2026-10-15</td><td class="cell-truncate" title="58000000000.0">58000000000.0</td><td class="cell-truncate" title="2.62">2.62</td></tr>
+<tr><td class="cell-truncate" title="91282CRF0">91282CRF0</td><td class="cell-truncate" title="Note">Note</td><td class="cell-truncate" title="9-Year 10-Month">9-Year 10-Month</td><td class="cell-truncate" title="2026-10-07">2026-10-07</td><td class="cell-truncate" title="2026-10-15">2026-10-15</td><td class="cell-truncate" title="39000000000.0">39000000000.0</td><td class="cell-truncate" title="2.77">2.77</td></tr>
+<tr><td class="cell-truncate" title="912797SU2">912797SU2</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="6-Week">6-Week</td><td class="cell-truncate" title="2026-10-13">2026-10-13</td><td class="cell-truncate" title="2026-10-15">2026-10-15</td><td class="cell-truncate" title="95000000000.0">95000000000.0</td><td class="cell-truncate" title="2.58">2.58</td></tr>
+<tr><td class="cell-truncate" title="912797UE5">912797UE5</td><td class="cell-truncate" title="Bill">Bill</td><td class="cell-truncate" title="26-Week">26-Week</td><td class="cell-truncate" title="2026-10-13">2026-10-13</td><td class="cell-truncate" title="2026-10-15">2026-10-15</td><td class="cell-truncate" title="82000000000.0">82000000000.0</td><td class="cell-truncate" title="2.76">2.76</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;91282CRR4:2026-10-30:2026-10-22&quot;,
+    &quot;cusip&quot;: &quot;91282CRR4&quot;,
+    &quot;securityType&quot;: &quot;Note&quot;,
+    &quot;securityTerm&quot;: &quot;5-Year&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-30&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-22&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-30&quot;,
+    &quot;maturityDate&quot;: &quot;2031-10-15&quot;,
+    &quot;reopening&quot;: false,
+    &quot;offeringAmountUsd&quot;: 26000000000.0,
+    &quot;totalAcceptedUsd&quot;: null,
+    &quot;totalTenderedUsd&quot;: null,
+    &quot;bidToCoverRatio&quot;: null,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: null,
+    &quot;primaryDealerAcceptedUsd&quot;: null,
+    &quot;indirectBidderAcceptedUsd&quot;: null,
+    &quot;directBidderAcceptedUsd&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912810UX4:2026-10-23:2026-10-21&quot;,
+    &quot;cusip&quot;: &quot;912810UX4&quot;,
+    &quot;securityType&quot;: &quot;Bond&quot;,
+    &quot;securityTerm&quot;: &quot;19-Year 10-Month&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-23&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-21&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-23&quot;,
+    &quot;maturityDate&quot;: &quot;2046-08-15&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 13000000000.0,
+    &quot;totalAcceptedUsd&quot;: null,
+    &quot;totalTenderedUsd&quot;: null,
+    &quot;bidToCoverRatio&quot;: null,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: 5.125,
+    &quot;pricePer100&quot;: null,
+    &quot;primaryDealerAcceptedUsd&quot;: null,
+    &quot;indirectBidderAcceptedUsd&quot;: null,
+    &quot;directBidderAcceptedUsd&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797TM9:2026-10-22:2026-10-19&quot;,
+    &quot;cusip&quot;: &quot;912797TM9&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;13-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-22&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-19&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-22&quot;,
+    &quot;maturityDate&quot;: &quot;2027-01-21&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 95000000000.0,
+    &quot;totalAcceptedUsd&quot;: null,
+    &quot;totalTenderedUsd&quot;: null,
+    &quot;bidToCoverRatio&quot;: null,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: null,
+    &quot;primaryDealerAcceptedUsd&quot;: null,
+    &quot;indirectBidderAcceptedUsd&quot;: null,
+    &quot;directBidderAcceptedUsd&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797VA2:2026-10-22:2026-10-20&quot;,
+    &quot;cusip&quot;: &quot;912797VA2&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;6-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-22&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-20&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-22&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-03&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 95000000000.0,
+    &quot;totalAcceptedUsd&quot;: null,
+    &quot;totalTenderedUsd&quot;: null,
+    &quot;bidToCoverRatio&quot;: null,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: null,
+    &quot;primaryDealerAcceptedUsd&quot;: null,
+    &quot;indirectBidderAcceptedUsd&quot;: null,
+    &quot;directBidderAcceptedUsd&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797WV5:2026-10-22:2026-10-19&quot;,
+    &quot;cusip&quot;: &quot;912797WV5&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;26-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-22&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-19&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-22&quot;,
+    &quot;maturityDate&quot;: &quot;2027-04-22&quot;,
+    &quot;reopening&quot;: false,
+    &quot;offeringAmountUsd&quot;: 82000000000.0,
+    &quot;totalAcceptedUsd&quot;: null,
+    &quot;totalTenderedUsd&quot;: null,
+    &quot;bidToCoverRatio&quot;: null,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: null,
+    &quot;primaryDealerAcceptedUsd&quot;: null,
+    &quot;indirectBidderAcceptedUsd&quot;: null,
+    &quot;directBidderAcceptedUsd&quot;: null,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797WF0:2026-10-20:2026-10-15&quot;,
+    &quot;cusip&quot;: &quot;912797WF0&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;8-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-20&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-15&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-20&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-15&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 105000000000.0,
+    &quot;totalAcceptedUsd&quot;: 112075623300.0,
+    &quot;totalTenderedUsd&quot;: 244853623300.0,
+    &quot;bidToCoverRatio&quot;: 2.26,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.132,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 99.37,
+    &quot;primaryDealerAcceptedUsd&quot;: 48345400000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 47892307000.0,
+    &quot;directBidderAcceptedUsd&quot;: 5817520000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797WZ6:2026-10-20:2026-10-14&quot;,
+    &quot;cusip&quot;: &quot;912797WZ6&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;17-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-20&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-14&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-20&quot;,
+    &quot;maturityDate&quot;: &quot;2027-02-16&quot;,
+    &quot;reopening&quot;: false,
+    &quot;offeringAmountUsd&quot;: 75000000000.0,
+    &quot;totalAcceptedUsd&quot;: 80054540100.0,
+    &quot;totalTenderedUsd&quot;: 214414714400.0,
+    &quot;bidToCoverRatio&quot;: 2.79,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.313,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 98.613319,
+    &quot;primaryDealerAcceptedUsd&quot;: 27777600000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 39855200700.0,
+    &quot;directBidderAcceptedUsd&quot;: 5908690000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797VX2:2026-10-20:2026-10-15&quot;,
+    &quot;cusip&quot;: &quot;912797VX2&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;4-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-20&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-15&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-20&quot;,
+    &quot;maturityDate&quot;: &quot;2026-11-17&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 110000000000.0,
+    &quot;totalAcceptedUsd&quot;: 117413204400.0,
+    &quot;totalTenderedUsd&quot;: 289404764400.0,
+    &quot;bidToCoverRatio&quot;: 2.56,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.068,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 99.688889,
+    &quot;primaryDealerAcceptedUsd&quot;: 31666740000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 64874120000.0,
+    &quot;directBidderAcceptedUsd&quot;: 5941030000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;91282CRQ6:2026-10-15:2026-10-06&quot;,
+    &quot;cusip&quot;: &quot;91282CRQ6&quot;,
+    &quot;securityType&quot;: &quot;Note&quot;,
+    &quot;securityTerm&quot;: &quot;3-Year&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-15&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-06&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2029-10-15&quot;,
+    &quot;reopening&quot;: false,
+    &quot;offeringAmountUsd&quot;: 58000000000.0,
+    &quot;totalAcceptedUsd&quot;: 59377561000.0,
+    &quot;totalTenderedUsd&quot;: 153096023500.0,
+    &quot;bidToCoverRatio&quot;: 2.62,
+    &quot;highYieldPct&quot;: 4.932,
+    &quot;avgMedYieldPct&quot;: 4.88,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: 4.875,
+    &quot;pricePer100&quot;: 99.84284,
+    &quot;primaryDealerAcceptedUsd&quot;: 6121437500.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 32826490000.0,
+    &quot;directBidderAcceptedUsd&quot;: 18047610000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;91282CRF0:2026-10-15:2026-10-07&quot;,
+    &quot;cusip&quot;: &quot;91282CRF0&quot;,
+    &quot;securityType&quot;: &quot;Note&quot;,
+    &quot;securityTerm&quot;: &quot;9-Year 10-Month&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-15&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-07&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2036-08-15&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 39000000000.0,
+    &quot;totalAcceptedUsd&quot;: 39926321900.0,
+    &quot;totalTenderedUsd&quot;: 108995289900.0,
+    &quot;bidToCoverRatio&quot;: 2.77,
+    &quot;highYieldPct&quot;: 5.3,
+    &quot;avgMedYieldPct&quot;: 5.255,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: 4.625,
+    &quot;pricePer100&quot;: 94.864261,
+    &quot;primaryDealerAcceptedUsd&quot;: 984000000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 31063238000.0,
+    &quot;directBidderAcceptedUsd&quot;: 6618200000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797SU2:2026-10-15:2026-10-13&quot;,
+    &quot;cusip&quot;: &quot;912797SU2&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;6-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-15&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-13&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2026-11-27&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 95000000000.0,
+    &quot;totalAcceptedUsd&quot;: 100405610300.0,
+    &quot;totalTenderedUsd&quot;: 250877177700.0,
+    &quot;bidToCoverRatio&quot;: 2.58,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.055,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 99.524611,
+    &quot;primaryDealerAcceptedUsd&quot;: 29065145000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 59768443600.0,
+    &quot;directBidderAcceptedUsd&quot;: 2900000000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797UE5:2026-10-15:2026-10-13&quot;,
+    &quot;cusip&quot;: &quot;912797UE5&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;26-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-15&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-13&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2027-04-15&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 82000000000.0,
+    &quot;totalAcceptedUsd&quot;: 86664987000.0,
+    &quot;totalTenderedUsd&quot;: 231353452000.0,
+    &quot;bidToCoverRatio&quot;: 2.76,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.351,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 97.876667,
+    &quot;primaryDealerAcceptedUsd&quot;: 18462420000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 52682271000.0,
+    &quot;directBidderAcceptedUsd&quot;: 8339000000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797VT1:2026-10-15:2026-10-13&quot;,
+    &quot;cusip&quot;: &quot;912797VT1&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;13-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-15&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-13&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2027-01-14&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 95000000000.0,
+    &quot;totalAcceptedUsd&quot;: 100404693200.0,
+    &quot;totalTenderedUsd&quot;: 260234408200.0,
+    &quot;bidToCoverRatio&quot;: 2.68,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.185,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 98.967403,
+    &quot;primaryDealerAcceptedUsd&quot;: 30282685000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 54377758400.0,
+    &quot;directBidderAcceptedUsd&quot;: 6616710000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912810UW6:2026-10-15:2026-10-08&quot;,
+    &quot;cusip&quot;: &quot;912810UW6&quot;,
+    &quot;securityType&quot;: &quot;Bond&quot;,
+    &quot;securityTerm&quot;: &quot;29-Year 10-Month&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-15&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-08&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-15&quot;,
+    &quot;maturityDate&quot;: &quot;2056-08-15&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 22000000000.0,
+    &quot;totalAcceptedUsd&quot;: 22522535300.0,
+    &quot;totalTenderedUsd&quot;: 56435875700.0,
+    &quot;bidToCoverRatio&quot;: 2.54,
+    &quot;highYieldPct&quot;: 5.618,
+    &quot;avgMedYieldPct&quot;: 5.567,
+    &quot;highInvestmentRatePct&quot;: null,
+    &quot;intRatePct&quot;: 5.125,
+    &quot;pricePer100&quot;: 92.889131,
+    &quot;primaryDealerAcceptedUsd&quot;: 1490500000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 15866059500.0,
+    &quot;directBidderAcceptedUsd&quot;: 4583044100.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797VW4:2026-10-13:2026-10-08&quot;,
+    &quot;cusip&quot;: &quot;912797VW4&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;4-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-13&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-08&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-13&quot;,
+    &quot;maturityDate&quot;: &quot;2026-11-10&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 110000000000.0,
+    &quot;totalAcceptedUsd&quot;: 119348758800.0,
+    &quot;totalTenderedUsd&quot;: 273159883800.0,
+    &quot;bidToCoverRatio&quot;: 2.4,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.048,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 99.690444,
+    &quot;primaryDealerAcceptedUsd&quot;: 37488125000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 58730880000.0,
+    &quot;directBidderAcceptedUsd&quot;: 6277750000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797WE3:2026-10-13:2026-10-08&quot;,
+    &quot;cusip&quot;: &quot;912797WE3&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;8-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-13&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-08&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-13&quot;,
+    &quot;maturityDate&quot;: &quot;2026-12-08&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 105000000000.0,
+    &quot;totalAcceptedUsd&quot;: 113924264500.0,
+    &quot;totalTenderedUsd&quot;: 299764607000.0,
+    &quot;bidToCoverRatio&quot;: 2.77,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.06,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 99.380889,
+    &quot;primaryDealerAcceptedUsd&quot;: 23789855000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 71404872500.0,
+    &quot;directBidderAcceptedUsd&quot;: 6395930000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797WY9:2026-10-13:2026-10-07&quot;,
+    &quot;cusip&quot;: &quot;912797WY9&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;17-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-13&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-07&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-13&quot;,
+    &quot;maturityDate&quot;: &quot;2027-02-09&quot;,
+    &quot;reopening&quot;: false,
+    &quot;offeringAmountUsd&quot;: 75000000000.0,
+    &quot;totalAcceptedUsd&quot;: 81374443300.0,
+    &quot;totalTenderedUsd&quot;: 238866776300.0,
+    &quot;bidToCoverRatio&quot;: 3.1,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.219,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 98.643069,
+    &quot;primaryDealerAcceptedUsd&quot;: 22028150000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 43538762000.0,
+    &quot;directBidderAcceptedUsd&quot;: 7400122000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797WU7:2026-10-08:2026-10-05&quot;,
+    &quot;cusip&quot;: &quot;912797WU7&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;26-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-08&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-05&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-08&quot;,
+    &quot;maturityDate&quot;: &quot;2027-04-08&quot;,
+    &quot;reopening&quot;: false,
+    &quot;offeringAmountUsd&quot;: 82000000000.0,
+    &quot;totalAcceptedUsd&quot;: 88177146400.0,
+    &quot;totalTenderedUsd&quot;: 234814486400.0,
+    &quot;bidToCoverRatio&quot;: 2.79,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.314,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 97.894361,
+    &quot;primaryDealerAcceptedUsd&quot;: 20757460000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 50052861500.0,
+    &quot;directBidderAcceptedUsd&quot;: 8360134000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797UZ8:2026-10-08:2026-10-06&quot;,
+    &quot;cusip&quot;: &quot;912797UZ8&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;6-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-08&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-06&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-08&quot;,
+    &quot;maturityDate&quot;: &quot;2026-11-19&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 95000000000.0,
+    &quot;totalAcceptedUsd&quot;: 102156421600.0,
+    &quot;totalTenderedUsd&quot;: 271645541600.0,
+    &quot;bidToCoverRatio&quot;: 2.78,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.018,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 99.53975,
+    &quot;primaryDealerAcceptedUsd&quot;: 28035920000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 59854373000.0,
+    &quot;directBidderAcceptedUsd&quot;: 3637680000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;912797VS3:2026-10-08:2026-10-05&quot;,
+    &quot;cusip&quot;: &quot;912797VS3&quot;,
+    &quot;securityType&quot;: &quot;Bill&quot;,
+    &quot;securityTerm&quot;: &quot;13-Week&quot;,
+    &quot;recordDate&quot;: &quot;2026-10-08&quot;,
+    &quot;auctionDate&quot;: &quot;2026-10-05&quot;,
+    &quot;issueDate&quot;: &quot;2026-10-08&quot;,
+    &quot;maturityDate&quot;: &quot;2027-01-07&quot;,
+    &quot;reopening&quot;: true,
+    &quot;offeringAmountUsd&quot;: 95000000000.0,
+    &quot;totalAcceptedUsd&quot;: 102156469500.0,
+    &quot;totalTenderedUsd&quot;: 245268069500.0,
+    &quot;bidToCoverRatio&quot;: 2.51,
+    &quot;highYieldPct&quot;: null,
+    &quot;avgMedYieldPct&quot;: null,
+    &quot;highInvestmentRatePct&quot;: 4.149,
+    &quot;intRatePct&quot;: null,
+    &quot;pricePer100&quot;: 98.97625,
+    &quot;primaryDealerAcceptedUsd&quot;: 40225250000.0,
+    &quot;indirectBidderAcceptedUsd&quot;: 44259669000.0,
+    &quot;directBidderAcceptedUsd&quot;: 6509279000.0,
+    &quot;sourceUrl&quot;: &quot;https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:09:40.139150+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/treasury-debt-auctions</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-debt-auctions/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;securityType&quot;: &quot;ALL&quot;, &quot;cusip&quot;: &quot;&quot;, &quot;lookbackDays&quot;: 365, &quot;minBidToCover&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;securityType&quot;: &quot;ALL&quot;,
+  &quot;cusip&quot;: &quot;&quot;,
+  &quot;lookbackDays&quot;: 365,
+  &quot;minBidToCover&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/treasury-debt-auctions&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;securityType&quot;: &quot;ALL&quot;,
+  &quot;cusip&quot;: &quot;&quot;,
+  &quot;lookbackDays&quot;: 365,
+  &quot;minBidToCover&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/treasury-debt-auctions&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~treasury-debt-auctions/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;securityType&quot;: &quot;ALL&quot;,
+  &quot;cusip&quot;: &quot;&quot;,
+  &quot;lookbackDays&quot;: 365,
+  &quot;minBidToCover&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run treasury-debt-auctions&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~treasury-debt-auctions/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;securityType&quot;: &quot;ALL&quot;,
+      &quot;cusip&quot;: &quot;&quot;,
+      &quot;lookbackDays&quot;: 365,
+      &quot;minBidToCover&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/treasury-debt-auctions&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>treasury-debt-auctions</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">securityType</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Treasury security type to extract. &#x27;Bill&#x27;, &#x27;Note&#x27;, and &#x27;Bond&#x27; filter security_type directly; &#x27;TIPS&#x27;, &#x27;FRN&#x27;, and &#x27;CMB&#x27; filter Treasury&#x27;s inflation-indexed, floating-rate, and cash management bill flags.</td></tr>
+<tr><td class="cell-mono">cusip</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 9-character Treasury CUSIP identifier to filter auctions for a specific security (e.g., &#x27;912797WF0&#x27;, &#x27;91282CRR4&#x27;). Leave empty to include all CUSIPs.</td></tr>
+<tr><td class="cell-mono">lookbackDays</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="365">365</td><td>Number of calendar days prior to today to filter auction record_date (1 to 3,650 days).</td></tr>
+<tr><td class="cell-mono">minBidToCover</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Optional minimum bid-to-cover demand ratio (0 to 100). Set to 0 to include all auctions, including upcoming announced auctions with pending bid-to-cover results.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized US Treasury auction records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized US Treasury Fiscal Data auction record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/treasury-debt-auctions straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with US Treasury Debt Auctions, Yields &amp; Bid-to-Cover API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/treasury-debt-auctions" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 108 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-fiscal-debt.html">U.S. Treasury Fiscal Data, Debt &amp; Auctions API</a></h3>
+    <p>Extract U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover), and Monthly Treasury Statement receipts &amp; outlays via the official Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-fiscal-debt.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-fiscal-debt" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nyfed-reference-rates.html">NY Fed Reference Rates API (SOFR, EFFR, OBFR, BGCR, TGCR)</a></h3>
+    <p>Extract official US overnight reference interest rates and compounded SOFR averages directly from the Federal Reserve Bank of New York Markets Reference Rates API: SOFR, EFFR (with FOMC target bounds), OBFR, TGCR, BGCR, and SOFRAI (30/90/180-day averages &amp; SOFR Index).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nyfed-reference-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nyfed-reference-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="fdic-bank-financials.html">FDIC Bank Financials, Institutions &amp; Failures API</a></h3>
+    <p>Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures).</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="fdic-bank-financials.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/fdic-bank-financials" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 108 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "91282CRR4:2026-10-30:2026-10-22",
+    "cusip": "91282CRR4",
+    "securityType": "Note",
+    "securityTerm": "5-Year",
+    "recordDate": "2026-10-30",
+    "auctionDate": "2026-10-22",
+    "issueDate": "2026-10-30",
+    "maturityDate": "2031-10-15",
+    "reopening": false,
+    "offeringAmountUsd": 26000000000.0,
+    "totalAcceptedUsd": null,
+    "totalTenderedUsd": null,
+    "bidToCoverRatio": null,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": null,
+    "intRatePct": null,
+    "pricePer100": null,
+    "primaryDealerAcceptedUsd": null,
+    "indirectBidderAcceptedUsd": null,
+    "directBidderAcceptedUsd": null,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912810UX4:2026-10-23:2026-10-21",
+    "cusip": "912810UX4",
+    "securityType": "Bond",
+    "securityTerm": "19-Year 10-Month",
+    "recordDate": "2026-10-23",
+    "auctionDate": "2026-10-21",
+    "issueDate": "2026-10-23",
+    "maturityDate": "2046-08-15",
+    "reopening": true,
+    "offeringAmountUsd": 13000000000.0,
+    "totalAcceptedUsd": null,
+    "totalTenderedUsd": null,
+    "bidToCoverRatio": null,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": null,
+    "intRatePct": 5.125,
+    "pricePer100": null,
+    "primaryDealerAcceptedUsd": null,
+    "indirectBidderAcceptedUsd": null,
+    "directBidderAcceptedUsd": null,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797TM9:2026-10-22:2026-10-19",
+    "cusip": "912797TM9",
+    "securityType": "Bill",
+    "securityTerm": "13-Week",
+    "recordDate": "2026-10-22",
+    "auctionDate": "2026-10-19",
+    "issueDate": "2026-10-22",
+    "maturityDate": "2027-01-21",
+    "reopening": true,
+    "offeringAmountUsd": 95000000000.0,
+    "totalAcceptedUsd": null,
+    "totalTenderedUsd": null,
+    "bidToCoverRatio": null,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": null,
+    "intRatePct": null,
+    "pricePer100": null,
+    "primaryDealerAcceptedUsd": null,
+    "indirectBidderAcceptedUsd": null,
+    "directBidderAcceptedUsd": null,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797VA2:2026-10-22:2026-10-20",
+    "cusip": "912797VA2",
+    "securityType": "Bill",
+    "securityTerm": "6-Week",
+    "recordDate": "2026-10-22",
+    "auctionDate": "2026-10-20",
+    "issueDate": "2026-10-22",
+    "maturityDate": "2026-12-03",
+    "reopening": true,
+    "offeringAmountUsd": 95000000000.0,
+    "totalAcceptedUsd": null,
+    "totalTenderedUsd": null,
+    "bidToCoverRatio": null,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": null,
+    "intRatePct": null,
+    "pricePer100": null,
+    "primaryDealerAcceptedUsd": null,
+    "indirectBidderAcceptedUsd": null,
+    "directBidderAcceptedUsd": null,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797WV5:2026-10-22:2026-10-19",
+    "cusip": "912797WV5",
+    "securityType": "Bill",
+    "securityTerm": "26-Week",
+    "recordDate": "2026-10-22",
+    "auctionDate": "2026-10-19",
+    "issueDate": "2026-10-22",
+    "maturityDate": "2027-04-22",
+    "reopening": false,
+    "offeringAmountUsd": 82000000000.0,
+    "totalAcceptedUsd": null,
+    "totalTenderedUsd": null,
+    "bidToCoverRatio": null,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": null,
+    "intRatePct": null,
+    "pricePer100": null,
+    "primaryDealerAcceptedUsd": null,
+    "indirectBidderAcceptedUsd": null,
+    "directBidderAcceptedUsd": null,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797WF0:2026-10-20:2026-10-15",
+    "cusip": "912797WF0",
+    "securityType": "Bill",
+    "securityTerm": "8-Week",
+    "recordDate": "2026-10-20",
+    "auctionDate": "2026-10-15",
+    "issueDate": "2026-10-20",
+    "maturityDate": "2026-12-15",
+    "reopening": true,
+    "offeringAmountUsd": 105000000000.0,
+    "totalAcceptedUsd": 112075623300.0,
+    "totalTenderedUsd": 244853623300.0,
+    "bidToCoverRatio": 2.26,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.132,
+    "intRatePct": null,
+    "pricePer100": 99.37,
+    "primaryDealerAcceptedUsd": 48345400000.0,
+    "indirectBidderAcceptedUsd": 47892307000.0,
+    "directBidderAcceptedUsd": 5817520000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797WZ6:2026-10-20:2026-10-14",
+    "cusip": "912797WZ6",
+    "securityType": "Bill",
+    "securityTerm": "17-Week",
+    "recordDate": "2026-10-20",
+    "auctionDate": "2026-10-14",
+    "issueDate": "2026-10-20",
+    "maturityDate": "2027-02-16",
+    "reopening": false,
+    "offeringAmountUsd": 75000000000.0,
+    "totalAcceptedUsd": 80054540100.0,
+    "totalTenderedUsd": 214414714400.0,
+    "bidToCoverRatio": 2.79,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.313,
+    "intRatePct": null,
+    "pricePer100": 98.613319,
+    "primaryDealerAcceptedUsd": 27777600000.0,
+    "indirectBidderAcceptedUsd": 39855200700.0,
+    "directBidderAcceptedUsd": 5908690000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797VX2:2026-10-20:2026-10-15",
+    "cusip": "912797VX2",
+    "securityType": "Bill",
+    "securityTerm": "4-Week",
+    "recordDate": "2026-10-20",
+    "auctionDate": "2026-10-15",
+    "issueDate": "2026-10-20",
+    "maturityDate": "2026-11-17",
+    "reopening": true,
+    "offeringAmountUsd": 110000000000.0,
+    "totalAcceptedUsd": 117413204400.0,
+    "totalTenderedUsd": 289404764400.0,
+    "bidToCoverRatio": 2.56,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.068,
+    "intRatePct": null,
+    "pricePer100": 99.688889,
+    "primaryDealerAcceptedUsd": 31666740000.0,
+    "indirectBidderAcceptedUsd": 64874120000.0,
+    "directBidderAcceptedUsd": 5941030000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "91282CRQ6:2026-10-15:2026-10-06",
+    "cusip": "91282CRQ6",
+    "securityType": "Note",
+    "securityTerm": "3-Year",
+    "recordDate": "2026-10-15",
+    "auctionDate": "2026-10-06",
+    "issueDate": "2026-10-15",
+    "maturityDate": "2029-10-15",
+    "reopening": false,
+    "offeringAmountUsd": 58000000000.0,
+    "totalAcceptedUsd": 59377561000.0,
+    "totalTenderedUsd": 153096023500.0,
+    "bidToCoverRatio": 2.62,
+    "highYieldPct": 4.932,
+    "avgMedYieldPct": 4.88,
+    "highInvestmentRatePct": null,
+    "intRatePct": 4.875,
+    "pricePer100": 99.84284,
+    "primaryDealerAcceptedUsd": 6121437500.0,
+    "indirectBidderAcceptedUsd": 32826490000.0,
+    "directBidderAcceptedUsd": 18047610000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "91282CRF0:2026-10-15:2026-10-07",
+    "cusip": "91282CRF0",
+    "securityType": "Note",
+    "securityTerm": "9-Year 10-Month",
+    "recordDate": "2026-10-15",
+    "auctionDate": "2026-10-07",
+    "issueDate": "2026-10-15",
+    "maturityDate": "2036-08-15",
+    "reopening": true,
+    "offeringAmountUsd": 39000000000.0,
+    "totalAcceptedUsd": 39926321900.0,
+    "totalTenderedUsd": 108995289900.0,
+    "bidToCoverRatio": 2.77,
+    "highYieldPct": 5.3,
+    "avgMedYieldPct": 5.255,
+    "highInvestmentRatePct": null,
+    "intRatePct": 4.625,
+    "pricePer100": 94.864261,
+    "primaryDealerAcceptedUsd": 984000000.0,
+    "indirectBidderAcceptedUsd": 31063238000.0,
+    "directBidderAcceptedUsd": 6618200000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797SU2:2026-10-15:2026-10-13",
+    "cusip": "912797SU2",
+    "securityType": "Bill",
+    "securityTerm": "6-Week",
+    "recordDate": "2026-10-15",
+    "auctionDate": "2026-10-13",
+    "issueDate": "2026-10-15",
+    "maturityDate": "2026-11-27",
+    "reopening": true,
+    "offeringAmountUsd": 95000000000.0,
+    "totalAcceptedUsd": 100405610300.0,
+    "totalTenderedUsd": 250877177700.0,
+    "bidToCoverRatio": 2.58,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.055,
+    "intRatePct": null,
+    "pricePer100": 99.524611,
+    "primaryDealerAcceptedUsd": 29065145000.0,
+    "indirectBidderAcceptedUsd": 59768443600.0,
+    "directBidderAcceptedUsd": 2900000000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797UE5:2026-10-15:2026-10-13",
+    "cusip": "912797UE5",
+    "securityType": "Bill",
+    "securityTerm": "26-Week",
+    "recordDate": "2026-10-15",
+    "auctionDate": "2026-10-13",
+    "issueDate": "2026-10-15",
+    "maturityDate": "2027-04-15",
+    "reopening": true,
+    "offeringAmountUsd": 82000000000.0,
+    "totalAcceptedUsd": 86664987000.0,
+    "totalTenderedUsd": 231353452000.0,
+    "bidToCoverRatio": 2.76,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.351,
+    "intRatePct": null,
+    "pricePer100": 97.876667,
+    "primaryDealerAcceptedUsd": 18462420000.0,
+    "indirectBidderAcceptedUsd": 52682271000.0,
+    "directBidderAcceptedUsd": 8339000000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797VT1:2026-10-15:2026-10-13",
+    "cusip": "912797VT1",
+    "securityType": "Bill",
+    "securityTerm": "13-Week",
+    "recordDate": "2026-10-15",
+    "auctionDate": "2026-10-13",
+    "issueDate": "2026-10-15",
+    "maturityDate": "2027-01-14",
+    "reopening": true,
+    "offeringAmountUsd": 95000000000.0,
+    "totalAcceptedUsd": 100404693200.0,
+    "totalTenderedUsd": 260234408200.0,
+    "bidToCoverRatio": 2.68,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.185,
+    "intRatePct": null,
+    "pricePer100": 98.967403,
+    "primaryDealerAcceptedUsd": 30282685000.0,
+    "indirectBidderAcceptedUsd": 54377758400.0,
+    "directBidderAcceptedUsd": 6616710000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912810UW6:2026-10-15:2026-10-08",
+    "cusip": "912810UW6",
+    "securityType": "Bond",
+    "securityTerm": "29-Year 10-Month",
+    "recordDate": "2026-10-15",
+    "auctionDate": "2026-10-08",
+    "issueDate": "2026-10-15",
+    "maturityDate": "2056-08-15",
+    "reopening": true,
+    "offeringAmountUsd": 22000000000.0,
+    "totalAcceptedUsd": 22522535300.0,
+    "totalTenderedUsd": 56435875700.0,
+    "bidToCoverRatio": 2.54,
+    "highYieldPct": 5.618,
+    "avgMedYieldPct": 5.567,
+    "highInvestmentRatePct": null,
+    "intRatePct": 5.125,
+    "pricePer100": 92.889131,
+    "primaryDealerAcceptedUsd": 1490500000.0,
+    "indirectBidderAcceptedUsd": 15866059500.0,
+    "directBidderAcceptedUsd": 4583044100.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797VW4:2026-10-13:2026-10-08",
+    "cusip": "912797VW4",
+    "securityType": "Bill",
+    "securityTerm": "4-Week",
+    "recordDate": "2026-10-13",
+    "auctionDate": "2026-10-08",
+    "issueDate": "2026-10-13",
+    "maturityDate": "2026-11-10",
+    "reopening": true,
+    "offeringAmountUsd": 110000000000.0,
+    "totalAcceptedUsd": 119348758800.0,
+    "totalTenderedUsd": 273159883800.0,
+    "bidToCoverRatio": 2.4,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.048,
+    "intRatePct": null,
+    "pricePer100": 99.690444,
+    "primaryDealerAcceptedUsd": 37488125000.0,
+    "indirectBidderAcceptedUsd": 58730880000.0,
+    "directBidderAcceptedUsd": 6277750000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797WE3:2026-10-13:2026-10-08",
+    "cusip": "912797WE3",
+    "securityType": "Bill",
+    "securityTerm": "8-Week",
+    "recordDate": "2026-10-13",
+    "auctionDate": "2026-10-08",
+    "issueDate": "2026-10-13",
+    "maturityDate": "2026-12-08",
+    "reopening": true,
+    "offeringAmountUsd": 105000000000.0,
+    "totalAcceptedUsd": 113924264500.0,
+    "totalTenderedUsd": 299764607000.0,
+    "bidToCoverRatio": 2.77,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.06,
+    "intRatePct": null,
+    "pricePer100": 99.380889,
+    "primaryDealerAcceptedUsd": 23789855000.0,
+    "indirectBidderAcceptedUsd": 71404872500.0,
+    "directBidderAcceptedUsd": 6395930000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797WY9:2026-10-13:2026-10-07",
+    "cusip": "912797WY9",
+    "securityType": "Bill",
+    "securityTerm": "17-Week",
+    "recordDate": "2026-10-13",
+    "auctionDate": "2026-10-07",
+    "issueDate": "2026-10-13",
+    "maturityDate": "2027-02-09",
+    "reopening": false,
+    "offeringAmountUsd": 75000000000.0,
+    "totalAcceptedUsd": 81374443300.0,
+    "totalTenderedUsd": 238866776300.0,
+    "bidToCoverRatio": 3.1,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.219,
+    "intRatePct": null,
+    "pricePer100": 98.643069,
+    "primaryDealerAcceptedUsd": 22028150000.0,
+    "indirectBidderAcceptedUsd": 43538762000.0,
+    "directBidderAcceptedUsd": 7400122000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797WU7:2026-10-08:2026-10-05",
+    "cusip": "912797WU7",
+    "securityType": "Bill",
+    "securityTerm": "26-Week",
+    "recordDate": "2026-10-08",
+    "auctionDate": "2026-10-05",
+    "issueDate": "2026-10-08",
+    "maturityDate": "2027-04-08",
+    "reopening": false,
+    "offeringAmountUsd": 82000000000.0,
+    "totalAcceptedUsd": 88177146400.0,
+    "totalTenderedUsd": 234814486400.0,
+    "bidToCoverRatio": 2.79,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.314,
+    "intRatePct": null,
+    "pricePer100": 97.894361,
+    "primaryDealerAcceptedUsd": 20757460000.0,
+    "indirectBidderAcceptedUsd": 50052861500.0,
+    "directBidderAcceptedUsd": 8360134000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797UZ8:2026-10-08:2026-10-06",
+    "cusip": "912797UZ8",
+    "securityType": "Bill",
+    "securityTerm": "6-Week",
+    "recordDate": "2026-10-08",
+    "auctionDate": "2026-10-06",
+    "issueDate": "2026-10-08",
+    "maturityDate": "2026-11-19",
+    "reopening": true,
+    "offeringAmountUsd": 95000000000.0,
+    "totalAcceptedUsd": 102156421600.0,
+    "totalTenderedUsd": 271645541600.0,
+    "bidToCoverRatio": 2.78,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.018,
+    "intRatePct": null,
+    "pricePer100": 99.53975,
+    "primaryDealerAcceptedUsd": 28035920000.0,
+    "indirectBidderAcceptedUsd": 59854373000.0,
+    "directBidderAcceptedUsd": 3637680000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  },
+  {
+    "recordId": "912797VS3:2026-10-08:2026-10-05",
+    "cusip": "912797VS3",
+    "securityType": "Bill",
+    "securityTerm": "13-Week",
+    "recordDate": "2026-10-08",
+    "auctionDate": "2026-10-05",
+    "issueDate": "2026-10-08",
+    "maturityDate": "2027-01-07",
+    "reopening": true,
+    "offeringAmountUsd": 95000000000.0,
+    "totalAcceptedUsd": 102156469500.0,
+    "totalTenderedUsd": 245268069500.0,
+    "bidToCoverRatio": 2.51,
+    "highYieldPct": null,
+    "avgMedYieldPct": null,
+    "highInvestmentRatePct": 4.149,
+    "intRatePct": null,
+    "pricePer100": 98.97625,
+    "primaryDealerAcceptedUsd": 40225250000.0,
+    "indirectBidderAcceptedUsd": 44259669000.0,
+    "directBidderAcceptedUsd": 6509279000.0,
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+    "scrapedAt": "2026-12-17T18:09:40.139150+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'treasury-debt-auctions-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

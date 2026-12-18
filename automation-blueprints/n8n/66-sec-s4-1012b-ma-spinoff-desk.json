@@ -1,0 +1,340 @@
+{
+  "id": "e86i4ml2-2m2l-92km-a8km-66mljhml6666",
+  "name": "66 - SEC S-4/F-4 M&A Mergers + Form 10-12B/10-12G Corporate Spin-Offs Desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a66a6601-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 SEC S-4 M&A & Form 10 Spin-Offs Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-s4-merger-registrations/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_MA\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"dateRange\": \"90d\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a66a6601-1000-5000-8000-000000000002",
+      "name": "Fetch SEC Form S-4 & F-4 M&A Registrations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-10-12b-corporate-spinoffs/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_FORM10\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"dateRange\": \"1y\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a66a6601-1000-5000-8000-000000000003",
+      "name": "Fetch SEC Form 10-12B & 10-12G Spin-Offs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a66a6601-1000-5000-8000-000000000004",
+      "name": "Merge SEC S-4/F-4 + Form 10 Filings",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  const tickersStr = Array.isArray(d.tickers) && d.tickers.length ? d.tickers.join(', ') : (d.primaryTicker || '');\n  if (Object.prototype.hasOwnProperty.call(d, 'mentionsMergerOrExchange')) {\n    return {\n      json: {\n        feed: 'SEC-S4-F4-Merger',\n        recordKey: d.accessionNumber || '',\n        headline: `${d.companyName || ''}${tickersStr ? ` (${tickersStr})` : ''} [${d.formType || ''}]`,\n        structureFlags: d.mentionsMergerOrExchange ? 'Merger / Exchange Offer Detected' : (d.rootForm || 'S-4/F-4 Filing'),\n        jurisdictionOrSic: `${d.bizLocation || 'N/A'} | Inc: ${d.incState || 'N/A'} | SIC: ${d.sic || 'N/A'}`,\n        highPriority: Boolean(d.mentionsMergerOrExchange) || Boolean(d.primaryTicker),\n        recordDate: d.fileDate || '',\n        referenceUrl: d.filingUrl || ''\n      }\n    };\n  }\n  return {\n    json: {\n      feed: 'SEC-10-12B-Spinoff',\n      recordKey: d.accessionNumber || '',\n      headline: `${d.companyName || ''}${tickersStr ? ` (${tickersStr})` : ''} [${d.formType || ''}]`,\n      structureFlags: d.mentionsSpinoffOrDistribution ? 'Spin-Off / Distribution Detected' : (d.rootForm || 'Form 10 Registration'),\n      jurisdictionOrSic: `${d.bizLocation || 'N/A'} | Inc: ${d.incState || 'N/A'} | SIC: ${d.sic || 'N/A'}`,\n      highPriority: Boolean(d.mentionsSpinoffOrDistribution) || String(d.rootForm || '') === '10-12B',\n      recordDate: d.fileDate || '',\n      referenceUrl: d.filingUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a66a6601-1000-5000-8000-000000000005",
+      "name": "Normalize M&A & Corporate Spin-Off Filings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a66a6601-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a66a6601-1000-5000-8000-000000000007",
+      "name": "Valid M&A or Spin-Off Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_S4_1012B_MA_Spinoffs",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a66a6601-1000-5000-8000-000000000008",
+      "name": "Log M&A & Spin-Offs to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sec-ma-spinoff-desk",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.structureFlags} | ${$json.jurisdictionOrSic} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a66a6601-1000-5000-8000-000000000009",
+      "name": "Alert #sec-ma-spinoff-desk",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 SEC S-4 M&A & Form 10 Spin-Offs Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC Form S-4 & F-4 M&A Registrations",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch SEC Form 10-12B & 10-12G Spin-Offs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form S-4 & F-4 M&A Registrations": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC S-4/F-4 + Form 10 Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form 10-12B & 10-12G Spin-Offs": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC S-4/F-4 + Form 10 Filings",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC S-4/F-4 + Form 10 Filings": {
+      "main": [
+        [
+          {
+            "node": "Normalize M&A & Corporate Spin-Off Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize M&A & Corporate Spin-Off Filings": {
+      "main": [
+        [
+          {
+            "node": "Valid M&A or Spin-Off Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid M&A or Spin-Off Record": {
+      "main": [
+        [
+          {
+            "node": "Log M&A & Spin-Offs to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #sec-ma-spinoff-desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a66a6601-6301-6301-d404-000000000066",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel SEC EDGAR Form S-4/F-4 M&A merger registrations + Form 10-12B/10-12G corporate spin-off filings synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-s4-merger-registrations"
+  },
+  "tags": [
+    {
+      "id": "a66a6601-5701-5000-8000-000000000001",
+      "name": "SEC-Form-S4"
+    },
+    {
+      "id": "a66a6601-5701-5000-8000-000000000002",
+      "name": "SEC-10-12B"
+    },
+    {
+      "id": "a66a6601-5701-5000-8000-000000000003",
+      "name": "MA-Spinoffs"
+    },
+    {
+      "id": "a66a6601-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

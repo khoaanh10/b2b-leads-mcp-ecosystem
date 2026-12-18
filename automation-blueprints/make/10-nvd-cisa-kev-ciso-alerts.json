@@ -1,0 +1,169 @@
+{
+  "name": "10 - NVD CVE + CISA KEV CISO Security Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~nvd-cisa-kev-vuln-intel/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"onlyCisaKev\": true, \"minCvssScore\": 7.0, \"maxResults\": 20, \"keywordSearch\": \"\", \"includeEpss\": true, \"cvssV3Severity\": \"ALL\"}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~nvd-cisa-kev-vuln-intel synchronously and returns dataset items."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every JSON record returned by the Apify Actor dataset."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Routes qualified records to Google Sheets CRM and Slack notifications."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "CVSS >= 7.0",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.cvssScore}}",
+                      "b": "7",
+                      "o": "number:greaterequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "CISA_KEV_Vulns",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends qualified items into sheet 'CISA_KEV_Vulns'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "CVSS >= 7.0",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.cvssScore}}",
+                      "b": "7",
+                      "o": "number:greaterequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#secops-kev",
+                "text": "CISA KEV Alert: {{2.cveId}} (CVSS {{2.cvssScore}} {{2.cvssSeverity}}) - {{2.cisaVendorProject}} {{2.cisaProduct}} | Due: {{2.cisaDueDate}} | Ransomware: {{2.knownRansomwareCampaignUse}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends high-intent alert to Slack channel #secops-kev."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/nvd-cisa-kev-vuln-intel"
+  }
+}

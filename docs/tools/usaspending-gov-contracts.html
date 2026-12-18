@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USAspending.gov Federal Contracts &amp; Awards API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/usaspending-gov-contracts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="USAspending.gov Federal Contracts &amp; Awards API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/usaspending-gov-contracts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="USAspending.gov Federal Contracts &amp; Awards API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "USAspending.gov Federal Contracts & Awards API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/usaspending-gov-contracts.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/usaspending-gov-contracts"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does USAspending.gov Federal Contracts & Awards API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect USAspending.gov Federal Contracts & Awards API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/usaspending-gov-contracts straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">45 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>usaspending-gov-contracts</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">USAspending.gov Federal Contracts &amp; Awards API</h1>
+      <p class="hero-subtitle">Extract US federal government contracts, prime recipients, dollar award amounts, NAICS codes, awarding agencies, performance locations, and contract descriptions via the official USAspending.gov v2 API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/usaspending-gov-contracts" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/usaspending-gov-contracts</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Verified Contract Budgets &amp; Agencies — Extracts exact awardAmountUsd, awardId, generatedInternalId, awardingAgency (e.g., Department of Defense), and awardingSubAgency via USAspending.gov v2.</li><li>Prime Contractor &amp; NAICS Targeting — Surfaces recipientName, naicsCode (resolved cleanly from structured NAICS payloads), placeState, and placeCountry for GovCon pipeline routing.</li><li>Clean Contract Descriptions &amp; Canonical Links — Strips HTML/markup and normalizes whitespace into concise descriptions alongside startDate, endDate, and canonical usaSpendingUrl links.</li><li>Resilient Pagination &amp; Guarded Filtering — Paginates via page_metadata.hasNext up to maxAwards with strict minAwardAmountUsd, awardTypeCodes, and naicsCodes filtering plus retry backoff.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/usaspending-gov-contracts</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>awardId</th><th>recipientName</th><th>awardAmountUsd</th><th>awardingAgency</th><th>naicsCode</th><th>placeState</th><th>description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="HT940216C0001">HT940216C0001</td><td class="cell-truncate" title="HUMANA GOVERNMENT BUSINESS INC">HUMANA GOVERNMENT BUSINESS INC</td><td class="cell-truncate" title="51269205263.03">51269205263.03</td><td class="cell-truncate" title="Department of Defense">Department of Defense</td><td class="cell-truncate" title="524114">524114</td><td class="cell-truncate" title="KY">KY</td><td class="cell-truncate" title="IGF::OT::IGF">IGF::OT::IGF</td></tr>
+<tr><td class="cell-truncate" title="DEAC0494AL85000">DEAC0494AL85000</td><td class="cell-truncate" title="LOCKHEED MARTIN CORP">LOCKHEED MARTIN CORP</td><td class="cell-truncate" title="48063737196.35">48063737196.35</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="561210">561210</td><td class="cell-truncate" title="NM">NM</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="DENA0003525">DENA0003525</td><td class="cell-truncate" title="NATIONAL TECHNOLOGY &amp; ENGINEERING SOLUTIONS OF SANDIA, LLC">NATIONAL TECHNOLOGY &amp; ENGINEERING SOLUTIONS OF SANDIA, LLC</td><td class="cell-truncate" title="44431535000.68">44431535000.68</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="561210">561210</td><td class="cell-truncate" title="NM">NM</td><td class="cell-truncate" title="IGF::CL,CT::IGF CONTRACT AWARD DE-NA0003525 TO THE NATIONAL TECHNOLOGY&amp;ENGINEERING SOLUTIONS OF SANDIA, LLC (NTESS) FOR THE MANAGEMENT AND OPERATION OF THE DEPARTMENT OF ENERGY, NATIONAL NUCLEAR SECURITY ADMINISTRATION&#x27;S SANDIA NATIONAL LABORATORIES (SNL)">IGF::CL,CT::IGF CONTRACT AWARD DE-NA0003525 TO THE NATIONAL TECHNOLOGY&amp;ENGINEERING...</td></tr>
+<tr><td class="cell-truncate" title="DEAC0500OR22725">DEAC0500OR22725</td><td class="cell-truncate" title="UT-BATTELLE LLC">UT-BATTELLE LLC</td><td class="cell-truncate" title="43313645445.15">43313645445.15</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="561210">561210</td><td class="cell-truncate" title="TN">TN</td><td class="cell-truncate" title="MANAGEMENT AND OPERATION OF THE OAK RIDGE NATIONAL LABORATORY">MANAGEMENT AND OPERATION OF THE OAK RIDGE NATIONAL LABORATORY</td></tr>
+<tr><td class="cell-truncate" title="DEAC5207NA27344">DEAC5207NA27344</td><td class="cell-truncate" title="LAWRENCE LIVERMORE NATIONAL SECURITY, LLC">LAWRENCE LIVERMORE NATIONAL SECURITY, LLC</td><td class="cell-truncate" title="42293581258.01">42293581258.01</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="541710">541710</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="TAS::89 0240::TAS THIS PERFORMANCE-BASED MANAGEMENT CONTRACT (PBMC) IS FOR THE MANAGEMENT AND OPERATION OF THE LAWRENCE LIVERMORE NATIONAL LABORATORY (LLNL). THE CONTRACTOR SHALL, IN ACCORDANCE WITH THE PROVISIONS OF THIS CONTRACT, ACCOMPLISH THE MISSIONS AND PROGRAMS ASSIGNED BY THE U.S. DEPARTMENT OF ENERGY (DOE) AND MANAGE AND OPERATE THE LABORATORY. THE LABORATORY IS ONE OF DOES OFFICE OF...">TAS::89 0240::TAS THIS PERFORMANCE-BASED MANAGEMENT CONTRACT (PBMC) IS FOR THE MAN...</td></tr>
+<tr><td class="cell-truncate" title="89233218CNA000001">89233218CNA000001</td><td class="cell-truncate" title="TRIAD NATIONAL SECURITY, LLC">TRIAD NATIONAL SECURITY, LLC</td><td class="cell-truncate" title="36360269104.86">36360269104.86</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="561210">561210</td><td class="cell-truncate" title="NM">NM</td><td class="cell-truncate" title="IGF::CL::IGF COMPETITION FOR MANAGEMENT AND OPERATION OF LOS ALAMOS NATIONAL LABORATORY">IGF::CL::IGF COMPETITION FOR MANAGEMENT AND OPERATION OF LOS ALAMOS NATIONAL LABOR...</td></tr>
+<tr><td class="cell-truncate" title="N0002417C2100">N0002417C2100</td><td class="cell-truncate" title="ELECTRIC BOAT CORPORATION">ELECTRIC BOAT CORPORATION</td><td class="cell-truncate" title="35752904286">35752904286</td><td class="cell-truncate" title="Department of Defense">Department of Defense</td><td class="cell-truncate" title="336611">336611</td><td class="cell-truncate" title="CT">CT</td><td class="cell-truncate" title="SSN 802 AND 803 LONG LEAD TIME MATERIAL">SSN 802 AND 803 LONG LEAD TIME MATERIAL</td></tr>
+<tr><td class="cell-truncate" title="DEAC3243AL00036">DEAC3243AL00036</td><td class="cell-truncate" title="REGENTS OF THE UNIVERSITY OF CALIFORNIA, THE">REGENTS OF THE UNIVERSITY OF CALIFORNIA, THE</td><td class="cell-truncate" title="35295925219.18">35295925219.18</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="541710">541710</td><td class="cell-truncate" title="NM">NM</td><td class="cell-truncate" title="M&amp;O OF LANL BR OF U OF CA">M&amp;O OF LANL BR OF U OF CA</td></tr>
+<tr><td class="cell-truncate" title="N0001917C0001">N0001917C0001</td><td class="cell-truncate" title="LOCKHEED MARTIN CORPORATION">LOCKHEED MARTIN CORPORATION</td><td class="cell-truncate" title="35135514910.2">35135514910.2</td><td class="cell-truncate" title="Department of Defense">Department of Defense</td><td class="cell-truncate" title="336411">336411</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="LRIP LOT 12 ADVANCE ACQUISITION CONTRACT">LRIP LOT 12 ADVANCE ACQUISITION CONTRACT</td></tr>
+<tr><td class="cell-truncate" title="DENA0001942">DENA0001942</td><td class="cell-truncate" title="CONSOLIDATED NUCLEAR SECURITY, LLC">CONSOLIDATED NUCLEAR SECURITY, LLC</td><td class="cell-truncate" title="35110839165.4">35110839165.4</td><td class="cell-truncate" title="Department of Energy">Department of Energy</td><td class="cell-truncate" title="561210">561210</td><td class="cell-truncate" title="TN">TN</td><td class="cell-truncate" title="IGF::CL,CT::IGF MANAGEMENT AND OPERATING CONTRACT FOR Y-12 NATIONAL SECURITY COMPLEX, PANTEX PLANT, WITH AN OPTION FOR SAVANNAH RIVER TRITIUM OPERATIONS">IGF::CL,CT::IGF MANAGEMENT AND OPERATING CONTRACT FOR Y-12 NATIONAL SECURITY COMPL...</td></tr>
+<tr><td class="cell-truncate" title="N0001902C3002">N0001902C3002</td><td class="cell-truncate" title="LOCKHEED MARTIN CORPORATION">LOCKHEED MARTIN CORPORATION</td><td class="cell-truncate" title="34182660611.87">34182660611.87</td><td class="cell-truncate" title="Department of Defense">Department of Defense</td><td class="cell-truncate" title="336411">336411</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="200204!008532!1700!AF600 !NAVAL AIR SYSTEMS COMMAND !N0001902C3002 !A!N! !N! !20011026!20120430!008016958!008016958!834951691!N!LOCKHEED MARTIN CORPORATION !LOCKHEED BLVD !FORT WORTH !TX!76108!27000!439!48!FORT WORTH !TARRANT !TEXAS !+000026000000!N!N!018981928201!AC15!RDTE/AIRCRAFT-ENG/MANUF DEVELOP !A1A!AIRFRAMES AND SPARES !2AMA!JAST/JSF !336411!E! !3! ! ! ! ! !99990909!B! ! !A!...">200204!008532!1700!AF600 !NAVAL AIR SYSTEMS COMMAND !N0001902C3002 !A!N! !N! !2001...</td></tr>
+<tr><td class="cell-truncate" title="N0002417C2117">N0002417C2117</td><td class="cell-truncate" title="ELECTRIC BOAT CORPORATION">ELECTRIC BOAT CORPORATION</td><td class="cell-truncate" title="32165933631">32165933631</td><td class="cell-truncate" title="Department of Defense">Department of Defense</td><td class="cell-truncate" title="541330">541330</td><td class="cell-truncate" title="CT">CT</td><td class="cell-truncate" title="COLUMBIA CLASS DESIGN COMPLETION">COLUMBIA CLASS DESIGN COMPLETION</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_HT940216C0001_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;HT940216C0001&quot;,
+    &quot;recipientName&quot;: &quot;HUMANA GOVERNMENT BUSINESS INC&quot;,
+    &quot;awardAmountUsd&quot;: 51269205263.03,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Defense Health Agency&quot;,
+    &quot;naicsCode&quot;: &quot;524114&quot;,
+    &quot;startDate&quot;: &quot;2016-08-01&quot;,
+    &quot;endDate&quot;: &quot;2025-12-31&quot;,
+    &quot;description&quot;: &quot;IGF::OT::IGF&quot;,
+    &quot;placeState&quot;: &quot;KY&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_HT940216C0001_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC0494AL85000&quot;,
+    &quot;recipientName&quot;: &quot;LOCKHEED MARTIN CORP&quot;,
+    &quot;awardAmountUsd&quot;: 48063737196.35,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;1993-10-15&quot;,
+    &quot;endDate&quot;: &quot;2017-04-30&quot;,
+    &quot;description&quot;: null,
+    &quot;placeState&quot;: &quot;NM&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DENA0003525_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DENA0003525&quot;,
+    &quot;recipientName&quot;: &quot;NATIONAL TECHNOLOGY &amp; ENGINEERING SOLUTIONS OF SANDIA, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 44431535000.68,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;2017-01-18&quot;,
+    &quot;endDate&quot;: &quot;2027-04-30&quot;,
+    &quot;description&quot;: &quot;IGF::CL,CT::IGF CONTRACT AWARD DE-NA0003525 TO THE NATIONAL TECHNOLOGY&amp;ENGINEERING SOLUTIONS OF SANDIA, LLC (NTESS) FOR THE MANAGEMENT AND OPERATION OF THE DEPARTMENT OF ENERGY, NATIONAL NUCLEAR SECURITY ADMINISTRATION&#x27;S SANDIA NATIONAL LABORATORIES (SNL)&quot;,
+    &quot;placeState&quot;: &quot;NM&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DENA0003525_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC0500OR22725_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC0500OR22725&quot;,
+    &quot;recipientName&quot;: &quot;UT-BATTELLE LLC&quot;,
+    &quot;awardAmountUsd&quot;: 43313645445.15,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;1999-10-15&quot;,
+    &quot;endDate&quot;: &quot;2030-03-31&quot;,
+    &quot;description&quot;: &quot;MANAGEMENT AND OPERATION OF THE OAK RIDGE NATIONAL LABORATORY&quot;,
+    &quot;placeState&quot;: &quot;TN&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC0500OR22725_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC5207NA27344_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC5207NA27344&quot;,
+    &quot;recipientName&quot;: &quot;LAWRENCE LIVERMORE NATIONAL SECURITY, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 42293581258.01,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;541710&quot;,
+    &quot;startDate&quot;: &quot;2007-05-09&quot;,
+    &quot;endDate&quot;: &quot;2031-09-30&quot;,
+    &quot;description&quot;: &quot;TAS::89 0240::TAS THIS PERFORMANCE-BASED MANAGEMENT CONTRACT (PBMC) IS FOR THE MANAGEMENT AND OPERATION OF THE LAWRENCE LIVERMORE NATIONAL LABORATORY (LLNL). THE CONTRACTOR SHALL, IN ACCORDANCE WITH THE PROVISIONS OF THIS CONTRACT, ACCOMPLISH THE MISSIONS AND PROGRAMS ASSIGNED BY THE U.S. DEPARTMENT OF ENERGY (DOE) AND MANAGE AND OPERATE THE LABORATORY. THE LABORATORY IS ONE OF DOES OFFICE OF...&quot;,
+    &quot;placeState&quot;: &quot;CA&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC5207NA27344_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_89233218CNA000001_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;89233218CNA000001&quot;,
+    &quot;recipientName&quot;: &quot;TRIAD NATIONAL SECURITY, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 36360269104.86,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;2018-06-08&quot;,
+    &quot;endDate&quot;: &quot;2028-10-31&quot;,
+    &quot;description&quot;: &quot;IGF::CL::IGF COMPETITION FOR MANAGEMENT AND OPERATION OF LOS ALAMOS NATIONAL LABORATORY&quot;,
+    &quot;placeState&quot;: &quot;NM&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_89233218CNA000001_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_N0002417C2100_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;N0002417C2100&quot;,
+    &quot;recipientName&quot;: &quot;ELECTRIC BOAT CORPORATION&quot;,
+    &quot;awardAmountUsd&quot;: 35752904286,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of the Navy&quot;,
+    &quot;naicsCode&quot;: &quot;336611&quot;,
+    &quot;startDate&quot;: &quot;2017-02-14&quot;,
+    &quot;endDate&quot;: &quot;2036-06-02&quot;,
+    &quot;description&quot;: &quot;SSN 802 AND 803 LONG LEAD TIME MATERIAL&quot;,
+    &quot;placeState&quot;: &quot;CT&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0002417C2100_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC3243AL00036_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC3243AL00036&quot;,
+    &quot;recipientName&quot;: &quot;REGENTS OF THE UNIVERSITY OF CALIFORNIA, THE&quot;,
+    &quot;awardAmountUsd&quot;: 35295925219.18,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;541710&quot;,
+    &quot;startDate&quot;: &quot;1978-09-30&quot;,
+    &quot;endDate&quot;: &quot;2006-05-31&quot;,
+    &quot;description&quot;: &quot;M&amp;O OF LANL BR OF U OF CA&quot;,
+    &quot;placeState&quot;: &quot;NM&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC3243AL00036_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_N0001917C0001_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;N0001917C0001&quot;,
+    &quot;recipientName&quot;: &quot;LOCKHEED MARTIN CORPORATION&quot;,
+    &quot;awardAmountUsd&quot;: 35135514910.2,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Defense Contract Management Agency&quot;,
+    &quot;naicsCode&quot;: &quot;336411&quot;,
+    &quot;startDate&quot;: &quot;2017-11-17&quot;,
+    &quot;endDate&quot;: &quot;2031-03-31&quot;,
+    &quot;description&quot;: &quot;LRIP LOT 12 ADVANCE ACQUISITION CONTRACT&quot;,
+    &quot;placeState&quot;: &quot;TX&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0001917C0001_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DENA0001942_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DENA0001942&quot;,
+    &quot;recipientName&quot;: &quot;CONSOLIDATED NUCLEAR SECURITY, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 35110839165.4,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;2013-01-08&quot;,
+    &quot;endDate&quot;: &quot;2027-09-30&quot;,
+    &quot;description&quot;: &quot;IGF::CL,CT::IGF MANAGEMENT AND OPERATING CONTRACT FOR Y-12 NATIONAL SECURITY COMPLEX, PANTEX PLANT, WITH AN OPTION FOR SAVANNAH RIVER TRITIUM OPERATIONS&quot;,
+    &quot;placeState&quot;: &quot;TN&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DENA0001942_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_N0001902C3002_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;N0001902C3002&quot;,
+    &quot;recipientName&quot;: &quot;LOCKHEED MARTIN CORPORATION&quot;,
+    &quot;awardAmountUsd&quot;: 34182660611.87,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of the Navy&quot;,
+    &quot;naicsCode&quot;: &quot;336411&quot;,
+    &quot;startDate&quot;: &quot;2001-10-26&quot;,
+    &quot;endDate&quot;: &quot;2022-12-16&quot;,
+    &quot;description&quot;: &quot;200204!008532!1700!AF600 !NAVAL AIR SYSTEMS COMMAND !N0001902C3002 !A!N! !N! !20011026!20120430!008016958!008016958!834951691!N!LOCKHEED MARTIN CORPORATION !LOCKHEED BLVD !FORT WORTH !TX!76108!27000!439!48!FORT WORTH !TARRANT !TEXAS !+000026000000!N!N!018981928201!AC15!RDTE/AIRCRAFT-ENG/MANUF DEVELOP !A1A!AIRFRAMES AND SPARES !2AMA!JAST/JSF !336411!E! !3! ! ! ! ! !99990909!B! ! !A!...&quot;,
+    &quot;placeState&quot;: &quot;TX&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0001902C3002_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_N0002417C2117_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;N0002417C2117&quot;,
+    &quot;recipientName&quot;: &quot;ELECTRIC BOAT CORPORATION&quot;,
+    &quot;awardAmountUsd&quot;: 32165933631,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of the Navy&quot;,
+    &quot;naicsCode&quot;: &quot;541330&quot;,
+    &quot;startDate&quot;: &quot;2017-09-21&quot;,
+    &quot;endDate&quot;: &quot;2035-06-30&quot;,
+    &quot;description&quot;: &quot;COLUMBIA CLASS DESIGN COMPLETION&quot;,
+    &quot;placeState&quot;: &quot;CT&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0002417C2117_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_FA862511C6600_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;FA862511C6600&quot;,
+    &quot;recipientName&quot;: &quot;THE BOEING COMPANY&quot;,
+    &quot;awardAmountUsd&quot;: 31743381809.47,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of the Air Force&quot;,
+    &quot;naicsCode&quot;: &quot;336411&quot;,
+    &quot;startDate&quot;: &quot;2011-02-24&quot;,
+    &quot;endDate&quot;: &quot;2028-08-01&quot;,
+    &quot;description&quot;: &quot;KC-X MODERNIZATION PROGRAM&quot;,
+    &quot;placeState&quot;: &quot;WA&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_FA862511C6600_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC0576RL01830_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC0576RL01830&quot;,
+    &quot;recipientName&quot;: &quot;BATTELLE MEMORIAL INSTITUTE&quot;,
+    &quot;awardAmountUsd&quot;: 31300120218.35,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;541710&quot;,
+    &quot;startDate&quot;: &quot;1978-09-15&quot;,
+    &quot;endDate&quot;: &quot;2027-09-30&quot;,
+    &quot;description&quot;: &quot;BATTELLE MEMORIAL INSTITUTE/PACIFIC NORTHWEST LABORATORY OPERATING AND MANAGING CONTRACT&quot;,
+    &quot;placeState&quot;: &quot;WA&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC0576RL01830_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_N0001920C0009_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;N0001920C0009&quot;,
+    &quot;recipientName&quot;: &quot;LOCKHEED MARTIN CORPORATION&quot;,
+    &quot;awardAmountUsd&quot;: 30170802847.06,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of the Navy&quot;,
+    &quot;naicsCode&quot;: &quot;336411&quot;,
+    &quot;startDate&quot;: &quot;2019-11-26&quot;,
+    &quot;endDate&quot;: &quot;2028-06-01&quot;,
+    &quot;description&quot;: &quot;THE PURPOSE OF THIS MODIFICATION IS TO AWARD F-35A LRIP 15 USAF AIRCRAFT* LONG LEAD FUNDING&quot;,
+    &quot;placeState&quot;: &quot;TX&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0001920C0009_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC0908SR22470_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC0908SR22470&quot;,
+    &quot;recipientName&quot;: &quot;SAVANNAH RIVER NUCLEAR SOLUTIONS LLC&quot;,
+    &quot;awardAmountUsd&quot;: 28106486555.93,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;2008-01-10&quot;,
+    &quot;endDate&quot;: &quot;2027-09-30&quot;,
+    &quot;description&quot;: &quot;MANAGEMENT AND OPERATING CONTRACT FOR THE SAVANNAH RIVER SITE.&quot;,
+    &quot;placeState&quot;: &quot;SC&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC0908SR22470_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC5206NA25396_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC5206NA25396&quot;,
+    &quot;recipientName&quot;: &quot;LOS ALAMOS NATIONAL SECURITY, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 27420180285.12,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;561210&quot;,
+    &quot;startDate&quot;: &quot;2005-12-21&quot;,
+    &quot;endDate&quot;: &quot;2018-10-31&quot;,
+    &quot;description&quot;: &quot;THE CONTRACTOR SHALL, IN ACCORDANCE WITH THE TERMS AND CONDITIONS OF THIS CONTRACT, PROVIDE THE PERSONNEL, EQUIPMENT, MATERIALS, SUPPLIES, AND SERVICES (EXCEPT AS MAY BE FURNISHED BY THE GOVERNMENT) AND OTHERWISE DO ALL THING NECESSARY FOR, OR INCIDENT TO PROVIDING ITS BEST EFFORTS TO EFFECTIVELY, EFFICIENTLY AND SAFELY MANAGE AND OPERATE THE LOS ALAMOS NATIONAL LABORATORY FOR THE U.S...&quot;,
+    &quot;placeState&quot;: &quot;NM&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC5206NA25396_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_DEAC0705ID14517_8900_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;DEAC0705ID14517&quot;,
+    &quot;recipientName&quot;: &quot;BATTELLE ENERGY ALLIANCE, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 27269745652.11,
+    &quot;awardingAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Department of Energy&quot;,
+    &quot;naicsCode&quot;: &quot;541990&quot;,
+    &quot;startDate&quot;: &quot;2004-11-09&quot;,
+    &quot;endDate&quot;: &quot;2029-09-30&quot;,
+    &quot;description&quot;: &quot;MANAGEMENT AND OPERATIONS OF THE INL&quot;,
+    &quot;placeState&quot;: &quot;ID&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_DEAC0705ID14517_8900_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_N0001923C0003_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;N0001923C0003&quot;,
+    &quot;recipientName&quot;: &quot;LOCKHEED MARTIN CORPORATION&quot;,
+    &quot;awardAmountUsd&quot;: 24588054059,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Defense Contract Management Agency&quot;,
+    &quot;naicsCode&quot;: &quot;336411&quot;,
+    &quot;startDate&quot;: &quot;2022-12-23&quot;,
+    &quot;endDate&quot;: &quot;2031-04-30&quot;,
+    &quot;description&quot;: &quot;THE PURPOSE OF THIS CONTRACT IS TO AWARD LONG LEAD FUNDING FOR F-35A, F-35B, AND F-35C AIRCRAFT FOR U.S. SERVICES, NON-DOD PARTNERS, AND FMS CUSTOMERS&quot;,
+    &quot;placeState&quot;: &quot;TX&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0001923C0003_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  },
+  {
+    &quot;generatedInternalId&quot;: &quot;CONT_AWD_HT940216C0002_9700_-NONE-_-NONE-&quot;,
+    &quot;awardId&quot;: &quot;HT940216C0002&quot;,
+    &quot;recipientName&quot;: &quot;HEALTH NET FEDERAL SERVICES, LLC&quot;,
+    &quot;awardAmountUsd&quot;: 23484451360.07,
+    &quot;awardingAgency&quot;: &quot;Department of Defense&quot;,
+    &quot;awardingSubAgency&quot;: &quot;Defense Health Agency&quot;,
+    &quot;naicsCode&quot;: &quot;524114&quot;,
+    &quot;startDate&quot;: &quot;2016-08-01&quot;,
+    &quot;endDate&quot;: &quot;2026-05-01&quot;,
+    &quot;description&quot;: &quot;IGF::OT::IGF MANAGED CARE SUPPORT SERVICES IN SUPPORT OF THE TRICARE PROGRAM&quot;,
+    &quot;placeState&quot;: &quot;CA&quot;,
+    &quot;placeCountry&quot;: &quot;USA&quot;,
+    &quot;usaSpendingUrl&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_HT940216C0002_9700_-NONE-_-NONE-&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:31:58.451603+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/usaspending-gov-contracts</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~usaspending-gov-contracts/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;daysBack&quot;: 365, &quot;searchQuery&quot;: &quot;&quot;, &quot;minAwardAmountUsd&quot;: 100000, &quot;awardTypeCodes&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;], &quot;naicsCodes&quot;: [], &quot;maxAwards&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;daysBack&quot;: 365,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minAwardAmountUsd&quot;: 100000,
+  &quot;awardTypeCodes&quot;: [
+    &quot;A&quot;,
+    &quot;B&quot;,
+    &quot;C&quot;,
+    &quot;D&quot;
+  ],
+  &quot;naicsCodes&quot;: [],
+  &quot;maxAwards&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/usaspending-gov-contracts&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;daysBack&quot;: 365,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minAwardAmountUsd&quot;: 100000,
+  &quot;awardTypeCodes&quot;: [
+    &quot;A&quot;,
+    &quot;B&quot;,
+    &quot;C&quot;,
+    &quot;D&quot;
+  ],
+  &quot;naicsCodes&quot;: [],
+  &quot;maxAwards&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/usaspending-gov-contracts&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~usaspending-gov-contracts/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;daysBack&quot;: 365,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minAwardAmountUsd&quot;: 100000,
+  &quot;awardTypeCodes&quot;: [
+    &quot;A&quot;,
+    &quot;B&quot;,
+    &quot;C&quot;,
+    &quot;D&quot;
+  ],
+  &quot;naicsCodes&quot;: [],
+  &quot;maxAwards&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run usaspending-gov-contracts&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~usaspending-gov-contracts/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;daysBack&quot;: 365,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;minAwardAmountUsd&quot;: 100000,
+      &quot;awardTypeCodes&quot;: [
+        &quot;A&quot;,
+        &quot;B&quot;,
+        &quot;C&quot;,
+        &quot;D&quot;
+      ],
+      &quot;naicsCodes&quot;: [],
+      &quot;maxAwards&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/usaspending-gov-contracts&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>usaspending-gov-contracts</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">daysBack</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="365">365</td><td>Number of calendar days back from today (UTC) for the contract action time period filter (1 to 3,650 days).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword filter matched across contract descriptions and awards (e.g., &#x27;cybersecurity&#x27;, &#x27;AI&#x27;, &#x27;aerospace&#x27;). Leave empty to extract top federal awards matching the remaining filters.</td></tr>
+<tr><td class="cell-mono">minAwardAmountUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="100000">100000</td><td>Minimum total contract award amount in USD (e.g., 100000 for $100k+ federal awards). Set to 0 to include all award amounts.</td></tr>
+<tr><td class="cell-mono">awardTypeCodes</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]">[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]</td><td>USAspending award type codes to query. Default [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;] covers federal procurement contracts (BPA Calls, Purchase Orders, Delivery Orders, Definitive Contracts). Also supports IDV codes (IDV_A..IDV_E) or assistance codes (02..11).</td></tr>
+<tr><td class="cell-mono">naicsCodes</td><td class="cell-mono">array</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="[]">[]</td><td>Optional 2-to-6 digit NAICS industry classification codes to filter awards (e.g., &#x27;541512&#x27; for Computer Systems Design, &#x27;336411&#x27; for Aircraft Manufacturing, &#x27;541715&#x27; for R&amp;D). Leave empty ([]) to include all industries.</td></tr>
+<tr><td class="cell-mono">maxAwards</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of USAspending.gov award records to extract and push to the dataset (1 to 5,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized USAspending.gov federal contract or award record with recipient, agency, obligation amount, NAICS code, and award URL pushed to the dataset.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does USAspending.gov Federal Contracts &amp; Awards API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect USAspending.gov Federal Contracts &amp; Awards API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/usaspending-gov-contracts straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with USAspending.gov Federal Contracts &amp; Awards API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/usaspending-gov-contracts" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 45 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="us-federal-contract-leads.html">US Federal Contract Awards &amp; GovCon Vendor Leads API</a></h3>
+    <p>Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations from the official USAspending.gov v2 API for B2B GovCon prospecting.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="us-federal-contract-leads.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/us-federal-contract-leads" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="worldbank-procurement-tenders.html">World Bank Global Procurement Tenders &amp; Contract Awards API</a></h3>
+    <p>Extract live World Bank public procurement tenders, RFPs, expressions of interest, and contract awards across 431,000+ global notices with parsed agency contacts, emails, phone numbers, budgets, deadlines, and awarded bidder data.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="worldbank-procurement-tenders.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/worldbank-procurement-tenders" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="eu-ted-public-tenders.html">EU TED Public Procurement Tenders &amp; Contracts API (v3)</a></h3>
+    <p>Search and extract real-time EU public procurement tenders and contract awards directly from the official TED API v3, including multilingual titles, buyer emails, submission URLs, CPV codes, estimated contract values, deadlines, and winner intelligence.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="eu-ted-public-tenders.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/eu-ted-public-tenders" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 45 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "generatedInternalId": "CONT_AWD_HT940216C0001_9700_-NONE-_-NONE-",
+    "awardId": "HT940216C0001",
+    "recipientName": "HUMANA GOVERNMENT BUSINESS INC",
+    "awardAmountUsd": 51269205263.03,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Defense Health Agency",
+    "naicsCode": "524114",
+    "startDate": "2016-08-01",
+    "endDate": "2025-12-31",
+    "description": "IGF::OT::IGF",
+    "placeState": "KY",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_HT940216C0001_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-",
+    "awardId": "DEAC0494AL85000",
+    "recipientName": "LOCKHEED MARTIN CORP",
+    "awardAmountUsd": 48063737196.35,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "1993-10-15",
+    "endDate": "2017-04-30",
+    "description": null,
+    "placeState": "NM",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DENA0003525_8900_-NONE-_-NONE-",
+    "awardId": "DENA0003525",
+    "recipientName": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC",
+    "awardAmountUsd": 44431535000.68,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "2017-01-18",
+    "endDate": "2027-04-30",
+    "description": "IGF::CL,CT::IGF CONTRACT AWARD DE-NA0003525 TO THE NATIONAL TECHNOLOGY&ENGINEERING SOLUTIONS OF SANDIA, LLC (NTESS) FOR THE MANAGEMENT AND OPERATION OF THE DEPARTMENT OF ENERGY, NATIONAL NUCLEAR SECURITY ADMINISTRATION'S SANDIA NATIONAL LABORATORIES (SNL)",
+    "placeState": "NM",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DENA0003525_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC0500OR22725_8900_-NONE-_-NONE-",
+    "awardId": "DEAC0500OR22725",
+    "recipientName": "UT-BATTELLE LLC",
+    "awardAmountUsd": 43313645445.15,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "1999-10-15",
+    "endDate": "2030-03-31",
+    "description": "MANAGEMENT AND OPERATION OF THE OAK RIDGE NATIONAL LABORATORY",
+    "placeState": "TN",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC0500OR22725_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC5207NA27344_8900_-NONE-_-NONE-",
+    "awardId": "DEAC5207NA27344",
+    "recipientName": "LAWRENCE LIVERMORE NATIONAL SECURITY, LLC",
+    "awardAmountUsd": 42293581258.01,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "541710",
+    "startDate": "2007-05-09",
+    "endDate": "2031-09-30",
+    "description": "TAS::89 0240::TAS THIS PERFORMANCE-BASED MANAGEMENT CONTRACT (PBMC) IS FOR THE MANAGEMENT AND OPERATION OF THE LAWRENCE LIVERMORE NATIONAL LABORATORY (LLNL). THE CONTRACTOR SHALL, IN ACCORDANCE WITH THE PROVISIONS OF THIS CONTRACT, ACCOMPLISH THE MISSIONS AND PROGRAMS ASSIGNED BY THE U.S. DEPARTMENT OF ENERGY (DOE) AND MANAGE AND OPERATE THE LABORATORY. THE LABORATORY IS ONE OF DOES OFFICE OF...",
+    "placeState": "CA",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC5207NA27344_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_89233218CNA000001_8900_-NONE-_-NONE-",
+    "awardId": "89233218CNA000001",
+    "recipientName": "TRIAD NATIONAL SECURITY, LLC",
+    "awardAmountUsd": 36360269104.86,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "2018-06-08",
+    "endDate": "2028-10-31",
+    "description": "IGF::CL::IGF COMPETITION FOR MANAGEMENT AND OPERATION OF LOS ALAMOS NATIONAL LABORATORY",
+    "placeState": "NM",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_89233218CNA000001_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_N0002417C2100_9700_-NONE-_-NONE-",
+    "awardId": "N0002417C2100",
+    "recipientName": "ELECTRIC BOAT CORPORATION",
+    "awardAmountUsd": 35752904286,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Department of the Navy",
+    "naicsCode": "336611",
+    "startDate": "2017-02-14",
+    "endDate": "2036-06-02",
+    "description": "SSN 802 AND 803 LONG LEAD TIME MATERIAL",
+    "placeState": "CT",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_N0002417C2100_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC3243AL00036_8900_-NONE-_-NONE-",
+    "awardId": "DEAC3243AL00036",
+    "recipientName": "REGENTS OF THE UNIVERSITY OF CALIFORNIA, THE",
+    "awardAmountUsd": 35295925219.18,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "541710",
+    "startDate": "1978-09-30",
+    "endDate": "2006-05-31",
+    "description": "M&O OF LANL BR OF U OF CA",
+    "placeState": "NM",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC3243AL00036_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_N0001917C0001_9700_-NONE-_-NONE-",
+    "awardId": "N0001917C0001",
+    "recipientName": "LOCKHEED MARTIN CORPORATION",
+    "awardAmountUsd": 35135514910.2,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Defense Contract Management Agency",
+    "naicsCode": "336411",
+    "startDate": "2017-11-17",
+    "endDate": "2031-03-31",
+    "description": "LRIP LOT 12 ADVANCE ACQUISITION CONTRACT",
+    "placeState": "TX",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_N0001917C0001_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DENA0001942_8900_-NONE-_-NONE-",
+    "awardId": "DENA0001942",
+    "recipientName": "CONSOLIDATED NUCLEAR SECURITY, LLC",
+    "awardAmountUsd": 35110839165.4,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "2013-01-08",
+    "endDate": "2027-09-30",
+    "description": "IGF::CL,CT::IGF MANAGEMENT AND OPERATING CONTRACT FOR Y-12 NATIONAL SECURITY COMPLEX, PANTEX PLANT, WITH AN OPTION FOR SAVANNAH RIVER TRITIUM OPERATIONS",
+    "placeState": "TN",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DENA0001942_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_N0001902C3002_9700_-NONE-_-NONE-",
+    "awardId": "N0001902C3002",
+    "recipientName": "LOCKHEED MARTIN CORPORATION",
+    "awardAmountUsd": 34182660611.87,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Department of the Navy",
+    "naicsCode": "336411",
+    "startDate": "2001-10-26",
+    "endDate": "2022-12-16",
+    "description": "200204!008532!1700!AF600 !NAVAL AIR SYSTEMS COMMAND !N0001902C3002 !A!N! !N! !20011026!20120430!008016958!008016958!834951691!N!LOCKHEED MARTIN CORPORATION !LOCKHEED BLVD !FORT WORTH !TX!76108!27000!439!48!FORT WORTH !TARRANT !TEXAS !+000026000000!N!N!018981928201!AC15!RDTE/AIRCRAFT-ENG/MANUF DEVELOP !A1A!AIRFRAMES AND SPARES !2AMA!JAST/JSF !336411!E! !3! ! ! ! ! !99990909!B! ! !A!...",
+    "placeState": "TX",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_N0001902C3002_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_N0002417C2117_9700_-NONE-_-NONE-",
+    "awardId": "N0002417C2117",
+    "recipientName": "ELECTRIC BOAT CORPORATION",
+    "awardAmountUsd": 32165933631,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Department of the Navy",
+    "naicsCode": "541330",
+    "startDate": "2017-09-21",
+    "endDate": "2035-06-30",
+    "description": "COLUMBIA CLASS DESIGN COMPLETION",
+    "placeState": "CT",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_N0002417C2117_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_FA862511C6600_9700_-NONE-_-NONE-",
+    "awardId": "FA862511C6600",
+    "recipientName": "THE BOEING COMPANY",
+    "awardAmountUsd": 31743381809.47,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Department of the Air Force",
+    "naicsCode": "336411",
+    "startDate": "2011-02-24",
+    "endDate": "2028-08-01",
+    "description": "KC-X MODERNIZATION PROGRAM",
+    "placeState": "WA",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_FA862511C6600_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC0576RL01830_8900_-NONE-_-NONE-",
+    "awardId": "DEAC0576RL01830",
+    "recipientName": "BATTELLE MEMORIAL INSTITUTE",
+    "awardAmountUsd": 31300120218.35,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "541710",
+    "startDate": "1978-09-15",
+    "endDate": "2027-09-30",
+    "description": "BATTELLE MEMORIAL INSTITUTE/PACIFIC NORTHWEST LABORATORY OPERATING AND MANAGING CONTRACT",
+    "placeState": "WA",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC0576RL01830_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_N0001920C0009_9700_-NONE-_-NONE-",
+    "awardId": "N0001920C0009",
+    "recipientName": "LOCKHEED MARTIN CORPORATION",
+    "awardAmountUsd": 30170802847.06,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Department of the Navy",
+    "naicsCode": "336411",
+    "startDate": "2019-11-26",
+    "endDate": "2028-06-01",
+    "description": "THE PURPOSE OF THIS MODIFICATION IS TO AWARD F-35A LRIP 15 USAF AIRCRAFT* LONG LEAD FUNDING",
+    "placeState": "TX",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_N0001920C0009_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC0908SR22470_8900_-NONE-_-NONE-",
+    "awardId": "DEAC0908SR22470",
+    "recipientName": "SAVANNAH RIVER NUCLEAR SOLUTIONS LLC",
+    "awardAmountUsd": 28106486555.93,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "2008-01-10",
+    "endDate": "2027-09-30",
+    "description": "MANAGEMENT AND OPERATING CONTRACT FOR THE SAVANNAH RIVER SITE.",
+    "placeState": "SC",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC0908SR22470_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC5206NA25396_8900_-NONE-_-NONE-",
+    "awardId": "DEAC5206NA25396",
+    "recipientName": "LOS ALAMOS NATIONAL SECURITY, LLC",
+    "awardAmountUsd": 27420180285.12,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "561210",
+    "startDate": "2005-12-21",
+    "endDate": "2018-10-31",
+    "description": "THE CONTRACTOR SHALL, IN ACCORDANCE WITH THE TERMS AND CONDITIONS OF THIS CONTRACT, PROVIDE THE PERSONNEL, EQUIPMENT, MATERIALS, SUPPLIES, AND SERVICES (EXCEPT AS MAY BE FURNISHED BY THE GOVERNMENT) AND OTHERWISE DO ALL THING NECESSARY FOR, OR INCIDENT TO PROVIDING ITS BEST EFFORTS TO EFFECTIVELY, EFFICIENTLY AND SAFELY MANAGE AND OPERATE THE LOS ALAMOS NATIONAL LABORATORY FOR THE U.S...",
+    "placeState": "NM",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC5206NA25396_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_DEAC0705ID14517_8900_-NONE-_-NONE-",
+    "awardId": "DEAC0705ID14517",
+    "recipientName": "BATTELLE ENERGY ALLIANCE, LLC",
+    "awardAmountUsd": 27269745652.11,
+    "awardingAgency": "Department of Energy",
+    "awardingSubAgency": "Department of Energy",
+    "naicsCode": "541990",
+    "startDate": "2004-11-09",
+    "endDate": "2029-09-30",
+    "description": "MANAGEMENT AND OPERATIONS OF THE INL",
+    "placeState": "ID",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_DEAC0705ID14517_8900_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_N0001923C0003_9700_-NONE-_-NONE-",
+    "awardId": "N0001923C0003",
+    "recipientName": "LOCKHEED MARTIN CORPORATION",
+    "awardAmountUsd": 24588054059,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Defense Contract Management Agency",
+    "naicsCode": "336411",
+    "startDate": "2022-12-23",
+    "endDate": "2031-04-30",
+    "description": "THE PURPOSE OF THIS CONTRACT IS TO AWARD LONG LEAD FUNDING FOR F-35A, F-35B, AND F-35C AIRCRAFT FOR U.S. SERVICES, NON-DOD PARTNERS, AND FMS CUSTOMERS",
+    "placeState": "TX",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_N0001923C0003_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  },
+  {
+    "generatedInternalId": "CONT_AWD_HT940216C0002_9700_-NONE-_-NONE-",
+    "awardId": "HT940216C0002",
+    "recipientName": "HEALTH NET FEDERAL SERVICES, LLC",
+    "awardAmountUsd": 23484451360.07,
+    "awardingAgency": "Department of Defense",
+    "awardingSubAgency": "Defense Health Agency",
+    "naicsCode": "524114",
+    "startDate": "2016-08-01",
+    "endDate": "2026-05-01",
+    "description": "IGF::OT::IGF MANAGED CARE SUPPORT SERVICES IN SUPPORT OF THE TRICARE PROGRAM",
+    "placeState": "CA",
+    "placeCountry": "USA",
+    "usaSpendingUrl": "https://www.usaspending.gov/award/CONT_AWD_HT940216C0002_9700_-NONE-_-NONE-",
+    "scrapedAt": "2026-12-17T14:31:58.451603+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'usaspending-gov-contracts-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

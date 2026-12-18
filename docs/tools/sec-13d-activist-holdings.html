@@ -1,0 +1,3388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC 13D &amp; 13G Activist Ownership XML Filings — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-13d-activist-holdings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC 13D &amp; 13G Activist Ownership XML Filings — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-13d-activist-holdings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC 13D &amp; 13G Activist Ownership XML Filings — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC 13D & 13G Activist Ownership XML Filings",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-13d-activist-holdings.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-13d-activist-holdings"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC 13D & 13G Activist Ownership XML Filings cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC 13D & 13G Activist Ownership XML Filings directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-13d-activist-holdings straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">67 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-13d-activist-holdings</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC 13D &amp; 13G Activist Ownership XML Filings</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-13d-activist-holdings</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Schedule 13D &amp; 13G Unified XML Parsing — Namespace-agnostic XML parser extracts issuer CIK, issuer name, normalized 9-character CUSIP, securitiesClassTitle, eventDate, reportingPersons, consolidated aggregateShares, peak percentOfClass, and Schedule 13D Item 4 transactionPurpose.</li><li>Live SEC EDGAR EFTS Search &amp; Filtering — Queries efts.sec.gov/LATEST/search-index across ALL_OWNERSHIP, SCHEDULE_13D, SCHEDULE_13G, or ACTIVIST_INITIAL_ONLY with keyword searchQuery, stateFilter, dateRange (7d/30d/90d/1y), and minPercentOwnership thresholds.</li><li>Accession Deduplication &amp; Anti-Double-Counting — Deduplicates EFTS hits per accessionNumber while preferring primary_doc.xml over HTML exhibits and consolidates GP/fund/individual reporting block shares cleanly.</li><li>SEC Fair-Access Rate Compliance — Enforces a global &lt;= 5 req/sec rate guard with bounded concurrency, descriptive SEC User-Agent headers, candidate CIK fallbacks on Archive 404s, and resilient Retry-After backoff.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-13d-activist-holdings</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>accessionNumber</th><th>formType</th><th>issuerName</th><th>ticker</th><th>primaryReportingPerson</th><th>percentOfClass</th><th>fileDate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="0001976454-26-000005">0001976454-26-000005</td><td class="cell-truncate" title="SCHEDULE 13G">SCHEDULE 13G</td><td class="cell-truncate" title="Freightos Ltd">Freightos Ltd</td><td class="cell-truncate" title="CRGO">CRGO</td><td class="cell-truncate" title="Schreiber Zvi">Schreiber Zvi</td><td class="cell-truncate" title="5.8">5.8</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001493152-26-057173">0001493152-26-057173</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Rainmaker Worldwide Inc.">Rainmaker Worldwide Inc.</td><td class="cell-truncate" title="RAKR">RAKR</td><td class="cell-truncate" title="Ryan D. Moore">Ryan D. Moore</td><td class="cell-truncate" title="27.4">27.4</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001493152-26-057171">0001493152-26-057171</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Rainmaker Worldwide Inc.">Rainmaker Worldwide Inc.</td><td class="cell-truncate" title="RAKR">RAKR</td><td class="cell-truncate" title="Michael John O&#x27;Connor">Michael John O&#x27;Connor</td><td class="cell-truncate" title="4.7">4.7</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001493152-26-057169">0001493152-26-057169</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Rainmaker Worldwide Inc.">Rainmaker Worldwide Inc.</td><td class="cell-truncate" title="RAKR">RAKR</td><td class="cell-truncate" title="Kelly M. White">Kelly M. White</td><td class="cell-truncate" title="20.2">20.2</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001213900-26-130355">0001213900-26-130355</td><td class="cell-truncate" title="SCHEDULE 13D">SCHEDULE 13D</td><td class="cell-truncate" title="Hamilton Lane Credit Income Fund">Hamilton Lane Credit Income Fund</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="Hamilton Lane Advisors, L.L.C.">Hamilton Lane Advisors, L.L.C.</td><td class="cell-truncate" title="48.5">48.5</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001213900-26-130241">0001213900-26-130241</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="SIEBERT FINANCIAL CORP">SIEBERT FINANCIAL CORP</td><td class="cell-truncate" title="SIEB">SIEB</td><td class="cell-truncate" title="Kakao Corp.">Kakao Corp.</td><td class="cell-truncate" title="19.13">19.13</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001171843-26-008126">0001171843-26-008126</td><td class="cell-truncate" title="SCHEDULE 13G/A">SCHEDULE 13G/A</td><td class="cell-truncate" title="Vista Energy, S.A.B. de C.V.">Vista Energy, S.A.B. de C.V.</td><td class="cell-truncate" title="VIST">VIST</td><td class="cell-truncate" title="Equinor ASA">Equinor ASA</td><td class="cell-truncate" title="2.83">2.83</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001140361-26-048461">0001140361-26-048461</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Reservoir Media, Inc.">Reservoir Media, Inc.</td><td class="cell-truncate" title="RSVR">RSVR</td><td class="cell-truncate" title="ER Reservoir LLC">ER Reservoir LLC</td><td class="cell-truncate" title="21.34">21.34</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001140361-26-048458">0001140361-26-048458</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Reservoir Media, Inc.">Reservoir Media, Inc.</td><td class="cell-truncate" title="RSVR">RSVR</td><td class="cell-truncate" title="ER Reservoir LLC">ER Reservoir LLC</td><td class="cell-truncate" title="21.34">21.34</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001140361-26-048454">0001140361-26-048454</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Reservoir Media, Inc.">Reservoir Media, Inc.</td><td class="cell-truncate" title="RSVR">RSVR</td><td class="cell-truncate" title="ER Reservoir LLC">ER Reservoir LLC</td><td class="cell-truncate" title="21.34">21.34</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001140361-26-048450">0001140361-26-048450</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Reservoir Media, Inc.">Reservoir Media, Inc.</td><td class="cell-truncate" title="RSVR">RSVR</td><td class="cell-truncate" title="ER Reservoir LLC">ER Reservoir LLC</td><td class="cell-truncate" title="21.34">21.34</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+<tr><td class="cell-truncate" title="0001140361-26-048447">0001140361-26-048447</td><td class="cell-truncate" title="SCHEDULE 13D/A">SCHEDULE 13D/A</td><td class="cell-truncate" title="Reservoir Media, Inc.">Reservoir Media, Inc.</td><td class="cell-truncate" title="RSVR">RSVR</td><td class="cell-truncate" title="ER Reservoir LLC">ER Reservoir LLC</td><td class="cell-truncate" title="21.34">21.34</td><td class="cell-truncate" title="2026-12-17">2026-12-17</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;13g-0001976454-26-000005&quot;,
+    &quot;accessionNumber&quot;: &quot;0001976454-26-000005&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13G&quot;,
+    &quot;isActivist13D&quot;: false,
+    &quot;issuerCik&quot;: &quot;0001927719&quot;,
+    &quot;issuerName&quot;: &quot;Freightos Ltd&quot;,
+    &quot;ticker&quot;: &quot;CRGO&quot;,
+    &quot;cusip&quot;: &quot;G51405101&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Ordinary Shares, par value $0.00001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Schreiber Zvi&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001976454&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Schreiber Zvi&quot;,
+        &quot;cik&quot;: &quot;0001976454&quot;,
+        &quot;sharesOwned&quot;: 3043953.0,
+        &quot;percentOfClass&quot;: 5.8,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;L3&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 3043953.0,
+    &quot;percentOfClass&quot;: 5.8,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-16&quot;,
+    &quot;transactionPurpose&quot;: null,
+    &quot;sicCodes&quot;: [
+      &quot;4731&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1927719/000197645426000005/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1927719/000197645426000005/0001976454-26-000005-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001493152-26-057173&quot;,
+    &quot;accessionNumber&quot;: &quot;0001493152-26-057173&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001872292&quot;,
+    &quot;issuerName&quot;: &quot;Rainmaker Worldwide Inc.&quot;,
+    &quot;ticker&quot;: &quot;RAKR&quot;,
+    &quot;cusip&quot;: &quot;75088P200&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common Stock, par value $0.001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Ryan D. Moore&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0002149815&quot;,
+      &quot;0002148557&quot;,
+      &quot;0002149788&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Ryan D. Moore&quot;,
+        &quot;cik&quot;: &quot;0002149815&quot;,
+        &quot;sharesOwned&quot;: 50930319.0,
+        &quot;percentOfClass&quot;: 27.4,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: &quot;WC, PF&quot;,
+        &quot;citizenship&quot;: &quot;Z4&quot;
+      },
+      {
+        &quot;name&quot;: &quot;1001336241 Ontario Incorporated&quot;,
+        &quot;cik&quot;: &quot;0002148557&quot;,
+        &quot;sharesOwned&quot;: 14084572.0,
+        &quot;percentOfClass&quot;: 7.7,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;A6&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Viva Industries Inc.&quot;,
+        &quot;cik&quot;: &quot;0002149788&quot;,
+        &quot;sharesOwned&quot;: 36427044.0,
+        &quot;percentOfClass&quot;: 20.5,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;A6&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 50930319.0,
+    &quot;percentOfClass&quot;: 27.4,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common Stock for US$41,000, at US$0.005 per share. The Issuer then issued 14,778,246 shares upon conversion of three notes and 8,336,638 shares in settlement of Series A preferred dividends. Viva and 1001336241 received their respective allocations of the dividend settlement on their existing Series A positions. The plans and proposals previously disclosed otherwise remain unchanged.&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;2086&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872292/000149315226057173/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872292/000149315226057173/0001493152-26-057173-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001493152-26-057171&quot;,
+    &quot;accessionNumber&quot;: &quot;0001493152-26-057171&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001872292&quot;,
+    &quot;issuerName&quot;: &quot;Rainmaker Worldwide Inc.&quot;,
+    &quot;ticker&quot;: &quot;RAKR&quot;,
+    &quot;cusip&quot;: &quot;75088P200&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common Stock, par value US$0.001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Michael John O&#x27;Connor&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0002055656&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Michael John O&#x27;Connor&quot;,
+        &quot;cik&quot;: &quot;0002055656&quot;,
+        &quot;sharesOwned&quot;: 8192595.0,
+        &quot;percentOfClass&quot;: 4.7,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;Z4&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Larchwood Management Partners Inc.&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 0.0,
+        &quot;percentOfClass&quot;: 0.0,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;A6&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 8192595.0,
+    &quot;percentOfClass&quot;: 4.7,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;This amendment amends and supplements the Schedule 13D as previously filed, most recently on December 2, 2026 (Accession No. 0001493152-26-054970). Except as amended or supplemented herein, prior disclosures remain unchanged. On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common Stock for US$41,000, at US$0.005 per share. The Issuer then issued 14,778,246 shares upon conversion of three notes and 8,336,638 shares in settlement of Series A preferred dividends. O&#x27;Connor converted the assigned note to settle the debt in shares. Neither Reporting Person purchased shares at the final cash closing.&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;2086&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872292/000149315226057171/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872292/000149315226057171/0001493152-26-057171-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001493152-26-057169&quot;,
+    &quot;accessionNumber&quot;: &quot;0001493152-26-057169&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001872292&quot;,
+    &quot;issuerName&quot;: &quot;Rainmaker Worldwide Inc.&quot;,
+    &quot;ticker&quot;: &quot;RAKR&quot;,
+    &quot;cusip&quot;: &quot;75088P200&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common Stock, par value US$0.001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Kelly M. White&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0002052004&quot;,
+      &quot;0002162362&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Kelly M. White&quot;,
+        &quot;cik&quot;: &quot;0002052004&quot;,
+        &quot;sharesOwned&quot;: 35264754.0,
+        &quot;percentOfClass&quot;: 20.2,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;Z4&quot;
+      },
+      {
+        &quot;name&quot;: &quot;2752128 Ontario Ltd.&quot;,
+        &quot;cik&quot;: &quot;0002162362&quot;,
+        &quot;sharesOwned&quot;: 100000.0,
+        &quot;percentOfClass&quot;: 0.1,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;A6&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 35264754.0,
+    &quot;percentOfClass&quot;: 20.2,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;This amendment amends and supplements the Schedule 13D as previously filed, most recently on December 2, 2026 (Accession No. 0001493152-26-054964). Except as amended or supplemented herein, prior disclosures remain unchanged. On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common Stock for US$41,000, at US$0.005 per share. The Issuer then issued 14,778,246 shares upon conversion of three notes and 8,336,638 shares in settlement of Series A preferred dividends. White converted the assigned note to settle the debt in shares. Neither Reporting Person purchased shares at the final cash closing.&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;2086&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872292/000149315226057169/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1872292/000149315226057169/0001493152-26-057169-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001213900-26-130355&quot;,
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130355&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0002027232&quot;,
+    &quot;issuerName&quot;: &quot;Hamilton Lane Credit Income Fund&quot;,
+    &quot;ticker&quot;: null,
+    &quot;cusip&quot;: null,
+    &quot;securitiesClassTitle&quot;: &quot;Class Y, Class I, Class R and Class S Common Shares of Beneficial Interest&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Hamilton Lane Advisors, L.L.C.&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001573767&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Hamilton Lane Advisors, L.L.C.&quot;,
+        &quot;cik&quot;: &quot;0001573767&quot;,
+        &quot;sharesOwned&quot;: 2672844.26,
+        &quot;percentOfClass&quot;: 48.5,
+        &quot;reportingPersonType&quot;: &quot;IA&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;PA&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 2672844.26,
+    &quot;percentOfClass&quot;: 48.5,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-04-24&quot;,
+    &quot;transactionPurpose&quot;: &quot;The information set forth under Items 3, 5 and 6 of this Schedule 13D is incorporated herein by reference. All of the securities reported herein as beneficially owned by HLA were acquired for investment purposes, subject to the following. Depending on market conditions and other factors (including evaluation of the Issuer&#x27;s businesses and prospects, availability of funds, alternative uses of funds and general economic conditions and additional contributions by clients), the Reporting Person may from time to time acquire beneficial ownership of additional securities of the Issuer or dispose of all or a portion of their investment in the Issuer. HLA is the Issuer&#x27;s investment adviser and is a registered investment adviser with the U.S. Securities and Exchange Commission under the Investment Advisers Act of 1940, as amended. As the Issuer&#x27;s investment adviser, HLA is responsible for, among other things, managing the Issuer&#x27;s day-to-day investment operations, all subject to oversight by the Issuer&#x27;s Board. Employees of HLA or one of its affiliates, are directors of the Issuer and/or serve on the Issuer&#x27;s investment committee. In such capacities, these individuals may have...&quot;,
+    &quot;sicCodes&quot;: [],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2027232/000121390026130355/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2027232/000121390026130355/0001213900-26-130355-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001213900-26-130241&quot;,
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130241&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0000065596&quot;,
+    &quot;issuerName&quot;: &quot;SIEBERT FINANCIAL CORP&quot;,
+    &quot;ticker&quot;: &quot;SIEB&quot;,
+    &quot;cusip&quot;: &quot;826176109&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common Stock, $0.01 par value per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Kakao Corp.&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001976397&quot;,
+      &quot;0001971612&quot;,
+      &quot;0002160535&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Kakao Corp.&quot;,
+        &quot;cik&quot;: &quot;0001976397&quot;,
+        &quot;sharesOwned&quot;: 8075607.0,
+        &quot;percentOfClass&quot;: 19.13,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;M5&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Kakaopay Corp.&quot;,
+        &quot;cik&quot;: &quot;0001971612&quot;,
+        &quot;sharesOwned&quot;: 8075607.0,
+        &quot;percentOfClass&quot;: 19.13,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;M5&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Kakaopay Securities Corp.&quot;,
+        &quot;cik&quot;: &quot;0002160535&quot;,
+        &quot;sharesOwned&quot;: 8075607.0,
+        &quot;percentOfClass&quot;: 19.13,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;M5&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 8075607.0,
+    &quot;percentOfClass&quot;: 19.13,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;As described in Item 3, pursuant to the Contribution Agreement, Kakaopay contributed 8,075,607 shares of Common Stock of the Issuer to Kakaopay Securities in exchange for newly issued shares of Kakaopay Securities. The transaction was undertaken as part of an internal corporate restructuring to transfer ownership of the shares of Common Stock from Kakaopay to its wholly owned subsidiary, Kakaopay Securities. The Second Tranche Stock Purchase Agreement described in the Original Schedule 13D has been terminated pursuant to the Termination and Settlement Agreement described in Item 6. Except as described herein, the Reporting Persons do not currently have any plans or proposals that relate to or would result in any of the matters described in clauses (a) through (j) of Item 4 of Schedule 13D.&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;6211&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/65596/000121390026130241/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/65596/000121390026130241/0001213900-26-130241-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13g-0001171843-26-008126&quot;,
+    &quot;accessionNumber&quot;: &quot;0001171843-26-008126&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13G/A&quot;,
+    &quot;isActivist13D&quot;: false,
+    &quot;issuerCik&quot;: &quot;0001762506&quot;,
+    &quot;issuerName&quot;: &quot;Vista Energy, S.A.B. de C.V.&quot;,
+    &quot;ticker&quot;: &quot;VIST&quot;,
+    &quot;cusip&quot;: &quot;92837L109&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;American Depositary Shares, each representing one Series A Share, with no par value&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Equinor ASA&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001140625&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Equinor ASA&quot;,
+        &quot;cik&quot;: &quot;0001140625&quot;,
+        &quot;sharesOwned&quot;: 3111611.0,
+        &quot;percentOfClass&quot;: 2.83,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;Q8&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 3111611.0,
+    &quot;percentOfClass&quot;: 2.83,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-09&quot;,
+    &quot;transactionPurpose&quot;: null,
+    &quot;sicCodes&quot;: [
+      &quot;1311&quot;,
+      &quot;2911&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1762506/000117184326008126/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1762506/000117184326008126/0001171843-26-008126-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048461&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048461&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001501578&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: &quot;0001501578&quot;,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048461/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048461/0001140361-26-048461-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048458&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048458&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001501572&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: &quot;0001501572&quot;,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048458/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048458/0001140361-26-048458-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048454&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048454&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001501573&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: &quot;0001501573&quot;,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048454/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048454/0001140361-26-048454-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048450&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048450&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001501577&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: &quot;0001501577&quot;,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048450/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048450/0001140361-26-048450-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048447&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048447&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001455952&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: &quot;0001455952&quot;,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048447/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048447/0001140361-26-048447-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048443&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048443&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001534789&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: &quot;0001534789&quot;,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048443/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048443/0001140361-26-048443-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048441&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048441&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001501574&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: &quot;0001501574&quot;,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048441/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048441/0001140361-26-048441-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001140361-26-048436&quot;,
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048436&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001824403&quot;,
+    &quot;issuerName&quot;: &quot;Reservoir Media, Inc.&quot;,
+    &quot;ticker&quot;: &quot;RSVR&quot;,
+    &quot;cusip&quot;: &quot;76119X105&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common stock, par value $0.0001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;ER Reservoir LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001875478&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;ER Reservoir LLC&quot;,
+        &quot;cik&quot;: &quot;0001875478&quot;,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Partners, LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Essex Equity Joint Investment Vehicle, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 14084051.0,
+        &quot;percentOfClass&quot;: 21.34,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investments, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13665475.0,
+        &quot;percentOfClass&quot;: 20.7,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Investment Co., LP&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;PN, IA&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Capital Management, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Richmond Hill Advisors, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 179389.0,
+        &quot;percentOfClass&quot;: 0.27,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: &quot;WC&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Ryan P. Taylor&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 13844864.0,
+        &quot;percentOfClass&quot;: 20.97,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;AF&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 14084051.0,
+    &quot;percentOfClass&quot;: 21.34,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-15&quot;,
+    &quot;transactionPurpose&quot;: &quot;Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\&quot;Parent\&quot;), Soul Merger Sub Corporation, a Delaware corporation (\&quot;Merger Sub\&quot;), and the Issuer entered into an Agreement and Plan of Merger (the \&quot;Merger Agreement\&quot;) providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \&quot;Merger\&quot;), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \&quot;Effective Time\&quot;), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \&quot;Merger Consideration\&quot;). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\&quot;Nasdaq\&quot;) and deregistered under the Exchange Act, and the Issuer will cease to be a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;7900&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048436/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1824403/000114036126048436/0001140361-26-048436-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0000919574-26-008494&quot;,
+    &quot;accessionNumber&quot;: &quot;0000919574-26-008494&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001083743&quot;,
+    &quot;issuerName&quot;: &quot;Flux Power Holdings, Inc.&quot;,
+    &quot;ticker&quot;: &quot;FLUX&quot;,
+    &quot;cusip&quot;: &quot;344057302&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Common Stock, par value $0.001 per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Cleveland Capital Management, L.L.C.&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001604742&quot;,
+      &quot;0001035648&quot;,
+      &quot;0001492831&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Cleveland Capital Management, L.L.C.&quot;,
+        &quot;cik&quot;: &quot;0001604742&quot;,
+        &quot;sharesOwned&quot;: 4973714.0,
+        &quot;percentOfClass&quot;: 19.51,
+        &quot;reportingPersonType&quot;: &quot;IA, OO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Cleveland Capital, L.P.&quot;,
+        &quot;cik&quot;: &quot;0001035648&quot;,
+        &quot;sharesOwned&quot;: 4795500.0,
+        &quot;percentOfClass&quot;: 18.82,
+        &quot;reportingPersonType&quot;: &quot;PN&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Rocky River Specific Opportunities Fund LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 178214.0,
+        &quot;percentOfClass&quot;: 0.81,
+        &quot;reportingPersonType&quot;: &quot;HC&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;DE&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Wade Massad&quot;,
+        &quot;cik&quot;: &quot;0001492831&quot;,
+        &quot;sharesOwned&quot;: 5044787.0,
+        &quot;percentOfClass&quot;: 19.79,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;PF, OO&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      },
+      {
+        &quot;name&quot;: &quot;John Shiry&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 5023714.0,
+        &quot;percentOfClass&quot;: 19.71,
+        &quot;reportingPersonType&quot;: &quot;IN, HC&quot;,
+        &quot;fundType&quot;: &quot;PF, OO&quot;,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 5044787.0,
+    &quot;percentOfClass&quot;: 19.79,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-10&quot;,
+    &quot;transactionPurpose&quot;: &quot;The disclosure in Item 3 and in Item 6 below is incorporated herein by reference. December 2026 Securities Purchase Agreement On December 10, 2026, the Issuer entered into a Securities Purchase Agreement (the \&quot;December 2026 Securities Purchase Agreement\&quot;) with Cleveland LP (together with its affiliates, \&quot;Cleveland LP Parties\&quot;) and other accredited investors (collectively with Cleveland LP, the \&quot;Investors\&quot;), pursuant to which the Issuer agreed to issue and sell to the Investors, in a private placement (the \&quot;Private Placement\&quot;), (i) an aggregate of 6,000 shares of the Issuer&#x27;s newly designated Series B Convertible Perpetual Preferred Stock, par value $0.001 per share, with an initial liquidation preference of $1,000 per share (the \&quot;Series B Preferred Stock\&quot;), and (ii) accompanying warrants (each, a \&quot;Series B Warrant\&quot; and, collectively, the \&quot;Series B Warrants\&quot;) to purchase an aggregate of 5,000,000 shares of Common Stock at an initial exercise price of $0.3000 per share (the \&quot;Initial Exercise Price\&quot;), subject to adjustment. The purchase price per share of Series B Preferred Stock and accompanying Series B Warrant was $1,000. Each Investor received a Series B Warrant to purchase a...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;3690&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1083743/000091957426008494/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1083743/000091957426008494/0000919574-26-008494-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13g-0001879713-26-000004&quot;,
+    &quot;accessionNumber&quot;: &quot;0001879713-26-000004&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13G/A&quot;,
+    &quot;isActivist13D&quot;: false,
+    &quot;issuerCik&quot;: &quot;0001702123&quot;,
+    &quot;issuerName&quot;: &quot;Cardiol Therapeutics Inc.&quot;,
+    &quot;ticker&quot;: &quot;CRDL&quot;,
+    &quot;cusip&quot;: &quot;14161Y200&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Class A Common Shares&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Tejara Capital Ltd&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001879713&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Tejara Capital Ltd&quot;,
+        &quot;cik&quot;: &quot;0001879713&quot;,
+        &quot;sharesOwned&quot;: 8880460.0,
+        &quot;percentOfClass&quot;: 7.2,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;X0&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 8880460.0,
+    &quot;percentOfClass&quot;: 7.2,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-11&quot;,
+    &quot;transactionPurpose&quot;: null,
+    &quot;sicCodes&quot;: [
+      &quot;2836&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13g-0001851416-26-000038&quot;,
+    &quot;accessionNumber&quot;: &quot;0001851416-26-000038&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13G&quot;,
+    &quot;isActivist13D&quot;: false,
+    &quot;issuerCik&quot;: &quot;0001944712&quot;,
+    &quot;issuerName&quot;: &quot;Baiya International Group Inc.&quot;,
+    &quot;ticker&quot;: &quot;BIYA&quot;,
+    &quot;cusip&quot;: &quot;G07064127&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Class A Ordinary Shares, $0.025 par value per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Streeterville Capital LLC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001851416&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Streeterville Capital LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 400000.0,
+        &quot;percentOfClass&quot;: 9.9,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;UT&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Streeterville Managament, LLC&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 400000.0,
+        &quot;percentOfClass&quot;: 9.9,
+        &quot;reportingPersonType&quot;: &quot;OO&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;UT&quot;
+      },
+      {
+        &quot;name&quot;: &quot;John M Fife&quot;,
+        &quot;cik&quot;: null,
+        &quot;sharesOwned&quot;: 400000.0,
+        &quot;percentOfClass&quot;: 9.9,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;X1&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 400000.0,
+    &quot;percentOfClass&quot;: 9.9,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-16&quot;,
+    &quot;transactionPurpose&quot;: null,
+    &quot;sicCodes&quot;: [
+      &quot;7361&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1944712/000185141626000038/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1944712/000185141626000038/0001851416-26-000038-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001834600-26-000051&quot;,
+    &quot;accessionNumber&quot;: &quot;0001834600-26-000051&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001849396&quot;,
+    &quot;issuerName&quot;: &quot;Nexxen International Ltd.&quot;,
+    &quot;ticker&quot;: &quot;NEXN&quot;,
+    &quot;cusip&quot;: &quot;M8T80P204&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Ordinary Shares&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Mithaq Capital SPC&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0001834600&quot;,
+      &quot;0001828133&quot;,
+      &quot;0001828859&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Mithaq Capital SPC&quot;,
+        &quot;cik&quot;: &quot;0001834600&quot;,
+        &quot;sharesOwned&quot;: 12376679.0,
+        &quot;percentOfClass&quot;: 21.9,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;E9&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Turki Saleh A. Alrajhi&quot;,
+        &quot;cik&quot;: &quot;0001828133&quot;,
+        &quot;sharesOwned&quot;: 12376679.0,
+        &quot;percentOfClass&quot;: 21.9,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;T0&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Muhammad Asif Seemab&quot;,
+        &quot;cik&quot;: &quot;0001828859&quot;,
+        &quot;sharesOwned&quot;: 12376679.0,
+        &quot;percentOfClass&quot;: 21.9,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: null,
+        &quot;citizenship&quot;: &quot;R0&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 12376679.0,
+    &quot;percentOfClass&quot;: 21.9,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-14&quot;,
+    &quot;transactionPurpose&quot;: null,
+    &quot;sicCodes&quot;: [
+      &quot;7370&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1849396/000183460026000051/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1849396/000183460026000051/0001834600-26-000051-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;13d-0001493152-26-057101&quot;,
+    &quot;accessionNumber&quot;: &quot;0001493152-26-057101&quot;,
+    &quot;formType&quot;: &quot;SCHEDULE 13D/A&quot;,
+    &quot;isActivist13D&quot;: true,
+    &quot;issuerCik&quot;: &quot;0001932072&quot;,
+    &quot;issuerName&quot;: &quot;LOBO TECHNOLOGIES LTD.&quot;,
+    &quot;ticker&quot;: &quot;LOBO&quot;,
+    &quot;cusip&quot;: &quot;G00350127&quot;,
+    &quot;securitiesClassTitle&quot;: &quot;Class A Ordinary Shares, $0.0000000000001 par value per share&quot;,
+    &quot;primaryReportingPerson&quot;: &quot;Wealthford Capital Ltd.&quot;,
+    &quot;reportingPersonCiks&quot;: [
+      &quot;0002015052&quot;,
+      &quot;0001846554&quot;
+    ],
+    &quot;reportingPersons&quot;: [
+      {
+        &quot;name&quot;: &quot;Wealthford Capital Ltd.&quot;,
+        &quot;cik&quot;: &quot;0002015052&quot;,
+        &quot;sharesOwned&quot;: 5309032.0,
+        &quot;percentOfClass&quot;: 20.01,
+        &quot;reportingPersonType&quot;: &quot;CO&quot;,
+        &quot;fundType&quot;: &quot;OO&quot;,
+        &quot;citizenship&quot;: &quot;D8&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Huajian Xu&quot;,
+        &quot;cik&quot;: &quot;0001846554&quot;,
+        &quot;sharesOwned&quot;: 5320862.0,
+        &quot;percentOfClass&quot;: 20.05,
+        &quot;reportingPersonType&quot;: &quot;IN&quot;,
+        &quot;fundType&quot;: &quot;PF&quot;,
+        &quot;citizenship&quot;: &quot;F4&quot;
+      }
+    ],
+    &quot;aggregateShares&quot;: 5320862.0,
+    &quot;percentOfClass&quot;: 20.05,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;eventDate&quot;: &quot;2026-12-14&quot;,
+    &quot;transactionPurpose&quot;: &quot;The information furnished in Item 3 is hereby incorporated into this Item 4 by reference. The Reporting Persons acquired the Class A Ordinary Shares and Class B Ordinary Shares reported herein for investment purposes. Huajian Xu is the Chief Executive Officer and Chairman of the board of directors of the Issuer. In those capacities, he may influence the management, policies and affairs of the Issuer, including with respect to the matters described in subparagraphs (a) through (j) of Item 4 of Schedule 13D. The Reporting Persons have no present intention to acquire additional securities of the Issuer. However, they intend to review their investment regularly. As a result, and subject to applicable laws and regulations, they may at any time, alone or as part of a group: (i) acquire additional securities of the Issuer through open market purchases, privately negotiated transactions or otherwise; (ii) dispose of all or part of their securities of the Issuer in the open market, in privately negotiated transactions or otherwise; or (iii) take any other available course of action, which could involve one or more of the types of transactions or have one or more of the results...&quot;,
+    &quot;sicCodes&quot;: [
+      &quot;3751&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1932072/000149315226057101/primary_doc.xml&quot;,
+    &quot;edgarIndexUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1932072/000149315226057101/0001493152-26-057101-index.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:02:51.572974+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-13d-activist-holdings</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-13d-activist-holdings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_OWNERSHIP&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;30d&quot;, &quot;stateFilter&quot;: &quot;&quot;, &quot;minPercentOwnership&quot;: 0, &quot;parseXmlDetails&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_OWNERSHIP&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;minPercentOwnership&quot;: 0,
+  &quot;parseXmlDetails&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-13d-activist-holdings&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_OWNERSHIP&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;minPercentOwnership&quot;: 0,
+  &quot;parseXmlDetails&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-13d-activist-holdings&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-13d-activist-holdings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_OWNERSHIP&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;stateFilter&quot;: &quot;&quot;,
+  &quot;minPercentOwnership&quot;: 0,
+  &quot;parseXmlDetails&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-13d-activist-holdings&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-13d-activist-holdings/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_OWNERSHIP&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;30d&quot;,
+      &quot;stateFilter&quot;: &quot;&quot;,
+      &quot;minPercentOwnership&quot;: 0,
+      &quot;parseXmlDetails&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-13d-activist-holdings&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-13d-activist-holdings</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_OWNERSHIP">ALL_OWNERSHIP</td><td>Filter by SEC beneficial ownership schedule: &#x27;ALL_OWNERSHIP&#x27; (13D, 13D/A, 13G, 13G/A), &#x27;SCHEDULE_13D&#x27; (activist 13D &amp; 13D/A), &#x27;SCHEDULE_13G&#x27; (passive 13G &amp; 13G/A), or &#x27;ACTIVIST_INITIAL_ONLY&#x27; (initial Schedule 13D filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text EFTS search query (e.g., activist fund name, issuer name, ticker, or keyword like &#x27;board&#x27;, &#x27;merger&#x27;, &#x27;Icahn&#x27;, &#x27;Elliott&#x27;). Leave blank to stream all recent filings.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30d">30d</td><td>Lookback window from today (UTC) mapped to custom SEC EFTS startdt/enddt dates.</td></tr>
+<tr><td class="cell-mono">stateFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter SEC business state or country code (e.g., &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;, &#x27;DE&#x27;, &#x27;NV&#x27;) matched against filing biz_states.</td></tr>
+<tr><td class="cell-mono">minPercentOwnership</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum reported percentOfClass threshold (0 to 100; e.g., 5 for &gt;=5% stakes or 10 for &gt;=10% stakes). Requires structured XML details; set to 0 to include all filings.</td></tr>
+<tr><td class="cell-mono">parseXmlDetails</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, fetches and parses each filing&#x27;s structured EDGAR XML document to extract CUSIP, reportingPersons, aggregateShares, percentOfClass, eventDate, and Item 4 transactionPurpose.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Schedule 13D/13G stake records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized SEC EDGAR Schedule 13D/13G beneficial ownership stake record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC 13D &amp; 13G Activist Ownership XML Filings cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC 13D &amp; 13G Activist Ownership XML Filings directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-13d-activist-holdings straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC 13D &amp; 13G Activist Ownership XML Filings</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 67 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-13f-hedge-fund-holdings.html">SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</a></h3>
+    <p>Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13f-hedge-fund-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-form4-insider-trading.html">SEC Form 4 Insider Trading &amp; Executive Transactions API</a></h3>
+    <p>Real-time SEC EDGAR Form 4 XML parser extracting executive buy/sell insider transactions, share prices, USD values, post-trade holdings, and 10b5-1 plan flags by ticker or full-text EFTS search.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form4-insider-trading.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form4-insider-trading" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-8k-material-events.html">SEC Form 8-K Material Events, M&amp;A &amp; Exec Changes API</a></h3>
+    <p>Real-time SEC EDGAR Form 8-K extractor for material corporate events, M&amp;A agreements (Item 1.01/2.01), cybersecurity incidents (Item 1.05), executive changes (Item 5.02), and clean filing snippets by ticker or EFTS search.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-8k-material-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-8k-material-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 67 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "13g-0001976454-26-000005",
+    "accessionNumber": "0001976454-26-000005",
+    "formType": "SCHEDULE 13G",
+    "isActivist13D": false,
+    "issuerCik": "0001927719",
+    "issuerName": "Freightos Ltd",
+    "ticker": "CRGO",
+    "cusip": "G51405101",
+    "securitiesClassTitle": "Ordinary Shares, par value $0.00001 per share",
+    "primaryReportingPerson": "Schreiber Zvi",
+    "reportingPersonCiks": [
+      "0001976454"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Schreiber Zvi",
+        "cik": "0001976454",
+        "sharesOwned": 3043953.0,
+        "percentOfClass": 5.8,
+        "reportingPersonType": "IN",
+        "fundType": null,
+        "citizenship": "L3"
+      }
+    ],
+    "aggregateShares": 3043953.0,
+    "percentOfClass": 5.8,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-16",
+    "transactionPurpose": null,
+    "sicCodes": [
+      "4731"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1927719/000197645426000005/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1927719/000197645426000005/0001976454-26-000005-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001493152-26-057173",
+    "accessionNumber": "0001493152-26-057173",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001872292",
+    "issuerName": "Rainmaker Worldwide Inc.",
+    "ticker": "RAKR",
+    "cusip": "75088P200",
+    "securitiesClassTitle": "Common Stock, par value $0.001 per share",
+    "primaryReportingPerson": "Ryan D. Moore",
+    "reportingPersonCiks": [
+      "0002149815",
+      "0002148557",
+      "0002149788"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Ryan D. Moore",
+        "cik": "0002149815",
+        "sharesOwned": 50930319.0,
+        "percentOfClass": 27.4,
+        "reportingPersonType": "IN",
+        "fundType": "WC, PF",
+        "citizenship": "Z4"
+      },
+      {
+        "name": "1001336241 Ontario Incorporated",
+        "cik": "0002148557",
+        "sharesOwned": 14084572.0,
+        "percentOfClass": 7.7,
+        "reportingPersonType": "CO",
+        "fundType": "WC",
+        "citizenship": "A6"
+      },
+      {
+        "name": "Viva Industries Inc.",
+        "cik": "0002149788",
+        "sharesOwned": 36427044.0,
+        "percentOfClass": 20.5,
+        "reportingPersonType": "CO",
+        "fundType": "WC",
+        "citizenship": "A6"
+      }
+    ],
+    "aggregateShares": 50930319.0,
+    "percentOfClass": 27.4,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common Stock for US$41,000, at US$0.005 per share. The Issuer then issued 14,778,246 shares upon conversion of three notes and 8,336,638 shares in settlement of Series A preferred dividends. Viva and 1001336241 received their respective allocations of the dividend settlement on their existing Series A positions. The plans and proposals previously disclosed otherwise remain unchanged.",
+    "sicCodes": [
+      "2086"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057173/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057173/0001493152-26-057173-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001493152-26-057171",
+    "accessionNumber": "0001493152-26-057171",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001872292",
+    "issuerName": "Rainmaker Worldwide Inc.",
+    "ticker": "RAKR",
+    "cusip": "75088P200",
+    "securitiesClassTitle": "Common Stock, par value US$0.001 per share",
+    "primaryReportingPerson": "Michael John O'Connor",
+    "reportingPersonCiks": [
+      "0002055656"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Michael John O'Connor",
+        "cik": "0002055656",
+        "sharesOwned": 8192595.0,
+        "percentOfClass": 4.7,
+        "reportingPersonType": "IN",
+        "fundType": "OO",
+        "citizenship": "Z4"
+      },
+      {
+        "name": "Larchwood Management Partners Inc.",
+        "cik": null,
+        "sharesOwned": 0.0,
+        "percentOfClass": 0.0,
+        "reportingPersonType": "CO",
+        "fundType": "OO",
+        "citizenship": "A6"
+      }
+    ],
+    "aggregateShares": 8192595.0,
+    "percentOfClass": 4.7,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "This amendment amends and supplements the Schedule 13D as previously filed, most recently on December 2, 2026 (Accession No. 0001493152-26-054970). Except as amended or supplemented herein, prior disclosures remain unchanged. On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common Stock for US$41,000, at US$0.005 per share. The Issuer then issued 14,778,246 shares upon conversion of three notes and 8,336,638 shares in settlement of Series A preferred dividends. O'Connor converted the assigned note to settle the debt in shares. Neither Reporting Person purchased shares at the final cash closing.",
+    "sicCodes": [
+      "2086"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057171/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057171/0001493152-26-057171-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001493152-26-057169",
+    "accessionNumber": "0001493152-26-057169",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001872292",
+    "issuerName": "Rainmaker Worldwide Inc.",
+    "ticker": "RAKR",
+    "cusip": "75088P200",
+    "securitiesClassTitle": "Common Stock, par value US$0.001 per share",
+    "primaryReportingPerson": "Kelly M. White",
+    "reportingPersonCiks": [
+      "0002052004",
+      "0002162362"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Kelly M. White",
+        "cik": "0002052004",
+        "sharesOwned": 35264754.0,
+        "percentOfClass": 20.2,
+        "reportingPersonType": "IN",
+        "fundType": "OO",
+        "citizenship": "Z4"
+      },
+      {
+        "name": "2752128 Ontario Ltd.",
+        "cik": "0002162362",
+        "sharesOwned": 100000.0,
+        "percentOfClass": 0.1,
+        "reportingPersonType": "CO",
+        "fundType": "OO",
+        "citizenship": "A6"
+      }
+    ],
+    "aggregateShares": 35264754.0,
+    "percentOfClass": 20.2,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "This amendment amends and supplements the Schedule 13D as previously filed, most recently on December 2, 2026 (Accession No. 0001493152-26-054964). Except as amended or supplemented herein, prior disclosures remain unchanged. On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common Stock for US$41,000, at US$0.005 per share. The Issuer then issued 14,778,246 shares upon conversion of three notes and 8,336,638 shares in settlement of Series A preferred dividends. White converted the assigned note to settle the debt in shares. Neither Reporting Person purchased shares at the final cash closing.",
+    "sicCodes": [
+      "2086"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057169/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057169/0001493152-26-057169-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001213900-26-130355",
+    "accessionNumber": "0001213900-26-130355",
+    "formType": "SCHEDULE 13D",
+    "isActivist13D": true,
+    "issuerCik": "0002027232",
+    "issuerName": "Hamilton Lane Credit Income Fund",
+    "ticker": null,
+    "cusip": null,
+    "securitiesClassTitle": "Class Y, Class I, Class R and Class S Common Shares of Beneficial Interest",
+    "primaryReportingPerson": "Hamilton Lane Advisors, L.L.C.",
+    "reportingPersonCiks": [
+      "0001573767"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Hamilton Lane Advisors, L.L.C.",
+        "cik": "0001573767",
+        "sharesOwned": 2672844.26,
+        "percentOfClass": 48.5,
+        "reportingPersonType": "IA",
+        "fundType": "WC",
+        "citizenship": "PA"
+      }
+    ],
+    "aggregateShares": 2672844.26,
+    "percentOfClass": 48.5,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-04-24",
+    "transactionPurpose": "The information set forth under Items 3, 5 and 6 of this Schedule 13D is incorporated herein by reference. All of the securities reported herein as beneficially owned by HLA were acquired for investment purposes, subject to the following. Depending on market conditions and other factors (including evaluation of the Issuer's businesses and prospects, availability of funds, alternative uses of funds and general economic conditions and additional contributions by clients), the Reporting Person may from time to time acquire beneficial ownership of additional securities of the Issuer or dispose of all or a portion of their investment in the Issuer. HLA is the Issuer's investment adviser and is a registered investment adviser with the U.S. Securities and Exchange Commission under the Investment Advisers Act of 1940, as amended. As the Issuer's investment adviser, HLA is responsible for, among other things, managing the Issuer's day-to-day investment operations, all subject to oversight by the Issuer's Board. Employees of HLA or one of its affiliates, are directors of the Issuer and/or serve on the Issuer's investment committee. In such capacities, these individuals may have...",
+    "sicCodes": [],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2027232/000121390026130355/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/2027232/000121390026130355/0001213900-26-130355-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001213900-26-130241",
+    "accessionNumber": "0001213900-26-130241",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0000065596",
+    "issuerName": "SIEBERT FINANCIAL CORP",
+    "ticker": "SIEB",
+    "cusip": "826176109",
+    "securitiesClassTitle": "Common Stock, $0.01 par value per share",
+    "primaryReportingPerson": "Kakao Corp.",
+    "reportingPersonCiks": [
+      "0001976397",
+      "0001971612",
+      "0002160535"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Kakao Corp.",
+        "cik": "0001976397",
+        "sharesOwned": 8075607.0,
+        "percentOfClass": 19.13,
+        "reportingPersonType": "CO",
+        "fundType": "AF",
+        "citizenship": "M5"
+      },
+      {
+        "name": "Kakaopay Corp.",
+        "cik": "0001971612",
+        "sharesOwned": 8075607.0,
+        "percentOfClass": 19.13,
+        "reportingPersonType": "CO",
+        "fundType": "AF",
+        "citizenship": "M5"
+      },
+      {
+        "name": "Kakaopay Securities Corp.",
+        "cik": "0002160535",
+        "sharesOwned": 8075607.0,
+        "percentOfClass": 19.13,
+        "reportingPersonType": "CO",
+        "fundType": "OO",
+        "citizenship": "M5"
+      }
+    ],
+    "aggregateShares": 8075607.0,
+    "percentOfClass": 19.13,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "As described in Item 3, pursuant to the Contribution Agreement, Kakaopay contributed 8,075,607 shares of Common Stock of the Issuer to Kakaopay Securities in exchange for newly issued shares of Kakaopay Securities. The transaction was undertaken as part of an internal corporate restructuring to transfer ownership of the shares of Common Stock from Kakaopay to its wholly owned subsidiary, Kakaopay Securities. The Second Tranche Stock Purchase Agreement described in the Original Schedule 13D has been terminated pursuant to the Termination and Settlement Agreement described in Item 6. Except as described herein, the Reporting Persons do not currently have any plans or proposals that relate to or would result in any of the matters described in clauses (a) through (j) of Item 4 of Schedule 13D.",
+    "sicCodes": [
+      "6211"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130241/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130241/0001213900-26-130241-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13g-0001171843-26-008126",
+    "accessionNumber": "0001171843-26-008126",
+    "formType": "SCHEDULE 13G/A",
+    "isActivist13D": false,
+    "issuerCik": "0001762506",
+    "issuerName": "Vista Energy, S.A.B. de C.V.",
+    "ticker": "VIST",
+    "cusip": "92837L109",
+    "securitiesClassTitle": "American Depositary Shares, each representing one Series A Share, with no par value",
+    "primaryReportingPerson": "Equinor ASA",
+    "reportingPersonCiks": [
+      "0001140625"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Equinor ASA",
+        "cik": "0001140625",
+        "sharesOwned": 3111611.0,
+        "percentOfClass": 2.83,
+        "reportingPersonType": "CO",
+        "fundType": null,
+        "citizenship": "Q8"
+      }
+    ],
+    "aggregateShares": 3111611.0,
+    "percentOfClass": 2.83,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-09",
+    "transactionPurpose": null,
+    "sicCodes": [
+      "1311",
+      "2911"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1762506/000117184326008126/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1762506/000117184326008126/0001171843-26-008126-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048461",
+    "accessionNumber": "0001140361-26-048461",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001501578"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": "0001501578",
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048461/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048461/0001140361-26-048461-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048458",
+    "accessionNumber": "0001140361-26-048458",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001501572"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": "0001501572",
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048458/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048458/0001140361-26-048458-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048454",
+    "accessionNumber": "0001140361-26-048454",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001501573"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": "0001501573",
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048454/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048454/0001140361-26-048454-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048450",
+    "accessionNumber": "0001140361-26-048450",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001501577"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": "0001501577",
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048450/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048450/0001140361-26-048450-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048447",
+    "accessionNumber": "0001140361-26-048447",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001455952"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": "0001455952",
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048447/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048447/0001140361-26-048447-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048443",
+    "accessionNumber": "0001140361-26-048443",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001534789"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": "0001534789",
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048443/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048443/0001140361-26-048443-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048441",
+    "accessionNumber": "0001140361-26-048441",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001501574"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": "0001501574",
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048441/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048441/0001140361-26-048441-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001140361-26-048436",
+    "accessionNumber": "0001140361-26-048436",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001824403",
+    "issuerName": "Reservoir Media, Inc.",
+    "ticker": "RSVR",
+    "cusip": "76119X105",
+    "securitiesClassTitle": "Common stock, par value $0.0001 per share",
+    "primaryReportingPerson": "ER Reservoir LLC",
+    "reportingPersonCiks": [
+      "0001875478"
+    ],
+    "reportingPersons": [
+      {
+        "name": "ER Reservoir LLC",
+        "cik": "0001875478",
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Partners, LP",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "PN",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Essex Equity Joint Investment Vehicle, LLC",
+        "cik": null,
+        "sharesOwned": 14084051.0,
+        "percentOfClass": 21.34,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investments, LLC",
+        "cik": null,
+        "sharesOwned": 13665475.0,
+        "percentOfClass": 20.7,
+        "reportingPersonType": "OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Investment Co., LP",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "PN, IA",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Capital Management, LLC",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "OO",
+        "fundType": "AF",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Richmond Hill Advisors, LLC",
+        "cik": null,
+        "sharesOwned": 179389.0,
+        "percentOfClass": 0.27,
+        "reportingPersonType": "OO",
+        "fundType": "WC",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Ryan P. Taylor",
+        "cik": null,
+        "sharesOwned": 13844864.0,
+        "percentOfClass": 20.97,
+        "reportingPersonType": "IN, HC",
+        "fundType": "AF",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 14084051.0,
+    "percentOfClass": 21.34,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-15",
+    "transactionPurpose": "Item 4 of the Existing 13D is hereby amended to incorporate the following at the end thereof: Agreement and Plan of Merger On December 15, 2026, Soul Parent LLC, a Delaware limited liability company (\"Parent\"), Soul Merger Sub Corporation, a Delaware corporation (\"Merger Sub\"), and the Issuer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") providing for the acquisition of the Issuer by Parent. The Merger Agreement provides that, among other things and on the terms and subject to the conditions set forth in the Merger Agreement, (i) Merger Sub will merge with and into the Issuer (the \"Merger\"), with the Issuer surviving the Merger as a wholly owned subsidiary of Parent, and (ii) at the effective time of the Merger (the \"Effective Time\"), each issued and outstanding share of Common Stock, as of immediately prior to the Effective Time (other than certain excluded shares), will be converted into the right to receive $11.75 in cash, without interest (the \"Merger Consideration\"). If the Merger is completed, the Common Stock will be delisted from The Nasdaq Stock Market LLC (\"Nasdaq\") and deregistered under the Exchange Act, and the Issuer will cease to be a...",
+    "sicCodes": [
+      "7900"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048436/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048436/0001140361-26-048436-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0000919574-26-008494",
+    "accessionNumber": "0000919574-26-008494",
+    "formType": "SCHEDULE 13D",
+    "isActivist13D": true,
+    "issuerCik": "0001083743",
+    "issuerName": "Flux Power Holdings, Inc.",
+    "ticker": "FLUX",
+    "cusip": "344057302",
+    "securitiesClassTitle": "Common Stock, par value $0.001 per share",
+    "primaryReportingPerson": "Cleveland Capital Management, L.L.C.",
+    "reportingPersonCiks": [
+      "0001604742",
+      "0001035648",
+      "0001492831"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Cleveland Capital Management, L.L.C.",
+        "cik": "0001604742",
+        "sharesOwned": 4973714.0,
+        "percentOfClass": 19.51,
+        "reportingPersonType": "IA, OO",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Cleveland Capital, L.P.",
+        "cik": "0001035648",
+        "sharesOwned": 4795500.0,
+        "percentOfClass": 18.82,
+        "reportingPersonType": "PN",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Rocky River Specific Opportunities Fund LLC",
+        "cik": null,
+        "sharesOwned": 178214.0,
+        "percentOfClass": 0.81,
+        "reportingPersonType": "HC",
+        "fundType": "OO",
+        "citizenship": "DE"
+      },
+      {
+        "name": "Wade Massad",
+        "cik": "0001492831",
+        "sharesOwned": 5044787.0,
+        "percentOfClass": 19.79,
+        "reportingPersonType": "IN, HC",
+        "fundType": "PF, OO",
+        "citizenship": "X1"
+      },
+      {
+        "name": "John Shiry",
+        "cik": null,
+        "sharesOwned": 5023714.0,
+        "percentOfClass": 19.71,
+        "reportingPersonType": "IN, HC",
+        "fundType": "PF, OO",
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 5044787.0,
+    "percentOfClass": 19.79,
+    "fileDate": "2026-12-17",
+    "eventDate": "2026-12-10",
+    "transactionPurpose": "The disclosure in Item 3 and in Item 6 below is incorporated herein by reference. December 2026 Securities Purchase Agreement On December 10, 2026, the Issuer entered into a Securities Purchase Agreement (the \"December 2026 Securities Purchase Agreement\") with Cleveland LP (together with its affiliates, \"Cleveland LP Parties\") and other accredited investors (collectively with Cleveland LP, the \"Investors\"), pursuant to which the Issuer agreed to issue and sell to the Investors, in a private placement (the \"Private Placement\"), (i) an aggregate of 6,000 shares of the Issuer's newly designated Series B Convertible Perpetual Preferred Stock, par value $0.001 per share, with an initial liquidation preference of $1,000 per share (the \"Series B Preferred Stock\"), and (ii) accompanying warrants (each, a \"Series B Warrant\" and, collectively, the \"Series B Warrants\") to purchase an aggregate of 5,000,000 shares of Common Stock at an initial exercise price of $0.3000 per share (the \"Initial Exercise Price\"), subject to adjustment. The purchase price per share of Series B Preferred Stock and accompanying Series B Warrant was $1,000. Each Investor received a Series B Warrant to purchase a...",
+    "sicCodes": [
+      "3690"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1083743/000091957426008494/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1083743/000091957426008494/0000919574-26-008494-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13g-0001879713-26-000004",
+    "accessionNumber": "0001879713-26-000004",
+    "formType": "SCHEDULE 13G/A",
+    "isActivist13D": false,
+    "issuerCik": "0001702123",
+    "issuerName": "Cardiol Therapeutics Inc.",
+    "ticker": "CRDL",
+    "cusip": "14161Y200",
+    "securitiesClassTitle": "Class A Common Shares",
+    "primaryReportingPerson": "Tejara Capital Ltd",
+    "reportingPersonCiks": [
+      "0001879713"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Tejara Capital Ltd",
+        "cik": "0001879713",
+        "sharesOwned": 8880460.0,
+        "percentOfClass": 7.2,
+        "reportingPersonType": "OO",
+        "fundType": null,
+        "citizenship": "X0"
+      }
+    ],
+    "aggregateShares": 8880460.0,
+    "percentOfClass": 7.2,
+    "fileDate": "2026-12-16",
+    "eventDate": "2026-12-11",
+    "transactionPurpose": null,
+    "sicCodes": [
+      "2836"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13g-0001851416-26-000038",
+    "accessionNumber": "0001851416-26-000038",
+    "formType": "SCHEDULE 13G",
+    "isActivist13D": false,
+    "issuerCik": "0001944712",
+    "issuerName": "Baiya International Group Inc.",
+    "ticker": "BIYA",
+    "cusip": "G07064127",
+    "securitiesClassTitle": "Class A Ordinary Shares, $0.025 par value per share",
+    "primaryReportingPerson": "Streeterville Capital LLC",
+    "reportingPersonCiks": [
+      "0001851416"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Streeterville Capital LLC",
+        "cik": null,
+        "sharesOwned": 400000.0,
+        "percentOfClass": 9.9,
+        "reportingPersonType": "OO",
+        "fundType": null,
+        "citizenship": "UT"
+      },
+      {
+        "name": "Streeterville Managament, LLC",
+        "cik": null,
+        "sharesOwned": 400000.0,
+        "percentOfClass": 9.9,
+        "reportingPersonType": "OO",
+        "fundType": null,
+        "citizenship": "UT"
+      },
+      {
+        "name": "John M Fife",
+        "cik": null,
+        "sharesOwned": 400000.0,
+        "percentOfClass": 9.9,
+        "reportingPersonType": "IN",
+        "fundType": null,
+        "citizenship": "X1"
+      }
+    ],
+    "aggregateShares": 400000.0,
+    "percentOfClass": 9.9,
+    "fileDate": "2026-12-16",
+    "eventDate": "2026-12-16",
+    "transactionPurpose": null,
+    "sicCodes": [
+      "7361"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1944712/000185141626000038/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1944712/000185141626000038/0001851416-26-000038-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001834600-26-000051",
+    "accessionNumber": "0001834600-26-000051",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001849396",
+    "issuerName": "Nexxen International Ltd.",
+    "ticker": "NEXN",
+    "cusip": "M8T80P204",
+    "securitiesClassTitle": "Ordinary Shares",
+    "primaryReportingPerson": "Mithaq Capital SPC",
+    "reportingPersonCiks": [
+      "0001834600",
+      "0001828133",
+      "0001828859"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Mithaq Capital SPC",
+        "cik": "0001834600",
+        "sharesOwned": 12376679.0,
+        "percentOfClass": 21.9,
+        "reportingPersonType": "CO",
+        "fundType": null,
+        "citizenship": "E9"
+      },
+      {
+        "name": "Turki Saleh A. Alrajhi",
+        "cik": "0001828133",
+        "sharesOwned": 12376679.0,
+        "percentOfClass": 21.9,
+        "reportingPersonType": "IN",
+        "fundType": null,
+        "citizenship": "T0"
+      },
+      {
+        "name": "Muhammad Asif Seemab",
+        "cik": "0001828859",
+        "sharesOwned": 12376679.0,
+        "percentOfClass": 21.9,
+        "reportingPersonType": "IN",
+        "fundType": null,
+        "citizenship": "R0"
+      }
+    ],
+    "aggregateShares": 12376679.0,
+    "percentOfClass": 21.9,
+    "fileDate": "2026-12-16",
+    "eventDate": "2026-12-14",
+    "transactionPurpose": null,
+    "sicCodes": [
+      "7370"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1849396/000183460026000051/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1849396/000183460026000051/0001834600-26-000051-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  },
+  {
+    "recordId": "13d-0001493152-26-057101",
+    "accessionNumber": "0001493152-26-057101",
+    "formType": "SCHEDULE 13D/A",
+    "isActivist13D": true,
+    "issuerCik": "0001932072",
+    "issuerName": "LOBO TECHNOLOGIES LTD.",
+    "ticker": "LOBO",
+    "cusip": "G00350127",
+    "securitiesClassTitle": "Class A Ordinary Shares, $0.0000000000001 par value per share",
+    "primaryReportingPerson": "Wealthford Capital Ltd.",
+    "reportingPersonCiks": [
+      "0002015052",
+      "0001846554"
+    ],
+    "reportingPersons": [
+      {
+        "name": "Wealthford Capital Ltd.",
+        "cik": "0002015052",
+        "sharesOwned": 5309032.0,
+        "percentOfClass": 20.01,
+        "reportingPersonType": "CO",
+        "fundType": "OO",
+        "citizenship": "D8"
+      },
+      {
+        "name": "Huajian Xu",
+        "cik": "0001846554",
+        "sharesOwned": 5320862.0,
+        "percentOfClass": 20.05,
+        "reportingPersonType": "IN",
+        "fundType": "PF",
+        "citizenship": "F4"
+      }
+    ],
+    "aggregateShares": 5320862.0,
+    "percentOfClass": 20.05,
+    "fileDate": "2026-12-16",
+    "eventDate": "2026-12-14",
+    "transactionPurpose": "The information furnished in Item 3 is hereby incorporated into this Item 4 by reference. The Reporting Persons acquired the Class A Ordinary Shares and Class B Ordinary Shares reported herein for investment purposes. Huajian Xu is the Chief Executive Officer and Chairman of the board of directors of the Issuer. In those capacities, he may influence the management, policies and affairs of the Issuer, including with respect to the matters described in subparagraphs (a) through (j) of Item 4 of Schedule 13D. The Reporting Persons have no present intention to acquire additional securities of the Issuer. However, they intend to review their investment regularly. As a result, and subject to applicable laws and regulations, they may at any time, alone or as part of a group: (i) acquire additional securities of the Issuer through open market purchases, privately negotiated transactions or otherwise; (ii) dispose of all or part of their securities of the Issuer in the open market, in privately negotiated transactions or otherwise; or (iii) take any other available course of action, which could involve one or more of the types of transactions or have one or more of the results...",
+    "sicCodes": [
+      "3751"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1932072/000149315226057101/primary_doc.xml",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/1932072/000149315226057101/0001493152-26-057101-index.htm",
+    "scrapedAt": "2026-12-17T17:02:51.572974+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-13d-activist-holdings-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

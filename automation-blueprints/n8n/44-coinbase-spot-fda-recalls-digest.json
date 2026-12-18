@@ -1,0 +1,340 @@
+{
+  "id": "i64a29b0-62c5-5689-d689-44e7d2b6a044",
+  "name": "44 - Coinbase Spot Markets + OpenFDA Food Enforcement Recalls Digest",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 Coinbase & FDA Food Recall Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~coinbase-spot-market/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"quoteCurrency\": \"USD\", \"searchQuery\": \"\", \"activeOnly\": true, \"minVolume30dUsd\": 10000000, \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000002",
+      "name": "Fetch Coinbase Spot Markets & Volumes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-food-enforcement/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"classification\": \"ALL\", \"status\": \"Ongoing\", \"searchQuery\": \"\", \"stateFilter\": \"\", \"maxRecords\": 25}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000003",
+      "name": "Fetch OpenFDA Food Enforcement Recalls",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000004",
+      "name": "Merge Coinbase + FDA Food Streams",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.productId) {\n    const vol24 = Math.round(Number(d.volume24hUsd || 0));\n    const vol30 = Math.round(Number(d.volume30dUsd || 0));\n    return {\n      json: {\n        feed: 'Coinbase-Spot-Market',\n        recordKey: d.productId,\n        entityOrPair: `${d.productId} (${d.status || 'online'})`,\n        headlineSummary: `Last: $${d.lastPrice} | 24h: ${d.change24hPct ?? 0}%`,\n        signalDetail: `24h Vol: $${vol24.toLocaleString()} | 30d Vol: $${vol30.toLocaleString()} | RFQ 24h Base: ${d.rfqVolume24hBase ?? 'N/A'}`,\n        eventTimestamp: d.scrapedAt || '',\n        referenceUrl: d.coinbaseUrl || ''\n      }\n    };\n  }\n  return {\n    json: {\n      feed: `FDA-Food-${d.classification || 'Recall'}`,\n      recordKey: d.recallNumber || d.eventId || '',\n      entityOrPair: `${d.recallingFirm || 'Unknown Firm'} (${d.city || ''}, ${d.state || ''})`,\n      headlineSummary: `[${d.classification || ''}] ${d.status || ''} — ${d.reasonForRecall || ''}`,\n      signalDetail: `Distribution: ${d.distributionPattern || ''} | Qty: ${d.productQuantity || ''} | Initiated: ${d.recallInitiationDate || ''}`,\n      eventTimestamp: d.reportDate || d.scrapedAt || '',\n      referenceUrl: d.fdaUrl || ''\n    }\n  };\n});"
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000005",
+      "name": "Normalize Spot & Recall Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "d44e9a01-1000-5000-8000-000000000006",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000007",
+      "name": "Valid Market or Recall Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Coinbase_Spot_FDA_Recalls_Digest",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000008",
+      "name": "Save Daily Digest to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#crypto-fda-daily-digest",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.entityOrPair} | ${$json.headlineSummary} | ${$json.signalDetail} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "d44e9a01-1000-5000-8000-000000000009",
+      "name": "Alert #crypto-fda-daily-digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 Coinbase & FDA Food Recall Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch Coinbase Spot Markets & Volumes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch OpenFDA Food Enforcement Recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Coinbase Spot Markets & Volumes": {
+      "main": [
+        [
+          {
+            "node": "Merge Coinbase + FDA Food Streams",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OpenFDA Food Enforcement Recalls": {
+      "main": [
+        [
+          {
+            "node": "Merge Coinbase + FDA Food Streams",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Coinbase + FDA Food Streams": {
+      "main": [
+        [
+          {
+            "node": "Normalize Spot & Recall Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Spot & Recall Signals": {
+      "main": [
+        [
+          {
+            "node": "Valid Market or Recall Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Market or Recall Record": {
+      "main": [
+        [
+          {
+            "node": "Save Daily Digest to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #crypto-fda-daily-digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "e5f6a7b8-4401-5401-b5d2-44e010a8b044",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel market & consumer-safety digest combining Coinbase Exchange spot OHLC/volume feeds with ongoing OpenFDA Food Enforcement recall alerts into Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "e5f6a7b8-4401-5000-8000-000000000001",
+      "name": "Coinbase-Spot"
+    },
+    {
+      "id": "e5f6a7b8-4401-5000-8000-000000000002",
+      "name": "OpenFDA-Food"
+    },
+    {
+      "id": "e5f6a7b8-4401-5000-8000-000000000003",
+      "name": "Daily-Digest"
+    },
+    {
+      "id": "e5f6a7b8-4401-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

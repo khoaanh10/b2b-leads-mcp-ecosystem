@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form N-PX Proxy Votes &amp; Fund Voting API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form N-PX and N-PX/A institutional investment manager and mutual fund/ETF proxy voting filings with normalized 10-digit CIKs, manager names, report types, sampled proxy voting table counts, and 2 MB streamed cover summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-n-px-proxy-votes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form N-PX Proxy Votes &amp; Fund Voting API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form N-PX and N-PX/A institutional investment manager and mutual fund/ETF proxy voting filings with normalized 10-digit CIKs, manager names, report types, sampled proxy voting table counts, and 2 MB streamed cover summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-n-px-proxy-votes.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form N-PX Proxy Votes &amp; Fund Voting API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form N-PX and N-PX/A institutional investment manager and mutual fund/ETF proxy voting filings with normalized 10-digit CIKs, manager names, report types, sampled proxy voting table counts, and 2 MB streamed cover summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form N-PX Proxy Votes & Fund Voting API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form N-PX and N-PX/A institutional investment manager and mutual fund/ETF proxy voting filings with normalized 10-digit CIKs, manager names, report types, sampled proxy voting table counts, and 2 MB streamed cover summaries via official SEC EDGAR EFTS and Archives.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-n-px-proxy-votes.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-n-px-proxy-votes"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form N-PX Proxy Votes & Fund Voting API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form N-PX Proxy Votes & Fund Voting API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-n-px-proxy-votes straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">144 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-n-px-proxy-votes</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form N-PX Proxy Votes &amp; Fund Voting API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form N-PX and N-PX/A institutional investment manager and mutual fund/ETF proxy voting filings with normalized 10-digit CIKs, manager names, report types, sampled proxy voting table counts, and 2 MB streamed cover summaries via official SEC EDGAR EFTS and Archives.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-n-px-proxy-votes" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-n-px-proxy-votes</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR EFTS &amp; Archives Proxy Stream — Queries Form N-PX, N-PX/A, and N-PXCR filings across 30d, 90d, and 1y windows with formFilter, searchQuery, and managerFilter support.</li><li>Memory-Safe 2 MB XML &amp; HTML Cover Streaming — Streams up to 2 MB of primary SEC Archives filings with fair-access rate limiting and candidate CIK fallback so 80+ MB proxy tables never exhaust memory.</li><li>Rule 14Ad-1 Say-on-Pay &amp; Voting Metadata — Extracts reportType (fund vs. institutional manager voting, notice, or combination report), confidential omission flags, sampleVoteRowsCount, and summaryExcerpt.</li><li>Normalized Manager Identifiers &amp; Filing Links — Deduplicates hits by accessionNumber, zero-pads 10-digit CIKs, strips display-name suffixes cleanly, and preserves 811-* / 028-* file numbers and direct XML/HTML URLs.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-n-px-proxy-votes</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>managerName</th><th>fileNumber</th><th>reportType</th><th>sampleVoteRowsCount</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001730754">0001730754</td><td class="cell-truncate" title="Aubrey Capital Management Ltd">Aubrey Capital Management Ltd</td><td class="cell-truncate" title="028-18346">028-18346</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER VOTING REPORT">INSTITUTIONAL MANAGER VOTING REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001722053">0001722053</td><td class="cell-truncate" title="CenterStar Asset Management, LLC">CenterStar Asset Management, LLC</td><td class="cell-truncate" title="028-18266">028-18266</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001791555">0001791555</td><td class="cell-truncate" title="Hubbell Strickland Wealth Management, LLC">Hubbell Strickland Wealth Management, LLC</td><td class="cell-truncate" title="028-19601">028-19601</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001483234">0001483234</td><td class="cell-truncate" title="CRCM LP">CRCM LP</td><td class="cell-truncate" title="028-13682">028-13682</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER VOTING REPORT">INSTITUTIONAL MANAGER VOTING REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001483234">0001483234</td><td class="cell-truncate" title="CRCM LP">CRCM LP</td><td class="cell-truncate" title="028-13682">028-13682</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER VOTING REPORT">INSTITUTIONAL MANAGER VOTING REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0002149972">0002149972</td><td class="cell-truncate" title="Caspar Asset Management S.A.">Caspar Asset Management S.A.</td><td class="cell-truncate" title="028-27337">028-27337</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0002149972">0002149972</td><td class="cell-truncate" title="Caspar Asset Management S.A.">Caspar Asset Management S.A.</td><td class="cell-truncate" title="028-27337">028-27337</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0002149972">0002149972</td><td class="cell-truncate" title="Caspar Asset Management S.A.">Caspar Asset Management S.A.</td><td class="cell-truncate" title="028-27337">028-27337</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0002056577">0002056577</td><td class="cell-truncate" title="CHAPMAN FINANCIAL GROUP, LLC">CHAPMAN FINANCIAL GROUP, LLC</td><td class="cell-truncate" title="028-25177">028-25177</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER VOTING REPORT">INSTITUTIONAL MANAGER VOTING REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-10">2026-12-10</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0002165604">0002165604</td><td class="cell-truncate" title="Equinum, LLC">Equinum, LLC</td><td class="cell-truncate" title="028-27339">028-27339</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-10">2026-12-10</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001956471">0001956471</td><td class="cell-truncate" title="Meredith Wealth Planning">Meredith Wealth Planning</td><td class="cell-truncate" title="028-22785">028-22785</td><td class="cell-truncate" title="INSTITUTIONAL MANAGER NOTICE REPORT">INSTITUTIONAL MANAGER NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="N-PX">N-PX</td><td class="cell-truncate" title="0001668512">0001668512</td><td class="cell-truncate" title="Guardian Variable Products Trust">Guardian Variable Products Trust</td><td class="cell-truncate" title="811-23148">811-23148</td><td class="cell-truncate" title="FUND NOTICE REPORT">FUND NOTICE REPORT</td><td class="cell-truncate" title="0">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001730754-26-000011&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001730754&quot;,
+    &quot;managerName&quot;: &quot;Aubrey Capital Management Ltd&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;028-18346&quot;,
+    &quot;bizLocation&quot;: &quot;Edinburgh&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;X0&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: Aubrey Capital Management Ltd (EDINBURGH, X0) | Signer Title: Chief Compliance &amp; Operations Officer&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1730754/000173075426000011/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001722053-26-000008&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001722053&quot;,
+    &quot;managerName&quot;: &quot;CenterStar Asset Management, LLC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;028-18266&quot;,
+    &quot;bizLocation&quot;: &quot;Chicago, IL&quot;,
+    &quot;bizState&quot;: &quot;IL&quot;,
+    &quot;incState&quot;: &quot;IL&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1722053/000172205326000008/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001062993-26-006499&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001791555&quot;,
+    &quot;managerName&quot;: &quot;Hubbell Strickland Wealth Management, LLC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;028-19601&quot;,
+    &quot;bizLocation&quot;: &quot;New Orleans, LA&quot;,
+    &quot;bizState&quot;: &quot;LA&quot;,
+    &quot;incState&quot;: &quot;LA&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1791555/000106299326006499/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000898432-26-000823&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001483234&quot;,
+    &quot;managerName&quot;: &quot;CRCM LP&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;028-13682&quot;,
+    &quot;bizLocation&quot;: &quot;San Francisco, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;CA&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: CRCM LP (San Francisco, CA) | Signer Title: CFO&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1483234/000089843226000823/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000898432-26-000821&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001483234&quot;,
+    &quot;managerName&quot;: &quot;CRCM LP&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;028-13682&quot;,
+    &quot;bizLocation&quot;: &quot;San Francisco, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;incState&quot;: &quot;CA&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: CRCM LP (San Francisco, CA) | Signer Title: CFO&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1483234/000089843226000821/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002149972-26-000040&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0002149972&quot;,
+    &quot;managerName&quot;: &quot;Caspar Asset Management S.A.&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;028-27337&quot;,
+    &quot;bizLocation&quot;: &quot;Poznan&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;R9&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2149972/000214997226000040/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002149972-26-000039&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0002149972&quot;,
+    &quot;managerName&quot;: &quot;Caspar Asset Management S.A.&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;028-27337&quot;,
+    &quot;bizLocation&quot;: &quot;Poznan&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;R9&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2149972/000214997226000039/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002149972-26-000038&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0002149972&quot;,
+    &quot;managerName&quot;: &quot;Caspar Asset Management S.A.&quot;,
+    &quot;periodOfReport&quot;: &quot;2024-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;028-27337&quot;,
+    &quot;bizLocation&quot;: &quot;Poznan&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;R9&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2149972/000214997226000038/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002056577-26-000006&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0002056577&quot;,
+    &quot;managerName&quot;: &quot;CHAPMAN FINANCIAL GROUP, LLC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;028-25177&quot;,
+    &quot;bizLocation&quot;: &quot;Honolulu, HI&quot;,
+    &quot;bizState&quot;: &quot;HI&quot;,
+    &quot;incState&quot;: &quot;IL&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: CHAPMAN FINANCIAL GROUP, LLC (HONOLULU, HI) | Signer Title: MANAGER AND CCO&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2056577/000205657726000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0002165604-26-000003&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0002165604&quot;,
+    &quot;managerName&quot;: &quot;Equinum, LLC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-10&quot;,
+    &quot;fileNumber&quot;: &quot;028-27339&quot;,
+    &quot;bizLocation&quot;: &quot;Brooklyn, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;NY&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2165604/000216560426000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001956471-26-000005&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001956471&quot;,
+    &quot;managerName&quot;: &quot;Meredith Wealth Planning&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-12-10&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-10&quot;,
+    &quot;fileNumber&quot;: &quot;028-22785&quot;,
+    &quot;bizLocation&quot;: &quot;Maryville, IL&quot;,
+    &quot;bizState&quot;: &quot;IL&quot;,
+    &quot;incState&quot;: &quot;IL&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1956471/000195647126000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001438934-26-002660&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001668512&quot;,
+    &quot;managerName&quot;: &quot;Guardian Variable Products Trust&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-12-04&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;811-23148&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;reportType&quot;: &quot;FUND NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;FUND NOTICE REPORT | Series (5): Guardian Core Plus Fixed Income VIP Fund, Guardian Total Return Bond VIP Fund, Guardian U.S. Government/Credit VIP Fund | Filer: Guardian Variable Products Trust (New York, NY) | Signer Title: Chief Compliance Officer&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1668512/000143893426002660/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001438934-26-002658&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001114702&quot;,
+    &quot;managerName&quot;: &quot;MARIETTA INVESTMENT PARTNERS LLC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-05741&quot;,
+    &quot;bizLocation&quot;: &quot;Milwaukee, WI&quot;,
+    &quot;bizState&quot;: &quot;WI&quot;,
+    &quot;incState&quot;: &quot;WI&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: Marietta Investment Partners LLC (Milwaukee, WI) | Signer Title: Chief Compliance Officer&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1114702/000143893426002658/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001438574-26-000006&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001438574&quot;,
+    &quot;managerName&quot;: &quot;Sterneck Capital Management, LLC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-13362&quot;,
+    &quot;bizLocation&quot;: &quot;Kansas City, MO&quot;,
+    &quot;bizState&quot;: &quot;MO&quot;,
+    &quot;incState&quot;: &quot;DE&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1438574/000143857426000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-492110&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001161787&quot;,
+    &quot;managerName&quot;: &quot;UBS FINANCIAL SERVICES INC&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-11496&quot;,
+    &quot;bizLocation&quot;: null,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: null,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1161787/000119312526492110/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001016021-26-000007&quot;,
+    &quot;formType&quot;: &quot;N-PX&quot;,
+    &quot;cik&quot;: &quot;0001016021&quot;,
+    &quot;managerName&quot;: &quot;EDMP, INC.&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-09-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-11609&quot;,
+    &quot;bizLocation&quot;: &quot;Lutz, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;incState&quot;: null,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: EDMP, INC. (LUTZ, FL) | Signer Title: Operations&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1016021/000101602126000007/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000905148-26-005267&quot;,
+    &quot;formType&quot;: &quot;N-PX/A&quot;,
+    &quot;cik&quot;: &quot;0001674607&quot;,
+    &quot;managerName&quot;: &quot;Nomura Asset Management Taiwan Ltd.&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-17454&quot;,
+    &quot;bizLocation&quot;: &quot;Taipei&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;F5&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Notice: ALL VOTES BY OTHER PERSONS | Nomura Asset Management Taiwan Ltd. (\&quot;NAM Taiwan\&quot;) has a policy, clearly disclosed on its website, to not vote on any U.S. proxy voting matters. Accordingly, NAM Taiwan originally filed a Form N-PX Notice Report for the reporting period ended June 30, 2026, indicating that it has a clearly disclosed policy of not...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1674607/000090514826005267/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000905148-26-005266&quot;,
+    &quot;formType&quot;: &quot;N-PX/A&quot;,
+    &quot;cik&quot;: &quot;0001055964&quot;,
+    &quot;managerName&quot;: &quot;NOMURA ASSET MANAGEMENT CO LTD&quot;,
+    &quot;periodOfReport&quot;: &quot;2026-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-06746&quot;,
+    &quot;bizLocation&quot;: &quot;Tokyo&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: null,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Nomura Asset Management Co Ltd. (\&quot;NAM Tokyo\&quot;) is filing this amendment to its Form N-PX Voting Report to report the say-on-pay voting matters over which its affiliate, Nomura Asset Management Taiwan Ltd. (\&quot;NAM Taiwan\&quot;), exercised voting power for the reporting period ended June 30, 2026, but which were inadvertently omitted from the original Form...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1055964/000090514826005266/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000905148-26-005264&quot;,
+    &quot;formType&quot;: &quot;N-PX/A&quot;,
+    &quot;cik&quot;: &quot;0001674607&quot;,
+    &quot;managerName&quot;: &quot;Nomura Asset Management Taiwan Ltd.&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-17454&quot;,
+    &quot;bizLocation&quot;: &quot;Taipei&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: &quot;F5&quot;,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Notice: ALL VOTES BY OTHER PERSONS | Nomura Asset Management Taiwan Ltd. (\&quot;NAM Taiwan\&quot;) has a policy, clearly disclosed on its website, to not vote on any U.S. proxy voting matters. Accordingly, NAM Taiwan originally filed a Form N-PX Notice Report for the reporting period ended June 30, 2025, indicating that it has a clearly disclosed policy of not...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1674607/000090514826005264/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000905148-26-005263&quot;,
+    &quot;formType&quot;: &quot;N-PX/A&quot;,
+    &quot;cik&quot;: &quot;0001055964&quot;,
+    &quot;managerName&quot;: &quot;NOMURA ASSET MANAGEMENT CO LTD&quot;,
+    &quot;periodOfReport&quot;: &quot;2025-06-30&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;028-06746&quot;,
+    &quot;bizLocation&quot;: &quot;Tokyo&quot;,
+    &quot;bizState&quot;: null,
+    &quot;incState&quot;: null,
+    &quot;reportType&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT&quot;,
+    &quot;sampleVoteRowsCount&quot;: 0,
+    &quot;summaryExcerpt&quot;: &quot;INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Nomura Asset Management Co Ltd. (\&quot;NAM Tokyo\&quot;) is filing this amendment to its Form N-PX Voting Report to report the say-on-pay voting matters over which its affiliate, Nomura Asset Management Taiwan Ltd. (\&quot;NAM Taiwan\&quot;), exercised voting power for the reporting period ended June 30, 2025, but which were inadvertently omitted from the original Form...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1055964/000090514826005263/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:49:05.737383+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-n-px-proxy-votes</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-n-px-proxy-votes/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_NPX&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;managerFilter&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;1y&quot;, &quot;includeDocumentSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_NPX&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;managerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeDocumentSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-n-px-proxy-votes&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_NPX&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;managerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeDocumentSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-n-px-proxy-votes&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-n-px-proxy-votes/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_NPX&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;managerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeDocumentSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-n-px-proxy-votes&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-n-px-proxy-votes/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_NPX&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;managerFilter&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;1y&quot;,
+      &quot;includeDocumentSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-n-px-proxy-votes&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-n-px-proxy-votes</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_NPX">ALL_NPX</td><td>Filter Form N-PX filings by submission type: &#x27;ALL_NPX&#x27; (all N-PX, N-PX/A, and N-PXCR filings), &#x27;INITIAL_N_PX&#x27; (exact initial &#x27;N-PX&#x27; filings only), or &#x27;AMENDED_N_PX_A&#x27; (amended &#x27;/A&#x27; filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC EDGAR EFTS full-text query (e.g., &#x27;BlackRock&#x27;, &#x27;Vanguard&#x27;, &#x27;say-on-pay&#x27;, &#x27;Apple&#x27;). Leave empty for all matching Form N-PX filings.</td></tr>
+<tr><td class="cell-mono">managerFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against EFTS display_names and normalized managerName (e.g., &#x27;Vanguard&#x27;, &#x27;BlackRock&#x27;, &#x27;Fidelity&#x27;).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1y">1y</td><td>Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt/enddt parameters.</td></tr>
+<tr><td class="cell-mono">includeDocumentSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, streams up to 2 MB of the primary XML or HTML filing from SEC Archives to extract reportType, confidential omission metadata, sampled &lt;proxyTable&gt;/&lt;proxyVotingRecord&gt; row count, and a clean summaryExcerpt (up to 450 characters).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of deduplicated SEC Form N-PX proxy vote filing records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form N-PX Proxy Votes &amp; Fund Voting API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form N-PX Proxy Votes &amp; Fund Voting API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-n-px-proxy-votes straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form N-PX Proxy Votes &amp; Fund Voting API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-n-px-proxy-votes" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 144 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="sec-def14a-proxy-comp.html">SEC DEF 14A Proxy Governance &amp; Executive Filings</a></h3>
+    <p>Extract live US SEC EDGAR proxy statements (DEF 14A, DEFM14A merger votes, DFAN14A contested activist fights, PRE 14A) via EFTS search: CIK, ticker, file number, annual meeting period, SIC codes, business/incorporation states, and direct EDGAR URLs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-def14a-proxy-comp.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-def14a-proxy-comp" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-13d-activist-holdings.html">SEC 13D &amp; 13G Activist Ownership XML Filings</a></h3>
+    <p>Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13d-activist-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-13f-hedge-fund-holdings.html">SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</a></h3>
+    <p>Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13f-hedge-fund-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 144 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001730754-26-000011",
+    "formType": "N-PX",
+    "cik": "0001730754",
+    "managerName": "Aubrey Capital Management Ltd",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-17",
+    "fileNumber": "028-18346",
+    "bizLocation": "Edinburgh",
+    "bizState": null,
+    "incState": "X0",
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: Aubrey Capital Management Ltd (EDINBURGH, X0) | Signer Title: Chief Compliance & Operations Officer",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1730754/000173075426000011/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001722053-26-000008",
+    "formType": "N-PX",
+    "cik": "0001722053",
+    "managerName": "CenterStar Asset Management, LLC",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-14",
+    "fileNumber": "028-18266",
+    "bizLocation": "Chicago, IL",
+    "bizState": "IL",
+    "incState": "IL",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1722053/000172205326000008/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001062993-26-006499",
+    "formType": "N-PX",
+    "cik": "0001791555",
+    "managerName": "Hubbell Strickland Wealth Management, LLC",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-14",
+    "fileNumber": "028-19601",
+    "bizLocation": "New Orleans, LA",
+    "bizState": "LA",
+    "incState": "LA",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1791555/000106299326006499/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0000898432-26-000823",
+    "formType": "N-PX",
+    "cik": "0001483234",
+    "managerName": "CRCM LP",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-14",
+    "fileNumber": "028-13682",
+    "bizLocation": "San Francisco, CA",
+    "bizState": "CA",
+    "incState": "CA",
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: CRCM LP (San Francisco, CA) | Signer Title: CFO",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1483234/000089843226000823/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0000898432-26-000821",
+    "formType": "N-PX",
+    "cik": "0001483234",
+    "managerName": "CRCM LP",
+    "periodOfReport": "2025-06-30",
+    "fileDate": "2026-12-14",
+    "fileNumber": "028-13682",
+    "bizLocation": "San Francisco, CA",
+    "bizState": "CA",
+    "incState": "CA",
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: CRCM LP (San Francisco, CA) | Signer Title: CFO",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1483234/000089843226000821/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0002149972-26-000040",
+    "formType": "N-PX",
+    "cik": "0002149972",
+    "managerName": "Caspar Asset Management S.A.",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-11",
+    "fileNumber": "028-27337",
+    "bizLocation": "Poznan",
+    "bizState": null,
+    "incState": "R9",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2149972/000214997226000040/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0002149972-26-000039",
+    "formType": "N-PX",
+    "cik": "0002149972",
+    "managerName": "Caspar Asset Management S.A.",
+    "periodOfReport": "2025-06-30",
+    "fileDate": "2026-12-11",
+    "fileNumber": "028-27337",
+    "bizLocation": "Poznan",
+    "bizState": null,
+    "incState": "R9",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2149972/000214997226000039/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0002149972-26-000038",
+    "formType": "N-PX",
+    "cik": "0002149972",
+    "managerName": "Caspar Asset Management S.A.",
+    "periodOfReport": "2024-06-30",
+    "fileDate": "2026-12-11",
+    "fileNumber": "028-27337",
+    "bizLocation": "Poznan",
+    "bizState": null,
+    "incState": "R9",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2149972/000214997226000038/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0002056577-26-000006",
+    "formType": "N-PX",
+    "cik": "0002056577",
+    "managerName": "CHAPMAN FINANCIAL GROUP, LLC",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-11",
+    "fileNumber": "028-25177",
+    "bizLocation": "Honolulu, HI",
+    "bizState": "HI",
+    "incState": "IL",
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: CHAPMAN FINANCIAL GROUP, LLC (HONOLULU, HI) | Signer Title: MANAGER AND CCO",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2056577/000205657726000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0002165604-26-000003",
+    "formType": "N-PX",
+    "cik": "0002165604",
+    "managerName": "Equinum, LLC",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-10",
+    "fileNumber": "028-27339",
+    "bizLocation": "Brooklyn, NY",
+    "bizState": "NY",
+    "incState": "NY",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2165604/000216560426000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001956471-26-000005",
+    "formType": "N-PX",
+    "cik": "0001956471",
+    "managerName": "Meredith Wealth Planning",
+    "periodOfReport": "2026-12-10",
+    "fileDate": "2026-12-10",
+    "fileNumber": "028-22785",
+    "bizLocation": "Maryville, IL",
+    "bizState": "IL",
+    "incState": "IL",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1956471/000195647126000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001438934-26-002660",
+    "formType": "N-PX",
+    "cik": "0001668512",
+    "managerName": "Guardian Variable Products Trust",
+    "periodOfReport": "2026-12-04",
+    "fileDate": "2026-12-09",
+    "fileNumber": "811-23148",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "incState": "DE",
+    "reportType": "FUND NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "FUND NOTICE REPORT | Series (5): Guardian Core Plus Fixed Income VIP Fund, Guardian Total Return Bond VIP Fund, Guardian U.S. Government/Credit VIP Fund | Filer: Guardian Variable Products Trust (New York, NY) | Signer Title: Chief Compliance Officer",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1668512/000143893426002660/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001438934-26-002658",
+    "formType": "N-PX",
+    "cik": "0001114702",
+    "managerName": "MARIETTA INVESTMENT PARTNERS LLC",
+    "periodOfReport": "2026-09-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-05741",
+    "bizLocation": "Milwaukee, WI",
+    "bizState": "WI",
+    "incState": "WI",
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: Marietta Investment Partners LLC (Milwaukee, WI) | Signer Title: Chief Compliance Officer",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1114702/000143893426002658/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001438574-26-000006",
+    "formType": "N-PX",
+    "cik": "0001438574",
+    "managerName": "Sterneck Capital Management, LLC",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-13362",
+    "bizLocation": "Kansas City, MO",
+    "bizState": "MO",
+    "incState": "DE",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON HAS POLICY TO NOT VOTE",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1438574/000143857426000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-492110",
+    "formType": "N-PX",
+    "cik": "0001161787",
+    "managerName": "UBS FINANCIAL SERVICES INC",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-11496",
+    "bizLocation": null,
+    "bizState": null,
+    "incState": null,
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Notice: REPORTING PERSON DID NOT EXERCISE VOTING",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1161787/000119312526492110/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0001016021-26-000007",
+    "formType": "N-PX",
+    "cik": "0001016021",
+    "managerName": "EDMP, INC.",
+    "periodOfReport": "2026-09-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-11609",
+    "bizLocation": "Lutz, FL",
+    "bizState": "FL",
+    "incState": null,
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Filer: EDMP, INC. (LUTZ, FL) | Signer Title: Operations",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1016021/000101602126000007/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0000905148-26-005267",
+    "formType": "N-PX/A",
+    "cik": "0001674607",
+    "managerName": "Nomura Asset Management Taiwan Ltd.",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-17454",
+    "bizLocation": "Taipei",
+    "bizState": null,
+    "incState": "F5",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Notice: ALL VOTES BY OTHER PERSONS | Nomura Asset Management Taiwan Ltd. (\"NAM Taiwan\") has a policy, clearly disclosed on its website, to not vote on any U.S. proxy voting matters. Accordingly, NAM Taiwan originally filed a Form N-PX Notice Report for the reporting period ended June 30, 2026, indicating that it has a clearly disclosed policy of not...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1674607/000090514826005267/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0000905148-26-005266",
+    "formType": "N-PX/A",
+    "cik": "0001055964",
+    "managerName": "NOMURA ASSET MANAGEMENT CO LTD",
+    "periodOfReport": "2026-06-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-06746",
+    "bizLocation": "Tokyo",
+    "bizState": null,
+    "incState": null,
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Nomura Asset Management Co Ltd. (\"NAM Tokyo\") is filing this amendment to its Form N-PX Voting Report to report the say-on-pay voting matters over which its affiliate, Nomura Asset Management Taiwan Ltd. (\"NAM Taiwan\"), exercised voting power for the reporting period ended June 30, 2026, but which were inadvertently omitted from the original Form...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1055964/000090514826005266/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0000905148-26-005264",
+    "formType": "N-PX/A",
+    "cik": "0001674607",
+    "managerName": "Nomura Asset Management Taiwan Ltd.",
+    "periodOfReport": "2025-06-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-17454",
+    "bizLocation": "Taipei",
+    "bizState": null,
+    "incState": "F5",
+    "reportType": "INSTITUTIONAL MANAGER NOTICE REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER NOTICE REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Notice: ALL VOTES BY OTHER PERSONS | Nomura Asset Management Taiwan Ltd. (\"NAM Taiwan\") has a policy, clearly disclosed on its website, to not vote on any U.S. proxy voting matters. Accordingly, NAM Taiwan originally filed a Form N-PX Notice Report for the reporting period ended June 30, 2025, indicating that it has a clearly disclosed policy of not...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1674607/000090514826005264/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  },
+  {
+    "accessionNumber": "0000905148-26-005263",
+    "formType": "N-PX/A",
+    "cik": "0001055964",
+    "managerName": "NOMURA ASSET MANAGEMENT CO LTD",
+    "periodOfReport": "2025-06-30",
+    "fileDate": "2026-12-09",
+    "fileNumber": "028-06746",
+    "bizLocation": "Tokyo",
+    "bizState": null,
+    "incState": null,
+    "reportType": "INSTITUTIONAL MANAGER VOTING REPORT",
+    "sampleVoteRowsCount": 0,
+    "summaryExcerpt": "INSTITUTIONAL MANAGER VOTING REPORT | Confidential Treatment: N | Amendment #1 (NEW PROXY) | Nomura Asset Management Co Ltd. (\"NAM Tokyo\") is filing this amendment to its Form N-PX Voting Report to report the say-on-pay voting matters over which its affiliate, Nomura Asset Management Taiwan Ltd. (\"NAM Taiwan\"), exercised voting power for the reporting period ended June 30, 2025, but which were inadvertently omitted from the original Form...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1055964/000090514826005263/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:49:05.737383+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-n-px-proxy-votes-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

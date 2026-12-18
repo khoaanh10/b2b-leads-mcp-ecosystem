@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Europe PMC Biomedical Research &amp; Grants API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract peer-reviewed biomedical literature, bioRxiv/medRxiv preprints, full abstracts, author lists, institutional affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/europepmc-biomed-publications.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Europe PMC Biomedical Research &amp; Grants API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract peer-reviewed biomedical literature, bioRxiv/medRxiv preprints, full abstracts, author lists, institutional affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/europepmc-biomed-publications.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Europe PMC Biomedical Research &amp; Grants API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract peer-reviewed biomedical literature, bioRxiv/medRxiv preprints, full abstracts, author lists, institutional affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Europe PMC Biomedical Research & Grants API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract peer-reviewed biomedical literature, bioRxiv/medRxiv preprints, full abstracts, author lists, institutional affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/europepmc-biomed-publications.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/europepmc-biomed-publications"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Europe PMC Biomedical Research & Grants API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Europe PMC Biomedical Research & Grants API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/europepmc-biomed-publications straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">55 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>europepmc-biomed-publications</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Developer &amp; Research</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Europe PMC Biomedical Research &amp; Grants API</h1>
+      <p class="hero-subtitle">Extract peer-reviewed biomedical literature, bioRxiv/medRxiv preprints, full abstracts, author lists, institutional affiliations, grant funding awards, keywords, and citation counts from the official EMBL-EBI Europe PMC REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/europepmc-biomed-publications" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/europepmc-biomed-publications</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Full Core Metadata Extraction — Queries resultType=core for complete abstracts, PMIDs/PMCIDs/DOIs, journal metadata, publication dates, and citedByCount metrics.</li><li>Live-Verified Open Access &amp; Grant Filters — Supports Lucene searchQuery syntax alongside pubYear, openAccessOnly (OPEN_ACCESS:y), and hasGrantOnly funding linkage filters.</li><li>Deduplicated Authors, Affiliations &amp; Grants — Flattens and deduplicates author names, co-author institutional affiliations, and structured funding grants (e.g., NIH, Wellcome, Horizon).</li><li>Resilient CursorMark Pagination — Paginates cleanly via cursorMark with recordId deduplication and bounded HTTP 429/5xx exponential backoff retries.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/europepmc-biomed-publications</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recordId</th><th>pmid</th><th>pubYear</th><th>journalTitle</th><th>citedByCount</th><th>isOpenAccess</th><th>title</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="MED:41674784">MED:41674784</td><td class="cell-truncate" title="41674784">41674784</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Frontiers in neurology">Frontiers in neurology</td><td class="cell-truncate" title="16">16</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, therapeutic potential, and translational challenges.">CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, thera...</td></tr>
+<tr><td class="cell-truncate" title="MED:41514894">MED:41514894</td><td class="cell-truncate" title="41514894">41514894</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Biology">Biology</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="CRISPR-Cas9 Gene Editing in Aspergillus: From Pathogenesis to Metabolic Engineering.">CRISPR-Cas9 Gene Editing in Aspergillus: From Pathogenesis to Metabolic Engineering.</td></tr>
+<tr><td class="cell-truncate" title="MED:41585947">MED:41585947</td><td class="cell-truncate" title="41585947">41585947</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Frontiers in genome editing">Frontiers in genome editing</td><td class="cell-truncate" title="7">7</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="CRISPR/Cas9-based programmable genome editing in chickens: concepts, applications and regulatory issues.">CRISPR/Cas9-based programmable genome editing in chickens: concepts, applications a...</td></tr>
+<tr><td class="cell-truncate" title="MED:41511319">MED:41511319</td><td class="cell-truncate" title="41511319">41511319</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Cells">Cells</td><td class="cell-truncate" title="4">4</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Editorial: CRISPR-Based Genome Editing in Translational Research-2nd Edition.">Editorial: CRISPR-Based Genome Editing in Translational Research-2nd Edition.</td></tr>
+<tr><td class="cell-truncate" title="MED:41570230">MED:41570230</td><td class="cell-truncate" title="41570230">41570230</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Voprosy virusologii">Voprosy virusologii</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="CRISPR-Cas genome editing system in the diagnosis and therapy of infection caused by herpes simplex virus type 1 (Orthoherpesviridae: Alphaherpesviridae: Simplexvirus: Simplexvirus humanalpha1).">CRISPR-Cas genome editing system in the diagnosis and therapy of infection caused b...</td></tr>
+<tr><td class="cell-truncate" title="MED:41728195">MED:41728195</td><td class="cell-truncate" title="41728195">41728195</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Frontiers in plant science">Frontiers in plant science</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="An AI-driven framework for enhancing regulatory precision and efficiency in CRISPR-Cas gene-edited crops: challenges, opportunities, and global harmonization.">An AI-driven framework for enhancing regulatory precision and efficiency in CRISPR-...</td></tr>
+<tr><td class="cell-truncate" title="MED:41441637">MED:41441637</td><td class="cell-truncate" title="41441637">41441637</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Toxins">Toxins</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Functional Coupling and Evolutionary Relationships Between Toxin-Antitoxin Systems and CRISPR-Cas Systems.">Functional Coupling and Evolutionary Relationships Between Toxin-Antitoxin Systems ...</td></tr>
+<tr><td class="cell-truncate" title="MED:41454508">MED:41454508</td><td class="cell-truncate" title="41454508">41454508</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Polish journal of microbiology">Polish journal of microbiology</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="A Rapid and Sensitive CRISPR-Cas12a for the Detection of Legionella pneumophila.">A Rapid and Sensitive CRISPR-Cas12a for the Detection of Legionella pneumophila.</td></tr>
+<tr><td class="cell-truncate" title="MED:41613769">MED:41613769</td><td class="cell-truncate" title="41613769">41613769</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Frontiers in veterinary science">Frontiers in veterinary science</td><td class="cell-truncate" title="2">2</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="RPA-CRISPR/Cas12a-based detection of Pasteurella multocida: establishment and initial application.">RPA-CRISPR/Cas12a-based detection of Pasteurella multocida: establishment and initi...</td></tr>
+<tr><td class="cell-truncate" title="MED:41488303">MED:41488303</td><td class="cell-truncate" title="41488303">41488303</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Frontiers in microbiology">Frontiers in microbiology</td><td class="cell-truncate" title="6">6</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="CRISPR-Cas systems against carbapenem resistance: from proof-of-concept to clinical translation.">CRISPR-Cas systems against carbapenem resistance: from proof-of-concept to clinical...</td></tr>
+<tr><td class="cell-truncate" title="PPR:PPR1210935">PPR:PPR1210935</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="bioRxiv">bioRxiv</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="CRISPR-HAWK: Haplotype- and Variant-Aware Guide Design Toolkit for CRISPR-Cas">CRISPR-HAWK: Haplotype- and Variant-Aware Guide Design Toolkit for CRISPR-Cas</td></tr>
+<tr><td class="cell-truncate" title="MED:41472049">MED:41472049</td><td class="cell-truncate" title="41472049">41472049</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="Microorganisms">Microorganisms</td><td class="cell-truncate" title="1">1</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="Diversity of CRISPR-Cas Systems Identified in Urological Escherichia coli Strains.">Diversity of CRISPR-Cas Systems Identified in Urological Escherichia coli Strains.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;MED:41674784&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41674784&quot;,
+    &quot;pmcid&quot;: &quot;PMC12887895&quot;,
+    &quot;doi&quot;: &quot;10.3389/fneur.2025.1737468&quot;,
+    &quot;title&quot;: &quot;CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, therapeutic potential, and translational challenges.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in neurology&quot;,
+    &quot;pubDate&quot;: &quot;2026-01-27&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 16,
+    &quot;authors&quot;: [
+      &quot;Yashooa RK&quot;,
+      &quot;Nabi AQ&quot;,
+      &quot;Smail SW&quot;,
+      &quot;Azeez SS&quot;,
+      &quot;Nooh WA&quot;,
+      &quot;Mustafa SA&quot;,
+      &quot;Al-Farha AA&quot;,
+      &quot;Capitanio N&quot;,
+      &quot;Shekha MS&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Department of Biology, College of Education for Pure Sciences, University of Al-Hamdaniya, Mosul, Iraq.&quot;,
+      &quot;Department of Biology, College of Science, Salahaddin University-Erbil, Erbil, Iraq.&quot;,
+      &quot;College of Pharmacy, Cihan University-Erbil, Erbil, Iraq.&quot;,
+      &quot;Department of Medical Laboratory Technology, Soran Technical College, Erbil Polytechnic University, Erbil, Iraq.&quot;,
+      &quot;General Directorate of Scientific Research Center, Salahaddin University-Erbil, Erbil, Iraq.&quot;,
+      &quot;Department of Biotechnology and Food Sciences, Technical Agricultural College-Mosul, Northern Technical University, Mosul, Iraq.&quot;,
+      &quot;Department of Clinical and Experimental Medicine, University of Foggia, Foggia, Italy.&quot;,
+      &quot;Department of Medical Cell Biology, Uppsala University, Uppsala, Sweden.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;Uppsala Universitet&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;Applications&quot;,
+      &quot;Challenges&quot;,
+      &quot;Neurodegenerative Disorders&quot;,
+      &quot;Therapeutic strategies&quot;,
+      &quot;Crispr–cas&quot;
+    ],
+    &quot;abstractText&quot;: &quot;CRISPR-Cas genome-editing technologies have emerged as powerful tools for precise DNA and RNA modulation, offering promising therapeutic strategies for neurodegenerative disorders such as Alzheimer&#x27;s disease (AD), Parkinson&#x27;s disease (PD), Huntington&#x27;s disease (HD), and amyotrophic lateral sclerosis (ALS). This review critically evaluates current CRISPR/Cas applications in neurodegeneration, with emphasis on mechanistic insights, therapeutic outcomes, and translational feasibility. Preclinical and early translational studies demonstrate that CRISPR-Cas platforms can correct pathogenic mutations, suppress toxic gene expression, and restore neuronal function. Advanced modalities, including base and prime editing, CRISPRi/a, and RNA-targeting Cas systems, improve precision and reduce genomic damage, which is particularly advantageous in post-mitotic neurons. Emerging CRISPR-based diagnostics (e.g., SHERLOCK and DETECTR), AI-assisted sgRNA design, and machine-learning approaches for predicting off-target effects further enhance the safety, stratification, and monitoring of CRISPR therapeutics. In parallel, patient-derived brain organoids and assembloids provide scalable human-relevant platforms for mechanistic studies and preclinical validation. Despite this progress, major challenges remain, including efficient delivery across the blood-brain barrier, immune responses, long-term safety, and ethical and regulatory considerations. Overall, CRISPR-Cas technologies hold strong potential as disease-modifying interventions for neurodegenerative disorders, provided that advances in delivery systems, artificial intelligence integration, and regulatory oversight continue to evolve toward clinical translation.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41674784&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41514894&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41514894&quot;,
+    &quot;pmcid&quot;: &quot;PMC12784727&quot;,
+    &quot;doi&quot;: &quot;10.3390/biology15010053&quot;,
+    &quot;title&quot;: &quot;CRISPR-Cas9 Gene Editing in Aspergillus: From Pathogenesis to Metabolic Engineering.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Biology&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-28&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Hu D&quot;,
+      &quot;Zhao R&quot;,
+      &quot;Lin Y&quot;,
+      &quot;Jiang C&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Jiangxi Key Laboratory of Natural Microbial Drug Research, College of Life Sciences, Jiangxi Science &amp; Technology Normal University, Nanchang 330013, China.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;National Natural Science Foundation of China: 31900063&quot;,
+      &quot;the National Natural Science Foundation of China: 31900063&quot;,
+      &quot;Doctoral Scientific Research Foundation of Jiangxi Science and Technology Normal University: 2018BSQD027&quot;,
+      &quot;the Doctoral Scientific Research Foundation of Jiangxi Science and Technology Normal University: 2018BSQD027&quot;,
+      &quot;Jiangxi Provincial Department of Education Science and Technology Project: GJJ211103&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;metabolic engineering&quot;,
+      &quot;Aspergillus Species&quot;,
+      &quot;Protospacer Adjacent Motif&quot;,
+      &quot;Crispr-cas9&quot;,
+      &quot;Genome Editing Technology&quot;
+    ],
+    &quot;abstractText&quot;: &quot;The genus Aspergillus comprises over 600 species of filamentous fungi. This genus significantly impacts human health, food fermentation, and industrial biotechnology. With the in-depth research and applications of Aspergillus species in many fields, the establishment of efficient gene editing technologies is crucial for functional genomics studies and cell factory development. The clustered regularly interspaced short palindromic repeats and associated protein (CRISPR-Cas9) system, as a newly developed and powerful genome editing tool, has demonstrated exceptional potential for precise genetic modifications in various Aspergillus species. The continuous advancement of CRISPR-Cas9 technology has enabled precise gene editing and modification in both pathogenic and industrial Aspergillus strains, thereby driving innovations in pathogenicity attenuation, metabolic engineering, and functional genomics. Therefore, this review provides a concise overview of the CRISPR-Cas9 system, detailing its composition, working mechanism, and key functional features such as the role of the Cas9 protein and the protospacer adjacent motifs (PAMs). Subsequently, we focus on the transformative applications of CRISPR-Cas9 in Aspergillus species, discussing its pivotal roles in elucidating pathogenic mechanisms, disrupting mycotoxin biosynthesis, and employing metabolic engineering to enhance the production of industrial enzymes, organic acids, and valuable natural products. Finally, we discuss future challenges and promising opportunities for applying CRISPR-Cas9 technology to advance the industrial biotechnology of Aspergillus species.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41514894&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41585947&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41585947&quot;,
+    &quot;pmcid&quot;: &quot;PMC12827552&quot;,
+    &quot;doi&quot;: &quot;10.3389/fgeed.2025.1729535&quot;,
+    &quot;title&quot;: &quot;CRISPR/Cas9-based programmable genome editing in chickens: concepts, applications and regulatory issues.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in genome editing&quot;,
+    &quot;pubDate&quot;: &quot;2026-01-09&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 7,
+    &quot;authors&quot;: [
+      &quot;Kolluri G&quot;,
+      &quot;Naim A&quot;,
+      &quot;Kumar Kurva S&quot;,
+      &quot;Tyagi JS&quot;,
+      &quot;Ansari MM&quot;,
+      &quot;Tomar S&quot;,
+      &quot;Tiwari AK&quot;,
+      &quot;Chouhan L&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Molecular Physiology Laboratory, Division of Avian Physiology and Reproduction, ICAR-Central Avian Research Institute, Izatnagar, India.&quot;,
+      &quot;Division of Avian Genetics and Breeding, ICAR-Central Avian Research Institute, Izatnagar, India.&quot;,
+      &quot;Department of Poultry Science, Veterinary College, Jabalpur, Madhya Pradesh, India.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Gene knockout&quot;,
+      &quot;Chicken&quot;,
+      &quot;avian influenza&quot;,
+      &quot;Genome Editing&quot;,
+      &quot;Crispr/cas9&quot;,
+      &quot;Bio-pharming&quot;
+    ],
+    &quot;abstractText&quot;: &quot;The advent of genetics, molecular biology, and genome sequencing has rapidly accelerated the development of elite genetic lines across various species, including poultry. It is now possible to introduce intra- or inter-species single nucleotide polymorphisms into chicken lines to enhance productivity. This advancement may mark the beginning of a new agricultural revolution, dramatically reducing the time required to improve poultry lines for commercial production environments. Transgenic technologies, including lentiviral vectors and piggyBac transposition, have enabled the generation of animals expressing exogenous genes. The emergence of new genome-editing tools is transforming avian biotechnology, allowing the creation of customized organisms for specific traits. Genome editing has become the most efficient method for studying gene function. First and second generation tools, such as zinc finger nucleases and transcription activator-like effector nucleases (TALENs), are limited by complex design and off-target effects. In contrast, the third generation Clustered Regularly Interspaced Short Palindromic Repeats/CRISPR-associated protein 9 (CRISPR/Cas9), represents a significant breakthrough. It encompasses guided RNA (gRNA) and the Cas9 endonuclease which together target specific DNA sequences and induces double-strand breaks that are repaired via error-prone non-homologous end joining, frequently causing insertions or deletions that disrupt gene function. Targeting specificity is achieved through gRNA-DNA base pairing and recognition of a protospacer adjacent motif by Cas9. Beyond gene knockout, CRISPR/Cas9 enables functional analysis of non-coding elements such as enhancers and insulators. Delivered via plasmid systems, Cas9 and gRNA are transiently expressed and degrade within 48-72 h, leaving no permanent genetic footprint. Since no exogenous DNA is integrated, this approach is generally considered less contentious than traditional transgenic methods in the context of genetically modified organism regulation. CRISPR/Cas9 has diverse applications in poultry, including enhancing disease resistance to avian influenza and Marek&#x27;s disease, improving productivity traits such as growth, feed efficiency, and egg-laying, and enabling early in-ovo sexing to address ethical concerns around male chick culling. It also allows control of reproductive traits for breeding management, supports bio-pharming by producing therapeutic proteins or vaccines in eggs, and facilitates functional genomics through precise gene knockouts to study development, immunity, and metabolism.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41585947&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41511319&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41511319&quot;,
+    &quot;pmcid&quot;: &quot;PMC12785915&quot;,
+    &quot;doi&quot;: &quot;10.3390/cells15010035&quot;,
+    &quot;title&quot;: &quot;Editorial: CRISPR-Based Genome Editing in Translational Research-2nd Edition.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Cells&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-24&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 4,
+    &quot;authors&quot;: [
+      &quot;Xu J&quot;,
+      &quot;Zhang J&quot;,
+      &quot;Yang D&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Center for Advanced Models for Translational Sciences and Therapeutics, University of Michigan Medical School, 2800 Plymouth Road, Ann Arbor, MI 48109, USA.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;NIGMS NIH HHS: R42 GM122181&quot;
+    ],
+    &quot;keywords&quot;: [],
+    &quot;abstractText&quot;: &quot;Genome editing technologies represented by CRISPR/Cas9 (clustered regularly interspaced short palindromic repeats/CRISPR-associated protein 9) have transformed biomedical research and therapeutic development [...].&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41511319&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41570230&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41570230&quot;,
+    &quot;pmcid&quot;: null,
+    &quot;doi&quot;: &quot;10.36233/0507-4088-307&quot;,
+    &quot;title&quot;: &quot;CRISPR-Cas genome editing system in the diagnosis and therapy of infection caused by herpes simplex virus type 1 (Orthoherpesviridae: Alphaherpesviridae: Simplexvirus: Simplexvirus humanalpha1).&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Voprosy virusologii&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-28&quot;,
+    &quot;isOpenAccess&quot;: false,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Demidova NA&quot;,
+      &quot;Klimova RR&quot;,
+      &quot;Kushch AA&quot;,
+      &quot;Karpov DS&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Gamaleya National Research Centre for Epidemiology and Microbiology, Ministry of Health of the Russian Federation.&quot;,
+      &quot;Engelhardt Institute of Molecular Biology, Russian Academy of Sciences.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Review&quot;,
+      &quot;Herpes simplex virus type 1&quot;,
+      &quot;Crispr-cas&quot;,
+      &quot;Simplexvirus Humanalpha1&quot;,
+      &quot;Crispr-cas-based Therapy Of Herpes Simplex Virus Type 1 Infection&quot;,
+      &quot;Crispr-cas Effector Proteins&quot;,
+      &quot;Crispr-cas-based Diagnosis Of Herpes Simplex Virus Type 1 Infection&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Herpes simplex virus type 1 (HSV-1), newly named as Simplexvirus humanalpha1 is one of the most common pathogens in the human population, which can cause severe disease, often with fatal outcomes. Diagnostic methods currently in use are specific and sensitive, but time-consuming, require expensive laboratory equipment and highly qualified personnel. Existing therapeutic agents have a number of significant drawbacks. To successfully treat and prevent the spread of the infection, new rapid, easy-to-use, and highly sensitive diagnostic tools and effective therapeutic agents are required. One approach to achieve this goal is CRISPR-based technology. This review analyzes information obtained from a literature search in the Scopus, Web of Science and MedLine databases on the topics «HSV-1, structure, distribution, life cycle», «new methods for molecular diagnosis of HSV-1-infection», «classification of CRISPR-Cas systems», «nucleic acid amplification methods», «CRISPR-Cas effector proteins», «application of CRISPR-Cas systems in molecular diagnostics of HSV-1-infection», «application of CRISPR-Cas systems in therapy of HSV-1-infection». New approaches of CRISPR using effector proteins Cas12 and Cas13 in the diagnosis of HSV-1 infections are reviewed. The article discusses the progress in the development of CRISPR-Cas-based therapies against HSV-1-infection in vitro and in vivo. CRISPR gene therapy in vivo has a great clinical potential, but its safety and efficacy require further investigation. An analysis of the available data suggests that CRISPR-based technologies offer promising prospects for expanding the arsenal of diagnostic tools and antiviral drugs in the context of current and future outbreaks of viral diseases.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41570230&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41728195&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41728195&quot;,
+    &quot;pmcid&quot;: &quot;PMC12916714&quot;,
+    &quot;doi&quot;: &quot;10.3389/fpls.2025.1693105&quot;,
+    &quot;title&quot;: &quot;An AI-driven framework for enhancing regulatory precision and efficiency in CRISPR-Cas gene-edited crops: challenges, opportunities, and global harmonization.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in plant science&quot;,
+    &quot;pubDate&quot;: &quot;2026-02-05&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 1,
+    &quot;authors&quot;: [
+      &quot;Zhu F&quot;,
+      &quot;Liu Z&quot;,
+      &quot;Zheng Z&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;School of Medicine, Pingdingshan University, Pingdingshan, Henan, China.&quot;,
+      &quot;School of Information Engineering, Fuzhou University, Fuzhou, Fujian, China.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Biosafety Compliance&quot;,
+      &quot;Gene-edited Crops&quot;,
+      &quot;Generegalignnet Mode&quot;,
+      &quot;Constraint-Aware Policy Induction (Capi) Strategy&quot;,
+      &quot;Crispr-Ca&quot;
+    ],
+    &quot;abstractText&quot;: &quot;IntroductionThe rapid advancement and adoption of CRISPR-Cas technologies in crop improvement has significantly outpaced existing regulatory frameworks, leading to inconsistencies in the global oversight of gene-edited organisms. As governments and international bodies struggle to reconcile scientific innovation with policy governance, a pressing need has emerged for methodologies that can translate biological edits into regulatory-compliant representations across jurisdictions. Traditional approaches often compartmentalize genomic and legal domains, lacking the formalism to bridge biological intent and compliance precision. These methods are typically static, unable to adapt to jurisdictional policy drift or incorporate real-time exemption logic, thereby undermining both regulatory interpretability and technical fidelity.MethodsTo address this gap, I propose a unified computational framework built around the novel GeneRegAlignNet model and the Constraint-Aware Policy Induction (CAPI) strategy. This framework embeds regulatory semantics directly into the learning architecture, enabling the alignment of gene-editing features with heterogeneous policy descriptors in a shared latent space. GeneRegAlignNet employs symbolic gating, contrastive manifold learning, and exemption-aware vectorization to predict alignment likelihoods between edits and legal categories with high precision. CAPI extends this model with a risk-calibrated policy optimization pipeline that accounts for policy evolution, regulatory variance, and jurisdictional priorities.Results and discussionEmpirical validation demonstrates improved performance in regulatory alignment accuracy and resilience to policy drift across a diverse set of gene-editing scenarios. By tightly integrating formal representations of molecular edits with dynamic, multi-jurisdictional policy inference, our framework offers a scalable and interpretable path forward in enhancing regulatory precision and global harmonization in the oversight of CRISPR-Cas-edited crops.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41728195&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41441637&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41441637&quot;,
+    &quot;pmcid&quot;: &quot;PMC12737573&quot;,
+    &quot;doi&quot;: &quot;10.3390/toxins17120602&quot;,
+    &quot;title&quot;: &quot;Functional Coupling and Evolutionary Relationships Between Toxin-Antitoxin Systems and CRISPR-Cas Systems.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Toxins&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-16&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 1,
+    &quot;authors&quot;: [
+      &quot;Meng Y&quot;,
+      &quot;Chen J&quot;,
+      &quot;Liu L&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;State Key Laboratory of Cellular Stress Biology, School of Life Sciences, Faculty of Medicine and Life Sciences, Xiamen University, Xiamen 361102, China.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;Fundamental Research Funds for the Central Universities: 20720250095&quot;,
+      &quot;National Natural Science Foundation of China: 32301007&quot;,
+      &quot;Natural Science Foundation of Fujian Province: 2024J011007&quot;,
+      &quot;National Natural Science Foundation of China: 32371346&quot;,
+      &quot;Natural Science Foundation of Fujian Province: 2023J01023&quot;,
+      &quot;Fundamental Research Funds for the Central Universities: 20720240046&quot;,
+      &quot;Natural Science Foundation of Fujian Province: 2023J05008&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;Toxin-antitoxin System&quot;,
+      &quot;Crispr-cas System&quot;,
+      &quot;Cas13&quot;,
+      &quot;Abif System&quot;,
+      &quot;Crepa System&quot;,
+      &quot;Crer System&quot;,
+      &quot;Creta System&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Bacteria encode a broad range of survival and defence systems, including CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats)-Cas systems, restriction-modification systems, and toxin-antitoxin (TA) systems, which are involved in bacterial regulation and immunity. The traditional view holds that CRISPR-Cas systems and TA systems are two independent defense lines in prokaryotes. However, groundbreaking studies in recent years have revealed multi-level functional coupling between them. This review systematically elaborates on this mechanism, focusing on three types of TA systems that mediate the core correlation of CRISPR-Cas systems: CreTA maintains the evolutionary stability of CRISPR-Cas systems through an addiction mechanism; CreR enables self-regulation of CRISPR-Cas expression; and CrePA provides herd immunity by triggering abortive infection after the CRISPR-Cas system has been destroyed by Anti-CRISPRS protein. Additionally, we discuss the evolutionary homology between the type III toxin AbiF and the type VI CRISPR effector Cas13, offering a new perspective for understanding the origin of CRISPR-Cas systems. These findings not only reveal the functional coupling of prokaryotic defense systems but also provide a powerful theoretical framework and practical solutions for addressing stability challenges in CRISPR technology applications.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41441637&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41454508&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41454508&quot;,
+    &quot;pmcid&quot;: &quot;PMC12743185&quot;,
+    &quot;doi&quot;: &quot;10.33073/pjm-2025-041&quot;,
+    &quot;title&quot;: &quot;A Rapid and Sensitive CRISPR-Cas12a for the Detection of Legionella pneumophila.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Polish journal of microbiology&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-26&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 2,
+    &quot;authors&quot;: [
+      &quot;Li J&quot;,
+      &quot;Wang X&quot;,
+      &quot;Qu H&quot;,
+      &quot;Gao L&quot;,
+      &quot;Zhao Z&quot;,
+      &quot;Luo P&quot;,
+      &quot;Zheng Y&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Autobio Diagnostics Co., Ltd., Zhengzhou, PR China.&quot;,
+      &quot;The First School of Clinical Medicine, Zhengzhou University, Zhengzhou, PR China.&quot;,
+      &quot;College of Pharmacy, Henan University of Chinese Medicine, Zhengzhou, PR China.&quot;,
+      &quot;Department of Pathogenic Biology, School of Basic Medical Sciences, Xinxiang Medical University, Xinxiang, PR China.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;RPA&quot;,
+      &quot;Legionella pneumophila&quot;,
+      &quot;Rapid detection&quot;,
+      &quot;Crispr-cas12a&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Legionella pneumophila is a common environmental bacterium that can cause severe respiratory disease. In this study, a reliable, rapid, and convenient detection method for L. pneumophila was established using a combination of recombinase polymerase amplification (RPA) and CRISPR/Cas12a technology. First, we designed three pairs of RPA primers and two types of crRNA based on the L. pneumophila-specific mip gene. Subsequently, we optimized the primers and amplification time for the RPA reaction, the crRNA for the CRISPR/Cas12a reaction, as well as the concentration of the fluorescent probe. We successfully constructed an RPA-CRISPR/Cas12a fluorescence detection system and a portable RPA-CRISPR/Cas12a LFB. The detection systems achieved a sensitivity of 5 copies/μl and high specificity. One hundred sixty environmental water samples tested by RPA-CRISPR/Cas12a LFB showed no significant difference compared to the qPCR method, providing a reliable tool for future on-site detection.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41454508&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41613769&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41613769&quot;,
+    &quot;pmcid&quot;: &quot;PMC12847050&quot;,
+    &quot;doi&quot;: &quot;10.3389/fvets.2025.1730229&quot;,
+    &quot;title&quot;: &quot;RPA-CRISPR/Cas12a-based detection of Pasteurella multocida: establishment and initial application.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in veterinary science&quot;,
+    &quot;pubDate&quot;: &quot;2026-01-14&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 2,
+    &quot;authors&quot;: [
+      &quot;Yan C&quot;,
+      &quot;Li X&quot;,
+      &quot;Chen R&quot;,
+      &quot;Wu Q&quot;,
+      &quot;Zhuang Y&quot;,
+      &quot;Li N&quot;,
+      &quot;Ma X&quot;,
+      &quot;Chu Y&quot;,
+      &quot;Shi H&quot;,
+      &quot;Fu Q&quot;,
+      &quot;Yang L&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;College of Animal Medicine, Xinjiang Agricultural University, Urumqi, China.&quot;,
+      &quot;Xinjiang Key Laboratory of New Drug Research and Development for Herbivorous Animals, Urumqi, China.&quot;,
+      &quot;Urumqi Customs Technology Center, Urumqi, China.&quot;,
+      &quot;Xinjiang Tianlai Agriculture and Animal Husbandry Group Co., Ltd., Bole, China.&quot;,
+      &quot;Chinese Academy of Agricultural Sciences, Lanzhou Veterinary Research Institute, Lanzhou, China.&quot;,
+      &quot;Zhejiang University School of Medicine, Hangzhou, China.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;PCR&quot;,
+      &quot;RPA&quot;,
+      &quot;Pasteurella multocida&quot;,
+      &quot;Visual Detection&quot;,
+      &quot;Crispr/cas12a&quot;
+    ],
+    &quot;abstractText&quot;: &quot;IntroductionPasteurella multocida (Pm) is a major pathogen that causes respiratory diseases in sheep, leading to high morbidity, high mortality, and significant economic losses. Current diagnostic methods, such as bacterial isolation, ELISA, and PCR, are limited by low throughput, complex procedures, and reliance on specialized equipment, making them unsuitable for field use.MethodsIn this study, we developed a rapid, visual, and sensitive method for detecting Pm by combining recombinase polymerase amplification (RPA) with CRISPR/Cas12a. The PCR method based on kmt1 is the \&quot;gold standard\&quot; for studying Pm. So this assay targeted the kmt1 gene and was optimized for primer selection, reaction conditions, and crRNA/Cas12a ratios. Specificity verification was conducted through common respiratory pathogens, and sensitivity verification was carried out using plasmid dilution solutions.ResultsThe method showed a detection limit of 5 × 10-1 copies/μL, and the reactions were completed within 30 min. When applied to 102 clinical samples, the RPA-CRISPR/Cas12a assay yielded a positive rate of 40.20% (41/102), which was 4.1 times higher than that of PCR. This assay offers a promising tool for rapid and instrument-free detection of Pm in frontline clinical settings.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41613769&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41488303&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41488303&quot;,
+    &quot;pmcid&quot;: &quot;PMC12757284&quot;,
+    &quot;doi&quot;: &quot;10.3389/fmicb.2025.1725247&quot;,
+    &quot;title&quot;: &quot;CRISPR-Cas systems against carbapenem resistance: from proof-of-concept to clinical translation.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in microbiology&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-19&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 6,
+    &quot;authors&quot;: [
+      &quot;Tsolakidou PJ&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;General Hospital of Volos, Volos, Greece.&quot;,
+      &quot;Diethnes Panepistemio tes Ellados, Thessaloniki, Greece.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Horizontal gene transfer&quot;,
+      &quot;Antimicrobial resistance&quot;,
+      &quot;Carbapenem Resistance&quot;,
+      &quot;Crispr–cas Systems&quot;,
+      &quot;Bacteriophage Delivery&quot;,
+      &quot;Cas13a/Cas13d Rna Targeting&quot;,
+      &quot;Cas9 Plasmid Curing&quot;,
+      &quot;Conjugative Crispr Vectors&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Carbapenem-resistant Enterobacterales (CRE) pose a major global threat, driven by plasmid-borne carbapenemase genes such as bla KPC, bla NDM and bla OXA-48. CRISPR-Cas systems offer programmable strategies to selectively eliminate these resistance determinants. This mini-review summarizes recent advances in Cas9-based plasmid curing, RNA-targeting approaches such as Cas13a and Cas13d, and DNA-targeting Cas3-enhanced bacteriophage therapeutics that have entered early clinical evaluation. Particular attention is given to conjugative CRISPR-Cas9 plasmid systems, which enable targeted plasmid eradication without laboratory transformation and broaden the delivery toolbox beyond phage vectors. We further discuss major translational challenges, including delivery efficiency, phage host-range constraints, ecological risks of horizontal CRISPR dissemination, and off-target effects. Finally, we highlight emerging delivery platforms-outer membrane vesicles, lipid and polymeric nanoparticles, conjugative plasmids with containment circuits, and engineered live biotherapeutics-that may complement or overcome current limitations. Collectively, these developments illustrate the potential of CRISPR-based antimicrobials to augment traditional therapies through precise gene-level suppression of carbapenem resistance.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41488303&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;PPR:PPR1210935&quot;,
+    &quot;source&quot;: &quot;PPR&quot;,
+    &quot;pmid&quot;: null,
+    &quot;pmcid&quot;: null,
+    &quot;doi&quot;: &quot;10.64898/2025.12.27.696698&quot;,
+    &quot;title&quot;: &quot;CRISPR-HAWK: Haplotype- and Variant-Aware Guide Design Toolkit for CRISPR-Cas&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;bioRxiv&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-27&quot;,
+    &quot;isOpenAccess&quot;: false,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Kumbara A&quot;,
+      &quot;Tognon M&quot;,
+      &quot;Carone G&quot;,
+      &quot;Fontanesi A&quot;,
+      &quot;Bombieri N&quot;,
+      &quot;Giugno R&quot;,
+      &quot;Pinello L&quot;
+    ],
+    &quot;affiliations&quot;: [],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [],
+    &quot;abstractText&quot;: &quot;Motivation Current CRISPR guide RNA design tools rely on reference genomes, overlooking how genetic variation impacts editing outcomes. As genome editing advances toward clinical applications, incorporating population diversity becomes essential for ensuring therapeutic efficacy across diverse populations. Results We present CRISPR-HAWK, a framework integrating individual- and population-scale variants and haplotypes into gRNA design. Analyzing therapeutic targets across 79,648 genomes reveals that genetic variants substantially alter guide performance. For the clinically approved sickle cell disease therapeutic guide targeting BCL11A, we identify haplotypes that completely abolish predicted cutting activity. Across seven therapeutic loci, 82.5% of guides contain variants modifying on-target activity. Variants also create novel protospacer adjacent motif sites generating individual-specific guides invisible to reference-based design. These findings demonstrate that variant-aware selection is critical for equitable genome editing. Availability CRISPR-HAWK is available at https://github.com/pinellolab/CRISPR-HAWK and https://github.com/InfOmics/CRISPR-HAWK&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/PPR/PPR1210935&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41472049&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41472049&quot;,
+    &quot;pmcid&quot;: &quot;PMC12736100&quot;,
+    &quot;doi&quot;: &quot;10.3390/microorganisms13122846&quot;,
+    &quot;title&quot;: &quot;Diversity of CRISPR-Cas Systems Identified in Urological Escherichia coli Strains.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Microorganisms&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-15&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 1,
+    &quot;authors&quot;: [
+      &quot;Slukin PV&quot;,
+      &quot;Fursov MV&quot;,
+      &quot;Volkov DV&quot;,
+      &quot;Sizova AA&quot;,
+      &quot;Detushev KV&quot;,
+      &quot;Dyatlov IA&quot;,
+      &quot;Fursova NK&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;State Research Center for Applied Microbiology and Biotechnology, 24 Territory \&quot;Kvartal A\&quot;, 142279 Obolensk, Russia.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;Ministry of Science and Higher Education of the Russian Federation: 075-15-2025-525 of 30.05.2025.&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;Genetic diversity&quot;,
+      &quot;Virulence genes&quot;,
+      &quot;Whole-genome Sequencing&quot;,
+      &quot;Antimicrobial Resistance Genes&quot;,
+      &quot;Type I-f&quot;,
+      &quot;Uropathogenic Escherichia Coli (Upec)&quot;,
+      &quot;Crispr-cas Systems&quot;,
+      &quot;Spacer Sequences&quot;,
+      &quot;Type I-e&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Type I-E and I-F CRISPR-Cas systems were identified in 237 E. coli strains isolated from patients with urinary tract infections (UTIs) between 2004 and 2019. The strains were classified into nine distinct groups (I-IX) based on the presence or absence of cas genes and repeat regions (RRs). Within the type I-E systems, two sequence variants were identified, distinguished by polymorphisms in the casB, cas3, cas7, cas5, and cas6 genes. The direct repeats (DRs) also differed, with I-E-associated RRs ranging from 26 to 32 bp and I-F-associated RRs consistently being 28 bp. We identified 762 unique spacers (29-35 bp in length) across the strain collection, while the number of spacers per strain varied from 1 to 47, and potential DNA targets were determined for 65 spacers, targeting 38 bacteriophage genomes, 19 plasmids, and 8 cas genes of the I-F type CRISPR-Cas system. Multilocus sequence typing (MLST) revealed 68 sequence types and 24 clonal complexes (CCs), with the most prevalent being ST131, CC10, CC69, CC405, CC14, CC38, CC73, and CC648. Significant correlations were observed between specific phylogroups/CCs, the type of CRISPR-Cas system present, and distinct profiles of virulence and antibiotic resistance genes.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41472049&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41586305&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41586305&quot;,
+    &quot;pmcid&quot;: &quot;PMC12827633&quot;,
+    &quot;doi&quot;: &quot;10.3389/fcimb.2025.1741845&quot;,
+    &quot;title&quot;: &quot;Advances in biosensor technologies for the detection of antimicrobial resistance in Staphylococcus aureus.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in cellular and infection microbiology&quot;,
+    &quot;pubDate&quot;: &quot;2026-01-09&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 2,
+    &quot;authors&quot;: [
+      &quot;Pérez-Rodríguez M&quot;,
+      &quot;Serrano-Pertierra E&quot;,
+      &quot;Blanco-López MC&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Department of Physical and Analytical Chemistry, University of Oviedo, Oviedo, Spain.&quot;,
+      &quot;Department of Biochemistry and Molecular Biology, University of Oviedo, Oviedo, Spain.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Biosensors&quot;,
+      &quot;Antimicrobial resistance&quot;,
+      &quot;Point-of-care Diagnostics&quot;,
+      &quot;Methicillin-resistant Staphylococcus Aureus (Mrsa)&quot;,
+      &quot;Rapid Pathogen Detection&quot;
+    ],
+    &quot;abstractText&quot;: &quot;The rise of methicillin-resistant Staphylococcus aureus (MRSA) underscores the urgent need for rapid, sensitive, and portable diagnostics. In this paper, we have critically reviewed recent advances in biosensor technologies, integrating nanomaterials, aptamers, CRISPR/Cas systems, and microfluidic lab-on-a-chip platforms, that enable sub-hour and ultrasensitive detection of S. aureus and its resistance genes. These innovations offer powerful alternatives to conventional culture and PCR assays, forming the way for real-time, point-of-care antimicrobial resistance testing. Remaining challenges include matrix interference, lack of standardization, and limited clinical validation, yet continued integration with artificial intelligence and digital systems promises transformative diagnostic capabilities.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41586305&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;PPR:PPR1230267&quot;,
+    &quot;source&quot;: &quot;PPR&quot;,
+    &quot;pmid&quot;: null,
+    &quot;pmcid&quot;: null,
+    &quot;doi&quot;: &quot;10.64898/2025.12.24.696430&quot;,
+    &quot;title&quot;: &quot;Identification of PAM Requirements for the Vibrio cholerae type I-E CRISPR-Cas System&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;bioRxiv&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-25&quot;,
+    &quot;isOpenAccess&quot;: false,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Stringer AM&quot;,
+      &quot;Wade JT&quot;
+    ],
+    &quot;affiliations&quot;: [],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [],
+    &quot;abstractText&quot;: &quot;ABSTRACT CRISPR-Cas systems are prokaryotic adaptive immune systems that use RNA-guided protein complexes to target invading nucleic acid. A surveillance complex consisting of protein and a CRISPR-RNA (crRNA) binds target nucleic acid via base-pairing interactions, typically leading to processing of the target nucleic acid by a nuclease. CRISPR-Cas systems are classified based on their mechanism of action, with type I systems being the most prevalent in nature. Type I CRISPR-Cas systems target DNA, and require extensive complementarity between the crRNA and the target DNA. Moreover, type I systems require the presence of a “Protospacer Adjacent Motif” (PAM) sequence in the target DNA immediately adjacent to the expected region of base-pairing with the crRNA. Classical biotypes of the bacterial pathogen Vibrio cholerae have active type I-E CRISPR-Cas systems. While the optimal PAM sequence for this CRISPR-Cas system is known to be AAY, the activity of other sequences as possible PAMs has not been determined. Here, we quantify the effectiveness of all possible trinucleotide sequences in the PAM position for the V. cholerae type I-E CRISPR-Cas system. Our data indicate a hierarchy of PAM efficacy, with 15 of the 64 trinucleotide sequences functioning as a PAM.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/PPR/PPR1230267&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41590698&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41590698&quot;,
+    &quot;pmcid&quot;: &quot;PMC12842831&quot;,
+    &quot;doi&quot;: &quot;10.3390/md24010001&quot;,
+    &quot;title&quot;: &quot;CRISPR-Cas Technology Turns Chlamydomonas reinhardtii into a Flagship for Algal Biotechnology.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Marine drugs&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-19&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Antonacci A&quot;,
+      &quot;Masi A&quot;,
+      &quot;Vedi V&quot;,
+      &quot;Colella S&quot;,
+      &quot;Musella F&quot;,
+      &quot;Fiorentino G&quot;,
+      &quot;Scognamiglio V&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Institute of Crystallography, Department of Chemical Sciences and Materials Technologies, National Research Council, Via Salaria km 29.300, Monterotondo, 00015 Rome, Italy.&quot;,
+      &quot;Department of Biology, University of Naples Federico II, Complesso Universitario Monte S. Angelo, Via Cinthia 4, 80126 Naples, Italy.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;PRIN2022 Projects NANOgrab and BIODUST&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;Chlamydomonas reinhardtii&quot;,
+      &quot;Microalgae&quot;,
+      &quot;Biotechnological Applications&quot;,
+      &quot;Genome Editing&quot;,
+      &quot;Crispr-cas&quot;,
+      &quot;Added-Value Compounds&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Microalgae represent some of the most promising eukaryotic platforms in biotechnology due to their rapid growth, simple cultivation requirements, reliance on sunlight as a primary energy source, and ability to synthesize high-value bioactive compounds. These characteristics have made microalgae attractive candidates in various fields, including biofuel production, carbon capture, and pharmaceutical development. However, several technical limitations have limited their large-scale use as sustainable biofactories. A paradigm shift is currently occurring thanks to the genetic manipulation of microalgae, driven by CRISPR-Cas technology. Significant progress has been made in the model species Chlamydomonas reinhardtii, particularly in the targeted and efficient insertion of foreign DNA. Despite this progress, key challenges remain, and further optimization of CRISPR-Cas methodologies is needed to fully unleash the genetic potential of this organism. This review provides an overview of the convergence of CRISPR-Cas technologies in microalgae research, highlighting their impact on genetic studies, metabolic engineering, and industrial applications. It summarizes recent advances in microalgal genome editing through CRISPR systems, outlines current technical challenges, and highlights future directions for improving the implementation of this innovative technology in microalgal biotechnology.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41590698&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41590269&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41590269&quot;,
+    &quot;pmcid&quot;: &quot;PMC12838993&quot;,
+    &quot;doi&quot;: &quot;10.3390/bios16010017&quot;,
+    &quot;title&quot;: &quot;Engineering a CRISPR-Mediated Dual Signal Amplification-Based Biosensor for miRNA Determination.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Biosensors&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-24&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Liang Z&quot;,
+      &quot;Zhang J&quot;,
+      &quot;Zhang S&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;National Engineering Research Center for Healthcare Devices &amp; Guangdong Provincial Key Laboratory of Medical Electronic Instruments and Materials, Institute of Biological and Medical Engineering, Guangdong Academy of Sciences, Guangzhou 510316, China.&quot;,
+      &quot;School of Pharmaceutical Science, Sun Yat-sen University, Guangzhou 510006, China.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;GDAS&#x27; Project of Science and Technology Development: 2022GDASZH-2022010110&quot;,
+      &quot;Guangzhou Science and Technology Planning Project: 2025A04J4037&quot;,
+      &quot;Guangdong Basic and Applied Basic Research Foundation: 2025A1515011683&quot;,
+      &quot;Guangdong Basic and Applied Basic Research Foundation: 2023A1515110638&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;Crispr&quot;,
+      &quot;Mirna-21&quot;,
+      &quot;Tdt Mediated Polymerization Labeling&quot;,
+      &quot;Self-priming Hairpin Isothermal Amplification&quot;
+    ],
+    &quot;abstractText&quot;: &quot;MicroRNAs, pivotal regulators of gene expression and physiology, serve as reliable biomarkers for early cancer diagnosis and therapy. As one of the earliest discovered miRNAs in the human genome, miRNA-21 provides critical information for early cancer diagnosis, drug therapy, and prognosis. In this work, we harness CRISPR as a bridge to integrate target-induced self-priming hairpin isothermal amplification (SIAM) with terminal transferase (TdT) polymerization labeling, constructing a facile, straightforward electrochemical biosensor for sensitive miRNA-21 detection. Unlike conventional single-strand template-based exponential amplification (EXPAR), the SIAM hairpin undergoes target triggered intramolecular conformational change, initiating extension and strand displacement reactions that suppress nonspecific dimer formation and lower background current. Notably, the assay requires only a single probe, enabling unidirectional signal amplification while nonspecific reactions caused by system complexity. The generated SIAM products activate the Cas12a/crRNA complex to trans-cleave PO43- modified single-stranded DNAs (ssDNAs); the resulting 3&#x27; hydroxyl ssDNAs are subsequently labeled by TdT, with the assistance of SA-HRP catalyzing hydrogen peroxide, achieving robust signal amplification. Under optimized conditions, the cathodic current exhibits a logarithmic relationship with miRNA concentrations from 20 fM to 5.0 × 108 fM, with a detection limit of 9.2 fM. The biosensor successfully quantified miRNA-21 in commercial serum samples and biological lysates, demonstrating its potential for cancer diagnostics and therapy.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41590269&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41648761&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41648761&quot;,
+    &quot;pmcid&quot;: &quot;PMC12868297&quot;,
+    &quot;doi&quot;: &quot;10.3389/fpubh.2025.1737251&quot;,
+    &quot;title&quot;: &quot;A narrative review of precision and ethical considerations in cardiovascular health: CRISPR-Cas9, telemedicine, and lifestyle interventions.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Frontiers in public health&quot;,
+    &quot;pubDate&quot;: &quot;2026-01-21&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 1,
+    &quot;authors&quot;: [
+      &quot;Lu Z&quot;,
+      &quot;Bukhari STH&quot;,
+      &quot;Azeem M&quot;,
+      &quot;Tariq N&quot;,
+      &quot;Shabbir MAB&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Department of Cardiovascular Medicine, Dazhou Dachuan District People&#x27;s Hospital China (Dazhou Third People&#x27;s Hospital), Dazhou, China.&quot;,
+      &quot;Institute of Microbiology, University of Veterinary and Animal Sciences, Lahore, Pakistan.&quot;,
+      &quot;Department of Allied Health Sciences, The Superior University, Lahore, Pakistan.&quot;,
+      &quot;M. Islam Medical and Dental College, Gujranwala, Pakistan.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Risk factor&quot;,
+      &quot;Public Health&quot;,
+      &quot;behavioral change&quot;,
+      &quot;Cvds&quot;,
+      &quot;Precision Medicine&quot;,
+      &quot;Crispr-cas9&quot;
+    ],
+    &quot;abstractText&quot;: &quot;BackgroundCardiovascular diseases (CVDs) remain the leading cause of global morbidity and mortality, influenced by lifestyle, socioeconomic status, and genetic factors. Emerging innovations, including wearable health technologies, telemedicine, and CRISPR-Cas9 gene editing, provide new possibilities for rapid prevention and personalized management.MethodsThis narrative review collected evidence from Scopus, PubMed, and Google Scholar, using keywords such as cardiovascular (CV) prevention, lifestyle determinants, digital health, telemedicine, CRISPR-Cas9, and public health ethics. Eligible peer-reviewed studies, clinical guidelines, and policy documents were included to assess behavioral, technological, and genomic strategies for CVD care.ResultsModifications in lifestyle, such as quitting smoking, regular physical activity, following a heart-healthy diet plan, and getting adequate sleep, can significantly reduce the risk of CVD. Additionally, telemedicine and wearable devices facilitate early detection, better self-management, and treatment adherence, especially in underserved communities. CRISPR-Cas9 holds a significant potential for correcting genetic variants related to lipid disorders and inherited cardiomyopathies, but its clinical translation remains in early stages. However, existing evidence is limited by heterogeneity in study design, brief follow-up, particularly for digital health and CRISPR applications. Additional challenges, such as health inequities, digital access, data privacy, and ethical oversight, further influence their real-world implementation.ConclusionEffective integration of behavioral, digital and genomic innovations requires policy frameworks that ensure equity, ethical governance, and long-term sustainability. Combining precision medicine with efforts to address social determinants of health will be crucial in reducing the global burden of CVD and shaping the future of CV care.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41648761&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41437089&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41437089&quot;,
+    &quot;pmcid&quot;: &quot;PMC12837596&quot;,
+    &quot;doi&quot;: &quot;10.1186/s13036-025-00591-z&quot;,
+    &quot;title&quot;: &quot;A single-tube RAA-CRISPR-Cas12a diagnostic platform for rapid detection of Chlamydia trachomatis.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Journal of biological engineering&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-23&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 1,
+    &quot;authors&quot;: [
+      &quot;Jiang T&quot;,
+      &quot;He P&quot;,
+      &quot;Guo Y&quot;,
+      &quot;Liu H&quot;,
+      &quot;Lu G&quot;,
+      &quot;Wang Z&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;Department of Clinical Laboratory, Suzhou TCM Hospital Affiliated to Nanjing University of Chinese Medicine, Suzhou, Jiangsu, 215000, China. jt18269857923@163.com.&quot;,
+      &quot;Department of Clinical Laboratory, Yan&#x27;an Hospital Affiliated to Kunming Medical University, Kunming, Yunnan, 650051, P.R. China.&quot;,
+      &quot;Department of Clinical Laboratory, Suzhou TCM Hospital Affiliated to Nanjing University of Chinese Medicine, Suzhou, Jiangsu, 215000, China.&quot;,
+      &quot;Department of Laboratory Medicine, The Fuyang Affiliated Hospital of Anhui Medical University, Fuyang, Anhui, 236000, China. 1344526274@qq.com.&quot;,
+      &quot;Department of Clinical Laboratory, Suzhou TCM Hospital Affiliated to Nanjing University of Chinese Medicine, Suzhou, Jiangsu, 215000, China. zhuo_wang1019@126.com.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;Suzhou Municipal Science and Technology Bureau: No. SYW2024127&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;Chlamydia trachomatis&quot;,
+      &quot;Clinical Diagnosis&quot;,
+      &quot;Sexually Transmitted Infection&quot;,
+      &quot;Recombinase-aided Isothermal Amplification&quot;,
+      &quot;Crispr-cas12&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Chlamydia trachomatis, a pathogen of global public health importance, is prioritized by the World Health Organization as a major sexually transmitted infection. Its continued worldwide spread poses persistent challenges to reproductive health and disease control systems, underscoring the urgent need for rapid and accurate diagnostic methods. While current clinical diagnosis primarily relies on nucleic acid amplification tests (NAATs), their dependence on expensive thermal cyclers, complex laboratory setups, and sophisticated procedures limits widespread use in low-resource settings. Recent advances in recombinase-aided amplification (RAA) combined with CRISPR-Cas12a have revolutionized molecular diagnostics. This study established an integrated one-tube CRISPR fluorescence detection system by combining rapid nucleic acid lysis, isothermal amplification, and CRISPR-Cas12a cleavage. The system is coupled with a portable palm-sized 4-channel fluorescence detector and a terminal app for visual readout. Experimental results demonstrated a detection limit of 10¹ copies/mL with no cross-reactivity to common reproductive tract pathogens including Neisseria gonorrhoeae, Ureaplasma urealyticum, Candida albicans, Trichomonas vaginalis, and Gardnerella vaginalis. Clinical validation against qPCR showed 100.00% sensitivity (95% CI: 87.66–100.00%), 98.31% specificity (95% CI: 90.91–99.96), 98.85% overall agreement (95% CI: 93.76– 99.97), 96.55% positive predictive value (95% CI: 80.04–99.49), and 100.00% negative predictive value (95% CI: 93.84–100.00%).This successfully developed CRISPR-Cas12a-based rapid detection method offers simple operation and fast results – complete within 30 min using rapid lysis (5 min nucleic acid release, 20 min RAA amplification, and 5 min CRISPR cleavage) – making it suitable for primary care and field screening, thereby providing a novel strategy for early diagnosis of C. trachomatis infection.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41437089&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41284414&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41284414&quot;,
+    &quot;pmcid&quot;: &quot;PMC12713731&quot;,
+    &quot;doi&quot;: &quot;10.1021/acs.biochem.5c00480&quot;,
+    &quot;title&quot;: &quot;CRISPR Technology: Transforming the Future of Medicine and Diagnostics.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Biochemistry&quot;,
+    &quot;pubDate&quot;: &quot;2025-11-24&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 5,
+    &quot;authors&quot;: [
+      &quot;Iyer KA&quot;,
+      &quot;Tenchov R&quot;,
+      &quot;Lotti Diaz LM&quot;,
+      &quot;Jain P&quot;,
+      &quot;Thite T&quot;,
+      &quot;Deng Y&quot;,
+      &quot;Zhou QA&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;A Division of the American Chemical Society, CAS, Columbus, Ohio 43210, United States.&quot;,
+      &quot;ACS International India Pvt., Ltd., Pune 411044, India.&quot;
+    ],
+    &quot;grants&quot;: [],
+    &quot;keywords&quot;: [
+      &quot;Gene therapy&quot;,
+      &quot;Crispr&quot;,
+      &quot;Gene Editing&quot;,
+      &quot;Landscape Analysis&quot;,
+      &quot;Crispr Diagnostics&quot;,
+      &quot;Casgevy&quot;
+    ],
+    &quot;abstractText&quot;: &quot;In this report, we examine the extensive research landscape of CRISPR with an emphasis on CRISPR therapeutics and showcase our results from an in-depth analysis of the most up-to-date scientific information consisting of more than 53,000 publications encompassing academic journal articles and patents, spanning nearly three decades, extracted from the CAS Content Collection. Our analysis indicates that cancer and infectious diseases are the most explored in the context of CRISPR. Identified gene targets associated with CRISPR-related publications are led by TP53, c-myc, and hemoglobin beta subunit (HBB). Among the many delivery methods, adeno-associated vectors (AAVs) appear to be highly explored. With &gt;140 CRISPR-based therapeutics in the clinical development pipeline and billions of dollars in investment, the field of CRISPR continues to evolve rapidly. We also briefly discuss the ethical implications of CRISPR technology. While some fundamental challenges persist, the future of CRISPR is undoubtedly bright.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41284414&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;MED:41599009&quot;,
+    &quot;source&quot;: &quot;MED&quot;,
+    &quot;pmid&quot;: &quot;41599009&quot;,
+    &quot;pmcid&quot;: &quot;PMC12845311&quot;,
+    &quot;doi&quot;: &quot;10.3390/pathogens15010024&quot;,
+    &quot;title&quot;: &quot;Rapid and Simple Detection of Mycobacterium avium subsp. paratuberculosis Using a Lateral Flow Assay Based on CRISPR-Cas12a Combined with Recombinase Polymerase Amplification or Nested PCR.&quot;,
+    &quot;pubYear&quot;: 2025,
+    &quot;journalTitle&quot;: &quot;Pathogens (Basel, Switzerland)&quot;,
+    &quot;pubDate&quot;: &quot;2025-12-24&quot;,
+    &quot;isOpenAccess&quot;: true,
+    &quot;citedByCount&quot;: 0,
+    &quot;authors&quot;: [
+      &quot;Lv YR&quot;,
+      &quot;Liu YY&quot;,
+      &quot;Zhang R&quot;,
+      &quot;Yang B&quot;,
+      &quot;Xue SY&quot;,
+      &quot;Ding YL&quot;,
+      &quot;Jia JT&quot;,
+      &quot;Bayaer H&quot;,
+      &quot;Bagen A&quot;,
+      &quot;Chen RB&quot;,
+      &quot;Tunala S&quot;,
+      &quot;Zhao L&quot;,
+      &quot;Liu YH&quot;
+    ],
+    &quot;affiliations&quot;: [
+      &quot;College of Veterinary Medicine, Inner Mongolia Agricultural University, Hohhot 010018, China.&quot;,
+      &quot;Otok Banner Animal Disease Prevention and Control Center, Ordos 016100, China.&quot;,
+      &quot;Animal Disease Control Center of Ordos, Ordos 016100, China.&quot;
+    ],
+    &quot;grants&quot;: [
+      &quot;1.Ordos Science &amp; Technology Plan 2.Special Project for the Construction of Scientific Research and Innovation Teams, Class B Team 3.Inner Mongolia Autonomous Region First Class Discipline Research Special Project: 1.(YF20240007) 2.(BR251303) 3.(YLXKZX-NND-012)&quot;
+    ],
+    &quot;keywords&quot;: [
+      &quot;RPA&quot;,
+      &quot;nested PCR&quot;,
+      &quot;Crispr-cas12a&quot;,
+      &quot;Mycobacterium avium Subsp. Paratuberculosis&quot;
+    ],
+    &quot;abstractText&quot;: &quot;Paratuberculosis (PTB), caused by Mycobacterium avium subsp. paratuberculosis (MAP), is a chronic intestinal disease in ruminants. PTB is difficult to diagnose, control, and eradicate, leading to substantial economic losses. Thus, sensitive and specific detection methods are urgently required. crRNA and primers targeting the MAP ATPase FtsK gene were designed for recombinase polymerase amplification (RPA) and nested PCR. Fecal DNA was amplified using RPA or nested PCR, purified with Tris-saturated phenol-chloroform-isoamyl alcohol, and detected via CRISPR-Cas12a. Moreover, signals were read using a qPCR instrument, fluorescence reader, or lateral flow strips. RPA-CRISPR-Cas12a and nested PCR-CRISPR-Cas12a assays were optimized and validated on 50 clinical samples and 7 MAP cultures. The limits of detection were 1 × 10-10 μg/μL for RPA-CRISPR-Cas12a and 1 × 10-14 μg/μL for nested PCR-CRISPR-Cas12a. Efficient cleavage of the ssDNA reporter occurred at DNA concentrations of ≥1 × 10-4 μg/μL, producing a strong fluorescent signal. All three detection methods showed perfect agreement with reference assays across both sample sets. This study presents the first integration of RPA or nested PCR with CRISPR-Cas12a for MAP detection, enabling rapid, specific, and highly sensitive diagnosis. Flexible detection options allow adaptation to available resources and bacterial loads, supporting practical use in PTB control.&quot;,
+    &quot;europePmcUrl&quot;: &quot;https://europepmc.org/article/MED/41599009&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:55:22.349538+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/europepmc-biomed-publications</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~europepmc-biomed-publications/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchQuery&quot;: &quot;CRISPR&quot;, &quot;pubYear&quot;: 2025, &quot;openAccessOnly&quot;: false, &quot;hasGrantOnly&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;searchQuery&quot;: &quot;CRISPR&quot;,
+  &quot;pubYear&quot;: 2025,
+  &quot;openAccessOnly&quot;: False,
+  &quot;hasGrantOnly&quot;: False,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/europepmc-biomed-publications&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;searchQuery&quot;: &quot;CRISPR&quot;,
+  &quot;pubYear&quot;: 2025,
+  &quot;openAccessOnly&quot;: false,
+  &quot;hasGrantOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/europepmc-biomed-publications&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~europepmc-biomed-publications/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;searchQuery&quot;: &quot;CRISPR&quot;,
+  &quot;pubYear&quot;: 2025,
+  &quot;openAccessOnly&quot;: false,
+  &quot;hasGrantOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run europepmc-biomed-publications&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~europepmc-biomed-publications/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;searchQuery&quot;: &quot;CRISPR&quot;,
+      &quot;pubYear&quot;: 2025,
+      &quot;openAccessOnly&quot;: false,
+      &quot;hasGrantOnly&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/europepmc-biomed-publications&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>europepmc-biomed-publications</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="CRISPR">CRISPR</td><td>Europe PMC search query (e.g., &#x27;CRISPR&#x27;, &#x27;mRNA vaccine&#x27;, &#x27;TITLE:&quot;base editing&quot;&#x27;, or &#x27;CRISPR OR Cas9&#x27;). Supports Europe PMC Lucene query syntax.</td></tr>
+<tr><td class="cell-mono">pubYear</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Optional 4-digit publication year filter (e.g., 2025). Set to 0 to include publications from all years.</td></tr>
+<tr><td class="cell-mono">openAccessOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, restricts results to Europe PMC Open Access publications (OPEN_ACCESS:y).</td></tr>
+<tr><td class="cell-mono">hasGrantOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, restricts results to publications linked to funding agencies or grant IDs ((GRANT_ID:* OR GRANT_AGENCY:*)).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized Europe PMC publication records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Europe PMC Biomedical Research &amp; Grants API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Europe PMC Biomedical Research &amp; Grants API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/europepmc-biomed-publications straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Europe PMC Biomedical Research &amp; Grants API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/europepmc-biomed-publications" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 55 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="crossref-grant-funded-labs.html">Crossref Grant-Funded R&amp;D Labs &amp; Principal Investigators API</a></h3>
+    <p>Extract grant-funded research labs, Principal Investigators (PIs), ORCID profiles, grant award numbers, funder DOIs, and institutional affiliations from the Crossref Works API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="crossref-grant-funded-labs.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/crossref-grant-funded-labs" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="nih-reporter-biomed-grants.html">NIH RePORTER Biotech R&amp;D Grants &amp; PI Leads API</a></h3>
+    <p>Extract structured US NIH biomedical research grants, direct and indirect budgets, Principal Investigators, recipient organization SAM.gov UEIs, and project abstracts directly from the official NIH RePORTER v2 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nih-reporter-biomed-grants.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nih-reporter-biomed-grants" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Developer &amp; Research</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="arxiv-ai-research-preprints.html">arXiv AI, Quant &amp; Scientific Preprints XML API</a></h3>
+    <p>Extract live arXiv AI, ML, NLP, CV, and quantitative research preprints via the official arXiv Atom XML API with normalized titles, abstracts, ordered authors, categories, DOIs, journal references, dates, and PDF links.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="arxiv-ai-research-preprints.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/arxiv-ai-research-preprints" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 55 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "MED:41674784",
+    "source": "MED",
+    "pmid": "41674784",
+    "pmcid": "PMC12887895",
+    "doi": "10.3389/fneur.2025.1737468",
+    "title": "CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, therapeutic potential, and translational challenges.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in neurology",
+    "pubDate": "2026-01-27",
+    "isOpenAccess": true,
+    "citedByCount": 16,
+    "authors": [
+      "Yashooa RK",
+      "Nabi AQ",
+      "Smail SW",
+      "Azeez SS",
+      "Nooh WA",
+      "Mustafa SA",
+      "Al-Farha AA",
+      "Capitanio N",
+      "Shekha MS"
+    ],
+    "affiliations": [
+      "Department of Biology, College of Education for Pure Sciences, University of Al-Hamdaniya, Mosul, Iraq.",
+      "Department of Biology, College of Science, Salahaddin University-Erbil, Erbil, Iraq.",
+      "College of Pharmacy, Cihan University-Erbil, Erbil, Iraq.",
+      "Department of Medical Laboratory Technology, Soran Technical College, Erbil Polytechnic University, Erbil, Iraq.",
+      "General Directorate of Scientific Research Center, Salahaddin University-Erbil, Erbil, Iraq.",
+      "Department of Biotechnology and Food Sciences, Technical Agricultural College-Mosul, Northern Technical University, Mosul, Iraq.",
+      "Department of Clinical and Experimental Medicine, University of Foggia, Foggia, Italy.",
+      "Department of Medical Cell Biology, Uppsala University, Uppsala, Sweden."
+    ],
+    "grants": [
+      "Uppsala Universitet"
+    ],
+    "keywords": [
+      "Applications",
+      "Challenges",
+      "Neurodegenerative Disorders",
+      "Therapeutic strategies",
+      "Crispr–cas"
+    ],
+    "abstractText": "CRISPR-Cas genome-editing technologies have emerged as powerful tools for precise DNA and RNA modulation, offering promising therapeutic strategies for neurodegenerative disorders such as Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), and amyotrophic lateral sclerosis (ALS). This review critically evaluates current CRISPR/Cas applications in neurodegeneration, with emphasis on mechanistic insights, therapeutic outcomes, and translational feasibility. Preclinical and early translational studies demonstrate that CRISPR-Cas platforms can correct pathogenic mutations, suppress toxic gene expression, and restore neuronal function. Advanced modalities, including base and prime editing, CRISPRi/a, and RNA-targeting Cas systems, improve precision and reduce genomic damage, which is particularly advantageous in post-mitotic neurons. Emerging CRISPR-based diagnostics (e.g., SHERLOCK and DETECTR), AI-assisted sgRNA design, and machine-learning approaches for predicting off-target effects further enhance the safety, stratification, and monitoring of CRISPR therapeutics. In parallel, patient-derived brain organoids and assembloids provide scalable human-relevant platforms for mechanistic studies and preclinical validation. Despite this progress, major challenges remain, including efficient delivery across the blood-brain barrier, immune responses, long-term safety, and ethical and regulatory considerations. Overall, CRISPR-Cas technologies hold strong potential as disease-modifying interventions for neurodegenerative disorders, provided that advances in delivery systems, artificial intelligence integration, and regulatory oversight continue to evolve toward clinical translation.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41674784",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41514894",
+    "source": "MED",
+    "pmid": "41514894",
+    "pmcid": "PMC12784727",
+    "doi": "10.3390/biology15010053",
+    "title": "CRISPR-Cas9 Gene Editing in Aspergillus: From Pathogenesis to Metabolic Engineering.",
+    "pubYear": 2025,
+    "journalTitle": "Biology",
+    "pubDate": "2025-12-28",
+    "isOpenAccess": true,
+    "citedByCount": 0,
+    "authors": [
+      "Hu D",
+      "Zhao R",
+      "Lin Y",
+      "Jiang C"
+    ],
+    "affiliations": [
+      "Jiangxi Key Laboratory of Natural Microbial Drug Research, College of Life Sciences, Jiangxi Science & Technology Normal University, Nanchang 330013, China."
+    ],
+    "grants": [
+      "National Natural Science Foundation of China: 31900063",
+      "the National Natural Science Foundation of China: 31900063",
+      "Doctoral Scientific Research Foundation of Jiangxi Science and Technology Normal University: 2018BSQD027",
+      "the Doctoral Scientific Research Foundation of Jiangxi Science and Technology Normal University: 2018BSQD027",
+      "Jiangxi Provincial Department of Education Science and Technology Project: GJJ211103"
+    ],
+    "keywords": [
+      "metabolic engineering",
+      "Aspergillus Species",
+      "Protospacer Adjacent Motif",
+      "Crispr-cas9",
+      "Genome Editing Technology"
+    ],
+    "abstractText": "The genus Aspergillus comprises over 600 species of filamentous fungi. This genus significantly impacts human health, food fermentation, and industrial biotechnology. With the in-depth research and applications of Aspergillus species in many fields, the establishment of efficient gene editing technologies is crucial for functional genomics studies and cell factory development. The clustered regularly interspaced short palindromic repeats and associated protein (CRISPR-Cas9) system, as a newly developed and powerful genome editing tool, has demonstrated exceptional potential for precise genetic modifications in various Aspergillus species. The continuous advancement of CRISPR-Cas9 technology has enabled precise gene editing and modification in both pathogenic and industrial Aspergillus strains, thereby driving innovations in pathogenicity attenuation, metabolic engineering, and functional genomics. Therefore, this review provides a concise overview of the CRISPR-Cas9 system, detailing its composition, working mechanism, and key functional features such as the role of the Cas9 protein and the protospacer adjacent motifs (PAMs). Subsequently, we focus on the transformative applications of CRISPR-Cas9 in Aspergillus species, discussing its pivotal roles in elucidating pathogenic mechanisms, disrupting mycotoxin biosynthesis, and employing metabolic engineering to enhance the production of industrial enzymes, organic acids, and valuable natural products. Finally, we discuss future challenges and promising opportunities for applying CRISPR-Cas9 technology to advance the industrial biotechnology of Aspergillus species.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41514894",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41585947",
+    "source": "MED",
+    "pmid": "41585947",
+    "pmcid": "PMC12827552",
+    "doi": "10.3389/fgeed.2025.1729535",
+    "title": "CRISPR/Cas9-based programmable genome editing in chickens: concepts, applications and regulatory issues.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in genome editing",
+    "pubDate": "2026-01-09",
+    "isOpenAccess": true,
+    "citedByCount": 7,
+    "authors": [
+      "Kolluri G",
+      "Naim A",
+      "Kumar Kurva S",
+      "Tyagi JS",
+      "Ansari MM",
+      "Tomar S",
+      "Tiwari AK",
+      "Chouhan L"
+    ],
+    "affiliations": [
+      "Molecular Physiology Laboratory, Division of Avian Physiology and Reproduction, ICAR-Central Avian Research Institute, Izatnagar, India.",
+      "Division of Avian Genetics and Breeding, ICAR-Central Avian Research Institute, Izatnagar, India.",
+      "Department of Poultry Science, Veterinary College, Jabalpur, Madhya Pradesh, India."
+    ],
+    "grants": [],
+    "keywords": [
+      "Gene knockout",
+      "Chicken",
+      "avian influenza",
+      "Genome Editing",
+      "Crispr/cas9",
+      "Bio-pharming"
+    ],
+    "abstractText": "The advent of genetics, molecular biology, and genome sequencing has rapidly accelerated the development of elite genetic lines across various species, including poultry. It is now possible to introduce intra- or inter-species single nucleotide polymorphisms into chicken lines to enhance productivity. This advancement may mark the beginning of a new agricultural revolution, dramatically reducing the time required to improve poultry lines for commercial production environments. Transgenic technologies, including lentiviral vectors and piggyBac transposition, have enabled the generation of animals expressing exogenous genes. The emergence of new genome-editing tools is transforming avian biotechnology, allowing the creation of customized organisms for specific traits. Genome editing has become the most efficient method for studying gene function. First and second generation tools, such as zinc finger nucleases and transcription activator-like effector nucleases (TALENs), are limited by complex design and off-target effects. In contrast, the third generation Clustered Regularly Interspaced Short Palindromic Repeats/CRISPR-associated protein 9 (CRISPR/Cas9), represents a significant breakthrough. It encompasses guided RNA (gRNA) and the Cas9 endonuclease which together target specific DNA sequences and induces double-strand breaks that are repaired via error-prone non-homologous end joining, frequently causing insertions or deletions that disrupt gene function. Targeting specificity is achieved through gRNA-DNA base pairing and recognition of a protospacer adjacent motif by Cas9. Beyond gene knockout, CRISPR/Cas9 enables functional analysis of non-coding elements such as enhancers and insulators. Delivered via plasmid systems, Cas9 and gRNA are transiently expressed and degrade within 48-72 h, leaving no permanent genetic footprint. Since no exogenous DNA is integrated, this approach is generally considered less contentious than traditional transgenic methods in the context of genetically modified organism regulation. CRISPR/Cas9 has diverse applications in poultry, including enhancing disease resistance to avian influenza and Marek's disease, improving productivity traits such as growth, feed efficiency, and egg-laying, and enabling early in-ovo sexing to address ethical concerns around male chick culling. It also allows control of reproductive traits for breeding management, supports bio-pharming by producing therapeutic proteins or vaccines in eggs, and facilitates functional genomics through precise gene knockouts to study development, immunity, and metabolism.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41585947",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41511319",
+    "source": "MED",
+    "pmid": "41511319",
+    "pmcid": "PMC12785915",
+    "doi": "10.3390/cells15010035",
+    "title": "Editorial: CRISPR-Based Genome Editing in Translational Research-2nd Edition.",
+    "pubYear": 2025,
+    "journalTitle": "Cells",
+    "pubDate": "2025-12-24",
+    "isOpenAccess": true,
+    "citedByCount": 4,
+    "authors": [
+      "Xu J",
+      "Zhang J",
+      "Yang D"
+    ],
+    "affiliations": [
+      "Center for Advanced Models for Translational Sciences and Therapeutics, University of Michigan Medical School, 2800 Plymouth Road, Ann Arbor, MI 48109, USA."
+    ],
+    "grants": [
+      "NIGMS NIH HHS: R42 GM122181"
+    ],
+    "keywords": [],
+    "abstractText": "Genome editing technologies represented by CRISPR/Cas9 (clustered regularly interspaced short palindromic repeats/CRISPR-associated protein 9) have transformed biomedical research and therapeutic development [...].",
+    "europePmcUrl": "https://europepmc.org/article/MED/41511319",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41570230",
+    "source": "MED",
+    "pmid": "41570230",
+    "pmcid": null,
+    "doi": "10.36233/0507-4088-307",
+    "title": "CRISPR-Cas genome editing system in the diagnosis and therapy of infection caused by herpes simplex virus type 1 (Orthoherpesviridae: Alphaherpesviridae: Simplexvirus: Simplexvirus humanalpha1).",
+    "pubYear": 2025,
+    "journalTitle": "Voprosy virusologii",
+    "pubDate": "2025-12-28",
+    "isOpenAccess": false,
+    "citedByCount": 0,
+    "authors": [
+      "Demidova NA",
+      "Klimova RR",
+      "Kushch AA",
+      "Karpov DS"
+    ],
+    "affiliations": [
+      "Gamaleya National Research Centre for Epidemiology and Microbiology, Ministry of Health of the Russian Federation.",
+      "Engelhardt Institute of Molecular Biology, Russian Academy of Sciences."
+    ],
+    "grants": [],
+    "keywords": [
+      "Review",
+      "Herpes simplex virus type 1",
+      "Crispr-cas",
+      "Simplexvirus Humanalpha1",
+      "Crispr-cas-based Therapy Of Herpes Simplex Virus Type 1 Infection",
+      "Crispr-cas Effector Proteins",
+      "Crispr-cas-based Diagnosis Of Herpes Simplex Virus Type 1 Infection"
+    ],
+    "abstractText": "Herpes simplex virus type 1 (HSV-1), newly named as Simplexvirus humanalpha1 is one of the most common pathogens in the human population, which can cause severe disease, often with fatal outcomes. Diagnostic methods currently in use are specific and sensitive, but time-consuming, require expensive laboratory equipment and highly qualified personnel. Existing therapeutic agents have a number of significant drawbacks. To successfully treat and prevent the spread of the infection, new rapid, easy-to-use, and highly sensitive diagnostic tools and effective therapeutic agents are required. One approach to achieve this goal is CRISPR-based technology. This review analyzes information obtained from a literature search in the Scopus, Web of Science and MedLine databases on the topics «HSV-1, structure, distribution, life cycle», «new methods for molecular diagnosis of HSV-1-infection», «classification of CRISPR-Cas systems», «nucleic acid amplification methods», «CRISPR-Cas effector proteins», «application of CRISPR-Cas systems in molecular diagnostics of HSV-1-infection», «application of CRISPR-Cas systems in therapy of HSV-1-infection». New approaches of CRISPR using effector proteins Cas12 and Cas13 in the diagnosis of HSV-1 infections are reviewed. The article discusses the progress in the development of CRISPR-Cas-based therapies against HSV-1-infection in vitro and in vivo. CRISPR gene therapy in vivo has a great clinical potential, but its safety and efficacy require further investigation. An analysis of the available data suggests that CRISPR-based technologies offer promising prospects for expanding the arsenal of diagnostic tools and antiviral drugs in the context of current and future outbreaks of viral diseases.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41570230",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41728195",
+    "source": "MED",
+    "pmid": "41728195",
+    "pmcid": "PMC12916714",
+    "doi": "10.3389/fpls.2025.1693105",
+    "title": "An AI-driven framework for enhancing regulatory precision and efficiency in CRISPR-Cas gene-edited crops: challenges, opportunities, and global harmonization.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in plant science",
+    "pubDate": "2026-02-05",
+    "isOpenAccess": true,
+    "citedByCount": 1,
+    "authors": [
+      "Zhu F",
+      "Liu Z",
+      "Zheng Z"
+    ],
+    "affiliations": [
+      "School of Medicine, Pingdingshan University, Pingdingshan, Henan, China.",
+      "School of Information Engineering, Fuzhou University, Fuzhou, Fujian, China."
+    ],
+    "grants": [],
+    "keywords": [
+      "Biosafety Compliance",
+      "Gene-edited Crops",
+      "Generegalignnet Mode",
+      "Constraint-Aware Policy Induction (Capi) Strategy",
+      "Crispr-Ca"
+    ],
+    "abstractText": "IntroductionThe rapid advancement and adoption of CRISPR-Cas technologies in crop improvement has significantly outpaced existing regulatory frameworks, leading to inconsistencies in the global oversight of gene-edited organisms. As governments and international bodies struggle to reconcile scientific innovation with policy governance, a pressing need has emerged for methodologies that can translate biological edits into regulatory-compliant representations across jurisdictions. Traditional approaches often compartmentalize genomic and legal domains, lacking the formalism to bridge biological intent and compliance precision. These methods are typically static, unable to adapt to jurisdictional policy drift or incorporate real-time exemption logic, thereby undermining both regulatory interpretability and technical fidelity.MethodsTo address this gap, I propose a unified computational framework built around the novel GeneRegAlignNet model and the Constraint-Aware Policy Induction (CAPI) strategy. This framework embeds regulatory semantics directly into the learning architecture, enabling the alignment of gene-editing features with heterogeneous policy descriptors in a shared latent space. GeneRegAlignNet employs symbolic gating, contrastive manifold learning, and exemption-aware vectorization to predict alignment likelihoods between edits and legal categories with high precision. CAPI extends this model with a risk-calibrated policy optimization pipeline that accounts for policy evolution, regulatory variance, and jurisdictional priorities.Results and discussionEmpirical validation demonstrates improved performance in regulatory alignment accuracy and resilience to policy drift across a diverse set of gene-editing scenarios. By tightly integrating formal representations of molecular edits with dynamic, multi-jurisdictional policy inference, our framework offers a scalable and interpretable path forward in enhancing regulatory precision and global harmonization in the oversight of CRISPR-Cas-edited crops.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41728195",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41441637",
+    "source": "MED",
+    "pmid": "41441637",
+    "pmcid": "PMC12737573",
+    "doi": "10.3390/toxins17120602",
+    "title": "Functional Coupling and Evolutionary Relationships Between Toxin-Antitoxin Systems and CRISPR-Cas Systems.",
+    "pubYear": 2025,
+    "journalTitle": "Toxins",
+    "pubDate": "2025-12-16",
+    "isOpenAccess": true,
+    "citedByCount": 1,
+    "authors": [
+      "Meng Y",
+      "Chen J",
+      "Liu L"
+    ],
+    "affiliations": [
+      "State Key Laboratory of Cellular Stress Biology, School of Life Sciences, Faculty of Medicine and Life Sciences, Xiamen University, Xiamen 361102, China."
+    ],
+    "grants": [
+      "Fundamental Research Funds for the Central Universities: 20720250095",
+      "National Natural Science Foundation of China: 32301007",
+      "Natural Science Foundation of Fujian Province: 2024J011007",
+      "National Natural Science Foundation of China: 32371346",
+      "Natural Science Foundation of Fujian Province: 2023J01023",
+      "Fundamental Research Funds for the Central Universities: 20720240046",
+      "Natural Science Foundation of Fujian Province: 2023J05008"
+    ],
+    "keywords": [
+      "Toxin-antitoxin System",
+      "Crispr-cas System",
+      "Cas13",
+      "Abif System",
+      "Crepa System",
+      "Crer System",
+      "Creta System"
+    ],
+    "abstractText": "Bacteria encode a broad range of survival and defence systems, including CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats)-Cas systems, restriction-modification systems, and toxin-antitoxin (TA) systems, which are involved in bacterial regulation and immunity. The traditional view holds that CRISPR-Cas systems and TA systems are two independent defense lines in prokaryotes. However, groundbreaking studies in recent years have revealed multi-level functional coupling between them. This review systematically elaborates on this mechanism, focusing on three types of TA systems that mediate the core correlation of CRISPR-Cas systems: CreTA maintains the evolutionary stability of CRISPR-Cas systems through an addiction mechanism; CreR enables self-regulation of CRISPR-Cas expression; and CrePA provides herd immunity by triggering abortive infection after the CRISPR-Cas system has been destroyed by Anti-CRISPRS protein. Additionally, we discuss the evolutionary homology between the type III toxin AbiF and the type VI CRISPR effector Cas13, offering a new perspective for understanding the origin of CRISPR-Cas systems. These findings not only reveal the functional coupling of prokaryotic defense systems but also provide a powerful theoretical framework and practical solutions for addressing stability challenges in CRISPR technology applications.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41441637",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41454508",
+    "source": "MED",
+    "pmid": "41454508",
+    "pmcid": "PMC12743185",
+    "doi": "10.33073/pjm-2025-041",
+    "title": "A Rapid and Sensitive CRISPR-Cas12a for the Detection of Legionella pneumophila.",
+    "pubYear": 2025,
+    "journalTitle": "Polish journal of microbiology",
+    "pubDate": "2025-12-26",
+    "isOpenAccess": true,
+    "citedByCount": 2,
+    "authors": [
+      "Li J",
+      "Wang X",
+      "Qu H",
+      "Gao L",
+      "Zhao Z",
+      "Luo P",
+      "Zheng Y"
+    ],
+    "affiliations": [
+      "Autobio Diagnostics Co., Ltd., Zhengzhou, PR China.",
+      "The First School of Clinical Medicine, Zhengzhou University, Zhengzhou, PR China.",
+      "College of Pharmacy, Henan University of Chinese Medicine, Zhengzhou, PR China.",
+      "Department of Pathogenic Biology, School of Basic Medical Sciences, Xinxiang Medical University, Xinxiang, PR China."
+    ],
+    "grants": [],
+    "keywords": [
+      "RPA",
+      "Legionella pneumophila",
+      "Rapid detection",
+      "Crispr-cas12a"
+    ],
+    "abstractText": "Legionella pneumophila is a common environmental bacterium that can cause severe respiratory disease. In this study, a reliable, rapid, and convenient detection method for L. pneumophila was established using a combination of recombinase polymerase amplification (RPA) and CRISPR/Cas12a technology. First, we designed three pairs of RPA primers and two types of crRNA based on the L. pneumophila-specific mip gene. Subsequently, we optimized the primers and amplification time for the RPA reaction, the crRNA for the CRISPR/Cas12a reaction, as well as the concentration of the fluorescent probe. We successfully constructed an RPA-CRISPR/Cas12a fluorescence detection system and a portable RPA-CRISPR/Cas12a LFB. The detection systems achieved a sensitivity of 5 copies/μl and high specificity. One hundred sixty environmental water samples tested by RPA-CRISPR/Cas12a LFB showed no significant difference compared to the qPCR method, providing a reliable tool for future on-site detection.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41454508",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41613769",
+    "source": "MED",
+    "pmid": "41613769",
+    "pmcid": "PMC12847050",
+    "doi": "10.3389/fvets.2025.1730229",
+    "title": "RPA-CRISPR/Cas12a-based detection of Pasteurella multocida: establishment and initial application.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in veterinary science",
+    "pubDate": "2026-01-14",
+    "isOpenAccess": true,
+    "citedByCount": 2,
+    "authors": [
+      "Yan C",
+      "Li X",
+      "Chen R",
+      "Wu Q",
+      "Zhuang Y",
+      "Li N",
+      "Ma X",
+      "Chu Y",
+      "Shi H",
+      "Fu Q",
+      "Yang L"
+    ],
+    "affiliations": [
+      "College of Animal Medicine, Xinjiang Agricultural University, Urumqi, China.",
+      "Xinjiang Key Laboratory of New Drug Research and Development for Herbivorous Animals, Urumqi, China.",
+      "Urumqi Customs Technology Center, Urumqi, China.",
+      "Xinjiang Tianlai Agriculture and Animal Husbandry Group Co., Ltd., Bole, China.",
+      "Chinese Academy of Agricultural Sciences, Lanzhou Veterinary Research Institute, Lanzhou, China.",
+      "Zhejiang University School of Medicine, Hangzhou, China."
+    ],
+    "grants": [],
+    "keywords": [
+      "PCR",
+      "RPA",
+      "Pasteurella multocida",
+      "Visual Detection",
+      "Crispr/cas12a"
+    ],
+    "abstractText": "IntroductionPasteurella multocida (Pm) is a major pathogen that causes respiratory diseases in sheep, leading to high morbidity, high mortality, and significant economic losses. Current diagnostic methods, such as bacterial isolation, ELISA, and PCR, are limited by low throughput, complex procedures, and reliance on specialized equipment, making them unsuitable for field use.MethodsIn this study, we developed a rapid, visual, and sensitive method for detecting Pm by combining recombinase polymerase amplification (RPA) with CRISPR/Cas12a. The PCR method based on kmt1 is the \"gold standard\" for studying Pm. So this assay targeted the kmt1 gene and was optimized for primer selection, reaction conditions, and crRNA/Cas12a ratios. Specificity verification was conducted through common respiratory pathogens, and sensitivity verification was carried out using plasmid dilution solutions.ResultsThe method showed a detection limit of 5 × 10-1 copies/μL, and the reactions were completed within 30 min. When applied to 102 clinical samples, the RPA-CRISPR/Cas12a assay yielded a positive rate of 40.20% (41/102), which was 4.1 times higher than that of PCR. This assay offers a promising tool for rapid and instrument-free detection of Pm in frontline clinical settings.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41613769",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41488303",
+    "source": "MED",
+    "pmid": "41488303",
+    "pmcid": "PMC12757284",
+    "doi": "10.3389/fmicb.2025.1725247",
+    "title": "CRISPR-Cas systems against carbapenem resistance: from proof-of-concept to clinical translation.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in microbiology",
+    "pubDate": "2025-12-19",
+    "isOpenAccess": true,
+    "citedByCount": 6,
+    "authors": [
+      "Tsolakidou PJ"
+    ],
+    "affiliations": [
+      "General Hospital of Volos, Volos, Greece.",
+      "Diethnes Panepistemio tes Ellados, Thessaloniki, Greece."
+    ],
+    "grants": [],
+    "keywords": [
+      "Horizontal gene transfer",
+      "Antimicrobial resistance",
+      "Carbapenem Resistance",
+      "Crispr–cas Systems",
+      "Bacteriophage Delivery",
+      "Cas13a/Cas13d Rna Targeting",
+      "Cas9 Plasmid Curing",
+      "Conjugative Crispr Vectors"
+    ],
+    "abstractText": "Carbapenem-resistant Enterobacterales (CRE) pose a major global threat, driven by plasmid-borne carbapenemase genes such as bla KPC, bla NDM and bla OXA-48. CRISPR-Cas systems offer programmable strategies to selectively eliminate these resistance determinants. This mini-review summarizes recent advances in Cas9-based plasmid curing, RNA-targeting approaches such as Cas13a and Cas13d, and DNA-targeting Cas3-enhanced bacteriophage therapeutics that have entered early clinical evaluation. Particular attention is given to conjugative CRISPR-Cas9 plasmid systems, which enable targeted plasmid eradication without laboratory transformation and broaden the delivery toolbox beyond phage vectors. We further discuss major translational challenges, including delivery efficiency, phage host-range constraints, ecological risks of horizontal CRISPR dissemination, and off-target effects. Finally, we highlight emerging delivery platforms-outer membrane vesicles, lipid and polymeric nanoparticles, conjugative plasmids with containment circuits, and engineered live biotherapeutics-that may complement or overcome current limitations. Collectively, these developments illustrate the potential of CRISPR-based antimicrobials to augment traditional therapies through precise gene-level suppression of carbapenem resistance.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41488303",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "PPR:PPR1210935",
+    "source": "PPR",
+    "pmid": null,
+    "pmcid": null,
+    "doi": "10.64898/2025.12.27.696698",
+    "title": "CRISPR-HAWK: Haplotype- and Variant-Aware Guide Design Toolkit for CRISPR-Cas",
+    "pubYear": 2025,
+    "journalTitle": "bioRxiv",
+    "pubDate": "2025-12-27",
+    "isOpenAccess": false,
+    "citedByCount": 0,
+    "authors": [
+      "Kumbara A",
+      "Tognon M",
+      "Carone G",
+      "Fontanesi A",
+      "Bombieri N",
+      "Giugno R",
+      "Pinello L"
+    ],
+    "affiliations": [],
+    "grants": [],
+    "keywords": [],
+    "abstractText": "Motivation Current CRISPR guide RNA design tools rely on reference genomes, overlooking how genetic variation impacts editing outcomes. As genome editing advances toward clinical applications, incorporating population diversity becomes essential for ensuring therapeutic efficacy across diverse populations. Results We present CRISPR-HAWK, a framework integrating individual- and population-scale variants and haplotypes into gRNA design. Analyzing therapeutic targets across 79,648 genomes reveals that genetic variants substantially alter guide performance. For the clinically approved sickle cell disease therapeutic guide targeting BCL11A, we identify haplotypes that completely abolish predicted cutting activity. Across seven therapeutic loci, 82.5% of guides contain variants modifying on-target activity. Variants also create novel protospacer adjacent motif sites generating individual-specific guides invisible to reference-based design. These findings demonstrate that variant-aware selection is critical for equitable genome editing. Availability CRISPR-HAWK is available at https://github.com/pinellolab/CRISPR-HAWK and https://github.com/InfOmics/CRISPR-HAWK",
+    "europePmcUrl": "https://europepmc.org/article/PPR/PPR1210935",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41472049",
+    "source": "MED",
+    "pmid": "41472049",
+    "pmcid": "PMC12736100",
+    "doi": "10.3390/microorganisms13122846",
+    "title": "Diversity of CRISPR-Cas Systems Identified in Urological Escherichia coli Strains.",
+    "pubYear": 2025,
+    "journalTitle": "Microorganisms",
+    "pubDate": "2025-12-15",
+    "isOpenAccess": true,
+    "citedByCount": 1,
+    "authors": [
+      "Slukin PV",
+      "Fursov MV",
+      "Volkov DV",
+      "Sizova AA",
+      "Detushev KV",
+      "Dyatlov IA",
+      "Fursova NK"
+    ],
+    "affiliations": [
+      "State Research Center for Applied Microbiology and Biotechnology, 24 Territory \"Kvartal A\", 142279 Obolensk, Russia."
+    ],
+    "grants": [
+      "Ministry of Science and Higher Education of the Russian Federation: 075-15-2025-525 of 30.05.2025."
+    ],
+    "keywords": [
+      "Genetic diversity",
+      "Virulence genes",
+      "Whole-genome Sequencing",
+      "Antimicrobial Resistance Genes",
+      "Type I-f",
+      "Uropathogenic Escherichia Coli (Upec)",
+      "Crispr-cas Systems",
+      "Spacer Sequences",
+      "Type I-e"
+    ],
+    "abstractText": "Type I-E and I-F CRISPR-Cas systems were identified in 237 E. coli strains isolated from patients with urinary tract infections (UTIs) between 2004 and 2019. The strains were classified into nine distinct groups (I-IX) based on the presence or absence of cas genes and repeat regions (RRs). Within the type I-E systems, two sequence variants were identified, distinguished by polymorphisms in the casB, cas3, cas7, cas5, and cas6 genes. The direct repeats (DRs) also differed, with I-E-associated RRs ranging from 26 to 32 bp and I-F-associated RRs consistently being 28 bp. We identified 762 unique spacers (29-35 bp in length) across the strain collection, while the number of spacers per strain varied from 1 to 47, and potential DNA targets were determined for 65 spacers, targeting 38 bacteriophage genomes, 19 plasmids, and 8 cas genes of the I-F type CRISPR-Cas system. Multilocus sequence typing (MLST) revealed 68 sequence types and 24 clonal complexes (CCs), with the most prevalent being ST131, CC10, CC69, CC405, CC14, CC38, CC73, and CC648. Significant correlations were observed between specific phylogroups/CCs, the type of CRISPR-Cas system present, and distinct profiles of virulence and antibiotic resistance genes.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41472049",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41586305",
+    "source": "MED",
+    "pmid": "41586305",
+    "pmcid": "PMC12827633",
+    "doi": "10.3389/fcimb.2025.1741845",
+    "title": "Advances in biosensor technologies for the detection of antimicrobial resistance in Staphylococcus aureus.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in cellular and infection microbiology",
+    "pubDate": "2026-01-09",
+    "isOpenAccess": true,
+    "citedByCount": 2,
+    "authors": [
+      "Pérez-Rodríguez M",
+      "Serrano-Pertierra E",
+      "Blanco-López MC"
+    ],
+    "affiliations": [
+      "Department of Physical and Analytical Chemistry, University of Oviedo, Oviedo, Spain.",
+      "Department of Biochemistry and Molecular Biology, University of Oviedo, Oviedo, Spain."
+    ],
+    "grants": [],
+    "keywords": [
+      "Biosensors",
+      "Antimicrobial resistance",
+      "Point-of-care Diagnostics",
+      "Methicillin-resistant Staphylococcus Aureus (Mrsa)",
+      "Rapid Pathogen Detection"
+    ],
+    "abstractText": "The rise of methicillin-resistant Staphylococcus aureus (MRSA) underscores the urgent need for rapid, sensitive, and portable diagnostics. In this paper, we have critically reviewed recent advances in biosensor technologies, integrating nanomaterials, aptamers, CRISPR/Cas systems, and microfluidic lab-on-a-chip platforms, that enable sub-hour and ultrasensitive detection of S. aureus and its resistance genes. These innovations offer powerful alternatives to conventional culture and PCR assays, forming the way for real-time, point-of-care antimicrobial resistance testing. Remaining challenges include matrix interference, lack of standardization, and limited clinical validation, yet continued integration with artificial intelligence and digital systems promises transformative diagnostic capabilities.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41586305",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "PPR:PPR1230267",
+    "source": "PPR",
+    "pmid": null,
+    "pmcid": null,
+    "doi": "10.64898/2025.12.24.696430",
+    "title": "Identification of PAM Requirements for the Vibrio cholerae type I-E CRISPR-Cas System",
+    "pubYear": 2025,
+    "journalTitle": "bioRxiv",
+    "pubDate": "2025-12-25",
+    "isOpenAccess": false,
+    "citedByCount": 0,
+    "authors": [
+      "Stringer AM",
+      "Wade JT"
+    ],
+    "affiliations": [],
+    "grants": [],
+    "keywords": [],
+    "abstractText": "ABSTRACT CRISPR-Cas systems are prokaryotic adaptive immune systems that use RNA-guided protein complexes to target invading nucleic acid. A surveillance complex consisting of protein and a CRISPR-RNA (crRNA) binds target nucleic acid via base-pairing interactions, typically leading to processing of the target nucleic acid by a nuclease. CRISPR-Cas systems are classified based on their mechanism of action, with type I systems being the most prevalent in nature. Type I CRISPR-Cas systems target DNA, and require extensive complementarity between the crRNA and the target DNA. Moreover, type I systems require the presence of a “Protospacer Adjacent Motif” (PAM) sequence in the target DNA immediately adjacent to the expected region of base-pairing with the crRNA. Classical biotypes of the bacterial pathogen Vibrio cholerae have active type I-E CRISPR-Cas systems. While the optimal PAM sequence for this CRISPR-Cas system is known to be AAY, the activity of other sequences as possible PAMs has not been determined. Here, we quantify the effectiveness of all possible trinucleotide sequences in the PAM position for the V. cholerae type I-E CRISPR-Cas system. Our data indicate a hierarchy of PAM efficacy, with 15 of the 64 trinucleotide sequences functioning as a PAM.",
+    "europePmcUrl": "https://europepmc.org/article/PPR/PPR1230267",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41590698",
+    "source": "MED",
+    "pmid": "41590698",
+    "pmcid": "PMC12842831",
+    "doi": "10.3390/md24010001",
+    "title": "CRISPR-Cas Technology Turns Chlamydomonas reinhardtii into a Flagship for Algal Biotechnology.",
+    "pubYear": 2025,
+    "journalTitle": "Marine drugs",
+    "pubDate": "2025-12-19",
+    "isOpenAccess": true,
+    "citedByCount": 0,
+    "authors": [
+      "Antonacci A",
+      "Masi A",
+      "Vedi V",
+      "Colella S",
+      "Musella F",
+      "Fiorentino G",
+      "Scognamiglio V"
+    ],
+    "affiliations": [
+      "Institute of Crystallography, Department of Chemical Sciences and Materials Technologies, National Research Council, Via Salaria km 29.300, Monterotondo, 00015 Rome, Italy.",
+      "Department of Biology, University of Naples Federico II, Complesso Universitario Monte S. Angelo, Via Cinthia 4, 80126 Naples, Italy."
+    ],
+    "grants": [
+      "PRIN2022 Projects NANOgrab and BIODUST"
+    ],
+    "keywords": [
+      "Chlamydomonas reinhardtii",
+      "Microalgae",
+      "Biotechnological Applications",
+      "Genome Editing",
+      "Crispr-cas",
+      "Added-Value Compounds"
+    ],
+    "abstractText": "Microalgae represent some of the most promising eukaryotic platforms in biotechnology due to their rapid growth, simple cultivation requirements, reliance on sunlight as a primary energy source, and ability to synthesize high-value bioactive compounds. These characteristics have made microalgae attractive candidates in various fields, including biofuel production, carbon capture, and pharmaceutical development. However, several technical limitations have limited their large-scale use as sustainable biofactories. A paradigm shift is currently occurring thanks to the genetic manipulation of microalgae, driven by CRISPR-Cas technology. Significant progress has been made in the model species Chlamydomonas reinhardtii, particularly in the targeted and efficient insertion of foreign DNA. Despite this progress, key challenges remain, and further optimization of CRISPR-Cas methodologies is needed to fully unleash the genetic potential of this organism. This review provides an overview of the convergence of CRISPR-Cas technologies in microalgae research, highlighting their impact on genetic studies, metabolic engineering, and industrial applications. It summarizes recent advances in microalgal genome editing through CRISPR systems, outlines current technical challenges, and highlights future directions for improving the implementation of this innovative technology in microalgal biotechnology.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41590698",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41590269",
+    "source": "MED",
+    "pmid": "41590269",
+    "pmcid": "PMC12838993",
+    "doi": "10.3390/bios16010017",
+    "title": "Engineering a CRISPR-Mediated Dual Signal Amplification-Based Biosensor for miRNA Determination.",
+    "pubYear": 2025,
+    "journalTitle": "Biosensors",
+    "pubDate": "2025-12-24",
+    "isOpenAccess": true,
+    "citedByCount": 0,
+    "authors": [
+      "Liang Z",
+      "Zhang J",
+      "Zhang S"
+    ],
+    "affiliations": [
+      "National Engineering Research Center for Healthcare Devices & Guangdong Provincial Key Laboratory of Medical Electronic Instruments and Materials, Institute of Biological and Medical Engineering, Guangdong Academy of Sciences, Guangzhou 510316, China.",
+      "School of Pharmaceutical Science, Sun Yat-sen University, Guangzhou 510006, China."
+    ],
+    "grants": [
+      "GDAS' Project of Science and Technology Development: 2022GDASZH-2022010110",
+      "Guangzhou Science and Technology Planning Project: 2025A04J4037",
+      "Guangdong Basic and Applied Basic Research Foundation: 2025A1515011683",
+      "Guangdong Basic and Applied Basic Research Foundation: 2023A1515110638"
+    ],
+    "keywords": [
+      "Crispr",
+      "Mirna-21",
+      "Tdt Mediated Polymerization Labeling",
+      "Self-priming Hairpin Isothermal Amplification"
+    ],
+    "abstractText": "MicroRNAs, pivotal regulators of gene expression and physiology, serve as reliable biomarkers for early cancer diagnosis and therapy. As one of the earliest discovered miRNAs in the human genome, miRNA-21 provides critical information for early cancer diagnosis, drug therapy, and prognosis. In this work, we harness CRISPR as a bridge to integrate target-induced self-priming hairpin isothermal amplification (SIAM) with terminal transferase (TdT) polymerization labeling, constructing a facile, straightforward electrochemical biosensor for sensitive miRNA-21 detection. Unlike conventional single-strand template-based exponential amplification (EXPAR), the SIAM hairpin undergoes target triggered intramolecular conformational change, initiating extension and strand displacement reactions that suppress nonspecific dimer formation and lower background current. Notably, the assay requires only a single probe, enabling unidirectional signal amplification while nonspecific reactions caused by system complexity. The generated SIAM products activate the Cas12a/crRNA complex to trans-cleave PO43- modified single-stranded DNAs (ssDNAs); the resulting 3' hydroxyl ssDNAs are subsequently labeled by TdT, with the assistance of SA-HRP catalyzing hydrogen peroxide, achieving robust signal amplification. Under optimized conditions, the cathodic current exhibits a logarithmic relationship with miRNA concentrations from 20 fM to 5.0 × 108 fM, with a detection limit of 9.2 fM. The biosensor successfully quantified miRNA-21 in commercial serum samples and biological lysates, demonstrating its potential for cancer diagnostics and therapy.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41590269",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41648761",
+    "source": "MED",
+    "pmid": "41648761",
+    "pmcid": "PMC12868297",
+    "doi": "10.3389/fpubh.2025.1737251",
+    "title": "A narrative review of precision and ethical considerations in cardiovascular health: CRISPR-Cas9, telemedicine, and lifestyle interventions.",
+    "pubYear": 2025,
+    "journalTitle": "Frontiers in public health",
+    "pubDate": "2026-01-21",
+    "isOpenAccess": true,
+    "citedByCount": 1,
+    "authors": [
+      "Lu Z",
+      "Bukhari STH",
+      "Azeem M",
+      "Tariq N",
+      "Shabbir MAB"
+    ],
+    "affiliations": [
+      "Department of Cardiovascular Medicine, Dazhou Dachuan District People's Hospital China (Dazhou Third People's Hospital), Dazhou, China.",
+      "Institute of Microbiology, University of Veterinary and Animal Sciences, Lahore, Pakistan.",
+      "Department of Allied Health Sciences, The Superior University, Lahore, Pakistan.",
+      "M. Islam Medical and Dental College, Gujranwala, Pakistan."
+    ],
+    "grants": [],
+    "keywords": [
+      "Risk factor",
+      "Public Health",
+      "behavioral change",
+      "Cvds",
+      "Precision Medicine",
+      "Crispr-cas9"
+    ],
+    "abstractText": "BackgroundCardiovascular diseases (CVDs) remain the leading cause of global morbidity and mortality, influenced by lifestyle, socioeconomic status, and genetic factors. Emerging innovations, including wearable health technologies, telemedicine, and CRISPR-Cas9 gene editing, provide new possibilities for rapid prevention and personalized management.MethodsThis narrative review collected evidence from Scopus, PubMed, and Google Scholar, using keywords such as cardiovascular (CV) prevention, lifestyle determinants, digital health, telemedicine, CRISPR-Cas9, and public health ethics. Eligible peer-reviewed studies, clinical guidelines, and policy documents were included to assess behavioral, technological, and genomic strategies for CVD care.ResultsModifications in lifestyle, such as quitting smoking, regular physical activity, following a heart-healthy diet plan, and getting adequate sleep, can significantly reduce the risk of CVD. Additionally, telemedicine and wearable devices facilitate early detection, better self-management, and treatment adherence, especially in underserved communities. CRISPR-Cas9 holds a significant potential for correcting genetic variants related to lipid disorders and inherited cardiomyopathies, but its clinical translation remains in early stages. However, existing evidence is limited by heterogeneity in study design, brief follow-up, particularly for digital health and CRISPR applications. Additional challenges, such as health inequities, digital access, data privacy, and ethical oversight, further influence their real-world implementation.ConclusionEffective integration of behavioral, digital and genomic innovations requires policy frameworks that ensure equity, ethical governance, and long-term sustainability. Combining precision medicine with efforts to address social determinants of health will be crucial in reducing the global burden of CVD and shaping the future of CV care.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41648761",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41437089",
+    "source": "MED",
+    "pmid": "41437089",
+    "pmcid": "PMC12837596",
+    "doi": "10.1186/s13036-025-00591-z",
+    "title": "A single-tube RAA-CRISPR-Cas12a diagnostic platform for rapid detection of Chlamydia trachomatis.",
+    "pubYear": 2025,
+    "journalTitle": "Journal of biological engineering",
+    "pubDate": "2025-12-23",
+    "isOpenAccess": true,
+    "citedByCount": 1,
+    "authors": [
+      "Jiang T",
+      "He P",
+      "Guo Y",
+      "Liu H",
+      "Lu G",
+      "Wang Z"
+    ],
+    "affiliations": [
+      "Department of Clinical Laboratory, Suzhou TCM Hospital Affiliated to Nanjing University of Chinese Medicine, Suzhou, Jiangsu, 215000, China. jt18269857923@163.com.",
+      "Department of Clinical Laboratory, Yan'an Hospital Affiliated to Kunming Medical University, Kunming, Yunnan, 650051, P.R. China.",
+      "Department of Clinical Laboratory, Suzhou TCM Hospital Affiliated to Nanjing University of Chinese Medicine, Suzhou, Jiangsu, 215000, China.",
+      "Department of Laboratory Medicine, The Fuyang Affiliated Hospital of Anhui Medical University, Fuyang, Anhui, 236000, China. 1344526274@qq.com.",
+      "Department of Clinical Laboratory, Suzhou TCM Hospital Affiliated to Nanjing University of Chinese Medicine, Suzhou, Jiangsu, 215000, China. zhuo_wang1019@126.com."
+    ],
+    "grants": [
+      "Suzhou Municipal Science and Technology Bureau: No. SYW2024127"
+    ],
+    "keywords": [
+      "Chlamydia trachomatis",
+      "Clinical Diagnosis",
+      "Sexually Transmitted Infection",
+      "Recombinase-aided Isothermal Amplification",
+      "Crispr-cas12"
+    ],
+    "abstractText": "Chlamydia trachomatis, a pathogen of global public health importance, is prioritized by the World Health Organization as a major sexually transmitted infection. Its continued worldwide spread poses persistent challenges to reproductive health and disease control systems, underscoring the urgent need for rapid and accurate diagnostic methods. While current clinical diagnosis primarily relies on nucleic acid amplification tests (NAATs), their dependence on expensive thermal cyclers, complex laboratory setups, and sophisticated procedures limits widespread use in low-resource settings. Recent advances in recombinase-aided amplification (RAA) combined with CRISPR-Cas12a have revolutionized molecular diagnostics. This study established an integrated one-tube CRISPR fluorescence detection system by combining rapid nucleic acid lysis, isothermal amplification, and CRISPR-Cas12a cleavage. The system is coupled with a portable palm-sized 4-channel fluorescence detector and a terminal app for visual readout. Experimental results demonstrated a detection limit of 10¹ copies/mL with no cross-reactivity to common reproductive tract pathogens including Neisseria gonorrhoeae, Ureaplasma urealyticum, Candida albicans, Trichomonas vaginalis, and Gardnerella vaginalis. Clinical validation against qPCR showed 100.00% sensitivity (95% CI: 87.66–100.00%), 98.31% specificity (95% CI: 90.91–99.96), 98.85% overall agreement (95% CI: 93.76– 99.97), 96.55% positive predictive value (95% CI: 80.04–99.49), and 100.00% negative predictive value (95% CI: 93.84–100.00%).This successfully developed CRISPR-Cas12a-based rapid detection method offers simple operation and fast results – complete within 30 min using rapid lysis (5 min nucleic acid release, 20 min RAA amplification, and 5 min CRISPR cleavage) – making it suitable for primary care and field screening, thereby providing a novel strategy for early diagnosis of C. trachomatis infection.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41437089",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41284414",
+    "source": "MED",
+    "pmid": "41284414",
+    "pmcid": "PMC12713731",
+    "doi": "10.1021/acs.biochem.5c00480",
+    "title": "CRISPR Technology: Transforming the Future of Medicine and Diagnostics.",
+    "pubYear": 2025,
+    "journalTitle": "Biochemistry",
+    "pubDate": "2025-11-24",
+    "isOpenAccess": true,
+    "citedByCount": 5,
+    "authors": [
+      "Iyer KA",
+      "Tenchov R",
+      "Lotti Diaz LM",
+      "Jain P",
+      "Thite T",
+      "Deng Y",
+      "Zhou QA"
+    ],
+    "affiliations": [
+      "A Division of the American Chemical Society, CAS, Columbus, Ohio 43210, United States.",
+      "ACS International India Pvt., Ltd., Pune 411044, India."
+    ],
+    "grants": [],
+    "keywords": [
+      "Gene therapy",
+      "Crispr",
+      "Gene Editing",
+      "Landscape Analysis",
+      "Crispr Diagnostics",
+      "Casgevy"
+    ],
+    "abstractText": "In this report, we examine the extensive research landscape of CRISPR with an emphasis on CRISPR therapeutics and showcase our results from an in-depth analysis of the most up-to-date scientific information consisting of more than 53,000 publications encompassing academic journal articles and patents, spanning nearly three decades, extracted from the CAS Content Collection. Our analysis indicates that cancer and infectious diseases are the most explored in the context of CRISPR. Identified gene targets associated with CRISPR-related publications are led by TP53, c-myc, and hemoglobin beta subunit (HBB). Among the many delivery methods, adeno-associated vectors (AAVs) appear to be highly explored. With >140 CRISPR-based therapeutics in the clinical development pipeline and billions of dollars in investment, the field of CRISPR continues to evolve rapidly. We also briefly discuss the ethical implications of CRISPR technology. While some fundamental challenges persist, the future of CRISPR is undoubtedly bright.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41284414",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  },
+  {
+    "recordId": "MED:41599009",
+    "source": "MED",
+    "pmid": "41599009",
+    "pmcid": "PMC12845311",
+    "doi": "10.3390/pathogens15010024",
+    "title": "Rapid and Simple Detection of Mycobacterium avium subsp. paratuberculosis Using a Lateral Flow Assay Based on CRISPR-Cas12a Combined with Recombinase Polymerase Amplification or Nested PCR.",
+    "pubYear": 2025,
+    "journalTitle": "Pathogens (Basel, Switzerland)",
+    "pubDate": "2025-12-24",
+    "isOpenAccess": true,
+    "citedByCount": 0,
+    "authors": [
+      "Lv YR",
+      "Liu YY",
+      "Zhang R",
+      "Yang B",
+      "Xue SY",
+      "Ding YL",
+      "Jia JT",
+      "Bayaer H",
+      "Bagen A",
+      "Chen RB",
+      "Tunala S",
+      "Zhao L",
+      "Liu YH"
+    ],
+    "affiliations": [
+      "College of Veterinary Medicine, Inner Mongolia Agricultural University, Hohhot 010018, China.",
+      "Otok Banner Animal Disease Prevention and Control Center, Ordos 016100, China.",
+      "Animal Disease Control Center of Ordos, Ordos 016100, China."
+    ],
+    "grants": [
+      "1.Ordos Science & Technology Plan 2.Special Project for the Construction of Scientific Research and Innovation Teams, Class B Team 3.Inner Mongolia Autonomous Region First Class Discipline Research Special Project: 1.(YF20240007) 2.(BR251303) 3.(YLXKZX-NND-012)"
+    ],
+    "keywords": [
+      "RPA",
+      "nested PCR",
+      "Crispr-cas12a",
+      "Mycobacterium avium Subsp. Paratuberculosis"
+    ],
+    "abstractText": "Paratuberculosis (PTB), caused by Mycobacterium avium subsp. paratuberculosis (MAP), is a chronic intestinal disease in ruminants. PTB is difficult to diagnose, control, and eradicate, leading to substantial economic losses. Thus, sensitive and specific detection methods are urgently required. crRNA and primers targeting the MAP ATPase FtsK gene were designed for recombinase polymerase amplification (RPA) and nested PCR. Fecal DNA was amplified using RPA or nested PCR, purified with Tris-saturated phenol-chloroform-isoamyl alcohol, and detected via CRISPR-Cas12a. Moreover, signals were read using a qPCR instrument, fluorescence reader, or lateral flow strips. RPA-CRISPR-Cas12a and nested PCR-CRISPR-Cas12a assays were optimized and validated on 50 clinical samples and 7 MAP cultures. The limits of detection were 1 × 10-10 μg/μL for RPA-CRISPR-Cas12a and 1 × 10-14 μg/μL for nested PCR-CRISPR-Cas12a. Efficient cleavage of the ssDNA reporter occurred at DNA concentrations of ≥1 × 10-4 μg/μL, producing a strong fluorescent signal. All three detection methods showed perfect agreement with reference assays across both sample sets. This study presents the first integration of RPA or nested PCR with CRISPR-Cas12a for MAP detection, enabling rapid, specific, and highly sensitive diagnosis. Flexible detection options allow adaptation to available resources and bacterial loads, supporting practical use in PTB control.",
+    "europePmcUrl": "https://europepmc.org/article/MED/41599009",
+    "scrapedAt": "2026-12-17T15:55:22.349538+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'europepmc-biomed-publications-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

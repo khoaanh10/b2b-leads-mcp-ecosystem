@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form N-CEN Mutual Fund &amp; ETF Census API — $3.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract mutual fund, ETF, closed-end fund, and UIT census data—series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents, and pricing services—from official US SEC EDGAR Form N-CEN and N-CEN/A XML filings. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-n-cen-fund-census.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form N-CEN Mutual Fund &amp; ETF Census API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract mutual fund, ETF, closed-end fund, and UIT census data—series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents, and pricing services—from official US SEC EDGAR Form N-CEN and N-CEN/A XML filings. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-n-cen-fund-census.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form N-CEN Mutual Fund &amp; ETF Census API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract mutual fund, ETF, closed-end fund, and UIT census data—series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents, and pricing services—from official US SEC EDGAR Form N-CEN and N-CEN/A XML filings. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form N-CEN Mutual Fund & ETF Census API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract mutual fund, ETF, closed-end fund, and UIT census data—series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents, and pricing services—from official US SEC EDGAR Form N-CEN and N-CEN/A XML filings.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-n-cen-fund-census.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.50",
+    "priceCurrency": "USD",
+    "description": "$3.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-n-cen-fund-census"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form N-CEN Mutual Fund & ETF Census API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form N-CEN Mutual Fund & ETF Census API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-n-cen-fund-census straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">108 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-n-cen-fund-census</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.50 / 1,000 results ($0.0035 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form N-CEN Mutual Fund &amp; ETF Census API</h1>
+      <p class="hero-subtitle">Extract mutual fund, ETF, closed-end fund, and UIT census data—series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents, and pricing services—from official US SEC EDGAR Form N-CEN and N-CEN/A XML filings.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-n-cen-fund-census" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-n-cen-fund-census</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Two-Stage Official SEC EDGAR Pipeline — Queries SEC EDGAR EFTS across Form N-CEN and N-CEN/A filings by dateRange (30d, 90d, 1y) and optional searchQuery keywords (e.g., Vanguard, Fidelity, BlackRock, ETF) with accession deduplication.</li><li>Namespace-Stripped Form N-CEN XML Parsing — Extracts both trust-level governance fields (registrantCik, registrantLei, investmentCompFileNo, city, state, ccoName, principalUnderwriter, auditorName) and series-level records.</li><li>Dual Granularity (Series &amp; Registrant Fallback) — Emits 1 record per fund series (capped by maxSeriesPerFiling, 1..200) with seriesId, seriesLei, advisers, custodians, transferAgents, and pricingServices, or 1 trust record when no series sub-blocks exist.</li><li>SEC Fair-Access Rate Limiting &amp; Resilience — Enforces &lt;= 5 req/sec global pacing, candidate-CIK 404 fallback, minTotalSeries threshold screening, and bounded exponential backoff on 429/5xx responses.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-n-cen-fund-census</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>registrantName</th><th>seriesName</th><th>totalSeries</th><th>ccoName</th><th>auditorName</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="BALANCED PORTFOLIO">BALANCED PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="CAPITAL GROWTH PORTFOLIO">CAPITAL GROWTH PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="CONSERVATIVE ALLOCATION PORTFOLIO">CONSERVATIVE ALLOCATION PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="DIVERSIFIED VALUE PORTFOLIO">DIVERSIFIED VALUE PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="EQUITY INCOME PORTFOLIO">EQUITY INCOME PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="EQUITY INDEX PORTFOLIO">EQUITY INDEX PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="GLOBAL BOND INDEX PORTFOLIO">GLOBAL BOND INDEX PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="GROWTH PORTFOLIO">GROWTH PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="HIGH-YIELD BOND PORTFOLIO">HIGH-YIELD BOND PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="N-CEN/A">N-CEN/A</td><td class="cell-truncate" title="VANGUARD VARIABLE INSURANCE FUNDS">VANGUARD VARIABLE INSURANCE FUNDS</td><td class="cell-truncate" title="INTERNATIONAL PORTFOLIO">INTERNATIONAL PORTFOLIO</td><td class="cell-truncate" title="19">19</td><td class="cell-truncate" title="Jacqueline Mary Angell">Jacqueline Mary Angell</td><td class="cell-truncate" title="PRICEWATERHOUSECOOPERS LLP">PRICEWATERHOUSECOOPERS LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="N-CEN">N-CEN</td><td class="cell-truncate" title="Artisan Partners Funds Inc">Artisan Partners Funds Inc</td><td class="cell-truncate" title="Artisan International Explorer Fund">Artisan International Explorer Fund</td><td class="cell-truncate" title="18">18</td><td class="cell-truncate" title="Jill M. Demski">Jill M. Demski</td><td class="cell-truncate" title="Ernst &amp; Young LLP">Ernst &amp; Young LLP</td></tr>
+<tr><td class="cell-truncate" title="2026-12-14">2026-12-14</td><td class="cell-truncate" title="N-CEN">N-CEN</td><td class="cell-truncate" title="Artisan Partners Funds Inc">Artisan Partners Funds Inc</td><td class="cell-truncate" title="Artisan Sustainable Emerging Markets Fund">Artisan Sustainable Emerging Markets Fund</td><td class="cell-truncate" title="18">18</td><td class="cell-truncate" title="Jill M. Demski">Jill M. Demski</td><td class="cell-truncate" title="Ernst &amp; Young LLP">Ernst &amp; Young LLP</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:1&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004390&quot;,
+    &quot;seriesName&quot;: &quot;BALANCED PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;QTPD0S14VORK5FC2PT42&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;Wellington Management Company LLP&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Banco Nacional de Mexico, S.A.&quot;,
+      &quot;Citibank Europe plc, Dublin, Ireland&quot;,
+      &quot;Citibank N.A.&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Deutsche Bank AG, Netherlands&quot;,
+      &quot;Euroclear Bank S.A./N.V.&quot;,
+      &quot;HSBC Bank Bermuda Limited&quot;,
+      &quot;Intesa Sanpaolo S.p.A.&quot;,
+      &quot;Mizuho Bank, Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ)&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Helsinki branch)&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Oslo branch)&quot;,
+      &quot;Standard Chartered Bank (Hong Kong) Limited&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;State Street Bank International GmbH&quot;,
+      &quot;State Street Bank and Trust Company&quot;,
+      &quot;State Street Bank and Trust Company, United Kingdom branch&quot;,
+      &quot;State Street Trust Company Canada&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;UBS Switzerland AG&quot;,
+      &quot;UniCredit Bank Austria AG&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:2&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004397&quot;,
+    &quot;seriesName&quot;: &quot;CAPITAL GROWTH PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;3D5C0XOO181FNTK2FP52&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;PRIMECAP Management Company&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Deutsche Bank AG, Netherlands&quot;,
+      &quot;Euroclear Bank S.A./N.V.&quot;,
+      &quot;Mizuho Bank, Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Oslo branch)&quot;,
+      &quot;State Street Bank International GmbH&quot;,
+      &quot;State Street Bank and Trust Company&quot;,
+      &quot;State Street Bank and Trust Company, United Kingdom branch&quot;,
+      &quot;State Street Trust Company Canada&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;UBS Switzerland AG&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:3&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000033473&quot;,
+    &quot;seriesName&quot;: &quot;CONSERVATIVE ALLOCATION PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;VLNHEQD6T0P0GC1HM259&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;JPMorgan Chase Bank NA&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:4&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004398&quot;,
+    &quot;seriesName&quot;: &quot;DIVERSIFIED VALUE PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;147HBSXFO6HWZRQP8T25&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;Harris Associates L.P.&quot;,
+      &quot;Aristotle Capital Management, LLC&quot;,
+      &quot;Hotchkis and Wiley Capital Management, LLC&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Intesa Sanpaolo S.p.A.&quot;,
+      &quot;State Street Bank and Trust Company&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:5&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004399&quot;,
+    &quot;seriesName&quot;: &quot;EQUITY INCOME PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;96AP3GOUQTGE7FOIAH76&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;,
+      &quot;Wellington Management Company LLP&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Citibank Europe plc, Dublin, Ireland&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Deutsche Bank AG, Netherlands&quot;,
+      &quot;Euroclear Bank S.A./N.V.&quot;,
+      &quot;Intesa Sanpaolo S.p.A.&quot;,
+      &quot;Mizuho Bank, Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ)&quot;,
+      &quot;State Street Bank International GmbH&quot;,
+      &quot;State Street Bank and Trust Company&quot;,
+      &quot;State Street Bank and Trust Company, United Kingdom branch&quot;,
+      &quot;State Street Trust Company Canada&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;UBS Switzerland AG&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:6&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004400&quot;,
+    &quot;seriesName&quot;: &quot;EQUITY INDEX PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;7JQ1DLD3O9GPKG81WF09&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;BNP PARIBAS SA&quot;,
+      &quot;BNP PARIBAS SA SUCCURSALE ITALIA&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Euroclear&quot;,
+      &quot;JP MORGAN SE LUXEMBOURG BRANCH&quot;,
+      &quot;JPMorgan Chase Bank NA&quot;,
+      &quot;Mizuho Bank Ltd&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;Skandinaviska Enskilda Banken AB publ&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:7&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000058615&quot;,
+    &quot;seriesName&quot;: &quot;GLOBAL BOND INDEX PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;5493000M7H01XFWLUI64&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;JPMorgan Chase Bank NA&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:8&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004401&quot;,
+    &quot;seriesName&quot;: &quot;GROWTH PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;8GPO0HVVK2EH3X06HD40&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;Wellington Management Company LLP&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Citibank Europe plc, Dublin, Ireland&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Deutsche Bank AG, Netherlands&quot;,
+      &quot;Euroclear Bank S.A./N.V.&quot;,
+      &quot;Mizuho Bank, Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Helsinki branch)&quot;,
+      &quot;State Street Bank International GmbH&quot;,
+      &quot;State Street Bank and Trust Company&quot;,
+      &quot;State Street Bank and Trust Company, United Kingdom branch&quot;,
+      &quot;State Street Trust Company Canada&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;UBS Switzerland AG&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:9&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004402&quot;,
+    &quot;seriesName&quot;: &quot;HIGH-YIELD BOND PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;4D0OP9VY0PK1J6L3W040&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;,
+      &quot;Wellington Management Company LLP&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;The Bank of New York Mellon&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0000857490-26-000927:10&quot;,
+    &quot;accessionNumber&quot;: &quot;0000857490-26-000927&quot;,
+    &quot;formType&quot;: &quot;N-CEN/A&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;registrantCik&quot;: &quot;0000857490&quot;,
+    &quot;registrantName&quot;: &quot;VANGUARD VARIABLE INSURANCE FUNDS&quot;,
+    &quot;registrantLei&quot;: &quot;549300N9FZ0B1IR95761&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-05962&quot;,
+    &quot;city&quot;: &quot;Malvern&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;phoneNumber&quot;: &quot;6106691000&quot;,
+    &quot;totalSeries&quot;: 19,
+    &quot;seriesId&quot;: &quot;S000004403&quot;,
+    &quot;seriesName&quot;: &quot;INTERNATIONAL PORTFOLIO&quot;,
+    &quot;seriesLei&quot;: &quot;OT40UIT5RF6NRFJZGB59&quot;,
+    &quot;ccoName&quot;: &quot;Jacqueline Mary Angell&quot;,
+    &quot;advisers&quot;: [
+      &quot;Schroder Investment Management North America Inc.&quot;,
+      &quot;Baillie Gifford Overseas Ltd&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;AS SEB Pank&quot;,
+      &quot;BNP Paribas S.A.&quot;,
+      &quot;Banco Nacional de Mexico, S.A.&quot;,
+      &quot;Bank Handlowy w Warszawie S.A.&quot;,
+      &quot;Bank Hapoalim B.M.&quot;,
+      &quot;Citibank Europe plc, Dublin, Ireland&quot;,
+      &quot;Citibank N.A.&quot;,
+      &quot;Citibank, A.S.&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Deutsche Bank AG, Netherlands&quot;,
+      &quot;Deutsche Bank Malaysia&quot;,
+      &quot;Euroclear Bank S.A./N.V.&quot;,
+      &quot;FAB Capital J.S.C. (as delegate of First Abu Dhabi Bank P.J.S.C.)&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Intesa Sanpaolo S.p.A.&quot;,
+      &quot;Mizuho Bank, Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ)&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Helsinki branch)&quot;,
+      &quot;Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Oslo branch)&quot;,
+      &quot;Standard Chartered Bank (Hong Kong) Limited&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;State Street Bank International GmbH&quot;,
+      &quot;State Street Bank and Trust Company&quot;,
+      &quot;State Street Bank and Trust Company, United Kingdom branch&quot;,
+      &quot;State Street Trust Company Canada&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;UBS Switzerland AG&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;UniCredit Bank Hungary Zrt.&quot;
+    ],
+    &quot;auditorName&quot;: &quot;PRICEWATERHOUSECOOPERS LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;VANGUARD MARKETING CORP.&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;The Vanguard Group, Inc.&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Bloomberg Finance LP&quot;,
+      &quot;ICE Data Pricing and Reference Data LLC&quot;,
+      &quot;ITG Analytics Inc&quot;,
+      &quot;JPMorgan Chase Bank&quot;,
+      &quot;London Stock Exchange Group (LSEG)&quot;,
+      &quot;S&amp;P Global Limited&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:1&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000076279&quot;,
+    &quot;seriesName&quot;: &quot;Artisan International Explorer Fund&quot;,
+    &quot;seriesLei&quot;: &quot;549300X0OGWBIUEI0766&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Euroclear&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;Bank Leumi le-Israel B.M.&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;PT Bank HSBC Indonesia&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;Citibank del Peru S.A.&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:2&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000012854&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Sustainable Emerging Markets Fund&quot;,
+    &quot;seriesLei&quot;: &quot;549300XCO2S23QO4AI68&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Euroclear&quot;,
+      &quot;Citibank Europe plc&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;Islandsbanki hf.&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;PT Bank HSBC Indonesia&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;JSC Citibank Kazakhstan&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:3&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000075102&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Global Unconstrained Fund&quot;,
+    &quot;seriesLei&quot;: &quot;5493006DP4IU241JYM79&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;BNP Paribas&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;Union Internationale de Banques&quot;,
+      &quot;UniCredit Banka Slovenija d.d.&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Clearstream&quot;,
+      &quot;Standard Chartered Bank Ghana Limited&quot;,
+      &quot;Standard Bank Limited, Malawi&quot;,
+      &quot;Standard Chartered Bank Botswana Limited&quot;,
+      &quot;Citibank Europe plc&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Euroclear&quot;,
+      &quot;Standard Chartered Bank - Oman Branch&quot;,
+      &quot;Unicredit Bank Srbija a.d.&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Standard Chartered Bank Zambia Plc&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;Stanbic Bank Tanzania Limited&quot;,
+      &quot;Citibank Maghreb S.A.&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Standard Bank Namibia Limited&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;Stanbic Bank Zimbabwe Limited&quot;,
+      &quot;Privredna banka Zagreb d.d.&quot;,
+      &quot;PT Bank HSBC Indonesia&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;Standard Chartered Bank&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;JSC Citibank Kazakhstan&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;Banco BCT, S.A.&quot;,
+      &quot;CITIBANK N.A. SUCURSAL PANAMA&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;HSBC Bank Bermuda Limited&quot;,
+      &quot;Bank Leumi le-Israel B.M.&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;Standard Chartered Bank Uganda Limited&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;Bank of Jordan&quot;,
+      &quot;Raiffeisen Bank International AG&quot;,
+      &quot;Islandsbanki hf.&quot;,
+      &quot;Banco Itau Uruguay S.A.&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;Standard Chartered Bank Cote d&#x27;Ivoire S.A.&quot;,
+      &quot;JSC Bank of Georgia&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;PricingDirect Inc.&quot;,
+      &quot;ICE Data Pricing &amp; Reference Data, LLC&quot;,
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Citi Velocity&quot;,
+      &quot;Bloomberg L.P.&quot;,
+      &quot;Virtu Financial Inc.&quot;,
+      &quot;S&amp;P Global Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:4&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000023270&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Global Opportunities Fund&quot;,
+    &quot;seriesLei&quot;: &quot;5493002PG5J5885POH20&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Deutsche Bank AG&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;Euroclear&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;Citibank, N.A.&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:5&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000056665&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Focus Fund&quot;,
+    &quot;seriesLei&quot;: &quot;5493006KNZXQCHZSDF08&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;Euroclear&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;PT Bank HSBC Indonesia&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;Citibank del Peru S.A.&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Bloomberg L.P.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:6&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000058458&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Global Discovery Fund&quot;,
+    &quot;seriesLei&quot;: &quot;549300H39IZ8BM6V9781&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;BNP Paribas&quot;,
+      &quot;Euroclear&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;Islandsbanki hf.&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:7&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000019611&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Global Value Fund&quot;,
+    &quot;seriesLei&quot;: &quot;5493005TY0YLDKZH3378&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Euroclear&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;Virtu Financial Inc.&quot;,
+      &quot;LSEG US FIN CORP.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:8&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000049420&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Developing World Fund&quot;,
+    &quot;seriesLei&quot;: &quot;549300RN0XHCC0C3G445&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;Euroclear&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;PT Bank HSBC Indonesia&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:9&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000006496&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Mid Cap Fund&quot;,
+    &quot;seriesLei&quot;: &quot;549300CL2INUP5ZHDO18&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;Euroclear&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;Virtu Financial Inc.&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;0002071691-26-029416:10&quot;,
+    &quot;accessionNumber&quot;: &quot;0002071691-26-029416&quot;,
+    &quot;formType&quot;: &quot;N-CEN&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;registrantCik&quot;: &quot;0000935015&quot;,
+    &quot;registrantName&quot;: &quot;Artisan Partners Funds Inc&quot;,
+    &quot;registrantLei&quot;: &quot;549300VBCRY84OJ96193&quot;,
+    &quot;investmentCompFileNo&quot;: &quot;811-08932&quot;,
+    &quot;city&quot;: &quot;Milwaukee&quot;,
+    &quot;state&quot;: &quot;WI&quot;,
+    &quot;phoneNumber&quot;: &quot;414-390-6100&quot;,
+    &quot;totalSeries&quot;: 18,
+    &quot;seriesId&quot;: &quot;S000075101&quot;,
+    &quot;seriesName&quot;: &quot;Artisan Emerging Markets Debt Opportunities Fund&quot;,
+    &quot;seriesLei&quot;: &quot;549300FJNMRXK1F3IE27&quot;,
+    &quot;ccoName&quot;: &quot;Jill M. Demski&quot;,
+    &quot;advisers&quot;: [
+      &quot;Artisan Partners Limited Partnership&quot;
+    ],
+    &quot;custodians&quot;: [
+      &quot;Bank Leumi le-Israel B.M.&quot;,
+      &quot;HSBC Bank (Vietnam) Ltd.&quot;,
+      &quot;DBS Bank Ltd&quot;,
+      &quot;Standard Chartered Bank Kenya Limited&quot;,
+      &quot;Citibank NA-Buenos Aires&quot;,
+      &quot;Skandinaviska Enskilda Banken AB&quot;,
+      &quot;Mizuho Bank, Ltd.&quot;,
+      &quot;Standard Chartered Bank Botswana Limited&quot;,
+      &quot;Citibank del Peru S.A.&quot;,
+      &quot;BNP Paribas&quot;,
+      &quot;J.P. Morgan Bank International (Limited Liability Company)**&quot;,
+      &quot;Citibank Maghreb S.A.&quot;,
+      &quot;Deutsche Bank AG&quot;,
+      &quot;Citibank A.S.&quot;,
+      &quot;J.P. Morgan Bank Luxembourg S.A.&quot;,
+      &quot;HSBC Bank Middle East Limited&quot;,
+      &quot;The Hongkong and Shanghai Banking Corporation Limited&quot;,
+      &quot;Clearstream&quot;,
+      &quot;HSBC Bank Malaysia Berhad&quot;,
+      &quot;JSC Bank of Georgia&quot;,
+      &quot;Bank of Jordan&quot;,
+      &quot;UniCredit Bank Austria AG&quot;,
+      &quot;Standard Chartered Bank Cote d&#x27;Ivoire S.A.&quot;,
+      &quot;Citibank Europe plc&quot;,
+      &quot;Standard Chartered Bank Ghana Limited&quot;,
+      &quot;JPMorgan Chase Bank, N.A.&quot;,
+      &quot;Banco Itau Uruguay S.A.&quot;,
+      &quot;J.P. Morgan S.A. DTVM&quot;,
+      &quot;Standard Chartered Bank Zambia Plc&quot;,
+      &quot;Standard Bank Namibia Limited&quot;,
+      &quot;Stanbic IBTC Bank Plc&quot;,
+      &quot;Union Internationale de Banques&quot;,
+      &quot;Islandsbanki hf.&quot;,
+      &quot;Standard Chartered Bank Uganda Limited&quot;,
+      &quot;Standard Chartered Bank Korea Limited&quot;,
+      &quot;Stanbic Bank Zimbabwe Limited&quot;,
+      &quot;Euroclear&quot;,
+      &quot;Standard Chartered Bank (Pakistan) Limited&quot;,
+      &quot;PT Bank HSBC Indonesia&quot;,
+      &quot;UniCredit Bank Czech Republic and Slovakia, a.s.&quot;,
+      &quot;Cititrust Colombia S.A.&quot;,
+      &quot;Standard Bank Limited, Malawi&quot;,
+      &quot;Banco BCT, S.A.&quot;,
+      &quot;Bank Handlowy w. Warszawie S.A.&quot;,
+      &quot;The Standard Chartered Bank (Taiwan) Limited&quot;,
+      &quot;Raiffeisen Bank International AG&quot;,
+      &quot;Standard Chartered Bank&quot;,
+      &quot;Unicredit Bank Srbija a.d.&quot;,
+      &quot;Royal Bank of Canada&quot;,
+      &quot;CITIBANK N.A. SUCURSAL PANAMA&quot;,
+      &quot;J.P. Morgan Saudi Arabia Company&quot;,
+      &quot;UniCredit Banka Slovenija d.d.&quot;,
+      &quot;JSC Citibank Kazakhstan&quot;,
+      &quot;CACEIS Bank Spain, S.A.U.&quot;,
+      &quot;Standard Chartered Bank - Oman Branch&quot;,
+      &quot;Banco Citi Mexico S.A.&quot;,
+      &quot;Banco Santander Chile&quot;,
+      &quot;HSBC Bank Bermuda Limited&quot;,
+      &quot;FirstRand Bank Limited&quot;,
+      &quot;Standard Chartered Bank (Thai) Public Company Limited&quot;,
+      &quot;Citibank, N.A.&quot;,
+      &quot;Privredna banka Zagreb d.d.&quot;,
+      &quot;Stanbic Bank Tanzania Limited&quot;
+    ],
+    &quot;auditorName&quot;: &quot;Ernst &amp; Young LLP&quot;,
+    &quot;principalUnderwriter&quot;: &quot;Artisan Partners Distributors LLC&quot;,
+    &quot;transferAgents&quot;: [
+      &quot;SS&amp;C Global Investor &amp; Distribution Solutions, Inc&quot;
+    ],
+    &quot;pricingServices&quot;: [
+      &quot;ICE Data Pricing &amp; Reference Data, LLC&quot;,
+      &quot;LSEG US FIN CORP.&quot;,
+      &quot;S&amp;P Global Inc.&quot;,
+      &quot;PricingDirect Inc.&quot;,
+      &quot;Bloomberg L.P.&quot;,
+      &quot;Citi Velocity&quot;
+    ],
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:10:19.905242+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-n-cen-fund-census</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-n-cen-fund-census/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dateRange&quot;: &quot;90d&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;includeAmendments&quot;: true, &quot;maxSeriesPerFiling&quot;: 10, &quot;minTotalSeries&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxSeriesPerFiling&quot;: 10,
+  &quot;minTotalSeries&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-n-cen-fund-census&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxSeriesPerFiling&quot;: 10,
+  &quot;minTotalSeries&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-n-cen-fund-census&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-n-cen-fund-census/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxSeriesPerFiling&quot;: 10,
+  &quot;minTotalSeries&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-n-cen-fund-census&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-n-cen-fund-census/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dateRange&quot;: &quot;90d&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;includeAmendments&quot;: true,
+      &quot;maxSeriesPerFiling&quot;: 10,
+      &quot;minTotalSeries&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-n-cen-fund-census&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-n-cen-fund-census</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="90d">90d</td><td>Lookback window mapped to SEC EFTS custom startdt/enddt bounds (&#x27;30d&#x27;, &#x27;90d&#x27;, or &#x27;1y&#x27;).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword, fund family, trust name, or service provider searched via SEC EDGAR EFTS (e.g., &#x27;Vanguard&#x27;, &#x27;Fidelity&#x27;, &#x27;BlackRock&#x27;, &#x27;ETF&#x27;). Leave empty for latest N-CEN filings.</td></tr>
+<tr><td class="cell-mono">includeAmendments</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, searches both original Form N-CEN filings and Form N-CEN/A amendments. Disable to exclude N-CEN/A filings.</td></tr>
+<tr><td class="cell-mono">maxSeriesPerFiling</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="10">10</td><td>Maximum number of fund series records emitted per matched N-CEN filing (1 to 200).</td></tr>
+<tr><td class="cell-mono">minTotalSeries</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Optional filter keeping only filings whose registrant-level &lt;totalSeries&gt; count is at least this threshold (0 to 10,000). Set 0 to include all filings regardless of series count.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized N-CEN fund census records pushed to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized SEC EDGAR Form N-CEN / N-CEN/A fund census record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form N-CEN Mutual Fund &amp; ETF Census API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form N-CEN Mutual Fund &amp; ETF Census API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-n-cen-fund-census straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form N-CEN Mutual Fund &amp; ETF Census API</h3>
+          <p>Run on Apify Store for $3.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-n-cen-fund-census" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 108 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-nport-fund-holdings.html">SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API</a></h3>
+    <p>Extract institutional mutual fund and ETF portfolio holdings, CUSIP/ISIN/LEI identifiers, USD valuations, and net asset weights directly from official US SEC EDGAR Form NPORT-P and NPORT-P/A XML filings.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-nport-fund-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-nport-fund-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-13f-hedge-fund-holdings.html">SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</a></h3>
+    <p>Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13f-hedge-fund-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-13d-activist-holdings.html">SEC 13D &amp; 13G Activist Ownership XML Filings</a></h3>
+    <p>Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13d-activist-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 108 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "0000857490-26-000927:1",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004390",
+    "seriesName": "BALANCED PORTFOLIO",
+    "seriesLei": "QTPD0S14VORK5FC2PT42",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "Wellington Management Company LLP"
+    ],
+    "custodians": [
+      "Banco Nacional de Mexico, S.A.",
+      "Citibank Europe plc, Dublin, Ireland",
+      "Citibank N.A.",
+      "Deutsche Bank AG",
+      "Deutsche Bank AG, Netherlands",
+      "Euroclear Bank S.A./N.V.",
+      "HSBC Bank Bermuda Limited",
+      "Intesa Sanpaolo S.p.A.",
+      "Mizuho Bank, Limited",
+      "Skandinaviska Enskilda Banken AB (publ)",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Helsinki branch)",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Oslo branch)",
+      "Standard Chartered Bank (Hong Kong) Limited",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "State Street Bank International GmbH",
+      "State Street Bank and Trust Company",
+      "State Street Bank and Trust Company, United Kingdom branch",
+      "State Street Trust Company Canada",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "UBS Switzerland AG",
+      "UniCredit Bank Austria AG"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:2",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004397",
+    "seriesName": "CAPITAL GROWTH PORTFOLIO",
+    "seriesLei": "3D5C0XOO181FNTK2FP52",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "PRIMECAP Management Company"
+    ],
+    "custodians": [
+      "Deutsche Bank AG",
+      "Deutsche Bank AG, Netherlands",
+      "Euroclear Bank S.A./N.V.",
+      "Mizuho Bank, Limited",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Oslo branch)",
+      "State Street Bank International GmbH",
+      "State Street Bank and Trust Company",
+      "State Street Bank and Trust Company, United Kingdom branch",
+      "State Street Trust Company Canada",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "UBS Switzerland AG"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:3",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000033473",
+    "seriesName": "CONSERVATIVE ALLOCATION PORTFOLIO",
+    "seriesLei": "VLNHEQD6T0P0GC1HM259",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "The Vanguard Group, Inc."
+    ],
+    "custodians": [
+      "JPMorgan Chase Bank NA"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:4",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004398",
+    "seriesName": "DIVERSIFIED VALUE PORTFOLIO",
+    "seriesLei": "147HBSXFO6HWZRQP8T25",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "Harris Associates L.P.",
+      "Aristotle Capital Management, LLC",
+      "Hotchkis and Wiley Capital Management, LLC"
+    ],
+    "custodians": [
+      "Intesa Sanpaolo S.p.A.",
+      "State Street Bank and Trust Company"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:5",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004399",
+    "seriesName": "EQUITY INCOME PORTFOLIO",
+    "seriesLei": "96AP3GOUQTGE7FOIAH76",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "The Vanguard Group, Inc.",
+      "Wellington Management Company LLP"
+    ],
+    "custodians": [
+      "Citibank Europe plc, Dublin, Ireland",
+      "Deutsche Bank AG",
+      "Deutsche Bank AG, Netherlands",
+      "Euroclear Bank S.A./N.V.",
+      "Intesa Sanpaolo S.p.A.",
+      "Mizuho Bank, Limited",
+      "Skandinaviska Enskilda Banken AB (publ)",
+      "State Street Bank International GmbH",
+      "State Street Bank and Trust Company",
+      "State Street Bank and Trust Company, United Kingdom branch",
+      "State Street Trust Company Canada",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "UBS Switzerland AG"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:6",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004400",
+    "seriesName": "EQUITY INDEX PORTFOLIO",
+    "seriesLei": "7JQ1DLD3O9GPKG81WF09",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "The Vanguard Group, Inc."
+    ],
+    "custodians": [
+      "BNP PARIBAS SA",
+      "BNP PARIBAS SA SUCCURSALE ITALIA",
+      "Deutsche Bank AG",
+      "Euroclear",
+      "JP MORGAN SE LUXEMBOURG BRANCH",
+      "JPMorgan Chase Bank NA",
+      "Mizuho Bank Ltd",
+      "Royal Bank of Canada",
+      "Skandinaviska Enskilda Banken AB publ"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:7",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000058615",
+    "seriesName": "GLOBAL BOND INDEX PORTFOLIO",
+    "seriesLei": "5493000M7H01XFWLUI64",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "The Vanguard Group, Inc."
+    ],
+    "custodians": [
+      "JPMorgan Chase Bank NA"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:8",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004401",
+    "seriesName": "GROWTH PORTFOLIO",
+    "seriesLei": "8GPO0HVVK2EH3X06HD40",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "Wellington Management Company LLP"
+    ],
+    "custodians": [
+      "Citibank Europe plc, Dublin, Ireland",
+      "Citibank, N.A.",
+      "Deutsche Bank AG",
+      "Deutsche Bank AG, Netherlands",
+      "Euroclear Bank S.A./N.V.",
+      "Mizuho Bank, Limited",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Helsinki branch)",
+      "State Street Bank International GmbH",
+      "State Street Bank and Trust Company",
+      "State Street Bank and Trust Company, United Kingdom branch",
+      "State Street Trust Company Canada",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "UBS Switzerland AG"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:9",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004402",
+    "seriesName": "HIGH-YIELD BOND PORTFOLIO",
+    "seriesLei": "4D0OP9VY0PK1J6L3W040",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "The Vanguard Group, Inc.",
+      "Wellington Management Company LLP"
+    ],
+    "custodians": [
+      "The Bank of New York Mellon"
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0000857490-26-000927:10",
+    "accessionNumber": "0000857490-26-000927",
+    "formType": "N-CEN/A",
+    "fileDate": "2026-12-17",
+    "registrantCik": "0000857490",
+    "registrantName": "VANGUARD VARIABLE INSURANCE FUNDS",
+    "registrantLei": "549300N9FZ0B1IR95761",
+    "investmentCompFileNo": "811-05962",
+    "city": "Malvern",
+    "state": "PA",
+    "phoneNumber": "6106691000",
+    "totalSeries": 19,
+    "seriesId": "S000004403",
+    "seriesName": "INTERNATIONAL PORTFOLIO",
+    "seriesLei": "OT40UIT5RF6NRFJZGB59",
+    "ccoName": "Jacqueline Mary Angell",
+    "advisers": [
+      "Schroder Investment Management North America Inc.",
+      "Baillie Gifford Overseas Ltd"
+    ],
+    "custodians": [
+      "AS SEB Pank",
+      "BNP Paribas S.A.",
+      "Banco Nacional de Mexico, S.A.",
+      "Bank Handlowy w Warszawie S.A.",
+      "Bank Hapoalim B.M.",
+      "Citibank Europe plc, Dublin, Ireland",
+      "Citibank N.A.",
+      "Citibank, A.S.",
+      "Citibank, N.A.",
+      "Deutsche Bank AG",
+      "Deutsche Bank AG, Netherlands",
+      "Deutsche Bank Malaysia",
+      "Euroclear Bank S.A./N.V.",
+      "FAB Capital J.S.C. (as delegate of First Abu Dhabi Bank P.J.S.C.)",
+      "FirstRand Bank Limited",
+      "Intesa Sanpaolo S.p.A.",
+      "Mizuho Bank, Limited",
+      "Skandinaviska Enskilda Banken AB (publ)",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Helsinki branch)",
+      "Skandinaviska Enskilda Banken AB (publ), Sweden (operating through its Oslo branch)",
+      "Standard Chartered Bank (Hong Kong) Limited",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "State Street Bank International GmbH",
+      "State Street Bank and Trust Company",
+      "State Street Bank and Trust Company, United Kingdom branch",
+      "State Street Trust Company Canada",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "UBS Switzerland AG",
+      "UniCredit Bank Austria AG",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "UniCredit Bank Hungary Zrt."
+    ],
+    "auditorName": "PRICEWATERHOUSECOOPERS LLP",
+    "principalUnderwriter": "VANGUARD MARKETING CORP.",
+    "transferAgents": [
+      "The Vanguard Group, Inc."
+    ],
+    "pricingServices": [
+      "Bloomberg Finance LP",
+      "ICE Data Pricing and Reference Data LLC",
+      "ITG Analytics Inc",
+      "JPMorgan Chase Bank",
+      "London Stock Exchange Group (LSEG)",
+      "S&P Global Limited"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/857490/000085749026000927/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:1",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000076279",
+    "seriesName": "Artisan International Explorer Fund",
+    "seriesLei": "549300X0OGWBIUEI0766",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "Citibank NA-Buenos Aires",
+      "Banco Citi Mexico S.A.",
+      "Skandinaviska Enskilda Banken AB",
+      "Royal Bank of Canada",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Euroclear",
+      "JPMorgan Chase Bank, N.A.",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Deutsche Bank AG",
+      "Bank Handlowy w. Warszawie S.A.",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "BNP Paribas",
+      "FirstRand Bank Limited",
+      "DBS Bank Ltd",
+      "HSBC Bank Middle East Limited",
+      "J.P. Morgan S.A. DTVM",
+      "HSBC Bank (Vietnam) Ltd.",
+      "Standard Chartered Bank Korea Limited",
+      "CACEIS Bank Spain, S.A.U.",
+      "Standard Chartered Bank Kenya Limited",
+      "Banco Santander Chile",
+      "Citibank, N.A.",
+      "HSBC Bank Malaysia Berhad",
+      "Stanbic IBTC Bank Plc",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "Cititrust Colombia S.A.",
+      "J.P. Morgan Saudi Arabia Company",
+      "Bank Leumi le-Israel B.M.",
+      "UniCredit Bank Austria AG",
+      "Citibank A.S.",
+      "PT Bank HSBC Indonesia",
+      "Mizuho Bank, Ltd.",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "Citibank del Peru S.A."
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:2",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000012854",
+    "seriesName": "Artisan Sustainable Emerging Markets Fund",
+    "seriesLei": "549300XCO2S23QO4AI68",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "Euroclear",
+      "Citibank Europe plc",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "JPMorgan Chase Bank, N.A.",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "Citibank del Peru S.A.",
+      "Islandsbanki hf.",
+      "BNP Paribas",
+      "Deutsche Bank AG",
+      "FirstRand Bank Limited",
+      "Bank Handlowy w. Warszawie S.A.",
+      "Banco Citi Mexico S.A.",
+      "HSBC Bank Malaysia Berhad",
+      "Standard Chartered Bank Kenya Limited",
+      "Skandinaviska Enskilda Banken AB",
+      "HSBC Bank (Vietnam) Ltd.",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Cititrust Colombia S.A.",
+      "PT Bank HSBC Indonesia",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Citibank NA-Buenos Aires",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "Citibank A.S.",
+      "Banco Santander Chile",
+      "Royal Bank of Canada",
+      "Citibank, N.A.",
+      "DBS Bank Ltd",
+      "Stanbic IBTC Bank Plc",
+      "Mizuho Bank, Ltd.",
+      "CACEIS Bank Spain, S.A.U.",
+      "J.P. Morgan Saudi Arabia Company",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "Standard Chartered Bank Korea Limited",
+      "JSC Citibank Kazakhstan",
+      "UniCredit Bank Austria AG",
+      "J.P. Morgan S.A. DTVM",
+      "HSBC Bank Middle East Limited"
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:3",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000075102",
+    "seriesName": "Artisan Global Unconstrained Fund",
+    "seriesLei": "5493006DP4IU241JYM79",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "BNP Paribas",
+      "Mizuho Bank, Ltd.",
+      "JPMorgan Chase Bank, N.A.",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Skandinaviska Enskilda Banken AB",
+      "CACEIS Bank Spain, S.A.U.",
+      "Deutsche Bank AG",
+      "Citibank A.S.",
+      "Union Internationale de Banques",
+      "UniCredit Banka Slovenija d.d.",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Clearstream",
+      "Standard Chartered Bank Ghana Limited",
+      "Standard Bank Limited, Malawi",
+      "Standard Chartered Bank Botswana Limited",
+      "Citibank Europe plc",
+      "Banco Citi Mexico S.A.",
+      "Euroclear",
+      "Standard Chartered Bank - Oman Branch",
+      "Unicredit Bank Srbija a.d.",
+      "Citibank, N.A.",
+      "Standard Chartered Bank Zambia Plc",
+      "HSBC Bank Middle East Limited",
+      "Stanbic Bank Tanzania Limited",
+      "Citibank Maghreb S.A.",
+      "Stanbic IBTC Bank Plc",
+      "Standard Bank Namibia Limited",
+      "HSBC Bank (Vietnam) Ltd.",
+      "Stanbic Bank Zimbabwe Limited",
+      "Privredna banka Zagreb d.d.",
+      "PT Bank HSBC Indonesia",
+      "Standard Chartered Bank Kenya Limited",
+      "Standard Chartered Bank",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "Cititrust Colombia S.A.",
+      "HSBC Bank Malaysia Berhad",
+      "Citibank del Peru S.A.",
+      "JSC Citibank Kazakhstan",
+      "J.P. Morgan Saudi Arabia Company",
+      "Banco Santander Chile",
+      "Banco BCT, S.A.",
+      "CITIBANK N.A. SUCURSAL PANAMA",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "FirstRand Bank Limited",
+      "J.P. Morgan S.A. DTVM",
+      "HSBC Bank Bermuda Limited",
+      "Bank Leumi le-Israel B.M.",
+      "UniCredit Bank Austria AG",
+      "Standard Chartered Bank Uganda Limited",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "Royal Bank of Canada",
+      "DBS Bank Ltd",
+      "Bank of Jordan",
+      "Raiffeisen Bank International AG",
+      "Islandsbanki hf.",
+      "Banco Itau Uruguay S.A.",
+      "Bank Handlowy w. Warszawie S.A.",
+      "Standard Chartered Bank Korea Limited",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Citibank NA-Buenos Aires",
+      "Standard Chartered Bank Cote d'Ivoire S.A.",
+      "JSC Bank of Georgia"
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "PricingDirect Inc.",
+      "ICE Data Pricing & Reference Data, LLC",
+      "LSEG US FIN CORP.",
+      "Citi Velocity",
+      "Bloomberg L.P.",
+      "Virtu Financial Inc.",
+      "S&P Global Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:4",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000023270",
+    "seriesName": "Artisan Global Opportunities Fund",
+    "seriesLei": "5493002PG5J5885POH20",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "Deutsche Bank AG",
+      "BNP Paribas",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Stanbic IBTC Bank Plc",
+      "Standard Chartered Bank Kenya Limited",
+      "JPMorgan Chase Bank, N.A.",
+      "Royal Bank of Canada",
+      "Standard Chartered Bank Korea Limited",
+      "FirstRand Bank Limited",
+      "J.P. Morgan S.A. DTVM",
+      "UniCredit Bank Austria AG",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "HSBC Bank Middle East Limited",
+      "HSBC Bank Malaysia Berhad",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Citibank NA-Buenos Aires",
+      "Skandinaviska Enskilda Banken AB",
+      "CACEIS Bank Spain, S.A.U.",
+      "Citibank A.S.",
+      "J.P. Morgan Saudi Arabia Company",
+      "Bank Handlowy w. Warszawie S.A.",
+      "Banco Santander Chile",
+      "Citibank del Peru S.A.",
+      "DBS Bank Ltd",
+      "HSBC Bank (Vietnam) Ltd.",
+      "Banco Citi Mexico S.A.",
+      "Mizuho Bank, Ltd.",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "Euroclear",
+      "Cititrust Colombia S.A.",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "Citibank, N.A."
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:5",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000056665",
+    "seriesName": "Artisan Focus Fund",
+    "seriesLei": "5493006KNZXQCHZSDF08",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "Banco Citi Mexico S.A.",
+      "Banco Santander Chile",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "J.P. Morgan Saudi Arabia Company",
+      "HSBC Bank Malaysia Berhad",
+      "FirstRand Bank Limited",
+      "Skandinaviska Enskilda Banken AB",
+      "Deutsche Bank AG",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "JPMorgan Chase Bank, N.A.",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Royal Bank of Canada",
+      "Euroclear",
+      "BNP Paribas",
+      "HSBC Bank (Vietnam) Ltd.",
+      "Cititrust Colombia S.A.",
+      "CACEIS Bank Spain, S.A.U.",
+      "DBS Bank Ltd",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "PT Bank HSBC Indonesia",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "Standard Chartered Bank Korea Limited",
+      "Stanbic IBTC Bank Plc",
+      "UniCredit Bank Austria AG",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "Bank Handlowy w. Warszawie S.A.",
+      "Standard Chartered Bank Kenya Limited",
+      "Citibank, N.A.",
+      "HSBC Bank Middle East Limited",
+      "Mizuho Bank, Ltd.",
+      "J.P. Morgan S.A. DTVM",
+      "Citibank A.S.",
+      "Citibank NA-Buenos Aires",
+      "Citibank del Peru S.A."
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Bloomberg L.P.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:6",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000058458",
+    "seriesName": "Artisan Global Discovery Fund",
+    "seriesLei": "549300H39IZ8BM6V9781",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "BNP Paribas",
+      "Euroclear",
+      "Bank Handlowy w. Warszawie S.A.",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "Banco Santander Chile",
+      "FirstRand Bank Limited",
+      "Skandinaviska Enskilda Banken AB",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Royal Bank of Canada",
+      "J.P. Morgan S.A. DTVM",
+      "HSBC Bank (Vietnam) Ltd.",
+      "CACEIS Bank Spain, S.A.U.",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Citibank NA-Buenos Aires",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "JPMorgan Chase Bank, N.A.",
+      "HSBC Bank Middle East Limited",
+      "Citibank, N.A.",
+      "Stanbic IBTC Bank Plc",
+      "Deutsche Bank AG",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "J.P. Morgan Saudi Arabia Company",
+      "UniCredit Bank Austria AG",
+      "Banco Citi Mexico S.A.",
+      "DBS Bank Ltd",
+      "HSBC Bank Malaysia Berhad",
+      "Citibank del Peru S.A.",
+      "Cititrust Colombia S.A.",
+      "Citibank A.S.",
+      "Standard Chartered Bank Korea Limited",
+      "Standard Chartered Bank Kenya Limited",
+      "Islandsbanki hf.",
+      "Mizuho Bank, Ltd."
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:7",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000019611",
+    "seriesName": "Artisan Global Value Fund",
+    "seriesLei": "5493005TY0YLDKZH3378",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Deutsche Bank AG",
+      "Royal Bank of Canada",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "Standard Chartered Bank Kenya Limited",
+      "BNP Paribas",
+      "Stanbic IBTC Bank Plc",
+      "Euroclear",
+      "JPMorgan Chase Bank, N.A.",
+      "Skandinaviska Enskilda Banken AB",
+      "Citibank A.S.",
+      "DBS Bank Ltd",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Cititrust Colombia S.A.",
+      "Citibank, N.A.",
+      "UniCredit Bank Austria AG",
+      "CACEIS Bank Spain, S.A.U.",
+      "J.P. Morgan S.A. DTVM",
+      "Banco Santander Chile",
+      "Mizuho Bank, Ltd.",
+      "Citibank NA-Buenos Aires",
+      "FirstRand Bank Limited",
+      "HSBC Bank Middle East Limited",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Bank Handlowy w. Warszawie S.A.",
+      "HSBC Bank (Vietnam) Ltd.",
+      "Citibank del Peru S.A.",
+      "Standard Chartered Bank Korea Limited",
+      "HSBC Bank Malaysia Berhad",
+      "Banco Citi Mexico S.A.",
+      "J.P. Morgan Saudi Arabia Company",
+      "The Standard Chartered Bank (Taiwan) Limited"
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "Virtu Financial Inc.",
+      "LSEG US FIN CORP."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:8",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000049420",
+    "seriesName": "Artisan Developing World Fund",
+    "seriesLei": "549300RN0XHCC0C3G445",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "Stanbic IBTC Bank Plc",
+      "BNP Paribas",
+      "Euroclear",
+      "UniCredit Bank Austria AG",
+      "DBS Bank Ltd",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Citibank NA-Buenos Aires",
+      "J.P. Morgan S.A. DTVM",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Deutsche Bank AG",
+      "Mizuho Bank, Ltd.",
+      "JPMorgan Chase Bank, N.A.",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "Skandinaviska Enskilda Banken AB",
+      "Banco Santander Chile",
+      "FirstRand Bank Limited",
+      "Banco Citi Mexico S.A.",
+      "Cititrust Colombia S.A.",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "CACEIS Bank Spain, S.A.U.",
+      "Bank Handlowy w. Warszawie S.A.",
+      "Citibank A.S.",
+      "Standard Chartered Bank Kenya Limited",
+      "J.P. Morgan Saudi Arabia Company",
+      "PT Bank HSBC Indonesia",
+      "Citibank, N.A.",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "Citibank del Peru S.A.",
+      "Royal Bank of Canada",
+      "HSBC Bank Middle East Limited",
+      "HSBC Bank Malaysia Berhad",
+      "Standard Chartered Bank Korea Limited",
+      "HSBC Bank (Vietnam) Ltd.",
+      "The Standard Chartered Bank (Taiwan) Limited"
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:9",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000006496",
+    "seriesName": "Artisan Mid Cap Fund",
+    "seriesLei": "549300CL2INUP5ZHDO18",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "HSBC Bank Middle East Limited",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "UniCredit Bank Austria AG",
+      "HSBC Bank Malaysia Berhad",
+      "Deutsche Bank AG",
+      "JPMorgan Chase Bank, N.A.",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "Skandinaviska Enskilda Banken AB",
+      "Banco Citi Mexico S.A.",
+      "Cititrust Colombia S.A.",
+      "Standard Chartered Bank Korea Limited",
+      "Mizuho Bank, Ltd.",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Citibank del Peru S.A.",
+      "Citibank A.S.",
+      "Royal Bank of Canada",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "CACEIS Bank Spain, S.A.U.",
+      "HSBC Bank (Vietnam) Ltd.",
+      "BNP Paribas",
+      "Banco Santander Chile",
+      "J.P. Morgan Saudi Arabia Company",
+      "Euroclear",
+      "DBS Bank Ltd",
+      "Stanbic IBTC Bank Plc",
+      "Standard Chartered Bank Kenya Limited",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Citibank NA-Buenos Aires",
+      "FirstRand Bank Limited",
+      "Bank Handlowy w. Warszawie S.A.",
+      "J.P. Morgan S.A. DTVM",
+      "Citibank, N.A.",
+      "Standard Chartered Bank (Pakistan) Limited"
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "LSEG US FIN CORP.",
+      "Virtu Financial Inc."
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  },
+  {
+    "recordId": "0002071691-26-029416:10",
+    "accessionNumber": "0002071691-26-029416",
+    "formType": "N-CEN",
+    "fileDate": "2026-12-14",
+    "registrantCik": "0000935015",
+    "registrantName": "Artisan Partners Funds Inc",
+    "registrantLei": "549300VBCRY84OJ96193",
+    "investmentCompFileNo": "811-08932",
+    "city": "Milwaukee",
+    "state": "WI",
+    "phoneNumber": "414-390-6100",
+    "totalSeries": 18,
+    "seriesId": "S000075101",
+    "seriesName": "Artisan Emerging Markets Debt Opportunities Fund",
+    "seriesLei": "549300FJNMRXK1F3IE27",
+    "ccoName": "Jill M. Demski",
+    "advisers": [
+      "Artisan Partners Limited Partnership"
+    ],
+    "custodians": [
+      "Bank Leumi le-Israel B.M.",
+      "HSBC Bank (Vietnam) Ltd.",
+      "DBS Bank Ltd",
+      "Standard Chartered Bank Kenya Limited",
+      "Citibank NA-Buenos Aires",
+      "Skandinaviska Enskilda Banken AB",
+      "Mizuho Bank, Ltd.",
+      "Standard Chartered Bank Botswana Limited",
+      "Citibank del Peru S.A.",
+      "BNP Paribas",
+      "J.P. Morgan Bank International (Limited Liability Company)**",
+      "Citibank Maghreb S.A.",
+      "Deutsche Bank AG",
+      "Citibank A.S.",
+      "J.P. Morgan Bank Luxembourg S.A.",
+      "HSBC Bank Middle East Limited",
+      "The Hongkong and Shanghai Banking Corporation Limited",
+      "Clearstream",
+      "HSBC Bank Malaysia Berhad",
+      "JSC Bank of Georgia",
+      "Bank of Jordan",
+      "UniCredit Bank Austria AG",
+      "Standard Chartered Bank Cote d'Ivoire S.A.",
+      "Citibank Europe plc",
+      "Standard Chartered Bank Ghana Limited",
+      "JPMorgan Chase Bank, N.A.",
+      "Banco Itau Uruguay S.A.",
+      "J.P. Morgan S.A. DTVM",
+      "Standard Chartered Bank Zambia Plc",
+      "Standard Bank Namibia Limited",
+      "Stanbic IBTC Bank Plc",
+      "Union Internationale de Banques",
+      "Islandsbanki hf.",
+      "Standard Chartered Bank Uganda Limited",
+      "Standard Chartered Bank Korea Limited",
+      "Stanbic Bank Zimbabwe Limited",
+      "Euroclear",
+      "Standard Chartered Bank (Pakistan) Limited",
+      "PT Bank HSBC Indonesia",
+      "UniCredit Bank Czech Republic and Slovakia, a.s.",
+      "Cititrust Colombia S.A.",
+      "Standard Bank Limited, Malawi",
+      "Banco BCT, S.A.",
+      "Bank Handlowy w. Warszawie S.A.",
+      "The Standard Chartered Bank (Taiwan) Limited",
+      "Raiffeisen Bank International AG",
+      "Standard Chartered Bank",
+      "Unicredit Bank Srbija a.d.",
+      "Royal Bank of Canada",
+      "CITIBANK N.A. SUCURSAL PANAMA",
+      "J.P. Morgan Saudi Arabia Company",
+      "UniCredit Banka Slovenija d.d.",
+      "JSC Citibank Kazakhstan",
+      "CACEIS Bank Spain, S.A.U.",
+      "Standard Chartered Bank - Oman Branch",
+      "Banco Citi Mexico S.A.",
+      "Banco Santander Chile",
+      "HSBC Bank Bermuda Limited",
+      "FirstRand Bank Limited",
+      "Standard Chartered Bank (Thai) Public Company Limited",
+      "Citibank, N.A.",
+      "Privredna banka Zagreb d.d.",
+      "Stanbic Bank Tanzania Limited"
+    ],
+    "auditorName": "Ernst & Young LLP",
+    "principalUnderwriter": "Artisan Partners Distributors LLC",
+    "transferAgents": [
+      "SS&C Global Investor & Distribution Solutions, Inc"
+    ],
+    "pricingServices": [
+      "ICE Data Pricing & Reference Data, LLC",
+      "LSEG US FIN CORP.",
+      "S&P Global Inc.",
+      "PricingDirect Inc.",
+      "Bloomberg L.P.",
+      "Citi Velocity"
+    ],
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/935015/000207169126029416/primary_doc.xml",
+    "scrapedAt": "2026-12-17T18:10:19.905242+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-n-cen-fund-census-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

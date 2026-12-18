@@ -1,0 +1,181 @@
+{
+  "name": "34 - CERN Zenodo Open AI Datasets, Software & DOIs Tracker (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~zenodo-open-research/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"searchQuery\": \"llm benchmark\", \"resourceType\": \"dataset\", \"accessRight\": \"open\", \"sortBy\": \"bestmatch\", \"minDownloads\": 10, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~zenodo-open-research synchronously via CERN Zenodo REST API for open AI datasets, software releases, DOIs, creator ORCIDs, and download metrics."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized CERN Zenodo research record returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Routes open-access CERN Zenodo datasets & software releases into Google Sheets tracker and triggers Slack alerts for high-download records (>= 50 downloads)."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid DOI",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.doi}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "Zenodo_AI_Datasets_Tracker",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized Zenodo recordId, doi, title, resourceType, accessRight, creators, affiliations, downloadsCount, viewsCount, and zenodoUrl into sheet 'Zenodo_AI_Datasets_Tracker'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Open Access Dataset or >= 50 Downloads",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.downloadsCount}}",
+                      "b": "50",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.resourceType}}",
+                      "b": "dataset",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{2.accessRight}}",
+                      "b": "open",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#zenodo-ai-datasets",
+                "text": "Zenodo [{{2.resourceType}} | {{2.accessRight}}] {{2.title}} | DOI: {{2.doi}} | Published: {{2.publicationDate}} | Downloads: {{2.downloadsCount}} | Views: {{2.viewsCount}} | {{2.zenodoUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends open-access or high-download Zenodo AI dataset & software alerts to Slack channel #zenodo-ai-datasets."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/zenodo-open-research"
+  }
+}

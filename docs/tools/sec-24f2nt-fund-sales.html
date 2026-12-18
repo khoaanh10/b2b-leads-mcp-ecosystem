@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC EDGAR Form 24F-2NT &amp; 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via official EFTS search and Archives XML: aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes, and fiscal year-ends. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-24f2nt-fund-sales.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC EDGAR Form 24F-2NT &amp; 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via official EFTS search and Archives XML: aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes, and fiscal year-ends. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-24f2nt-fund-sales.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC EDGAR Form 24F-2NT &amp; 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via official EFTS search and Archives XML: aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes, and fiscal year-ends. Transparent $3.00/1,000 Pay-Per-Event pricing, 25 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form 24F-2NT Mutual Fund & ETF Sales API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC EDGAR Form 24F-2NT & 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via official EFTS search and Archives XML: aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes, and fiscal year-ends.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-24f2nt-fund-sales.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-24f2nt-fund-sales"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form 24F-2NT Mutual Fund & ETF Sales API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form 24F-2NT Mutual Fund & ETF Sales API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-24f2nt-fund-sales straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">198 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-24f2nt-fund-sales</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">25 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API</h1>
+      <p class="hero-subtitle">Extract live US SEC EDGAR Form 24F-2NT &amp; 24F-2NT/A mutual fund, ETF, and unit trust annual sales filings via official EFTS search and Archives XML: aggregate sales, redemptions, net sales, SEC registration fees, series counts, share classes, and fiscal year-ends.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-24f2nt-fund-sales" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (25)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-24f2nt-fund-sales</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC Form 24F-2NT &amp; 24F-2NT/A Search — Queries Rule 24f-2 annual mutual fund, ETF, interval fund, and unit investment trust sales filings across 30d, 90d, or 1y UTC windows via SEC EDGAR EFTS.</li><li>Multi-Series Summation &amp; Exact Decimal Math — Sums aggregateSalesUsd, aggregateRedemptionsUsd, netSalesUsd, registrationFeeDueUsd, and totalFeeDueUsd across all &lt;annualFilingInfo&gt; blocks inside primary_doc.xml.</li><li>Series, Share Class &amp; Investment Type Metadata — Normalizes investmentCompanyType (N-1A, N-2, S-6), deduplicated seriesCount, shareClassCount, up to 15 seriesNames, issuerCity/State, and ISO fiscalYearEnd.</li><li>Net Sales Threshold &amp; Issuer Screening — Supports formFilter (ALL_24F2NT, INITIAL_24F2NT, AMENDED_24F2NTA), EFTS searchQuery, issuerFilter substring matching, and minNetSalesUsd screening.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-24f2nt-fund-sales</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (25 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 25)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (25 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>companyName</th><th>investmentCompanyType</th><th>aggregateSalesUsd</th><th>netSalesUsd</th><th>totalFeeDueUsd</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="Capitol Series Trust">Capitol Series Trust</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="14930198844">14930198844</td><td class="cell-truncate" title="1804882327">1804882327</td><td class="cell-truncate" title="157024.76">157024.76</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="Allspring Funds Trust">Allspring Funds Trust</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="5114664438">5114664438</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="Allspring Exchange-Traded Funds Trust">Allspring Exchange-Traded Funds Trust</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="269186398">269186398</td><td class="cell-truncate" title="227344406">227344406</td><td class="cell-truncate" title="19778.96">19778.96</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="Guardian Variable Products Trust">Guardian Variable Products Trust</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="XAI CLO &amp; Income Opportunities Fund">XAI CLO &amp; Income Opportunities Fund</td><td class="cell-truncate" title="N-2">N-2</td><td class="cell-truncate" title="3155101">3155101</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="AB Global Bond Fund, Inc.">AB Global Bond Fund, Inc.</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="2044102625">2044102625</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="2023 ETF Series Trust">2023 ETF Series Trust</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="322370338">322370338</td><td class="cell-truncate" title="315861837">315861837</td><td class="cell-truncate" title="27479.98">27479.98</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="PUTNAM INVESTMENT FUNDS">PUTNAM INVESTMENT FUNDS</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="5204984018">5204984018</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="PUTNAM ASSET ALLOCATION FUNDS">PUTNAM ASSET ALLOCATION FUNDS</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="3461204546">3461204546</td><td class="cell-truncate" title="139956124">139956124</td><td class="cell-truncate" title="12176.18">12176.18</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="ADVISORS SERIES TRUST">ADVISORS SERIES TRUST</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="2273037819">2273037819</td><td class="cell-truncate" title="886730360">886730360</td><td class="cell-truncate" title="77145.55">77145.55</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="PUTNAM DIVERSIFIED INCOME TRUST">PUTNAM DIVERSIFIED INCOME TRUST</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="365236521">365236521</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="24F-2NT">24F-2NT</td><td class="cell-truncate" title="FRANKLIN MANAGED TRUST">FRANKLIN MANAGED TRUST</td><td class="cell-truncate" title="N-1A">N-1A</td><td class="cell-truncate" title="6928236724">6928236724</td><td class="cell-truncate" title="0">0</td><td class="cell-truncate" title="0">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008427&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001587551&quot;,
+    &quot;companyName&quot;: &quot;Capitol Series Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 8,
+    &quot;shareClassCount&quot;: 35,
+    &quot;seriesNames&quot;: [
+      &quot;FullerThaler Behavioral Small-Cap Equity Fund&quot;,
+      &quot;FullerThaler Behavioral Small-Cap Growth Fund&quot;,
+      &quot;FullerThaler Behavioral Mid-Cap Value Fund&quot;,
+      &quot;FullerThaler Behavioral Micro-Cap Equity Fund&quot;,
+      &quot;FullerThaler Behavioral Small-Mid Core Equity Fund&quot;,
+      &quot;FullerThaler Behavioral Unconstrained Equity Fund&quot;,
+      &quot;FullerThaler Behaviorial Mid-Cap Equity Fund&quot;,
+      &quot;FullerThaler Behaviorial Growth ETF&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 14930198844,
+    &quot;aggregateRedemptionsUsd&quot;: 13125316517,
+    &quot;netSalesUsd&quot;: 1804882327,
+    &quot;registrationFeeDueUsd&quot;: 157024.76,
+    &quot;totalFeeDueUsd&quot;: 157024.76,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1587551/000158064226008427/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001410368-26-133236&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001081400&quot;,
+    &quot;companyName&quot;: &quot;Allspring Funds Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Charlotte&quot;,
+    &quot;issuerState&quot;: &quot;NC&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 10,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Allspring Common Stock Fund&quot;,
+      &quot;Allspring Diversified Capital Builder Fund&quot;,
+      &quot;Allspring Opportunity Fund&quot;,
+      &quot;Allspring Index Asset Allocation Fund&quot;,
+      &quot;Allspring Diversified Income Builder Fund&quot;,
+      &quot;Allspring Managed Account CoreBuilder Shares - Series SP&quot;,
+      &quot;Allspring Income Plus Fund&quot;,
+      &quot;Allspring Mid Cap Growth Fund&quot;,
+      &quot;Allspring SMID Cap Growth Fund&quot;,
+      &quot;Allspring Special Mid Cap Value Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 5114664438,
+    &quot;aggregateRedemptionsUsd&quot;: 6087433562,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1081400/000141036826133236/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001410368-26-133235&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001611331&quot;,
+    &quot;companyName&quot;: &quot;Allspring Exchange-Traded Funds Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Charlotte&quot;,
+    &quot;issuerState&quot;: &quot;NC&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 2,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Allspring SMID Core ETF&quot;,
+      &quot;Allspring Income Plus ETF&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 269186398,
+    &quot;aggregateRedemptionsUsd&quot;: 41841992,
+    &quot;netSalesUsd&quot;: 227344406,
+    &quot;registrationFeeDueUsd&quot;: 19778.96,
+    &quot;totalFeeDueUsd&quot;: 19778.96,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1611331/000141036826133235/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132792&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001668512&quot;,
+    &quot;companyName&quot;: &quot;Guardian Variable Products Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;New York&quot;,
+    &quot;issuerState&quot;: &quot;NY&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-12-04&quot;,
+    &quot;seriesCount&quot;: 21,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Guardian Large Cap Fundamental Growth VIP Fund&quot;,
+      &quot;Guardian International Equity VIP Fund&quot;,
+      &quot;Guardian Core Plus Fixed Income VIP Fund&quot;,
+      &quot;Guardian Integrated Research VIP Fund&quot;,
+      &quot;Guardian Diversified Research VIP Fund&quot;,
+      &quot;Guardian Large Cap Disciplined Value VIP Fund&quot;,
+      &quot;Guardian Growth &amp; Income VIP Fund&quot;,
+      &quot;Guardian Mid Cap Traditional Growth VIP Fund&quot;,
+      &quot;Guardian Mid Cap Relative Value VIP Fund&quot;,
+      &quot;Guardian International Growth VIP Fund&quot;,
+      &quot;Guardian Small Cap Value Diversified VIP Fund&quot;,
+      &quot;Guardian Global Utilities VIP Fund&quot;,
+      &quot;Guardian Multi-Sector Bond VIP Fund&quot;,
+      &quot;Guardian Total Return Bond VIP Fund&quot;,
+      &quot;Guardian U.S. Government/Credit VIP Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 0,
+    &quot;aggregateRedemptionsUsd&quot;: 0,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1668512/000141036826132792/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130432&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0002000645&quot;,
+    &quot;companyName&quot;: &quot;XAI CLO &amp; Income Opportunities Fund&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-2&quot;,
+    &quot;issuerCity&quot;: &quot;Chicago&quot;,
+    &quot;issuerState&quot;: &quot;IL&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 3155101,
+    &quot;aggregateRedemptionsUsd&quot;: 7516351,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2000645/000121390026130432/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-501013&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000883676&quot;,
+    &quot;companyName&quot;: &quot;AB Global Bond Fund, Inc.&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;New York&quot;,
+    &quot;issuerState&quot;: &quot;NY&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 1,
+    &quot;shareClassCount&quot;: 7,
+    &quot;seriesNames&quot;: [
+      &quot;AB GLOBAL BOND FUND, INC.&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 2044102625,
+    &quot;aggregateRedemptionsUsd&quot;: 1077619958,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/883676/000119312526501013/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000940400-26-049668&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001969674&quot;,
+    &quot;companyName&quot;: &quot;2023 ETF Series Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Milwaukee&quot;,
+    &quot;issuerState&quot;: &quot;WI&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 2,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Transamerica Bond Active ETF&quot;,
+      &quot;Transamerica Large Value ETF&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 322370338,
+    &quot;aggregateRedemptionsUsd&quot;: 6508501,
+    &quot;netSalesUsd&quot;: 315861837,
+    &quot;registrationFeeDueUsd&quot;: 27479.98,
+    &quot;totalFeeDueUsd&quot;: 27479.98,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1969674/000094040026049668/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000932101-26-000011&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000932101&quot;,
+    &quot;companyName&quot;: &quot;PUTNAM INVESTMENT FUNDS&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Boston&quot;,
+    &quot;issuerState&quot;: &quot;MA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 1,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Putnam Government Money Market Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 5204984018,
+    &quot;aggregateRedemptionsUsd&quot;: 4822200337,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/932101/000093210126000011/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000914209-26-000006&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000914209&quot;,
+    &quot;companyName&quot;: &quot;PUTNAM ASSET ALLOCATION FUNDS&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Boston&quot;,
+    &quot;issuerState&quot;: &quot;MA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 3,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Franklin Dynamic Asset Allocation Balanced Fund&quot;,
+      &quot;Franklin Dynamic Asset Allocation Conservative Fund&quot;,
+      &quot;Franklin Dynamic Asset Allocation Growth Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 3461204546,
+    &quot;aggregateRedemptionsUsd&quot;: 1582774475,
+    &quot;netSalesUsd&quot;: 139956124,
+    &quot;registrationFeeDueUsd&quot;: 12176.18,
+    &quot;totalFeeDueUsd&quot;: 12176.18,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/914209/000091420926000006/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000894189-26-032730&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001027596&quot;,
+    &quot;companyName&quot;: &quot;ADVISORS SERIES TRUST&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Milwaukee&quot;,
+    &quot;issuerState&quot;: &quot;WI&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 8,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [
+      &quot;Chase Growth Fund&quot;,
+      &quot;Poplar Forest Cornerstone Fund&quot;,
+      &quot;Poplar Forest Partners Fund&quot;,
+      &quot;Scharf ETF&quot;,
+      &quot;Scharf Multi-Asset Opportunity Fund&quot;,
+      &quot;Scharf Global Opportunity ETF&quot;,
+      &quot;Shenkman Capital Floating Rate High Income Fund&quot;,
+      &quot;Shenkman Capital Short Duration High Income Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 2273037819,
+    &quot;aggregateRedemptionsUsd&quot;: 1459111940,
+    &quot;netSalesUsd&quot;: 886730360,
+    &quot;registrationFeeDueUsd&quot;: 77145.55,
+    &quot;totalFeeDueUsd&quot;: 77145.55,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1027596/000089418926032730/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000836622-26-000003&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000836622&quot;,
+    &quot;companyName&quot;: &quot;PUTNAM DIVERSIFIED INCOME TRUST&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Boston&quot;,
+    &quot;issuerState&quot;: &quot;MA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 365236521,
+    &quot;aggregateRedemptionsUsd&quot;: 302562218,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/836622/000083662226000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000805650-26-000007&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000805650&quot;,
+    &quot;companyName&quot;: &quot;FRANKLIN MANAGED TRUST&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;San Mateo&quot;,
+    &quot;issuerState&quot;: &quot;CA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 6928236724,
+    &quot;aggregateRedemptionsUsd&quot;: 8049342691,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/805650/000080565026000007/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000798523-26-000002&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000798523&quot;,
+    &quot;companyName&quot;: &quot;FRANKLIN NEW YORK TAX FREE TRUST&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;San Mateo&quot;,
+    &quot;issuerState&quot;: &quot;MA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 87259155,
+    &quot;aggregateRedemptionsUsd&quot;: 87857548,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/798523/000079852326000002/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000732337-26-000003&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000732337&quot;,
+    &quot;companyName&quot;: &quot;PUTNAM MORTGAGE SECURITIES FUND&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Boston&quot;,
+    &quot;issuerState&quot;: &quot;MA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 46895343,
+    &quot;aggregateRedemptionsUsd&quot;: 91907299,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/732337/000073233726000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000081248-26-000003&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000081248&quot;,
+    &quot;companyName&quot;: &quot;PUTNAM MONEY MARKET FUND&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Boston&quot;,
+    &quot;issuerState&quot;: &quot;MA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 591504348,
+    &quot;aggregateRedemptionsUsd&quot;: 478067700,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/81248/000008124826000003/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000038721-26-000005&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000038721&quot;,
+    &quot;companyName&quot;: &quot;Franklin Custodian Funds&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;San Mateo&quot;,
+    &quot;issuerState&quot;: &quot;CA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 31422139693,
+    &quot;aggregateRedemptionsUsd&quot;: 30800116595,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/38721/000003872126000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0000002768-26-000005&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0000002768&quot;,
+    &quot;companyName&quot;: &quot;Franklin High Income Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;San Mateo&quot;,
+    &quot;issuerState&quot;: &quot;CA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 743361397,
+    &quot;aggregateRedemptionsUsd&quot;: 668593724,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/2768/000000276826000005/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001829126-26-013497&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001492374&quot;,
+    &quot;companyName&quot;: &quot;Destra Investment Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Bozeman&quot;,
+    &quot;issuerState&quot;: &quot;MT&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 1,
+    &quot;shareClassCount&quot;: 3,
+    &quot;seriesNames&quot;: [
+      &quot;Destra Flaherty &amp; Crumrine Preferred and Income Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 53049051,
+    &quot;aggregateRedemptionsUsd&quot;: 71215357,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1492374/000182912626013497/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008414&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001314414&quot;,
+    &quot;companyName&quot;: &quot;Northern Lights Fund Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 8,
+    &quot;shareClassCount&quot;: 28,
+    &quot;seriesNames&quot;: [
+      &quot;Ocean Park Tactical All Asset Fund&quot;,
+      &quot;Ocean Park Tactical Core Income Fund&quot;,
+      &quot;Ocean Park Tactical Municipal Fund&quot;,
+      &quot;Ocean Park Tactical Core Growth Fund&quot;,
+      &quot;Ocean Park Tactical Bond Fund&quot;,
+      &quot;Ocean Park Tactical Risk Spectrum 50 Fund&quot;,
+      &quot;Ocean Park Tactical Risk Spectrum 30 Fund&quot;,
+      &quot;Ocean Park Tactical Risk Spectrum 70 Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 886044791,
+    &quot;aggregateRedemptionsUsd&quot;: 1877737363,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1314414/000158064226008414/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008413&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001314414&quot;,
+    &quot;companyName&quot;: &quot;Northern Lights Fund Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 2,
+    &quot;shareClassCount&quot;: 5,
+    &quot;seriesNames&quot;: [
+      &quot;Deer Park Total Return Credit Fund&quot;,
+      &quot;Princeton Premium Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 138734708,
+    &quot;aggregateRedemptionsUsd&quot;: 194520322,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1314414/000158064226008413/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008412&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001314414&quot;,
+    &quot;companyName&quot;: &quot;Northern Lights Fund Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 2,
+    &quot;shareClassCount&quot;: 6,
+    &quot;seriesNames&quot;: [
+      &quot;Grant Park Multi Alternative Strategies Fund&quot;,
+      &quot;Grant Park Dynamic Allocation Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 109696895,
+    &quot;aggregateRedemptionsUsd&quot;: 80209711,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1314414/000158064226008412/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008407&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001767074&quot;,
+    &quot;companyName&quot;: &quot;CIM Real Assets &amp; Credit Fund&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-2&quot;,
+    &quot;issuerCity&quot;: &quot;Los Angeles&quot;,
+    &quot;issuerState&quot;: &quot;CA&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 17057066,
+    &quot;aggregateRedemptionsUsd&quot;: 49560977,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1767074/000158064226008407/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008392&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001997375&quot;,
+    &quot;companyName&quot;: &quot;XD Fund Trust&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 0,
+    &quot;shareClassCount&quot;: 0,
+    &quot;seriesNames&quot;: [],
+    &quot;aggregateSalesUsd&quot;: 624008,
+    &quot;aggregateRedemptionsUsd&quot;: 445892,
+    &quot;netSalesUsd&quot;: 0,
+    &quot;registrationFeeDueUsd&quot;: 0,
+    &quot;totalFeeDueUsd&quot;: 0,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1997375/000158064226008392/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008391&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001537140&quot;,
+    &quot;companyName&quot;: &quot;Northern Lights Fund Trust III&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 1,
+    &quot;shareClassCount&quot;: 2,
+    &quot;seriesNames&quot;: [
+      &quot;ABS Insights Emerging Markets Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 8844373,
+    &quot;aggregateRedemptionsUsd&quot;: 1261,
+    &quot;netSalesUsd&quot;: 8843112,
+    &quot;registrationFeeDueUsd&quot;: 769.35,
+    &quot;totalFeeDueUsd&quot;: 769.35,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1537140/000158064226008391/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001580642-26-008390&quot;,
+    &quot;formType&quot;: &quot;24F-2NT&quot;,
+    &quot;cik&quot;: &quot;0001537140&quot;,
+    &quot;companyName&quot;: &quot;Northern Lights Fund Trust III&quot;,
+    &quot;investmentCompanyType&quot;: &quot;N-1A&quot;,
+    &quot;issuerCity&quot;: &quot;Cincinnati&quot;,
+    &quot;issuerState&quot;: &quot;OH&quot;,
+    &quot;fiscalYearEnd&quot;: &quot;2026-09-30&quot;,
+    &quot;seriesCount&quot;: 1,
+    &quot;shareClassCount&quot;: 1,
+    &quot;seriesNames&quot;: [
+      &quot;Persimmon Long/Short Fund&quot;
+    ],
+    &quot;aggregateSalesUsd&quot;: 4447746,
+    &quot;aggregateRedemptionsUsd&quot;: 1878065,
+    &quot;netSalesUsd&quot;: 2569681,
+    &quot;registrationFeeDueUsd&quot;: 223.56,
+    &quot;totalFeeDueUsd&quot;: 223.56,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1537140/000158064226008390/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:51:41.351130+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-24f2nt-fund-sales</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST   &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-24f2nt-fund-sales/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;   -H &quot;Content-Type: application/json&quot;   -d &#x27;{&quot;formFilter&quot;: &quot;ALL_24F2NT&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;issuerFilter&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;90d&quot;, &quot;minNetSalesUsd&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_24F2NT&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;minNetSalesUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-24f2nt-fund-sales&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_24F2NT&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;minNetSalesUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-24f2nt-fund-sales&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-24f2nt-fund-sales/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_24F2NT&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;issuerFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;90d&quot;,
+  &quot;minNetSalesUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-24f2nt-fund-sales&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-24f2nt-fund-sales/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_24F2NT&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;issuerFilter&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;90d&quot;,
+      &quot;minNetSalesUsd&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-24f2nt-fund-sales&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-24f2nt-fund-sales</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_24F2NT">ALL_24F2NT</td><td>SEC Form 24F-2NT submission filter: &#x27;ALL_24F2NT&#x27; (both initial 24F-2NT and amended 24F-2NT/A), &#x27;INITIAL_24F2NT&#x27; (initial 24F-2NT filings only), or &#x27;AMENDED_24F2NTA&#x27; (amended 24F-2NT/A filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional full-text EFTS search query (e.g., &#x27;ETF&#x27;, &#x27;Treasury&#x27;, &#x27;Index&#x27;, &#x27;Growth&#x27;, or fund family name). Leave blank to stream all recent filings.</td></tr>
+<tr><td class="cell-mono">issuerFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against the investment company name (companyName / XML &lt;nameOfIssuer&gt;, e.g., &#x27;BlackRock&#x27;, &#x27;Vanguard&#x27;, &#x27;Allspring&#x27;).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="90d">90d</td><td>Lookback window from today (UTC) for SEC EDGAR Form 24F-2NT filing dates.</td></tr>
+<tr><td class="cell-mono">minNetSalesUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum net sales in USD (&lt;item5&gt;/&lt;netSales&gt;). When greater than 0, filings with null or lower netSalesUsd are excluded.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized SEC Form 24F-2NT records to push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-24f2nt-fund-sales straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form 24F-2NT Mutual Fund &amp; ETF Sales API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-24f2nt-fund-sales" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 198 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-485bpos-etf-prospectuses.html">SEC Form 485BPOS ETF &amp; Mutual Fund Prospectuses API</a></h3>
+    <p>Extract live US SEC Form 485BPOS post-effective ETF and mutual fund prospectus filings with CIK, fund trust names, tickers, co-filing entities, file numbers, location codes, cover-page summaries, and ETF detection via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-485bpos-etf-prospectuses.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-485bpos-etf-prospectuses" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-n-cen-fund-census.html">SEC Form N-CEN Mutual Fund &amp; ETF Census API</a></h3>
+    <p>Extract mutual fund, ETF, closed-end fund, and UIT census data—series IDs, LEIs, CCOs, advisers, custodians, auditors, underwriters, transfer agents, and pricing services—from official US SEC EDGAR Form N-CEN and N-CEN/A XML filings.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-n-cen-fund-census.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-n-cen-fund-census" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-ncsr-fund-reports.html">SEC Form N-CSR &amp; N-CSRS Fund Shareholder Reports API</a></h3>
+    <p>Extract live US SEC Form N-CSR (annual) and N-CSRS (semi-annual) certified mutual fund and ETF shareholder reports from official SEC EDGAR EFTS and Archives with CIK, fund trust name, 811-* file numbers, period endings, and cover summaries.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-ncsr-fund-reports.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-ncsr-fund-reports" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 198 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001580642-26-008427",
+    "formType": "24F-2NT",
+    "cik": "0001587551",
+    "companyName": "Capitol Series Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 8,
+    "shareClassCount": 35,
+    "seriesNames": [
+      "FullerThaler Behavioral Small-Cap Equity Fund",
+      "FullerThaler Behavioral Small-Cap Growth Fund",
+      "FullerThaler Behavioral Mid-Cap Value Fund",
+      "FullerThaler Behavioral Micro-Cap Equity Fund",
+      "FullerThaler Behavioral Small-Mid Core Equity Fund",
+      "FullerThaler Behavioral Unconstrained Equity Fund",
+      "FullerThaler Behaviorial Mid-Cap Equity Fund",
+      "FullerThaler Behaviorial Growth ETF"
+    ],
+    "aggregateSalesUsd": 14930198844,
+    "aggregateRedemptionsUsd": 13125316517,
+    "netSalesUsd": 1804882327,
+    "registrationFeeDueUsd": 157024.76,
+    "totalFeeDueUsd": 157024.76,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1587551/000158064226008427/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001410368-26-133236",
+    "formType": "24F-2NT",
+    "cik": "0001081400",
+    "companyName": "Allspring Funds Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Charlotte",
+    "issuerState": "NC",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 10,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Allspring Common Stock Fund",
+      "Allspring Diversified Capital Builder Fund",
+      "Allspring Opportunity Fund",
+      "Allspring Index Asset Allocation Fund",
+      "Allspring Diversified Income Builder Fund",
+      "Allspring Managed Account CoreBuilder Shares - Series SP",
+      "Allspring Income Plus Fund",
+      "Allspring Mid Cap Growth Fund",
+      "Allspring SMID Cap Growth Fund",
+      "Allspring Special Mid Cap Value Fund"
+    ],
+    "aggregateSalesUsd": 5114664438,
+    "aggregateRedemptionsUsd": 6087433562,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1081400/000141036826133236/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001410368-26-133235",
+    "formType": "24F-2NT",
+    "cik": "0001611331",
+    "companyName": "Allspring Exchange-Traded Funds Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Charlotte",
+    "issuerState": "NC",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 2,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Allspring SMID Core ETF",
+      "Allspring Income Plus ETF"
+    ],
+    "aggregateSalesUsd": 269186398,
+    "aggregateRedemptionsUsd": 41841992,
+    "netSalesUsd": 227344406,
+    "registrationFeeDueUsd": 19778.96,
+    "totalFeeDueUsd": 19778.96,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1611331/000141036826133235/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001410368-26-132792",
+    "formType": "24F-2NT",
+    "cik": "0001668512",
+    "companyName": "Guardian Variable Products Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "New York",
+    "issuerState": "NY",
+    "fiscalYearEnd": "2026-12-04",
+    "seriesCount": 21,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Guardian Large Cap Fundamental Growth VIP Fund",
+      "Guardian International Equity VIP Fund",
+      "Guardian Core Plus Fixed Income VIP Fund",
+      "Guardian Integrated Research VIP Fund",
+      "Guardian Diversified Research VIP Fund",
+      "Guardian Large Cap Disciplined Value VIP Fund",
+      "Guardian Growth & Income VIP Fund",
+      "Guardian Mid Cap Traditional Growth VIP Fund",
+      "Guardian Mid Cap Relative Value VIP Fund",
+      "Guardian International Growth VIP Fund",
+      "Guardian Small Cap Value Diversified VIP Fund",
+      "Guardian Global Utilities VIP Fund",
+      "Guardian Multi-Sector Bond VIP Fund",
+      "Guardian Total Return Bond VIP Fund",
+      "Guardian U.S. Government/Credit VIP Fund"
+    ],
+    "aggregateSalesUsd": 0,
+    "aggregateRedemptionsUsd": 0,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1668512/000141036826132792/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-130432",
+    "formType": "24F-2NT",
+    "cik": "0002000645",
+    "companyName": "XAI CLO & Income Opportunities Fund",
+    "investmentCompanyType": "N-2",
+    "issuerCity": "Chicago",
+    "issuerState": "IL",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 3155101,
+    "aggregateRedemptionsUsd": 7516351,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2000645/000121390026130432/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-501013",
+    "formType": "24F-2NT",
+    "cik": "0000883676",
+    "companyName": "AB Global Bond Fund, Inc.",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "New York",
+    "issuerState": "NY",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 1,
+    "shareClassCount": 7,
+    "seriesNames": [
+      "AB GLOBAL BOND FUND, INC."
+    ],
+    "aggregateSalesUsd": 2044102625,
+    "aggregateRedemptionsUsd": 1077619958,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/883676/000119312526501013/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000940400-26-049668",
+    "formType": "24F-2NT",
+    "cik": "0001969674",
+    "companyName": "2023 ETF Series Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Milwaukee",
+    "issuerState": "WI",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 2,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Transamerica Bond Active ETF",
+      "Transamerica Large Value ETF"
+    ],
+    "aggregateSalesUsd": 322370338,
+    "aggregateRedemptionsUsd": 6508501,
+    "netSalesUsd": 315861837,
+    "registrationFeeDueUsd": 27479.98,
+    "totalFeeDueUsd": 27479.98,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1969674/000094040026049668/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000932101-26-000011",
+    "formType": "24F-2NT",
+    "cik": "0000932101",
+    "companyName": "PUTNAM INVESTMENT FUNDS",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Boston",
+    "issuerState": "MA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 1,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Putnam Government Money Market Fund"
+    ],
+    "aggregateSalesUsd": 5204984018,
+    "aggregateRedemptionsUsd": 4822200337,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/932101/000093210126000011/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000914209-26-000006",
+    "formType": "24F-2NT",
+    "cik": "0000914209",
+    "companyName": "PUTNAM ASSET ALLOCATION FUNDS",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Boston",
+    "issuerState": "MA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 3,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Franklin Dynamic Asset Allocation Balanced Fund",
+      "Franklin Dynamic Asset Allocation Conservative Fund",
+      "Franklin Dynamic Asset Allocation Growth Fund"
+    ],
+    "aggregateSalesUsd": 3461204546,
+    "aggregateRedemptionsUsd": 1582774475,
+    "netSalesUsd": 139956124,
+    "registrationFeeDueUsd": 12176.18,
+    "totalFeeDueUsd": 12176.18,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/914209/000091420926000006/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000894189-26-032730",
+    "formType": "24F-2NT",
+    "cik": "0001027596",
+    "companyName": "ADVISORS SERIES TRUST",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Milwaukee",
+    "issuerState": "WI",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 8,
+    "shareClassCount": 0,
+    "seriesNames": [
+      "Chase Growth Fund",
+      "Poplar Forest Cornerstone Fund",
+      "Poplar Forest Partners Fund",
+      "Scharf ETF",
+      "Scharf Multi-Asset Opportunity Fund",
+      "Scharf Global Opportunity ETF",
+      "Shenkman Capital Floating Rate High Income Fund",
+      "Shenkman Capital Short Duration High Income Fund"
+    ],
+    "aggregateSalesUsd": 2273037819,
+    "aggregateRedemptionsUsd": 1459111940,
+    "netSalesUsd": 886730360,
+    "registrationFeeDueUsd": 77145.55,
+    "totalFeeDueUsd": 77145.55,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1027596/000089418926032730/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000836622-26-000003",
+    "formType": "24F-2NT",
+    "cik": "0000836622",
+    "companyName": "PUTNAM DIVERSIFIED INCOME TRUST",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Boston",
+    "issuerState": "MA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 365236521,
+    "aggregateRedemptionsUsd": 302562218,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/836622/000083662226000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000805650-26-000007",
+    "formType": "24F-2NT",
+    "cik": "0000805650",
+    "companyName": "FRANKLIN MANAGED TRUST",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "San Mateo",
+    "issuerState": "CA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 6928236724,
+    "aggregateRedemptionsUsd": 8049342691,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/805650/000080565026000007/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000798523-26-000002",
+    "formType": "24F-2NT",
+    "cik": "0000798523",
+    "companyName": "FRANKLIN NEW YORK TAX FREE TRUST",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "San Mateo",
+    "issuerState": "MA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 87259155,
+    "aggregateRedemptionsUsd": 87857548,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/798523/000079852326000002/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000732337-26-000003",
+    "formType": "24F-2NT",
+    "cik": "0000732337",
+    "companyName": "PUTNAM MORTGAGE SECURITIES FUND",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Boston",
+    "issuerState": "MA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 46895343,
+    "aggregateRedemptionsUsd": 91907299,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/732337/000073233726000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000081248-26-000003",
+    "formType": "24F-2NT",
+    "cik": "0000081248",
+    "companyName": "PUTNAM MONEY MARKET FUND",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Boston",
+    "issuerState": "MA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 591504348,
+    "aggregateRedemptionsUsd": 478067700,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/81248/000008124826000003/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000038721-26-000005",
+    "formType": "24F-2NT",
+    "cik": "0000038721",
+    "companyName": "Franklin Custodian Funds",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "San Mateo",
+    "issuerState": "CA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 31422139693,
+    "aggregateRedemptionsUsd": 30800116595,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/38721/000003872126000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0000002768-26-000005",
+    "formType": "24F-2NT",
+    "cik": "0000002768",
+    "companyName": "Franklin High Income Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "San Mateo",
+    "issuerState": "CA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 743361397,
+    "aggregateRedemptionsUsd": 668593724,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-17",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/2768/000000276826000005/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001829126-26-013497",
+    "formType": "24F-2NT",
+    "cik": "0001492374",
+    "companyName": "Destra Investment Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Bozeman",
+    "issuerState": "MT",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 1,
+    "shareClassCount": 3,
+    "seriesNames": [
+      "Destra Flaherty & Crumrine Preferred and Income Fund"
+    ],
+    "aggregateSalesUsd": 53049051,
+    "aggregateRedemptionsUsd": 71215357,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1492374/000182912626013497/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008414",
+    "formType": "24F-2NT",
+    "cik": "0001314414",
+    "companyName": "Northern Lights Fund Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 8,
+    "shareClassCount": 28,
+    "seriesNames": [
+      "Ocean Park Tactical All Asset Fund",
+      "Ocean Park Tactical Core Income Fund",
+      "Ocean Park Tactical Municipal Fund",
+      "Ocean Park Tactical Core Growth Fund",
+      "Ocean Park Tactical Bond Fund",
+      "Ocean Park Tactical Risk Spectrum 50 Fund",
+      "Ocean Park Tactical Risk Spectrum 30 Fund",
+      "Ocean Park Tactical Risk Spectrum 70 Fund"
+    ],
+    "aggregateSalesUsd": 886044791,
+    "aggregateRedemptionsUsd": 1877737363,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226008414/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008413",
+    "formType": "24F-2NT",
+    "cik": "0001314414",
+    "companyName": "Northern Lights Fund Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 2,
+    "shareClassCount": 5,
+    "seriesNames": [
+      "Deer Park Total Return Credit Fund",
+      "Princeton Premium Fund"
+    ],
+    "aggregateSalesUsd": 138734708,
+    "aggregateRedemptionsUsd": 194520322,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226008413/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008412",
+    "formType": "24F-2NT",
+    "cik": "0001314414",
+    "companyName": "Northern Lights Fund Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 2,
+    "shareClassCount": 6,
+    "seriesNames": [
+      "Grant Park Multi Alternative Strategies Fund",
+      "Grant Park Dynamic Allocation Fund"
+    ],
+    "aggregateSalesUsd": 109696895,
+    "aggregateRedemptionsUsd": 80209711,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226008412/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008407",
+    "formType": "24F-2NT",
+    "cik": "0001767074",
+    "companyName": "CIM Real Assets & Credit Fund",
+    "investmentCompanyType": "N-2",
+    "issuerCity": "Los Angeles",
+    "issuerState": "CA",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 17057066,
+    "aggregateRedemptionsUsd": 49560977,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1767074/000158064226008407/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008392",
+    "formType": "24F-2NT",
+    "cik": "0001997375",
+    "companyName": "XD Fund Trust",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 0,
+    "shareClassCount": 0,
+    "seriesNames": [],
+    "aggregateSalesUsd": 624008,
+    "aggregateRedemptionsUsd": 445892,
+    "netSalesUsd": 0,
+    "registrationFeeDueUsd": 0,
+    "totalFeeDueUsd": 0,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1997375/000158064226008392/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008391",
+    "formType": "24F-2NT",
+    "cik": "0001537140",
+    "companyName": "Northern Lights Fund Trust III",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 1,
+    "shareClassCount": 2,
+    "seriesNames": [
+      "ABS Insights Emerging Markets Fund"
+    ],
+    "aggregateSalesUsd": 8844373,
+    "aggregateRedemptionsUsd": 1261,
+    "netSalesUsd": 8843112,
+    "registrationFeeDueUsd": 769.35,
+    "totalFeeDueUsd": 769.35,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1537140/000158064226008391/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  },
+  {
+    "accessionNumber": "0001580642-26-008390",
+    "formType": "24F-2NT",
+    "cik": "0001537140",
+    "companyName": "Northern Lights Fund Trust III",
+    "investmentCompanyType": "N-1A",
+    "issuerCity": "Cincinnati",
+    "issuerState": "OH",
+    "fiscalYearEnd": "2026-09-30",
+    "seriesCount": 1,
+    "shareClassCount": 1,
+    "seriesNames": [
+      "Persimmon Long/Short Fund"
+    ],
+    "aggregateSalesUsd": 4447746,
+    "aggregateRedemptionsUsd": 1878065,
+    "netSalesUsd": 2569681,
+    "registrationFeeDueUsd": 223.56,
+    "totalFeeDueUsd": 223.56,
+    "fileDate": "2026-12-16",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1537140/000158064226008390/primary_doc.xml",
+    "scrapedAt": "2026-12-17T19:51:41.351130+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-24f2nt-fund-sales-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

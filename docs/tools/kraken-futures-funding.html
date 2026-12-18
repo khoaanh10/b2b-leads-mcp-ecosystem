@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kraken Futures Perpetual Funding Rates, OI &amp; Basis API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/kraken-futures-funding.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kraken Futures Perpetual Funding Rates, OI &amp; Basis API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/kraken-futures-funding.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kraken Futures Perpetual Funding Rates, OI &amp; Basis API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kraken Futures Perpetual Funding Rates, OI & Basis API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/kraken-futures-funding.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/kraken-futures-funding"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Kraken Futures Perpetual Funding Rates, OI & Basis API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect Kraken Futures Perpetual Funding Rates, OI & Basis API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/kraken-futures-funding straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">96 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>kraken-futures-funding</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">Kraken Futures Perpetual Funding Rates, OI &amp; Basis API</h1>
+      <p class="hero-subtitle">Extract live Kraken Futures perpetual and dated contract tickers, funding rates, funding predictions, mark-index basis in basis points (markIndexBasisBps), open interest, VWAP, and 24-hour USD quote volume directly from the official zero-auth Kraken Futures v3 Public REST API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/kraken-futures-funding" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/kraken-futures-funding</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Perpetual &amp; Dated Contract Screening — Filter PF_* perpetual swaps or dated MONTH/QUARTER contracts by contractTag, quoteFilter (e.g., USD), excludeSuspended, and minVolumeQuoteUsd.</li><li>Mark-Index Basis Computation (bps) — Automatically calculates markIndexBasisBps = round((markPrice - indexPrice) / indexPrice * 10000, 4) to surface spot-to-futures premium/discount.</li><li>Full Funding &amp; Carry Telemetry — Preserves exact floating-point precision on fundingRate, fundingRatePrediction, and relativeFundingRate (and cleanly nulls funding on dated contracts).</li><li>Quant Ranking &amp; Carry Sorting — Sort contracts by VOLUME_QUOTE_DESC, ABS_FUNDING_DESC (carry/arbitrage screening), or OPEN_INTEREST_DESC before slicing to maxRecords.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/kraken-futures-funding</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>symbol</th><th>lastPrice</th><th>markIndexBasisBps</th><th>fundingRate</th><th>fundingRatePrediction</th><th>openInterest</th><th>volumeQuoteUsd</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="PF_XBTUSD">PF_XBTUSD</td><td class="cell-truncate" title="46234.0">46234.0</td><td class="cell-truncate" title="0.5622">0.5622</td><td class="cell-truncate" title="-0.00764882948475">-0.00764882948475</td><td class="cell-truncate" title="0.21921009194159874">0.21921009194159874</td><td class="cell-truncate" title="3039.6001">3039.6001</td><td class="cell-truncate" title="576079603.7986">576079603.7986</td></tr>
+<tr><td class="cell-truncate" title="PF_ETHUSD">PF_ETHUSD</td><td class="cell-truncate" title="1491.1">1491.1</td><td class="cell-truncate" title="0.8061">0.8061</td><td class="cell-truncate" title="0.00759987695175">0.00759987695175</td><td class="cell-truncate" title="0.00623465016525">0.00623465016525</td><td class="cell-truncate" title="24502.124">24502.124</td><td class="cell-truncate" title="197193278.7886">197193278.7886</td></tr>
+<tr><td class="cell-truncate" title="PF_SOLUSD">PF_SOLUSD</td><td class="cell-truncate" title="58.32">58.32</td><td class="cell-truncate" title="1.642">1.642</td><td class="cell-truncate" title="0.00027204318775">0.00027204318775</td><td class="cell-truncate" title="0.000835005031">0.000835005031</td><td class="cell-truncate" title="320052.73">320052.73</td><td class="cell-truncate" title="45494994.1641">45494994.1641</td></tr>
+<tr><td class="cell-truncate" title="PF_HYPEUSD">PF_HYPEUSD</td><td class="cell-truncate" title="66.288">66.288</td><td class="cell-truncate" title="5.802">5.802</td><td class="cell-truncate" title="0.004642215464837478">0.004642215464837478</td><td class="cell-truncate" title="0.003940965263093311">0.003940965263093311</td><td class="cell-truncate" title="218993.0">218993.0</td><td class="cell-truncate" title="33940284.5117">33940284.5117</td></tr>
+<tr><td class="cell-truncate" title="PF_ZECUSD">PF_ZECUSD</td><td class="cell-truncate" title="674.85">674.85</td><td class="cell-truncate" title="-0.9052">-0.9052</td><td class="cell-truncate" title="0.00120102675009">0.00120102675009</td><td class="cell-truncate" title="0.007451084272949392">0.007451084272949392</td><td class="cell-truncate" title="12753.85">12753.85</td><td class="cell-truncate" title="22662471.5415">22662471.5415</td></tr>
+<tr><td class="cell-truncate" title="PF_ANTXUSD">PF_ANTXUSD</td><td class="cell-truncate" title="135.57">135.57</td><td class="cell-truncate" title="-1.4919">-1.4919</td><td class="cell-truncate" title="-0.004882800556583289">-0.004882800556583289</td><td class="cell-truncate" title="-0.007689476175750045">-0.007689476175750045</td><td class="cell-truncate" title="20922.59">20922.59</td><td class="cell-truncate" title="11962875.7569">11962875.7569</td></tr>
+<tr><td class="cell-truncate" title="PF_XRPUSD">PF_XRPUSD</td><td class="cell-truncate" title="0.7774">0.7774</td><td class="cell-truncate" title="0.6401">0.6401</td><td class="cell-truncate" title="3.21536645575e-05">3.21536645575e-05</td><td class="cell-truncate" title="1.751602802625e-05">1.751602802625e-05</td><td class="cell-truncate" title="10351721.0">10351721.0</td><td class="cell-truncate" title="9876720.3204">9876720.3204</td></tr>
+<tr><td class="cell-truncate" title="PF_NVDAXUSD">PF_NVDAXUSD</td><td class="cell-truncate" title="136.62">136.62</td><td class="cell-truncate" title="2.0431">2.0431</td><td class="cell-truncate" title="0.003102663159416621">0.003102663159416621</td><td class="cell-truncate" title="0.005244154929">0.005244154929</td><td class="cell-truncate" title="34007.86">34007.86</td><td class="cell-truncate" title="8355855.1759">8355855.1759</td></tr>
+<tr><td class="cell-truncate" title="PF_ADAUSD">PF_ADAUSD</td><td class="cell-truncate" title="0.13006">0.13006</td><td class="cell-truncate" title="4.6113">4.6113</td><td class="cell-truncate" title="1.808325396042e-06">1.808325396042e-06</td><td class="cell-truncate" title="3.869306814325e-06">3.869306814325e-06</td><td class="cell-truncate" title="28346082.0">28346082.0</td><td class="cell-truncate" title="8050815.16797">8050815.16797</td></tr>
+<tr><td class="cell-truncate" title="PF_NEARUSD">PF_NEARUSD</td><td class="cell-truncate" title="2.3552">2.3552</td><td class="cell-truncate" title="2.8003">2.8003</td><td class="cell-truncate" title="4.3817470964166e-05">4.3817470964166e-05</td><td class="cell-truncate" title="3.30361332e-05">3.30361332e-05</td><td class="cell-truncate" title="1107246.0">1107246.0</td><td class="cell-truncate" title="6384255.6522">6384255.6522</td></tr>
+<tr><td class="cell-truncate" title="PF_DOGEUSD">PF_DOGEUSD</td><td class="cell-truncate" title="0.04757">0.04757</td><td class="cell-truncate" title="2.9867">2.9867</td><td class="cell-truncate" title="7.33979084533e-07">7.33979084533e-07</td><td class="cell-truncate" title="1.219013823912e-06">1.219013823912e-06</td><td class="cell-truncate" title="65134072.0">65134072.0</td><td class="cell-truncate" title="6342708.17827">6342708.17827</td></tr>
+<tr><td class="cell-truncate" title="PF_TAOUSD">PF_TAOUSD</td><td class="cell-truncate" title="163.71">163.71</td><td class="cell-truncate" title="1.3558">1.3558</td><td class="cell-truncate" title="-0.005444660499333387">-0.005444660499333387</td><td class="cell-truncate" title="-0.002357553111129112">-0.002357553111129112</td><td class="cell-truncate" title="17113.66">17113.66</td><td class="cell-truncate" title="6135537.7868">6135537.7868</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;symbol&quot;: &quot;PF_XBTUSD&quot;,
+    &quot;pair&quot;: &quot;XBT:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 46234.0,
+    &quot;markPrice&quot;: 46231.16885864319,
+    &quot;indexPrice&quot;: 46228.57,
+    &quot;markIndexBasisBps&quot;: 0.5622,
+    &quot;bidPrice&quot;: 46229.0,
+    &quot;askPrice&quot;: 46230.0,
+    &quot;vwap24h&quot;: 44867.29587769831,
+    &quot;change24hPct&quot;: 8.26,
+    &quot;fundingRate&quot;: -0.00764882948475,
+    &quot;fundingRatePrediction&quot;: 0.21921009194159874,
+    &quot;relativeFundingRate&quot;: -1.672875e-07,
+    &quot;openInterest&quot;: 3039.6001,
+    &quot;volume24h&quot;: 12839.6328,
+    &quot;volumeQuoteUsd&quot;: 576079603.7986,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_XBTUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_ETHUSD&quot;,
+    &quot;pair&quot;: &quot;ETH:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 1491.1,
+    &quot;markPrice&quot;: 1491.00017523166,
+    &quot;indexPrice&quot;: 1490.88,
+    &quot;markIndexBasisBps&quot;: 0.8061,
+    &quot;bidPrice&quot;: 1490.9,
+    &quot;askPrice&quot;: 1491.0,
+    &quot;vwap24h&quot;: 1424.9868631432103,
+    &quot;change24hPct&quot;: 13.43,
+    &quot;fundingRate&quot;: 0.00759987695175,
+    &quot;fundingRatePrediction&quot;: 0.00623465016525,
+    &quot;relativeFundingRate&quot;: 5.137725e-06,
+    &quot;openInterest&quot;: 24502.124,
+    &quot;volume24h&quot;: 138382.524,
+    &quot;volumeQuoteUsd&quot;: 197193278.7886,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_ETHUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_SOLUSD&quot;,
+    &quot;pair&quot;: &quot;SOL:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 58.32,
+    &quot;markPrice&quot;: 58.32957600716,
+    &quot;indexPrice&quot;: 58.32,
+    &quot;markIndexBasisBps&quot;: 1.642,
+    &quot;bidPrice&quot;: 58.32,
+    &quot;askPrice&quot;: 58.33,
+    &quot;vwap24h&quot;: 55.734823981391294,
+    &quot;change24hPct&quot;: 9.85,
+    &quot;fundingRate&quot;: 0.00027204318775,
+    &quot;fundingRatePrediction&quot;: 0.000835005031,
+    &quot;relativeFundingRate&quot;: 4.7246125e-06,
+    &quot;openInterest&quot;: 320052.73,
+    &quot;volume24h&quot;: 816275.91,
+    &quot;volumeQuoteUsd&quot;: 45494994.1641,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_SOLUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_HYPEUSD&quot;,
+    &quot;pair&quot;: &quot;HYPE:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 66.288,
+    &quot;markPrice&quot;: 66.33396495983,
+    &quot;indexPrice&quot;: 66.2955,
+    &quot;markIndexBasisBps&quot;: 5.802,
+    &quot;bidPrice&quot;: 66.315,
+    &quot;askPrice&quot;: 66.356,
+    &quot;vwap24h&quot;: 65.08338909358046,
+    &quot;change24hPct&quot;: 6.26,
+    &quot;fundingRate&quot;: 0.004642215464837478,
+    &quot;fundingRatePrediction&quot;: 0.003940965263093311,
+    &quot;relativeFundingRate&quot;: 7.0136708333333e-05,
+    &quot;openInterest&quot;: 218993.0,
+    &quot;volume24h&quot;: 521489.2,
+    &quot;volumeQuoteUsd&quot;: 33940284.5117,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_HYPEUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_ZECUSD&quot;,
+    &quot;pair&quot;: &quot;ZEC:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 674.85,
+    &quot;markPrice&quot;: 675.21157545196,
+    &quot;indexPrice&quot;: 675.2727,
+    &quot;markIndexBasisBps&quot;: -0.9052,
+    &quot;bidPrice&quot;: 675.22,
+    &quot;askPrice&quot;: 675.49,
+    &quot;vwap24h&quot;: 652.471391745899,
+    &quot;change24hPct&quot;: 11.59,
+    &quot;fundingRate&quot;: 0.00120102675009,
+    &quot;fundingRatePrediction&quot;: 0.007451084272949392,
+    &quot;relativeFundingRate&quot;: 1.8186375e-06,
+    &quot;openInterest&quot;: 12753.85,
+    &quot;volume24h&quot;: 34733.28,
+    &quot;volumeQuoteUsd&quot;: 22662471.5415,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_ZECUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_ANTXUSD&quot;,
+    &quot;pair&quot;: &quot;ANTx:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 135.57,
+    &quot;markPrice&quot;: 135.51977834097,
+    &quot;indexPrice&quot;: 135.54,
+    &quot;markIndexBasisBps&quot;: -1.4919,
+    &quot;bidPrice&quot;: 135.48,
+    &quot;askPrice&quot;: 135.57,
+    &quot;vwap24h&quot;: 133.48335543461874,
+    &quot;change24hPct&quot;: 2.85,
+    &quot;fundingRate&quot;: -0.004882800556583289,
+    &quot;fundingRatePrediction&quot;: -0.007689476175750045,
+    &quot;relativeFundingRate&quot;: -3.6327658333333e-05,
+    &quot;openInterest&quot;: 20922.59,
+    &quot;volume24h&quot;: 89620.73,
+    &quot;volumeQuoteUsd&quot;: 11962875.7569,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_ANTXUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_XRPUSD&quot;,
+    &quot;pair&quot;: &quot;XRP:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 0.7774,
+    &quot;markPrice&quot;: 0.77754976747,
+    &quot;indexPrice&quot;: 0.7775,
+    &quot;markIndexBasisBps&quot;: 0.6401,
+    &quot;bidPrice&quot;: 0.7774,
+    &quot;askPrice&quot;: 0.7775,
+    &quot;vwap24h&quot;: 0.752941530944166,
+    &quot;change24hPct&quot;: 8.55,
+    &quot;fundingRate&quot;: 3.21536645575e-05,
+    &quot;fundingRatePrediction&quot;: 1.751602802625e-05,
+    &quot;relativeFundingRate&quot;: 4.17471625e-05,
+    &quot;openInterest&quot;: 10351721.0,
+    &quot;volume24h&quot;: 13117513.0,
+    &quot;volumeQuoteUsd&quot;: 9876720.3204,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_XRPUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_NVDAXUSD&quot;,
+    &quot;pair&quot;: &quot;NVDAx:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 136.62,
+    &quot;markPrice&quot;: 136.58790000567,
+    &quot;indexPrice&quot;: 136.56,
+    &quot;markIndexBasisBps&quot;: 2.0431,
+    &quot;bidPrice&quot;: 136.56,
+    &quot;askPrice&quot;: 136.67,
+    &quot;vwap24h&quot;: 129.29084346098213,
+    &quot;change24hPct&quot;: 13.65,
+    &quot;fundingRate&quot;: 0.003102663159416621,
+    &quot;fundingRatePrediction&quot;: 0.005244154929,
+    &quot;relativeFundingRate&quot;: 2.2736795833333e-05,
+    &quot;openInterest&quot;: 34007.86,
+    &quot;volume24h&quot;: 64628.36,
+    &quot;volumeQuoteUsd&quot;: 8355855.1759,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_NVDAXUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_ADAUSD&quot;,
+    &quot;pair&quot;: &quot;ADA:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 0.13006,
+    &quot;markPrice&quot;: 0.13010896885,
+    &quot;indexPrice&quot;: 0.130049,
+    &quot;markIndexBasisBps&quot;: 4.6113,
+    &quot;bidPrice&quot;: 0.13007,
+    &quot;askPrice&quot;: 0.13012,
+    &quot;vwap24h&quot;: 0.1251037096886151,
+    &quot;change24hPct&quot;: 10.83,
+    &quot;fundingRate&quot;: 1.808325396042e-06,
+    &quot;fundingRatePrediction&quot;: 3.869306814325e-06,
+    &quot;relativeFundingRate&quot;: 1.3980095833333e-05,
+    &quot;openInterest&quot;: 28346082.0,
+    &quot;volume24h&quot;: 64353129.0,
+    &quot;volumeQuoteUsd&quot;: 8050815.16797,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_ADAUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_NEARUSD&quot;,
+    &quot;pair&quot;: &quot;NEAR:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 2.3552,
+    &quot;markPrice&quot;: 2.35455917099,
+    &quot;indexPrice&quot;: 2.3539,
+    &quot;markIndexBasisBps&quot;: 2.8003,
+    &quot;bidPrice&quot;: 2.3547,
+    &quot;askPrice&quot;: 2.3564,
+    &quot;vwap24h&quot;: 2.2688773779167892,
+    &quot;change24hPct&quot;: 10.11,
+    &quot;fundingRate&quot;: 4.3817470964166e-05,
+    &quot;fundingRatePrediction&quot;: 3.30361332e-05,
+    &quot;relativeFundingRate&quot;: 1.8820320833333e-05,
+    &quot;openInterest&quot;: 1107246.0,
+    &quot;volume24h&quot;: 2813839.0,
+    &quot;volumeQuoteUsd&quot;: 6384255.6522,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_NEARUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_DOGEUSD&quot;,
+    &quot;pair&quot;: &quot;DOGE:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 0.04757,
+    &quot;markPrice&quot;: 0.04757520483,
+    &quot;indexPrice&quot;: 0.047561,
+    &quot;markIndexBasisBps&quot;: 2.9867,
+    &quot;bidPrice&quot;: 0.04757,
+    &quot;askPrice&quot;: 0.04758,
+    &quot;vwap24h&quot;: 0.0455908593723949,
+    &quot;change24hPct&quot;: 11.33,
+    &quot;fundingRate&quot;: 7.33979084533e-07,
+    &quot;fundingRatePrediction&quot;: 1.219013823912e-06,
+    &quot;relativeFundingRate&quot;: 1.5569866666667e-05,
+    &quot;openInterest&quot;: 65134072.0,
+    &quot;volume24h&quot;: 139122365.0,
+    &quot;volumeQuoteUsd&quot;: 6342708.17827,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_DOGEUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_TAOUSD&quot;,
+    &quot;pair&quot;: &quot;TAO:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 163.71,
+    &quot;markPrice&quot;: 163.82920931387,
+    &quot;indexPrice&quot;: 163.807,
+    &quot;markIndexBasisBps&quot;: 1.3558,
+    &quot;bidPrice&quot;: 163.81,
+    &quot;askPrice&quot;: 163.91,
+    &quot;vwap24h&quot;: 155.7226097989286,
+    &quot;change24hPct&quot;: 11.68,
+    &quot;fundingRate&quot;: -0.005444660499333387,
+    &quot;fundingRatePrediction&quot;: -0.002357553111129112,
+    &quot;relativeFundingRate&quot;: -3.3842991666667e-05,
+    &quot;openInterest&quot;: 17113.66,
+    &quot;volume24h&quot;: 39400.43,
+    &quot;volumeQuoteUsd&quot;: 6135537.7868,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_TAOUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_RIVERUSD&quot;,
+    &quot;pair&quot;: &quot;RIVER:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 1.0532,
+    &quot;markPrice&quot;: 1.05558035923,
+    &quot;indexPrice&quot;: 1.0557,
+    &quot;markIndexBasisBps&quot;: -1.1333,
+    &quot;bidPrice&quot;: 1.0539,
+    &quot;askPrice&quot;: 1.057,
+    &quot;vwap24h&quot;: 0.9258058708943342,
+    &quot;change24hPct&quot;: 30.91,
+    &quot;fundingRate&quot;: 7.2116754030666e-05,
+    &quot;fundingRatePrediction&quot;: 0.000150656010149167,
+    &quot;relativeFundingRate&quot;: 7.2729133333333e-05,
+    &quot;openInterest&quot;: 348193.3,
+    &quot;volume24h&quot;: 5663813.4,
+    &quot;volumeQuoteUsd&quot;: 5243591.69737,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_RIVERUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_ENAUSD&quot;,
+    &quot;pair&quot;: &quot;ENA:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 0.11826,
+    &quot;markPrice&quot;: 0.1183268228,
+    &quot;indexPrice&quot;: 0.118266,
+    &quot;markIndexBasisBps&quot;: 5.1429,
+    &quot;bidPrice&quot;: 0.11827,
+    &quot;askPrice&quot;: 0.11834,
+    &quot;vwap24h&quot;: 0.1101935907294554,
+    &quot;change24hPct&quot;: 22.57,
+    &quot;fundingRate&quot;: 9.011739424e-06,
+    &quot;fundingRatePrediction&quot;: 7.026219844125e-06,
+    &quot;relativeFundingRate&quot;: 7.7062933333333e-05,
+    &quot;openInterest&quot;: 20693565.0,
+    &quot;volume24h&quot;: 42602934.0,
+    &quot;volumeQuoteUsd&quot;: 4694570.27307,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_ENAUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_LTCUSD&quot;,
+    &quot;pair&quot;: &quot;LTC:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 41.13,
+    &quot;markPrice&quot;: 41.15441499229,
+    &quot;indexPrice&quot;: 41.1465,
+    &quot;markIndexBasisBps&quot;: 1.9236,
+    &quot;bidPrice&quot;: 41.14,
+    &quot;askPrice&quot;: 41.17,
+    &quot;vwap24h&quot;: 40.64608197369971,
+    &quot;change24hPct&quot;: 1.78,
+    &quot;fundingRate&quot;: 0.000959904515837486,
+    &quot;fundingRatePrediction&quot;: 4.92414243736e-07,
+    &quot;relativeFundingRate&quot;: 2.3204595833333e-05,
+    &quot;openInterest&quot;: 92825.64,
+    &quot;volume24h&quot;: 112691.51,
+    &quot;volumeQuoteUsd&quot;: 4580468.3532,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_LTCUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_PEPEUSD&quot;,
+    &quot;pair&quot;: &quot;PEPE:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 3.8659e-06,
+    &quot;markPrice&quot;: 3.86565e-06,
+    &quot;indexPrice&quot;: 3.86322e-06,
+    &quot;markIndexBasisBps&quot;: 6.2901,
+    &quot;bidPrice&quot;: 3.8639e-06,
+    &quot;askPrice&quot;: 3.8683e-06,
+    &quot;vwap24h&quot;: 3.7666227087e-06,
+    &quot;change24hPct&quot;: 8.8,
+    &quot;fundingRate&quot;: 2.3754326e-11,
+    &quot;fundingRatePrediction&quot;: 1.45827666e-10,
+    &quot;relativeFundingRate&quot;: 6.2467e-06,
+    &quot;openInterest&quot;: 393263542000.0,
+    &quot;volume24h&quot;: 984120892000.0,
+    &quot;volumeQuoteUsd&quot;: 3706812.099956,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_PEPEUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_LINKUSD&quot;,
+    &quot;pair&quot;: &quot;LINK:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 7.635,
+    &quot;markPrice&quot;: 7.63367351317,
+    &quot;indexPrice&quot;: 7.631,
+    &quot;markIndexBasisBps&quot;: 3.5035,
+    &quot;bidPrice&quot;: 7.633,
+    &quot;askPrice&quot;: 7.636,
+    &quot;vwap24h&quot;: 7.2739670207979765,
+    &quot;change24hPct&quot;: 13.19,
+    &quot;fundingRate&quot;: 8.1497123300003e-05,
+    &quot;fundingRatePrediction&quot;: 0.000102074807625,
+    &quot;relativeFundingRate&quot;: 1.0775766666667e-05,
+    &quot;openInterest&quot;: 354501.2,
+    &quot;volume24h&quot;: 463434.5,
+    &quot;volumeQuoteUsd&quot;: 3371007.2693,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_LINKUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_STRKUSD&quot;,
+    &quot;pair&quot;: &quot;STRK:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 0.04345,
+    &quot;markPrice&quot;: 0.0434199504,
+    &quot;indexPrice&quot;: 0.043418,
+    &quot;markIndexBasisBps&quot;: 0.4492,
+    &quot;bidPrice&quot;: 0.04338,
+    &quot;askPrice&quot;: 0.04341,
+    &quot;vwap24h&quot;: 0.0399026950416415,
+    &quot;change24hPct&quot;: 12.51,
+    &quot;fundingRate&quot;: -2.19345392675e-07,
+    &quot;fundingRatePrediction&quot;: 1.95647606875e-07,
+    &quot;relativeFundingRate&quot;: -5.033975e-06,
+    &quot;openInterest&quot;: 23142899.0,
+    &quot;volume24h&quot;: 83424685.0,
+    &quot;volumeQuoteUsd&quot;: 3328869.7645,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_STRKUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_SUIUSD&quot;,
+    &quot;pair&quot;: &quot;SUI:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 0.5791,
+    &quot;markPrice&quot;: 0.57937650707,
+    &quot;indexPrice&quot;: 0.579283,
+    &quot;markIndexBasisBps&quot;: 1.6142,
+    &quot;bidPrice&quot;: 0.5794,
+    &quot;askPrice&quot;: 0.5796,
+    &quot;vwap24h&quot;: 0.5491462072592442,
+    &quot;change24hPct&quot;: 12.05,
+    &quot;fundingRate&quot;: -7.17523766375e-07,
+    &quot;fundingRatePrediction&quot;: 9.360826430091e-06,
+    &quot;relativeFundingRate&quot;: -1.254041666667e-06,
+    &quot;openInterest&quot;: 4830790.0,
+    &quot;volume24h&quot;: 5993489.0,
+    &quot;volumeQuoteUsd&quot;: 3291301.7526,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_SUIUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  },
+  {
+    &quot;symbol&quot;: &quot;PF_XMRUSD&quot;,
+    &quot;pair&quot;: &quot;XMR:USD&quot;,
+    &quot;contractTag&quot;: &quot;perpetual&quot;,
+    &quot;suspended&quot;: false,
+    &quot;lastPrice&quot;: 357.14,
+    &quot;markPrice&quot;: 358.72900002268,
+    &quot;indexPrice&quot;: 357.71306,
+    &quot;markIndexBasisBps&quot;: 28.401,
+    &quot;bidPrice&quot;: 358.46,
+    &quot;askPrice&quot;: 359.04,
+    &quot;vwap24h&quot;: 350.97350868091917,
+    &quot;change24hPct&quot;: 3.67,
+    &quot;fundingRate&quot;: 0.000928428260757174,
+    &quot;fundingRatePrediction&quot;: 0.07045346194035,
+    &quot;relativeFundingRate&quot;: 2.640395833333e-06,
+    &quot;openInterest&quot;: 7662.42,
+    &quot;volume24h&quot;: 9310.65,
+    &quot;volumeQuoteUsd&quot;: 3267791.4986,
+    &quot;serverTime&quot;: &quot;2026-12-17T17:59:24.915Z&quot;,
+    &quot;krakenFuturesUrl&quot;: &quot;https://futures.kraken.com/trade/futures/PF_XMRUSD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:25.583521+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/kraken-futures-funding</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~kraken-futures-funding/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;contractTag&quot;: &quot;PERPETUAL&quot;, &quot;quoteFilter&quot;: &quot;USD&quot;, &quot;excludeSuspended&quot;: true, &quot;minVolumeQuoteUsd&quot;: 0, &quot;sortBy&quot;: &quot;VOLUME_QUOTE_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;contractTag&quot;: &quot;PERPETUAL&quot;,
+  &quot;quoteFilter&quot;: &quot;USD&quot;,
+  &quot;excludeSuspended&quot;: true,
+  &quot;minVolumeQuoteUsd&quot;: 0,
+  &quot;sortBy&quot;: &quot;VOLUME_QUOTE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/kraken-futures-funding&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;contractTag&quot;: &quot;PERPETUAL&quot;,
+  &quot;quoteFilter&quot;: &quot;USD&quot;,
+  &quot;excludeSuspended&quot;: true,
+  &quot;minVolumeQuoteUsd&quot;: 0,
+  &quot;sortBy&quot;: &quot;VOLUME_QUOTE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/kraken-futures-funding&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~kraken-futures-funding/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;contractTag&quot;: &quot;PERPETUAL&quot;,
+  &quot;quoteFilter&quot;: &quot;USD&quot;,
+  &quot;excludeSuspended&quot;: true,
+  &quot;minVolumeQuoteUsd&quot;: 0,
+  &quot;sortBy&quot;: &quot;VOLUME_QUOTE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run kraken-futures-funding&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~kraken-futures-funding/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;contractTag&quot;: &quot;PERPETUAL&quot;,
+      &quot;quoteFilter&quot;: &quot;USD&quot;,
+      &quot;excludeSuspended&quot;: true,
+      &quot;minVolumeQuoteUsd&quot;: 0,
+      &quot;sortBy&quot;: &quot;VOLUME_QUOTE_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/kraken-futures-funding&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>kraken-futures-funding</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">contractTag</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="PERPETUAL">PERPETUAL</td><td>Filter Kraken Futures contracts by instrument lifecycle tag: &#x27;PERPETUAL&#x27; (continuous perpetual swaps PF_*), &#x27;ALL&#x27; (all perpetual and dated expiries), &#x27;MONTH&#x27; (monthly expiries), or &#x27;QUARTER&#x27; (quarterly expiries).</td></tr>
+<tr><td class="cell-mono">quoteFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="USD">USD</td><td>Optional quote currency suffix filter matched against the contract pair (e.g., &#x27;USD&#x27; matches pairs ending with &#x27;:USD&#x27;). Leave empty (&#x27;&#x27;) to include all quote currencies.</td></tr>
+<tr><td class="cell-mono">excludeSuspended</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, excludes contracts marked as suspended by Kraken Futures. Disable to include suspended contracts.</td></tr>
+<tr><td class="cell-mono">minVolumeQuoteUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum 24-hour quote volume in USD (volumeQuote) required for a contract to be included. Set to 0 to include contracts of all volume levels.</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="VOLUME_QUOTE_DESC">VOLUME_QUOTE_DESC</td><td>Sort extracted futures contracts by 24h USD quote volume descending, absolute funding rate descending, or open interest descending.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized Kraken Futures contract records to extract and push to the dataset (1 to 500).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized Kraken Futures contract record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does Kraken Futures Perpetual Funding Rates, OI &amp; Basis API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect Kraken Futures Perpetual Funding Rates, OI &amp; Basis API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/kraken-futures-funding straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with Kraken Futures Perpetual Funding Rates, OI &amp; Basis API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/kraken-futures-funding" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 96 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="kraken-spot-markets.html">Kraken Pro Spot Orderbook, VWAP &amp; Volume API</a></h3>
+    <p>Extract live Kraken Pro spot trading pairs, top-of-book bid/ask spreads in basis points (spreadBps), 24h OHLCV, VWAP, trade counts, base/quote volume, and margin leverage limits directly from the official Kraken Spot Public REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="kraken-spot-markets.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/kraken-spot-markets" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="coinbase-spot-market.html">Coinbase Spot Market Data &amp; Volume API</a></h3>
+    <p>Extract live spot market listings, 24-hour OHLC pricing, 24h/30d spot and institutional RFQ volumes, and USD-normalized liquidity directly from the official Coinbase Exchange Public REST API with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="coinbase-spot-market.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/coinbase-spot-market" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-yields-tvl-intel.html">DefiLlama DeFi Protocols TVL &amp; Yield Pools API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1d/7d flows, audit counts, and cross-chain yield pool APY intelligence (base/reward yields, IL risk, stablecoin pools) directly from the official DefiLlama public JSON APIs with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-yields-tvl-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-yields-tvl-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 96 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "symbol": "PF_XBTUSD",
+    "pair": "XBT:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 46234.0,
+    "markPrice": 46231.16885864319,
+    "indexPrice": 46228.57,
+    "markIndexBasisBps": 0.5622,
+    "bidPrice": 46229.0,
+    "askPrice": 46230.0,
+    "vwap24h": 44867.29587769831,
+    "change24hPct": 8.26,
+    "fundingRate": -0.00764882948475,
+    "fundingRatePrediction": 0.21921009194159874,
+    "relativeFundingRate": -1.672875e-07,
+    "openInterest": 3039.6001,
+    "volume24h": 12839.6328,
+    "volumeQuoteUsd": 576079603.7986,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_XBTUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_ETHUSD",
+    "pair": "ETH:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 1491.1,
+    "markPrice": 1491.00017523166,
+    "indexPrice": 1490.88,
+    "markIndexBasisBps": 0.8061,
+    "bidPrice": 1490.9,
+    "askPrice": 1491.0,
+    "vwap24h": 1424.9868631432103,
+    "change24hPct": 13.43,
+    "fundingRate": 0.00759987695175,
+    "fundingRatePrediction": 0.00623465016525,
+    "relativeFundingRate": 5.137725e-06,
+    "openInterest": 24502.124,
+    "volume24h": 138382.524,
+    "volumeQuoteUsd": 197193278.7886,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_ETHUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_SOLUSD",
+    "pair": "SOL:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 58.32,
+    "markPrice": 58.32957600716,
+    "indexPrice": 58.32,
+    "markIndexBasisBps": 1.642,
+    "bidPrice": 58.32,
+    "askPrice": 58.33,
+    "vwap24h": 55.734823981391294,
+    "change24hPct": 9.85,
+    "fundingRate": 0.00027204318775,
+    "fundingRatePrediction": 0.000835005031,
+    "relativeFundingRate": 4.7246125e-06,
+    "openInterest": 320052.73,
+    "volume24h": 816275.91,
+    "volumeQuoteUsd": 45494994.1641,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_SOLUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_HYPEUSD",
+    "pair": "HYPE:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 66.288,
+    "markPrice": 66.33396495983,
+    "indexPrice": 66.2955,
+    "markIndexBasisBps": 5.802,
+    "bidPrice": 66.315,
+    "askPrice": 66.356,
+    "vwap24h": 65.08338909358046,
+    "change24hPct": 6.26,
+    "fundingRate": 0.004642215464837478,
+    "fundingRatePrediction": 0.003940965263093311,
+    "relativeFundingRate": 7.0136708333333e-05,
+    "openInterest": 218993.0,
+    "volume24h": 521489.2,
+    "volumeQuoteUsd": 33940284.5117,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_HYPEUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_ZECUSD",
+    "pair": "ZEC:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 674.85,
+    "markPrice": 675.21157545196,
+    "indexPrice": 675.2727,
+    "markIndexBasisBps": -0.9052,
+    "bidPrice": 675.22,
+    "askPrice": 675.49,
+    "vwap24h": 652.471391745899,
+    "change24hPct": 11.59,
+    "fundingRate": 0.00120102675009,
+    "fundingRatePrediction": 0.007451084272949392,
+    "relativeFundingRate": 1.8186375e-06,
+    "openInterest": 12753.85,
+    "volume24h": 34733.28,
+    "volumeQuoteUsd": 22662471.5415,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_ZECUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_ANTXUSD",
+    "pair": "ANTx:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 135.57,
+    "markPrice": 135.51977834097,
+    "indexPrice": 135.54,
+    "markIndexBasisBps": -1.4919,
+    "bidPrice": 135.48,
+    "askPrice": 135.57,
+    "vwap24h": 133.48335543461874,
+    "change24hPct": 2.85,
+    "fundingRate": -0.004882800556583289,
+    "fundingRatePrediction": -0.007689476175750045,
+    "relativeFundingRate": -3.6327658333333e-05,
+    "openInterest": 20922.59,
+    "volume24h": 89620.73,
+    "volumeQuoteUsd": 11962875.7569,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_ANTXUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_XRPUSD",
+    "pair": "XRP:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 0.7774,
+    "markPrice": 0.77754976747,
+    "indexPrice": 0.7775,
+    "markIndexBasisBps": 0.6401,
+    "bidPrice": 0.7774,
+    "askPrice": 0.7775,
+    "vwap24h": 0.752941530944166,
+    "change24hPct": 8.55,
+    "fundingRate": 3.21536645575e-05,
+    "fundingRatePrediction": 1.751602802625e-05,
+    "relativeFundingRate": 4.17471625e-05,
+    "openInterest": 10351721.0,
+    "volume24h": 13117513.0,
+    "volumeQuoteUsd": 9876720.3204,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_XRPUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_NVDAXUSD",
+    "pair": "NVDAx:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 136.62,
+    "markPrice": 136.58790000567,
+    "indexPrice": 136.56,
+    "markIndexBasisBps": 2.0431,
+    "bidPrice": 136.56,
+    "askPrice": 136.67,
+    "vwap24h": 129.29084346098213,
+    "change24hPct": 13.65,
+    "fundingRate": 0.003102663159416621,
+    "fundingRatePrediction": 0.005244154929,
+    "relativeFundingRate": 2.2736795833333e-05,
+    "openInterest": 34007.86,
+    "volume24h": 64628.36,
+    "volumeQuoteUsd": 8355855.1759,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_NVDAXUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_ADAUSD",
+    "pair": "ADA:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 0.13006,
+    "markPrice": 0.13010896885,
+    "indexPrice": 0.130049,
+    "markIndexBasisBps": 4.6113,
+    "bidPrice": 0.13007,
+    "askPrice": 0.13012,
+    "vwap24h": 0.1251037096886151,
+    "change24hPct": 10.83,
+    "fundingRate": 1.808325396042e-06,
+    "fundingRatePrediction": 3.869306814325e-06,
+    "relativeFundingRate": 1.3980095833333e-05,
+    "openInterest": 28346082.0,
+    "volume24h": 64353129.0,
+    "volumeQuoteUsd": 8050815.16797,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_ADAUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_NEARUSD",
+    "pair": "NEAR:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 2.3552,
+    "markPrice": 2.35455917099,
+    "indexPrice": 2.3539,
+    "markIndexBasisBps": 2.8003,
+    "bidPrice": 2.3547,
+    "askPrice": 2.3564,
+    "vwap24h": 2.2688773779167892,
+    "change24hPct": 10.11,
+    "fundingRate": 4.3817470964166e-05,
+    "fundingRatePrediction": 3.30361332e-05,
+    "relativeFundingRate": 1.8820320833333e-05,
+    "openInterest": 1107246.0,
+    "volume24h": 2813839.0,
+    "volumeQuoteUsd": 6384255.6522,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_NEARUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_DOGEUSD",
+    "pair": "DOGE:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 0.04757,
+    "markPrice": 0.04757520483,
+    "indexPrice": 0.047561,
+    "markIndexBasisBps": 2.9867,
+    "bidPrice": 0.04757,
+    "askPrice": 0.04758,
+    "vwap24h": 0.0455908593723949,
+    "change24hPct": 11.33,
+    "fundingRate": 7.33979084533e-07,
+    "fundingRatePrediction": 1.219013823912e-06,
+    "relativeFundingRate": 1.5569866666667e-05,
+    "openInterest": 65134072.0,
+    "volume24h": 139122365.0,
+    "volumeQuoteUsd": 6342708.17827,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_DOGEUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_TAOUSD",
+    "pair": "TAO:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 163.71,
+    "markPrice": 163.82920931387,
+    "indexPrice": 163.807,
+    "markIndexBasisBps": 1.3558,
+    "bidPrice": 163.81,
+    "askPrice": 163.91,
+    "vwap24h": 155.7226097989286,
+    "change24hPct": 11.68,
+    "fundingRate": -0.005444660499333387,
+    "fundingRatePrediction": -0.002357553111129112,
+    "relativeFundingRate": -3.3842991666667e-05,
+    "openInterest": 17113.66,
+    "volume24h": 39400.43,
+    "volumeQuoteUsd": 6135537.7868,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_TAOUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_RIVERUSD",
+    "pair": "RIVER:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 1.0532,
+    "markPrice": 1.05558035923,
+    "indexPrice": 1.0557,
+    "markIndexBasisBps": -1.1333,
+    "bidPrice": 1.0539,
+    "askPrice": 1.057,
+    "vwap24h": 0.9258058708943342,
+    "change24hPct": 30.91,
+    "fundingRate": 7.2116754030666e-05,
+    "fundingRatePrediction": 0.000150656010149167,
+    "relativeFundingRate": 7.2729133333333e-05,
+    "openInterest": 348193.3,
+    "volume24h": 5663813.4,
+    "volumeQuoteUsd": 5243591.69737,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_RIVERUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_ENAUSD",
+    "pair": "ENA:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 0.11826,
+    "markPrice": 0.1183268228,
+    "indexPrice": 0.118266,
+    "markIndexBasisBps": 5.1429,
+    "bidPrice": 0.11827,
+    "askPrice": 0.11834,
+    "vwap24h": 0.1101935907294554,
+    "change24hPct": 22.57,
+    "fundingRate": 9.011739424e-06,
+    "fundingRatePrediction": 7.026219844125e-06,
+    "relativeFundingRate": 7.7062933333333e-05,
+    "openInterest": 20693565.0,
+    "volume24h": 42602934.0,
+    "volumeQuoteUsd": 4694570.27307,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_ENAUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_LTCUSD",
+    "pair": "LTC:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 41.13,
+    "markPrice": 41.15441499229,
+    "indexPrice": 41.1465,
+    "markIndexBasisBps": 1.9236,
+    "bidPrice": 41.14,
+    "askPrice": 41.17,
+    "vwap24h": 40.64608197369971,
+    "change24hPct": 1.78,
+    "fundingRate": 0.000959904515837486,
+    "fundingRatePrediction": 4.92414243736e-07,
+    "relativeFundingRate": 2.3204595833333e-05,
+    "openInterest": 92825.64,
+    "volume24h": 112691.51,
+    "volumeQuoteUsd": 4580468.3532,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_LTCUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_PEPEUSD",
+    "pair": "PEPE:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 3.8659e-06,
+    "markPrice": 3.86565e-06,
+    "indexPrice": 3.86322e-06,
+    "markIndexBasisBps": 6.2901,
+    "bidPrice": 3.8639e-06,
+    "askPrice": 3.8683e-06,
+    "vwap24h": 3.7666227087e-06,
+    "change24hPct": 8.8,
+    "fundingRate": 2.3754326e-11,
+    "fundingRatePrediction": 1.45827666e-10,
+    "relativeFundingRate": 6.2467e-06,
+    "openInterest": 393263542000.0,
+    "volume24h": 984120892000.0,
+    "volumeQuoteUsd": 3706812.099956,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_PEPEUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_LINKUSD",
+    "pair": "LINK:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 7.635,
+    "markPrice": 7.63367351317,
+    "indexPrice": 7.631,
+    "markIndexBasisBps": 3.5035,
+    "bidPrice": 7.633,
+    "askPrice": 7.636,
+    "vwap24h": 7.2739670207979765,
+    "change24hPct": 13.19,
+    "fundingRate": 8.1497123300003e-05,
+    "fundingRatePrediction": 0.000102074807625,
+    "relativeFundingRate": 1.0775766666667e-05,
+    "openInterest": 354501.2,
+    "volume24h": 463434.5,
+    "volumeQuoteUsd": 3371007.2693,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_LINKUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_STRKUSD",
+    "pair": "STRK:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 0.04345,
+    "markPrice": 0.0434199504,
+    "indexPrice": 0.043418,
+    "markIndexBasisBps": 0.4492,
+    "bidPrice": 0.04338,
+    "askPrice": 0.04341,
+    "vwap24h": 0.0399026950416415,
+    "change24hPct": 12.51,
+    "fundingRate": -2.19345392675e-07,
+    "fundingRatePrediction": 1.95647606875e-07,
+    "relativeFundingRate": -5.033975e-06,
+    "openInterest": 23142899.0,
+    "volume24h": 83424685.0,
+    "volumeQuoteUsd": 3328869.7645,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_STRKUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_SUIUSD",
+    "pair": "SUI:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 0.5791,
+    "markPrice": 0.57937650707,
+    "indexPrice": 0.579283,
+    "markIndexBasisBps": 1.6142,
+    "bidPrice": 0.5794,
+    "askPrice": 0.5796,
+    "vwap24h": 0.5491462072592442,
+    "change24hPct": 12.05,
+    "fundingRate": -7.17523766375e-07,
+    "fundingRatePrediction": 9.360826430091e-06,
+    "relativeFundingRate": -1.254041666667e-06,
+    "openInterest": 4830790.0,
+    "volume24h": 5993489.0,
+    "volumeQuoteUsd": 3291301.7526,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_SUIUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  },
+  {
+    "symbol": "PF_XMRUSD",
+    "pair": "XMR:USD",
+    "contractTag": "perpetual",
+    "suspended": false,
+    "lastPrice": 357.14,
+    "markPrice": 358.72900002268,
+    "indexPrice": 357.71306,
+    "markIndexBasisBps": 28.401,
+    "bidPrice": 358.46,
+    "askPrice": 359.04,
+    "vwap24h": 350.97350868091917,
+    "change24hPct": 3.67,
+    "fundingRate": 0.000928428260757174,
+    "fundingRatePrediction": 0.07045346194035,
+    "relativeFundingRate": 2.640395833333e-06,
+    "openInterest": 7662.42,
+    "volume24h": 9310.65,
+    "volumeQuoteUsd": 3267791.4986,
+    "serverTime": "2026-12-17T17:59:24.915Z",
+    "krakenFuturesUrl": "https://futures.kraken.com/trade/futures/PF_XMRUSD",
+    "scrapedAt": "2026-12-17T17:59:25.583521+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'kraken-futures-funding-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDA Medical Device Recalls &amp; Enforcement API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-recalls.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FDA Medical Device Recalls &amp; Enforcement API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-recalls.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FDA Medical Device Recalls &amp; Enforcement API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FDA Medical Device Recalls & Enforcement API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-device-recalls.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-device-recalls"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does FDA Medical Device Recalls & Enforcement API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect FDA Medical Device Recalls & Enforcement API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-recalls straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">120 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-device-recalls</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">FDA Medical Device Recalls &amp; Enforcement API</h1>
+      <p class="hero-subtitle">Extract live US FDA medical device recall records directly from the official openFDA Device Recall REST API with recall statuses, device classes, medical specialties, 510(k)/PMA numbers, root causes, and field recall actions.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-recalls" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-device-recalls</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Zero-Auth Official US FDA Source — Streams directly from https://api.fda.gov/device/recall.json with normalized firm metadata, recall lifecycle status, root cause, recall reason, field action instructions, and product descriptions.</li><li>Smart Lucene &amp; Literal Search — Plain keyword queries in searchQuery automatically match across recalling_firm, product_description, reason_for_recall, and root_cause_description while preserving raw openFDA field: Lucene expressions.</li><li>Enriched openfda Regulatory Metadata — Cleanly extracts harmonized deviceName, medicalSpecialty, and deviceClass alongside kNumbers (510(k) clearances), pmaNumbers (PMA approvals), and 3-letter FDA productCode.</li><li>Resilient Pagination &amp; Fallback — Handles HTTP 429, 5xx, and timeouts with bounded backoff, treats 404 NOT_FOUND cleanly as empty results, deduplicates by cfresId, and falls back smoothly if sort is rejected.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-device-recalls</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>productResNumber</th><th>recallStatus</th><th>recallingFirm</th><th>state</th><th>productCode</th><th>deviceName</th><th>eventDatePosted</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="Z-0651-2027">Z-0651-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="Heraeus Medical Components LLC">Heraeus Medical Components LLC</td><td class="cell-truncate" title="MN">MN</td><td class="cell-truncate" title="DQX">DQX</td><td class="cell-truncate" title="Wire, Guide, Catheter">Wire, Guide, Catheter</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0652-2027">Z-0652-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="Heraeus Medical Components LLC">Heraeus Medical Components LLC</td><td class="cell-truncate" title="MN">MN</td><td class="cell-truncate" title="DQX">DQX</td><td class="cell-truncate" title="Wire, Guide, Catheter">Wire, Guide, Catheter</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0653-2027">Z-0653-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="Heraeus Medical Components LLC">Heraeus Medical Components LLC</td><td class="cell-truncate" title="MN">MN</td><td class="cell-truncate" title="DQX">DQX</td><td class="cell-truncate" title="Wire, Guide, Catheter">Wire, Guide, Catheter</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0660-2027">Z-0660-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="Sysmex America, Inc.">Sysmex America, Inc.</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="JPA">JPA</td><td class="cell-truncate" title="System, Multipurpose For In Vitro Coagulation Studies">System, Multipurpose For In Vitro Coagulation Studies</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0661-2027">Z-0661-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="GE Healthcare">GE Healthcare</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="LLZ">LLZ</td><td class="cell-truncate" title="System, Image Processing, Radiological">System, Image Processing, Radiological</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0662-2027">Z-0662-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="GE Healthcare">GE Healthcare</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="LLZ">LLZ</td><td class="cell-truncate" title="System, Image Processing, Radiological">System, Image Processing, Radiological</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0663-2027">Z-0663-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="GE Healthcare">GE Healthcare</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="LLZ">LLZ</td><td class="cell-truncate" title="System, Image Processing, Radiological">System, Image Processing, Radiological</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0664-2027">Z-0664-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="GE Healthcare">GE Healthcare</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="LLZ">LLZ</td><td class="cell-truncate" title="System, Image Processing, Radiological">System, Image Processing, Radiological</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0665-2027">Z-0665-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="Bolt Medical, Inc.">Bolt Medical, Inc.</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="PPN">PPN</td><td class="cell-truncate" title="Percutaneous Catheter, Ultrasound">Percutaneous Catheter, Ultrasound</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0666-2027">Z-0666-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="Elekta, Inc.">Elekta, Inc.</td><td class="cell-truncate" title="GA">GA</td><td class="cell-truncate" title="MUJ">MUJ</td><td class="cell-truncate" title="System, Planning, Radiation Therapy Treatment">System, Planning, Radiation Therapy Treatment</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0667-2027">Z-0667-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="VANTIVE US HEALTHCARE LLC">VANTIVE US HEALTHCARE LLC</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="KDI">KDI</td><td class="cell-truncate" title="Dialyzer, High Permeability With Or Without Sealed Dialysate System">Dialyzer, High Permeability With Or Without Sealed Dialysate System</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+<tr><td class="cell-truncate" title="Z-0668-2027">Z-0668-2027</td><td class="cell-truncate" title="Open, Classified">Open, Classified</td><td class="cell-truncate" title="VANTIVE US HEALTHCARE LLC">VANTIVE US HEALTHCARE LLC</td><td class="cell-truncate" title="IL">IL</td><td class="cell-truncate" title="KDI">KDI</td><td class="cell-truncate" title="Dialyzer, High Permeability With Or Without Sealed Dialysate System">Dialyzer, High Permeability With Or Without Sealed Dialysate System</td><td class="cell-truncate" title="2026-12-11">2026-12-11</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;resEventNumber&quot;: &quot;100301&quot;,
+    &quot;cfresId&quot;: &quot;223934&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0651-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Heraeus Medical Components LLC&quot;,
+    &quot;state&quot;: &quot;MN&quot;,
+    &quot;city&quot;: &quot;Saint Paul&quot;,
+    &quot;postalCode&quot;: &quot;55127-2203&quot;,
+    &quot;productCode&quot;: &quot;DQX&quot;,
+    &quot;deviceName&quot;: &quot;Wire, Guide, Catheter&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Cardiovascular&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K070150&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Hydrophilic coating on the guidewire may swell inconsistently when hydrated with saline, leading to clumping of the coating. This increases the potential for hydrophilic coating displacement or detachment, resulting in particle release entering the blood stream of the patient. This could lead to a thromboembolic event.&quot;,
+    &quot;action&quot;: &quot;On November 5, 2026, the firm began to notify consignees via \&quot;URGENT: VOLUNTARY MEDICAL DEVICE RECALL\&quot; letters dated November 4, 2026. Affected consignees are being instructed to: (1) immediately quarantine and discontinue use/distribution of all affected lots; (2) complete and return the enclosed Recall Response Form confirming quarantine status and remaining inventory; and (3) return affected product in accordance with the instructions provided in the recall communication. If you have further distributed the affected product, promptly notify your customers to cease use and immediately quarantine the recalled product. If you any question, call 651-792-8500.&quot;,
+    &quot;productDescription&quot;: &quot;Navilyst Vascular Guidewire 0.018 x70cm Part No. SP-4084-001 Model No. H965457461 0.018 x145cm Part No. SP-4084-005 Model No. H965457471&quot;,
+    &quot;productQuantity&quot;: &quot;110,091 wires (24,050 shelf boxes) total&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-27&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100301\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100301&quot;,
+    &quot;cfresId&quot;: &quot;223935&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0652-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Heraeus Medical Components LLC&quot;,
+    &quot;state&quot;: &quot;MN&quot;,
+    &quot;city&quot;: &quot;Saint Paul&quot;,
+    &quot;postalCode&quot;: &quot;55127-2203&quot;,
+    &quot;productCode&quot;: &quot;DQX&quot;,
+    &quot;deviceName&quot;: &quot;Wire, Guide, Catheter&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Cardiovascular&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K070150&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Hydrophilic coating on the guidewire may swell inconsistently when hydrated with saline, leading to clumping of the coating. This increases the potential for hydrophilic coating displacement or detachment, resulting in particle release entering the blood stream of the patient. This could lead to a thromboembolic event.&quot;,
+    &quot;action&quot;: &quot;On November 5, 2026, the firm began to notify consignees via \&quot;URGENT: VOLUNTARY MEDICAL DEVICE RECALL\&quot; letters dated November 4, 2026. Affected consignees are being instructed to: (1) immediately quarantine and discontinue use/distribution of all affected lots; (2) complete and return the enclosed Recall Response Form confirming quarantine status and remaining inventory; and (3) return affected product in accordance with the instructions provided in the recall communication. If you have further distributed the affected product, promptly notify your customers to cease use and immediately quarantine the recalled product. If you any question, call 651-792-8500.&quot;,
+    &quot;productDescription&quot;: &quot;Spectrum Vascular Guidewire 0.018 x70cm Part No. 5224847 Model No. H965457461 0.018 x145cm Part No. 5224848 Model No. H965457471&quot;,
+    &quot;productQuantity&quot;: &quot;110,091 wires (24,050 shelf boxes) total&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-27&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100301\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100301&quot;,
+    &quot;cfresId&quot;: &quot;224545&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0653-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Heraeus Medical Components LLC&quot;,
+    &quot;state&quot;: &quot;MN&quot;,
+    &quot;city&quot;: &quot;Saint Paul&quot;,
+    &quot;postalCode&quot;: &quot;55127-2203&quot;,
+    &quot;productCode&quot;: &quot;DQX&quot;,
+    &quot;deviceName&quot;: &quot;Wire, Guide, Catheter&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Cardiovascular&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K070150&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Hydrophilic coating on the guidewire may swell inconsistently when hydrated with saline, leading to clumping of the coating. This increases the potential for hydrophilic coating displacement or detachment, resulting in particle release entering the blood stream of the patient. This could lead to a thromboembolic event.&quot;,
+    &quot;action&quot;: &quot;On November 5, 2026, the firm began to notify consignees via \&quot;URGENT: VOLUNTARY MEDICAL DEVICE RECALL\&quot; letters dated November 4, 2026. Affected consignees are being instructed to: (1) immediately quarantine and discontinue use/distribution of all affected lots; (2) complete and return the enclosed Recall Response Form confirming quarantine status and remaining inventory; and (3) return affected product in accordance with the instructions provided in the recall communication. If you have further distributed the affected product, promptly notify your customers to cease use and immediately quarantine the recalled product. If you any question, call 651-792-8500.&quot;,
+    &quot;productDescription&quot;: &quot;Non-sterile devices sold in bulk to customers for further manufacturing/kitting at customer facilities: Medevio Part No. / Customer Part No. / Product SP-3337-103 R-18080-009 BLK HGW NITI/W .0175X80 HPC LUER; SP-3337-104 R-18130-009 BLK HGW NITI/W .0175X130 HPC LUER; SP-3614-001 R-16130-001 BLK HGW NITICO/W .016X130 HPC MRK; SP-3337-093 10045805 BLK HGW NITI/W .0175X80 HPC RET CLIP; 5215072 10045804 GUIDEWIRE, NITINOL .018IN X 70 CM; 5215074 10045806 GUIDEWIRE NITINOL 0.018IN X 100CM; 5215684 10045808 GUIDEWIRE NITINOL 0.018IN X 145CM; SP-3614-002 30779-016-130 BLK HGW NITICO/W .016X130 HPC MRK; 5087506 128735 BLK HGW NITI/W .0175X130 HPC LUER; SP-3337-118 RM0739824 0.018 in x 130 cm Guidewire, Niti/W, HPC Coated&quot;,
+    &quot;productQuantity&quot;: &quot;110,091 wires (24,050 shelf boxes) total&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-27&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100301\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100310&quot;,
+    &quot;cfresId&quot;: &quot;223947&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0660-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Sysmex America, Inc.&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Lincolnshire&quot;,
+    &quot;postalCode&quot;: &quot;60069-4325&quot;,
+    &quot;productCode&quot;: &quot;JPA&quot;,
+    &quot;deviceName&quot;: &quot;System, Multipurpose For In Vitro Coagulation Studies&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Hematology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K250965&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;potential risk of falsely low measurement results&quot;,
+    &quot;action&quot;: &quot;Sysmex America, Inc. notified their consignees on 11/5/2026 by providing a link via email to the notice on their Customer Resource Center webpage. The notice explained the issue, impact assessment, and requested the following: \&quot;Actions to be taken: 1. Before further routine use, clean the Sample Arm B probe immediately in accordance with the instructions provided in Appendix 1. Thereafter, carry out cleaning at the specified intervals. 2. Record each completed cleaning procedure in the analyzer&#x27;s maintenance log. 3. Check the recent quality control data for unexplained shifts, trends or results outside the measurement range that may be related to inadequate sample delivery. 4. This problem may be indicated by abnormal quality control results, unexpected patient results, discrepancies in repeat tests or visible accumulation of deposits. The absence of any abnormalities in quality control alone does not mean that no patient results have been compromised. A retrospective review should therefore be considered if there are indications that deposits may have formed or that sampling may have been inadequate. The scope of such a review should be determined by the laboratory in consultation with Sysmex. 5. Please forward this notice to all affected individuals within your organization. 6. Please keep this Product Notification and the resulting measures under review for an appropriate period of time. 7. A member of the Sysmex Technical Assistance Center or Clinical Applications team will be contacting impacted customer sites to obtain acknowledgement of this Product Notification.\&quot; The firm followed up with emails addressed to the Lab Manager/Director and telephone calls 24-48 hours later to confirm and document acknowledgement.&quot;,
+    &quot;productDescription&quot;: &quot;Sysmex Automated Blood Coagulation Analyzer, CN Series: 1) CN-3000, Catalog Number CL971029; 2) CN-6000, Catalog Number CV339763&quot;,
+    &quot;productQuantity&quot;: &quot;22 units&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-05&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100310\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100311&quot;,
+    &quot;cfresId&quot;: &quot;223948&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0661-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;GE Healthcare&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;postalCode&quot;: &quot;60661-3671&quot;,
+    &quot;productCode&quot;: &quot;LLZ&quot;,
+    &quot;deviceName&quot;: &quot;System, Image Processing, Radiological&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Radiology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K123174&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Software Manufacturing/Software Deployment&quot;,
+    &quot;reasonForRecall&quot;: &quot;There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.&quot;,
+    &quot;action&quot;: &quot;An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \&quot;Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \&quot;Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.&quot;,
+    &quot;productDescription&quot;: &quot;Centricity PACS-IW with Universal Viewer (Centricity Universal Viewer Software Version 5.0)&quot;,
+    &quot;productQuantity&quot;: &quot;2,336 total systems&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-23&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100311\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100311&quot;,
+    &quot;cfresId&quot;: &quot;223949&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0662-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;GE Healthcare&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;postalCode&quot;: &quot;60661-3671&quot;,
+    &quot;productCode&quot;: &quot;LLZ&quot;,
+    &quot;deviceName&quot;: &quot;System, Image Processing, Radiological&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Radiology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K150420&quot;,
+      &quot;K182419&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Software Manufacturing/Software Deployment&quot;,
+    &quot;reasonForRecall&quot;: &quot;There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.&quot;,
+    &quot;action&quot;: &quot;An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \&quot;Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \&quot;Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.&quot;,
+    &quot;productDescription&quot;: &quot;Centricity Universal Viewer V6.X&quot;,
+    &quot;productQuantity&quot;: &quot;2,336 total systems&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-23&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100311\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100311&quot;,
+    &quot;cfresId&quot;: &quot;223950&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0663-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;GE Healthcare&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;postalCode&quot;: &quot;60661-3671&quot;,
+    &quot;productCode&quot;: &quot;LLZ&quot;,
+    &quot;deviceName&quot;: &quot;System, Image Processing, Radiological&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Radiology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K150420&quot;,
+      &quot;K182419&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Software Manufacturing/Software Deployment&quot;,
+    &quot;reasonForRecall&quot;: &quot;There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.&quot;,
+    &quot;action&quot;: &quot;An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \&quot;Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \&quot;Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.&quot;,
+    &quot;productDescription&quot;: &quot;Centricity Universal Viewer V7.X&quot;,
+    &quot;productQuantity&quot;: &quot;2,336 total systems&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-23&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100311\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100311&quot;,
+    &quot;cfresId&quot;: &quot;223964&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0664-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;GE Healthcare&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;postalCode&quot;: &quot;60661-3671&quot;,
+    &quot;productCode&quot;: &quot;LLZ&quot;,
+    &quot;deviceName&quot;: &quot;System, Image Processing, Radiological&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Radiology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K082318&quot;,
+      &quot;K121387&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Software Manufacturing/Software Deployment&quot;,
+    &quot;reasonForRecall&quot;: &quot;There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.&quot;,
+    &quot;action&quot;: &quot;An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \&quot;Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \&quot;Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.&quot;,
+    &quot;productDescription&quot;: &quot;Centricity PACS-IW (PACS-IW)&quot;,
+    &quot;productQuantity&quot;: &quot;2,336 total systems&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-10-23&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100311\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100362&quot;,
+    &quot;cfresId&quot;: &quot;224092&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0665-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Bolt Medical, Inc.&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;city&quot;: &quot;Carlsbad&quot;,
+    &quot;postalCode&quot;: &quot;92008-7205&quot;,
+    &quot;productCode&quot;: &quot;PPN&quot;,
+    &quot;deviceName&quot;: &quot;Percutaneous Catheter, Ultrasound&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Cardiovascular&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K250225&quot;,
+      &quot;K260246&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process design&quot;,
+    &quot;reasonForRecall&quot;: &quot;Rear casters were installed in the incorrect orientation, preventing them from properly locking when the console brake is engaged. Affected consoles may pivot or roll unexpectedly, creating a potential risk of unintended catheter movement during procedures, which could cause blood vessel injury or require additional treatment. There is also potential risk of user injury during transport of the console.&quot;,
+    &quot;action&quot;: &quot;On 13 NOVEMBER 2026, BSC issued a Medical Device Correction notification letter to the five (5) affected customers instructing them to continue to use the affected SEISMIQ IVL Consoles while awaiting correction, provided the consoles are used in accordance with the DFU. A Boston Scientific representative will contact the facility to schedule the correction, and customers are instructed to allow the Boston Scientific representative(s) to complete the correction. Customers should continue to follow the standard of care when monitoring patients treated with the product. The notice should be posted near the affected consoles and forwarded to relevant personnel and any facilities to which the product was transferred.&quot;,
+    &quot;productDescription&quot;: &quot;CONSOLE SEISMIQ IVL NORTH AMERICA Material No. FG-010978&quot;,
+    &quot;productQuantity&quot;: &quot;5&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-13&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100362\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100366&quot;,
+    &quot;cfresId&quot;: &quot;224101&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0666-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Elekta, Inc.&quot;,
+    &quot;state&quot;: &quot;GA&quot;,
+    &quot;city&quot;: &quot;Atlanta&quot;,
+    &quot;postalCode&quot;: &quot;30346-1227&quot;,
+    &quot;productCode&quot;: &quot;MUJ&quot;,
+    &quot;deviceName&quot;: &quot;System, Planning, Radiation Therapy Treatment&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Radiology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K223233&quot;,
+      &quot;K252002&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Finished device change control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Treatment device may rotate beyond the intended angle and cause a collision with the patient. Issue may cause serious harm such as a crushing injury or bone fracture. In addition, issue may result in dosimetric error.&quot;,
+    &quot;action&quot;: &quot;Firm began notifying consignees via email on November 17, 2026. Customers were provided with specific recommendations when preparing a static 3D Static Arc delivery: 1. Ensure all touch guards function as intended. 2. Ensure that the start and end angles displayed on the record and verify system are consistent with the approved plan. 3. Perform a dry run of the full delivery as part of the plan quality assurance process. 4. Avoid using CCW arcs in the Monaco plan. The notice should be posted in a place accessible to all users, e.g. Instructions for Use, until this action is closed. To resolve this issue, Elekta will shortly release an Important Field Safety Modification detailing corrective actions available. The update will be provided via Elekta s Field Change Order process once available.&quot;,
+    &quot;productDescription&quot;: &quot;Monaco Medical charged-particle radiation therapy system, Radiation Treatment Planning System Software Version: 6.2.3.0, 6.2.3.1, 6.3.0.0&quot;,
+    &quot;productQuantity&quot;: &quot;6 US, 16 OUS&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-17&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100366\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100395&quot;,
+    &quot;cfresId&quot;: &quot;224148&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0667-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;VANTIVE US HEALTHCARE LLC&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Deerfield&quot;,
+    &quot;postalCode&quot;: &quot;60015-4964&quot;,
+    &quot;productCode&quot;: &quot;KDI&quot;,
+    &quot;deviceName&quot;: &quot;Dialyzer, High Permeability With Or Without Sealed Dialysate System&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190910&quot;,
+      &quot;K193482&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Device Design&quot;,
+    &quot;reasonForRecall&quot;: &quot;Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.&quot;,
+    &quot;action&quot;: &quot;Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \&quot;Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm&quot;,
+    &quot;productDescription&quot;: &quot;PrisMax V2-US, Hemodialysis Delivery System, Product Code 955626&quot;,
+    &quot;productQuantity&quot;: null,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-24&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100395\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100395&quot;,
+    &quot;cfresId&quot;: &quot;224149&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0668-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;VANTIVE US HEALTHCARE LLC&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Deerfield&quot;,
+    &quot;postalCode&quot;: &quot;60015-4964&quot;,
+    &quot;productCode&quot;: &quot;KDI&quot;,
+    &quot;deviceName&quot;: &quot;Dialyzer, High Permeability With Or Without Sealed Dialysate System&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190910&quot;,
+      &quot;K193482&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Device Design&quot;,
+    &quot;reasonForRecall&quot;: &quot;Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.&quot;,
+    &quot;action&quot;: &quot;Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \&quot;Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm&quot;,
+    &quot;productDescription&quot;: &quot;PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955724&quot;,
+    &quot;productQuantity&quot;: null,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-24&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100395\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100395&quot;,
+    &quot;cfresId&quot;: &quot;224244&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0669-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;VANTIVE US HEALTHCARE LLC&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Deerfield&quot;,
+    &quot;postalCode&quot;: &quot;60015-4964&quot;,
+    &quot;productCode&quot;: &quot;KDI&quot;,
+    &quot;deviceName&quot;: &quot;Dialyzer, High Permeability With Or Without Sealed Dialysate System&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190910&quot;,
+      &quot;K193482&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Device Design&quot;,
+    &quot;reasonForRecall&quot;: &quot;Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.&quot;,
+    &quot;action&quot;: &quot;Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \&quot;Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm&quot;,
+    &quot;productDescription&quot;: &quot;PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955558&quot;,
+    &quot;productQuantity&quot;: &quot;3064 units&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-24&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100395\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100395&quot;,
+    &quot;cfresId&quot;: &quot;224245&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0670-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;VANTIVE US HEALTHCARE LLC&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Deerfield&quot;,
+    &quot;postalCode&quot;: &quot;60015-4964&quot;,
+    &quot;productCode&quot;: &quot;KDI&quot;,
+    &quot;deviceName&quot;: &quot;Dialyzer, High Permeability With Or Without Sealed Dialysate System&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190910&quot;,
+      &quot;K193482&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Device Design&quot;,
+    &quot;reasonForRecall&quot;: &quot;Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.&quot;,
+    &quot;action&quot;: &quot;Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \&quot;Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm&quot;,
+    &quot;productDescription&quot;: &quot;PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955627&quot;,
+    &quot;productQuantity&quot;: &quot;8 units&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-24&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100395\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100395&quot;,
+    &quot;cfresId&quot;: &quot;224246&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0671-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;VANTIVE US HEALTHCARE LLC&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;city&quot;: &quot;Deerfield&quot;,
+    &quot;postalCode&quot;: &quot;60015-4964&quot;,
+    &quot;productCode&quot;: &quot;KDI&quot;,
+    &quot;deviceName&quot;: &quot;Dialyzer, High Permeability With Or Without Sealed Dialysate System&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Gastroenterology, Urology&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190910&quot;,
+      &quot;K193482&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Device Design&quot;,
+    &quot;reasonForRecall&quot;: &quot;Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.&quot;,
+    &quot;action&quot;: &quot;Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \&quot;Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm&quot;,
+    &quot;productDescription&quot;: &quot;PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955701&quot;,
+    &quot;productQuantity&quot;: &quot;116 units&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-24&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100395\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100422&quot;,
+    &quot;cfresId&quot;: &quot;224184&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0672-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;BrosMed Medical Co.,Ltd.&quot;,
+    &quot;state&quot;: null,
+    &quot;city&quot;: &quot;Dongguan&quot;,
+    &quot;postalCode&quot;: null,
+    &quot;productCode&quot;: &quot;LIT&quot;,
+    &quot;deviceName&quot;: &quot;Catheter, Angioplasty, Peripheral, Transluminal&quot;,
+    &quot;medicalSpecialty&quot;: &quot;Cardiovascular&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K243704&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Packaging process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;The product includes another brand of compliance card for a different device within the inner packaging of the affected device.&quot;,
+    &quot;action&quot;: &quot;On November 9, 2026 Product Labeling Notice, Compliance Card letters were sent to customers. Required customer actions: 1. Locate all units matching the REF and lot number above. Hold these units until the correction steps below have been completed. 2. Place this notice and the supplied ParaFleet SC compliance card with each affected unit, outside the sterile barrier. Confirm that the replacement card applies to REF F14-030300-150. Contact BrosMed if additional copies are needed. 3. Preserve the sterile barrier. Do not open the sterile pouch solely to remove or replace the incorrect card. The supplied replacement card is nonsterile and must remain outside the sterile field. 4. Ensure the clinician and relevant procedure staff understand the discrepancy and have reviewed the correct card, including the distal and proximal balloon diameters at the intended inflation pressure. When the pouch is opened during normal preparation for use, Remove the incorrect Castor NC card from use. 5. Follow the conditions for continued use. Affected units may be used only after these correction steps have been completed and the correct compliance information is available to the clinical team. Follow the ParaFleet SC instructions for use and do not exceed 16 atm. If these steps cannot be reliably completed, keep the units segregated and contact BrosMed immediately. 6. Notify other recipients. Share this notice with personnel responsible for storage, distribution, and clinical use. If affected units were transferred elsewhere, forward this notice and the correct card to the receiving location and provide the transfer details to BrosMed. 7. Acknowledge receipt and report any issues. Complete and return the accompanying acknowledgment form , even if no affected inventory remains. Identify quantities used, remaining, transferred , and corrected. Notify BrosMed of any associated device complaints or adverse events.&quot;,
+    &quot;productDescription&quot;: &quot;Parafleet SC 014 PTA Balloon Dilatation Catheter; REF: F14-030300-150;&quot;,
+    &quot;productQuantity&quot;: &quot;45&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-11&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100422\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100456&quot;,
+    &quot;cfresId&quot;: &quot;224240&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0673-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Angiodynamics, Inc.&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;city&quot;: &quot;Queensbury&quot;,
+    &quot;postalCode&quot;: &quot;12804-7619&quot;,
+    &quot;productCode&quot;: &quot;LJT&quot;,
+    &quot;deviceName&quot;: &quot;Port &amp; Catheter, Implanted, Subcutaneous, Intravascular&quot;,
+    &quot;medicalSpecialty&quot;: &quot;General Hospital&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190559&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Components within specific models and lots of the port kits may not meet dimensional specifications and may not allow for a secure connection between the port chamber and the catheter.&quot;,
+    &quot;action&quot;: &quot;On November 11, 2026 URGENT MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: IMMEDIATELY: \&quot; Stop using the devices subject to this recall and share the notification to all users of the devices within your facility. \&quot; Provide a copy of this recall notification to all sites or clinics to which you have distributed affected product. \&quot; Remove any affected items/lots from your inventory (whether in Surgical and Interventional Radiology Units, Labs, Central Supply, Shipping and Receiving, Distribution Warehouse or ANY other location). \&quot; Segregate this product in a secure location for return to AngioDynamics, Inc.&quot;,
+    &quot;productDescription&quot;: &quot;SMARTPORT 6F LOW PROFILE SL PLASTIC FILLED DET PU VI; Product No.: H787CT60LPPDVI0; Catalogue No.: CT60LPPDVI;&quot;,
+    &quot;productQuantity&quot;: &quot;156&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-11&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100456\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100456&quot;,
+    &quot;cfresId&quot;: &quot;224241&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0674-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Angiodynamics, Inc.&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;city&quot;: &quot;Queensbury&quot;,
+    &quot;postalCode&quot;: &quot;12804-7619&quot;,
+    &quot;productCode&quot;: &quot;LJT&quot;,
+    &quot;deviceName&quot;: &quot;Port &amp; Catheter, Implanted, Subcutaneous, Intravascular&quot;,
+    &quot;medicalSpecialty&quot;: &quot;General Hospital&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K190559&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Components within specific models and lots of the port kits may not meet dimensional specifications and may not allow for a secure connection between the port chamber and the catheter.&quot;,
+    &quot;action&quot;: &quot;On November 11, 2026 URGENT MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: IMMEDIATELY: \&quot; Stop using the devices subject to this recall and share the notification to all users of the devices within your facility. \&quot; Provide a copy of this recall notification to all sites or clinics to which you have distributed affected product. \&quot; Remove any affected items/lots from your inventory (whether in Surgical and Interventional Radiology Units, Labs, Central Supply, Shipping and Receiving, Distribution Warehouse or ANY other location). \&quot; Segregate this product in a secure location for return to AngioDynamics, Inc.&quot;,
+    &quot;productDescription&quot;: &quot;SMARTPORT 8F LOW PROFILE SL PLASTIC FILLED DET PU VI; Product No.: H787CT80LPPDVI0; Catalogue No.: CT80LPPDVI;&quot;,
+    &quot;productQuantity&quot;: &quot;49&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-11&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100456\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100456&quot;,
+    &quot;cfresId&quot;: &quot;224242&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0675-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Angiodynamics, Inc.&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;city&quot;: &quot;Queensbury&quot;,
+    &quot;postalCode&quot;: &quot;12804-7619&quot;,
+    &quot;productCode&quot;: &quot;LJT&quot;,
+    &quot;deviceName&quot;: &quot;Port &amp; Catheter, Implanted, Subcutaneous, Intravascular&quot;,
+    &quot;medicalSpecialty&quot;: &quot;General Hospital&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K101017&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Process control&quot;,
+    &quot;reasonForRecall&quot;: &quot;Components within specific models and lots of the port kits may not meet dimensional specifications and may not allow for a secure connection between the port chamber and the catheter.&quot;,
+    &quot;action&quot;: &quot;On November 11, 2026 URGENT MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: IMMEDIATELY: \&quot; Stop using the devices subject to this recall and share the notification to all users of the devices within your facility. \&quot; Provide a copy of this recall notification to all sites or clinics to which you have distributed affected product. \&quot; Remove any affected items/lots from your inventory (whether in Surgical and Interventional Radiology Units, Labs, Central Supply, Shipping and Receiving, Distribution Warehouse or ANY other location). \&quot; Segregate this product in a secure location for return to AngioDynamics, Inc.&quot;,
+    &quot;productDescription&quot;: &quot;SMARTPORT CT 6.6F LOW PROFILE SL TITANIUM FILLED DET PU VI; Product No.: H787CT66LTPDVI1; Catalogue No.: CT66LTPD-VI;&quot;,
+    &quot;productQuantity&quot;: &quot;106&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-11&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-11&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100456\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  },
+  {
+    &quot;resEventNumber&quot;: &quot;100119&quot;,
+    &quot;cfresId&quot;: &quot;223358&quot;,
+    &quot;productResNumber&quot;: &quot;Z-0622-2027&quot;,
+    &quot;recallStatus&quot;: &quot;Open, Classified&quot;,
+    &quot;recallingFirm&quot;: &quot;Integra LifeSciences Corp. (NeuroSciences)&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;city&quot;: &quot;Princeton&quot;,
+    &quot;postalCode&quot;: &quot;08540-6650&quot;,
+    &quot;productCode&quot;: &quot;GAL&quot;,
+    &quot;deviceName&quot;: &quot;Suture, Absorbable, Natural&quot;,
+    &quot;medicalSpecialty&quot;: &quot;General, Plastic Surgery&quot;,
+    &quot;deviceClass&quot;: &quot;2&quot;,
+    &quot;kNumbers&quot;: [
+      &quot;K020597&quot;
+    ],
+    &quot;pmaNumbers&quot;: [],
+    &quot;rootCauseDescription&quot;: &quot;Under Investigation by firm&quot;,
+    &quot;reasonForRecall&quot;: &quot;The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.&quot;,
+    &quot;action&quot;: &quot;On November 5, 2026 URGENT: VOLUNTARY MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: 1. If you have affected product, remove the product from further distribution, quarantine and do not discard it. 2. Keep a copy of the form for your records. 3. Check your customer traceability records and notify them if they have any shipments of above SKU and lot number. 4. Communicate in writing to your customer base the steps that are needed for them to satisfy the recall of affected product. 5. Modify the acknowledgement form to create one from you to your customers. 6. Collect completed response forms and affected product from your customers and indicate total quantities and lots in distributor reply form. 7. When your form is received, and it is noted that you have affected product, Integra Customer Care will contact you and provide a Return Material Authorization (RMA) number and directions to return the affected product. For returned products, you will receive a credit.&quot;,
+    &quot;productDescription&quot;: &quot;Generic Name: 18\&quot; SZ 5-0 CHRMIC GUT ABS C-3 CIR PREM REV CUT; Model/Catalog Number: 62500; Software Version: N/A; Product Description: Integra Miltex Plain and Chromic Cut Suture is absorbable sterile, surgical suture composed of purified connective tissue (mostly collagen) derived from the serosal layer of beef (bovine) intestines. They are packaged in a solution of 90% Isopropyl Alcohol, 0.5% Sodium Benzoate, 0.5% Diethylethanolamine, q.s. and 100% Pure Distilled Water. Chromic gut is treated with chromic salt solution. Plain and Chromic Cut Suture meets all requirements established by the United States Pharmacopeia (U.S.P.) for Natural Absorbable Surgical Suture. Component: N/A;&quot;,
+    &quot;productQuantity&quot;: &quot;638&quot;,
+    &quot;eventDateInitiated&quot;: &quot;2026-11-05&quot;,
+    &quot;eventDatePosted&quot;: &quot;2026-12-09&quot;,
+    &quot;eventDateTerminated&quot;: null,
+    &quot;fdaRecordUrl&quot;: &quot;https://api.fda.gov/device/recall.json?search=res_event_number:\&quot;100119\&quot;&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:20:32.269586+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-device-recalls</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-recalls/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;recallStatus&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;productCode&quot;: &quot;&quot;, &quot;state&quot;: &quot;&quot;, &quot;sortBy&quot;: &quot;POSTED_DATE_DESC&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;recallStatus&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;productCode&quot;: &quot;&quot;,
+  &quot;state&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;POSTED_DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-device-recalls&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;recallStatus&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;productCode&quot;: &quot;&quot;,
+  &quot;state&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;POSTED_DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-device-recalls&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-device-recalls/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;recallStatus&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;productCode&quot;: &quot;&quot;,
+  &quot;state&quot;: &quot;&quot;,
+  &quot;sortBy&quot;: &quot;POSTED_DATE_DESC&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-device-recalls&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-device-recalls/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;recallStatus&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;productCode&quot;: &quot;&quot;,
+      &quot;state&quot;: &quot;&quot;,
+      &quot;sortBy&quot;: &quot;POSTED_DATE_DESC&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-device-recalls&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-device-recalls</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">recallStatus</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter FDA medical device recalls by recall status (&#x27;ALL&#x27; for all statuses, &#x27;Ongoing&#x27; or &#x27;Open&#x27; for active &#x27;Open, Classified&#x27; recalls, &#x27;Terminated&#x27;, or &#x27;Completed&#x27;).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword or phrase matched against recalling_firm, product_description, reason_for_recall, and root_cause_description, or raw openFDA Lucene syntax when a field colon is present (e.g., &#x27;recalling_firm:&quot;Boston Scientific&quot;&#x27; or &#x27;product_code:IZL AND state:CA&#x27;).</td></tr>
+<tr><td class="cell-mono">productCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 3-letter FDA CDRH device product code (e.g., &#x27;IZL&#x27;, &#x27;DQX&#x27;, &#x27;LLZ&#x27;, &#x27;KDI&#x27;). Leave empty for all device product codes.</td></tr>
+<tr><td class="cell-mono">state</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter US state postal code of the recalling firm (e.g., &#x27;CA&#x27;, &#x27;MN&#x27;, &#x27;MA&#x27;, &#x27;OH&#x27;).</td></tr>
+<tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="POSTED_DATE_DESC">POSTED_DATE_DESC</td><td>Sort results by recall posting date or initiation date (newest first). Automatically falls back to unsorted if a query rejects sort.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDA medical device recall records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does FDA Medical Device Recalls &amp; Enforcement API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect FDA Medical Device Recalls &amp; Enforcement API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-device-recalls straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with FDA Medical Device Recalls &amp; Enforcement API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-device-recalls" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 120 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-device-510k.html">FDA 510(k) Medical Device Clearances &amp; Applicant API</a></h3>
+    <p>Extract live US FDA 510(k) premarket medical device clearances via the official openFDA Device 510(k) API. Filter by keyword, Lucene query, FDA advisory committee panel, or country code with decision dates, product codes, applicants, contacts, and CDRH PMN links.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-device-510k.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-device-510k" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="openfda-maude-device-events.html">OpenFDA MAUDE Medical Device Adverse Events &amp; Manufacturers</a></h3>
+    <p>MedTech regulatory QA &amp; legal intelligence Actor powered by the official FDA MAUDE API. Extracts medical device malfunction, injury &amp; death reports with manufacturer names, product codes, device class, medical specialty, and cleaned clinical narratives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-maude-device-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-maude-device-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="openfda-drug-enforcement.html">FDA Drug Enforcement &amp; Pharma Recalls API</a></h3>
+    <p>Extract live US FDA drug recall and enforcement reports, hazard classifications (Class I/II/III), recalling firms, product quantities, recall reasons, and brand/generic drug names from the official US FDA openFDA Drug Enforcement API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-drug-enforcement.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-drug-enforcement" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 120 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "resEventNumber": "100301",
+    "cfresId": "223934",
+    "productResNumber": "Z-0651-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Heraeus Medical Components LLC",
+    "state": "MN",
+    "city": "Saint Paul",
+    "postalCode": "55127-2203",
+    "productCode": "DQX",
+    "deviceName": "Wire, Guide, Catheter",
+    "medicalSpecialty": "Cardiovascular",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K070150"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "Hydrophilic coating on the guidewire may swell inconsistently when hydrated with saline, leading to clumping of the coating. This increases the potential for hydrophilic coating displacement or detachment, resulting in particle release entering the blood stream of the patient. This could lead to a thromboembolic event.",
+    "action": "On November 5, 2026, the firm began to notify consignees via \"URGENT: VOLUNTARY MEDICAL DEVICE RECALL\" letters dated November 4, 2026. Affected consignees are being instructed to: (1) immediately quarantine and discontinue use/distribution of all affected lots; (2) complete and return the enclosed Recall Response Form confirming quarantine status and remaining inventory; and (3) return affected product in accordance with the instructions provided in the recall communication. If you have further distributed the affected product, promptly notify your customers to cease use and immediately quarantine the recalled product. If you any question, call 651-792-8500.",
+    "productDescription": "Navilyst Vascular Guidewire 0.018 x70cm Part No. SP-4084-001 Model No. H965457461 0.018 x145cm Part No. SP-4084-005 Model No. H965457471",
+    "productQuantity": "110,091 wires (24,050 shelf boxes) total",
+    "eventDateInitiated": "2026-10-27",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100301\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100301",
+    "cfresId": "223935",
+    "productResNumber": "Z-0652-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Heraeus Medical Components LLC",
+    "state": "MN",
+    "city": "Saint Paul",
+    "postalCode": "55127-2203",
+    "productCode": "DQX",
+    "deviceName": "Wire, Guide, Catheter",
+    "medicalSpecialty": "Cardiovascular",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K070150"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "Hydrophilic coating on the guidewire may swell inconsistently when hydrated with saline, leading to clumping of the coating. This increases the potential for hydrophilic coating displacement or detachment, resulting in particle release entering the blood stream of the patient. This could lead to a thromboembolic event.",
+    "action": "On November 5, 2026, the firm began to notify consignees via \"URGENT: VOLUNTARY MEDICAL DEVICE RECALL\" letters dated November 4, 2026. Affected consignees are being instructed to: (1) immediately quarantine and discontinue use/distribution of all affected lots; (2) complete and return the enclosed Recall Response Form confirming quarantine status and remaining inventory; and (3) return affected product in accordance with the instructions provided in the recall communication. If you have further distributed the affected product, promptly notify your customers to cease use and immediately quarantine the recalled product. If you any question, call 651-792-8500.",
+    "productDescription": "Spectrum Vascular Guidewire 0.018 x70cm Part No. 5224847 Model No. H965457461 0.018 x145cm Part No. 5224848 Model No. H965457471",
+    "productQuantity": "110,091 wires (24,050 shelf boxes) total",
+    "eventDateInitiated": "2026-10-27",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100301\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100301",
+    "cfresId": "224545",
+    "productResNumber": "Z-0653-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Heraeus Medical Components LLC",
+    "state": "MN",
+    "city": "Saint Paul",
+    "postalCode": "55127-2203",
+    "productCode": "DQX",
+    "deviceName": "Wire, Guide, Catheter",
+    "medicalSpecialty": "Cardiovascular",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K070150"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "Hydrophilic coating on the guidewire may swell inconsistently when hydrated with saline, leading to clumping of the coating. This increases the potential for hydrophilic coating displacement or detachment, resulting in particle release entering the blood stream of the patient. This could lead to a thromboembolic event.",
+    "action": "On November 5, 2026, the firm began to notify consignees via \"URGENT: VOLUNTARY MEDICAL DEVICE RECALL\" letters dated November 4, 2026. Affected consignees are being instructed to: (1) immediately quarantine and discontinue use/distribution of all affected lots; (2) complete and return the enclosed Recall Response Form confirming quarantine status and remaining inventory; and (3) return affected product in accordance with the instructions provided in the recall communication. If you have further distributed the affected product, promptly notify your customers to cease use and immediately quarantine the recalled product. If you any question, call 651-792-8500.",
+    "productDescription": "Non-sterile devices sold in bulk to customers for further manufacturing/kitting at customer facilities: Medevio Part No. / Customer Part No. / Product SP-3337-103 R-18080-009 BLK HGW NITI/W .0175X80 HPC LUER; SP-3337-104 R-18130-009 BLK HGW NITI/W .0175X130 HPC LUER; SP-3614-001 R-16130-001 BLK HGW NITICO/W .016X130 HPC MRK; SP-3337-093 10045805 BLK HGW NITI/W .0175X80 HPC RET CLIP; 5215072 10045804 GUIDEWIRE, NITINOL .018IN X 70 CM; 5215074 10045806 GUIDEWIRE NITINOL 0.018IN X 100CM; 5215684 10045808 GUIDEWIRE NITINOL 0.018IN X 145CM; SP-3614-002 30779-016-130 BLK HGW NITICO/W .016X130 HPC MRK; 5087506 128735 BLK HGW NITI/W .0175X130 HPC LUER; SP-3337-118 RM0739824 0.018 in x 130 cm Guidewire, Niti/W, HPC Coated",
+    "productQuantity": "110,091 wires (24,050 shelf boxes) total",
+    "eventDateInitiated": "2026-10-27",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100301\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100310",
+    "cfresId": "223947",
+    "productResNumber": "Z-0660-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Sysmex America, Inc.",
+    "state": "IL",
+    "city": "Lincolnshire",
+    "postalCode": "60069-4325",
+    "productCode": "JPA",
+    "deviceName": "System, Multipurpose For In Vitro Coagulation Studies",
+    "medicalSpecialty": "Hematology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K250965"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "potential risk of falsely low measurement results",
+    "action": "Sysmex America, Inc. notified their consignees on 11/5/2026 by providing a link via email to the notice on their Customer Resource Center webpage. The notice explained the issue, impact assessment, and requested the following: \"Actions to be taken: 1. Before further routine use, clean the Sample Arm B probe immediately in accordance with the instructions provided in Appendix 1. Thereafter, carry out cleaning at the specified intervals. 2. Record each completed cleaning procedure in the analyzer's maintenance log. 3. Check the recent quality control data for unexplained shifts, trends or results outside the measurement range that may be related to inadequate sample delivery. 4. This problem may be indicated by abnormal quality control results, unexpected patient results, discrepancies in repeat tests or visible accumulation of deposits. The absence of any abnormalities in quality control alone does not mean that no patient results have been compromised. A retrospective review should therefore be considered if there are indications that deposits may have formed or that sampling may have been inadequate. The scope of such a review should be determined by the laboratory in consultation with Sysmex. 5. Please forward this notice to all affected individuals within your organization. 6. Please keep this Product Notification and the resulting measures under review for an appropriate period of time. 7. A member of the Sysmex Technical Assistance Center or Clinical Applications team will be contacting impacted customer sites to obtain acknowledgement of this Product Notification.\" The firm followed up with emails addressed to the Lab Manager/Director and telephone calls 24-48 hours later to confirm and document acknowledgement.",
+    "productDescription": "Sysmex Automated Blood Coagulation Analyzer, CN Series: 1) CN-3000, Catalog Number CL971029; 2) CN-6000, Catalog Number CV339763",
+    "productQuantity": "22 units",
+    "eventDateInitiated": "2026-11-05",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100310\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100311",
+    "cfresId": "223948",
+    "productResNumber": "Z-0661-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "GE Healthcare",
+    "state": "IL",
+    "city": "Chicago",
+    "postalCode": "60661-3671",
+    "productCode": "LLZ",
+    "deviceName": "System, Image Processing, Radiological",
+    "medicalSpecialty": "Radiology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K123174"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Software Manufacturing/Software Deployment",
+    "reasonForRecall": "There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.",
+    "action": "An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \"Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \"Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.",
+    "productDescription": "Centricity PACS-IW with Universal Viewer (Centricity Universal Viewer Software Version 5.0)",
+    "productQuantity": "2,336 total systems",
+    "eventDateInitiated": "2026-10-23",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100311\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100311",
+    "cfresId": "223949",
+    "productResNumber": "Z-0662-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "GE Healthcare",
+    "state": "IL",
+    "city": "Chicago",
+    "postalCode": "60661-3671",
+    "productCode": "LLZ",
+    "deviceName": "System, Image Processing, Radiological",
+    "medicalSpecialty": "Radiology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K150420",
+      "K182419"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Software Manufacturing/Software Deployment",
+    "reasonForRecall": "There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.",
+    "action": "An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \"Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \"Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.",
+    "productDescription": "Centricity Universal Viewer V6.X",
+    "productQuantity": "2,336 total systems",
+    "eventDateInitiated": "2026-10-23",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100311\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100311",
+    "cfresId": "223950",
+    "productResNumber": "Z-0663-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "GE Healthcare",
+    "state": "IL",
+    "city": "Chicago",
+    "postalCode": "60661-3671",
+    "productCode": "LLZ",
+    "deviceName": "System, Image Processing, Radiological",
+    "medicalSpecialty": "Radiology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K150420",
+      "K182419"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Software Manufacturing/Software Deployment",
+    "reasonForRecall": "There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.",
+    "action": "An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \"Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \"Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.",
+    "productDescription": "Centricity Universal Viewer V7.X",
+    "productQuantity": "2,336 total systems",
+    "eventDateInitiated": "2026-10-23",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100311\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100311",
+    "cfresId": "223964",
+    "productResNumber": "Z-0664-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "GE Healthcare",
+    "state": "IL",
+    "city": "Chicago",
+    "postalCode": "60661-3671",
+    "productCode": "LLZ",
+    "deviceName": "System, Image Processing, Radiological",
+    "medicalSpecialty": "Radiology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K082318",
+      "K121387"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Software Manufacturing/Software Deployment",
+    "reasonForRecall": "There is a cybersecurity vulnerability when launched from third-party applications via an unencrypted URL method. This vulnerability could allow an unauthorized individual to access the system and potentially view and manipulate patient data.",
+    "action": "An URGENT MEDICAL DEVICE CORRECTION notification letter dated 10/23/26 was sent to customers. Actions to be taken by Customer/User Pending correction by GE HealthCare, you can continue to use your device by following the instructions below: \"Discontinue unencrypted URL launch methods from all third-party applications (e.g. RIS, EMR)that launch UV or PACS-IW. \"Ensure that all applications or systems that launch UV or PACS-IW via URL utilize a secure,encrypted launch method. Please contact GE HealthCare if you need assistance. Please ensure all potential users in your facility are made aware of this safety notification and the recommended actions. Please retain this document for your records. Please complete and return the attached acknowledgement form electronically via (FMI 85494 Digital Response Form) or print, fill out manually, scan, and email to recall.85494@gehealthcare.com. Product Correction GE HealthCare will correct all affected products at no cost to you. A GE HealthCare representative will contact you to arrange for the correction. Contact Information If you have any questions or concerns regarding this notification, please contact GE HealthCare Service at 1-800-437-1171 or your local Service Representative.",
+    "productDescription": "Centricity PACS-IW (PACS-IW)",
+    "productQuantity": "2,336 total systems",
+    "eventDateInitiated": "2026-10-23",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100311\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100362",
+    "cfresId": "224092",
+    "productResNumber": "Z-0665-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Bolt Medical, Inc.",
+    "state": "CA",
+    "city": "Carlsbad",
+    "postalCode": "92008-7205",
+    "productCode": "PPN",
+    "deviceName": "Percutaneous Catheter, Ultrasound",
+    "medicalSpecialty": "Cardiovascular",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K250225",
+      "K260246"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process design",
+    "reasonForRecall": "Rear casters were installed in the incorrect orientation, preventing them from properly locking when the console brake is engaged. Affected consoles may pivot or roll unexpectedly, creating a potential risk of unintended catheter movement during procedures, which could cause blood vessel injury or require additional treatment. There is also potential risk of user injury during transport of the console.",
+    "action": "On 13 NOVEMBER 2026, BSC issued a Medical Device Correction notification letter to the five (5) affected customers instructing them to continue to use the affected SEISMIQ IVL Consoles while awaiting correction, provided the consoles are used in accordance with the DFU. A Boston Scientific representative will contact the facility to schedule the correction, and customers are instructed to allow the Boston Scientific representative(s) to complete the correction. Customers should continue to follow the standard of care when monitoring patients treated with the product. The notice should be posted near the affected consoles and forwarded to relevant personnel and any facilities to which the product was transferred.",
+    "productDescription": "CONSOLE SEISMIQ IVL NORTH AMERICA Material No. FG-010978",
+    "productQuantity": "5",
+    "eventDateInitiated": "2026-11-13",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100362\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100366",
+    "cfresId": "224101",
+    "productResNumber": "Z-0666-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Elekta, Inc.",
+    "state": "GA",
+    "city": "Atlanta",
+    "postalCode": "30346-1227",
+    "productCode": "MUJ",
+    "deviceName": "System, Planning, Radiation Therapy Treatment",
+    "medicalSpecialty": "Radiology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K223233",
+      "K252002"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Finished device change control",
+    "reasonForRecall": "Treatment device may rotate beyond the intended angle and cause a collision with the patient. Issue may cause serious harm such as a crushing injury or bone fracture. In addition, issue may result in dosimetric error.",
+    "action": "Firm began notifying consignees via email on November 17, 2026. Customers were provided with specific recommendations when preparing a static 3D Static Arc delivery: 1. Ensure all touch guards function as intended. 2. Ensure that the start and end angles displayed on the record and verify system are consistent with the approved plan. 3. Perform a dry run of the full delivery as part of the plan quality assurance process. 4. Avoid using CCW arcs in the Monaco plan. The notice should be posted in a place accessible to all users, e.g. Instructions for Use, until this action is closed. To resolve this issue, Elekta will shortly release an Important Field Safety Modification detailing corrective actions available. The update will be provided via Elekta s Field Change Order process once available.",
+    "productDescription": "Monaco Medical charged-particle radiation therapy system, Radiation Treatment Planning System Software Version: 6.2.3.0, 6.2.3.1, 6.3.0.0",
+    "productQuantity": "6 US, 16 OUS",
+    "eventDateInitiated": "2026-11-17",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100366\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100395",
+    "cfresId": "224148",
+    "productResNumber": "Z-0667-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "VANTIVE US HEALTHCARE LLC",
+    "state": "IL",
+    "city": "Deerfield",
+    "postalCode": "60015-4964",
+    "productCode": "KDI",
+    "deviceName": "Dialyzer, High Permeability With Or Without Sealed Dialysate System",
+    "medicalSpecialty": "Gastroenterology, Urology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190910",
+      "K193482"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Device Design",
+    "reasonForRecall": "Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.",
+    "action": "Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \"Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm",
+    "productDescription": "PrisMax V2-US, Hemodialysis Delivery System, Product Code 955626",
+    "productQuantity": null,
+    "eventDateInitiated": "2026-11-24",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100395\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100395",
+    "cfresId": "224149",
+    "productResNumber": "Z-0668-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "VANTIVE US HEALTHCARE LLC",
+    "state": "IL",
+    "city": "Deerfield",
+    "postalCode": "60015-4964",
+    "productCode": "KDI",
+    "deviceName": "Dialyzer, High Permeability With Or Without Sealed Dialysate System",
+    "medicalSpecialty": "Gastroenterology, Urology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190910",
+      "K193482"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Device Design",
+    "reasonForRecall": "Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.",
+    "action": "Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \"Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm",
+    "productDescription": "PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955724",
+    "productQuantity": null,
+    "eventDateInitiated": "2026-11-24",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100395\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100395",
+    "cfresId": "224244",
+    "productResNumber": "Z-0669-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "VANTIVE US HEALTHCARE LLC",
+    "state": "IL",
+    "city": "Deerfield",
+    "postalCode": "60015-4964",
+    "productCode": "KDI",
+    "deviceName": "Dialyzer, High Permeability With Or Without Sealed Dialysate System",
+    "medicalSpecialty": "Gastroenterology, Urology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190910",
+      "K193482"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Device Design",
+    "reasonForRecall": "Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.",
+    "action": "Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \"Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm",
+    "productDescription": "PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955558",
+    "productQuantity": "3064 units",
+    "eventDateInitiated": "2026-11-24",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100395\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100395",
+    "cfresId": "224245",
+    "productResNumber": "Z-0670-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "VANTIVE US HEALTHCARE LLC",
+    "state": "IL",
+    "city": "Deerfield",
+    "postalCode": "60015-4964",
+    "productCode": "KDI",
+    "deviceName": "Dialyzer, High Permeability With Or Without Sealed Dialysate System",
+    "medicalSpecialty": "Gastroenterology, Urology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190910",
+      "K193482"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Device Design",
+    "reasonForRecall": "Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.",
+    "action": "Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \"Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm",
+    "productDescription": "PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955627",
+    "productQuantity": "8 units",
+    "eventDateInitiated": "2026-11-24",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100395\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100395",
+    "cfresId": "224246",
+    "productResNumber": "Z-0671-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "VANTIVE US HEALTHCARE LLC",
+    "state": "IL",
+    "city": "Deerfield",
+    "postalCode": "60015-4964",
+    "productCode": "KDI",
+    "deviceName": "Dialyzer, High Permeability With Or Without Sealed Dialysate System",
+    "medicalSpecialty": "Gastroenterology, Urology",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190910",
+      "K193482"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Device Design",
+    "reasonForRecall": "Two device conditions may occur during operation and may interrupt therapy: touchscreen unresponsiveness and scale-related Call Service alarms.",
+    "action": "Vantive issued an Urgent Medical Device Correction notice to its consignees on 11/24/2026 via USPS first class mail. The notice explained the issue, hazard involved, and requested the following: \"Actions to be Taken by Customers 1. Operators may continue to safely use the PrisMax Systems per the associated Operator s Manuals and onscreen instructions while Vantive coordinates applicable corrections. Please ensure that all operators of these devices are made aware of this Urgent Medical Device Correction notification. 2. A local Vantive representative will contact your facility to determine whether your device(s) are affected and, if applicable, to schedule the associated correction(s). 3. If your facility previously received an updated mainboard, upgraded scale assembly, or related service described in this communication, your local Vantive representative will help determine how the Field Action implementation plan applies to your device(s), including whether any account adjustment is appropriate. 4. If you received this communication directly from Vantive, please acknowledge receipt of this notification by responding on our customer portal at https://vantivefieldactionresponse.salelytics.com. Log in to the portal using the account number and address listed in the enclosed Reply Form Instruction Sheet. Acknowledging receipt of this notification will prevent you from receiving repeat notices. If you do not complete the acknowledgement, you will receive a phone call on behalf of Vantive from the Field Action Response team to confirm your receipt of this notification. 5. If you purchased this product from a distributor, please note that responding using the Vantive Customer Reply Form is not applicable. If a response is requested by your distributor or wholesaler, please respond to the supplier according to their instructions. 6. If you distributed this product to other facilities or departments within your institution, please forward a copy of this comm",
+    "productDescription": "PrisMax V3 Control Unit-US, Hemodialysis Delivery System, Product Code 955701",
+    "productQuantity": "116 units",
+    "eventDateInitiated": "2026-11-24",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100395\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100422",
+    "cfresId": "224184",
+    "productResNumber": "Z-0672-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "BrosMed Medical Co.,Ltd.",
+    "state": null,
+    "city": "Dongguan",
+    "postalCode": null,
+    "productCode": "LIT",
+    "deviceName": "Catheter, Angioplasty, Peripheral, Transluminal",
+    "medicalSpecialty": "Cardiovascular",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K243704"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Packaging process control",
+    "reasonForRecall": "The product includes another brand of compliance card for a different device within the inner packaging of the affected device.",
+    "action": "On November 9, 2026 Product Labeling Notice, Compliance Card letters were sent to customers. Required customer actions: 1. Locate all units matching the REF and lot number above. Hold these units until the correction steps below have been completed. 2. Place this notice and the supplied ParaFleet SC compliance card with each affected unit, outside the sterile barrier. Confirm that the replacement card applies to REF F14-030300-150. Contact BrosMed if additional copies are needed. 3. Preserve the sterile barrier. Do not open the sterile pouch solely to remove or replace the incorrect card. The supplied replacement card is nonsterile and must remain outside the sterile field. 4. Ensure the clinician and relevant procedure staff understand the discrepancy and have reviewed the correct card, including the distal and proximal balloon diameters at the intended inflation pressure. When the pouch is opened during normal preparation for use, Remove the incorrect Castor NC card from use. 5. Follow the conditions for continued use. Affected units may be used only after these correction steps have been completed and the correct compliance information is available to the clinical team. Follow the ParaFleet SC instructions for use and do not exceed 16 atm. If these steps cannot be reliably completed, keep the units segregated and contact BrosMed immediately. 6. Notify other recipients. Share this notice with personnel responsible for storage, distribution, and clinical use. If affected units were transferred elsewhere, forward this notice and the correct card to the receiving location and provide the transfer details to BrosMed. 7. Acknowledge receipt and report any issues. Complete and return the accompanying acknowledgment form , even if no affected inventory remains. Identify quantities used, remaining, transferred , and corrected. Notify BrosMed of any associated device complaints or adverse events.",
+    "productDescription": "Parafleet SC 014 PTA Balloon Dilatation Catheter; REF: F14-030300-150;",
+    "productQuantity": "45",
+    "eventDateInitiated": "2026-11-11",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100422\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100456",
+    "cfresId": "224240",
+    "productResNumber": "Z-0673-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Angiodynamics, Inc.",
+    "state": "NY",
+    "city": "Queensbury",
+    "postalCode": "12804-7619",
+    "productCode": "LJT",
+    "deviceName": "Port & Catheter, Implanted, Subcutaneous, Intravascular",
+    "medicalSpecialty": "General Hospital",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190559"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "Components within specific models and lots of the port kits may not meet dimensional specifications and may not allow for a secure connection between the port chamber and the catheter.",
+    "action": "On November 11, 2026 URGENT MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: IMMEDIATELY: \" Stop using the devices subject to this recall and share the notification to all users of the devices within your facility. \" Provide a copy of this recall notification to all sites or clinics to which you have distributed affected product. \" Remove any affected items/lots from your inventory (whether in Surgical and Interventional Radiology Units, Labs, Central Supply, Shipping and Receiving, Distribution Warehouse or ANY other location). \" Segregate this product in a secure location for return to AngioDynamics, Inc.",
+    "productDescription": "SMARTPORT 6F LOW PROFILE SL PLASTIC FILLED DET PU VI; Product No.: H787CT60LPPDVI0; Catalogue No.: CT60LPPDVI;",
+    "productQuantity": "156",
+    "eventDateInitiated": "2026-11-11",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100456\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100456",
+    "cfresId": "224241",
+    "productResNumber": "Z-0674-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Angiodynamics, Inc.",
+    "state": "NY",
+    "city": "Queensbury",
+    "postalCode": "12804-7619",
+    "productCode": "LJT",
+    "deviceName": "Port & Catheter, Implanted, Subcutaneous, Intravascular",
+    "medicalSpecialty": "General Hospital",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K190559"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "Components within specific models and lots of the port kits may not meet dimensional specifications and may not allow for a secure connection between the port chamber and the catheter.",
+    "action": "On November 11, 2026 URGENT MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: IMMEDIATELY: \" Stop using the devices subject to this recall and share the notification to all users of the devices within your facility. \" Provide a copy of this recall notification to all sites or clinics to which you have distributed affected product. \" Remove any affected items/lots from your inventory (whether in Surgical and Interventional Radiology Units, Labs, Central Supply, Shipping and Receiving, Distribution Warehouse or ANY other location). \" Segregate this product in a secure location for return to AngioDynamics, Inc.",
+    "productDescription": "SMARTPORT 8F LOW PROFILE SL PLASTIC FILLED DET PU VI; Product No.: H787CT80LPPDVI0; Catalogue No.: CT80LPPDVI;",
+    "productQuantity": "49",
+    "eventDateInitiated": "2026-11-11",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100456\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100456",
+    "cfresId": "224242",
+    "productResNumber": "Z-0675-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Angiodynamics, Inc.",
+    "state": "NY",
+    "city": "Queensbury",
+    "postalCode": "12804-7619",
+    "productCode": "LJT",
+    "deviceName": "Port & Catheter, Implanted, Subcutaneous, Intravascular",
+    "medicalSpecialty": "General Hospital",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K101017"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Process control",
+    "reasonForRecall": "Components within specific models and lots of the port kits may not meet dimensional specifications and may not allow for a secure connection between the port chamber and the catheter.",
+    "action": "On November 11, 2026 URGENT MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: IMMEDIATELY: \" Stop using the devices subject to this recall and share the notification to all users of the devices within your facility. \" Provide a copy of this recall notification to all sites or clinics to which you have distributed affected product. \" Remove any affected items/lots from your inventory (whether in Surgical and Interventional Radiology Units, Labs, Central Supply, Shipping and Receiving, Distribution Warehouse or ANY other location). \" Segregate this product in a secure location for return to AngioDynamics, Inc.",
+    "productDescription": "SMARTPORT CT 6.6F LOW PROFILE SL TITANIUM FILLED DET PU VI; Product No.: H787CT66LTPDVI1; Catalogue No.: CT66LTPD-VI;",
+    "productQuantity": "106",
+    "eventDateInitiated": "2026-11-11",
+    "eventDatePosted": "2026-12-11",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100456\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  },
+  {
+    "resEventNumber": "100119",
+    "cfresId": "223358",
+    "productResNumber": "Z-0622-2027",
+    "recallStatus": "Open, Classified",
+    "recallingFirm": "Integra LifeSciences Corp. (NeuroSciences)",
+    "state": "NJ",
+    "city": "Princeton",
+    "postalCode": "08540-6650",
+    "productCode": "GAL",
+    "deviceName": "Suture, Absorbable, Natural",
+    "medicalSpecialty": "General, Plastic Surgery",
+    "deviceClass": "2",
+    "kNumbers": [
+      "K020597"
+    ],
+    "pmaNumbers": [],
+    "rootCauseDescription": "Under Investigation by firm",
+    "reasonForRecall": "The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.",
+    "action": "On November 5, 2026 URGENT: VOLUNTARY MEDICAL DEVICE RECALL letters were sent to customers. Actions to be taken: 1. If you have affected product, remove the product from further distribution, quarantine and do not discard it. 2. Keep a copy of the form for your records. 3. Check your customer traceability records and notify them if they have any shipments of above SKU and lot number. 4. Communicate in writing to your customer base the steps that are needed for them to satisfy the recall of affected product. 5. Modify the acknowledgement form to create one from you to your customers. 6. Collect completed response forms and affected product from your customers and indicate total quantities and lots in distributor reply form. 7. When your form is received, and it is noted that you have affected product, Integra Customer Care will contact you and provide a Return Material Authorization (RMA) number and directions to return the affected product. For returned products, you will receive a credit.",
+    "productDescription": "Generic Name: 18\" SZ 5-0 CHRMIC GUT ABS C-3 CIR PREM REV CUT; Model/Catalog Number: 62500; Software Version: N/A; Product Description: Integra Miltex Plain and Chromic Cut Suture is absorbable sterile, surgical suture composed of purified connective tissue (mostly collagen) derived from the serosal layer of beef (bovine) intestines. They are packaged in a solution of 90% Isopropyl Alcohol, 0.5% Sodium Benzoate, 0.5% Diethylethanolamine, q.s. and 100% Pure Distilled Water. Chromic gut is treated with chromic salt solution. Plain and Chromic Cut Suture meets all requirements established by the United States Pharmacopeia (U.S.P.) for Natural Absorbable Surgical Suture. Component: N/A;",
+    "productQuantity": "638",
+    "eventDateInitiated": "2026-11-05",
+    "eventDatePosted": "2026-12-09",
+    "eventDateTerminated": null,
+    "fdaRecordUrl": "https://api.fda.gov/device/recall.json?search=res_event_number:\"100119\"",
+    "scrapedAt": "2026-12-17T18:20:32.269586+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-device-recalls-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

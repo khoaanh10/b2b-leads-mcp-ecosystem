@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDIC Bank Financials, Institutions &amp; Failures API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures). Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/fdic-bank-financials.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FDIC Bank Financials, Institutions &amp; Failures API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures). Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/fdic-bank-financials.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FDIC Bank Financials, Institutions &amp; Failures API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures). Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FDIC Bank Financials, Institutions & Failures API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures).",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/fdic-bank-financials.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/fdic-bank-financials"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does FDIC Bank Financials, Institutions & Failures API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect FDIC Bank Financials, Institutions & Failures API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/fdic-bank-financials straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">45 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>fdic-bank-financials</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">FDIC Bank Financials, Institutions &amp; Failures API</h1>
+      <p class="hero-subtitle">Extract live US bank balance sheets, deposits, equity, net income, ROA/ROE, regulatory charters, and FDIC bank failure resolutions via the official FDIC BankFind Suite API (institutions, financials, and failures).</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/fdic-bank-financials" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/fdic-bank-financials</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Three Live FDIC Endpoints in One Actor — Unifies institutions (bank directory &amp; latest balance sheets), financials (quarterly Call Report history), and failures (historical FDIC bank resolutions).</li><li>Automatic Thousands-to-USD Scaling — Cleanly multiplies FDIC thousands-of-USD fields (ASSET, DEP, EQ, NETINC, QBFASSET, QBFDEP) by 1,000 into exact assetUsd, depositUsd, equityUsd, and netIncomeUsd.</li><li>Normalized Dates &amp; Profile URLs — Normalizes MM/DD/YYYY and YYYYMMDD dates into ISO YYYY-MM-DD reportDate strings paired with canonical fdicProfileUrl links.</li><li>Resilient Filtering &amp; Rate-Limit Backoff — Supports stateCode, certNumber, bankName, activeOnly, and minAssetUsd filtering with bounded exponential backoff retries.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/fdic-bank-financials</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>cert</th><th>institutionName</th><th>city</th><th>state</th><th>assetUsd</th><th>depositUsd</th><th>roaPct</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="628">628</td><td class="cell-truncate" title="JPMorgan Chase Bank, National Association">JPMorgan Chase Bank, National Association</td><td class="cell-truncate" title="Columbus">Columbus</td><td class="cell-truncate" title="OH">OH</td><td class="cell-truncate" title="4174631000000">4174631000000</td><td class="cell-truncate" title="2901316000000">2901316000000</td><td class="cell-truncate" title="1.4795">1.4795</td></tr>
+<tr><td class="cell-truncate" title="3510">3510</td><td class="cell-truncate" title="Bank of America, National Association">Bank of America, National Association</td><td class="cell-truncate" title="Charlotte">Charlotte</td><td class="cell-truncate" title="NC">NC</td><td class="cell-truncate" title="2657391000000">2657391000000</td><td class="cell-truncate" title="2127248000000">2127248000000</td><td class="cell-truncate" title="1.0881">1.0881</td></tr>
+<tr><td class="cell-truncate" title="7213">7213</td><td class="cell-truncate" title="Citibank, National Association">Citibank, National Association</td><td class="cell-truncate" title="Sioux Falls">Sioux Falls</td><td class="cell-truncate" title="SD">SD</td><td class="cell-truncate" title="2018870000000">2018870000000</td><td class="cell-truncate" title="1579170000000">1579170000000</td><td class="cell-truncate" title="1.0623">1.0623</td></tr>
+<tr><td class="cell-truncate" title="3511">3511</td><td class="cell-truncate" title="Wells Fargo Bank, National Association">Wells Fargo Bank, National Association</td><td class="cell-truncate" title="Sioux Falls">Sioux Falls</td><td class="cell-truncate" title="SD">SD</td><td class="cell-truncate" title="1914653000000">1914653000000</td><td class="cell-truncate" title="1570107000000">1570107000000</td><td class="cell-truncate" title="1.4032">1.4032</td></tr>
+<tr><td class="cell-truncate" title="33124">33124</td><td class="cell-truncate" title="Goldman Sachs Bank USA">Goldman Sachs Bank USA</td><td class="cell-truncate" title="New York">New York</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="789723000000">789723000000</td><td class="cell-truncate" title="519089000000">519089000000</td><td class="cell-truncate" title="1.156">1.156</td></tr>
+<tr><td class="cell-truncate" title="6548">6548</td><td class="cell-truncate" title="U.S. Bank National Association">U.S. Bank National Association</td><td class="cell-truncate" title="Cincinnati">Cincinnati</td><td class="cell-truncate" title="OH">OH</td><td class="cell-truncate" title="685331511000">685331511000</td><td class="cell-truncate" title="541948488000">541948488000</td><td class="cell-truncate" title="1.2478">1.2478</td></tr>
+<tr><td class="cell-truncate" title="4297">4297</td><td class="cell-truncate" title="Capital One, National Association">Capital One, National Association</td><td class="cell-truncate" title="Mclean">Mclean</td><td class="cell-truncate" title="VA">VA</td><td class="cell-truncate" title="661462000000">661462000000</td><td class="cell-truncate" title="512007000000">512007000000</td><td class="cell-truncate" title="1.8714">1.8714</td></tr>
+<tr><td class="cell-truncate" title="6384">6384</td><td class="cell-truncate" title="PNC Bank, National Association">PNC Bank, National Association</td><td class="cell-truncate" title="Wilmington">Wilmington</td><td class="cell-truncate" title="DE">DE</td><td class="cell-truncate" title="622196000000">622196000000</td><td class="cell-truncate" title="472539000000">472539000000</td><td class="cell-truncate" title="1.3458">1.3458</td></tr>
+<tr><td class="cell-truncate" title="9846">9846</td><td class="cell-truncate" title="Truist Bank">Truist Bank</td><td class="cell-truncate" title="Charlotte">Charlotte</td><td class="cell-truncate" title="NC">NC</td><td class="cell-truncate" title="546612000000">546612000000</td><td class="cell-truncate" title="421809000000">421809000000</td><td class="cell-truncate" title="0.9889">0.9889</td></tr>
+<tr><td class="cell-truncate" title="32992">32992</td><td class="cell-truncate" title="Morgan Stanley Bank, National Association">Morgan Stanley Bank, National Association</td><td class="cell-truncate" title="Salt Lake City">Salt Lake City</td><td class="cell-truncate" title="UT">UT</td><td class="cell-truncate" title="430132000000">430132000000</td><td class="cell-truncate" title="276184000000">276184000000</td><td class="cell-truncate" title="1.5474">1.5474</td></tr>
+<tr><td class="cell-truncate" title="14">14</td><td class="cell-truncate" title="State Street Bank and Trust Company">State Street Bank and Trust Company</td><td class="cell-truncate" title="Boston">Boston</td><td class="cell-truncate" title="MA">MA</td><td class="cell-truncate" title="397448000000">397448000000</td><td class="cell-truncate" title="317277000000">317277000000</td><td class="cell-truncate" title="1.0103">1.0103</td></tr>
+<tr><td class="cell-truncate" title="639">639</td><td class="cell-truncate" title="The Bank of New York Mellon">The Bank of New York Mellon</td><td class="cell-truncate" title="New York">New York</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="392893000000">392893000000</td><td class="cell-truncate" title="338880000000">338880000000</td><td class="cell-truncate" title="1.39">1.39</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;inst-628&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 628,
+    &quot;institutionName&quot;: &quot;JPMorgan Chase Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Columbus&quot;,
+    &quot;state&quot;: &quot;OH&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;International Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.jpmorganchase.com&quot;,
+    &quot;assetUsd&quot;: 4174631000000,
+    &quot;depositUsd&quot;: 2901316000000,
+    &quot;equityUsd&quot;: 331583000000,
+    &quot;netIncomeUsd&quot;: 44485000000,
+    &quot;roaPct&quot;: 1.4795,
+    &quot;roePct&quot;: 17.64,
+    &quot;domesticOffices&quot;: 5205,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=628&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-3510&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 3510,
+    &quot;institutionName&quot;: &quot;Bank of America, National Association&quot;,
+    &quot;city&quot;: &quot;Charlotte&quot;,
+    &quot;state&quot;: &quot;NC&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.bankofamerica.com&quot;,
+    &quot;assetUsd&quot;: 2657391000000,
+    &quot;depositUsd&quot;: 2127248000000,
+    &quot;equityUsd&quot;: 236565000000,
+    &quot;netIncomeUsd&quot;: 21670000000,
+    &quot;roaPct&quot;: 1.0881,
+    &quot;roePct&quot;: 11.97,
+    &quot;domesticOffices&quot;: 3599,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=3510&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-7213&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 7213,
+    &quot;institutionName&quot;: &quot;Citibank, National Association&quot;,
+    &quot;city&quot;: &quot;Sioux Falls&quot;,
+    &quot;state&quot;: &quot;SD&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;International Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.citibank.com&quot;,
+    &quot;assetUsd&quot;: 2018870000000,
+    &quot;depositUsd&quot;: 1579170000000,
+    &quot;equityUsd&quot;: 169027000000,
+    &quot;netIncomeUsd&quot;: 15467000000,
+    &quot;roaPct&quot;: 1.0623,
+    &quot;roePct&quot;: 11.99,
+    &quot;domesticOffices&quot;: 667,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=7213&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-3511&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 3511,
+    &quot;institutionName&quot;: &quot;Wells Fargo Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Sioux Falls&quot;,
+    &quot;state&quot;: &quot;SD&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.wellsfargo.com&quot;,
+    &quot;assetUsd&quot;: 1914653000000,
+    &quot;depositUsd&quot;: 1570107000000,
+    &quot;equityUsd&quot;: 161324000000,
+    &quot;netIncomeUsd&quot;: 19727000000,
+    &quot;roaPct&quot;: 1.4032,
+    &quot;roePct&quot;: 15.53,
+    &quot;domesticOffices&quot;: 4151,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=3511&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-33124&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 33124,
+    &quot;institutionName&quot;: &quot;Goldman Sachs Bank USA&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;SM&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;FED&quot;,
+    &quot;website&quot;: &quot;https://www.marcus.com&quot;,
+    &quot;assetUsd&quot;: 789723000000,
+    &quot;depositUsd&quot;: 519089000000,
+    &quot;equityUsd&quot;: 55454000000,
+    &quot;netIncomeUsd&quot;: 6384000000,
+    &quot;roaPct&quot;: 1.156,
+    &quot;roePct&quot;: 13.9,
+    &quot;domesticOffices&quot;: 5,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=33124&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-6548&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 6548,
+    &quot;institutionName&quot;: &quot;U.S. Bank National Association&quot;,
+    &quot;city&quot;: &quot;Cincinnati&quot;,
+    &quot;state&quot;: &quot;OH&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.usbank.com&quot;,
+    &quot;assetUsd&quot;: 685331511000,
+    &quot;depositUsd&quot;: 541948488000,
+    &quot;equityUsd&quot;: 67197893000,
+    &quot;netIncomeUsd&quot;: 6434899000,
+    &quot;roaPct&quot;: 1.2478,
+    &quot;roePct&quot;: 12.62,
+    &quot;domesticOffices&quot;: 2095,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6548&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-4297&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 4297,
+    &quot;institutionName&quot;: &quot;Capital One, National Association&quot;,
+    &quot;city&quot;: &quot;Mclean&quot;,
+    &quot;state&quot;: &quot;VA&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;Credit-card Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.capitalone.com&quot;,
+    &quot;assetUsd&quot;: 661462000000,
+    &quot;depositUsd&quot;: 512007000000,
+    &quot;equityUsd&quot;: 92686000000,
+    &quot;netIncomeUsd&quot;: 9313000000,
+    &quot;roaPct&quot;: 1.8714,
+    &quot;roePct&quot;: 12.86,
+    &quot;domesticOffices&quot;: 248,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=4297&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-6384&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 6384,
+    &quot;institutionName&quot;: &quot;PNC Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Wilmington&quot;,
+    &quot;state&quot;: &quot;DE&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;Commercial Lending Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.pnc.com&quot;,
+    &quot;assetUsd&quot;: 622196000000,
+    &quot;depositUsd&quot;: 472539000000,
+    &quot;equityUsd&quot;: 61493000000,
+    &quot;netIncomeUsd&quot;: 6117000000,
+    &quot;roaPct&quot;: 1.3458,
+    &quot;roePct&quot;: 13.05,
+    &quot;domesticOffices&quot;: 2409,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6384&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-9846&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 9846,
+    &quot;institutionName&quot;: &quot;Truist Bank&quot;,
+    &quot;city&quot;: &quot;Charlotte&quot;,
+    &quot;state&quot;: &quot;NC&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;NM&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;FDIC&quot;,
+    &quot;website&quot;: &quot;https://www.Truist.com&quot;,
+    &quot;assetUsd&quot;: 546612000000,
+    &quot;depositUsd&quot;: 421809000000,
+    &quot;equityUsd&quot;: 60878000000,
+    &quot;netIncomeUsd&quot;: 4034000000,
+    &quot;roaPct&quot;: 0.9889,
+    &quot;roePct&quot;: 8.6,
+    &quot;domesticOffices&quot;: 1931,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=9846&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-32992&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 32992,
+    &quot;institutionName&quot;: &quot;Morgan Stanley Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Salt Lake City&quot;,
+    &quot;state&quot;: &quot;UT&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: null,
+    &quot;assetUsd&quot;: 430132000000,
+    &quot;depositUsd&quot;: 276184000000,
+    &quot;equityUsd&quot;: 41274000000,
+    &quot;netIncomeUsd&quot;: 4335000000,
+    &quot;roaPct&quot;: 1.5474,
+    &quot;roePct&quot;: 15.47,
+    &quot;domesticOffices&quot;: 1,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=32992&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-14&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 14,
+    &quot;institutionName&quot;: &quot;State Street Bank and Trust Company&quot;,
+    &quot;city&quot;: &quot;Boston&quot;,
+    &quot;state&quot;: &quot;MA&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;SM&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;FED&quot;,
+    &quot;website&quot;: &quot;https://www.statestreet.com&quot;,
+    &quot;assetUsd&quot;: 397448000000,
+    &quot;depositUsd&quot;: 317277000000,
+    &quot;equityUsd&quot;: 28802000000,
+    &quot;netIncomeUsd&quot;: 2950000000,
+    &quot;roaPct&quot;: 1.0103,
+    &quot;roePct&quot;: 13.61,
+    &quot;domesticOffices&quot;: 3,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=14&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-639&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 639,
+    &quot;institutionName&quot;: &quot;The Bank of New York Mellon&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;SM&quot;,
+    &quot;specialization&quot;: &quot;International Specialization&quot;,
+    &quot;regulator&quot;: &quot;FED&quot;,
+    &quot;website&quot;: &quot;https://www.bny.com&quot;,
+    &quot;assetUsd&quot;: 392893000000,
+    &quot;depositUsd&quot;: 338880000000,
+    &quot;equityUsd&quot;: 28514000000,
+    &quot;netIncomeUsd&quot;: 4343000000,
+    &quot;roaPct&quot;: 1.39,
+    &quot;roePct&quot;: 19.82,
+    &quot;domesticOffices&quot;: 12,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=639&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-18409&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 18409,
+    &quot;institutionName&quot;: &quot;TD Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Wilmington&quot;,
+    &quot;state&quot;: &quot;DE&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.td.com/us/en/personal-banking/&quot;,
+    &quot;assetUsd&quot;: 341489266000,
+    &quot;depositUsd&quot;: 274558944000,
+    &quot;equityUsd&quot;: 44831939000,
+    &quot;netIncomeUsd&quot;: 2141956000,
+    &quot;roaPct&quot;: 0.8301,
+    &quot;roePct&quot;: 6.0,
+    &quot;domesticOffices&quot;: 1051,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=18409&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-6672&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 6672,
+    &quot;institutionName&quot;: &quot;Fifth Third Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Cincinnati&quot;,
+    &quot;state&quot;: &quot;OH&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;Commercial Lending Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.53.com&quot;,
+    &quot;assetUsd&quot;: 300339000000,
+    &quot;depositUsd&quot;: 245956000000,
+    &quot;equityUsd&quot;: 36359000000,
+    &quot;netIncomeUsd&quot;: 2265000000,
+    &quot;roaPct&quot;: 1.0889,
+    &quot;roePct&quot;: 8.88,
+    &quot;domesticOffices&quot;: 1465,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6672&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-6560&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 6560,
+    &quot;institutionName&quot;: &quot;The Huntington National Bank&quot;,
+    &quot;city&quot;: &quot;Columbus&quot;,
+    &quot;state&quot;: &quot;OH&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;Commercial Lending Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.huntington.com&quot;,
+    &quot;assetUsd&quot;: 287081435000,
+    &quot;depositUsd&quot;: 229260912000,
+    &quot;equityUsd&quot;: 32864869000,
+    &quot;netIncomeUsd&quot;: 2226214000,
+    &quot;roaPct&quot;: 1.101,
+    &quot;roePct&quot;: 9.61,
+    &quot;domesticOffices&quot;: 1440,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6560&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-34221&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 34221,
+    &quot;institutionName&quot;: &quot;Morgan Stanley Private Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Purchase&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.etrade.com&quot;,
+    &quot;assetUsd&quot;: 258626000000,
+    &quot;depositUsd&quot;: 224892000000,
+    &quot;equityUsd&quot;: 17385000000,
+    &quot;netIncomeUsd&quot;: 2147000000,
+    &quot;roaPct&quot;: 1.1392,
+    &quot;roePct&quot;: 16.25,
+    &quot;domesticOffices&quot;: 1,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=34221&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-16571&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 16571,
+    &quot;institutionName&quot;: &quot;BMO Bank National Association&quot;,
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;Commercial Lending Specialization&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.bmo.com&quot;,
+    &quot;assetUsd&quot;: 253083210000,
+    &quot;depositUsd&quot;: 188218297000,
+    &quot;equityUsd&quot;: 36814050000,
+    &quot;netIncomeUsd&quot;: 996578000,
+    &quot;roaPct&quot;: 0.5251,
+    &quot;roePct&quot;: 3.59,
+    &quot;domesticOffices&quot;: 850,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=16571&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-57450&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 57450,
+    &quot;institutionName&quot;: &quot;Charles Schwab Bank, SSB&quot;,
+    &quot;city&quot;: &quot;Westlake&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;SM&quot;,
+    &quot;specialization&quot;: &quot;Mortgage Lending Specialization&quot;,
+    &quot;regulator&quot;: &quot;FED&quot;,
+    &quot;website&quot;: &quot;https://www.schwabbank.com&quot;,
+    &quot;assetUsd&quot;: 246713000000,
+    &quot;depositUsd&quot;: 219526000000,
+    &quot;equityUsd&quot;: 17516000000,
+    &quot;netIncomeUsd&quot;: 2544000000,
+    &quot;roaPct&quot;: 1.3646,
+    &quot;roePct&quot;: 18.71,
+    &quot;domesticOffices&quot;: 1,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=57450&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-11063&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 11063,
+    &quot;institutionName&quot;: &quot;First-Citizens Bank &amp; Trust Company&quot;,
+    &quot;city&quot;: &quot;Raleigh&quot;,
+    &quot;state&quot;: &quot;NC&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;NM&quot;,
+    &quot;specialization&quot;: &quot;Commercial Lending Specialization&quot;,
+    &quot;regulator&quot;: &quot;FDIC&quot;,
+    &quot;website&quot;: &quot;https://www.firstcitizens.com&quot;,
+    &quot;assetUsd&quot;: 240758000000,
+    &quot;depositUsd&quot;: 185578000000,
+    &quot;equityUsd&quot;: 23144000000,
+    &quot;netIncomeUsd&quot;: 1801000000,
+    &quot;roaPct&quot;: 1.0197,
+    &quot;roePct&quot;: 10.32,
+    &quot;domesticOffices&quot;: 655,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=11063&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;inst-57957&quot;,
+    &quot;dataset&quot;: &quot;institutions&quot;,
+    &quot;cert&quot;: 57957,
+    &quot;institutionName&quot;: &quot;Citizens Bank, National Association&quot;,
+    &quot;city&quot;: &quot;Providence&quot;,
+    &quot;state&quot;: &quot;RI&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;bankClass&quot;: &quot;N&quot;,
+    &quot;specialization&quot;: &quot;All Other Over 1 Billion&quot;,
+    &quot;regulator&quot;: &quot;OCC&quot;,
+    &quot;website&quot;: &quot;https://www.citizensbank.com&quot;,
+    &quot;assetUsd&quot;: 233587718000,
+    &quot;depositUsd&quot;: 188137747000,
+    &quot;equityUsd&quot;: 25343176000,
+    &quot;netIncomeUsd&quot;: 1768896000,
+    &quot;roaPct&quot;: 1.0264,
+    &quot;roePct&quot;: 8.96,
+    &quot;domesticOffices&quot;: 980,
+    &quot;fdicProfileUrl&quot;: &quot;https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=57957&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T14:43:54.367981+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/fdic-bank-financials</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~fdic-bank-financials/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dataset&quot;: &quot;institutions&quot;, &quot;stateCode&quot;: &quot;&quot;, &quot;certNumber&quot;: &quot;&quot;, &quot;bankName&quot;: &quot;&quot;, &quot;activeOnly&quot;: true, &quot;minAssetUsd&quot;: 1000000000, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dataset&quot;: &quot;institutions&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;certNumber&quot;: &quot;&quot;,
+  &quot;bankName&quot;: &quot;&quot;,
+  &quot;activeOnly&quot;: True,
+  &quot;minAssetUsd&quot;: 1000000000,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/fdic-bank-financials&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dataset&quot;: &quot;institutions&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;certNumber&quot;: &quot;&quot;,
+  &quot;bankName&quot;: &quot;&quot;,
+  &quot;activeOnly&quot;: true,
+  &quot;minAssetUsd&quot;: 1000000000,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/fdic-bank-financials&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~fdic-bank-financials/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dataset&quot;: &quot;institutions&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;certNumber&quot;: &quot;&quot;,
+  &quot;bankName&quot;: &quot;&quot;,
+  &quot;activeOnly&quot;: true,
+  &quot;minAssetUsd&quot;: 1000000000,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run fdic-bank-financials&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~fdic-bank-financials/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dataset&quot;: &quot;institutions&quot;,
+      &quot;stateCode&quot;: &quot;&quot;,
+      &quot;certNumber&quot;: &quot;&quot;,
+      &quot;bankName&quot;: &quot;&quot;,
+      &quot;activeOnly&quot;: true,
+      &quot;minAssetUsd&quot;: 1000000000,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/fdic-bank-financials&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>fdic-bank-financials</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dataset</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="institutions">institutions</td><td>FDIC BankFind Suite endpoint to query: &#x27;institutions&#x27; (bank directory &amp; latest financials), &#x27;financials&#x27; (quarterly Call Report history), or &#x27;failures&#x27; (failed banks &amp; FDIC resolutions).</td></tr>
+<tr><td class="cell-mono">stateCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter US state or territory code (e.g., &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;, &#x27;OH&#x27;). Filters STALP on institutions/financials and PSTALP on failures.</td></tr>
+<tr><td class="cell-mono">certNumber</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional FDIC Certificate number to target a specific bank across institutions, quarterly financials, or failures (e.g., &#x27;628&#x27; for JPMorgan Chase Bank, &#x27;24735&#x27; for Silicon Valley Bank).</td></tr>
+<tr><td class="cell-mono">bankName</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional institution name filter (e.g., &#x27;JPMorgan Chase&#x27;, &#x27;Wells Fargo&#x27;, &#x27;Silicon Valley&#x27;).</td></tr>
+<tr><td class="cell-mono">activeOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="True">True</td><td>When enabled on the &#x27;institutions&#x27; dataset, returns only currently active FDIC-insured institutions (ACTIVE:1). Disable to include closed/inactive banks.</td></tr>
+<tr><td class="cell-mono">minAssetUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1000000000">1000000000</td><td>Minimum total assets in USD (converted to thousands for FDIC ASSET / QBFASSET filters; e.g., 1000000000 for $1B+ banks). Set to 0 to include institutions of all asset sizes.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized FDIC records to extract and push to the dataset (1 to 5,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized FDIC BankFind institution, quarterly Call Report financial, or failure record pushed to the dataset.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does FDIC Bank Financials, Institutions &amp; Failures API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect FDIC Bank Financials, Institutions &amp; Failures API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/fdic-bank-financials straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with FDIC Bank Financials, Institutions &amp; Failures API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/fdic-bank-financials" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 45 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-fiscal-debt.html">U.S. Treasury Fiscal Data, Debt &amp; Auctions API</a></h3>
+    <p>Extract U.S. Treasury Debt to the Penny, average interest rates, Treasury securities auctions (CUSIPs, yields, bid-to-cover), and Monthly Treasury Statement receipts &amp; outlays via the official Treasury Fiscal Data API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-fiscal-debt.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-fiscal-debt" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-xbrl-financial-facts.html">SEC EDGAR XBRL Company Facts &amp; Financials API</a></h3>
+    <p>Extract normalized SEC EDGAR XBRL company financial facts (revenue, net income, operating income, EPS, assets, cash) from official 10-K and 10-Q filings via data.sec.gov.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-xbrl-financial-facts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-xbrl-financial-facts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-13f-hedge-fund-holdings.html">SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</a></h3>
+    <p>Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13f-hedge-fund-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 45 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "inst-628",
+    "dataset": "institutions",
+    "cert": 628,
+    "institutionName": "JPMorgan Chase Bank, National Association",
+    "city": "Columbus",
+    "state": "OH",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "International Specialization",
+    "regulator": "OCC",
+    "website": "https://www.jpmorganchase.com",
+    "assetUsd": 4174631000000,
+    "depositUsd": 2901316000000,
+    "equityUsd": 331583000000,
+    "netIncomeUsd": 44485000000,
+    "roaPct": 1.4795,
+    "roePct": 17.64,
+    "domesticOffices": 5205,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=628",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-3510",
+    "dataset": "institutions",
+    "cert": 3510,
+    "institutionName": "Bank of America, National Association",
+    "city": "Charlotte",
+    "state": "NC",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": "https://www.bankofamerica.com",
+    "assetUsd": 2657391000000,
+    "depositUsd": 2127248000000,
+    "equityUsd": 236565000000,
+    "netIncomeUsd": 21670000000,
+    "roaPct": 1.0881,
+    "roePct": 11.97,
+    "domesticOffices": 3599,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=3510",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-7213",
+    "dataset": "institutions",
+    "cert": 7213,
+    "institutionName": "Citibank, National Association",
+    "city": "Sioux Falls",
+    "state": "SD",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "International Specialization",
+    "regulator": "OCC",
+    "website": "https://www.citibank.com",
+    "assetUsd": 2018870000000,
+    "depositUsd": 1579170000000,
+    "equityUsd": 169027000000,
+    "netIncomeUsd": 15467000000,
+    "roaPct": 1.0623,
+    "roePct": 11.99,
+    "domesticOffices": 667,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=7213",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-3511",
+    "dataset": "institutions",
+    "cert": 3511,
+    "institutionName": "Wells Fargo Bank, National Association",
+    "city": "Sioux Falls",
+    "state": "SD",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": "https://www.wellsfargo.com",
+    "assetUsd": 1914653000000,
+    "depositUsd": 1570107000000,
+    "equityUsd": 161324000000,
+    "netIncomeUsd": 19727000000,
+    "roaPct": 1.4032,
+    "roePct": 15.53,
+    "domesticOffices": 4151,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=3511",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-33124",
+    "dataset": "institutions",
+    "cert": 33124,
+    "institutionName": "Goldman Sachs Bank USA",
+    "city": "New York",
+    "state": "NY",
+    "reportDate": "2026-09-30",
+    "bankClass": "SM",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "FED",
+    "website": "https://www.marcus.com",
+    "assetUsd": 789723000000,
+    "depositUsd": 519089000000,
+    "equityUsd": 55454000000,
+    "netIncomeUsd": 6384000000,
+    "roaPct": 1.156,
+    "roePct": 13.9,
+    "domesticOffices": 5,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=33124",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-6548",
+    "dataset": "institutions",
+    "cert": 6548,
+    "institutionName": "U.S. Bank National Association",
+    "city": "Cincinnati",
+    "state": "OH",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": "https://www.usbank.com",
+    "assetUsd": 685331511000,
+    "depositUsd": 541948488000,
+    "equityUsd": 67197893000,
+    "netIncomeUsd": 6434899000,
+    "roaPct": 1.2478,
+    "roePct": 12.62,
+    "domesticOffices": 2095,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6548",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-4297",
+    "dataset": "institutions",
+    "cert": 4297,
+    "institutionName": "Capital One, National Association",
+    "city": "Mclean",
+    "state": "VA",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "Credit-card Specialization",
+    "regulator": "OCC",
+    "website": "https://www.capitalone.com",
+    "assetUsd": 661462000000,
+    "depositUsd": 512007000000,
+    "equityUsd": 92686000000,
+    "netIncomeUsd": 9313000000,
+    "roaPct": 1.8714,
+    "roePct": 12.86,
+    "domesticOffices": 248,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=4297",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-6384",
+    "dataset": "institutions",
+    "cert": 6384,
+    "institutionName": "PNC Bank, National Association",
+    "city": "Wilmington",
+    "state": "DE",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "Commercial Lending Specialization",
+    "regulator": "OCC",
+    "website": "https://www.pnc.com",
+    "assetUsd": 622196000000,
+    "depositUsd": 472539000000,
+    "equityUsd": 61493000000,
+    "netIncomeUsd": 6117000000,
+    "roaPct": 1.3458,
+    "roePct": 13.05,
+    "domesticOffices": 2409,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6384",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-9846",
+    "dataset": "institutions",
+    "cert": 9846,
+    "institutionName": "Truist Bank",
+    "city": "Charlotte",
+    "state": "NC",
+    "reportDate": "2026-09-30",
+    "bankClass": "NM",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "FDIC",
+    "website": "https://www.Truist.com",
+    "assetUsd": 546612000000,
+    "depositUsd": 421809000000,
+    "equityUsd": 60878000000,
+    "netIncomeUsd": 4034000000,
+    "roaPct": 0.9889,
+    "roePct": 8.6,
+    "domesticOffices": 1931,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=9846",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-32992",
+    "dataset": "institutions",
+    "cert": 32992,
+    "institutionName": "Morgan Stanley Bank, National Association",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": null,
+    "assetUsd": 430132000000,
+    "depositUsd": 276184000000,
+    "equityUsd": 41274000000,
+    "netIncomeUsd": 4335000000,
+    "roaPct": 1.5474,
+    "roePct": 15.47,
+    "domesticOffices": 1,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=32992",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-14",
+    "dataset": "institutions",
+    "cert": 14,
+    "institutionName": "State Street Bank and Trust Company",
+    "city": "Boston",
+    "state": "MA",
+    "reportDate": "2026-09-30",
+    "bankClass": "SM",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "FED",
+    "website": "https://www.statestreet.com",
+    "assetUsd": 397448000000,
+    "depositUsd": 317277000000,
+    "equityUsd": 28802000000,
+    "netIncomeUsd": 2950000000,
+    "roaPct": 1.0103,
+    "roePct": 13.61,
+    "domesticOffices": 3,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=14",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-639",
+    "dataset": "institutions",
+    "cert": 639,
+    "institutionName": "The Bank of New York Mellon",
+    "city": "New York",
+    "state": "NY",
+    "reportDate": "2026-09-30",
+    "bankClass": "SM",
+    "specialization": "International Specialization",
+    "regulator": "FED",
+    "website": "https://www.bny.com",
+    "assetUsd": 392893000000,
+    "depositUsd": 338880000000,
+    "equityUsd": 28514000000,
+    "netIncomeUsd": 4343000000,
+    "roaPct": 1.39,
+    "roePct": 19.82,
+    "domesticOffices": 12,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=639",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-18409",
+    "dataset": "institutions",
+    "cert": 18409,
+    "institutionName": "TD Bank, National Association",
+    "city": "Wilmington",
+    "state": "DE",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": "https://www.td.com/us/en/personal-banking/",
+    "assetUsd": 341489266000,
+    "depositUsd": 274558944000,
+    "equityUsd": 44831939000,
+    "netIncomeUsd": 2141956000,
+    "roaPct": 0.8301,
+    "roePct": 6.0,
+    "domesticOffices": 1051,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=18409",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-6672",
+    "dataset": "institutions",
+    "cert": 6672,
+    "institutionName": "Fifth Third Bank, National Association",
+    "city": "Cincinnati",
+    "state": "OH",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "Commercial Lending Specialization",
+    "regulator": "OCC",
+    "website": "https://www.53.com",
+    "assetUsd": 300339000000,
+    "depositUsd": 245956000000,
+    "equityUsd": 36359000000,
+    "netIncomeUsd": 2265000000,
+    "roaPct": 1.0889,
+    "roePct": 8.88,
+    "domesticOffices": 1465,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6672",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-6560",
+    "dataset": "institutions",
+    "cert": 6560,
+    "institutionName": "The Huntington National Bank",
+    "city": "Columbus",
+    "state": "OH",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "Commercial Lending Specialization",
+    "regulator": "OCC",
+    "website": "https://www.huntington.com",
+    "assetUsd": 287081435000,
+    "depositUsd": 229260912000,
+    "equityUsd": 32864869000,
+    "netIncomeUsd": 2226214000,
+    "roaPct": 1.101,
+    "roePct": 9.61,
+    "domesticOffices": 1440,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=6560",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-34221",
+    "dataset": "institutions",
+    "cert": 34221,
+    "institutionName": "Morgan Stanley Private Bank, National Association",
+    "city": "Purchase",
+    "state": "NY",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": "https://www.etrade.com",
+    "assetUsd": 258626000000,
+    "depositUsd": 224892000000,
+    "equityUsd": 17385000000,
+    "netIncomeUsd": 2147000000,
+    "roaPct": 1.1392,
+    "roePct": 16.25,
+    "domesticOffices": 1,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=34221",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-16571",
+    "dataset": "institutions",
+    "cert": 16571,
+    "institutionName": "BMO Bank National Association",
+    "city": "Chicago",
+    "state": "IL",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "Commercial Lending Specialization",
+    "regulator": "OCC",
+    "website": "https://www.bmo.com",
+    "assetUsd": 253083210000,
+    "depositUsd": 188218297000,
+    "equityUsd": 36814050000,
+    "netIncomeUsd": 996578000,
+    "roaPct": 0.5251,
+    "roePct": 3.59,
+    "domesticOffices": 850,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=16571",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-57450",
+    "dataset": "institutions",
+    "cert": 57450,
+    "institutionName": "Charles Schwab Bank, SSB",
+    "city": "Westlake",
+    "state": "TX",
+    "reportDate": "2026-09-30",
+    "bankClass": "SM",
+    "specialization": "Mortgage Lending Specialization",
+    "regulator": "FED",
+    "website": "https://www.schwabbank.com",
+    "assetUsd": 246713000000,
+    "depositUsd": 219526000000,
+    "equityUsd": 17516000000,
+    "netIncomeUsd": 2544000000,
+    "roaPct": 1.3646,
+    "roePct": 18.71,
+    "domesticOffices": 1,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=57450",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-11063",
+    "dataset": "institutions",
+    "cert": 11063,
+    "institutionName": "First-Citizens Bank & Trust Company",
+    "city": "Raleigh",
+    "state": "NC",
+    "reportDate": "2026-09-30",
+    "bankClass": "NM",
+    "specialization": "Commercial Lending Specialization",
+    "regulator": "FDIC",
+    "website": "https://www.firstcitizens.com",
+    "assetUsd": 240758000000,
+    "depositUsd": 185578000000,
+    "equityUsd": 23144000000,
+    "netIncomeUsd": 1801000000,
+    "roaPct": 1.0197,
+    "roePct": 10.32,
+    "domesticOffices": 655,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=11063",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  },
+  {
+    "recordId": "inst-57957",
+    "dataset": "institutions",
+    "cert": 57957,
+    "institutionName": "Citizens Bank, National Association",
+    "city": "Providence",
+    "state": "RI",
+    "reportDate": "2026-09-30",
+    "bankClass": "N",
+    "specialization": "All Other Over 1 Billion",
+    "regulator": "OCC",
+    "website": "https://www.citizensbank.com",
+    "assetUsd": 233587718000,
+    "depositUsd": 188137747000,
+    "equityUsd": 25343176000,
+    "netIncomeUsd": 1768896000,
+    "roaPct": 1.0264,
+    "roePct": 8.96,
+    "domesticOffices": 980,
+    "fdicProfileUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=57957",
+    "scrapedAt": "2026-12-17T14:43:54.367981+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'fdic-bank-financials-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

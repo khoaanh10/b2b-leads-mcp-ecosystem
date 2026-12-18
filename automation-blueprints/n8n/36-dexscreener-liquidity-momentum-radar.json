@@ -1,0 +1,251 @@
+{
+  "id": "a78e4132-84ad-5e01-5801-36c9b4f8e036",
+  "name": "36 - DexScreener Live DEX Liquidity, Volume & Boosted Token Momentum Radar",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 4
+            }
+          ]
+        }
+      },
+      "id": "b36c1e01-1000-5000-8000-000000000001",
+      "name": "Every 4h DEX Liquidity & Momentum Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~dexscreener-token-pools/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"mode\": \"BOOSTED_TOP\", \"searchQuery\": \"SOL USDC\", \"chainFilter\": \"\", \"minLiquidityUsd\": 10000, \"minVolume24hUsd\": 5000, \"maxRecords\": 30}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b36c1e01-1000-5000-8000-000000000002",
+      "name": "Fetch DexScreener Live Pools",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  const liq = Number(d.liquidityUsd || 0);\n  const vol24 = Number(d.volumeH24 || 0);\n  const vol1 = Number(d.volumeH1 || 0);\n  const buys = Number(d.txnsBuysH24 || 0);\n  const sells = Number(d.txnsSellsH24 || 0);\n  const chg24 = Number(d.priceChangeH24 || 0);\n  const chg1 = Number(d.priceChangeH1 || 0);\n  const buySellRatio = Number((buys / Math.max(1, sells)).toFixed(2));\n  const volToLiqRatio = Number((vol24 / Math.max(1, liq)).toFixed(2));\n  const websites = Array.isArray(d.websites) ? d.websites : [];\n  const momentumTier = (chg24 >= 20 && vol24 >= 100000 && buySellRatio >= 1.15)\n    ? 'BREAKOUT'\n    : (vol24 >= 50000 || volToLiqRatio >= 1.5 ? 'HIGH-VELOCITY' : 'WATCHLIST');\n  return {\n    json: {\n      pairAddress: d.pairAddress || '',\n      chainId: d.chainId || '',\n      dexId: d.dexId || '',\n      baseSymbol: (d.baseSymbol || '').slice(0, 32),\n      baseName: (d.baseName || '').slice(0, 80),\n      baseAddress: d.baseAddress || '',\n      quoteSymbol: d.quoteSymbol || '',\n      priceUsd: d.priceUsd ?? null,\n      priceChangeH1: chg1,\n      priceChangeH24: chg24,\n      liquidityUsd: liq,\n      volumeH1: vol1,\n      volumeH24: vol24,\n      txnsBuysH24: buys,\n      txnsSellsH24: sells,\n      buySellRatio,\n      volToLiqRatio,\n      momentumTier,\n      fdv: d.fdv ?? null,\n      marketCap: d.marketCap ?? null,\n      primaryWebsite: websites[0] || '',\n      pairCreatedAt: d.pairCreatedAt || '',\n      dexscreenerUrl: d.dexscreenerUrl || '',\n      scrapedAt: d.scrapedAt || ''\n    }\n  };\n});"
+      },
+      "id": "b36c1e01-1000-5000-8000-000000000003",
+      "name": "Score DEX Liquidity & Buy Pressure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "b36c1e01-1000-5000-8000-000000000004",
+              "leftValue": "={{ Boolean($json.pairAddress) && Number($json.liquidityUsd || 0) >= 10000 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b36c1e01-1000-5000-8000-000000000005",
+      "name": "High-Liquidity & Valid Pair",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DexScreener_Liquidity_Momentum_Radar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "b36c1e01-1000-5000-8000-000000000006",
+      "name": "Log DEX Pool Metrics to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#dexscreener-liquidity-radar",
+          "mode": "name"
+        },
+        "text": "={{ `[DEX-${$json.momentumTier}] ${$json.baseSymbol}/${$json.quoteSymbol} on ${$json.chainId} (${$json.dexId}) | Price: $${$json.priceUsd ?? 'N/A'} | Liq: $${Math.round($json.liquidityUsd).toLocaleString()} | 24h Vol: $${Math.round($json.volumeH24).toLocaleString()} | 24h: ${$json.priceChangeH24}% | B/S Ratio: ${$json.buySellRatio}x | ${$json.dexscreenerUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "b36c1e01-1000-5000-8000-000000000007",
+      "name": "Alert #dexscreener-liquidity-radar",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1220,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Every 4h DEX Liquidity & Momentum Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch DexScreener Live Pools",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch DexScreener Live Pools": {
+      "main": [
+        [
+          {
+            "node": "Score DEX Liquidity & Buy Pressure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score DEX Liquidity & Buy Pressure": {
+      "main": [
+        [
+          {
+            "node": "High-Liquidity & Valid Pair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High-Liquidity & Valid Pair": {
+      "main": [
+        [
+          {
+            "node": "Log DEX Pool Metrics to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #dexscreener-liquidity-radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "c3d4e5f6-3601-5601-b86b-36d772f0a836",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Monitors live DexScreener boosted tokens and DEX liquidity pools every 4 hours, computes buy/sell and volume-to-liquidity momentum ratios, and routes breakout pools to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/dexscreener-token-pools"
+  },
+  "tags": [
+    {
+      "id": "c9d0e1f2-3601-5000-8000-000000000001",
+      "name": "DexScreener"
+    },
+    {
+      "id": "c9d0e1f2-3601-5000-8000-000000000002",
+      "name": "DeFi"
+    },
+    {
+      "id": "c9d0e1f2-3601-5000-8000-000000000003",
+      "name": "Liquidity-Momentum"
+    },
+    {
+      "id": "c9d0e1f2-3601-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

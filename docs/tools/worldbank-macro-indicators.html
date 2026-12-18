@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Bank WDI Macro &amp; Economic Indicators API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract structured sovereign macroeconomic time-series from the official World Bank World Development Indicators (WDI) REST API v2 across GDP, inflation, unemployment, FDI, renewables, government debt, or any custom WDI indicator code. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/worldbank-macro-indicators.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="World Bank WDI Macro &amp; Economic Indicators API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract structured sovereign macroeconomic time-series from the official World Bank World Development Indicators (WDI) REST API v2 across GDP, inflation, unemployment, FDI, renewables, government debt, or any custom WDI indicator code. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/worldbank-macro-indicators.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="World Bank WDI Macro &amp; Economic Indicators API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract structured sovereign macroeconomic time-series from the official World Bank World Development Indicators (WDI) REST API v2 across GDP, inflation, unemployment, FDI, renewables, government debt, or any custom WDI indicator code. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "World Bank WDI Macro & Economic Indicators API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract structured sovereign macroeconomic time-series from the official World Bank World Development Indicators (WDI) REST API v2 across GDP, inflation, unemployment, FDI, renewables, government debt, or any custom WDI indicator code.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/worldbank-macro-indicators.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/worldbank-macro-indicators"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does World Bank WDI Macro & Economic Indicators API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect World Bank WDI Macro & Economic Indicators API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/worldbank-macro-indicators straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">144 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>worldbank-macro-indicators</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">World Bank WDI Macro &amp; Economic Indicators API</h1>
+      <p class="hero-subtitle">Extract structured sovereign macroeconomic time-series from the official World Bank World Development Indicators (WDI) REST API v2 across GDP, inflation, unemployment, FDI, renewables, government debt, or any custom WDI indicator code.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/worldbank-macro-indicators" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/worldbank-macro-indicators</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>7 Core Macro Presets + Any Custom WDI Series — Supports GDP_USD, GDP_GROWTH_PCT, CPI_INFLATION_PCT, UNEMPLOYMENT_PCT, FDI_NET_INFLOWS_PCT_GDP, RENEWABLE_ENERGY_PCT, CENTRAL_GOV_DEBT_PCT_GDP, or any customIndicatorCode.</li><li>Multi-Country &amp; Global Aggregate Coverage — Accepts semicolon-delimited ISO-2/ISO-3 country codes (e.g. USA;CHN;DEU;JPN;GBR;IND) or &#x27;all&#x27; across 200+ economies and regional aggregates from 1960 to 2030.</li><li>Smart Null Filtering &amp; Descending (Year, Value) Sort — Automatically skips unpublished null observations when dropNullValues is true and ranks all rows newest-first and highest-value-first.</li><li>Deterministic Composite Keys &amp; Source Provenance — Outputs clean recordId keys (indicator:iso3:year), typed numeric values, decimalPlaces metadata, lastUpdated dates, and canonical World Bank URLs.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/worldbank-macro-indicators</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>countryIso3Code</th><th>countryName</th><th>year</th><th>indicatorId</th><th>indicatorName</th><th>value</th><th>lastUpdated</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="USA">USA</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="30769700000000">30769700000000</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="CHN">CHN</td><td class="cell-truncate" title="China">China</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="19498039388042.6">19498039388042.6</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="DEU">DEU</td><td class="cell-truncate" title="Germany">Germany</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="5118495916654.89">5118495916654.89</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="JPN">JPN</td><td class="cell-truncate" title="Japan">Japan</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="4435162999976.94">4435162999976.94</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="GBR">GBR</td><td class="cell-truncate" title="United Kingdom">United Kingdom</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="4008819486936.78">4008819486936.78</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="IND">IND</td><td class="cell-truncate" title="India">India</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="3908963178796.46">3908963178796.46</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="FRA">FRA</td><td class="cell-truncate" title="France">France</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="3379842729586.78">3379842729586.78</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="CAN">CAN</td><td class="cell-truncate" title="Canada">Canada</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="2321181506741.59">2321181506741.59</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="BRA">BRA</td><td class="cell-truncate" title="Brazil">Brazil</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="2279920092492.13">2279920092492.13</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="AUS">AUS</td><td class="cell-truncate" title="Australia">Australia</td><td class="cell-truncate" title="2025">2025</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="1804898443663.63">1804898443663.63</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="USA">USA</td><td class="cell-truncate" title="United States">United States</td><td class="cell-truncate" title="2024">2024</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="29298013000000">29298013000000</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+<tr><td class="cell-truncate" title="CHN">CHN</td><td class="cell-truncate" title="China">China</td><td class="cell-truncate" title="2024">2024</td><td class="cell-truncate" title="NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</td><td class="cell-truncate" title="GDP (current US$)">GDP (current US$)</td><td class="cell-truncate" title="18729668435848">18729668435848</td><td class="cell-truncate" title="2026-12-16">2026-12-16</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:USA:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;US&quot;,
+    &quot;countryIso3Code&quot;: &quot;USA&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 30769700000000,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=US&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:CHN:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;CN&quot;,
+    &quot;countryIso3Code&quot;: &quot;CHN&quot;,
+    &quot;countryName&quot;: &quot;China&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 19498039388042.6,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CN&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:DEU:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;DE&quot;,
+    &quot;countryIso3Code&quot;: &quot;DEU&quot;,
+    &quot;countryName&quot;: &quot;Germany&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 5118495916654.89,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=DE&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:JPN:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;JP&quot;,
+    &quot;countryIso3Code&quot;: &quot;JPN&quot;,
+    &quot;countryName&quot;: &quot;Japan&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 4435162999976.94,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=JP&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:GBR:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;GB&quot;,
+    &quot;countryIso3Code&quot;: &quot;GBR&quot;,
+    &quot;countryName&quot;: &quot;United Kingdom&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 4008819486936.78,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=GB&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:IND:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;IN&quot;,
+    &quot;countryIso3Code&quot;: &quot;IND&quot;,
+    &quot;countryName&quot;: &quot;India&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 3908963178796.46,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=IN&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:FRA:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;FR&quot;,
+    &quot;countryIso3Code&quot;: &quot;FRA&quot;,
+    &quot;countryName&quot;: &quot;France&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 3379842729586.78,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=FR&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:CAN:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;CA&quot;,
+    &quot;countryIso3Code&quot;: &quot;CAN&quot;,
+    &quot;countryName&quot;: &quot;Canada&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 2321181506741.59,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CA&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:BRA:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;BR&quot;,
+    &quot;countryIso3Code&quot;: &quot;BRA&quot;,
+    &quot;countryName&quot;: &quot;Brazil&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 2279920092492.13,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=BR&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:AUS:2025&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;AU&quot;,
+    &quot;countryIso3Code&quot;: &quot;AUS&quot;,
+    &quot;countryName&quot;: &quot;Australia&quot;,
+    &quot;year&quot;: 2025,
+    &quot;value&quot;: 1804898443663.63,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:USA:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;US&quot;,
+    &quot;countryIso3Code&quot;: &quot;USA&quot;,
+    &quot;countryName&quot;: &quot;United States&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 29298013000000,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=US&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:CHN:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;CN&quot;,
+    &quot;countryIso3Code&quot;: &quot;CHN&quot;,
+    &quot;countryName&quot;: &quot;China&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 18729668435848,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CN&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:DEU:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;DE&quot;,
+    &quot;countryIso3Code&quot;: &quot;DEU&quot;,
+    &quot;countryName&quot;: &quot;Germany&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 4748338173578.12,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=DE&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:JPN:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;JP&quot;,
+    &quot;countryIso3Code&quot;: &quot;JPN&quot;,
+    &quot;countryName&quot;: &quot;Japan&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 4190008188358.57,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=JP&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:IND:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;IN&quot;,
+    &quot;countryIso3Code&quot;: &quot;IND&quot;,
+    &quot;countryName&quot;: &quot;India&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 3759774813082.04,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=IN&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:GBR:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;GB&quot;,
+    &quot;countryIso3Code&quot;: &quot;GBR&quot;,
+    &quot;countryName&quot;: &quot;United Kingdom&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 3712801461775.17,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=GB&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:FRA:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;FR&quot;,
+    &quot;countryIso3Code&quot;: &quot;FRA&quot;,
+    &quot;countryName&quot;: &quot;France&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 3177042334047.97,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=FR&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:CAN:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;CA&quot;,
+    &quot;countryIso3Code&quot;: &quot;CAN&quot;,
+    &quot;countryName&quot;: &quot;Canada&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 2270076189683.46,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CA&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:BRA:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;BR&quot;,
+    &quot;countryIso3Code&quot;: &quot;BRA&quot;,
+    &quot;countryName&quot;: &quot;Brazil&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 2185821610689.31,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=BR&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;NY.GDP.MKTP.CD:AUS:2024&quot;,
+    &quot;indicatorId&quot;: &quot;NY.GDP.MKTP.CD&quot;,
+    &quot;indicatorName&quot;: &quot;GDP (current US$)&quot;,
+    &quot;countryId&quot;: &quot;AU&quot;,
+    &quot;countryIso3Code&quot;: &quot;AUS&quot;,
+    &quot;countryName&quot;: &quot;Australia&quot;,
+    &quot;year&quot;: 2024,
+    &quot;value&quot;: 1759147904508.03,
+    &quot;unit&quot;: null,
+    &quot;obsStatus&quot;: null,
+    &quot;decimalPlaces&quot;: 0,
+    &quot;lastUpdated&quot;: &quot;2026-12-16&quot;,
+    &quot;sourceUrl&quot;: &quot;https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:46:22.230302+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/worldbank-macro-indicators</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~worldbank-macro-indicators/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;indicatorPreset&quot;: &quot;GDP_USD&quot;, &quot;customIndicatorCode&quot;: &quot;&quot;, &quot;countryCodes&quot;: &quot;USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS&quot;, &quot;startYear&quot;: 2020, &quot;endYear&quot;: 2026, &quot;dropNullValues&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;indicatorPreset&quot;: &quot;GDP_USD&quot;,
+  &quot;customIndicatorCode&quot;: &quot;&quot;,
+  &quot;countryCodes&quot;: &quot;USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS&quot;,
+  &quot;startYear&quot;: 2020,
+  &quot;endYear&quot;: 2026,
+  &quot;dropNullValues&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/worldbank-macro-indicators&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;indicatorPreset&quot;: &quot;GDP_USD&quot;,
+  &quot;customIndicatorCode&quot;: &quot;&quot;,
+  &quot;countryCodes&quot;: &quot;USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS&quot;,
+  &quot;startYear&quot;: 2020,
+  &quot;endYear&quot;: 2026,
+  &quot;dropNullValues&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/worldbank-macro-indicators&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~worldbank-macro-indicators/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;indicatorPreset&quot;: &quot;GDP_USD&quot;,
+  &quot;customIndicatorCode&quot;: &quot;&quot;,
+  &quot;countryCodes&quot;: &quot;USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS&quot;,
+  &quot;startYear&quot;: 2020,
+  &quot;endYear&quot;: 2026,
+  &quot;dropNullValues&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run worldbank-macro-indicators&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~worldbank-macro-indicators/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;indicatorPreset&quot;: &quot;GDP_USD&quot;,
+      &quot;customIndicatorCode&quot;: &quot;&quot;,
+      &quot;countryCodes&quot;: &quot;USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS&quot;,
+      &quot;startYear&quot;: 2020,
+      &quot;endYear&quot;: 2026,
+      &quot;dropNullValues&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/worldbank-macro-indicators&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>worldbank-macro-indicators</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">indicatorPreset</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="GDP_USD">GDP_USD</td><td>Pre-configured World Bank WDI macroeconomic indicator preset, or choose &#x27;CUSTOM&#x27; and provide customIndicatorCode.</td></tr>
+<tr><td class="cell-mono">customIndicatorCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional World Bank WDI indicator code (e.g., &#x27;SP.POP.TOTL&#x27;, &#x27;NY.GDP.PCAP.CD&#x27;, &#x27;NE.EXP.GNFS.ZS&#x27;). When non-empty (or when indicatorPreset is &#x27;CUSTOM&#x27;), overrides indicatorPreset.</td></tr>
+<tr><td class="cell-mono">countryCodes</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS">USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS</td><td>Semicolon-delimited ISO-2/ISO-3 country or aggregate codes (e.g., &#x27;USA;CHN;DEU;JPN;GBR;IND;FRA;BRA;CAN;AUS&#x27;) or &#x27;all&#x27; for every country and region.</td></tr>
+<tr><td class="cell-mono">startYear</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="2020">2020</td><td>First calendar year (inclusive) to request from the World Bank WDI API (1960 to 2030).</td></tr>
+<tr><td class="cell-mono">endYear</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="2026">2026</td><td>Last calendar year (inclusive) to request from the World Bank WDI API (1960 to 2030).</td></tr>
+<tr><td class="cell-mono">dropNullValues</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, skips country-year rows whose reported value is null (such as unpublished latest-year estimates). Disable to keep null rows.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized World Bank macro indicator records to return and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does World Bank WDI Macro &amp; Economic Indicators API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect World Bank WDI Macro &amp; Economic Indicators API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/worldbank-macro-indicators straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with World Bank WDI Macro &amp; Economic Indicators API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/worldbank-macro-indicators" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 144 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="imf-weo-macro-forecasts.html">IMF World Economic Outlook Macro Forecasts API</a></h3>
+    <p>Extract structured IMF World Economic Outlook (WEO) country macroeconomic forecasts (real GDP growth, CPI inflation, nominal GDP, GDP per capita, government debt, unemployment, current account) via the official IMF DataMapper API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="imf-weo-macro-forecasts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/imf-weo-macro-forecasts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-avg-interest-rates.html">US Treasury Average Interest Rates on Securities API</a></h3>
+    <p>Extract live US Treasury monthly average interest rates across Marketable and Non-marketable securities (Bills, Notes, Bonds, TIPS, FRNs, Savings, SLGS) from the official US Treasury Fiscal Data REST API v2 with date range filtering, sorting, and numeric normalization.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-avg-interest-rates.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-avg-interest-rates" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="treasury-rates-of-exchange.html">US Treasury Reporting Rates of Exchange (FX) API</a></h3>
+    <p>Extract official US Department of the Treasury foreign exchange rates across 170+ countries and currencies directly from the zero-auth US Treasury Fiscal Data Reporting Rates of Exchange v1 API with typed exchange rates and fiscal periods.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="treasury-rates-of-exchange.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/treasury-rates-of-exchange" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 144 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "NY.GDP.MKTP.CD:USA:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "US",
+    "countryIso3Code": "USA",
+    "countryName": "United States",
+    "year": 2025,
+    "value": 30769700000000,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=US",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:CHN:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "CN",
+    "countryIso3Code": "CHN",
+    "countryName": "China",
+    "year": 2025,
+    "value": 19498039388042.6,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CN",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:DEU:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "DE",
+    "countryIso3Code": "DEU",
+    "countryName": "Germany",
+    "year": 2025,
+    "value": 5118495916654.89,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=DE",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:JPN:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "JP",
+    "countryIso3Code": "JPN",
+    "countryName": "Japan",
+    "year": 2025,
+    "value": 4435162999976.94,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=JP",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:GBR:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "GB",
+    "countryIso3Code": "GBR",
+    "countryName": "United Kingdom",
+    "year": 2025,
+    "value": 4008819486936.78,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=GB",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:IND:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "IN",
+    "countryIso3Code": "IND",
+    "countryName": "India",
+    "year": 2025,
+    "value": 3908963178796.46,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=IN",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:FRA:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "FR",
+    "countryIso3Code": "FRA",
+    "countryName": "France",
+    "year": 2025,
+    "value": 3379842729586.78,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=FR",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:CAN:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "CA",
+    "countryIso3Code": "CAN",
+    "countryName": "Canada",
+    "year": 2025,
+    "value": 2321181506741.59,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CA",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:BRA:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "BR",
+    "countryIso3Code": "BRA",
+    "countryName": "Brazil",
+    "year": 2025,
+    "value": 2279920092492.13,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=BR",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:AUS:2025",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "AU",
+    "countryIso3Code": "AUS",
+    "countryName": "Australia",
+    "year": 2025,
+    "value": 1804898443663.63,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:USA:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "US",
+    "countryIso3Code": "USA",
+    "countryName": "United States",
+    "year": 2024,
+    "value": 29298013000000,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=US",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:CHN:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "CN",
+    "countryIso3Code": "CHN",
+    "countryName": "China",
+    "year": 2024,
+    "value": 18729668435848,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CN",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:DEU:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "DE",
+    "countryIso3Code": "DEU",
+    "countryName": "Germany",
+    "year": 2024,
+    "value": 4748338173578.12,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=DE",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:JPN:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "JP",
+    "countryIso3Code": "JPN",
+    "countryName": "Japan",
+    "year": 2024,
+    "value": 4190008188358.57,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=JP",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:IND:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "IN",
+    "countryIso3Code": "IND",
+    "countryName": "India",
+    "year": 2024,
+    "value": 3759774813082.04,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=IN",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:GBR:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "GB",
+    "countryIso3Code": "GBR",
+    "countryName": "United Kingdom",
+    "year": 2024,
+    "value": 3712801461775.17,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=GB",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:FRA:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "FR",
+    "countryIso3Code": "FRA",
+    "countryName": "France",
+    "year": 2024,
+    "value": 3177042334047.97,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=FR",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:CAN:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "CA",
+    "countryIso3Code": "CAN",
+    "countryName": "Canada",
+    "year": 2024,
+    "value": 2270076189683.46,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CA",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:BRA:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "BR",
+    "countryIso3Code": "BRA",
+    "countryName": "Brazil",
+    "year": 2024,
+    "value": 2185821610689.31,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=BR",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  },
+  {
+    "recordId": "NY.GDP.MKTP.CD:AUS:2024",
+    "indicatorId": "NY.GDP.MKTP.CD",
+    "indicatorName": "GDP (current US$)",
+    "countryId": "AU",
+    "countryIso3Code": "AUS",
+    "countryName": "Australia",
+    "year": 2024,
+    "value": 1759147904508.03,
+    "unit": null,
+    "obsStatus": null,
+    "decimalPlaces": 0,
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU",
+    "scrapedAt": "2026-12-17T18:46:22.230302+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'worldbank-macro-indicators-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

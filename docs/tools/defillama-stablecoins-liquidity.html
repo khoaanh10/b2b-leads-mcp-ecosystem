@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DefiLlama Stablecoins, Supply &amp; Peg Deviation API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live stablecoin circulating supply, 7d and 30d supply changes, USD peg deviation in basis points (bps), price sources, peg mechanisms, and multi-chain deployment across 470+ stablecoins via the official DefiLlama Stablecoins API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-stablecoins-liquidity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DefiLlama Stablecoins, Supply &amp; Peg Deviation API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live stablecoin circulating supply, 7d and 30d supply changes, USD peg deviation in basis points (bps), price sources, peg mechanisms, and multi-chain deployment across 470+ stablecoins via the official DefiLlama Stablecoins API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-stablecoins-liquidity.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DefiLlama Stablecoins, Supply &amp; Peg Deviation API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live stablecoin circulating supply, 7d and 30d supply changes, USD peg deviation in basis points (bps), price sources, peg mechanisms, and multi-chain deployment across 470+ stablecoins via the official DefiLlama Stablecoins API. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DefiLlama Stablecoins, Supply & Peg Deviation API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live stablecoin circulating supply, 7d and 30d supply changes, USD peg deviation in basis points (bps), price sources, peg mechanisms, and multi-chain deployment across 470+ stablecoins via the official DefiLlama Stablecoins API.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/defillama-stablecoins-liquidity.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/defillama-stablecoins-liquidity"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does DefiLlama Stablecoins, Supply & Peg Deviation API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect DefiLlama Stablecoins, Supply & Peg Deviation API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-stablecoins-liquidity straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">138 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>defillama-stablecoins-liquidity</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">DefiLlama Stablecoins, Supply &amp; Peg Deviation API</h1>
+      <p class="hero-subtitle">Extract live stablecoin circulating supply, 7d and 30d supply changes, USD peg deviation in basis points (bps), price sources, peg mechanisms, and multi-chain deployment across 470+ stablecoins via the official DefiLlama Stablecoins API.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-stablecoins-liquidity" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/defillama-stablecoins-liquidity</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>470+ Global Stablecoins in One Schema — Streams live DefiLlama stablecoin liquidity telemetry with zero API keys and deterministic finite numeric normalization.</li><li>Peg Deviation (bps) &amp; Supply Momentum — Computes pegDeviationBps relative to $1.00 for peggedUSD assets alongside circulatingSupply, prevWeekSupply, prevMonthSupply, change7dPct, and change30dPct.</li><li>Flexible Peg &amp; Mechanism Filtering — Filter by pegType (peggedUSD, peggedEUR, peggedGBP, peggedJPY, peggedCHF, peggedGOLD, peggedOTHER), pegMechanism (fiat-backed, crypto-backed, algorithmic), searchQuery, and minCirculatingSupply.</li><li>Multi-Chain Coverage Intelligence — Captures chainCount and full chains deployment lists sorted descending by circulatingSupply.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/defillama-stablecoins-liquidity</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>name</th><th>symbol</th><th>pegType</th><th>pegMechanism</th><th>price</th><th>pegDeviationBps</th><th>circulatingSupply</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="Tether">Tether</td><td class="cell-truncate" title="USDT">USDT</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="0.99889">0.99889</td><td class="cell-truncate" title="-11.1">-11.1</td><td class="cell-truncate" title="171299662110.81">171299662110.81</td></tr>
+<tr><td class="cell-truncate" title="USD Coin">USD Coin</td><td class="cell-truncate" title="USDC">USDC</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="0.99984898">0.99984898</td><td class="cell-truncate" title="-1.51">-1.51</td><td class="cell-truncate" title="69168798332.04">69168798332.04</td></tr>
+<tr><td class="cell-truncate" title="Ethena USDe">Ethena USDe</td><td class="cell-truncate" title="USDe">USDe</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="crypto-backed">crypto-backed</td><td class="cell-truncate" title="0.99975907">0.99975907</td><td class="cell-truncate" title="-2.41">-2.41</td><td class="cell-truncate" title="4699238407.63">4699238407.63</td></tr>
+<tr><td class="cell-truncate" title="Sky Dollar">Sky Dollar</td><td class="cell-truncate" title="USDS">USDS</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="crypto-backed">crypto-backed</td><td class="cell-truncate" title="0.9999">0.9999</td><td class="cell-truncate" title="-1.0">-1.0</td><td class="cell-truncate" title="4416750161.47">4416750161.47</td></tr>
+<tr><td class="cell-truncate" title="Dai">Dai</td><td class="cell-truncate" title="DAI">DAI</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="crypto-backed">crypto-backed</td><td class="cell-truncate" title="0.99998116">0.99998116</td><td class="cell-truncate" title="-0.19">-0.19</td><td class="cell-truncate" title="3576371074.73">3576371074.73</td></tr>
+<tr><td class="cell-truncate" title="Ripple USD">Ripple USD</td><td class="cell-truncate" title="RLUSD">RLUSD</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="0.99991945">0.99991945</td><td class="cell-truncate" title="-0.81">-0.81</td><td class="cell-truncate" title="2862681655.81">2862681655.81</td></tr>
+<tr><td class="cell-truncate" title="Global Dollar">Global Dollar</td><td class="cell-truncate" title="USDG">USDG</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="1.00000435">1.00000435</td><td class="cell-truncate" title="0.04">0.04</td><td class="cell-truncate" title="2578241259.48">2578241259.48</td></tr>
+<tr><td class="cell-truncate" title="PayPal USD">PayPal USD</td><td class="cell-truncate" title="PYUSD">PYUSD</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="0.99950935">0.99950935</td><td class="cell-truncate" title="-4.91">-4.91</td><td class="cell-truncate" title="2525319709.28">2525319709.28</td></tr>
+<tr><td class="cell-truncate" title="World Liberty Financial USD">World Liberty Financial USD</td><td class="cell-truncate" title="USD1">USD1</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="0.99851044">0.99851044</td><td class="cell-truncate" title="-14.9">-14.9</td><td class="cell-truncate" title="1993999081.16">1993999081.16</td></tr>
+<tr><td class="cell-truncate" title="United Stables">United Stables</td><td class="cell-truncate" title="U">U</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="crypto-backed">crypto-backed</td><td class="cell-truncate" title="1.00003164">1.00003164</td><td class="cell-truncate" title="0.32">0.32</td><td class="cell-truncate" title="1751700363.6">1751700363.6</td></tr>
+<tr><td class="cell-truncate" title="Open USD">Open USD</td><td class="cell-truncate" title="OUSD">OUSD</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="fiat-backed">fiat-backed</td><td class="cell-truncate" title="1.00082821">1.00082821</td><td class="cell-truncate" title="8.28">8.28</td><td class="cell-truncate" title="1516704180.18">1516704180.18</td></tr>
+<tr><td class="cell-truncate" title="USDD">USDD</td><td class="cell-truncate" title="USDD">USDD</td><td class="cell-truncate" title="peggedUSD">peggedUSD</td><td class="cell-truncate" title="crypto-backed">crypto-backed</td><td class="cell-truncate" title="0.99748055">0.99748055</td><td class="cell-truncate" title="-25.19">-25.19</td><td class="cell-truncate" title="1459544537.76">1459544537.76</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;stablecoinId&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;Tether&quot;,
+    &quot;symbol&quot;: &quot;USDT&quot;,
+    &quot;geckoId&quot;: &quot;tether&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99889,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -11.1,
+    &quot;circulatingSupply&quot;: 171299662110.81,
+    &quot;prevWeekSupply&quot;: 172168077394.46,
+    &quot;prevMonthSupply&quot;: 175218608140.87,
+    &quot;change7dPct&quot;: -0.5044,
+    &quot;change30dPct&quot;: -2.2366,
+    &quot;chainCount&quot;: 131,
+    &quot;chains&quot;: [
+      &quot;Tron&quot;,
+      &quot;Ethereum&quot;,
+      &quot;BSC&quot;,
+      &quot;Solana&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;Polygon&quot;,
+      &quot;Plasma&quot;,
+      &quot;TON&quot;,
+      &quot;Aptos&quot;,
+      &quot;Mantle&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Avalanche&quot;,
+      &quot;X Layer&quot;,
+      &quot;Kaia&quot;,
+      &quot;Celo&quot;,
+      &quot;Ink&quot;,
+      &quot;Unichain&quot;,
+      &quot;Hyperliquid L1&quot;,
+      &quot;Near&quot;,
+      &quot;Polkadot&quot;,
+      &quot;Kava&quot;,
+      &quot;Tezos&quot;,
+      &quot;Flare&quot;,
+      &quot;Conflux&quot;,
+      &quot;Stable&quot;,
+      &quot;Morph&quot;,
+      &quot;Monad&quot;,
+      &quot;KCC&quot;,
+      &quot;Sui&quot;,
+      &quot;Linea&quot;,
+      &quot;Tempo&quot;,
+      &quot;Berachain&quot;,
+      &quot;PulseChain&quot;,
+      &quot;Injective&quot;,
+      &quot;Scroll&quot;,
+      &quot;Anubis&quot;,
+      &quot;Katana&quot;,
+      &quot;Starknet&quot;,
+      &quot;MegaETH&quot;,
+      &quot;Rootstock&quot;,
+      &quot;Manta&quot;,
+      &quot;ZKsync Era&quot;,
+      &quot;ICP&quot;,
+      &quot;Vaulta&quot;,
+      &quot;Sei&quot;,
+      &quot;Aurora&quot;,
+      &quot;Metis&quot;,
+      &quot;IoTeX&quot;,
+      &quot;Gnosis&quot;,
+      &quot;Algorand&quot;,
+      &quot;Redbelly&quot;,
+      &quot;CORE&quot;,
+      &quot;Osmosis&quot;,
+      &quot;Peaq&quot;,
+      &quot;Etherlink&quot;,
+      &quot;Bittorrent&quot;,
+      &quot;Oasis Emerald&quot;,
+      &quot;Wanchain&quot;,
+      &quot;Abstract&quot;,
+      &quot;Kusama&quot;,
+      &quot;Astar&quot;,
+      &quot;Mode&quot;,
+      &quot;Hemi&quot;,
+      &quot;Waves&quot;,
+      &quot;Movement&quot;,
+      &quot;Boba&quot;,
+      &quot;Zircuit&quot;,
+      &quot;Soneium&quot;,
+      &quot;Cardano&quot;,
+      &quot;Base&quot;,
+      &quot;Fuse&quot;,
+      &quot;Hedera&quot;,
+      &quot;XDC&quot;,
+      &quot;ApeChain&quot;,
+      &quot;Taiko&quot;,
+      &quot;Immutable zkEVM&quot;,
+      &quot;GOAT&quot;,
+      &quot;Viction&quot;,
+      &quot;LightLink&quot;,
+      &quot;Somnia&quot;,
+      &quot;Plume Mainnet&quot;,
+      &quot;Citrea&quot;,
+      &quot;Data Network&quot;,
+      &quot;EDU Chain&quot;,
+      &quot;Fantom&quot;,
+      &quot;MANTRA&quot;,
+      &quot;Flow&quot;,
+      &quot;Theta&quot;,
+      &quot;Vana&quot;,
+      &quot;Nibiru&quot;,
+      &quot;Arbitrum Nova&quot;,
+      &quot;Rayls&quot;,
+      &quot;0G&quot;,
+      &quot;Stacks&quot;,
+      &quot;Zora&quot;,
+      &quot;ThunderCore&quot;,
+      &quot;Shiden&quot;,
+      &quot;Corn&quot;,
+      &quot;Zilliqa&quot;,
+      &quot;Evmos&quot;,
+      &quot;Milkomeda C1&quot;,
+      &quot;SX Network&quot;,
+      &quot;DefiChain&quot;,
+      &quot;EthereumClassic&quot;,
+      &quot;Rari&quot;,
+      &quot;Kardia&quot;,
+      &quot;Crab&quot;,
+      &quot;MultiversX&quot;,
+      &quot;IOTA EVM&quot;,
+      &quot;Glue&quot;,
+      &quot;Harmony&quot;,
+      &quot;Dogechain&quot;,
+      &quot;Heco&quot;,
+      &quot;Telos&quot;,
+      &quot;ZKsync Lite&quot;,
+      &quot;Moonbeam&quot;,
+      &quot;Gravity by Galxe&quot;,
+      &quot;Canto&quot;,
+      &quot;Moonriver&quot;,
+      &quot;Mixin&quot;,
+      &quot;Meter&quot;,
+      &quot;OKTChain&quot;,
+      &quot;Terra Classic&quot;,
+      &quot;NEO&quot;,
+      &quot;Syscoin&quot;,
+      &quot;Swellchain&quot;,
+      &quot;Everscale&quot;,
+      &quot;Loopring&quot;,
+      &quot;Reinetwork&quot;,
+      &quot;Statemine&quot;,
+      &quot;Omni&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/tether&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;2&quot;,
+    &quot;name&quot;: &quot;USD Coin&quot;,
+    &quot;symbol&quot;: &quot;USDC&quot;,
+    &quot;geckoId&quot;: &quot;usd-coin&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99984898,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -1.51,
+    &quot;circulatingSupply&quot;: 69168798332.04,
+    &quot;prevWeekSupply&quot;: 69895899957.17,
+    &quot;prevMonthSupply&quot;: 69453116588.57,
+    &quot;change7dPct&quot;: -1.0403,
+    &quot;change30dPct&quot;: -0.4094,
+    &quot;chainCount&quot;: 165,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Solana&quot;,
+      &quot;Hyperliquid L1&quot;,
+      &quot;Base&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;Arc&quot;,
+      &quot;Polygon&quot;,
+      &quot;BSC&quot;,
+      &quot;Sui&quot;,
+      &quot;Stellar&quot;,
+      &quot;Avalanche&quot;,
+      &quot;Monad&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Aptos&quot;,
+      &quot;X Layer&quot;,
+      &quot;Near&quot;,
+      &quot;Injective&quot;,
+      &quot;Ink&quot;,
+      &quot;XDC&quot;,
+      &quot;Algorand&quot;,
+      &quot;Cronos&quot;,
+      &quot;Sonic&quot;,
+      &quot;Cardano&quot;,
+      &quot;Sei&quot;,
+      &quot;Polkadot&quot;,
+      &quot;Tempo&quot;,
+      &quot;Starknet&quot;,
+      &quot;ZKsync Era&quot;,
+      &quot;Tron&quot;,
+      &quot;Hedera&quot;,
+      &quot;RISE&quot;,
+      &quot;Morph&quot;,
+      &quot;Unichain&quot;,
+      &quot;Linea&quot;,
+      &quot;Celo&quot;,
+      &quot;World Chain&quot;,
+      &quot;Mantle&quot;,
+      &quot;Osmosis&quot;,
+      &quot;Gnosis&quot;,
+      &quot;Ronin&quot;,
+      &quot;Etherlink&quot;,
+      &quot;PulseChain&quot;,
+      &quot;Katana&quot;,
+      &quot;Pharos&quot;,
+      &quot;Plume Mainnet&quot;,
+      &quot;Stacks&quot;,
+      &quot;ALEO&quot;,
+      &quot;Elysium&quot;,
+      &quot;ADI&quot;,
+      &quot;Noble&quot;,
+      &quot;Berachain&quot;,
+      &quot;Metis&quot;,
+      &quot;Kaia&quot;,
+      &quot;Scroll&quot;,
+      &quot;Codex&quot;,
+      &quot;IoTeX&quot;,
+      &quot;Aurora&quot;,
+      &quot;Immutable zkEVM&quot;,
+      &quot;Flare&quot;,
+      &quot;Flow&quot;,
+      &quot;XRPL&quot;,
+      &quot;KCC&quot;,
+      &quot;Soneium&quot;,
+      &quot;ICP&quot;,
+      &quot;Plasma&quot;,
+      &quot;WEMIX3.0&quot;,
+      &quot;Manta&quot;,
+      &quot;Abstract&quot;,
+      &quot;Doma&quot;,
+      &quot;Astar&quot;,
+      &quot;Boba&quot;,
+      &quot;0G&quot;,
+      &quot;Fogo&quot;,
+      &quot;Somnia&quot;,
+      &quot;edgeX L1&quot;,
+      &quot;Gensyn&quot;,
+      &quot;Mode&quot;,
+      &quot;Data Network&quot;,
+      &quot;Bittensor EVM&quot;,
+      &quot;Hemi&quot;,
+      &quot;Fantom&quot;,
+      &quot;Wanchain&quot;,
+      &quot;Zircuit&quot;,
+      &quot;Rootstock&quot;,
+      &quot;ApeChain&quot;,
+      &quot;Arbitrum Nova&quot;,
+      &quot;GateLayer&quot;,
+      &quot;Taiko&quot;,
+      &quot;BSquared&quot;,
+      &quot;Movement&quot;,
+      &quot;MANTRA&quot;,
+      &quot;Peaq&quot;,
+      &quot;CORE&quot;,
+      &quot;Anubis&quot;,
+      &quot;Redbelly&quot;,
+      &quot;Fuse&quot;,
+      &quot;Shape&quot;,
+      &quot;Elastos&quot;,
+      &quot;Somnia Tokyo&quot;,
+      &quot;Zkfair&quot;,
+      &quot;Vana&quot;,
+      &quot;Oasis Emerald&quot;,
+      &quot;BOB&quot;,
+      &quot;Karura&quot;,
+      &quot;Kava&quot;,
+      &quot;Citrea&quot;,
+      &quot;Kadena&quot;,
+      &quot;Bitlayer&quot;,
+      &quot;Rayls&quot;,
+      &quot;LightLink&quot;,
+      &quot;Theta&quot;,
+      &quot;Waves&quot;,
+      &quot;Ault&quot;,
+      &quot;GOAT&quot;,
+      &quot;Nibiru&quot;,
+      &quot;EDU Chain&quot;,
+      &quot;Stable&quot;,
+      &quot;Viction&quot;,
+      &quot;MemeCore&quot;,
+      &quot;Camp Network&quot;,
+      &quot;Apex Fusion&quot;,
+      &quot;Orderly Network&quot;,
+      &quot;Xai&quot;,
+      &quot;Moca&quot;,
+      &quot;IOPn&quot;,
+      &quot;ThunderCore&quot;,
+      &quot;Horizen L3&quot;,
+      &quot;Superposition&quot;,
+      &quot;Corn&quot;,
+      &quot;Botanix&quot;,
+      &quot;Evmos&quot;,
+      &quot;SX Network&quot;,
+      &quot;Milkomeda C1&quot;,
+      &quot;DefiChain&quot;,
+      &quot;EthereumClassic&quot;,
+      &quot;Lisk&quot;,
+      &quot;Rari&quot;,
+      &quot;Kardia&quot;,
+      &quot;Crab&quot;,
+      &quot;MultiversX&quot;,
+      &quot;IOTA EVM&quot;,
+      &quot;Glue&quot;,
+      &quot;DFK&quot;,
+      &quot;Harmony&quot;,
+      &quot;Dogechain&quot;,
+      &quot;Telos&quot;,
+      &quot;ZKsync Lite&quot;,
+      &quot;Degen&quot;,
+      &quot;Moonbeam&quot;,
+      &quot;Gravity by Galxe&quot;,
+      &quot;Canto&quot;,
+      &quot;Moonriver&quot;,
+      &quot;Mixin&quot;,
+      &quot;Meter&quot;,
+      &quot;Polygon zkEVM&quot;,
+      &quot;OKTChain&quot;,
+      &quot;Terra Classic&quot;,
+      &quot;Syscoin&quot;,
+      &quot;Perennial&quot;,
+      &quot;Everscale&quot;,
+      &quot;Edu_chain&quot;,
+      &quot;Loopring&quot;,
+      &quot;Reinetwork&quot;,
+      &quot;Xc&quot;,
+      &quot;Nero&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/usd-coin&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;146&quot;,
+    &quot;name&quot;: &quot;Ethena USDe&quot;,
+    &quot;symbol&quot;: &quot;USDe&quot;,
+    &quot;geckoId&quot;: &quot;ethena-usde&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: 0.99975907,
+    &quot;priceSource&quot;: &quot;coingecko&quot;,
+    &quot;pegDeviationBps&quot;: -2.41,
+    &quot;circulatingSupply&quot;: 4699238407.63,
+    &quot;prevWeekSupply&quot;: 4597028500.27,
+    &quot;prevMonthSupply&quot;: 4856720917.04,
+    &quot;change7dPct&quot;: 2.2234,
+    &quot;change30dPct&quot;: -3.2426,
+    &quot;chainCount&quot;: 34,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Ink&quot;,
+      &quot;Robinhood Chain&quot;,
+      &quot;Solana&quot;,
+      &quot;Base&quot;,
+      &quot;Plasma&quot;,
+      &quot;Avalanche&quot;,
+      &quot;Monad&quot;,
+      &quot;BSC&quot;,
+      &quot;X Layer&quot;,
+      &quot;TON&quot;,
+      &quot;Mantle&quot;,
+      &quot;Berachain&quot;,
+      &quot;Hyperliquid L1&quot;,
+      &quot;MegaETH&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;Stellar&quot;,
+      &quot;Morph&quot;,
+      &quot;Zircuit&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Fraxtal&quot;,
+      &quot;Linea&quot;,
+      &quot;ZKsync Era&quot;,
+      &quot;Scroll&quot;,
+      &quot;Manta&quot;,
+      &quot;Mode&quot;,
+      &quot;Movement&quot;,
+      &quot;Metis&quot;,
+      &quot;Kava&quot;,
+      &quot;Tempo&quot;,
+      &quot;Tron&quot;,
+      &quot;Blast&quot;,
+      &quot;Anubis&quot;,
+      &quot;Swellchain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/ethena-usde&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;209&quot;,
+    &quot;name&quot;: &quot;Sky Dollar&quot;,
+    &quot;symbol&quot;: &quot;USDS&quot;,
+    &quot;geckoId&quot;: &quot;usds&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: 0.9999,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -1.0,
+    &quot;circulatingSupply&quot;: 4416750161.47,
+    &quot;prevWeekSupply&quot;: 4044369382.8,
+    &quot;prevMonthSupply&quot;: 5240198683.46,
+    &quot;change7dPct&quot;: 9.2074,
+    &quot;change30dPct&quot;: -15.7141,
+    &quot;chainCount&quot;: 9,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Gnosis&quot;,
+      &quot;Base&quot;,
+      &quot;Solana&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Unichain&quot;,
+      &quot;Avalanche&quot;,
+      &quot;Anubis&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/sky-dollar&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;5&quot;,
+    &quot;name&quot;: &quot;Dai&quot;,
+    &quot;symbol&quot;: &quot;DAI&quot;,
+    &quot;geckoId&quot;: &quot;dai&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: 0.99998116,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -0.19,
+    &quot;circulatingSupply&quot;: 3576371074.73,
+    &quot;prevWeekSupply&quot;: 3590029494.61,
+    &quot;prevMonthSupply&quot;: 3822146155.34,
+    &quot;change7dPct&quot;: -0.3805,
+    &quot;change30dPct&quot;: -6.4303,
+    &quot;chainCount&quot;: 50,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Polygon&quot;,
+      &quot;BSC&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;PulseChain&quot;,
+      &quot;Avalanche&quot;,
+      &quot;Kaia&quot;,
+      &quot;Near&quot;,
+      &quot;Solana&quot;,
+      &quot;Starknet&quot;,
+      &quot;Metis&quot;,
+      &quot;Anubis&quot;,
+      &quot;Boba&quot;,
+      &quot;Linea&quot;,
+      &quot;Astar&quot;,
+      &quot;ZKsync Era&quot;,
+      &quot;Osmosis&quot;,
+      &quot;Scroll&quot;,
+      &quot;Aurora&quot;,
+      &quot;Arbitrum Nova&quot;,
+      &quot;Rootstock&quot;,
+      &quot;Gnosis&quot;,
+      &quot;Cardano&quot;,
+      &quot;Unichain&quot;,
+      &quot;Morph&quot;,
+      &quot;Hemi&quot;,
+      &quot;Fantom&quot;,
+      &quot;Taiko&quot;,
+      &quot;Oasis Emerald&quot;,
+      &quot;EDU Chain&quot;,
+      &quot;Glue&quot;,
+      &quot;Harmony&quot;,
+      &quot;ThunderCore&quot;,
+      &quot;Shiden&quot;,
+      &quot;ZKsync Lite&quot;,
+      &quot;Evmos&quot;,
+      &quot;SX Network&quot;,
+      &quot;Milkomeda C1&quot;,
+      &quot;Moonbeam&quot;,
+      &quot;Kava&quot;,
+      &quot;Moonriver&quot;,
+      &quot;Mixin&quot;,
+      &quot;Velas&quot;,
+      &quot;Terra Classic&quot;,
+      &quot;KCC&quot;,
+      &quot;Syscoin&quot;,
+      &quot;Everscale&quot;,
+      &quot;Aztec&quot;,
+      &quot;Loopring&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/dai&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;250&quot;,
+    &quot;name&quot;: &quot;Ripple USD&quot;,
+    &quot;symbol&quot;: &quot;RLUSD&quot;,
+    &quot;geckoId&quot;: &quot;ripple-usd&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99991945,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -0.81,
+    &quot;circulatingSupply&quot;: 2862681655.81,
+    &quot;prevWeekSupply&quot;: 3033038450.93,
+    &quot;prevMonthSupply&quot;: 2777204730.66,
+    &quot;change7dPct&quot;: -5.6167,
+    &quot;change30dPct&quot;: 3.0778,
+    &quot;chainCount&quot;: 6,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;XRPL&quot;,
+      &quot;Base&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Ink&quot;,
+      &quot;Unichain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/ripple-usd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;286&quot;,
+    &quot;name&quot;: &quot;Global Dollar&quot;,
+    &quot;symbol&quot;: &quot;USDG&quot;,
+    &quot;geckoId&quot;: &quot;global-dollar&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 1.00000435,
+    &quot;priceSource&quot;: &quot;coingecko&quot;,
+    &quot;pegDeviationBps&quot;: 0.04,
+    &quot;circulatingSupply&quot;: 2578241259.48,
+    &quot;prevWeekSupply&quot;: 2521599284.62,
+    &quot;prevMonthSupply&quot;: 2619116350.49,
+    &quot;change7dPct&quot;: 2.2463,
+    &quot;change30dPct&quot;: -1.5606,
+    &quot;chainCount&quot;: 9,
+    &quot;chains&quot;: [
+      &quot;X Layer&quot;,
+      &quot;Robinhood Chain&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Solana&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;Ink&quot;,
+      &quot;Hyperliquid L1&quot;,
+      &quot;Mantle&quot;,
+      &quot;ALEO&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/global-dollar&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;120&quot;,
+    &quot;name&quot;: &quot;PayPal USD&quot;,
+    &quot;symbol&quot;: &quot;PYUSD&quot;,
+    &quot;geckoId&quot;: &quot;paypal-usd&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99950935,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -4.91,
+    &quot;circulatingSupply&quot;: 2525319709.28,
+    &quot;prevWeekSupply&quot;: 2483333388.71,
+    &quot;prevMonthSupply&quot;: 2370773555.44,
+    &quot;change7dPct&quot;: 1.6907,
+    &quot;change30dPct&quot;: 6.5188,
+    &quot;chainCount&quot;: 22,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Solana&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;Stellar&quot;,
+      &quot;Flow&quot;,
+      &quot;Stable&quot;,
+      &quot;Polygon&quot;,
+      &quot;X Layer&quot;,
+      &quot;Ink&quot;,
+      &quot;Berachain&quot;,
+      &quot;Sei&quot;,
+      &quot;Cardano&quot;,
+      &quot;Avalanche&quot;,
+      &quot;Tron&quot;,
+      &quot;Plume Mainnet&quot;,
+      &quot;KiteAI&quot;,
+      &quot;Codex&quot;,
+      &quot;Abstract&quot;,
+      &quot;IOPn&quot;,
+      &quot;Fraxtal&quot;,
+      &quot;OP Mainnet&quot;,
+      &quot;Glue&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/paypal-usd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;262&quot;,
+    &quot;name&quot;: &quot;World Liberty Financial USD&quot;,
+    &quot;symbol&quot;: &quot;USD1&quot;,
+    &quot;geckoId&quot;: &quot;usd1-wlfi&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99851044,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -14.9,
+    &quot;circulatingSupply&quot;: 1993999081.16,
+    &quot;prevWeekSupply&quot;: 2107402208.13,
+    &quot;prevMonthSupply&quot;: 2980837803.58,
+    &quot;change7dPct&quot;: -5.3812,
+    &quot;change30dPct&quot;: -33.1061,
+    &quot;chainCount&quot;: 9,
+    &quot;chains&quot;: [
+      &quot;BSC&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Solana&quot;,
+      &quot;Aptos&quot;,
+      &quot;Tron&quot;,
+      &quot;Mantle&quot;,
+      &quot;Monad&quot;,
+      &quot;Plume Mainnet&quot;,
+      &quot;Abcore&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/world-liberty-financial-usd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;336&quot;,
+    &quot;name&quot;: &quot;United Stables&quot;,
+    &quot;symbol&quot;: &quot;U&quot;,
+    &quot;geckoId&quot;: &quot;united-stables&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: 1.00003164,
+    &quot;priceSource&quot;: &quot;coingecko&quot;,
+    &quot;pegDeviationBps&quot;: 0.32,
+    &quot;circulatingSupply&quot;: 1751700363.6,
+    &quot;prevWeekSupply&quot;: 1625696376.52,
+    &quot;prevMonthSupply&quot;: 1634696560.5,
+    &quot;change7dPct&quot;: 7.7508,
+    &quot;change30dPct&quot;: 7.1575,
+    &quot;chainCount&quot;: 4,
+    &quot;chains&quot;: [
+      &quot;BSC&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Tron&quot;,
+      &quot;Robinhood Chain&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/united-stables&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;443&quot;,
+    &quot;name&quot;: &quot;Open USD&quot;,
+    &quot;symbol&quot;: &quot;OUSD&quot;,
+    &quot;geckoId&quot;: &quot;open-usd&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 1.00082821,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: 8.28,
+    &quot;circulatingSupply&quot;: 1516704180.18,
+    &quot;prevWeekSupply&quot;: 1507568066.55,
+    &quot;prevMonthSupply&quot;: 962090526.53,
+    &quot;change7dPct&quot;: 0.606,
+    &quot;change30dPct&quot;: 57.6467,
+    &quot;chainCount&quot;: 4,
+    &quot;chains&quot;: [
+      &quot;Tempo&quot;,
+      &quot;Base&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Solana&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/open-usd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;14&quot;,
+    &quot;name&quot;: &quot;USDD&quot;,
+    &quot;symbol&quot;: &quot;USDD&quot;,
+    &quot;geckoId&quot;: &quot;usdd&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: 0.99748055,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -25.19,
+    &quot;circulatingSupply&quot;: 1459544537.76,
+    &quot;prevWeekSupply&quot;: 1402430691.05,
+    &quot;prevMonthSupply&quot;: 1440782860.83,
+    &quot;change7dPct&quot;: 4.0725,
+    &quot;change30dPct&quot;: 1.3022,
+    &quot;chainCount&quot;: 4,
+    &quot;chains&quot;: [
+      &quot;Tron&quot;,
+      &quot;Ethereum&quot;,
+      &quot;BSC&quot;,
+      &quot;Bittorrent&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/usdd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;246&quot;,
+    &quot;name&quot;: &quot;Falcon USD&quot;,
+    &quot;symbol&quot;: &quot;USDf&quot;,
+    &quot;geckoId&quot;: &quot;falcon-finance&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: 0.99550343,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -44.97,
+    &quot;circulatingSupply&quot;: 1337324993.16,
+    &quot;prevWeekSupply&quot;: 1299992588.03,
+    &quot;prevMonthSupply&quot;: 1480868356.38,
+    &quot;change7dPct&quot;: 2.8717,
+    &quot;change30dPct&quot;: -9.6932,
+    &quot;chainCount&quot;: 5,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;BSC&quot;,
+      &quot;XRPL EVM&quot;,
+      &quot;XDC&quot;,
+      &quot;Base&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/falcon-usd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;347&quot;,
+    &quot;name&quot;: &quot;USDGO&quot;,
+    &quot;symbol&quot;: &quot;USDGO&quot;,
+    &quot;geckoId&quot;: &quot;usdgo&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99988499,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -1.15,
+    &quot;circulatingSupply&quot;: 1230923127.12,
+    &quot;prevWeekSupply&quot;: 988402914.82,
+    &quot;prevMonthSupply&quot;: 1050595762.31,
+    &quot;change7dPct&quot;: 24.5366,
+    &quot;change30dPct&quot;: 17.1643,
+    &quot;chainCount&quot;: 3,
+    &quot;chains&quot;: [
+      &quot;Solana&quot;,
+      &quot;Morph&quot;,
+      &quot;Ethereum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/usdgo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;254&quot;,
+    &quot;name&quot;: &quot;EUR CoinVertible&quot;,
+    &quot;symbol&quot;: &quot;EURCV&quot;,
+    &quot;geckoId&quot;: &quot;societe-generale-forge-eurcv&quot;,
+    &quot;pegType&quot;: &quot;peggedEUR&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 1.07150059,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: null,
+    &quot;circulatingSupply&quot;: 715429087.27,
+    &quot;prevWeekSupply&quot;: 181658282.45,
+    &quot;prevMonthSupply&quot;: 180430402.97,
+    &quot;change7dPct&quot;: 293.8324,
+    &quot;change30dPct&quot;: 296.5125,
+    &quot;chainCount&quot;: 4,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Stellar&quot;,
+      &quot;XRPL&quot;,
+      &quot;Solana&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/eur-coinvertible&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;430&quot;,
+    &quot;name&quot;: &quot;SoFiUSD&quot;,
+    &quot;symbol&quot;: &quot;SOFID&quot;,
+    &quot;geckoId&quot;: &quot;sofiusd&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.99976811,
+    &quot;priceSource&quot;: &quot;coingecko&quot;,
+    &quot;pegDeviationBps&quot;: -2.32,
+    &quot;circulatingSupply&quot;: 706017345.4,
+    &quot;prevWeekSupply&quot;: 708924754.38,
+    &quot;prevMonthSupply&quot;: 324068110.51,
+    &quot;change7dPct&quot;: -0.4101,
+    &quot;change30dPct&quot;: 117.8608,
+    &quot;chainCount&quot;: 5,
+    &quot;chains&quot;: [
+      &quot;Solana&quot;,
+      &quot;Ethereum&quot;,
+      &quot;Polygon&quot;,
+      &quot;Monad&quot;,
+      &quot;Tempo&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/sofiusd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;214&quot;,
+    &quot;name&quot;: &quot;USDX Money USDX&quot;,
+    &quot;symbol&quot;: &quot;USDX&quot;,
+    &quot;geckoId&quot;: &quot;usdx-money-usdx&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;crypto-backed&quot;,
+    &quot;price&quot;: null,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: null,
+    &quot;circulatingSupply&quot;: 683442223.63,
+    &quot;prevWeekSupply&quot;: 0.0,
+    &quot;prevMonthSupply&quot;: 0.0,
+    &quot;change7dPct&quot;: null,
+    &quot;change30dPct&quot;: null,
+    &quot;chainCount&quot;: 3,
+    &quot;chains&quot;: [
+      &quot;BSC&quot;,
+      &quot;Arbitrum&quot;,
+      &quot;Ethereum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/usdx-money-usdx&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;258&quot;,
+    &quot;name&quot;: &quot;A7A5&quot;,
+    &quot;symbol&quot;: &quot;A7A5&quot;,
+    &quot;geckoId&quot;: &quot;a7a5&quot;,
+    &quot;pegType&quot;: &quot;peggedRUB&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: null,
+    &quot;priceSource&quot;: &quot;coingecko&quot;,
+    &quot;pegDeviationBps&quot;: null,
+    &quot;circulatingSupply&quot;: 571002192.8,
+    &quot;prevWeekSupply&quot;: 569378048.63,
+    &quot;prevMonthSupply&quot;: 564734348.3,
+    &quot;change7dPct&quot;: 0.2852,
+    &quot;change30dPct&quot;: 1.1099,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Tron&quot;,
+      &quot;Ethereum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/a7a5&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;195&quot;,
+    &quot;name&quot;: &quot;Usual USD&quot;,
+    &quot;symbol&quot;: &quot;USD0&quot;,
+    &quot;geckoId&quot;: &quot;usual-usd&quot;,
+    &quot;pegType&quot;: &quot;peggedUSD&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 0.998768,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: -12.32,
+    &quot;circulatingSupply&quot;: 534580927.62,
+    &quot;prevWeekSupply&quot;: 534855503.97,
+    &quot;prevMonthSupply&quot;: 537648921.62,
+    &quot;change7dPct&quot;: -0.0513,
+    &quot;change30dPct&quot;: -0.5706,
+    &quot;chainCount&quot;: 2,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Arbitrum&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/usual-usd&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  },
+  {
+    &quot;stablecoinId&quot;: &quot;50&quot;,
+    &quot;name&quot;: &quot;EURC&quot;,
+    &quot;symbol&quot;: &quot;EURC&quot;,
+    &quot;geckoId&quot;: &quot;euro-coin&quot;,
+    &quot;pegType&quot;: &quot;peggedEUR&quot;,
+    &quot;pegMechanism&quot;: &quot;fiat-backed&quot;,
+    &quot;price&quot;: 1.07127143,
+    &quot;priceSource&quot;: &quot;defillama&quot;,
+    &quot;pegDeviationBps&quot;: null,
+    &quot;circulatingSupply&quot;: 517794385.22,
+    &quot;prevWeekSupply&quot;: 484908925.37,
+    &quot;prevMonthSupply&quot;: 497380848.2,
+    &quot;change7dPct&quot;: 6.7818,
+    &quot;change30dPct&quot;: 4.1042,
+    &quot;chainCount&quot;: 15,
+    &quot;chains&quot;: [
+      &quot;Ethereum&quot;,
+      &quot;Solana&quot;,
+      &quot;Base&quot;,
+      &quot;Arc&quot;,
+      &quot;Ink&quot;,
+      &quot;Avalanche&quot;,
+      &quot;Tempo&quot;,
+      &quot;Stellar&quot;,
+      &quot;World Chain&quot;,
+      &quot;Cronos&quot;,
+      &quot;Plasma&quot;,
+      &quot;Sonic&quot;,
+      &quot;Polygon&quot;,
+      &quot;Cardano&quot;,
+      &quot;ICP&quot;
+    ],
+    &quot;defillamaUrl&quot;: &quot;https://defillama.com/stablecoin/eurc&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:39:10.032959+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/defillama-stablecoins-liquidity</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoins-liquidity/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;pegType&quot;: &quot;ALL&quot;, &quot;pegMechanism&quot;: &quot;ALL&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;minCirculatingSupply&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;pegType&quot;: &quot;ALL&quot;,
+  &quot;pegMechanism&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minCirculatingSupply&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/defillama-stablecoins-liquidity&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;pegType&quot;: &quot;ALL&quot;,
+  &quot;pegMechanism&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minCirculatingSupply&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/defillama-stablecoins-liquidity&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoins-liquidity/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;pegType&quot;: &quot;ALL&quot;,
+  &quot;pegMechanism&quot;: &quot;ALL&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;minCirculatingSupply&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run defillama-stablecoins-liquidity&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~defillama-stablecoins-liquidity/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;pegType&quot;: &quot;ALL&quot;,
+      &quot;pegMechanism&quot;: &quot;ALL&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;minCirculatingSupply&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/defillama-stablecoins-liquidity&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>defillama-stablecoins-liquidity</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">pegType</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter stablecoins by underlying peg asset. Choose &#x27;ALL&#x27; for all pegs or &#x27;peggedOTHER&#x27; for non-major currency pegs (e.g., RUB, SGD, TRY, BRL, VAR).</td></tr>
+<tr><td class="cell-mono">pegMechanism</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Filter stablecoins by collateral and stabilization mechanism.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matching stablecoin name, symbol, or CoinGecko ID (e.g., &#x27;Tether&#x27;, &#x27;USDC&#x27;, &#x27;ethena-usde&#x27;, &#x27;DAI&#x27;).</td></tr>
+<tr><td class="cell-mono">minCirculatingSupply</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum circulating supply threshold in native peg units (0 or greater). Set to 0 to include stablecoins of all sizes.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized stablecoin records sorted by circulatingSupply descending to push to the dataset (1 to 500).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does DefiLlama Stablecoins, Supply &amp; Peg Deviation API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect DefiLlama Stablecoins, Supply &amp; Peg Deviation API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/defillama-stablecoins-liquidity straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with DefiLlama Stablecoins, Supply &amp; Peg Deviation API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/defillama-stablecoins-liquidity" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 138 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-yields-tvl-intel.html">DefiLlama DeFi Protocols TVL &amp; Yield Pools API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1d/7d flows, audit counts, and cross-chain yield pool APY intelligence (base/reward yields, IL risk, stablecoin pools) directly from the official DefiLlama public JSON APIs with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-yields-tvl-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-yields-tvl-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-protocols-tvl.html">DefiLlama DeFi Protocols TVL, Chains &amp; Audits API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1h/1d/7d flows, market caps, multi-chain deployments, audit counts and links, listing dates, and Twitter handles across 9,000+ protocols via the official DefiLlama Protocols REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-protocols-tvl.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-protocols-tvl" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="mempool-bitcoin-network.html">Mempool.space Bitcoin Lightning, Mining Pools &amp; Blocks API</a></h3>
+    <p>Extract live Bitcoin network telemetry from the official Mempool.space REST API: ranked Lightning Network nodes (channels, BTC capacity, country), mining pool hashrate shares, and recent Bitcoin blocks with transaction counts, total fees, and median fee rates.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="mempool-bitcoin-network.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/mempool-bitcoin-network" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 138 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "stablecoinId": "1",
+    "name": "Tether",
+    "symbol": "USDT",
+    "geckoId": "tether",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99889,
+    "priceSource": "defillama",
+    "pegDeviationBps": -11.1,
+    "circulatingSupply": 171299662110.81,
+    "prevWeekSupply": 172168077394.46,
+    "prevMonthSupply": 175218608140.87,
+    "change7dPct": -0.5044,
+    "change30dPct": -2.2366,
+    "chainCount": 131,
+    "chains": [
+      "Tron",
+      "Ethereum",
+      "BSC",
+      "Solana",
+      "Arbitrum",
+      "Polygon",
+      "Plasma",
+      "TON",
+      "Aptos",
+      "Mantle",
+      "OP Mainnet",
+      "Avalanche",
+      "X Layer",
+      "Kaia",
+      "Celo",
+      "Ink",
+      "Unichain",
+      "Hyperliquid L1",
+      "Near",
+      "Polkadot",
+      "Kava",
+      "Tezos",
+      "Flare",
+      "Conflux",
+      "Stable",
+      "Morph",
+      "Monad",
+      "KCC",
+      "Sui",
+      "Linea",
+      "Tempo",
+      "Berachain",
+      "PulseChain",
+      "Injective",
+      "Scroll",
+      "Anubis",
+      "Katana",
+      "Starknet",
+      "MegaETH",
+      "Rootstock",
+      "Manta",
+      "ZKsync Era",
+      "ICP",
+      "Vaulta",
+      "Sei",
+      "Aurora",
+      "Metis",
+      "IoTeX",
+      "Gnosis",
+      "Algorand",
+      "Redbelly",
+      "CORE",
+      "Osmosis",
+      "Peaq",
+      "Etherlink",
+      "Bittorrent",
+      "Oasis Emerald",
+      "Wanchain",
+      "Abstract",
+      "Kusama",
+      "Astar",
+      "Mode",
+      "Hemi",
+      "Waves",
+      "Movement",
+      "Boba",
+      "Zircuit",
+      "Soneium",
+      "Cardano",
+      "Base",
+      "Fuse",
+      "Hedera",
+      "XDC",
+      "ApeChain",
+      "Taiko",
+      "Immutable zkEVM",
+      "GOAT",
+      "Viction",
+      "LightLink",
+      "Somnia",
+      "Plume Mainnet",
+      "Citrea",
+      "Data Network",
+      "EDU Chain",
+      "Fantom",
+      "MANTRA",
+      "Flow",
+      "Theta",
+      "Vana",
+      "Nibiru",
+      "Arbitrum Nova",
+      "Rayls",
+      "0G",
+      "Stacks",
+      "Zora",
+      "ThunderCore",
+      "Shiden",
+      "Corn",
+      "Zilliqa",
+      "Evmos",
+      "Milkomeda C1",
+      "SX Network",
+      "DefiChain",
+      "EthereumClassic",
+      "Rari",
+      "Kardia",
+      "Crab",
+      "MultiversX",
+      "IOTA EVM",
+      "Glue",
+      "Harmony",
+      "Dogechain",
+      "Heco",
+      "Telos",
+      "ZKsync Lite",
+      "Moonbeam",
+      "Gravity by Galxe",
+      "Canto",
+      "Moonriver",
+      "Mixin",
+      "Meter",
+      "OKTChain",
+      "Terra Classic",
+      "NEO",
+      "Syscoin",
+      "Swellchain",
+      "Everscale",
+      "Loopring",
+      "Reinetwork",
+      "Statemine",
+      "Omni"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/tether",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "2",
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "geckoId": "usd-coin",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99984898,
+    "priceSource": "defillama",
+    "pegDeviationBps": -1.51,
+    "circulatingSupply": 69168798332.04,
+    "prevWeekSupply": 69895899957.17,
+    "prevMonthSupply": 69453116588.57,
+    "change7dPct": -1.0403,
+    "change30dPct": -0.4094,
+    "chainCount": 165,
+    "chains": [
+      "Ethereum",
+      "Solana",
+      "Hyperliquid L1",
+      "Base",
+      "Arbitrum",
+      "Arc",
+      "Polygon",
+      "BSC",
+      "Sui",
+      "Stellar",
+      "Avalanche",
+      "Monad",
+      "OP Mainnet",
+      "Aptos",
+      "X Layer",
+      "Near",
+      "Injective",
+      "Ink",
+      "XDC",
+      "Algorand",
+      "Cronos",
+      "Sonic",
+      "Cardano",
+      "Sei",
+      "Polkadot",
+      "Tempo",
+      "Starknet",
+      "ZKsync Era",
+      "Tron",
+      "Hedera",
+      "RISE",
+      "Morph",
+      "Unichain",
+      "Linea",
+      "Celo",
+      "World Chain",
+      "Mantle",
+      "Osmosis",
+      "Gnosis",
+      "Ronin",
+      "Etherlink",
+      "PulseChain",
+      "Katana",
+      "Pharos",
+      "Plume Mainnet",
+      "Stacks",
+      "ALEO",
+      "Elysium",
+      "ADI",
+      "Noble",
+      "Berachain",
+      "Metis",
+      "Kaia",
+      "Scroll",
+      "Codex",
+      "IoTeX",
+      "Aurora",
+      "Immutable zkEVM",
+      "Flare",
+      "Flow",
+      "XRPL",
+      "KCC",
+      "Soneium",
+      "ICP",
+      "Plasma",
+      "WEMIX3.0",
+      "Manta",
+      "Abstract",
+      "Doma",
+      "Astar",
+      "Boba",
+      "0G",
+      "Fogo",
+      "Somnia",
+      "edgeX L1",
+      "Gensyn",
+      "Mode",
+      "Data Network",
+      "Bittensor EVM",
+      "Hemi",
+      "Fantom",
+      "Wanchain",
+      "Zircuit",
+      "Rootstock",
+      "ApeChain",
+      "Arbitrum Nova",
+      "GateLayer",
+      "Taiko",
+      "BSquared",
+      "Movement",
+      "MANTRA",
+      "Peaq",
+      "CORE",
+      "Anubis",
+      "Redbelly",
+      "Fuse",
+      "Shape",
+      "Elastos",
+      "Somnia Tokyo",
+      "Zkfair",
+      "Vana",
+      "Oasis Emerald",
+      "BOB",
+      "Karura",
+      "Kava",
+      "Citrea",
+      "Kadena",
+      "Bitlayer",
+      "Rayls",
+      "LightLink",
+      "Theta",
+      "Waves",
+      "Ault",
+      "GOAT",
+      "Nibiru",
+      "EDU Chain",
+      "Stable",
+      "Viction",
+      "MemeCore",
+      "Camp Network",
+      "Apex Fusion",
+      "Orderly Network",
+      "Xai",
+      "Moca",
+      "IOPn",
+      "ThunderCore",
+      "Horizen L3",
+      "Superposition",
+      "Corn",
+      "Botanix",
+      "Evmos",
+      "SX Network",
+      "Milkomeda C1",
+      "DefiChain",
+      "EthereumClassic",
+      "Lisk",
+      "Rari",
+      "Kardia",
+      "Crab",
+      "MultiversX",
+      "IOTA EVM",
+      "Glue",
+      "DFK",
+      "Harmony",
+      "Dogechain",
+      "Telos",
+      "ZKsync Lite",
+      "Degen",
+      "Moonbeam",
+      "Gravity by Galxe",
+      "Canto",
+      "Moonriver",
+      "Mixin",
+      "Meter",
+      "Polygon zkEVM",
+      "OKTChain",
+      "Terra Classic",
+      "Syscoin",
+      "Perennial",
+      "Everscale",
+      "Edu_chain",
+      "Loopring",
+      "Reinetwork",
+      "Xc",
+      "Nero"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/usd-coin",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "146",
+    "name": "Ethena USDe",
+    "symbol": "USDe",
+    "geckoId": "ethena-usde",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": 0.99975907,
+    "priceSource": "coingecko",
+    "pegDeviationBps": -2.41,
+    "circulatingSupply": 4699238407.63,
+    "prevWeekSupply": 4597028500.27,
+    "prevMonthSupply": 4856720917.04,
+    "change7dPct": 2.2234,
+    "change30dPct": -3.2426,
+    "chainCount": 34,
+    "chains": [
+      "Ethereum",
+      "Ink",
+      "Robinhood Chain",
+      "Solana",
+      "Base",
+      "Plasma",
+      "Avalanche",
+      "Monad",
+      "BSC",
+      "X Layer",
+      "TON",
+      "Mantle",
+      "Berachain",
+      "Hyperliquid L1",
+      "MegaETH",
+      "Arbitrum",
+      "Stellar",
+      "Morph",
+      "Zircuit",
+      "OP Mainnet",
+      "Fraxtal",
+      "Linea",
+      "ZKsync Era",
+      "Scroll",
+      "Manta",
+      "Mode",
+      "Movement",
+      "Metis",
+      "Kava",
+      "Tempo",
+      "Tron",
+      "Blast",
+      "Anubis",
+      "Swellchain"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/ethena-usde",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "209",
+    "name": "Sky Dollar",
+    "symbol": "USDS",
+    "geckoId": "usds",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": 0.9999,
+    "priceSource": "defillama",
+    "pegDeviationBps": -1.0,
+    "circulatingSupply": 4416750161.47,
+    "prevWeekSupply": 4044369382.8,
+    "prevMonthSupply": 5240198683.46,
+    "change7dPct": 9.2074,
+    "change30dPct": -15.7141,
+    "chainCount": 9,
+    "chains": [
+      "Ethereum",
+      "Gnosis",
+      "Base",
+      "Solana",
+      "Arbitrum",
+      "OP Mainnet",
+      "Unichain",
+      "Avalanche",
+      "Anubis"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/sky-dollar",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "5",
+    "name": "Dai",
+    "symbol": "DAI",
+    "geckoId": "dai",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": 0.99998116,
+    "priceSource": "defillama",
+    "pegDeviationBps": -0.19,
+    "circulatingSupply": 3576371074.73,
+    "prevWeekSupply": 3590029494.61,
+    "prevMonthSupply": 3822146155.34,
+    "change7dPct": -0.3805,
+    "change30dPct": -6.4303,
+    "chainCount": 50,
+    "chains": [
+      "Ethereum",
+      "Polygon",
+      "BSC",
+      "OP Mainnet",
+      "Arbitrum",
+      "PulseChain",
+      "Avalanche",
+      "Kaia",
+      "Near",
+      "Solana",
+      "Starknet",
+      "Metis",
+      "Anubis",
+      "Boba",
+      "Linea",
+      "Astar",
+      "ZKsync Era",
+      "Osmosis",
+      "Scroll",
+      "Aurora",
+      "Arbitrum Nova",
+      "Rootstock",
+      "Gnosis",
+      "Cardano",
+      "Unichain",
+      "Morph",
+      "Hemi",
+      "Fantom",
+      "Taiko",
+      "Oasis Emerald",
+      "EDU Chain",
+      "Glue",
+      "Harmony",
+      "ThunderCore",
+      "Shiden",
+      "ZKsync Lite",
+      "Evmos",
+      "SX Network",
+      "Milkomeda C1",
+      "Moonbeam",
+      "Kava",
+      "Moonriver",
+      "Mixin",
+      "Velas",
+      "Terra Classic",
+      "KCC",
+      "Syscoin",
+      "Everscale",
+      "Aztec",
+      "Loopring"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/dai",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "250",
+    "name": "Ripple USD",
+    "symbol": "RLUSD",
+    "geckoId": "ripple-usd",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99991945,
+    "priceSource": "defillama",
+    "pegDeviationBps": -0.81,
+    "circulatingSupply": 2862681655.81,
+    "prevWeekSupply": 3033038450.93,
+    "prevMonthSupply": 2777204730.66,
+    "change7dPct": -5.6167,
+    "change30dPct": 3.0778,
+    "chainCount": 6,
+    "chains": [
+      "Ethereum",
+      "XRPL",
+      "Base",
+      "OP Mainnet",
+      "Ink",
+      "Unichain"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/ripple-usd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "286",
+    "name": "Global Dollar",
+    "symbol": "USDG",
+    "geckoId": "global-dollar",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 1.00000435,
+    "priceSource": "coingecko",
+    "pegDeviationBps": 0.04,
+    "circulatingSupply": 2578241259.48,
+    "prevWeekSupply": 2521599284.62,
+    "prevMonthSupply": 2619116350.49,
+    "change7dPct": 2.2463,
+    "change30dPct": -1.5606,
+    "chainCount": 9,
+    "chains": [
+      "X Layer",
+      "Robinhood Chain",
+      "Ethereum",
+      "Solana",
+      "Arbitrum",
+      "Ink",
+      "Hyperliquid L1",
+      "Mantle",
+      "ALEO"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/global-dollar",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "120",
+    "name": "PayPal USD",
+    "symbol": "PYUSD",
+    "geckoId": "paypal-usd",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99950935,
+    "priceSource": "defillama",
+    "pegDeviationBps": -4.91,
+    "circulatingSupply": 2525319709.28,
+    "prevWeekSupply": 2483333388.71,
+    "prevMonthSupply": 2370773555.44,
+    "change7dPct": 1.6907,
+    "change30dPct": 6.5188,
+    "chainCount": 22,
+    "chains": [
+      "Ethereum",
+      "Solana",
+      "Arbitrum",
+      "Stellar",
+      "Flow",
+      "Stable",
+      "Polygon",
+      "X Layer",
+      "Ink",
+      "Berachain",
+      "Sei",
+      "Cardano",
+      "Avalanche",
+      "Tron",
+      "Plume Mainnet",
+      "KiteAI",
+      "Codex",
+      "Abstract",
+      "IOPn",
+      "Fraxtal",
+      "OP Mainnet",
+      "Glue"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/paypal-usd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "262",
+    "name": "World Liberty Financial USD",
+    "symbol": "USD1",
+    "geckoId": "usd1-wlfi",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99851044,
+    "priceSource": "defillama",
+    "pegDeviationBps": -14.9,
+    "circulatingSupply": 1993999081.16,
+    "prevWeekSupply": 2107402208.13,
+    "prevMonthSupply": 2980837803.58,
+    "change7dPct": -5.3812,
+    "change30dPct": -33.1061,
+    "chainCount": 9,
+    "chains": [
+      "BSC",
+      "Ethereum",
+      "Solana",
+      "Aptos",
+      "Tron",
+      "Mantle",
+      "Monad",
+      "Plume Mainnet",
+      "Abcore"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/world-liberty-financial-usd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "336",
+    "name": "United Stables",
+    "symbol": "U",
+    "geckoId": "united-stables",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": 1.00003164,
+    "priceSource": "coingecko",
+    "pegDeviationBps": 0.32,
+    "circulatingSupply": 1751700363.6,
+    "prevWeekSupply": 1625696376.52,
+    "prevMonthSupply": 1634696560.5,
+    "change7dPct": 7.7508,
+    "change30dPct": 7.1575,
+    "chainCount": 4,
+    "chains": [
+      "BSC",
+      "Ethereum",
+      "Tron",
+      "Robinhood Chain"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/united-stables",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "443",
+    "name": "Open USD",
+    "symbol": "OUSD",
+    "geckoId": "open-usd",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 1.00082821,
+    "priceSource": "defillama",
+    "pegDeviationBps": 8.28,
+    "circulatingSupply": 1516704180.18,
+    "prevWeekSupply": 1507568066.55,
+    "prevMonthSupply": 962090526.53,
+    "change7dPct": 0.606,
+    "change30dPct": 57.6467,
+    "chainCount": 4,
+    "chains": [
+      "Tempo",
+      "Base",
+      "Ethereum",
+      "Solana"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/open-usd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "14",
+    "name": "USDD",
+    "symbol": "USDD",
+    "geckoId": "usdd",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": 0.99748055,
+    "priceSource": "defillama",
+    "pegDeviationBps": -25.19,
+    "circulatingSupply": 1459544537.76,
+    "prevWeekSupply": 1402430691.05,
+    "prevMonthSupply": 1440782860.83,
+    "change7dPct": 4.0725,
+    "change30dPct": 1.3022,
+    "chainCount": 4,
+    "chains": [
+      "Tron",
+      "Ethereum",
+      "BSC",
+      "Bittorrent"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/usdd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "246",
+    "name": "Falcon USD",
+    "symbol": "USDf",
+    "geckoId": "falcon-finance",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": 0.99550343,
+    "priceSource": "defillama",
+    "pegDeviationBps": -44.97,
+    "circulatingSupply": 1337324993.16,
+    "prevWeekSupply": 1299992588.03,
+    "prevMonthSupply": 1480868356.38,
+    "change7dPct": 2.8717,
+    "change30dPct": -9.6932,
+    "chainCount": 5,
+    "chains": [
+      "Ethereum",
+      "BSC",
+      "XRPL EVM",
+      "XDC",
+      "Base"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/falcon-usd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "347",
+    "name": "USDGO",
+    "symbol": "USDGO",
+    "geckoId": "usdgo",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99988499,
+    "priceSource": "defillama",
+    "pegDeviationBps": -1.15,
+    "circulatingSupply": 1230923127.12,
+    "prevWeekSupply": 988402914.82,
+    "prevMonthSupply": 1050595762.31,
+    "change7dPct": 24.5366,
+    "change30dPct": 17.1643,
+    "chainCount": 3,
+    "chains": [
+      "Solana",
+      "Morph",
+      "Ethereum"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/usdgo",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "254",
+    "name": "EUR CoinVertible",
+    "symbol": "EURCV",
+    "geckoId": "societe-generale-forge-eurcv",
+    "pegType": "peggedEUR",
+    "pegMechanism": "fiat-backed",
+    "price": 1.07150059,
+    "priceSource": "defillama",
+    "pegDeviationBps": null,
+    "circulatingSupply": 715429087.27,
+    "prevWeekSupply": 181658282.45,
+    "prevMonthSupply": 180430402.97,
+    "change7dPct": 293.8324,
+    "change30dPct": 296.5125,
+    "chainCount": 4,
+    "chains": [
+      "Ethereum",
+      "Stellar",
+      "XRPL",
+      "Solana"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/eur-coinvertible",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "430",
+    "name": "SoFiUSD",
+    "symbol": "SOFID",
+    "geckoId": "sofiusd",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.99976811,
+    "priceSource": "coingecko",
+    "pegDeviationBps": -2.32,
+    "circulatingSupply": 706017345.4,
+    "prevWeekSupply": 708924754.38,
+    "prevMonthSupply": 324068110.51,
+    "change7dPct": -0.4101,
+    "change30dPct": 117.8608,
+    "chainCount": 5,
+    "chains": [
+      "Solana",
+      "Ethereum",
+      "Polygon",
+      "Monad",
+      "Tempo"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/sofiusd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "214",
+    "name": "USDX Money USDX",
+    "symbol": "USDX",
+    "geckoId": "usdx-money-usdx",
+    "pegType": "peggedUSD",
+    "pegMechanism": "crypto-backed",
+    "price": null,
+    "priceSource": "defillama",
+    "pegDeviationBps": null,
+    "circulatingSupply": 683442223.63,
+    "prevWeekSupply": 0.0,
+    "prevMonthSupply": 0.0,
+    "change7dPct": null,
+    "change30dPct": null,
+    "chainCount": 3,
+    "chains": [
+      "BSC",
+      "Arbitrum",
+      "Ethereum"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/usdx-money-usdx",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "258",
+    "name": "A7A5",
+    "symbol": "A7A5",
+    "geckoId": "a7a5",
+    "pegType": "peggedRUB",
+    "pegMechanism": "fiat-backed",
+    "price": null,
+    "priceSource": "coingecko",
+    "pegDeviationBps": null,
+    "circulatingSupply": 571002192.8,
+    "prevWeekSupply": 569378048.63,
+    "prevMonthSupply": 564734348.3,
+    "change7dPct": 0.2852,
+    "change30dPct": 1.1099,
+    "chainCount": 2,
+    "chains": [
+      "Tron",
+      "Ethereum"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/a7a5",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "195",
+    "name": "Usual USD",
+    "symbol": "USD0",
+    "geckoId": "usual-usd",
+    "pegType": "peggedUSD",
+    "pegMechanism": "fiat-backed",
+    "price": 0.998768,
+    "priceSource": "defillama",
+    "pegDeviationBps": -12.32,
+    "circulatingSupply": 534580927.62,
+    "prevWeekSupply": 534855503.97,
+    "prevMonthSupply": 537648921.62,
+    "change7dPct": -0.0513,
+    "change30dPct": -0.5706,
+    "chainCount": 2,
+    "chains": [
+      "Ethereum",
+      "Arbitrum"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/usual-usd",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  },
+  {
+    "stablecoinId": "50",
+    "name": "EURC",
+    "symbol": "EURC",
+    "geckoId": "euro-coin",
+    "pegType": "peggedEUR",
+    "pegMechanism": "fiat-backed",
+    "price": 1.07127143,
+    "priceSource": "defillama",
+    "pegDeviationBps": null,
+    "circulatingSupply": 517794385.22,
+    "prevWeekSupply": 484908925.37,
+    "prevMonthSupply": 497380848.2,
+    "change7dPct": 6.7818,
+    "change30dPct": 4.1042,
+    "chainCount": 15,
+    "chains": [
+      "Ethereum",
+      "Solana",
+      "Base",
+      "Arc",
+      "Ink",
+      "Avalanche",
+      "Tempo",
+      "Stellar",
+      "World Chain",
+      "Cronos",
+      "Plasma",
+      "Sonic",
+      "Polygon",
+      "Cardano",
+      "ICP"
+    ],
+    "defillamaUrl": "https://defillama.com/stablecoin/eurc",
+    "scrapedAt": "2026-12-17T18:39:10.032959+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'defillama-stablecoins-liquidity-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

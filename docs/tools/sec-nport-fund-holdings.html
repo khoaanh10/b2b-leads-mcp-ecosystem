@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API — $3.50/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract institutional mutual fund and ETF portfolio holdings, CUSIP/ISIN/LEI identifiers, USD valuations, and net asset weights directly from official US SEC EDGAR Form NPORT-P and NPORT-P/A XML filings. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-nport-fund-holdings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract institutional mutual fund and ETF portfolio holdings, CUSIP/ISIN/LEI identifiers, USD valuations, and net asset weights directly from official US SEC EDGAR Form NPORT-P and NPORT-P/A XML filings. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-nport-fund-holdings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API — $3.50/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract institutional mutual fund and ETF portfolio holdings, CUSIP/ISIN/LEI identifiers, USD valuations, and net asset weights directly from official US SEC EDGAR Form NPORT-P and NPORT-P/A XML filings. Transparent $3.50/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Form NPORT-P Mutual Fund & ETF Holdings API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract institutional mutual fund and ETF portfolio holdings, CUSIP/ISIN/LEI identifiers, USD valuations, and net asset weights directly from official US SEC EDGAR Form NPORT-P and NPORT-P/A XML filings.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-nport-fund-holdings.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.50",
+    "priceCurrency": "USD",
+    "description": "$3.50 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-nport-fund-holdings"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Form NPORT-P Mutual Fund & ETF Holdings API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Form NPORT-P Mutual Fund & ETF Holdings API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-nport-fund-holdings straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">102 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-nport-fund-holdings</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.50 / 1,000 results ($0.0035 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API</h1>
+      <p class="hero-subtitle">Extract institutional mutual fund and ETF portfolio holdings, CUSIP/ISIN/LEI identifiers, USD valuations, and net asset weights directly from official US SEC EDGAR Form NPORT-P and NPORT-P/A XML filings.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-nport-fund-holdings" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.50</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-nport-fund-holdings</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Two-Stage Official SEC EDGAR Pipeline — Queries SEC EDGAR EFTS across Form NPORT-P and NPORT-P/A filings by dateRange (7d, 30d, 90d, 1y) and optional searchQuery keywords (e.g., Vanguard, iShares, NVIDIA) with automatic accession deduplication.</li><li>Memory-Bounded Streaming XML Extraction — Streams multi-megabyte primary_doc.xml filings via incremental XML pulling and bounded top-K heap selection sorted by USD market value (maxHoldingsPerFund 1..500).</li><li>Full Institutional Security Identifiers &amp; Weights — Extracts CUSIP, ISIN, issuer LEI, fund LEI, assetCategory (EC, DBT, STIV, DE), payoffProfile, share/principal balance, valueUsd, and pctOfFundNetAssets.</li><li>SEC Fair-Access Rate Limiting &amp; Post-Filters — Enforces &lt;= 5 req/sec global pacing, candidate-CIK 404 fallback, minHoldingValueUsd thresholds, and comma-separated assetCategoryFilter screening.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-nport-fund-holdings</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.50 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>fundName</th><th>issuerName</th><th>cusip</th><th>assetCategory</th><th>valueUsd</th><th>pctOfFundNetAssets</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="FEDERAL HOME LOAN BANK">FEDERAL HOME LOAN BANK</td><td class="cell-truncate" title="3133XGAY0">3133XGAY0</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="15873155.33">15873155.33</td><td class="cell-truncate" title="43.098211">43.098211</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="Puerto Rico Sales Tax Financing Corp Sales Tax Revenue">Puerto Rico Sales Tax Financing Corp Sales Tax Revenue</td><td class="cell-truncate" title="74529JPX7">74529JPX7</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="8017838.2">8017838.2</td><td class="cell-truncate" title="21.769741">21.769741</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="Puerto Rico Sales Tax Financing Corp Sales Tax Revenue">Puerto Rico Sales Tax Financing Corp Sales Tax Revenue</td><td class="cell-truncate" title="74529JRH0">74529JRH0</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="3765543.07">3765543.07</td><td class="cell-truncate" title="10.224065">10.224065</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="Puerto Rico Sales Tax Financing Corp Sales Tax Revenue">Puerto Rico Sales Tax Financing Corp Sales Tax Revenue</td><td class="cell-truncate" title="74529JRL1">74529JRL1</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="2875837.86">2875837.86</td><td class="cell-truncate" title="7.80837">7.80837</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="FANNIE MAE">FANNIE MAE</td><td class="cell-truncate" title="31359MGK3">31359MGK3</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="2608745.67">2608745.67</td><td class="cell-truncate" title="7.083171">7.083171</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="Puerto Rico Sales Tax Financing Corp Sales Tax Revenue">Puerto Rico Sales Tax Financing Corp Sales Tax Revenue</td><td class="cell-truncate" title="74529JPW9">74529JPW9</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="2582606.8">2582606.8</td><td class="cell-truncate" title="7.0122">7.0122</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="FEDERAL FARM CREDIT BANK">FEDERAL FARM CREDIT BANK</td><td class="cell-truncate" title="3133EWR85">3133EWR85</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="1824255.4">1824255.4</td><td class="cell-truncate" title="4.953152">4.953152</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="State of California">State of California</td><td class="cell-truncate" title="13063BFR8">13063BFR8</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="1368222.96">1368222.96</td><td class="cell-truncate" title="3.714949">3.714949</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="FEDERAL FARM CREDIT BANK">FEDERAL FARM CREDIT BANK</td><td class="cell-truncate" title="3133EWG20">3133EWG20</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="1297800.98">1297800.98</td><td class="cell-truncate" title="3.523742">3.523742</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="FEDERAL HOME LOAN BANK">FEDERAL HOME LOAN BANK</td><td class="cell-truncate" title="3130BAUX3">3130BAUX3</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="1210920.95">1210920.95</td><td class="cell-truncate" title="3.287848">3.287848</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="FEDERAL HOME LOAN BANK">FEDERAL HOME LOAN BANK</td><td class="cell-truncate" title="3130B37M9">3130B37M9</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="917200.26">917200.26</td><td class="cell-truncate" title="2.490349">2.490349</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="Puerto Rico Residents Tax-Free Fund V, Inc.">Puerto Rico Residents Tax-Free Fund V, Inc.</td><td class="cell-truncate" title="City of New York NY">City of New York NY</td><td class="cell-truncate" title="64966SVN3">64966SVN3</td><td class="cell-truncate" title="DBT">DBT</td><td class="cell-truncate" title="825636.42">825636.42</td><td class="cell-truncate" title="2.241738">2.241738</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:14:3133XGAY0&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL HOME LOAN BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Home Loan Banks&quot;,
+    &quot;cusip&quot;: &quot;3133XGAY0&quot;,
+    &quot;isin&quot;: &quot;US3133XGAY07&quot;,
+    &quot;issuerLei&quot;: &quot;2549001DPIFGXC1TOL40&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 15360000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 15873155.33,
+    &quot;pctOfFundNetAssets&quot;: 43.098211,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:39:74529JPX7&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Sales Tax Financing Corp Sales Tax Revenue&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE&quot;,
+    &quot;cusip&quot;: &quot;74529JPX7&quot;,
+    &quot;isin&quot;: &quot;US74529JPX71&quot;,
+    &quot;issuerLei&quot;: null,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 8684000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 8017838.2,
+    &quot;pctOfFundNetAssets&quot;: 21.769741,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:40:74529JRH0&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Sales Tax Financing Corp Sales Tax Revenue&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE&quot;,
+    &quot;cusip&quot;: &quot;74529JRH0&quot;,
+    &quot;isin&quot;: &quot;US74529JRH04&quot;,
+    &quot;issuerLei&quot;: null,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 3942000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 3765543.07,
+    &quot;pctOfFundNetAssets&quot;: 10.224065,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:42:74529JRL1&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Sales Tax Financing Corp Sales Tax Revenue&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE&quot;,
+    &quot;cusip&quot;: &quot;74529JRL1&quot;,
+    &quot;isin&quot;: &quot;US74529JRL16&quot;,
+    &quot;issuerLei&quot;: null,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 3212000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 2875837.86,
+    &quot;pctOfFundNetAssets&quot;: 7.80837,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:15:31359MGK3&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FANNIE MAE&quot;,
+    &quot;securityTitle&quot;: &quot;Federal National Mortgage Association&quot;,
+    &quot;cusip&quot;: &quot;31359MGK3&quot;,
+    &quot;isin&quot;: &quot;US31359MGK36&quot;,
+    &quot;issuerLei&quot;: &quot;B1V7KEBTPIMZEU4LTD58&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 2442000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 2608745.67,
+    &quot;pctOfFundNetAssets&quot;: 7.083171,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:38:74529JPW9&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Sales Tax Financing Corp Sales Tax Revenue&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE&quot;,
+    &quot;cusip&quot;: &quot;74529JPW9&quot;,
+    &quot;isin&quot;: &quot;US74529JPW98&quot;,
+    &quot;issuerLei&quot;: null,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 2847000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 2582606.8,
+    &quot;pctOfFundNetAssets&quot;: 7.0122,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:12:3133EWR85&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL FARM CREDIT BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Farm Credit Banks Funding Corp&quot;,
+    &quot;cusip&quot;: &quot;3133EWR85&quot;,
+    &quot;isin&quot;: &quot;US3133EWR852&quot;,
+    &quot;issuerLei&quot;: &quot;254900C5LP6DN9OP9V83&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 1810000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 1824255.4,
+    &quot;pctOfFundNetAssets&quot;: 4.953152,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:1:13063BFR8&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;State of California&quot;,
+    &quot;securityTitle&quot;: &quot;CALIFORNIA ST&quot;,
+    &quot;cusip&quot;: &quot;13063BFR8&quot;,
+    &quot;isin&quot;: &quot;US13063BFR87&quot;,
+    &quot;issuerLei&quot;: &quot;9845007J7054602FF597&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 1200000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 1368222.96,
+    &quot;pctOfFundNetAssets&quot;: 3.714949,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:11:3133EWG20&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL FARM CREDIT BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Farm Credit Banks Funding Corp&quot;,
+    &quot;cusip&quot;: &quot;3133EWG20&quot;,
+    &quot;isin&quot;: &quot;US3133EWG202&quot;,
+    &quot;issuerLei&quot;: &quot;254900C5LP6DN9OP9V83&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 1281000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 1297800.98,
+    &quot;pctOfFundNetAssets&quot;: 3.523742,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:7:3130BAUX3&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL HOME LOAN BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Home Loan Banks&quot;,
+    &quot;cusip&quot;: &quot;3130BAUX3&quot;,
+    &quot;isin&quot;: &quot;US3130BAUX33&quot;,
+    &quot;issuerLei&quot;: &quot;2549001DPIFGXC1TOL40&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 1300000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 1210920.95,
+    &quot;pctOfFundNetAssets&quot;: 3.287848,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:6:3130B37M9&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL HOME LOAN BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Home Loan Banks&quot;,
+    &quot;cusip&quot;: &quot;3130B37M9&quot;,
+    &quot;isin&quot;: &quot;US3130B37M98&quot;,
+    &quot;issuerLei&quot;: &quot;2549001DPIFGXC1TOL40&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 1000000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 917200.26,
+    &quot;pctOfFundNetAssets&quot;: 2.490349,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:33:64966SVN3&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;City of New York NY&quot;,
+    &quot;securityTitle&quot;: &quot;NEW YORK NY&quot;,
+    &quot;cusip&quot;: &quot;64966SVN3&quot;,
+    &quot;isin&quot;: &quot;US64966SVN34&quot;,
+    &quot;issuerLei&quot;: &quot;549300ABYZD2SFD5JB29&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 880000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 825636.42,
+    &quot;pctOfFundNetAssets&quot;: 2.241738,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:9:3130BBX67&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL HOME LOAN BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Home Loan Banks&quot;,
+    &quot;cusip&quot;: &quot;3130BBX67&quot;,
+    &quot;isin&quot;: &quot;US3130BBX674&quot;,
+    &quot;issuerLei&quot;: &quot;2549001DPIFGXC1TOL40&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 835000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 806540.87,
+    &quot;pctOfFundNetAssets&quot;: 2.18989,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:36:74529JPU3&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Sales Tax Financing Corp Sales Tax Revenue&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE&quot;,
+    &quot;cusip&quot;: &quot;74529JPU3&quot;,
+    &quot;isin&quot;: &quot;US74529JPU33&quot;,
+    &quot;issuerLei&quot;: null,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 767000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 766971.24,
+    &quot;pctOfFundNetAssets&quot;: 2.082452,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:8:3130BBP74&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL HOME LOAN BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Home Loan Banks&quot;,
+    &quot;cusip&quot;: &quot;3130BBP74&quot;,
+    &quot;isin&quot;: &quot;US3130BBP746&quot;,
+    &quot;issuerLei&quot;: &quot;2549001DPIFGXC1TOL40&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 700000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 683534.49,
+    &quot;pctOfFundNetAssets&quot;: 1.855908,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:37:74529JPV1&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Sales Tax Financing Corp Sales Tax Revenue&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE&quot;,
+    &quot;cusip&quot;: &quot;74529JPV1&quot;,
+    &quot;isin&quot;: &quot;US74529JPV16&quot;,
+    &quot;issuerLei&quot;: null,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 390000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 373559.59,
+    &quot;pctOfFundNetAssets&quot;: 1.014275,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:5:3130ATBZ9&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL HOME LOAN BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Home Loan Banks&quot;,
+    &quot;cusip&quot;: &quot;3130ATBZ9&quot;,
+    &quot;isin&quot;: &quot;US3130ATBZ91&quot;,
+    &quot;issuerLei&quot;: &quot;2549001DPIFGXC1TOL40&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 375000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 357438.29,
+    &quot;pctOfFundNetAssets&quot;: 0.970503,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:10:31331GEA3&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL FARM CREDIT BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Farm Credit Banks Funding Corp&quot;,
+    &quot;cusip&quot;: &quot;31331GEA3&quot;,
+    &quot;isin&quot;: &quot;US31331GEA31&quot;,
+    &quot;issuerLei&quot;: &quot;254900C5LP6DN9OP9V83&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 250000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 257451.51,
+    &quot;pctOfFundNetAssets&quot;: 0.699023,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:13:3133EWZN3&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;FEDERAL FARM CREDIT BANK&quot;,
+    &quot;securityTitle&quot;: &quot;Federal Farm Credit Banks Funding Corp&quot;,
+    &quot;cusip&quot;: &quot;3133EWZN3&quot;,
+    &quot;isin&quot;: &quot;US3133EWZN38&quot;,
+    &quot;issuerLei&quot;: &quot;254900C5LP6DN9OP9V83&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 175000,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 172007.92,
+    &quot;pctOfFundNetAssets&quot;: 0.46703,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  },
+  {
+    &quot;holdingId&quot;: &quot;0001410368-26-132791:35:74527RJJ9&quot;,
+    &quot;accessionNumber&quot;: &quot;0001410368-26-132791&quot;,
+    &quot;formType&quot;: &quot;NPORT-P&quot;,
+    &quot;fundCik&quot;: &quot;0001847284&quot;,
+    &quot;fundName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;seriesName&quot;: &quot;Puerto Rico Residents Tax-Free Fund V, Inc.&quot;,
+    &quot;fundLei&quot;: &quot;549300KH2HPR8MQPIC81&quot;,
+    &quot;reportPeriodEnd&quot;: &quot;2026-10-31&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fundNetAssetsUsd&quot;: 36830195.58,
+    &quot;issuerName&quot;: &quot;Puerto Rico Industrial Tourist Educational Medical &amp; Envirml Ctl Facs Fing Auth&quot;,
+    &quot;securityTitle&quot;: &quot;PUERTO RICO INDL TOURIST EDUCTNL MED &amp; ENVRNMNTL CONTROL FAC&quot;,
+    &quot;cusip&quot;: &quot;74527RJJ9&quot;,
+    &quot;isin&quot;: &quot;US74527RJJ95&quot;,
+    &quot;issuerLei&quot;: &quot;549300YJRISCG6HQ4512&quot;,
+    &quot;assetCategory&quot;: &quot;DBT&quot;,
+    &quot;payoffProfile&quot;: &quot;Long&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 314050.5,
+    &quot;units&quot;: &quot;PA&quot;,
+    &quot;valueUsd&quot;: 157778.97,
+    &quot;pctOfFundNetAssets&quot;: 0.428396,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:59:50.186406+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-nport-fund-holdings</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-nport-fund-holdings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dateRange&quot;: &quot;30d&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;includeAmendments&quot;: true, &quot;maxHoldingsPerFund&quot;: 25, &quot;minHoldingValueUsd&quot;: 0, &quot;assetCategoryFilter&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxHoldingsPerFund&quot;: 25,
+  &quot;minHoldingValueUsd&quot;: 0,
+  &quot;assetCategoryFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-nport-fund-holdings&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxHoldingsPerFund&quot;: 25,
+  &quot;minHoldingValueUsd&quot;: 0,
+  &quot;assetCategoryFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-nport-fund-holdings&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-nport-fund-holdings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;includeAmendments&quot;: true,
+  &quot;maxHoldingsPerFund&quot;: 25,
+  &quot;minHoldingValueUsd&quot;: 0,
+  &quot;assetCategoryFilter&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-nport-fund-holdings&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-nport-fund-holdings/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dateRange&quot;: &quot;30d&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;includeAmendments&quot;: true,
+      &quot;maxHoldingsPerFund&quot;: 25,
+      &quot;minHoldingValueUsd&quot;: 0,
+      &quot;assetCategoryFilter&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-nport-fund-holdings&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-nport-fund-holdings</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30d">30d</td><td>Lookback window mapped to SEC EFTS custom startdt/enddt bounds (&#x27;7d&#x27;, &#x27;30d&#x27;, &#x27;90d&#x27;, or &#x27;1y&#x27;).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional keyword, fund family, ETF name, or portfolio company searched via SEC EDGAR EFTS (e.g., &#x27;Vanguard&#x27;, &#x27;iShares&#x27;, &#x27;BlackRock&#x27;, &#x27;NVIDIA&#x27;, &#x27;AI&#x27;). Leave empty for latest filings across all funds.</td></tr>
+<tr><td class="cell-mono">includeAmendments</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, searches both original Form NPORT-P filings and Form NPORT-P/A amendments. Disable to exclude NPORT-P/A filings.</td></tr>
+<tr><td class="cell-mono">maxHoldingsPerFund</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="25">25</td><td>Maximum number of top portfolio holdings (sorted largest valUSD first) extracted from each matched NPORT-P filing (1 to 500).</td></tr>
+<tr><td class="cell-mono">minHoldingValueUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Optional post-filter keeping only holdings with valUSD &gt;= this USD threshold (e.g., 1000000 for $1M+ positions). Set 0 to include all holdings.</td></tr>
+<tr><td class="cell-mono">assetCategoryFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC NPORT-P assetCat filter (e.g., &#x27;EC&#x27; for common equity, &#x27;DBT&#x27; for debt, &#x27;STIV&#x27; for short-term investment vehicles, &#x27;DE&#x27; for equity derivatives; comma-separated supported). Leave empty for all asset types.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized holding records pushed to the dataset across matched NPORT-P filings (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized SEC EDGAR Form NPORT-P / NPORT-P/A mutual fund or ETF portfolio holding record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.50 per 1,000 results ($0.0035 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-nport-fund-holdings straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Form NPORT-P Mutual Fund &amp; ETF Holdings API</h3>
+          <p>Run on Apify Store for $3.50 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-nport-fund-holdings" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 102 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-13f-hedge-fund-holdings.html">SEC 13F Hedge Fund &amp; Institutional Portfolio Holdings API</a></h3>
+    <p>Extract verified Form 13F-HR and 13F-HR/A institutional portfolio holdings from SEC EDGAR XML filings by manager CIK or keyword search, including normalized exact USD values, shares, Put/Call options, CUSIPs, and voting authority.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13f-hedge-fund-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13f-hedge-fund-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-13d-activist-holdings.html">SEC 13D &amp; 13G Activist Ownership XML Filings</a></h3>
+    <p>Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13d-activist-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-form-144-insider-sales.html">SEC Form 144 Insider Planned Sales API</a></h3>
+    <p>Query live US SEC EDGAR Form 144 and Form 144/A notices of proposed insider stock sales via official EFTS search and structured primary_doc.xml parsing: seller name, relationship, executing broker, shares to be sold, aggregate market value USD, % of shares outstanding, and approximate sale dates.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-form-144-insider-sales.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-form-144-insider-sales" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 102 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "holdingId": "0001410368-26-132791:14:3133XGAY0",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL HOME LOAN BANK",
+    "securityTitle": "Federal Home Loan Banks",
+    "cusip": "3133XGAY0",
+    "isin": "US3133XGAY07",
+    "issuerLei": "2549001DPIFGXC1TOL40",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 15360000,
+    "units": "PA",
+    "valueUsd": 15873155.33,
+    "pctOfFundNetAssets": 43.098211,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:39:74529JPX7",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Sales Tax Financing Corp Sales Tax Revenue",
+    "securityTitle": "PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE",
+    "cusip": "74529JPX7",
+    "isin": "US74529JPX71",
+    "issuerLei": null,
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 8684000,
+    "units": "PA",
+    "valueUsd": 8017838.2,
+    "pctOfFundNetAssets": 21.769741,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:40:74529JRH0",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Sales Tax Financing Corp Sales Tax Revenue",
+    "securityTitle": "PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE",
+    "cusip": "74529JRH0",
+    "isin": "US74529JRH04",
+    "issuerLei": null,
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 3942000,
+    "units": "PA",
+    "valueUsd": 3765543.07,
+    "pctOfFundNetAssets": 10.224065,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:42:74529JRL1",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Sales Tax Financing Corp Sales Tax Revenue",
+    "securityTitle": "PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE",
+    "cusip": "74529JRL1",
+    "isin": "US74529JRL16",
+    "issuerLei": null,
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 3212000,
+    "units": "PA",
+    "valueUsd": 2875837.86,
+    "pctOfFundNetAssets": 7.80837,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:15:31359MGK3",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FANNIE MAE",
+    "securityTitle": "Federal National Mortgage Association",
+    "cusip": "31359MGK3",
+    "isin": "US31359MGK36",
+    "issuerLei": "B1V7KEBTPIMZEU4LTD58",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 2442000,
+    "units": "PA",
+    "valueUsd": 2608745.67,
+    "pctOfFundNetAssets": 7.083171,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:38:74529JPW9",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Sales Tax Financing Corp Sales Tax Revenue",
+    "securityTitle": "PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE",
+    "cusip": "74529JPW9",
+    "isin": "US74529JPW98",
+    "issuerLei": null,
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 2847000,
+    "units": "PA",
+    "valueUsd": 2582606.8,
+    "pctOfFundNetAssets": 7.0122,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:12:3133EWR85",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL FARM CREDIT BANK",
+    "securityTitle": "Federal Farm Credit Banks Funding Corp",
+    "cusip": "3133EWR85",
+    "isin": "US3133EWR852",
+    "issuerLei": "254900C5LP6DN9OP9V83",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 1810000,
+    "units": "PA",
+    "valueUsd": 1824255.4,
+    "pctOfFundNetAssets": 4.953152,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:1:13063BFR8",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "State of California",
+    "securityTitle": "CALIFORNIA ST",
+    "cusip": "13063BFR8",
+    "isin": "US13063BFR87",
+    "issuerLei": "9845007J7054602FF597",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 1200000,
+    "units": "PA",
+    "valueUsd": 1368222.96,
+    "pctOfFundNetAssets": 3.714949,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:11:3133EWG20",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL FARM CREDIT BANK",
+    "securityTitle": "Federal Farm Credit Banks Funding Corp",
+    "cusip": "3133EWG20",
+    "isin": "US3133EWG202",
+    "issuerLei": "254900C5LP6DN9OP9V83",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 1281000,
+    "units": "PA",
+    "valueUsd": 1297800.98,
+    "pctOfFundNetAssets": 3.523742,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:7:3130BAUX3",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL HOME LOAN BANK",
+    "securityTitle": "Federal Home Loan Banks",
+    "cusip": "3130BAUX3",
+    "isin": "US3130BAUX33",
+    "issuerLei": "2549001DPIFGXC1TOL40",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 1300000,
+    "units": "PA",
+    "valueUsd": 1210920.95,
+    "pctOfFundNetAssets": 3.287848,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:6:3130B37M9",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL HOME LOAN BANK",
+    "securityTitle": "Federal Home Loan Banks",
+    "cusip": "3130B37M9",
+    "isin": "US3130B37M98",
+    "issuerLei": "2549001DPIFGXC1TOL40",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 1000000,
+    "units": "PA",
+    "valueUsd": 917200.26,
+    "pctOfFundNetAssets": 2.490349,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:33:64966SVN3",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "City of New York NY",
+    "securityTitle": "NEW YORK NY",
+    "cusip": "64966SVN3",
+    "isin": "US64966SVN34",
+    "issuerLei": "549300ABYZD2SFD5JB29",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 880000,
+    "units": "PA",
+    "valueUsd": 825636.42,
+    "pctOfFundNetAssets": 2.241738,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:9:3130BBX67",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL HOME LOAN BANK",
+    "securityTitle": "Federal Home Loan Banks",
+    "cusip": "3130BBX67",
+    "isin": "US3130BBX674",
+    "issuerLei": "2549001DPIFGXC1TOL40",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 835000,
+    "units": "PA",
+    "valueUsd": 806540.87,
+    "pctOfFundNetAssets": 2.18989,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:36:74529JPU3",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Sales Tax Financing Corp Sales Tax Revenue",
+    "securityTitle": "PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE",
+    "cusip": "74529JPU3",
+    "isin": "US74529JPU33",
+    "issuerLei": null,
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 767000,
+    "units": "PA",
+    "valueUsd": 766971.24,
+    "pctOfFundNetAssets": 2.082452,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:8:3130BBP74",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL HOME LOAN BANK",
+    "securityTitle": "Federal Home Loan Banks",
+    "cusip": "3130BBP74",
+    "isin": "US3130BBP746",
+    "issuerLei": "2549001DPIFGXC1TOL40",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 700000,
+    "units": "PA",
+    "valueUsd": 683534.49,
+    "pctOfFundNetAssets": 1.855908,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:37:74529JPV1",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Sales Tax Financing Corp Sales Tax Revenue",
+    "securityTitle": "PUERTO RICO SALES TAX FING CORP SALES TAX REVENUE",
+    "cusip": "74529JPV1",
+    "isin": "US74529JPV16",
+    "issuerLei": null,
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 390000,
+    "units": "PA",
+    "valueUsd": 373559.59,
+    "pctOfFundNetAssets": 1.014275,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:5:3130ATBZ9",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL HOME LOAN BANK",
+    "securityTitle": "Federal Home Loan Banks",
+    "cusip": "3130ATBZ9",
+    "isin": "US3130ATBZ91",
+    "issuerLei": "2549001DPIFGXC1TOL40",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 375000,
+    "units": "PA",
+    "valueUsd": 357438.29,
+    "pctOfFundNetAssets": 0.970503,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:10:31331GEA3",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL FARM CREDIT BANK",
+    "securityTitle": "Federal Farm Credit Banks Funding Corp",
+    "cusip": "31331GEA3",
+    "isin": "US31331GEA31",
+    "issuerLei": "254900C5LP6DN9OP9V83",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 250000,
+    "units": "PA",
+    "valueUsd": 257451.51,
+    "pctOfFundNetAssets": 0.699023,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:13:3133EWZN3",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "FEDERAL FARM CREDIT BANK",
+    "securityTitle": "Federal Farm Credit Banks Funding Corp",
+    "cusip": "3133EWZN3",
+    "isin": "US3133EWZN38",
+    "issuerLei": "254900C5LP6DN9OP9V83",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 175000,
+    "units": "PA",
+    "valueUsd": 172007.92,
+    "pctOfFundNetAssets": 0.46703,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  },
+  {
+    "holdingId": "0001410368-26-132791:35:74527RJJ9",
+    "accessionNumber": "0001410368-26-132791",
+    "formType": "NPORT-P",
+    "fundCik": "0001847284",
+    "fundName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "seriesName": "Puerto Rico Residents Tax-Free Fund V, Inc.",
+    "fundLei": "549300KH2HPR8MQPIC81",
+    "reportPeriodEnd": "2026-10-31",
+    "fileDate": "2026-12-17",
+    "fundNetAssetsUsd": 36830195.58,
+    "issuerName": "Puerto Rico Industrial Tourist Educational Medical & Envirml Ctl Facs Fing Auth",
+    "securityTitle": "PUERTO RICO INDL TOURIST EDUCTNL MED & ENVRNMNTL CONTROL FAC",
+    "cusip": "74527RJJ9",
+    "isin": "US74527RJJ95",
+    "issuerLei": "549300YJRISCG6HQ4512",
+    "assetCategory": "DBT",
+    "payoffProfile": "Long",
+    "currency": "USD",
+    "balance": 314050.5,
+    "units": "PA",
+    "valueUsd": 157778.97,
+    "pctOfFundNetAssets": 0.428396,
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1847284/000141036826132791/primary_doc.xml",
+    "scrapedAt": "2026-12-17T17:59:50.186406+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-nport-fund-holdings-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+  "name": "28 - NASA EONET Live Wildfires, Cyclones & Natural Hazard Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~nasa-eonet-natural-hazards/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"status\": \"open\", \"category\": \"ALL\", \"days\": 180, \"searchQuery\": \"\", \"maxRecords\": 20}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~nasa-eonet-natural-hazards synchronously for live global wildfires, tropical cyclones, volcanoes, floods, and sea/lake ice events from the official NASA EONET v3 API."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized NASA EONET natural hazard event returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Routes active NASA EONET hazards to Google Sheets catastrophe exposure ledger and Slack alerts for active cyclones, wildfires, volcanic eruptions, and high-magnitude events."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid NASA EONET Event ID",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.eventId}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "NASA_EONET_Hazard_Ledger",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized NASA EONET hazard events, WGS84 coordinates, magnitudes, and source URLs into sheet 'NASA_EONET_Hazard_Ledger'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Active Severe Hazard (Cyclone / Wildfire / Volcano / High Magnitude)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.status}}",
+                      "b": "open",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{2.magnitudeValue}}",
+                      "b": "35",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.status}}",
+                      "b": "open",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{2.title}}",
+                      "b": "Cyclone",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.status}}",
+                      "b": "open",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{2.title}}",
+                      "b": "Wildfire",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.status}}",
+                      "b": "open",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{2.title}}",
+                      "b": "Volcano",
+                      "o": "text:contain"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#nasa-eonet-catastrophe-alerts",
+                "text": "NASA EONET [{{2.status}}] {{2.eventId}}: {{2.title}} | Categories: {{2.categories}} | Coords: {{2.latitude}}, {{2.longitude}} | Magnitude: {{2.magnitudeValue}} {{2.magnitudeUnit}} | Latest: {{2.latestDate}} | Sources: {{2.sourceIds}} | {{2.eonetUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends live catastrophe risk alerts for active wildfires, severe storms, cyclones, and volcanic events to Slack channel #nasa-eonet-catastrophe-alerts."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/nasa-eonet-natural-hazards"
+  }
+}

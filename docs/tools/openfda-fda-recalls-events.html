@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFDA Pharma &amp; Device Recalls + MAUDE API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering, pagination, and ISO date normalization. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-fda-recalls-events.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenFDA Pharma &amp; Device Recalls + MAUDE API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering, pagination, and ISO date normalization. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-fda-recalls-events.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFDA Pharma &amp; Device Recalls + MAUDE API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering, pagination, and ISO date normalization. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenFDA Pharma & Device Recalls + MAUDE API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering, pagination, and ISO date normalization.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/openfda-fda-recalls-events.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/openfda-fda-recalls-events"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenFDA Pharma & Device Recalls + MAUDE API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect OpenFDA Pharma & Device Recalls + MAUDE API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-fda-recalls-events straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">55 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>openfda-fda-recalls-events</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">OpenFDA Pharma &amp; Device Recalls + MAUDE API</h1>
+      <p class="hero-subtitle">Query the official US FDA OpenFDA API across drug, medical device, and food enforcement recalls plus MAUDE medical device adverse event reports with Lucene query filtering, pagination, and ISO date normalization.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-fda-recalls-events" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/openfda-fda-recalls-events</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Four Live OpenFDA Endpoints in One Actor — Queries drug_enforcement, device_enforcement, food_enforcement recalls, and MAUDE device_events adverse event reports in one unified dataset.</li><li>Lucene Query Composition — Combines raw searchQuery clauses (e.g., recalling_firm:&quot;Pfizer&quot;) with classification (Class I/II/III), status, and stateCode filters.</li><li>Resilient Edge-Case &amp; Date Normalization — Handles OpenFDA 404 zero-match responses gracefully, deduplicates by recordId, strips &#x27;N/A&#x27;/&#x27;null&#x27; sentinels, and normalizes YYYYMMDD dates to ISO YYYY-MM-DD.</li><li>Bounded Rate-Limit &amp; Pagination Controls — Paginates cleanly within OpenFDA skip/limit constraints with bounded 429/5xx exponential backoff retries.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/openfda-fda-recalls-events</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>recallOrReportNumber</th><th>dataset</th><th>classification</th><th>status</th><th>recallingOrMfrFirm</th><th>state</th><th>reportDate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="D-0196-2027">D-0196-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Game Changer Products, LLC">Game Changer Products, LLC</td><td class="cell-truncate" title="FL">FL</td><td class="cell-truncate" title="2026-12-09">2026-12-09</td></tr>
+<tr><td class="cell-truncate" title="D-0200-2027">D-0200-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Eugia US LLC">Eugia US LLC</td><td class="cell-truncate" title="NJ">NJ</td><td class="cell-truncate" title="2026-11-25">2026-11-25</td></tr>
+<tr><td class="cell-truncate" title="D-0189-2027">D-0189-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="IBeautiStore.com">IBeautiStore.com</td><td class="cell-truncate" title="NY">NY</td><td class="cell-truncate" title="2026-11-18">2026-11-18</td></tr>
+<tr><td class="cell-truncate" title="D-0082-2027">D-0082-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Par Health USA, LLC">Par Health USA, LLC</td><td class="cell-truncate" title="MI">MI</td><td class="cell-truncate" title="2026-10-28">2026-10-28</td></tr>
+<tr><td class="cell-truncate" title="D-0156-2027">D-0156-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Par Health USA, LLC">Par Health USA, LLC</td><td class="cell-truncate" title="MI">MI</td><td class="cell-truncate" title="2026-10-28">2026-10-28</td></tr>
+<tr><td class="cell-truncate" title="D-0084-2027">D-0084-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Greenwich Rx">Greenwich Rx</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="2026-10-28">2026-10-28</td></tr>
+<tr><td class="cell-truncate" title="D-0083-2027">D-0083-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Par Health USA, LLC">Par Health USA, LLC</td><td class="cell-truncate" title="MI">MI</td><td class="cell-truncate" title="2026-10-28">2026-10-28</td></tr>
+<tr><td class="cell-truncate" title="D-0046-2027">D-0046-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Centric Compounding LLC">Centric Compounding LLC</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="2026-10-14">2026-10-14</td></tr>
+<tr><td class="cell-truncate" title="D-0047-2027">D-0047-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Centric Compounding LLC">Centric Compounding LLC</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="2026-10-14">2026-10-14</td></tr>
+<tr><td class="cell-truncate" title="D-0071-2027">D-0071-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Erotic Enhancers">Erotic Enhancers</td><td class="cell-truncate" title="CA">CA</td><td class="cell-truncate" title="2026-10-14">2026-10-14</td></tr>
+<tr><td class="cell-truncate" title="D-0048-2027">D-0048-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Centric Compounding LLC">Centric Compounding LLC</td><td class="cell-truncate" title="TX">TX</td><td class="cell-truncate" title="2026-10-14">2026-10-14</td></tr>
+<tr><td class="cell-truncate" title="D-0072-2027">D-0072-2027</td><td class="cell-truncate" title="drug_enforcement">drug_enforcement</td><td class="cell-truncate" title="Class I">Class I</td><td class="cell-truncate" title="Ongoing">Ongoing</td><td class="cell-truncate" title="Par Health USA, LLC">Par Health USA, LLC</td><td class="cell-truncate" title="MI">MI</td><td class="cell-truncate" title="2026-10-07">2026-10-07</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0196-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0196-2027&quot;,
+    &quot;eventId&quot;: &quot;100323&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Game Changer Products, LLC&quot;,
+    &quot;city&quot;: &quot;Tampa&quot;,
+    &quot;state&quot;: &quot;FL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.&quot;,
+    &quot;productDescription&quot;: &quot;10 Day Forecast, 3200mg per capsule, Dietary Supplement, packaged in cards of 1 to 2 capsules per card, sold in various box configurations, UPC 1 91645 85271 7&quot;,
+    &quot;reportDate&quot;: &quot;2026-12-09&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-10&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0200-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0200-2027&quot;,
+    &quot;eventId&quot;: &quot;100263&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Eugia US LLC&quot;,
+    &quot;city&quot;: &quot;East Windsor&quot;,
+    &quot;state&quot;: &quot;NJ&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Particulate Matter: identified as glass&quot;,
+    &quot;productDescription&quot;: &quot;Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packaged in cartons of 10 x 1.25 g Single-Dose Vials, Rx only, Manufactured in India for Eugia US LLC, E Windsor, NJ, 08520 Carton: NDC 55150-471-10, Vial: NDC 55150-471-01&quot;,
+    &quot;reportDate&quot;: &quot;2026-11-25&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-11-02&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0189-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0189-2027&quot;,
+    &quot;eventId&quot;: &quot;99622&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;IBeautiStore.com&quot;,
+    &quot;city&quot;: &quot;Dover Plains&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Marketed without approved NDA/ANDA- FDA laboratory analysis found product to be tainted with undeclared ingredients: Dexamethasone, Diclofenac and Omeprazole.&quot;,
+    &quot;productDescription&quot;: &quot;UMARY Acido Hialuronico, also known as: \&quot;New Hyaluronic Acid 850mg Sealed 30 Caps\&quot;, Suplemento Alimenticio, Contenido Neto: 30 capletas de 850 mg.&quot;,
+    &quot;reportDate&quot;: &quot;2026-11-18&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-04-22&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0082-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0082-2027&quot;,
+    &quot;eventId&quot;: &quot;100072&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Par Health USA, LLC&quot;,
+    &quot;city&quot;: &quot;Rochester&quot;,
+    &quot;state&quot;: &quot;MI&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Particulate matter: particulate matter identified as cellulose, polystyrene, polyethylene teraphalate, stainless steel, or stopper material in the product solution.&quot;,
+    &quot;productDescription&quot;: &quot;Argatroban Injection, USP, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Manufactured for: Endo USA, Malvern,PA 19355/Argatroban Injection, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Distributed by: Par Pharmaceutical, Chestnut Ridge, NY 10977, NDC 42023-182-01.&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-28&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-13&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0156-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0156-2027&quot;,
+    &quot;eventId&quot;: &quot;100051&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Par Health USA, LLC&quot;,
+    &quot;city&quot;: &quot;Rochester&quot;,
+    &quot;state&quot;: &quot;MI&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Particulate Matter; Particulates identified as cellulose&quot;,
+    &quot;productDescription&quot;: &quot;Brevital Sodium (Methohexital Sodium), For Injection, USP, 500 mg/vial, 500 mg Multiple Dose Vial,, Rx only, Distributed by: Par Pharmaceutical, Chestnut Ridge, NY 10977, NDC: 42023-105-01.&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-28&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-08&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0084-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0084-2027&quot;,
+    &quot;eventId&quot;: &quot;100004&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Greenwich Rx&quot;,
+    &quot;city&quot;: &quot;Tomball&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Microbial Contamination of Sterile Products&quot;,
+    &quot;productDescription&quot;: &quot;Glutathione Injection (Glutathione-L, Ascorbic Acid, Sodium Hydroxide, Bacteriostatic Water), 200 mg/mL, 10 mL multi-dose vial, Rx only, Subcutaneous Only, Greenwich Rx.&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-28&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-01&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0083-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0083-2027&quot;,
+    &quot;eventId&quot;: &quot;100072&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Par Health USA, LLC&quot;,
+    &quot;city&quot;: &quot;Rochester&quot;,
+    &quot;state&quot;: &quot;MI&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Particulate matter: particulate matter identified as cellulose, polystyrene, polyethylene teraphalate, stainless steel, or stopper material in the product solution.&quot;,
+    &quot;productDescription&quot;: &quot;Argatroban Injection, USP, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Manufactured for: Endo USA, Malvern,PA 19355/ Argatroban Injection, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Distributed by: Par Pharmaceutical, Cranbury, NJ 08512, NDC 42023-182-89.&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-28&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-10-13&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0046-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0046-2027&quot;,
+    &quot;eventId&quot;: &quot;99860&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Centric Compounding LLC&quot;,
+    &quot;city&quot;: &quot;Tomball&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.&quot;,
+    &quot;productDescription&quot;: &quot;Glutathione 200 mg/mL, 30 mL multi-dose vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-14&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-07-27&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0047-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0047-2027&quot;,
+    &quot;eventId&quot;: &quot;99860&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Centric Compounding LLC&quot;,
+    &quot;city&quot;: &quot;Tomball&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.&quot;,
+    &quot;productDescription&quot;: &quot;Multidose Myers Cocktail (Ascorbic Acid 500 mg/10 mL, Calcium Gluconate 10 mg/mL. Calcium Panthothenate 2 mg/10 mL, Glutathione-L 200 mg/10mL, Magnesium Chloride 800 mg/10 mL, Methylcobalamin 1 mg/10 mL, B-Complex 1 ml/10 mL, Zinc Sulfate 2.5 mg/10 mL) IV injection, 3 Myers Cocktails (1 Myers/10 mL), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-14&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-07-27&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0071-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0071-2027&quot;,
+    &quot;eventId&quot;: &quot;99029&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Erotic Enhancers&quot;,
+    &quot;city&quot;: &quot;Studio City&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Marketed Without an Approved NDA/ANDA: Found to contain undeclared sildenafil, tadalafil and flibanserin&quot;,
+    &quot;productDescription&quot;: &quot;WAP Sensual Enhancement Capsules, 1 capsule per blister pack, UPC 6 80174 00463 1&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-14&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-05-06&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0048-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0048-2027&quot;,
+    &quot;eventId&quot;: &quot;99860&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Centric Compounding LLC&quot;,
+    &quot;city&quot;: &quot;Tomball&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.&quot;,
+    &quot;productDescription&quot;: &quot;Tri-Immune Boost (Glutathione: 200 mg, Ascorbic Acid: 200 mg, Zinc: 2.5 mg), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-14&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-07-27&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0072-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0072-2027&quot;,
+    &quot;eventId&quot;: &quot;99890&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Par Health USA, LLC&quot;,
+    &quot;city&quot;: &quot;Rochester&quot;,
+    &quot;state&quot;: &quot;MI&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Particulate Matter: the particulate was identified as cellulose or stopper material&quot;,
+    &quot;productDescription&quot;: &quot;Dexmedetomidine HCl in 0.9% Sodium Chloride Injection, 400 mcg/100 mL (4mcg/mL), Rx Only, 10x100 mL Single-Dose Vials per carton, Manufactured for: Endo USA, Malvern, PA 19355, Carton: NDC 42023-187-10. Vial NDC: 42023-187-01&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-07&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-09-18&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0043-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0043-2027&quot;,
+    &quot;eventId&quot;: &quot;99857&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;DANALVIG LLC&quot;,
+    &quot;city&quot;: &quot;Lincoln&quot;,
+    &quot;state&quot;: &quot;NE&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Foreign Substance; FDA analysis found the products to be tainted with mercury.&quot;,
+    &quot;productDescription&quot;: &quot;Orbi 20, Whitening Cream formulated to Brighten Fresh, Glowing and Even tone skin packaged in a plastic container, further packaged in a box, White Gold International, Lahore, Pakistan&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-07&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-06-15&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0044-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0044-2027&quot;,
+    &quot;eventId&quot;: &quot;99857&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;DANALVIG LLC&quot;,
+    &quot;city&quot;: &quot;Lincoln&quot;,
+    &quot;state&quot;: &quot;NE&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Foreign Substance; FDA analysis found the products to be tainted with mercury.&quot;,
+    &quot;productDescription&quot;: &quot;Omni Gold Anti-Marks Cream Extra Brightening, packaged in a plastic container, further packaged in a box, White Gold International, Lahore, Pakistan&quot;,
+    &quot;reportDate&quot;: &quot;2026-10-07&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-06-15&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0001-2027&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0001-2027&quot;,
+    &quot;eventId&quot;: &quot;99892&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Otsuka ICU Medical LLC&quot;,
+    &quot;city&quot;: &quot;Austin&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Product Mix-up: Product overwrap labeled as 0.9% SODIUM CHLORIDE Injection, USP may contain a bag of POTASSIUM CHLORIDE Inj.10 mEq&quot;,
+    &quot;productDescription&quot;: &quot;0.9% Sodium Chloride Injection, USP, 100 mL single-dose container, ICU Medical, Inc., Lake Forest, Illinois 60045, USA, NDC 0990-7984-23.&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-30&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-09-11&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0866-2026&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0866-2026&quot;,
+    &quot;eventId&quot;: &quot;99709&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;VITRUVIAS THERAPEUTICS INC&quot;,
+    &quot;city&quot;: &quot;Auburn&quot;,
+    &quot;state&quot;: &quot;AL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Superpotent Drug&quot;,
+    &quot;productDescription&quot;: &quot;Thyroid Tablets, USP, 1/2 Grain (30 mg), Each tablet contains: levothyroxine (T4) 19 mcg, liothyronine (T3) 4.5 mcg, 100 Tablets, Rx only, Distributed by: Vitruvias Therapeutics, Auburn, AL 36830, Product of USA, NDC 69680-166-00.&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-23&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-08-21&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0865-2026&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0865-2026&quot;,
+    &quot;eventId&quot;: &quot;99670&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;American Regent, Inc.&quot;,
+    &quot;city&quot;: &quot;Shirley&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Particulate Matter and Lack of Assurance of Sterility. Particulate matter identified as nylon, cellulosic, acrylic, polyethylene and glass and broken and leaking vials.&quot;,
+    &quot;productDescription&quot;: &quot;Epinephrine Injection, USP, 30 mg/30 mL (1mg/mL), 30 mL-Multiple-Dose Vial, Rx Only, For Intravenous Infusion, intramuscular and Subcutaneous Use, AMERICAN REGENT INC., SHIRLEY, NY 11967. NDC 0517-3030-01&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-16&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-08-11&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0850-2026&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0850-2026&quot;,
+    &quot;eventId&quot;: &quot;99679&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;Baxter Healthcare Corporation&quot;,
+    &quot;city&quot;: &quot;Deerfield&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Particulate Matter: particulate matter identified as stainless steel particles in the solution.&quot;,
+    &quot;productDescription&quot;: &quot;Dextrose Injection, USP, 70 %, 2000 mL bags, Rx Only, Baxter Healthcare Corporation Deerfield, IL, 60016, Made in USA, NDC 00338-0719-06&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-16&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-08-17&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0869-2026&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0869-2026&quot;,
+    &quot;eventId&quot;: &quot;99703&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;B BRAUN MEDICAL INC&quot;,
+    &quot;city&quot;: &quot;Allentown&quot;,
+    &quot;state&quot;: &quot;PA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Presence of Particulate Matter: particulate matter identified as iron oxide, inorganic material, cellulose cotton fiber or polystyrene&quot;,
+    &quot;productDescription&quot;: &quot;0.9% Sodium Chloride Injection, USP, 100 mL Partial Fill in 150 mL PAB Container, Sterile, Rx only, B. Braun Medical Inc., Bethlehem, PA 18018 USA, NDC 0264-1800-32.&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-16&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-08-19&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  },
+  {
+    &quot;recordId&quot;: &quot;drug_enforcement:D-0851-2026&quot;,
+    &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+    &quot;recallOrReportNumber&quot;: &quot;D-0851-2026&quot;,
+    &quot;eventId&quot;: &quot;99662&quot;,
+    &quot;status&quot;: &quot;Ongoing&quot;,
+    &quot;classification&quot;: &quot;Class I&quot;,
+    &quot;productType&quot;: &quot;Drugs&quot;,
+    &quot;recallingOrMfrFirm&quot;: &quot;OPTIMAL BALANCE PHARMACY&quot;,
+    &quot;city&quot;: &quot;Houston&quot;,
+    &quot;state&quot;: &quot;TX&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;reasonOrNarrative&quot;: &quot;Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.&quot;,
+    &quot;productDescription&quot;: &quot;Glutathione 200 mg/mL, 30 mL sterile multidose vial, Each vial contains: Glutathione, Ascorbic Acid, Benzyl Alcohol &amp; sterile water for injection, For IM or IV Injection Use Only, RX only, Optimal Balance Pharmacy, 2204 Cypress Creek Pkwy Suite F, Houston, TX 77090&quot;,
+    &quot;reportDate&quot;: &quot;2026-09-09&quot;,
+    &quot;recallInitiationDate&quot;: &quot;2026-08-05&quot;,
+    &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
+    &quot;sourceUrl&quot;: &quot;https://open.fda.gov/apis/drug/enforcement/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T15:30:59.202147+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/openfda-fda-recalls-events</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-fda-recalls-events/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dataset&quot;: &quot;drug_enforcement&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;classification&quot;: &quot;Class I&quot;, &quot;status&quot;: &quot;&quot;, &quot;stateCode&quot;: &quot;&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;classification&quot;: &quot;Class I&quot;,
+  &quot;status&quot;: &quot;&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/openfda-fda-recalls-events&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;classification&quot;: &quot;Class I&quot;,
+  &quot;status&quot;: &quot;&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/openfda-fda-recalls-events&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~openfda-fda-recalls-events/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;classification&quot;: &quot;Class I&quot;,
+  &quot;status&quot;: &quot;&quot;,
+  &quot;stateCode&quot;: &quot;&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run openfda-fda-recalls-events&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~openfda-fda-recalls-events/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;dataset&quot;: &quot;drug_enforcement&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;classification&quot;: &quot;Class I&quot;,
+      &quot;status&quot;: &quot;&quot;,
+      &quot;stateCode&quot;: &quot;&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/openfda-fda-recalls-events&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>openfda-fda-recalls-events</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">dataset</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="drug_enforcement">drug_enforcement</td><td>Official OpenFDA endpoint to query: drug/device/food enforcement recall reports or MAUDE medical device adverse events.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional raw OpenFDA Lucene search clause (e.g., recalling_firm:&quot;Pfizer&quot;, reason_for_recall:&quot;contamination&quot;, or device.manufacturer_d_name:&quot;Medtronic&quot;). Combined with AND alongside other active filters.</td></tr>
+<tr><td class="cell-mono">classification</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional FDA recall hazard classification filter for enforcement datasets (drug_enforcement, device_enforcement, food_enforcement). Ignored for device_events.</td></tr>
+<tr><td class="cell-mono">status</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional FDA enforcement action status filter for enforcement datasets. Ignored for device_events.</td></tr>
+<tr><td class="cell-mono">stateCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter US state postal code filter (e.g., &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;, &#x27;NJ&#x27;) applied to enforcement datasets. Ignored for device_events.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized OpenFDA records to extract and push to the dataset (1 to 2,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does OpenFDA Pharma &amp; Device Recalls + MAUDE API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect OpenFDA Pharma &amp; Device Recalls + MAUDE API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/openfda-fda-recalls-events straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with OpenFDA Pharma &amp; Device Recalls + MAUDE API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/openfda-fda-recalls-events" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 55 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="openfda-maude-device-events.html">OpenFDA MAUDE Medical Device Adverse Events &amp; Manufacturers</a></h3>
+    <p>MedTech regulatory QA &amp; legal intelligence Actor powered by the official FDA MAUDE API. Extracts medical device malfunction, injury &amp; death reports with manufacturer names, product codes, device class, medical specialty, and cleaned clinical narratives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-maude-device-events.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-maude-device-events" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Gov, Biotech &amp; DevTools</span>
+      <span class="badge badge-green">$2.20 / 1k</span>
+    </div>
+    <h3><a href="openfda-recalls-intel.html">OpenFDA Drug, Device &amp; Food Recalls Intelligence API</a></h3>
+    <p>Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="openfda-recalls-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/openfda-recalls-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="cpsc-product-recalls.html">US CPSC Consumer Product Safety Recalls API</a></h3>
+    <p>Extract live US Consumer Product Safety Commission (CPSC) recalls, hazard reports, injuries, affected unit counts, manufacturers, importers, and retailers directly from the official SaferProducts.gov REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="cpsc-product-recalls.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/cpsc-product-recalls" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 55 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "recordId": "drug_enforcement:D-0196-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0196-2027",
+    "eventId": "100323",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Game Changer Products, LLC",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "United States",
+    "reasonOrNarrative": "Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.",
+    "productDescription": "10 Day Forecast, 3200mg per capsule, Dietary Supplement, packaged in cards of 1 to 2 capsules per card, sold in various box configurations, UPC 1 91645 85271 7",
+    "reportDate": "2026-12-09",
+    "recallInitiationDate": "2026-11-10",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0200-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0200-2027",
+    "eventId": "100263",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Eugia US LLC",
+    "city": "East Windsor",
+    "state": "NJ",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Particulate Matter: identified as glass",
+    "productDescription": "Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packaged in cartons of 10 x 1.25 g Single-Dose Vials, Rx only, Manufactured in India for Eugia US LLC, E Windsor, NJ, 08520 Carton: NDC 55150-471-10, Vial: NDC 55150-471-01",
+    "reportDate": "2026-11-25",
+    "recallInitiationDate": "2026-11-02",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0189-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0189-2027",
+    "eventId": "99622",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "IBeautiStore.com",
+    "city": "Dover Plains",
+    "state": "NY",
+    "country": "United States",
+    "reasonOrNarrative": "Marketed without approved NDA/ANDA- FDA laboratory analysis found product to be tainted with undeclared ingredients: Dexamethasone, Diclofenac and Omeprazole.",
+    "productDescription": "UMARY Acido Hialuronico, also known as: \"New Hyaluronic Acid 850mg Sealed 30 Caps\", Suplemento Alimenticio, Contenido Neto: 30 capletas de 850 mg.",
+    "reportDate": "2026-11-18",
+    "recallInitiationDate": "2026-04-22",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0082-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0082-2027",
+    "eventId": "100072",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Par Health USA, LLC",
+    "city": "Rochester",
+    "state": "MI",
+    "country": "United States",
+    "reasonOrNarrative": "Particulate matter: particulate matter identified as cellulose, polystyrene, polyethylene teraphalate, stainless steel, or stopper material in the product solution.",
+    "productDescription": "Argatroban Injection, USP, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Manufactured for: Endo USA, Malvern,PA 19355/Argatroban Injection, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Distributed by: Par Pharmaceutical, Chestnut Ridge, NY 10977, NDC 42023-182-01.",
+    "reportDate": "2026-10-28",
+    "recallInitiationDate": "2026-10-13",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0156-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0156-2027",
+    "eventId": "100051",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Par Health USA, LLC",
+    "city": "Rochester",
+    "state": "MI",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Particulate Matter; Particulates identified as cellulose",
+    "productDescription": "Brevital Sodium (Methohexital Sodium), For Injection, USP, 500 mg/vial, 500 mg Multiple Dose Vial,, Rx only, Distributed by: Par Pharmaceutical, Chestnut Ridge, NY 10977, NDC: 42023-105-01.",
+    "reportDate": "2026-10-28",
+    "recallInitiationDate": "2026-10-08",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0084-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0084-2027",
+    "eventId": "100004",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Greenwich Rx",
+    "city": "Tomball",
+    "state": "TX",
+    "country": "United States",
+    "reasonOrNarrative": "Microbial Contamination of Sterile Products",
+    "productDescription": "Glutathione Injection (Glutathione-L, Ascorbic Acid, Sodium Hydroxide, Bacteriostatic Water), 200 mg/mL, 10 mL multi-dose vial, Rx only, Subcutaneous Only, Greenwich Rx.",
+    "reportDate": "2026-10-28",
+    "recallInitiationDate": "2026-10-01",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0083-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0083-2027",
+    "eventId": "100072",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Par Health USA, LLC",
+    "city": "Rochester",
+    "state": "MI",
+    "country": "United States",
+    "reasonOrNarrative": "Particulate matter: particulate matter identified as cellulose, polystyrene, polyethylene teraphalate, stainless steel, or stopper material in the product solution.",
+    "productDescription": "Argatroban Injection, USP, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Manufactured for: Endo USA, Malvern,PA 19355/ Argatroban Injection, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Distributed by: Par Pharmaceutical, Cranbury, NJ 08512, NDC 42023-182-89.",
+    "reportDate": "2026-10-28",
+    "recallInitiationDate": "2026-10-13",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0046-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0046-2027",
+    "eventId": "99860",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Centric Compounding LLC",
+    "city": "Tomball",
+    "state": "TX",
+    "country": "United States",
+    "reasonOrNarrative": "Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.",
+    "productDescription": "Glutathione 200 mg/mL, 30 mL multi-dose vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036",
+    "reportDate": "2026-10-14",
+    "recallInitiationDate": "2026-07-27",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0047-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0047-2027",
+    "eventId": "99860",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Centric Compounding LLC",
+    "city": "Tomball",
+    "state": "TX",
+    "country": "United States",
+    "reasonOrNarrative": "Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.",
+    "productDescription": "Multidose Myers Cocktail (Ascorbic Acid 500 mg/10 mL, Calcium Gluconate 10 mg/mL. Calcium Panthothenate 2 mg/10 mL, Glutathione-L 200 mg/10mL, Magnesium Chloride 800 mg/10 mL, Methylcobalamin 1 mg/10 mL, B-Complex 1 ml/10 mL, Zinc Sulfate 2.5 mg/10 mL) IV injection, 3 Myers Cocktails (1 Myers/10 mL), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036",
+    "reportDate": "2026-10-14",
+    "recallInitiationDate": "2026-07-27",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0071-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0071-2027",
+    "eventId": "99029",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Erotic Enhancers",
+    "city": "Studio City",
+    "state": "CA",
+    "country": "United States",
+    "reasonOrNarrative": "Marketed Without an Approved NDA/ANDA: Found to contain undeclared sildenafil, tadalafil and flibanserin",
+    "productDescription": "WAP Sensual Enhancement Capsules, 1 capsule per blister pack, UPC 6 80174 00463 1",
+    "reportDate": "2026-10-14",
+    "recallInitiationDate": "2026-05-06",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0048-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0048-2027",
+    "eventId": "99860",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Centric Compounding LLC",
+    "city": "Tomball",
+    "state": "TX",
+    "country": "United States",
+    "reasonOrNarrative": "Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.",
+    "productDescription": "Tri-Immune Boost (Glutathione: 200 mg, Ascorbic Acid: 200 mg, Zinc: 2.5 mg), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036",
+    "reportDate": "2026-10-14",
+    "recallInitiationDate": "2026-07-27",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0072-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0072-2027",
+    "eventId": "99890",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Par Health USA, LLC",
+    "city": "Rochester",
+    "state": "MI",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Particulate Matter: the particulate was identified as cellulose or stopper material",
+    "productDescription": "Dexmedetomidine HCl in 0.9% Sodium Chloride Injection, 400 mcg/100 mL (4mcg/mL), Rx Only, 10x100 mL Single-Dose Vials per carton, Manufactured for: Endo USA, Malvern, PA 19355, Carton: NDC 42023-187-10. Vial NDC: 42023-187-01",
+    "reportDate": "2026-10-07",
+    "recallInitiationDate": "2026-09-18",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0043-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0043-2027",
+    "eventId": "99857",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "DANALVIG LLC",
+    "city": "Lincoln",
+    "state": "NE",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Foreign Substance; FDA analysis found the products to be tainted with mercury.",
+    "productDescription": "Orbi 20, Whitening Cream formulated to Brighten Fresh, Glowing and Even tone skin packaged in a plastic container, further packaged in a box, White Gold International, Lahore, Pakistan",
+    "reportDate": "2026-10-07",
+    "recallInitiationDate": "2026-06-15",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0044-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0044-2027",
+    "eventId": "99857",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "DANALVIG LLC",
+    "city": "Lincoln",
+    "state": "NE",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Foreign Substance; FDA analysis found the products to be tainted with mercury.",
+    "productDescription": "Omni Gold Anti-Marks Cream Extra Brightening, packaged in a plastic container, further packaged in a box, White Gold International, Lahore, Pakistan",
+    "reportDate": "2026-10-07",
+    "recallInitiationDate": "2026-06-15",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0001-2027",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0001-2027",
+    "eventId": "99892",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Otsuka ICU Medical LLC",
+    "city": "Austin",
+    "state": "TX",
+    "country": "United States",
+    "reasonOrNarrative": "Product Mix-up: Product overwrap labeled as 0.9% SODIUM CHLORIDE Injection, USP may contain a bag of POTASSIUM CHLORIDE Inj.10 mEq",
+    "productDescription": "0.9% Sodium Chloride Injection, USP, 100 mL single-dose container, ICU Medical, Inc., Lake Forest, Illinois 60045, USA, NDC 0990-7984-23.",
+    "reportDate": "2026-09-30",
+    "recallInitiationDate": "2026-09-11",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0866-2026",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0866-2026",
+    "eventId": "99709",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "VITRUVIAS THERAPEUTICS INC",
+    "city": "Auburn",
+    "state": "AL",
+    "country": "United States",
+    "reasonOrNarrative": "Superpotent Drug",
+    "productDescription": "Thyroid Tablets, USP, 1/2 Grain (30 mg), Each tablet contains: levothyroxine (T4) 19 mcg, liothyronine (T3) 4.5 mcg, 100 Tablets, Rx only, Distributed by: Vitruvias Therapeutics, Auburn, AL 36830, Product of USA, NDC 69680-166-00.",
+    "reportDate": "2026-09-23",
+    "recallInitiationDate": "2026-08-21",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0865-2026",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0865-2026",
+    "eventId": "99670",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "American Regent, Inc.",
+    "city": "Shirley",
+    "state": "NY",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Particulate Matter and Lack of Assurance of Sterility. Particulate matter identified as nylon, cellulosic, acrylic, polyethylene and glass and broken and leaking vials.",
+    "productDescription": "Epinephrine Injection, USP, 30 mg/30 mL (1mg/mL), 30 mL-Multiple-Dose Vial, Rx Only, For Intravenous Infusion, intramuscular and Subcutaneous Use, AMERICAN REGENT INC., SHIRLEY, NY 11967. NDC 0517-3030-01",
+    "reportDate": "2026-09-16",
+    "recallInitiationDate": "2026-08-11",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0850-2026",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0850-2026",
+    "eventId": "99679",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "Baxter Healthcare Corporation",
+    "city": "Deerfield",
+    "state": "IL",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Particulate Matter: particulate matter identified as stainless steel particles in the solution.",
+    "productDescription": "Dextrose Injection, USP, 70 %, 2000 mL bags, Rx Only, Baxter Healthcare Corporation Deerfield, IL, 60016, Made in USA, NDC 00338-0719-06",
+    "reportDate": "2026-09-16",
+    "recallInitiationDate": "2026-08-17",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0869-2026",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0869-2026",
+    "eventId": "99703",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "B BRAUN MEDICAL INC",
+    "city": "Allentown",
+    "state": "PA",
+    "country": "United States",
+    "reasonOrNarrative": "Presence of Particulate Matter: particulate matter identified as iron oxide, inorganic material, cellulose cotton fiber or polystyrene",
+    "productDescription": "0.9% Sodium Chloride Injection, USP, 100 mL Partial Fill in 150 mL PAB Container, Sterile, Rx only, B. Braun Medical Inc., Bethlehem, PA 18018 USA, NDC 0264-1800-32.",
+    "reportDate": "2026-09-16",
+    "recallInitiationDate": "2026-08-19",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  },
+  {
+    "recordId": "drug_enforcement:D-0851-2026",
+    "dataset": "drug_enforcement",
+    "recallOrReportNumber": "D-0851-2026",
+    "eventId": "99662",
+    "status": "Ongoing",
+    "classification": "Class I",
+    "productType": "Drugs",
+    "recallingOrMfrFirm": "OPTIMAL BALANCE PHARMACY",
+    "city": "Houston",
+    "state": "TX",
+    "country": "United States",
+    "reasonOrNarrative": "Microbial Contamination of Sterile Products - out of specifications results were obtained for bacterial endotoxin.",
+    "productDescription": "Glutathione 200 mg/mL, 30 mL sterile multidose vial, Each vial contains: Glutathione, Ascorbic Acid, Benzyl Alcohol & sterile water for injection, For IM or IV Injection Use Only, RX only, Optimal Balance Pharmacy, 2204 Cypress Creek Pkwy Suite F, Houston, TX 77090",
+    "reportDate": "2026-09-09",
+    "recallInitiationDate": "2026-08-05",
+    "voluntaryMandated": "Voluntary: Firm initiated",
+    "sourceUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "scrapedAt": "2026-12-17T15:30:59.202147+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'openfda-fda-recalls-events-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

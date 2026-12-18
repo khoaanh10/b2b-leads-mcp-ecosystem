@@ -1,0 +1,190 @@
+{
+  "name": "52 - NHTSA Automotive Safety Complaints & Defect Alerts (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~nhtsa-safety-complaints/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"make\": \"TESLA\", \"model\": \"MODEL 3\", \"modelYear\": 2023, \"componentFilter\": \"\", \"crashOnly\": false, \"fireOnly\": false, \"minInjuries\": 0, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~nhtsa-safety-complaints synchronously via the US DOT NHTSA Complaints By Vehicle API."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized NHTSA ODI safety complaint returned in module 1."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "notes": "Logs all NHTSA ODI safety complaints to Google Sheets and routes crash, fire, injury, or death incidents to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid ODI Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.odiNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "NHTSA_Safety_Complaints_Log",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -120
+                },
+                "notes": "Appends normalized odiNumber, manufacturer, make, model, modelYear, crash, fire, numberOfInjuries, numberOfDeaths, dateComplaintFiled, components, vinPrefix, summary, and nhtsaUrl into sheet 'NHTSA_Safety_Complaints_Log'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Crash, Fire, Injury, or Fatality Reported",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.crash}}",
+                      "b": "true",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.fire}}",
+                      "b": "true",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.numberOfInjuries}}",
+                      "b": "1",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{2.numberOfDeaths}}",
+                      "b": "1",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#nhtsa-safety-alerts",
+                "text": "NHTSA ODI #{{2.odiNumber}} [{{2.make}} {{2.model}} {{2.modelYear}}] | Components: {{2.components}} | Crash: {{2.crash}} | Fire: {{2.fire}} | Injuries: {{2.numberOfInjuries}} | Deaths: {{2.numberOfDeaths}} | Filed: {{2.dateComplaintFiled}} | {{2.summary}} | {{2.nhtsaUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 120
+                },
+                "notes": "Sends urgent NHTSA crash, fire, injury, and fatality safety complaint alerts to Slack channel #nhtsa-safety-alerts."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/nhtsa-safety-complaints"
+  }
+}

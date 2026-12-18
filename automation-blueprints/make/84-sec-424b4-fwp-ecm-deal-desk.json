@@ -1,0 +1,212 @@
+{
+  "name": "84 - SEC 424B4 Final IPO & FWP ECM Deal Desk (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-424b4-final-prospectuses/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dateRange\": \"30d\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Calls Apify Actor murmuring_booth~sec-424b4-final-prospectuses synchronously."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-fwp-deal-prospectuses/run-sync-get-dataset-items?token={{var.organization.APIFY_API_TOKEN}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"dateRange\": \"7d\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"includeHtmlSummary\": true, \"maxRecords\": 25}",
+        "timeout": "180"
+      },
+      "metadata": {
+        "designer": {
+          "x": 260,
+          "y": 0
+        },
+        "notes": "Fetches live SEC Form FWP bond term sheets, structured notes, and equity deal communications via murmuring_booth~sec-fwp-deal-prospectuses."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 520,
+          "y": 0
+        },
+        "notes": "Iterates over every normalized SEC Form 424B4 final IPO & offering prospectus returned in module 1."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 780,
+          "y": 0
+        },
+        "notes": "Syncs Form 424B4 final prospectuses to Google Sheets ECM CRM and routes IPO / ticker-matched offerings enriched with latest Form FWP deal category to Slack."
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "Has Valid Accession Number",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.accessionNumber}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "spreadsheetId": "{{var.organization.GOOGLE_SHEET_ID}}",
+                "sheetId": "SEC_424B4_FWP_ECM_Desk_CRM",
+                "includesHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{3}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": -120
+                },
+                "notes": "Appends normalized accessionNumber, formType, cik, companyName, primaryTicker, tickers, sic, bizLocation, fileDate, fileNumber, isIpoProspectus, summaryExcerpt, and filingUrl into sheet 'SEC_424B4_FWP_ECM_Desk_CRM'."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "filter": {
+                "name": "IPO Prospectus Flag or Ticker Match",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.isIpoProspectus}}",
+                      "b": "true",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.primaryTicker}}",
+                      "b": "",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#sec-424b4-fwp-ecm-desk",
+                "text": "SEC {{3.formType}} [{{3.primaryTicker}}] {{3.companyName}} (CIK: {{3.cik}}) | IPO Flag: {{3.isIpoProspectus}} | Filed: {{3.fileDate}} | Latest FWP: {{2.data[1].companyName}} ({{2.data[1].dealCategory}}) | {{3.filingUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1080,
+                  "y": 120
+                },
+                "notes": "Dispatches priced 424B4 IPO & Form FWP ECM deal desk alerts to Slack channel #sec-424b4-fwp-ecm-desk."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/sec-424b4-final-prospectuses"
+  }
+}

@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC 424B5 Equity Offerings &amp; Prospectus Supplements API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Form 424B5, 424B3, and 424B4 prospectus supplements and equity offerings with CIK, multi-ticker symbols, SIC, offer prices, pre-funded warrant and ATM flags, and cover-page summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-424b5-equity-offerings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC 424B5 Equity Offerings &amp; Prospectus Supplements API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Form 424B5, 424B3, and 424B4 prospectus supplements and equity offerings with CIK, multi-ticker symbols, SIC, offer prices, pre-funded warrant and ATM flags, and cover-page summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-424b5-equity-offerings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC 424B5 Equity Offerings &amp; Prospectus Supplements API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Form 424B5, 424B3, and 424B4 prospectus supplements and equity offerings with CIK, multi-ticker symbols, SIC, offer prices, pre-funded warrant and ATM flags, and cover-page summaries via official SEC EDGAR EFTS and Archives. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC 424B5 Equity Offerings & Prospectus Supplements API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Form 424B5, 424B3, and 424B4 prospectus supplements and equity offerings with CIK, multi-ticker symbols, SIC, offer prices, pre-funded warrant and ATM flags, and cover-page summaries via official SEC EDGAR EFTS and Archives.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-424b5-equity-offerings.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-424b5-equity-offerings"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC 424B5 Equity Offerings & Prospectus Supplements API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC 424B5 Equity Offerings & Prospectus Supplements API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-424b5-equity-offerings straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">132 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-424b5-equity-offerings</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC 424B5 Equity Offerings &amp; Prospectus Supplements API</h1>
+      <p class="hero-subtitle">Extract live US SEC Form 424B5, 424B3, and 424B4 prospectus supplements and equity offerings with CIK, multi-ticker symbols, SIC, offer prices, pre-funded warrant and ATM flags, and cover-page summaries via official SEC EDGAR EFTS and Archives.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-424b5-equity-offerings" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-424b5-equity-offerings</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Shelf Takedowns &amp; Priced Offerings — Queries SEC Form 424B5 shelf supplements, 424B3 updates, and 424B4 final IPO/offering prospectuses with SIC industry filtering.</li><li>Multi-Ticker &amp; Issuer Metadata — Extracts companyName, full tickers array, primary ticker, zero-padded CIK, SIC, bizLocation, bizState, fileNumber, and canonical EDGAR URLs.</li><li>Warrant, ATM &amp; Offer-Price Detection — Streams primary HTML prospectuses to extract summaryExcerpt (up to 450 chars), mentionsWarrants, mentionsAtm, and detectedOfferPriceText.</li><li>Accession-Level Deduplication — Ranks primary sequence=1 prospectus HTML documents ahead of legal exhibits and deduplicates by accessionNumber.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-424b5-equity-offerings</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>companyName</th><th>ticker</th><th>mentionsWarrants</th><th>detectedOfferPriceText</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001951222">0001951222</td><td class="cell-truncate" title="SEALSQ Corp">SEALSQ Corp</td><td class="cell-truncate" title="LAES">LAES</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title="$3.00 per Ordinary Share">$3.00 per Ordinary Share</td></tr>
+<tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001992243">0001992243</td><td class="cell-truncate" title="T1 Energy Inc.">T1 Energy Inc.</td><td class="cell-truncate" title="TE">TE</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001699031">0001699031</td><td class="cell-truncate" title="GRAIL, Inc.">GRAIL, Inc.</td><td class="cell-truncate" title="GRAL">GRAL</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001909747">0001909747</td><td class="cell-truncate" title="Jushi Holdings Inc.">Jushi Holdings Inc.</td><td class="cell-truncate" title="JUSH">JUSH</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title="$0.42 per unit">$0.42 per unit</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001407583">0001407583</td><td class="cell-truncate" title="Bunker Hill Silver Corp.">Bunker Hill Silver Corp.</td><td class="cell-truncate" title="BHLL">BHLL</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title="C$1.24 per unit">C$1.24 per unit</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001861622">0001861622</td><td class="cell-truncate" title="Jet.AI Inc.">Jet.AI Inc.</td><td class="cell-truncate" title="JTAI">JTAI</td><td class="cell-truncate" title="false">false</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001287032">0001287032</td><td class="cell-truncate" title="PROSPECT CAPITAL CORP">PROSPECT CAPITAL CORP</td><td class="cell-truncate" title="PSEC">PSEC</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0000907654">0000907654</td><td class="cell-truncate" title="Oruka Therapeutics, Inc.">Oruka Therapeutics, Inc.</td><td class="cell-truncate" title="ORKA">ORKA</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title="$100.00 per share">$100.00 per share</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001359931">0001359931</td><td class="cell-truncate" title="Protara Therapeutics, Inc.">Protara Therapeutics, Inc.</td><td class="cell-truncate" title="TARA">TARA</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001959994">0001959994</td><td class="cell-truncate" title="Australian Oilseeds Holdings Ltd">Australian Oilseeds Holdings Ltd</td><td class="cell-truncate" title="COOT">COOT</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title="US$0.02 per share">US$0.02 per share</td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001800315">0001800315</td><td class="cell-truncate" title="Damora Therapeutics, Inc.">Damora Therapeutics, Inc.</td><td class="cell-truncate" title="DMRA">DMRA</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="2026-12-16">2026-12-16</td><td class="cell-truncate" title="424B5">424B5</td><td class="cell-truncate" title="0001468748">0001468748</td><td class="cell-truncate" title="Kodiak Sciences Inc.">Kodiak Sciences Inc.</td><td class="cell-truncate" title="KOD">KOD</td><td class="cell-truncate" title="true">true</td><td class="cell-truncate" title=""></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130325&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001951222&quot;,
+    &quot;companyName&quot;: &quot;SEALSQ Corp&quot;,
+    &quot;ticker&quot;: &quot;LAES&quot;,
+    &quot;tickers&quot;: [
+      &quot;LAES&quot;
+    ],
+    &quot;sic&quot;: &quot;3674&quot;,
+    &quot;bizLocation&quot;: &quot;Grand-lancy&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-290963&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;$3.00 per Ordinary Share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration Number 333-290963 PROSPECTUS SUPPLEMENT (To Prospectus dated October 20, 2025) SEALSQ Corp 26,000,000 Ordinary Shares Pre-funded Warrants to purchase up to 24,000,000 Ordinary Shares 24,000,000 Ordinary Shares issuable upon exercise of the Pre-funded Warrants We are offering in a registered direct offering to certain investors (the “Investors”) (i) 26,000,000 Ordinary Shares, par value US$0.01...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1951222/000121390026130325/ea0315689-424b5_sealsq.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130244&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001992243&quot;,
+    &quot;companyName&quot;: &quot;T1 Energy Inc.&quot;,
+    &quot;ticker&quot;: &quot;TE&quot;,
+    &quot;tickers&quot;: [
+      &quot;TE&quot;
+    ],
+    &quot;sic&quot;: &quot;3674&quot;,
+    &quot;bizLocation&quot;: &quot;Austin, TX&quot;,
+    &quot;bizState&quot;: &quot;TX&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;333-292857&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration Statement No. 333-292857 The information in this preliminary prospectus supplement and the accompanying prospectus is not complete and may be changed. A registration statement relating to these securities has been declared effective by the Securities and Exchange Commission. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities, and we...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1992243/000121390026130244/ea0315572-02.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-079715&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001699031&quot;,
+    &quot;companyName&quot;: &quot;GRAIL, Inc.&quot;,
+    &quot;ticker&quot;: &quot;GRAL&quot;,
+    &quot;tickers&quot;: [
+      &quot;GRAL&quot;
+    ],
+    &quot;sic&quot;: &quot;8071&quot;,
+    &quot;bizLocation&quot;: &quot;Sunnyvale, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-291503&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-291503 The information in this preliminary prospectus supplement and the accompanying prospectus is not complete and may be changed. A registration statement relating to these securities has become effective under the Securities Act of 1933, as amended. This preliminary prospectus supplement and the accompanying prospectus is not an offer to sell these securities and we are not soliciting...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1699031/000162828026079715/grailinc-prelim424b5dec2026.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001628280-26-079461&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001909747&quot;,
+    &quot;companyName&quot;: &quot;Jushi Holdings Inc.&quot;,
+    &quot;ticker&quot;: &quot;JUSH&quot;,
+    &quot;tickers&quot;: [
+      &quot;JUSH&quot;
+    ],
+    &quot;sic&quot;: &quot;2833&quot;,
+    &quot;bizLocation&quot;: &quot;Boca Raton, FL&quot;,
+    &quot;bizState&quot;: &quot;FL&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-278728&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;$0.42 per unit&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(5) Registration No. 333-278728 PROSPECTUS SUPPLEMENT (To prospectus dated April 30, 2024) 34,642,857 UNITS CONSISTING OF ONE SHARE OF COMMON STOCK AND ONE-HALF OF ONE WARRANT 17,321,429 SHARES OF COMMON STOCK ISSUABLE UPON EXERCISE OF THE WARRANTS We are offering 34,642,857 units in a registered direct offering directly to investors pursuant to this prospectus supplement (this “Prospectus Supplement”), the...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1909747/000162828026079461/jushiholdings-424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-057003&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001407583&quot;,
+    &quot;companyName&quot;: &quot;Bunker Hill Silver Corp.&quot;,
+    &quot;ticker&quot;: &quot;BHLL&quot;,
+    &quot;tickers&quot;: [
+      &quot;BHLL&quot;
+    ],
+    &quot;sic&quot;: &quot;1000&quot;,
+    &quot;bizLocation&quot;: &quot;Kellogg, ID&quot;,
+    &quot;bizState&quot;: &quot;ID&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-296996&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;C$1.24 per unit&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-296996 Prospectus Supplement (To Prospectus dated October 6, 2026) 11,371,000 Units, each consisting of one share of Common Stock and one Warrant to purchase one share of Common Stock Underwriter Compensation Options to purchase up to 682,260 shares of Common Stock BUNKER HILL SILVER CORP. C$14,100,040 This prospectus supplement to the accompanying base prospectus of Bunker Hill Silver...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1407583/000149315226057003/form424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056969&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001861622&quot;,
+    &quot;companyName&quot;: &quot;Jet.AI Inc.&quot;,
+    &quot;ticker&quot;: &quot;JTAI&quot;,
+    &quot;tickers&quot;: [
+      &quot;JTAI&quot;
+    ],
+    &quot;sic&quot;: &quot;4522&quot;,
+    &quot;bizLocation&quot;: &quot;Las Vegas, NV&quot;,
+    &quot;bizState&quot;: &quot;NV&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-281578&quot;,
+    &quot;mentionsWarrants&quot;: false,
+    &quot;mentionsAtm&quot;: true,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(5) Registration No. 333-281578 Registration No. 333-292836 AMENDMENT NO. 1 DATED DECEMBER 16, 2026 To Prospectus Supplement dated January 20, 2026 (To Prospectus dated September 9, 2024) Up to $35,063,257 Common Stock This Amendment No. 1 to Prospectus Supplement (this “ Amendment No. 1 ”) amends and supplements the information in our prospectus supplement filed with the Securities and Exchange Commission (the “...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1861622/000149315226056969/form424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001287032-26-000358&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001287032&quot;,
+    &quot;companyName&quot;: &quot;PROSPECT CAPITAL CORP&quot;,
+    &quot;ticker&quot;: &quot;PSEC&quot;,
+    &quot;tickers&quot;: [
+      &quot;PSEC&quot;,
+      &quot;PSEC-PA&quot;
+    ],
+    &quot;sic&quot;: null,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-293349&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(5) File No. 333-293349 PROSPECTUS SUPPLEMENT (To Prospectus dated February 10, 2026) $25,000,000 Prospect Capital Corporation 8.95% Notes due 2031 This is an offering by Prospect Capital Corporation of $25,000,000 in aggregate principal amount of its 8.95% Notes due 2031 (the “Notes”). The Notes will mature on October 31, 2031. We will pay interest on the Notes on April 30 and October 31 of each year, beginning...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1287032/000128703226000358/ck0001287032-20261216.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130195&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0000907654&quot;,
+    &quot;companyName&quot;: &quot;Oruka Therapeutics, Inc.&quot;,
+    &quot;ticker&quot;: &quot;ORKA&quot;,
+    &quot;tickers&quot;: [
+      &quot;ORKA&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Menlo Park, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-298488&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: true,
+    &quot;detectedOfferPriceText&quot;: &quot;$100.00 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration Nos. 333-298488 and 333-300577 PROSPECTUS SUPPLEMENT (To Prospectus dated August 27, 2026) 8,000,000 Shares of Common Stock We are offering 8,000,000 shares of our common stock, par value $0.001 per share, pursuant to this prospectus supplement and the accompanying prospectus. Our common stock is listed on the Nasdaq Global Market under the symbol “ORKA.” On December 15, 2026, the last reported...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/907654/000121390026130195/ea0315712-424b5_oruka.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-130131&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001359931&quot;,
+    &quot;companyName&quot;: &quot;Protara Therapeutics, Inc.&quot;,
+    &quot;ticker&quot;: &quot;TARA&quot;,
+    &quot;tickers&quot;: [
+      &quot;TARA&quot;
+    ],
+    &quot;sic&quot;: &quot;2836&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-295862&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;The information in this preliminary prospectus is not complete and may be changed. This preliminary prospectus and the accompanying prospectus are not an offer to sell these securities and are not soliciting offers to buy these securities in any state or jurisdiction where the offer or sale is not permitted. SUBJECT TO COMPLETION, DATED DECEMBER 16, 2026 Filed Pursuant to Rule 424(b)(5) Registration No. 333-295862 PRELIMINARY PROSPECTUS...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1359931/000121390026130131/ea0314685-424b5_protara.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-129995&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001959994&quot;,
+    &quot;companyName&quot;: &quot;Australian Oilseeds Holdings Ltd&quot;,
+    &quot;ticker&quot;: &quot;COOT&quot;,
+    &quot;tickers&quot;: [
+      &quot;COOT&quot;,
+      &quot;COOTW&quot;
+    ],
+    &quot;sic&quot;: &quot;2070&quot;,
+    &quot;bizLocation&quot;: &quot;Cootamundra, C3&quot;,
+    &quot;bizState&quot;: &quot;C3&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-300478&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;US$0.02 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-300478 PROSPECTUS SUPPLEMENT (To Prospectus dated December 14, 2026) AUSTRALIAN OILSEEDS HOLDINGS LIMITED 3,300,000 Ordinary Shares 46,700,000 Pre-Funded Warrants to Purchase Ordinary Shares 46,700,000 Ordinary Shares Issuable upon the Exercise of Pre-Funded Warrants AUSTRALIAN OILSEEDS HOLDINGS LIMITED is offering 3,300,000 Ordinary Shares directly to certain investors pursuant to this...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1959994/000121390026129995/ea0315346-424b5_australian.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-499316&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001800315&quot;,
+    &quot;companyName&quot;: &quot;Damora Therapeutics, Inc.&quot;,
+    &quot;ticker&quot;: &quot;DMRA&quot;,
+    &quot;tickers&quot;: [
+      &quot;DMRA&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Waltham, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-293343&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration Statement No. 333-293343 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus do not constitute an offer to sell these securities, and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. SUBJECT TO COMPLETION, DATED DECEMBER...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1800315/000119312526499316/d196057d424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-498119&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001468748&quot;,
+    &quot;companyName&quot;: &quot;Kodiak Sciences Inc.&quot;,
+    &quot;ticker&quot;: &quot;KOD&quot;,
+    &quot;tickers&quot;: [
+      &quot;KOD&quot;
+    ],
+    &quot;sic&quot;: &quot;2836&quot;,
+    &quot;bizLocation&quot;: &quot;Palo Alto, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-299552&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: true,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-299552 The information in this preliminary prospectus supplement is not complete and may be changed. A registration statement relating to these securities has been filed with the Securities and Exchange Commission and is effective. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and they are not soliciting an offer to buy...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1468748/000119312526498119/d184221d424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048354&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001561032&quot;,
+    &quot;companyName&quot;: &quot;National Healthcare Properties, Inc.&quot;,
+    &quot;ticker&quot;: &quot;NHP&quot;,
+    &quot;tickers&quot;: [
+      &quot;NHP&quot;
+    ],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-16&quot;,
+    &quot;fileNumber&quot;: &quot;333-298131&quot;,
+    &quot;mentionsWarrants&quot;: false,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;$15.30 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration Statement No. 333-298131 PROSPECTUS SUPPLEMENT (To Prospectus dated August 7, 2026) 13,000,000 Shares National Healthcare Properties, Inc. Common Stock We are offering 6,000,000 shares of our common stock, $0.01 par value per share (our “Common Stock”), in this offering. In addition, we entered into separate forward sale agreements with each of Morgan Stanley &amp; Co. LLC and Goldman Sachs &amp; Co. LLC...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1561032/000114036126048354/ny20087632x2_424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001683168-26-009522&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001748137&quot;,
+    &quot;companyName&quot;: &quot;NeoVolta Inc.&quot;,
+    &quot;ticker&quot;: &quot;NEOV&quot;,
+    &quot;tickers&quot;: [
+      &quot;NEOV&quot;,
+      &quot;NEOVW&quot;
+    ],
+    &quot;sic&quot;: &quot;3690&quot;,
+    &quot;bizLocation&quot;: &quot;Poway, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-299097&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: true,
+    &quot;detectedOfferPriceText&quot;: &quot;$1.69 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-299097 PROSPECTUS SUPPLEMENT (To Prospectus dated October 1, 2026) 8,875,737 Shares of Common Stock Warrants to Purchase up to 8,875,737 Shares of Common Stock 8,875,737 Shares of Common Stock Underlying the Warrants We are offering 8,875,737 shares of our common stock, together with warrants (the “Warrants”) to purchase up to an aggregate of 8,875,737 shares of our common stock (the...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1748137/000168316826009522/neovolta_424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056900&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001407583&quot;,
+    &quot;companyName&quot;: &quot;Bunker Hill Silver Corp.&quot;,
+    &quot;ticker&quot;: &quot;BHLL&quot;,
+    &quot;tickers&quot;: [
+      &quot;BHLL&quot;
+    ],
+    &quot;sic&quot;: &quot;1000&quot;,
+    &quot;bizLocation&quot;: &quot;Kellogg, ID&quot;,
+    &quot;bizState&quot;: &quot;ID&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-296996&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-296996 Preliminary Prospectus Supplement (To Prospectus dated October 6, 2026) The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are part of an effective registration statement filed with the Securities and Exchange Commission. This preliminary prospectus supplement and the...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1407583/000149315226056900/form424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001213900-26-129509&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001723980&quot;,
+    &quot;companyName&quot;: &quot;China SXT Pharmaceuticals, Inc.&quot;,
+    &quot;ticker&quot;: &quot;SXTC&quot;,
+    &quot;tickers&quot;: [
+      &quot;SXTC&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Taizhou&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-291428&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;$1.50 per Unit&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-291428 PROSPECTUS SUPPLEMENT NO. 1 China SXT Pharmaceuticals, Inc. (To Prospectus Supplement dated December 7, 2026 and Prospectus effective as of December 1, 2025) 3,333,332 Units, and up to an additional 3,333,332 Units pursuant to the Additional Allocation, each consisting of one Class A Ordinary Share, or one Pre-Funded Warrant to purchase one Class A Ordinary Share in lieu thereof,...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1723980/000121390026129509/ea0315530-424b5_china.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-497454&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001761918&quot;,
+    &quot;companyName&quot;: &quot;Erasca, Inc.&quot;,
+    &quot;ticker&quot;: &quot;ERAS&quot;,
+    &quot;tickers&quot;: [
+      &quot;ERAS&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;San Diego, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-297427&quot;,
+    &quot;mentionsWarrants&quot;: false,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: &quot;$16.50 per share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-297427 Prospectus supplement (To prospectus dated July 13, 2026) 24,242,425 Shares Common stock We are offering 24,242,425 shares of our common stock, $0.0001 par value per share. Our common stock is listed on the Nasdaq Global Select Market under the symbol “ERAS.” On December 14, 2026, the last reported sale price for our common stock on the Nasdaq Global Select Market was $18.19 per...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1761918/000119312526497454/d909460d424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001178913-26-005729&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001607962&quot;,
+    &quot;companyName&quot;: &quot;Lifeward Ltd.&quot;,
+    &quot;ticker&quot;: &quot;LFWD&quot;,
+    &quot;tickers&quot;: [
+      &quot;LFWD&quot;
+    ],
+    &quot;sic&quot;: &quot;3842&quot;,
+    &quot;bizLocation&quot;: &quot;Hudson, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-287314&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: true,
+    &quot;detectedOfferPriceText&quot;: &quot;$2.49 per ordinary share&quot;,
+    &quot;summaryExcerpt&quot;: &quot;Filed Pursuant to Rule 424(b)(5) Registration No. 333-287314 PROSPECTUS SUPPLEMENT (To Prospectus dated January 6, 2026) Up to $3,177,000 Ordinary Shares We have entered into an Amended and Restated At The Market Offering Agreement (the “Sales Agreement”), dated December 14, 2026, with H.C. Wainwright &amp; Co., LLC (“Wainwright”), which amends and restates in its entirety the At The Market Offering Agreement, dated March 7, 2025, between us and...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1607962/000117891326005729/zk2636627.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-048167&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001561032&quot;,
+    &quot;companyName&quot;: &quot;National Healthcare Properties, Inc.&quot;,
+    &quot;ticker&quot;: &quot;NHP&quot;,
+    &quot;tickers&quot;: [
+      &quot;NHP&quot;
+    ],
+    &quot;sic&quot;: &quot;6798&quot;,
+    &quot;bizLocation&quot;: &quot;New York, NY&quot;,
+    &quot;bizState&quot;: &quot;NY&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-15&quot;,
+    &quot;fileNumber&quot;: &quot;333-298131&quot;,
+    &quot;mentionsWarrants&quot;: false,
+    &quot;mentionsAtm&quot;: false,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are part of an effective registration statement filed with the Securities and Exchange Commission. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and are not soliciting an offer to buy these securities in any...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1561032/000114036126048167/ny20087632x1_424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001493152-26-056701&quot;,
+    &quot;formType&quot;: &quot;424B5&quot;,
+    &quot;cik&quot;: &quot;0001412486&quot;,
+    &quot;companyName&quot;: &quot;Cocrystal Pharma, Inc.&quot;,
+    &quot;ticker&quot;: &quot;COCP&quot;,
+    &quot;tickers&quot;: [
+      &quot;COCP&quot;
+    ],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Bothell, WA&quot;,
+    &quot;bizState&quot;: &quot;WA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-14&quot;,
+    &quot;fileNumber&quot;: &quot;333-295279&quot;,
+    &quot;mentionsWarrants&quot;: true,
+    &quot;mentionsAtm&quot;: true,
+    &quot;detectedOfferPriceText&quot;: null,
+    &quot;summaryExcerpt&quot;: &quot;Filed pursuant to Rule 424(b)(5) Registration No. 333-295279 PROSPECTUS SUPPLEMENT (To the Prospectus dated April 23, 2026) Up to $3,250,000 of Common Stock We have entered into an At-The-Market Offering Agreement (the “Offering Agreement”) with H.C. Wainwright &amp; Co., LLC, as sales agent (the “Agent” or “Wainwright”), relating to shares of our Common Stock, par value $0.001 per share (the “Common Stock”), offered pursuant to this prospectus...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1412486/000149315226056701/form424b5.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:42:38.086527+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-424b5-equity-offerings</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-424b5-equity-offerings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;424B5_ONLY&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;sicCode&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;30d&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;424B5_ONLY&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sicCode&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-424b5-equity-offerings&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;424B5_ONLY&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sicCode&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-424b5-equity-offerings&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-424b5-equity-offerings/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;424B5_ONLY&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;sicCode&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;30d&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-424b5-equity-offerings&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-424b5-equity-offerings/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;424B5_ONLY&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;sicCode&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;30d&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-424b5-equity-offerings&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-424b5-equity-offerings</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="424B5_ONLY">424B5_ONLY</td><td>SEC prospectus form subset to query: &#x27;424B5_ONLY&#x27; (Form 424B5 shelf takedowns &amp; supplements), &#x27;424B5_424B3&#x27; (Form 424B5 and 424B3 supplements), or &#x27;424B4_FINAL_IPO&#x27; (Form 424B4 final IPO/offering prospectuses).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC EDGAR full-text query (e.g., &#x27;pre-funded warrants&#x27;, &#x27;underwriter&#x27;, &#x27;Biotech&#x27;, company name, or ticker). Leave empty for all matching filings.</td></tr>
+<tr><td class="cell-mono">sicCode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 1-to-4-digit SIC prefix or substring filter on primary sics[0] (e.g., &#x27;2834&#x27; for Pharmaceutical Preparations, &#x27;283&#x27; for Drugs/Biotech, or &#x27;3674&#x27; for Semiconductors). Leave empty for all industries.</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30d">30d</td><td>Lookback window relative to today (UTC) for SEC prospectus filing dates.</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, downloads each primary prospectus HTML filing from SEC Archives to extract summaryExcerpt (up to 450 chars), mentionsWarrants, mentionsAtm, and detectedOfferPriceText.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of deduplicated SEC equity offering records to extract and push (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC 424B5 Equity Offerings &amp; Prospectus Supplements API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC 424B5 Equity Offerings &amp; Prospectus Supplements API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-424b5-equity-offerings straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC 424B5 Equity Offerings &amp; Prospectus Supplements API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-424b5-equity-offerings" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 132 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-s3-shelf-registrations.html">SEC Form S-3 &amp; F-3 Shelf Registrations &amp; Dilution API</a></h3>
+    <p>Extract live US SEC Form S-3, S-3ASR (WKSI), S-3/A, and S-3D shelf registration statements, multi-ticker symbols, SIC codes, cover-page dollar offering sizes, and at-the-market (ATM) offering flags via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-s3-shelf-registrations.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-s3-shelf-registrations" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-f1-foreign-ipo.html">SEC Form F-1 Foreign IPO &amp; F-3 Shelf Filings API</a></h3>
+    <p>Extract live US SEC Form F-1 &amp; F-1/A foreign private issuer IPOs, Form F-3 &amp; F-3/A shelves, and Form F-10 MJDS filings with CIK, ticker, country/state codes, cover-page offering sizes, and ADR/ADS detection from official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-f1-foreign-ipo.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-f1-foreign-ipo" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-424b2-structured-notes.html">SEC 424B2 Structured Notes &amp; Bank Pricing API</a></h3>
+    <p>Extract live US SEC Form 424B2 structured notes and bank pricing supplements from JPMorgan, Goldman Sachs, Barclays, Morgan Stanley, BofA, and Citigroup with CIK, multi-tickers, CUSIP detection, autocallable flags, and cover-page summaries via official SEC EDGAR EFTS and Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-424b2-structured-notes.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-424b2-structured-notes" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 132 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001213900-26-130325",
+    "formType": "424B5",
+    "cik": "0001951222",
+    "companyName": "SEALSQ Corp",
+    "ticker": "LAES",
+    "tickers": [
+      "LAES"
+    ],
+    "sic": "3674",
+    "bizLocation": "Grand-lancy",
+    "bizState": null,
+    "fileDate": "2026-12-17",
+    "fileNumber": "333-290963",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "$3.00 per Ordinary Share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration Number 333-290963 PROSPECTUS SUPPLEMENT (To Prospectus dated October 20, 2025) SEALSQ Corp 26,000,000 Ordinary Shares Pre-funded Warrants to purchase up to 24,000,000 Ordinary Shares 24,000,000 Ordinary Shares issuable upon exercise of the Pre-funded Warrants We are offering in a registered direct offering to certain investors (the “Investors”) (i) 26,000,000 Ordinary Shares, par value US$0.01...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026130325/ea0315689-424b5_sealsq.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-130244",
+    "formType": "424B5",
+    "cik": "0001992243",
+    "companyName": "T1 Energy Inc.",
+    "ticker": "TE",
+    "tickers": [
+      "TE"
+    ],
+    "sic": "3674",
+    "bizLocation": "Austin, TX",
+    "bizState": "TX",
+    "fileDate": "2026-12-17",
+    "fileNumber": "333-292857",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration Statement No. 333-292857 The information in this preliminary prospectus supplement and the accompanying prospectus is not complete and may be changed. A registration statement relating to these securities has been declared effective by the Securities and Exchange Commission. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities, and we...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026130244/ea0315572-02.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-079715",
+    "formType": "424B5",
+    "cik": "0001699031",
+    "companyName": "GRAIL, Inc.",
+    "ticker": "GRAL",
+    "tickers": [
+      "GRAL"
+    ],
+    "sic": "8071",
+    "bizLocation": "Sunnyvale, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-291503",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-291503 The information in this preliminary prospectus supplement and the accompanying prospectus is not complete and may be changed. A registration statement relating to these securities has become effective under the Securities Act of 1933, as amended. This preliminary prospectus supplement and the accompanying prospectus is not an offer to sell these securities and we are not soliciting...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1699031/000162828026079715/grailinc-prelim424b5dec2026.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001628280-26-079461",
+    "formType": "424B5",
+    "cik": "0001909747",
+    "companyName": "Jushi Holdings Inc.",
+    "ticker": "JUSH",
+    "tickers": [
+      "JUSH"
+    ],
+    "sic": "2833",
+    "bizLocation": "Boca Raton, FL",
+    "bizState": "FL",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-278728",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "$0.42 per unit",
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(5) Registration No. 333-278728 PROSPECTUS SUPPLEMENT (To prospectus dated April 30, 2024) 34,642,857 UNITS CONSISTING OF ONE SHARE OF COMMON STOCK AND ONE-HALF OF ONE WARRANT 17,321,429 SHARES OF COMMON STOCK ISSUABLE UPON EXERCISE OF THE WARRANTS We are offering 34,642,857 units in a registered direct offering directly to investors pursuant to this prospectus supplement (this “Prospectus Supplement”), the...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1909747/000162828026079461/jushiholdings-424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-057003",
+    "formType": "424B5",
+    "cik": "0001407583",
+    "companyName": "Bunker Hill Silver Corp.",
+    "ticker": "BHLL",
+    "tickers": [
+      "BHLL"
+    ],
+    "sic": "1000",
+    "bizLocation": "Kellogg, ID",
+    "bizState": "ID",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-296996",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "C$1.24 per unit",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-296996 Prospectus Supplement (To Prospectus dated October 6, 2026) 11,371,000 Units, each consisting of one share of Common Stock and one Warrant to purchase one share of Common Stock Underwriter Compensation Options to purchase up to 682,260 shares of Common Stock BUNKER HILL SILVER CORP. C$14,100,040 This prospectus supplement to the accompanying base prospectus of Bunker Hill Silver...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1407583/000149315226057003/form424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-056969",
+    "formType": "424B5",
+    "cik": "0001861622",
+    "companyName": "Jet.AI Inc.",
+    "ticker": "JTAI",
+    "tickers": [
+      "JTAI"
+    ],
+    "sic": "4522",
+    "bizLocation": "Las Vegas, NV",
+    "bizState": "NV",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-281578",
+    "mentionsWarrants": false,
+    "mentionsAtm": true,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(5) Registration No. 333-281578 Registration No. 333-292836 AMENDMENT NO. 1 DATED DECEMBER 16, 2026 To Prospectus Supplement dated January 20, 2026 (To Prospectus dated September 9, 2024) Up to $35,063,257 Common Stock This Amendment No. 1 to Prospectus Supplement (this “ Amendment No. 1 ”) amends and supplements the information in our prospectus supplement filed with the Securities and Exchange Commission (the “...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1861622/000149315226056969/form424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001287032-26-000358",
+    "formType": "424B5",
+    "cik": "0001287032",
+    "companyName": "PROSPECT CAPITAL CORP",
+    "ticker": "PSEC",
+    "tickers": [
+      "PSEC",
+      "PSEC-PA"
+    ],
+    "sic": null,
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-293349",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(5) File No. 333-293349 PROSPECTUS SUPPLEMENT (To Prospectus dated February 10, 2026) $25,000,000 Prospect Capital Corporation 8.95% Notes due 2031 This is an offering by Prospect Capital Corporation of $25,000,000 in aggregate principal amount of its 8.95% Notes due 2031 (the “Notes”). The Notes will mature on October 31, 2031. We will pay interest on the Notes on April 30 and October 31 of each year, beginning...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000358/ck0001287032-20261216.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-130195",
+    "formType": "424B5",
+    "cik": "0000907654",
+    "companyName": "Oruka Therapeutics, Inc.",
+    "ticker": "ORKA",
+    "tickers": [
+      "ORKA"
+    ],
+    "sic": "2834",
+    "bizLocation": "Menlo Park, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-298488",
+    "mentionsWarrants": true,
+    "mentionsAtm": true,
+    "detectedOfferPriceText": "$100.00 per share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration Nos. 333-298488 and 333-300577 PROSPECTUS SUPPLEMENT (To Prospectus dated August 27, 2026) 8,000,000 Shares of Common Stock We are offering 8,000,000 shares of our common stock, par value $0.001 per share, pursuant to this prospectus supplement and the accompanying prospectus. Our common stock is listed on the Nasdaq Global Market under the symbol “ORKA.” On December 15, 2026, the last reported...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/907654/000121390026130195/ea0315712-424b5_oruka.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-130131",
+    "formType": "424B5",
+    "cik": "0001359931",
+    "companyName": "Protara Therapeutics, Inc.",
+    "ticker": "TARA",
+    "tickers": [
+      "TARA"
+    ],
+    "sic": "2836",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-295862",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "The information in this preliminary prospectus is not complete and may be changed. This preliminary prospectus and the accompanying prospectus are not an offer to sell these securities and are not soliciting offers to buy these securities in any state or jurisdiction where the offer or sale is not permitted. SUBJECT TO COMPLETION, DATED DECEMBER 16, 2026 Filed Pursuant to Rule 424(b)(5) Registration No. 333-295862 PRELIMINARY PROSPECTUS...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1359931/000121390026130131/ea0314685-424b5_protara.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-129995",
+    "formType": "424B5",
+    "cik": "0001959994",
+    "companyName": "Australian Oilseeds Holdings Ltd",
+    "ticker": "COOT",
+    "tickers": [
+      "COOT",
+      "COOTW"
+    ],
+    "sic": "2070",
+    "bizLocation": "Cootamundra, C3",
+    "bizState": "C3",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-300478",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "US$0.02 per share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-300478 PROSPECTUS SUPPLEMENT (To Prospectus dated December 14, 2026) AUSTRALIAN OILSEEDS HOLDINGS LIMITED 3,300,000 Ordinary Shares 46,700,000 Pre-Funded Warrants to Purchase Ordinary Shares 46,700,000 Ordinary Shares Issuable upon the Exercise of Pre-Funded Warrants AUSTRALIAN OILSEEDS HOLDINGS LIMITED is offering 3,300,000 Ordinary Shares directly to certain investors pursuant to this...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1959994/000121390026129995/ea0315346-424b5_australian.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-499316",
+    "formType": "424B5",
+    "cik": "0001800315",
+    "companyName": "Damora Therapeutics, Inc.",
+    "ticker": "DMRA",
+    "tickers": [
+      "DMRA"
+    ],
+    "sic": "2834",
+    "bizLocation": "Waltham, MA",
+    "bizState": "MA",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-293343",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration Statement No. 333-293343 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus do not constitute an offer to sell these securities, and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. SUBJECT TO COMPLETION, DATED DECEMBER...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1800315/000119312526499316/d196057d424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-498119",
+    "formType": "424B5",
+    "cik": "0001468748",
+    "companyName": "Kodiak Sciences Inc.",
+    "ticker": "KOD",
+    "tickers": [
+      "KOD"
+    ],
+    "sic": "2836",
+    "bizLocation": "Palo Alto, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-299552",
+    "mentionsWarrants": true,
+    "mentionsAtm": true,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-299552 The information in this preliminary prospectus supplement is not complete and may be changed. A registration statement relating to these securities has been filed with the Securities and Exchange Commission and is effective. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and they are not soliciting an offer to buy...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526498119/d184221d424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-048354",
+    "formType": "424B5",
+    "cik": "0001561032",
+    "companyName": "National Healthcare Properties, Inc.",
+    "ticker": "NHP",
+    "tickers": [
+      "NHP"
+    ],
+    "sic": "6798",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-12-16",
+    "fileNumber": "333-298131",
+    "mentionsWarrants": false,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "$15.30 per share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration Statement No. 333-298131 PROSPECTUS SUPPLEMENT (To Prospectus dated August 7, 2026) 13,000,000 Shares National Healthcare Properties, Inc. Common Stock We are offering 6,000,000 shares of our common stock, $0.01 par value per share (our “Common Stock”), in this offering. In addition, we entered into separate forward sale agreements with each of Morgan Stanley & Co. LLC and Goldman Sachs & Co. LLC...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1561032/000114036126048354/ny20087632x2_424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001683168-26-009522",
+    "formType": "424B5",
+    "cik": "0001748137",
+    "companyName": "NeoVolta Inc.",
+    "ticker": "NEOV",
+    "tickers": [
+      "NEOV",
+      "NEOVW"
+    ],
+    "sic": "3690",
+    "bizLocation": "Poway, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-299097",
+    "mentionsWarrants": true,
+    "mentionsAtm": true,
+    "detectedOfferPriceText": "$1.69 per share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-299097 PROSPECTUS SUPPLEMENT (To Prospectus dated October 1, 2026) 8,875,737 Shares of Common Stock Warrants to Purchase up to 8,875,737 Shares of Common Stock 8,875,737 Shares of Common Stock Underlying the Warrants We are offering 8,875,737 shares of our common stock, together with warrants (the “Warrants”) to purchase up to an aggregate of 8,875,737 shares of our common stock (the...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1748137/000168316826009522/neovolta_424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-056900",
+    "formType": "424B5",
+    "cik": "0001407583",
+    "companyName": "Bunker Hill Silver Corp.",
+    "ticker": "BHLL",
+    "tickers": [
+      "BHLL"
+    ],
+    "sic": "1000",
+    "bizLocation": "Kellogg, ID",
+    "bizState": "ID",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-296996",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-296996 Preliminary Prospectus Supplement (To Prospectus dated October 6, 2026) The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are part of an effective registration statement filed with the Securities and Exchange Commission. This preliminary prospectus supplement and the...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1407583/000149315226056900/form424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001213900-26-129509",
+    "formType": "424B5",
+    "cik": "0001723980",
+    "companyName": "China SXT Pharmaceuticals, Inc.",
+    "ticker": "SXTC",
+    "tickers": [
+      "SXTC"
+    ],
+    "sic": "2834",
+    "bizLocation": "Taizhou",
+    "bizState": null,
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-291428",
+    "mentionsWarrants": true,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "$1.50 per Unit",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-291428 PROSPECTUS SUPPLEMENT NO. 1 China SXT Pharmaceuticals, Inc. (To Prospectus Supplement dated December 7, 2026 and Prospectus effective as of December 1, 2025) 3,333,332 Units, and up to an additional 3,333,332 Units pursuant to the Additional Allocation, each consisting of one Class A Ordinary Share, or one Pre-Funded Warrant to purchase one Class A Ordinary Share in lieu thereof,...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1723980/000121390026129509/ea0315530-424b5_china.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-497454",
+    "formType": "424B5",
+    "cik": "0001761918",
+    "companyName": "Erasca, Inc.",
+    "ticker": "ERAS",
+    "tickers": [
+      "ERAS"
+    ],
+    "sic": "2834",
+    "bizLocation": "San Diego, CA",
+    "bizState": "CA",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-297427",
+    "mentionsWarrants": false,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": "$16.50 per share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-297427 Prospectus supplement (To prospectus dated July 13, 2026) 24,242,425 Shares Common stock We are offering 24,242,425 shares of our common stock, $0.0001 par value per share. Our common stock is listed on the Nasdaq Global Select Market under the symbol “ERAS.” On December 14, 2026, the last reported sale price for our common stock on the Nasdaq Global Select Market was $18.19 per...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526497454/d909460d424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001178913-26-005729",
+    "formType": "424B5",
+    "cik": "0001607962",
+    "companyName": "Lifeward Ltd.",
+    "ticker": "LFWD",
+    "tickers": [
+      "LFWD"
+    ],
+    "sic": "3842",
+    "bizLocation": "Hudson, MA",
+    "bizState": "MA",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-287314",
+    "mentionsWarrants": true,
+    "mentionsAtm": true,
+    "detectedOfferPriceText": "$2.49 per ordinary share",
+    "summaryExcerpt": "Filed Pursuant to Rule 424(b)(5) Registration No. 333-287314 PROSPECTUS SUPPLEMENT (To Prospectus dated January 6, 2026) Up to $3,177,000 Ordinary Shares We have entered into an Amended and Restated At The Market Offering Agreement (the “Sales Agreement”), dated December 14, 2026, with H.C. Wainwright & Co., LLC (“Wainwright”), which amends and restates in its entirety the At The Market Offering Agreement, dated March 7, 2025, between us and...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1607962/000117891326005729/zk2636627.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-048167",
+    "formType": "424B5",
+    "cik": "0001561032",
+    "companyName": "National Healthcare Properties, Inc.",
+    "ticker": "NHP",
+    "tickers": [
+      "NHP"
+    ],
+    "sic": "6798",
+    "bizLocation": "New York, NY",
+    "bizState": "NY",
+    "fileDate": "2026-12-15",
+    "fileNumber": "333-298131",
+    "mentionsWarrants": false,
+    "mentionsAtm": false,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are part of an effective registration statement filed with the Securities and Exchange Commission. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and are not soliciting an offer to buy these securities in any...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1561032/000114036126048167/ny20087632x1_424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  },
+  {
+    "accessionNumber": "0001493152-26-056701",
+    "formType": "424B5",
+    "cik": "0001412486",
+    "companyName": "Cocrystal Pharma, Inc.",
+    "ticker": "COCP",
+    "tickers": [
+      "COCP"
+    ],
+    "sic": "2834",
+    "bizLocation": "Bothell, WA",
+    "bizState": "WA",
+    "fileDate": "2026-12-14",
+    "fileNumber": "333-295279",
+    "mentionsWarrants": true,
+    "mentionsAtm": true,
+    "detectedOfferPriceText": null,
+    "summaryExcerpt": "Filed pursuant to Rule 424(b)(5) Registration No. 333-295279 PROSPECTUS SUPPLEMENT (To the Prospectus dated April 23, 2026) Up to $3,250,000 of Common Stock We have entered into an At-The-Market Offering Agreement (the “Offering Agreement”) with H.C. Wainwright & Co., LLC, as sales agent (the “Agent” or “Wainwright”), relating to shares of our Common Stock, par value $0.001 per share (the “Common Stock”), offered pursuant to this prospectus...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1412486/000149315226056701/form424b5.htm",
+    "scrapedAt": "2026-12-17T18:42:38.086527+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-424b5-equity-offerings-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeckoTerminal Multi-Chain DEX Trending Pools API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live on-chain DEX trending pools, top liquidity pools, and newly launched pairs across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui, and TON via the official CoinGecko GeckoTerminal REST API v2 with USD volume, 24h transactions, FDV, and token/DEX metadata. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/geckoterminal-dex-pools.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GeckoTerminal Multi-Chain DEX Trending Pools API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live on-chain DEX trending pools, top liquidity pools, and newly launched pairs across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui, and TON via the official CoinGecko GeckoTerminal REST API v2 with USD volume, 24h transactions, FDV, and token/DEX metadata. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/geckoterminal-dex-pools.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GeckoTerminal Multi-Chain DEX Trending Pools API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live on-chain DEX trending pools, top liquidity pools, and newly launched pairs across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui, and TON via the official CoinGecko GeckoTerminal REST API v2 with USD volume, 24h transactions, FDV, and token/DEX metadata. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GeckoTerminal Multi-Chain DEX Trending Pools API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live on-chain DEX trending pools, top liquidity pools, and newly launched pairs across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui, and TON via the official CoinGecko GeckoTerminal REST API v2 with USD volume, 24h transactions, FDV, and token/DEX metadata.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/geckoterminal-dex-pools.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/geckoterminal-dex-pools"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does GeckoTerminal Multi-Chain DEX Trending Pools API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect GeckoTerminal Multi-Chain DEX Trending Pools API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/geckoterminal-dex-pools straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">82 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>geckoterminal-dex-pools</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Web3 &amp; Social</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">GeckoTerminal Multi-Chain DEX Trending Pools API</h1>
+      <p class="hero-subtitle">Extract live on-chain DEX trending pools, top liquidity pools, and newly launched pairs across Solana, Ethereum, Base, Arbitrum, BSC, Polygon, Avalanche, Sui, and TON via the official CoinGecko GeckoTerminal REST API v2 with USD volume, 24h transactions, FDV, and token/DEX metadata.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/geckoterminal-dex-pools" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/geckoterminal-dex-pools</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Three Live GeckoTerminal v2 Pool Modes — Supports TRENDING (global or chain-specific hot DEX pools), TOP_POOLS (ranked liquidity and volume leaders), and NEW_POOLS (newly created on-chain DEX pairs).</li><li>Multi-Chain Coverage Without API Keys — Queries global pools or filters across Solana, Ethereum, Base, Arbitrum, BSC, Polygon POS, Avalanche, Sui, and TON via the official public GeckoTerminal REST API v2.</li><li>JSON:API Token &amp; DEX Enrichment — Indexes included token and dex resources to enrich baseSymbol, baseName, baseTokenAddress, quoteSymbol, and dexName alongside spot USD prices, 1h/24h volume, and 24h buys/sells/buyers/sellers.</li><li>Liquidity &amp; Volume Thresholds — Enforces minLiquidityUsd and minVolume24hUsd filters across paginated results with (networkId, poolAddress) deduplication, ISO-8601 poolCreatedAt timestamps, and canonical GeckoTerminal links.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/geckoterminal-dex-pools</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>networkId</th><th>dexName</th><th>poolName</th><th>baseTokenPriceUsd</th><th>priceChangeH24Pct</th><th>liquidityUsd</th><th>volumeH24Usd</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="eth">eth</td><td class="cell-truncate" title="Uniswap V4 (Ethereum)">Uniswap V4 (Ethereum)</td><td class="cell-truncate" title="BROK / ETH">BROK / ETH</td><td class="cell-truncate" title="0.0159015359946882">0.0159015359946882</td><td class="cell-truncate" title="295.476">295.476</td><td class="cell-truncate" title="308225.2425">308225.2425</td><td class="cell-truncate" title="4411136.8636">4411136.8636</td></tr>
+<tr><td class="cell-truncate" title="eth">eth</td><td class="cell-truncate" title="Uniswap V4 (Ethereum)">Uniswap V4 (Ethereum)</td><td class="cell-truncate" title="Ether / ETH">Ether / ETH</td><td class="cell-truncate" title="0.00128252875800844">0.00128252875800844</td><td class="cell-truncate" title="39773.297">39773.297</td><td class="cell-truncate" title="86347.2439">86347.2439</td><td class="cell-truncate" title="1134054.7587">1134054.7587</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="PumpSwap">PumpSwap</td><td class="cell-truncate" title="AgenC / SOL">AgenC / SOL</td><td class="cell-truncate" title="0.002981844017756932">0.002981844017756932</td><td class="cell-truncate" title="-46.467">-46.467</td><td class="cell-truncate" title="218057.2417">218057.2417</td><td class="cell-truncate" title="4037021.632">4037021.632</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="Raydium">Raydium</td><td class="cell-truncate" title="jellyjelly / SOL">jellyjelly / SOL</td><td class="cell-truncate" title="0.07284592592018763">0.07284592592018763</td><td class="cell-truncate" title="9.341">9.341</td><td class="cell-truncate" title="4359152.9655">4359152.9655</td><td class="cell-truncate" title="3092164.3137">3092164.3137</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="Raydium">Raydium</td><td class="cell-truncate" title="NOAH / SOL">NOAH / SOL</td><td class="cell-truncate" title="0.0022166887252511626">0.0022166887252511626</td><td class="cell-truncate" title="9782.07">9782.07</td><td class="cell-truncate" title="154037.1091">154037.1091</td><td class="cell-truncate" title="2582110.3715">2582110.3715</td></tr>
+<tr><td class="cell-truncate" title="bsc">bsc</td><td class="cell-truncate" title="Pancakeswap Infinity (CLMM)">Pancakeswap Infinity (CLMM)</td><td class="cell-truncate" title="CLO / USDT 0.007%">CLO / USDT 0.007%</td><td class="cell-truncate" title="0.0546872624683064">0.0546872624683064</td><td class="cell-truncate" title="-18.298">-18.298</td><td class="cell-truncate" title="925855.9631">925855.9631</td><td class="cell-truncate" title="20471630.8451">20471630.8451</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="PumpSwap">PumpSwap</td><td class="cell-truncate" title="Achi / SOL">Achi / SOL</td><td class="cell-truncate" title="0.0001402539403623116">0.0001402539403623116</td><td class="cell-truncate" title="-40.361">-40.361</td><td class="cell-truncate" title="29327.9025">29327.9025</td><td class="cell-truncate" title="805504.5469">805504.5469</td></tr>
+<tr><td class="cell-truncate" title="robinhood">robinhood</td><td class="cell-truncate" title="Uniswap V3 (Robinhood)">Uniswap V3 (Robinhood)</td><td class="cell-truncate" title="CASHCAT / WETH 0.3%">CASHCAT / WETH 0.3%</td><td class="cell-truncate" title="0.0494602650304529">0.0494602650304529</td><td class="cell-truncate" title="14.626">14.626</td><td class="cell-truncate" title="829413.7388">829413.7388</td><td class="cell-truncate" title="1037069.1989">1037069.1989</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="PumpSwap">PumpSwap</td><td class="cell-truncate" title="TWO / SOL">TWO / SOL</td><td class="cell-truncate" title="0.0022760614839324317">0.0022760614839324317</td><td class="cell-truncate" title="-14.328">-14.328</td><td class="cell-truncate" title="138961.6953">138961.6953</td><td class="cell-truncate" title="753516.0522">753516.0522</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="PumpSwap">PumpSwap</td><td class="cell-truncate" title="PINO / SOL">PINO / SOL</td><td class="cell-truncate" title="0.004099613207346971">0.004099613207346971</td><td class="cell-truncate" title="145.66">145.66</td><td class="cell-truncate" title="156678.1145">156678.1145</td><td class="cell-truncate" title="1104016.666">1104016.666</td></tr>
+<tr><td class="cell-truncate" title="solana">solana</td><td class="cell-truncate" title="PumpSwap">PumpSwap</td><td class="cell-truncate" title="BROK / AgenC">BROK / AgenC</td><td class="cell-truncate" title="0.0006798181523234435">0.0006798181523234435</td><td class="cell-truncate" title="-64.762">-64.762</td><td class="cell-truncate" title="94340.1492">94340.1492</td><td class="cell-truncate" title="1854471.4522">1854471.4522</td></tr>
+<tr><td class="cell-truncate" title="bsc">bsc</td><td class="cell-truncate" title="Pancakeswap V3 (BSC)">Pancakeswap V3 (BSC)</td><td class="cell-truncate" title="$BANANA / WBNB 0.01%">$BANANA / WBNB 0.01%</td><td class="cell-truncate" title="0.00528463184708449">0.00528463184708449</td><td class="cell-truncate" title="1.181">1.181</td><td class="cell-truncate" title="2677679.0287">2677679.0287</td><td class="cell-truncate" title="1229405.4677">1229405.4677</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;poolId&quot;: &quot;eth_0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2&quot;,
+    &quot;networkId&quot;: &quot;eth&quot;,
+    &quot;dexId&quot;: &quot;uniswap-v4-ethereum&quot;,
+    &quot;dexName&quot;: &quot;Uniswap V4 (Ethereum)&quot;,
+    &quot;poolName&quot;: &quot;BROK / ETH&quot;,
+    &quot;poolAddress&quot;: &quot;0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2&quot;,
+    &quot;baseSymbol&quot;: &quot;BROK&quot;,
+    &quot;baseName&quot;: &quot;Brok&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0xbc251340d491cc0750afe3bfa032b0ae500551d9&quot;,
+    &quot;quoteSymbol&quot;: &quot;ETH&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0159015359946882,
+    &quot;priceChangeH24Pct&quot;: 295.476,
+    &quot;priceChangeH1Pct&quot;: -11.14,
+    &quot;liquidityUsd&quot;: 308225.2425,
+    &quot;volumeH24Usd&quot;: 4411136.8636,
+    &quot;volumeH1Usd&quot;: 12085.1366,
+    &quot;buysH24&quot;: 2975,
+    &quot;sellsH24&quot;: 1268,
+    &quot;buyersH24&quot;: 939,
+    &quot;sellersH24&quot;: 202,
+    &quot;fdvUsd&quot;: 15800406.627,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-16T02:27:35+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/eth/pools/0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;eth_0xb16ad766050a84ea0ca489ab8311d12f910609551af4fd56feb392831d178251&quot;,
+    &quot;networkId&quot;: &quot;eth&quot;,
+    &quot;dexId&quot;: &quot;uniswap-v4-ethereum&quot;,
+    &quot;dexName&quot;: &quot;Uniswap V4 (Ethereum)&quot;,
+    &quot;poolName&quot;: &quot;Ether / ETH&quot;,
+    &quot;poolAddress&quot;: &quot;0xb16ad766050a84ea0ca489ab8311d12f910609551af4fd56feb392831d178251&quot;,
+    &quot;baseSymbol&quot;: &quot;Ether&quot;,
+    &quot;baseName&quot;: &quot;Ether mini&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x37119f639a4ffd8d8db0328cc23e8623713b0b82&quot;,
+    &quot;quoteSymbol&quot;: &quot;ETH&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.00128252875800844,
+    &quot;priceChangeH24Pct&quot;: 39773.297,
+    &quot;priceChangeH1Pct&quot;: -2.745,
+    &quot;liquidityUsd&quot;: 86347.2439,
+    &quot;volumeH24Usd&quot;: 1134054.7587,
+    &quot;volumeH1Usd&quot;: 10265.2181,
+    &quot;buysH24&quot;: 1797,
+    &quot;sellsH24&quot;: 689,
+    &quot;buyersH24&quot;: 715,
+    &quot;sellersH24&quot;: 186,
+    &quot;fdvUsd&quot;: 1281804.9949,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-16T16:56:59+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/eth/pools/0xb16ad766050a84ea0ca489ab8311d12f910609551af4fd56feb392831d178251&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;pumpswap&quot;,
+    &quot;dexName&quot;: &quot;PumpSwap&quot;,
+    &quot;poolName&quot;: &quot;AgenC / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1&quot;,
+    &quot;baseSymbol&quot;: &quot;AgenC&quot;,
+    &quot;baseName&quot;: &quot;AgenC&quot;,
+    &quot;baseTokenAddress&quot;: &quot;5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.002981844017756932,
+    &quot;priceChangeH24Pct&quot;: -46.467,
+    &quot;priceChangeH1Pct&quot;: -4.093,
+    &quot;liquidityUsd&quot;: 218057.2417,
+    &quot;volumeH24Usd&quot;: 4037021.632,
+    &quot;volumeH1Usd&quot;: 66128.9895,
+    &quot;buysH24&quot;: 54385,
+    &quot;sellsH24&quot;: 24018,
+    &quot;buyersH24&quot;: 8634,
+    &quot;sellersH24&quot;: 6510,
+    &quot;fdvUsd&quot;: 2967454.3488,
+    &quot;marketCapUsd&quot;: 2967455.2424,
+    &quot;poolCreatedAt&quot;: &quot;2026-05-01T00:05:27+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;raydium&quot;,
+    &quot;dexName&quot;: &quot;Raydium&quot;,
+    &quot;poolName&quot;: &quot;jellyjelly / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq&quot;,
+    &quot;baseSymbol&quot;: &quot;jellyjelly&quot;,
+    &quot;baseName&quot;: &quot;jelly-my-jelly&quot;,
+    &quot;baseTokenAddress&quot;: &quot;FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.07284592592018763,
+    &quot;priceChangeH24Pct&quot;: 9.341,
+    &quot;priceChangeH1Pct&quot;: 1.021,
+    &quot;liquidityUsd&quot;: 4359152.9655,
+    &quot;volumeH24Usd&quot;: 3092164.3137,
+    &quot;volumeH1Usd&quot;: 496611.3932,
+    &quot;buysH24&quot;: 8643,
+    &quot;sellsH24&quot;: 9719,
+    &quot;buyersH24&quot;: 214,
+    &quot;sellersH24&quot;: 265,
+    &quot;fdvUsd&quot;: 72617443.7888,
+    &quot;marketCapUsd&quot;: 72619849.8041,
+    &quot;poolCreatedAt&quot;: &quot;2026-05-01T00:01:50+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;raydium&quot;,
+    &quot;dexName&quot;: &quot;Raydium&quot;,
+    &quot;poolName&quot;: &quot;NOAH / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n&quot;,
+    &quot;baseSymbol&quot;: &quot;NOAH&quot;,
+    &quot;baseName&quot;: &quot;TryNoah.ai&quot;,
+    &quot;baseTokenAddress&quot;: &quot;5ncjxroYnJJ9DaXQA3gCNRCVDx6XgdioHb1BCXxrcMYt&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0022166887252511626,
+    &quot;priceChangeH24Pct&quot;: 9782.07,
+    &quot;priceChangeH1Pct&quot;: -11.997,
+    &quot;liquidityUsd&quot;: 154037.1091,
+    &quot;volumeH24Usd&quot;: 2582110.3715,
+    &quot;volumeH1Usd&quot;: 44233.2473,
+    &quot;buysH24&quot;: 10801,
+    &quot;sellsH24&quot;: 8689,
+    &quot;buyersH24&quot;: 2887,
+    &quot;sellersH24&quot;: 2411,
+    &quot;fdvUsd&quot;: 2216682.8055,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-16T18:41:21+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;bsc_0x8d23f1230c18b8a6e2c7fd5f74fb5b11e3c023018438328022278fd8cd015263&quot;,
+    &quot;networkId&quot;: &quot;bsc&quot;,
+    &quot;dexId&quot;: &quot;pancakeswap-infinity-clmm&quot;,
+    &quot;dexName&quot;: &quot;Pancakeswap Infinity (CLMM)&quot;,
+    &quot;poolName&quot;: &quot;CLO / USDT 0.007%&quot;,
+    &quot;poolAddress&quot;: &quot;0x8d23f1230c18b8a6e2c7fd5f74fb5b11e3c023018438328022278fd8cd015263&quot;,
+    &quot;baseSymbol&quot;: &quot;CLO&quot;,
+    &quot;baseName&quot;: &quot;Yei Finance&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x81d3a238b02827f62b9f390f947d36d4a5bf89d2&quot;,
+    &quot;quoteSymbol&quot;: &quot;USDT&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0546872624683064,
+    &quot;priceChangeH24Pct&quot;: -18.298,
+    &quot;priceChangeH1Pct&quot;: 2.394,
+    &quot;liquidityUsd&quot;: 925855.9631,
+    &quot;volumeH24Usd&quot;: 20471630.8451,
+    &quot;volumeH1Usd&quot;: 452171.2769,
+    &quot;buysH24&quot;: 56885,
+    &quot;sellsH24&quot;: 65903,
+    &quot;buyersH24&quot;: 1207,
+    &quot;sellersH24&quot;: 1203,
+    &quot;fdvUsd&quot;: 13860176.333,
+    &quot;marketCapUsd&quot;: 21817179.52,
+    &quot;poolCreatedAt&quot;: &quot;2025-10-13T07:20:11+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/bsc/pools/0x8d23f1230c18b8a6e2c7fd5f74fb5b11e3c023018438328022278fd8cd015263&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;pumpswap&quot;,
+    &quot;dexName&quot;: &quot;PumpSwap&quot;,
+    &quot;poolName&quot;: &quot;Achi / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw&quot;,
+    &quot;baseSymbol&quot;: &quot;Achi&quot;,
+    &quot;baseName&quot;: &quot;Achi&quot;,
+    &quot;baseTokenAddress&quot;: &quot;7vyEg5W8vQhk9fnu6TzXvTfmSncfdiWKjVWFxB4Fpump&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0001402539403623116,
+    &quot;priceChangeH24Pct&quot;: -40.361,
+    &quot;priceChangeH1Pct&quot;: -6.021,
+    &quot;liquidityUsd&quot;: 29327.9025,
+    &quot;volumeH24Usd&quot;: 805504.5469,
+    &quot;volumeH1Usd&quot;: 9794.5792,
+    &quot;buysH24&quot;: 19487,
+    &quot;sellsH24&quot;: 15116,
+    &quot;buyersH24&quot;: 3181,
+    &quot;sellersH24&quot;: 3426,
+    &quot;fdvUsd&quot;: 136692.5019,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-16T03:34:20+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;robinhood_0xd42a491087a15e5afd51feb3606066cc152d2b09&quot;,
+    &quot;networkId&quot;: &quot;robinhood&quot;,
+    &quot;dexId&quot;: &quot;uniswap-v3-robinhood&quot;,
+    &quot;dexName&quot;: &quot;Uniswap V3 (Robinhood)&quot;,
+    &quot;poolName&quot;: &quot;CASHCAT / WETH 0.3%&quot;,
+    &quot;poolAddress&quot;: &quot;0xd42a491087a15e5afd51feb3606066cc152d2b09&quot;,
+    &quot;baseSymbol&quot;: &quot;CASHCAT&quot;,
+    &quot;baseName&quot;: &quot;Cash Cat&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x020bfc650a365f8bb26819deaabf3e21291018b4&quot;,
+    &quot;quoteSymbol&quot;: &quot;WETH&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0494602650304529,
+    &quot;priceChangeH24Pct&quot;: 14.626,
+    &quot;priceChangeH1Pct&quot;: 1.944,
+    &quot;liquidityUsd&quot;: 829413.7388,
+    &quot;volumeH24Usd&quot;: 1037069.1989,
+    &quot;volumeH1Usd&quot;: 40966.4283,
+    &quot;buysH24&quot;: 1636,
+    &quot;sellsH24&quot;: 2302,
+    &quot;buyersH24&quot;: 452,
+    &quot;sellersH24&quot;: 625,
+    &quot;fdvUsd&quot;: 48832494.6618,
+    &quot;marketCapUsd&quot;: 48832494.6618,
+    &quot;poolCreatedAt&quot;: &quot;2026-07-01T19:38:42+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/robinhood/pools/0xd42a491087a15e5afd51feb3606066cc152d2b09&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;pumpswap&quot;,
+    &quot;dexName&quot;: &quot;PumpSwap&quot;,
+    &quot;poolName&quot;: &quot;TWO / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo&quot;,
+    &quot;baseSymbol&quot;: &quot;TWO&quot;,
+    &quot;baseName&quot;: &quot;TwoStrangers&quot;,
+    &quot;baseTokenAddress&quot;: &quot;7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0022760614839324317,
+    &quot;priceChangeH24Pct&quot;: -14.328,
+    &quot;priceChangeH1Pct&quot;: -11.511,
+    &quot;liquidityUsd&quot;: 138961.6953,
+    &quot;volumeH24Usd&quot;: 753516.0522,
+    &quot;volumeH1Usd&quot;: 38991.3039,
+    &quot;buysH24&quot;: 5143,
+    &quot;sellsH24&quot;: 4261,
+    &quot;buyersH24&quot;: 1614,
+    &quot;sellersH24&quot;: 1499,
+    &quot;fdvUsd&quot;: 2172887.216,
+    &quot;marketCapUsd&quot;: 2172887.2229,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-09T12:10:13+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;pumpswap&quot;,
+    &quot;dexName&quot;: &quot;PumpSwap&quot;,
+    &quot;poolName&quot;: &quot;PINO / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD&quot;,
+    &quot;baseSymbol&quot;: &quot;PINO&quot;,
+    &quot;baseName&quot;: &quot;Pino&quot;,
+    &quot;baseTokenAddress&quot;: &quot;6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.004099613207346971,
+    &quot;priceChangeH24Pct&quot;: 145.66,
+    &quot;priceChangeH1Pct&quot;: 3.858,
+    &quot;liquidityUsd&quot;: 156678.1145,
+    &quot;volumeH24Usd&quot;: 1104016.666,
+    &quot;volumeH1Usd&quot;: 84001.5272,
+    &quot;buysH24&quot;: 7751,
+    &quot;sellsH24&quot;: 5843,
+    &quot;buyersH24&quot;: 2694,
+    &quot;sellersH24&quot;: 2176,
+    &quot;fdvUsd&quot;: 3783616.0258,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-09-29T20:03:28+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;pumpswap&quot;,
+    &quot;dexName&quot;: &quot;PumpSwap&quot;,
+    &quot;poolName&quot;: &quot;BROK / AgenC&quot;,
+    &quot;poolAddress&quot;: &quot;GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep&quot;,
+    &quot;baseSymbol&quot;: &quot;BROK&quot;,
+    &quot;baseName&quot;: &quot;Brok&quot;,
+    &quot;baseTokenAddress&quot;: &quot;AhEQuwVHmBufqe9kNpsPah7qUEdAx4kETLD4R4R9pump&quot;,
+    &quot;quoteSymbol&quot;: &quot;AgenC&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0006798181523234435,
+    &quot;priceChangeH24Pct&quot;: -64.762,
+    &quot;priceChangeH1Pct&quot;: -15.329,
+    &quot;liquidityUsd&quot;: 94340.1492,
+    &quot;volumeH24Usd&quot;: 1854471.4522,
+    &quot;volumeH1Usd&quot;: 33454.5629,
+    &quot;buysH24&quot;: 6114,
+    &quot;sellsH24&quot;: 17378,
+    &quot;buyersH24&quot;: 1648,
+    &quot;sellersH24&quot;: 3535,
+    &quot;fdvUsd&quot;: 651680.7791,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-13T20:30:16+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;bsc_0x7f51bbf34156ba802deb0e38b7671dc4fa32041d&quot;,
+    &quot;networkId&quot;: &quot;bsc&quot;,
+    &quot;dexId&quot;: &quot;pancakeswap-v3-bsc&quot;,
+    &quot;dexName&quot;: &quot;Pancakeswap V3 (BSC)&quot;,
+    &quot;poolName&quot;: &quot;$BANANA / WBNB 0.01%&quot;,
+    &quot;poolAddress&quot;: &quot;0x7f51bbf34156ba802deb0e38b7671dc4fa32041d&quot;,
+    &quot;baseSymbol&quot;: &quot;$BANANA&quot;,
+    &quot;baseName&quot;: &quot;Banana For Scale&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x3d4f0513e8a29669b960f9dbca61861548a9a760&quot;,
+    &quot;quoteSymbol&quot;: &quot;WBNB&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.00528463184708449,
+    &quot;priceChangeH24Pct&quot;: 1.181,
+    &quot;priceChangeH1Pct&quot;: 0.995,
+    &quot;liquidityUsd&quot;: 2677679.0287,
+    &quot;volumeH24Usd&quot;: 1229405.4677,
+    &quot;volumeH1Usd&quot;: 59416.6662,
+    &quot;buysH24&quot;: 4806,
+    &quot;sellsH24&quot;: 5640,
+    &quot;buyersH24&quot;: 471,
+    &quot;sellersH24&quot;: 527,
+    &quot;fdvUsd&quot;: 52552155.8635,
+    &quot;marketCapUsd&quot;: 52846318.47,
+    &quot;poolCreatedAt&quot;: &quot;2024-11-18T09:00:01+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/bsc/pools/0x7f51bbf34156ba802deb0e38b7671dc4fa32041d&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;robinhood_0x51b6ca77deae9f17c1d89edfb301ae50053c57a5&quot;,
+    &quot;networkId&quot;: &quot;robinhood&quot;,
+    &quot;dexId&quot;: &quot;ramses-v3-robinhood&quot;,
+    &quot;dexName&quot;: &quot;Ramses V3 (Robinhood)&quot;,
+    &quot;poolName&quot;: &quot;PONS / WETH 1%&quot;,
+    &quot;poolAddress&quot;: &quot;0x51b6ca77deae9f17c1d89edfb301ae50053c57a5&quot;,
+    &quot;baseSymbol&quot;: &quot;PONS&quot;,
+    &quot;baseName&quot;: &quot;Pons&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x39dbed3a2bd333467115de45665cc57f813c4571&quot;,
+    &quot;quoteSymbol&quot;: &quot;WETH&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.144449323373582,
+    &quot;priceChangeH24Pct&quot;: 6.886,
+    &quot;priceChangeH1Pct&quot;: 3.113,
+    &quot;liquidityUsd&quot;: 374604.0064,
+    &quot;volumeH24Usd&quot;: 2385463.8441,
+    &quot;volumeH1Usd&quot;: 156820.7342,
+    &quot;buysH24&quot;: 5418,
+    &quot;sellsH24&quot;: 5575,
+    &quot;buyersH24&quot;: 905,
+    &quot;sellersH24&quot;: 899,
+    &quot;fdvUsd&quot;: 96250417.1288,
+    &quot;marketCapUsd&quot;: 96250786.1417,
+    &quot;poolCreatedAt&quot;: &quot;2026-08-06T21:01:23+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/robinhood/pools/0x51b6ca77deae9f17c1d89edfb301ae50053c57a5&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;ton_EQCaY8Ifl2S6lRBMBJeY35LIuMXPc8JfItWG4tl7lBGrSoR2&quot;,
+    &quot;networkId&quot;: &quot;ton&quot;,
+    &quot;dexId&quot;: &quot;stonfi&quot;,
+    &quot;dexName&quot;: &quot;Ston.fi&quot;,
+    &quot;poolName&quot;: &quot;NOT / TON&quot;,
+    &quot;poolAddress&quot;: &quot;EQCaY8Ifl2S6lRBMBJeY35LIuMXPc8JfItWG4tl7lBGrSoR2&quot;,
+    &quot;baseSymbol&quot;: &quot;NOT&quot;,
+    &quot;baseName&quot;: &quot;Notcoin&quot;,
+    &quot;baseTokenAddress&quot;: &quot;EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT&quot;,
+    &quot;quoteSymbol&quot;: &quot;TON&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.00031752820216326,
+    &quot;priceChangeH24Pct&quot;: 47.536,
+    &quot;priceChangeH1Pct&quot;: -0.31,
+    &quot;liquidityUsd&quot;: 150241.9703,
+    &quot;volumeH24Usd&quot;: 201019.0444,
+    &quot;volumeH1Usd&quot;: 1762.5448,
+    &quot;buysH24&quot;: 709,
+    &quot;sellsH24&quot;: 672,
+    &quot;buyersH24&quot;: 144,
+    &quot;sellersH24&quot;: 187,
+    &quot;fdvUsd&quot;: 32531589.578,
+    &quot;marketCapUsd&quot;: 31571624.6143,
+    &quot;poolCreatedAt&quot;: &quot;2024-05-15T21:33:18+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/ton/pools/EQCaY8Ifl2S6lRBMBJeY35LIuMXPc8JfItWG4tl7lBGrSoR2&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;robinhood_0x714442e9a611f8561a7df108d6d925132937cfb8&quot;,
+    &quot;networkId&quot;: &quot;robinhood&quot;,
+    &quot;dexId&quot;: &quot;uniswap-v3-robinhood&quot;,
+    &quot;dexName&quot;: &quot;Uniswap V3 (Robinhood)&quot;,
+    &quot;poolName&quot;: &quot;CHUMP / WETH 1%&quot;,
+    &quot;poolAddress&quot;: &quot;0x714442e9a611f8561a7df108d6d925132937cfb8&quot;,
+    &quot;baseSymbol&quot;: &quot;CHUMP&quot;,
+    &quot;baseName&quot;: &quot;Chump Coin&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x0e0d2c89a5a019fe1cf762e5e33187631dacc21b&quot;,
+    &quot;quoteSymbol&quot;: &quot;WETH&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.00186858094744388,
+    &quot;priceChangeH24Pct&quot;: -8.533,
+    &quot;priceChangeH1Pct&quot;: -6.817,
+    &quot;liquidityUsd&quot;: 236685.3242,
+    &quot;volumeH24Usd&quot;: 329116.5176,
+    &quot;volumeH1Usd&quot;: 21783.0607,
+    &quot;buysH24&quot;: 663,
+    &quot;sellsH24&quot;: 725,
+    &quot;buyersH24&quot;: 120,
+    &quot;sellersH24&quot;: 117,
+    &quot;fdvUsd&quot;: 1868580.9254,
+    &quot;marketCapUsd&quot;: 1868580.947,
+    &quot;poolCreatedAt&quot;: &quot;2026-07-31T01:44:31+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/robinhood/pools/0x714442e9a611f8561a7df108d6d925132937cfb8&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;base_0x2d6474a460ac27ffc6cb262243173ac25036c44e3c81113ed786cec7a970814c&quot;,
+    &quot;networkId&quot;: &quot;base&quot;,
+    &quot;dexId&quot;: &quot;bankr&quot;,
+    &quot;dexName&quot;: &quot;Bankr&quot;,
+    &quot;poolName&quot;: &quot;SETZ / WETH&quot;,
+    &quot;poolAddress&quot;: &quot;0x2d6474a460ac27ffc6cb262243173ac25036c44e3c81113ed786cec7a970814c&quot;,
+    &quot;baseSymbol&quot;: &quot;SETZ&quot;,
+    &quot;baseName&quot;: &quot;SETZ&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x020eaeee24bcad37cb9a01aa1f8c591c47341ba3&quot;,
+    &quot;quoteSymbol&quot;: &quot;WETH&quot;,
+    &quot;baseTokenPriceUsd&quot;: 2.13090032100666e-06,
+    &quot;priceChangeH24Pct&quot;: 302.226,
+    &quot;priceChangeH1Pct&quot;: -15.39,
+    &quot;liquidityUsd&quot;: 84746.4832,
+    &quot;volumeH24Usd&quot;: 389766.9491,
+    &quot;volumeH1Usd&quot;: 4472.3106,
+    &quot;buysH24&quot;: 2301,
+    &quot;sellsH24&quot;: 3639,
+    &quot;buyersH24&quot;: 551,
+    &quot;sellersH24&quot;: 550,
+    &quot;fdvUsd&quot;: 213006.8957,
+    &quot;marketCapUsd&quot;: 188579.6583,
+    &quot;poolCreatedAt&quot;: &quot;2026-09-01T16:56:31+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/base/pools/0x2d6474a460ac27ffc6cb262243173ac25036c44e3c81113ed786cec7a970814c&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;meteora&quot;,
+    &quot;dexName&quot;: &quot;Meteora&quot;,
+    &quot;poolName&quot;: &quot;SKYNET / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo&quot;,
+    &quot;baseSymbol&quot;: &quot;SKYNET&quot;,
+    &quot;baseName&quot;: &quot;Skynet&quot;,
+    &quot;baseTokenAddress&quot;: &quot;2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0023888054168496554,
+    &quot;priceChangeH24Pct&quot;: 35.148,
+    &quot;priceChangeH1Pct&quot;: -1.552,
+    &quot;liquidityUsd&quot;: 107672.7089,
+    &quot;volumeH24Usd&quot;: 488056.8038,
+    &quot;volumeH1Usd&quot;: 11861.8591,
+    &quot;buysH24&quot;: 2834,
+    &quot;sellsH24&quot;: 2601,
+    &quot;buyersH24&quot;: 1099,
+    &quot;sellersH24&quot;: 1163,
+    &quot;fdvUsd&quot;: 2379891.089,
+    &quot;marketCapUsd&quot;: null,
+    &quot;poolCreatedAt&quot;: &quot;2026-12-14T23:02:00+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;solana_A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq&quot;,
+    &quot;networkId&quot;: &quot;solana&quot;,
+    &quot;dexId&quot;: &quot;pumpswap&quot;,
+    &quot;dexName&quot;: &quot;PumpSwap&quot;,
+    &quot;poolName&quot;: &quot;Punch / SOL&quot;,
+    &quot;poolAddress&quot;: &quot;A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq&quot;,
+    &quot;baseSymbol&quot;: &quot;Punch&quot;,
+    &quot;baseName&quot;: &quot;パンチ&quot;,
+    &quot;baseTokenAddress&quot;: &quot;NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump&quot;,
+    &quot;quoteSymbol&quot;: &quot;SOL&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0009116852967334439,
+    &quot;priceChangeH24Pct&quot;: -5.282,
+    &quot;priceChangeH1Pct&quot;: 0.11,
+    &quot;liquidityUsd&quot;: 215807.2841,
+    &quot;volumeH24Usd&quot;: 358838.9436,
+    &quot;volumeH1Usd&quot;: 15111.0101,
+    &quot;buysH24&quot;: 2091,
+    &quot;sellsH24&quot;: 1820,
+    &quot;buyersH24&quot;: 814,
+    &quot;sellersH24&quot;: 807,
+    &quot;fdvUsd&quot;: 911375.8847,
+    &quot;marketCapUsd&quot;: 911375.8866,
+    &quot;poolCreatedAt&quot;: &quot;2026-02-05T09:01:05+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/solana/pools/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;bsc_0x00b4bbb4eb17154b28642f2d42f45e2f5d226f3b7d89216e8bfb8f55a0884538&quot;,
+    &quot;networkId&quot;: &quot;bsc&quot;,
+    &quot;dexId&quot;: &quot;pancakeswap-infinity-clmm&quot;,
+    &quot;dexName&quot;: &quot;Pancakeswap Infinity (CLMM)&quot;,
+    &quot;poolName&quot;: &quot;POWER / USDT 0.007%&quot;,
+    &quot;poolAddress&quot;: &quot;0x00b4bbb4eb17154b28642f2d42f45e2f5d226f3b7d89216e8bfb8f55a0884538&quot;,
+    &quot;baseSymbol&quot;: &quot;POWER&quot;,
+    &quot;baseName&quot;: &quot;Power&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x9dc44ae5be187eca9e2a67e33f27a4c91cea1223&quot;,
+    &quot;quoteSymbol&quot;: &quot;USDT&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.130668113688033,
+    &quot;priceChangeH24Pct&quot;: 4.897,
+    &quot;priceChangeH1Pct&quot;: -4.036,
+    &quot;liquidityUsd&quot;: 553630.4776,
+    &quot;volumeH24Usd&quot;: 20095359.359,
+    &quot;volumeH1Usd&quot;: 453579.5924,
+    &quot;buysH24&quot;: 92125,
+    &quot;sellsH24&quot;: 107343,
+    &quot;buyersH24&quot;: 3872,
+    &quot;sellersH24&quot;: 3500,
+    &quot;fdvUsd&quot;: 9558142.5084,
+    &quot;marketCapUsd&quot;: 27440303.877,
+    &quot;poolCreatedAt&quot;: &quot;2025-12-04T10:12:35+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/bsc/pools/0x00b4bbb4eb17154b28642f2d42f45e2f5d226f3b7d89216e8bfb8f55a0884538&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  },
+  {
+    &quot;poolId&quot;: &quot;bsc_0xe85bc115847d7106b6335d067c6d2cf9b837ce50626a1df3f01d0012681a5db4&quot;,
+    &quot;networkId&quot;: &quot;bsc&quot;,
+    &quot;dexId&quot;: &quot;pancakeswap-infinity-clmm&quot;,
+    &quot;dexName&quot;: &quot;Pancakeswap Infinity (CLMM)&quot;,
+    &quot;poolName&quot;: &quot;BASED / USDT 0.007%&quot;,
+    &quot;poolAddress&quot;: &quot;0xe85bc115847d7106b6335d067c6d2cf9b837ce50626a1df3f01d0012681a5db4&quot;,
+    &quot;baseSymbol&quot;: &quot;BASED&quot;,
+    &quot;baseName&quot;: &quot;Based Token&quot;,
+    &quot;baseTokenAddress&quot;: &quot;0x1d28d989f9e3ccb8b15d0cec601734514f958e4d&quot;,
+    &quot;quoteSymbol&quot;: &quot;USDT&quot;,
+    &quot;baseTokenPriceUsd&quot;: 0.0561847933577942,
+    &quot;priceChangeH24Pct&quot;: 7.694,
+    &quot;priceChangeH1Pct&quot;: -0.215,
+    &quot;liquidityUsd&quot;: 1021897.7832,
+    &quot;volumeH24Usd&quot;: 13530446.1143,
+    &quot;volumeH1Usd&quot;: 205549.3158,
+    &quot;buysH24&quot;: 25421,
+    &quot;sellsH24&quot;: 30119,
+    &quot;buyersH24&quot;: 878,
+    &quot;sellersH24&quot;: 925,
+    &quot;fdvUsd&quot;: 5569664.3458,
+    &quot;marketCapUsd&quot;: 13203426.4396,
+    &quot;poolCreatedAt&quot;: &quot;2026-03-28T08:11:40+00:00&quot;,
+    &quot;geckoterminalUrl&quot;: &quot;https://www.geckoterminal.com/bsc/pools/0xe85bc115847d7106b6335d067c6d2cf9b837ce50626a1df3f01d0012681a5db4&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T17:27:05.846638+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/geckoterminal-dex-pools</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~geckoterminal-dex-pools/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;mode&quot;: &quot;TRENDING&quot;, &quot;network&quot;: &quot;ALL&quot;, &quot;minLiquidityUsd&quot;: 1000, &quot;minVolume24hUsd&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;mode&quot;: &quot;TRENDING&quot;,
+  &quot;network&quot;: &quot;ALL&quot;,
+  &quot;minLiquidityUsd&quot;: 1000,
+  &quot;minVolume24hUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/geckoterminal-dex-pools&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;mode&quot;: &quot;TRENDING&quot;,
+  &quot;network&quot;: &quot;ALL&quot;,
+  &quot;minLiquidityUsd&quot;: 1000,
+  &quot;minVolume24hUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/geckoterminal-dex-pools&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~geckoterminal-dex-pools/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;mode&quot;: &quot;TRENDING&quot;,
+  &quot;network&quot;: &quot;ALL&quot;,
+  &quot;minLiquidityUsd&quot;: 1000,
+  &quot;minVolume24hUsd&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run geckoterminal-dex-pools&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~geckoterminal-dex-pools/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;mode&quot;: &quot;TRENDING&quot;,
+      &quot;network&quot;: &quot;ALL&quot;,
+      &quot;minLiquidityUsd&quot;: 1000,
+      &quot;minVolume24hUsd&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/geckoterminal-dex-pools&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>geckoterminal-dex-pools</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">mode</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="TRENDING">TRENDING</td><td>GeckoTerminal API v2 pool endpoint mode: &#x27;TRENDING&#x27; fetches trending DEX pools, &#x27;TOP_POOLS&#x27; extracts top liquidity/volume pools, and &#x27;NEW_POOLS&#x27; captures newly created on-chain pools.</td></tr>
+<tr><td class="cell-mono">network</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL">ALL</td><td>Target GeckoTerminal blockchain network slug or &#x27;ALL&#x27; to query cross-network trending/new pools (and Solana, Ethereum, Base for TOP_POOLS).</td></tr>
+<tr><td class="cell-mono">minLiquidityUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1000">1000</td><td>Minimum pool reserve liquidity in USD (0 to 100,000,000,000). Set to 0 to include newly launched pools of any liquidity tier.</td></tr>
+<tr><td class="cell-mono">minVolume24hUsd</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum 24-hour trading volume in USD (0 to 100,000,000,000). Set to 0 to include all volume tiers.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized GeckoTerminal DEX pool records to extract and push to the dataset (1 to 200).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized GeckoTerminal DEX pool record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does GeckoTerminal Multi-Chain DEX Trending Pools API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect GeckoTerminal Multi-Chain DEX Trending Pools API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/geckoterminal-dex-pools straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with GeckoTerminal Multi-Chain DEX Trending Pools API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/geckoterminal-dex-pools" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 82 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="dexscreener-token-pools.html">DexScreener Live DEX Liquidity, Volume &amp; Token API</a></h3>
+    <p>Extract real-time DEX token pools, liquidity, 24h volume, buys/sells, price changes, FDV, and top boosted tokens across Solana, Base, Ethereum, Arbitrum, and 50+ chains via the official DexScreener REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="dexscreener-token-pools.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/dexscreener-token-pools" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-protocols-tvl.html">DefiLlama DeFi Protocols TVL, Chains &amp; Audits API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1h/1d/7d flows, market caps, multi-chain deployments, audit counts and links, listing dates, and Twitter handles across 9,000+ protocols via the official DefiLlama Protocols REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-protocols-tvl.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-protocols-tvl" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Web3 &amp; Social</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="defillama-yields-tvl-intel.html">DefiLlama DeFi Protocols TVL &amp; Yield Pools API</a></h3>
+    <p>Extract live DeFi protocol TVL, 1d/7d flows, audit counts, and cross-chain yield pool APY intelligence (base/reward yields, IL risk, stablecoin pools) directly from the official DefiLlama public JSON APIs with zero API keys.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="defillama-yields-tvl-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/defillama-yields-tvl-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 82 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "poolId": "eth_0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2",
+    "networkId": "eth",
+    "dexId": "uniswap-v4-ethereum",
+    "dexName": "Uniswap V4 (Ethereum)",
+    "poolName": "BROK / ETH",
+    "poolAddress": "0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2",
+    "baseSymbol": "BROK",
+    "baseName": "Brok",
+    "baseTokenAddress": "0xbc251340d491cc0750afe3bfa032b0ae500551d9",
+    "quoteSymbol": "ETH",
+    "baseTokenPriceUsd": 0.0159015359946882,
+    "priceChangeH24Pct": 295.476,
+    "priceChangeH1Pct": -11.14,
+    "liquidityUsd": 308225.2425,
+    "volumeH24Usd": 4411136.8636,
+    "volumeH1Usd": 12085.1366,
+    "buysH24": 2975,
+    "sellsH24": 1268,
+    "buyersH24": 939,
+    "sellersH24": 202,
+    "fdvUsd": 15800406.627,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-12-16T02:27:35+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/eth/pools/0xeb6019a6dcc0d38e0e0ad8b92912f6e132e689184a2a0624219448ce13ccf4e2",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "eth_0xb16ad766050a84ea0ca489ab8311d12f910609551af4fd56feb392831d178251",
+    "networkId": "eth",
+    "dexId": "uniswap-v4-ethereum",
+    "dexName": "Uniswap V4 (Ethereum)",
+    "poolName": "Ether / ETH",
+    "poolAddress": "0xb16ad766050a84ea0ca489ab8311d12f910609551af4fd56feb392831d178251",
+    "baseSymbol": "Ether",
+    "baseName": "Ether mini",
+    "baseTokenAddress": "0x37119f639a4ffd8d8db0328cc23e8623713b0b82",
+    "quoteSymbol": "ETH",
+    "baseTokenPriceUsd": 0.00128252875800844,
+    "priceChangeH24Pct": 39773.297,
+    "priceChangeH1Pct": -2.745,
+    "liquidityUsd": 86347.2439,
+    "volumeH24Usd": 1134054.7587,
+    "volumeH1Usd": 10265.2181,
+    "buysH24": 1797,
+    "sellsH24": 689,
+    "buyersH24": 715,
+    "sellersH24": 186,
+    "fdvUsd": 1281804.9949,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-12-16T16:56:59+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/eth/pools/0xb16ad766050a84ea0ca489ab8311d12f910609551af4fd56feb392831d178251",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1",
+    "networkId": "solana",
+    "dexId": "pumpswap",
+    "dexName": "PumpSwap",
+    "poolName": "AgenC / SOL",
+    "poolAddress": "BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1",
+    "baseSymbol": "AgenC",
+    "baseName": "AgenC",
+    "baseTokenAddress": "5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.002981844017756932,
+    "priceChangeH24Pct": -46.467,
+    "priceChangeH1Pct": -4.093,
+    "liquidityUsd": 218057.2417,
+    "volumeH24Usd": 4037021.632,
+    "volumeH1Usd": 66128.9895,
+    "buysH24": 54385,
+    "sellsH24": 24018,
+    "buyersH24": 8634,
+    "sellersH24": 6510,
+    "fdvUsd": 2967454.3488,
+    "marketCapUsd": 2967455.2424,
+    "poolCreatedAt": "2026-05-01T00:05:27+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq",
+    "networkId": "solana",
+    "dexId": "raydium",
+    "dexName": "Raydium",
+    "poolName": "jellyjelly / SOL",
+    "poolAddress": "3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq",
+    "baseSymbol": "jellyjelly",
+    "baseName": "jelly-my-jelly",
+    "baseTokenAddress": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.07284592592018763,
+    "priceChangeH24Pct": 9.341,
+    "priceChangeH1Pct": 1.021,
+    "liquidityUsd": 4359152.9655,
+    "volumeH24Usd": 3092164.3137,
+    "volumeH1Usd": 496611.3932,
+    "buysH24": 8643,
+    "sellsH24": 9719,
+    "buyersH24": 214,
+    "sellersH24": 265,
+    "fdvUsd": 72617443.7888,
+    "marketCapUsd": 72619849.8041,
+    "poolCreatedAt": "2026-05-01T00:01:50+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n",
+    "networkId": "solana",
+    "dexId": "raydium",
+    "dexName": "Raydium",
+    "poolName": "NOAH / SOL",
+    "poolAddress": "CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n",
+    "baseSymbol": "NOAH",
+    "baseName": "TryNoah.ai",
+    "baseTokenAddress": "5ncjxroYnJJ9DaXQA3gCNRCVDx6XgdioHb1BCXxrcMYt",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.0022166887252511626,
+    "priceChangeH24Pct": 9782.07,
+    "priceChangeH1Pct": -11.997,
+    "liquidityUsd": 154037.1091,
+    "volumeH24Usd": 2582110.3715,
+    "volumeH1Usd": 44233.2473,
+    "buysH24": 10801,
+    "sellsH24": 8689,
+    "buyersH24": 2887,
+    "sellersH24": 2411,
+    "fdvUsd": 2216682.8055,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-12-16T18:41:21+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "bsc_0x8d23f1230c18b8a6e2c7fd5f74fb5b11e3c023018438328022278fd8cd015263",
+    "networkId": "bsc",
+    "dexId": "pancakeswap-infinity-clmm",
+    "dexName": "Pancakeswap Infinity (CLMM)",
+    "poolName": "CLO / USDT 0.007%",
+    "poolAddress": "0x8d23f1230c18b8a6e2c7fd5f74fb5b11e3c023018438328022278fd8cd015263",
+    "baseSymbol": "CLO",
+    "baseName": "Yei Finance",
+    "baseTokenAddress": "0x81d3a238b02827f62b9f390f947d36d4a5bf89d2",
+    "quoteSymbol": "USDT",
+    "baseTokenPriceUsd": 0.0546872624683064,
+    "priceChangeH24Pct": -18.298,
+    "priceChangeH1Pct": 2.394,
+    "liquidityUsd": 925855.9631,
+    "volumeH24Usd": 20471630.8451,
+    "volumeH1Usd": 452171.2769,
+    "buysH24": 56885,
+    "sellsH24": 65903,
+    "buyersH24": 1207,
+    "sellersH24": 1203,
+    "fdvUsd": 13860176.333,
+    "marketCapUsd": 21817179.52,
+    "poolCreatedAt": "2025-10-13T07:20:11+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/bsc/pools/0x8d23f1230c18b8a6e2c7fd5f74fb5b11e3c023018438328022278fd8cd015263",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw",
+    "networkId": "solana",
+    "dexId": "pumpswap",
+    "dexName": "PumpSwap",
+    "poolName": "Achi / SOL",
+    "poolAddress": "FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw",
+    "baseSymbol": "Achi",
+    "baseName": "Achi",
+    "baseTokenAddress": "7vyEg5W8vQhk9fnu6TzXvTfmSncfdiWKjVWFxB4Fpump",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.0001402539403623116,
+    "priceChangeH24Pct": -40.361,
+    "priceChangeH1Pct": -6.021,
+    "liquidityUsd": 29327.9025,
+    "volumeH24Usd": 805504.5469,
+    "volumeH1Usd": 9794.5792,
+    "buysH24": 19487,
+    "sellsH24": 15116,
+    "buyersH24": 3181,
+    "sellersH24": 3426,
+    "fdvUsd": 136692.5019,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-12-16T03:34:20+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "robinhood_0xd42a491087a15e5afd51feb3606066cc152d2b09",
+    "networkId": "robinhood",
+    "dexId": "uniswap-v3-robinhood",
+    "dexName": "Uniswap V3 (Robinhood)",
+    "poolName": "CASHCAT / WETH 0.3%",
+    "poolAddress": "0xd42a491087a15e5afd51feb3606066cc152d2b09",
+    "baseSymbol": "CASHCAT",
+    "baseName": "Cash Cat",
+    "baseTokenAddress": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+    "quoteSymbol": "WETH",
+    "baseTokenPriceUsd": 0.0494602650304529,
+    "priceChangeH24Pct": 14.626,
+    "priceChangeH1Pct": 1.944,
+    "liquidityUsd": 829413.7388,
+    "volumeH24Usd": 1037069.1989,
+    "volumeH1Usd": 40966.4283,
+    "buysH24": 1636,
+    "sellsH24": 2302,
+    "buyersH24": 452,
+    "sellersH24": 625,
+    "fdvUsd": 48832494.6618,
+    "marketCapUsd": 48832494.6618,
+    "poolCreatedAt": "2026-07-01T19:38:42+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/robinhood/pools/0xd42a491087a15e5afd51feb3606066cc152d2b09",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+    "networkId": "solana",
+    "dexId": "pumpswap",
+    "dexName": "PumpSwap",
+    "poolName": "TWO / SOL",
+    "poolAddress": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+    "baseSymbol": "TWO",
+    "baseName": "TwoStrangers",
+    "baseTokenAddress": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.0022760614839324317,
+    "priceChangeH24Pct": -14.328,
+    "priceChangeH1Pct": -11.511,
+    "liquidityUsd": 138961.6953,
+    "volumeH24Usd": 753516.0522,
+    "volumeH1Usd": 38991.3039,
+    "buysH24": 5143,
+    "sellsH24": 4261,
+    "buyersH24": 1614,
+    "sellersH24": 1499,
+    "fdvUsd": 2172887.216,
+    "marketCapUsd": 2172887.2229,
+    "poolCreatedAt": "2026-12-09T12:10:13+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD",
+    "networkId": "solana",
+    "dexId": "pumpswap",
+    "dexName": "PumpSwap",
+    "poolName": "PINO / SOL",
+    "poolAddress": "BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD",
+    "baseSymbol": "PINO",
+    "baseName": "Pino",
+    "baseTokenAddress": "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.004099613207346971,
+    "priceChangeH24Pct": 145.66,
+    "priceChangeH1Pct": 3.858,
+    "liquidityUsd": 156678.1145,
+    "volumeH24Usd": 1104016.666,
+    "volumeH1Usd": 84001.5272,
+    "buysH24": 7751,
+    "sellsH24": 5843,
+    "buyersH24": 2694,
+    "sellersH24": 2176,
+    "fdvUsd": 3783616.0258,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-09-29T20:03:28+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep",
+    "networkId": "solana",
+    "dexId": "pumpswap",
+    "dexName": "PumpSwap",
+    "poolName": "BROK / AgenC",
+    "poolAddress": "GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep",
+    "baseSymbol": "BROK",
+    "baseName": "Brok",
+    "baseTokenAddress": "AhEQuwVHmBufqe9kNpsPah7qUEdAx4kETLD4R4R9pump",
+    "quoteSymbol": "AgenC",
+    "baseTokenPriceUsd": 0.0006798181523234435,
+    "priceChangeH24Pct": -64.762,
+    "priceChangeH1Pct": -15.329,
+    "liquidityUsd": 94340.1492,
+    "volumeH24Usd": 1854471.4522,
+    "volumeH1Usd": 33454.5629,
+    "buysH24": 6114,
+    "sellsH24": 17378,
+    "buyersH24": 1648,
+    "sellersH24": 3535,
+    "fdvUsd": 651680.7791,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-12-13T20:30:16+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "bsc_0x7f51bbf34156ba802deb0e38b7671dc4fa32041d",
+    "networkId": "bsc",
+    "dexId": "pancakeswap-v3-bsc",
+    "dexName": "Pancakeswap V3 (BSC)",
+    "poolName": "$BANANA / WBNB 0.01%",
+    "poolAddress": "0x7f51bbf34156ba802deb0e38b7671dc4fa32041d",
+    "baseSymbol": "$BANANA",
+    "baseName": "Banana For Scale",
+    "baseTokenAddress": "0x3d4f0513e8a29669b960f9dbca61861548a9a760",
+    "quoteSymbol": "WBNB",
+    "baseTokenPriceUsd": 0.00528463184708449,
+    "priceChangeH24Pct": 1.181,
+    "priceChangeH1Pct": 0.995,
+    "liquidityUsd": 2677679.0287,
+    "volumeH24Usd": 1229405.4677,
+    "volumeH1Usd": 59416.6662,
+    "buysH24": 4806,
+    "sellsH24": 5640,
+    "buyersH24": 471,
+    "sellersH24": 527,
+    "fdvUsd": 52552155.8635,
+    "marketCapUsd": 52846318.47,
+    "poolCreatedAt": "2024-11-18T09:00:01+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/bsc/pools/0x7f51bbf34156ba802deb0e38b7671dc4fa32041d",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "robinhood_0x51b6ca77deae9f17c1d89edfb301ae50053c57a5",
+    "networkId": "robinhood",
+    "dexId": "ramses-v3-robinhood",
+    "dexName": "Ramses V3 (Robinhood)",
+    "poolName": "PONS / WETH 1%",
+    "poolAddress": "0x51b6ca77deae9f17c1d89edfb301ae50053c57a5",
+    "baseSymbol": "PONS",
+    "baseName": "Pons",
+    "baseTokenAddress": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+    "quoteSymbol": "WETH",
+    "baseTokenPriceUsd": 0.144449323373582,
+    "priceChangeH24Pct": 6.886,
+    "priceChangeH1Pct": 3.113,
+    "liquidityUsd": 374604.0064,
+    "volumeH24Usd": 2385463.8441,
+    "volumeH1Usd": 156820.7342,
+    "buysH24": 5418,
+    "sellsH24": 5575,
+    "buyersH24": 905,
+    "sellersH24": 899,
+    "fdvUsd": 96250417.1288,
+    "marketCapUsd": 96250786.1417,
+    "poolCreatedAt": "2026-08-06T21:01:23+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/robinhood/pools/0x51b6ca77deae9f17c1d89edfb301ae50053c57a5",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "ton_EQCaY8Ifl2S6lRBMBJeY35LIuMXPc8JfItWG4tl7lBGrSoR2",
+    "networkId": "ton",
+    "dexId": "stonfi",
+    "dexName": "Ston.fi",
+    "poolName": "NOT / TON",
+    "poolAddress": "EQCaY8Ifl2S6lRBMBJeY35LIuMXPc8JfItWG4tl7lBGrSoR2",
+    "baseSymbol": "NOT",
+    "baseName": "Notcoin",
+    "baseTokenAddress": "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT",
+    "quoteSymbol": "TON",
+    "baseTokenPriceUsd": 0.00031752820216326,
+    "priceChangeH24Pct": 47.536,
+    "priceChangeH1Pct": -0.31,
+    "liquidityUsd": 150241.9703,
+    "volumeH24Usd": 201019.0444,
+    "volumeH1Usd": 1762.5448,
+    "buysH24": 709,
+    "sellsH24": 672,
+    "buyersH24": 144,
+    "sellersH24": 187,
+    "fdvUsd": 32531589.578,
+    "marketCapUsd": 31571624.6143,
+    "poolCreatedAt": "2024-05-15T21:33:18+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/ton/pools/EQCaY8Ifl2S6lRBMBJeY35LIuMXPc8JfItWG4tl7lBGrSoR2",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "robinhood_0x714442e9a611f8561a7df108d6d925132937cfb8",
+    "networkId": "robinhood",
+    "dexId": "uniswap-v3-robinhood",
+    "dexName": "Uniswap V3 (Robinhood)",
+    "poolName": "CHUMP / WETH 1%",
+    "poolAddress": "0x714442e9a611f8561a7df108d6d925132937cfb8",
+    "baseSymbol": "CHUMP",
+    "baseName": "Chump Coin",
+    "baseTokenAddress": "0x0e0d2c89a5a019fe1cf762e5e33187631dacc21b",
+    "quoteSymbol": "WETH",
+    "baseTokenPriceUsd": 0.00186858094744388,
+    "priceChangeH24Pct": -8.533,
+    "priceChangeH1Pct": -6.817,
+    "liquidityUsd": 236685.3242,
+    "volumeH24Usd": 329116.5176,
+    "volumeH1Usd": 21783.0607,
+    "buysH24": 663,
+    "sellsH24": 725,
+    "buyersH24": 120,
+    "sellersH24": 117,
+    "fdvUsd": 1868580.9254,
+    "marketCapUsd": 1868580.947,
+    "poolCreatedAt": "2026-07-31T01:44:31+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/robinhood/pools/0x714442e9a611f8561a7df108d6d925132937cfb8",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "base_0x2d6474a460ac27ffc6cb262243173ac25036c44e3c81113ed786cec7a970814c",
+    "networkId": "base",
+    "dexId": "bankr",
+    "dexName": "Bankr",
+    "poolName": "SETZ / WETH",
+    "poolAddress": "0x2d6474a460ac27ffc6cb262243173ac25036c44e3c81113ed786cec7a970814c",
+    "baseSymbol": "SETZ",
+    "baseName": "SETZ",
+    "baseTokenAddress": "0x020eaeee24bcad37cb9a01aa1f8c591c47341ba3",
+    "quoteSymbol": "WETH",
+    "baseTokenPriceUsd": 2.13090032100666e-06,
+    "priceChangeH24Pct": 302.226,
+    "priceChangeH1Pct": -15.39,
+    "liquidityUsd": 84746.4832,
+    "volumeH24Usd": 389766.9491,
+    "volumeH1Usd": 4472.3106,
+    "buysH24": 2301,
+    "sellsH24": 3639,
+    "buyersH24": 551,
+    "sellersH24": 550,
+    "fdvUsd": 213006.8957,
+    "marketCapUsd": 188579.6583,
+    "poolCreatedAt": "2026-09-01T16:56:31+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/base/pools/0x2d6474a460ac27ffc6cb262243173ac25036c44e3c81113ed786cec7a970814c",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo",
+    "networkId": "solana",
+    "dexId": "meteora",
+    "dexName": "Meteora",
+    "poolName": "SKYNET / SOL",
+    "poolAddress": "EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo",
+    "baseSymbol": "SKYNET",
+    "baseName": "Skynet",
+    "baseTokenAddress": "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.0023888054168496554,
+    "priceChangeH24Pct": 35.148,
+    "priceChangeH1Pct": -1.552,
+    "liquidityUsd": 107672.7089,
+    "volumeH24Usd": 488056.8038,
+    "volumeH1Usd": 11861.8591,
+    "buysH24": 2834,
+    "sellsH24": 2601,
+    "buyersH24": 1099,
+    "sellersH24": 1163,
+    "fdvUsd": 2379891.089,
+    "marketCapUsd": null,
+    "poolCreatedAt": "2026-12-14T23:02:00+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "solana_A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+    "networkId": "solana",
+    "dexId": "pumpswap",
+    "dexName": "PumpSwap",
+    "poolName": "Punch / SOL",
+    "poolAddress": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+    "baseSymbol": "Punch",
+    "baseName": "パンチ",
+    "baseTokenAddress": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+    "quoteSymbol": "SOL",
+    "baseTokenPriceUsd": 0.0009116852967334439,
+    "priceChangeH24Pct": -5.282,
+    "priceChangeH1Pct": 0.11,
+    "liquidityUsd": 215807.2841,
+    "volumeH24Usd": 358838.9436,
+    "volumeH1Usd": 15111.0101,
+    "buysH24": 2091,
+    "sellsH24": 1820,
+    "buyersH24": 814,
+    "sellersH24": 807,
+    "fdvUsd": 911375.8847,
+    "marketCapUsd": 911375.8866,
+    "poolCreatedAt": "2026-02-05T09:01:05+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/pools/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "bsc_0x00b4bbb4eb17154b28642f2d42f45e2f5d226f3b7d89216e8bfb8f55a0884538",
+    "networkId": "bsc",
+    "dexId": "pancakeswap-infinity-clmm",
+    "dexName": "Pancakeswap Infinity (CLMM)",
+    "poolName": "POWER / USDT 0.007%",
+    "poolAddress": "0x00b4bbb4eb17154b28642f2d42f45e2f5d226f3b7d89216e8bfb8f55a0884538",
+    "baseSymbol": "POWER",
+    "baseName": "Power",
+    "baseTokenAddress": "0x9dc44ae5be187eca9e2a67e33f27a4c91cea1223",
+    "quoteSymbol": "USDT",
+    "baseTokenPriceUsd": 0.130668113688033,
+    "priceChangeH24Pct": 4.897,
+    "priceChangeH1Pct": -4.036,
+    "liquidityUsd": 553630.4776,
+    "volumeH24Usd": 20095359.359,
+    "volumeH1Usd": 453579.5924,
+    "buysH24": 92125,
+    "sellsH24": 107343,
+    "buyersH24": 3872,
+    "sellersH24": 3500,
+    "fdvUsd": 9558142.5084,
+    "marketCapUsd": 27440303.877,
+    "poolCreatedAt": "2025-12-04T10:12:35+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/bsc/pools/0x00b4bbb4eb17154b28642f2d42f45e2f5d226f3b7d89216e8bfb8f55a0884538",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  },
+  {
+    "poolId": "bsc_0xe85bc115847d7106b6335d067c6d2cf9b837ce50626a1df3f01d0012681a5db4",
+    "networkId": "bsc",
+    "dexId": "pancakeswap-infinity-clmm",
+    "dexName": "Pancakeswap Infinity (CLMM)",
+    "poolName": "BASED / USDT 0.007%",
+    "poolAddress": "0xe85bc115847d7106b6335d067c6d2cf9b837ce50626a1df3f01d0012681a5db4",
+    "baseSymbol": "BASED",
+    "baseName": "Based Token",
+    "baseTokenAddress": "0x1d28d989f9e3ccb8b15d0cec601734514f958e4d",
+    "quoteSymbol": "USDT",
+    "baseTokenPriceUsd": 0.0561847933577942,
+    "priceChangeH24Pct": 7.694,
+    "priceChangeH1Pct": -0.215,
+    "liquidityUsd": 1021897.7832,
+    "volumeH24Usd": 13530446.1143,
+    "volumeH1Usd": 205549.3158,
+    "buysH24": 25421,
+    "sellsH24": 30119,
+    "buyersH24": 878,
+    "sellersH24": 925,
+    "fdvUsd": 5569664.3458,
+    "marketCapUsd": 13203426.4396,
+    "poolCreatedAt": "2026-03-28T08:11:40+00:00",
+    "geckoterminalUrl": "https://www.geckoterminal.com/bsc/pools/0xe85bc115847d7106b6335d067c6d2cf9b837ce50626a1df3f01d0012681a5db4",
+    "scrapedAt": "2026-12-17T17:27:05.846638+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'geckoterminal-dex-pools-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

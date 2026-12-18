@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USGS Global Seismic &amp; Catastrophe Underwriting API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/usgs-earthquakes-catastrophe.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="USGS Global Seismic &amp; Catastrophe Underwriting API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/usgs-earthquakes-catastrophe.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="USGS Global Seismic &amp; Catastrophe Underwriting API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "USGS Global Seismic & Catastrophe Underwriting API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/usgs-earthquakes-catastrophe.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does USGS Global Seismic & Catastrophe Underwriting API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect USGS Global Seismic & Catastrophe Underwriting API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/usgs-earthquakes-catastrophe straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">61 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>usgs-earthquakes-catastrophe</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">USGS Global Seismic &amp; Catastrophe Underwriting API</h1>
+      <p class="hero-subtitle">Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/usgs-earthquakes-catastrophe</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Direct Official USGS FDSN GeoJSON API — Queries earthquake.usgs.gov/fdsnws/event/1/query with zero auth, configurable lookbackDays, minMagnitude, maxMagnitude, alertLevel, and sort order.</li><li>Catastrophe &amp; Parametric Triggers — Exposes PAGER alertLevel (green, yellow, orange, red), tsunamiFlag, ShakeMap mmiIntensity, citizen cdiIntensity, feltReports, and composite significance scores.</li><li>ISO-8601 UTC &amp; WGS84 Precision — Converts millisecond Unix epochs into precise UTC eventTimeUtc strings paired with latitude, longitude, depthKm, and canonical usgsUrl event pages.</li><li>1-Based FDSN Pagination &amp; Cap Safety — Strictly advances 1-based FDSN offsets with duplicate-page guards, clean 20,000-event cap handling, and bounded 429/5xx exponential backoff retries.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/usgs-earthquakes-catastrophe</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>eventId</th><th>magnitude</th><th>magnitudeType</th><th>place</th><th>depthKm</th><th>tsunamiFlag</th><th>eventTimeUtc</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="us7000u6td">us7000u6td</td><td class="cell-truncate" title="4.8">4.8</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="94 km N of Ruteng, Indonesia">94 km N of Ruteng, Indonesia</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-17T15:42:26.109000+00:00">2026-12-17T15:42:26.109000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6t1">us7000u6t1</td><td class="cell-truncate" title="5.1">5.1</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="80 km N of Ruteng, Indonesia">80 km N of Ruteng, Indonesia</td><td class="cell-truncate" title="13.121">13.121</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-17T14:36:57.427000+00:00">2026-12-17T14:36:57.427000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6s0">us7000u6s0</td><td class="cell-truncate" title="4.8">4.8</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="167 km SSE of King Cove, Alaska">167 km SSE of King Cove, Alaska</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-17T10:25:11.042000+00:00">2026-12-17T10:25:11.042000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6rt">us7000u6rt</td><td class="cell-truncate" title="4.7">4.7</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="174 km SSE of Alo, Wallis and Futuna">174 km SSE of Alo, Wallis and Futuna</td><td class="cell-truncate" title="418.973">418.973</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-17T09:27:56.952000+00:00">2026-12-17T09:27:56.952000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6rk">us7000u6rk</td><td class="cell-truncate" title="5.0">5.0</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="south of Africa">south of Africa</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-17T08:18:47.039000+00:00">2026-12-17T08:18:47.039000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6nv">us7000u6nv</td><td class="cell-truncate" title="4.9">4.9</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="55 km ENE of Ossora, Russia">55 km ENE of Ossora, Russia</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-16T23:36:59.391000+00:00">2026-12-16T23:36:59.391000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6me">us7000u6me</td><td class="cell-truncate" title="5.7">5.7</td><td class="cell-truncate" title="mww">mww</td><td class="cell-truncate" title="Rat Islands, Aleutian Islands, Alaska">Rat Islands, Aleutian Islands, Alaska</td><td class="cell-truncate" title="146.0">146.0</td><td class="cell-truncate" title="True">True</td><td class="cell-truncate" title="2026-12-16T21:13:02.197000+00:00">2026-12-16T21:13:02.197000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6md">us7000u6md</td><td class="cell-truncate" title="4.6">4.6</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="58 km ENE of Ossora, Russia">58 km ENE of Ossora, Russia</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-16T21:05:28.205000+00:00">2026-12-16T21:05:28.205000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6m1">us7000u6m1</td><td class="cell-truncate" title="4.9">4.9</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="64 km NE of Ossora, Russia">64 km NE of Ossora, Russia</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-16T20:49:27.493000+00:00">2026-12-16T20:49:27.493000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6k3">us7000u6k3</td><td class="cell-truncate" title="4.8">4.8</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="268 km SSW of Severo-Kuril’sk, Russia">268 km SSW of Severo-Kuril’sk, Russia</td><td class="cell-truncate" title="62.788">62.788</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-16T17:27:26.219000+00:00">2026-12-16T17:27:26.219000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6iq">us7000u6iq</td><td class="cell-truncate" title="4.9">4.9</td><td class="cell-truncate" title="mb">mb</td><td class="cell-truncate" title="27 km E of Marihatag, Philippines">27 km E of Marihatag, Philippines</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-16T11:51:36.872000+00:00">2026-12-16T11:51:36.872000+00:00</td></tr>
+<tr><td class="cell-truncate" title="us7000u6ik">us7000u6ik</td><td class="cell-truncate" title="5.2">5.2</td><td class="cell-truncate" title="mww">mww</td><td class="cell-truncate" title="southeast of Easter Island">southeast of Easter Island</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="False">False</td><td class="cell-truncate" title="2026-12-16T10:53:59.428000+00:00">2026-12-16T10:53:59.428000+00:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;eventId&quot;: &quot;us7000u6td&quot;,
+    &quot;title&quot;: &quot;M 4.8 - 94 km N of Ruteng, Indonesia&quot;,
+    &quot;place&quot;: &quot;94 km N of Ruteng, Indonesia&quot;,
+    &quot;magnitude&quot;: 4.8,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-17T15:42:26.109000+00:00&quot;,
+    &quot;latitude&quot;: -7.7548,
+    &quot;longitude&quot;: 120.4365,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 354,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6td&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6t1&quot;,
+    &quot;title&quot;: &quot;M 5.1 - 80 km N of Ruteng, Indonesia&quot;,
+    &quot;place&quot;: &quot;80 km N of Ruteng, Indonesia&quot;,
+    &quot;magnitude&quot;: 5.1,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-17T14:36:57.427000+00:00&quot;,
+    &quot;latitude&quot;: -7.8869,
+    &quot;longitude&quot;: 120.3596,
+    &quot;depthKm&quot;: 13.121,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 400,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6t1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6s0&quot;,
+    &quot;title&quot;: &quot;M 4.8 - 167 km SSE of King Cove, Alaska&quot;,
+    &quot;place&quot;: &quot;167 km SSE of King Cove, Alaska&quot;,
+    &quot;magnitude&quot;: 4.8,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-17T10:25:11.042000+00:00&quot;,
+    &quot;latitude&quot;: 53.7164,
+    &quot;longitude&quot;: -161.1537,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: 2.422,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 354,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6s0&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6rt&quot;,
+    &quot;title&quot;: &quot;M 4.7 - 174 km SSE of Alo, Wallis and Futuna&quot;,
+    &quot;place&quot;: &quot;174 km SSE of Alo, Wallis and Futuna&quot;,
+    &quot;magnitude&quot;: 4.7,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-17T09:27:56.952000+00:00&quot;,
+    &quot;latitude&quot;: -15.7773,
+    &quot;longitude&quot;: -177.5108,
+    &quot;depthKm&quot;: 418.973,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 340,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6rt&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6rk&quot;,
+    &quot;title&quot;: &quot;M 5.0 - south of Africa&quot;,
+    &quot;place&quot;: &quot;south of Africa&quot;,
+    &quot;magnitude&quot;: 5.0,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-17T08:18:47.039000+00:00&quot;,
+    &quot;latitude&quot;: -52.726,
+    &quot;longitude&quot;: 25.7779,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 385,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6rk&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6nv&quot;,
+    &quot;title&quot;: &quot;M 4.9 - 55 km ENE of Ossora, Russia&quot;,
+    &quot;place&quot;: &quot;55 km ENE of Ossora, Russia&quot;,
+    &quot;magnitude&quot;: 4.9,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T23:36:59.391000+00:00&quot;,
+    &quot;latitude&quot;: 59.4585,
+    &quot;longitude&quot;: 163.9458,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 369,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6nv&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6me&quot;,
+    &quot;title&quot;: &quot;M 5.7 - Rat Islands, Aleutian Islands, Alaska&quot;,
+    &quot;place&quot;: &quot;Rat Islands, Aleutian Islands, Alaska&quot;,
+    &quot;magnitude&quot;: 5.7,
+    &quot;magnitudeType&quot;: &quot;mww&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T21:13:02.197000+00:00&quot;,
+    &quot;latitude&quot;: 52.3539,
+    &quot;longitude&quot;: 178.2,
+    &quot;depthKm&quot;: 146.0,
+    &quot;alertLevel&quot;: &quot;green&quot;,
+    &quot;tsunamiFlag&quot;: true,
+    &quot;mmiIntensity&quot;: 3.333,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 500,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6md&quot;,
+    &quot;title&quot;: &quot;M 4.6 - 58 km ENE of Ossora, Russia&quot;,
+    &quot;place&quot;: &quot;58 km ENE of Ossora, Russia&quot;,
+    &quot;magnitude&quot;: 4.6,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T21:05:28.205000+00:00&quot;,
+    &quot;latitude&quot;: 59.5079,
+    &quot;longitude&quot;: 163.9544,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 326,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6md&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6m1&quot;,
+    &quot;title&quot;: &quot;M 4.9 - 64 km NE of Ossora, Russia&quot;,
+    &quot;place&quot;: &quot;64 km NE of Ossora, Russia&quot;,
+    &quot;magnitude&quot;: 4.9,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T20:49:27.493000+00:00&quot;,
+    &quot;latitude&quot;: 59.5955,
+    &quot;longitude&quot;: 163.9877,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 369,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6m1&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6k3&quot;,
+    &quot;title&quot;: &quot;M 4.8 - 268 km SSW of Severo-Kuril’sk, Russia&quot;,
+    &quot;place&quot;: &quot;268 km SSW of Severo-Kuril’sk, Russia&quot;,
+    &quot;magnitude&quot;: 4.8,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T17:27:26.219000+00:00&quot;,
+    &quot;latitude&quot;: 48.4266,
+    &quot;longitude&quot;: 154.79,
+    &quot;depthKm&quot;: 62.788,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 354,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6k3&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6iq&quot;,
+    &quot;title&quot;: &quot;M 4.9 - 27 km E of Marihatag, Philippines&quot;,
+    &quot;place&quot;: &quot;27 km E of Marihatag, Philippines&quot;,
+    &quot;magnitude&quot;: 4.9,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T11:51:36.872000+00:00&quot;,
+    &quot;latitude&quot;: 8.7919,
+    &quot;longitude&quot;: 126.5443,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 369,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6ik&quot;,
+    &quot;title&quot;: &quot;M 5.2 - southeast of Easter Island&quot;,
+    &quot;place&quot;: &quot;southeast of Easter Island&quot;,
+    &quot;magnitude&quot;: 5.2,
+    &quot;magnitudeType&quot;: &quot;mww&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T10:53:59.428000+00:00&quot;,
+    &quot;latitude&quot;: -35.9789,
+    &quot;longitude&quot;: -100.7414,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 416,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ik&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6ij&quot;,
+    &quot;title&quot;: &quot;M 4.5 - 22 km NNE of Sincik, Turkey&quot;,
+    &quot;place&quot;: &quot;22 km NNE of Sincik, Turkey&quot;,
+    &quot;magnitude&quot;: 4.5,
+    &quot;magnitudeType&quot;: &quot;mwr&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T10:45:38.117000+00:00&quot;,
+    &quot;latitude&quot;: 38.2096,
+    &quot;longitude&quot;: 38.7375,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 312,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ij&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6ih&quot;,
+    &quot;title&quot;: &quot;M 4.5 - 198 km SSW of Panguna, Papua New Guinea&quot;,
+    &quot;place&quot;: &quot;198 km SSW of Panguna, Papua New Guinea&quot;,
+    &quot;magnitude&quot;: 4.5,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T10:30:51.788000+00:00&quot;,
+    &quot;latitude&quot;: -7.9496,
+    &quot;longitude&quot;: 154.7383,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 312,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ih&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6ia&quot;,
+    &quot;title&quot;: &quot;M 5.0 - 277 km SSW of Severo-Kuril’sk, Russia&quot;,
+    &quot;place&quot;: &quot;277 km SSW of Severo-Kuril’sk, Russia&quot;,
+    &quot;magnitude&quot;: 5.0,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T09:47:06.959000+00:00&quot;,
+    &quot;latitude&quot;: 48.4697,
+    &quot;longitude&quot;: 154.3261,
+    &quot;depthKm&quot;: 81.994,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 385,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ia&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6hu&quot;,
+    &quot;title&quot;: &quot;M 4.6 - 3 km E of Kimbe, Papua New Guinea&quot;,
+    &quot;place&quot;: &quot;3 km E of Kimbe, Papua New Guinea&quot;,
+    &quot;magnitude&quot;: 4.6,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T08:09:02.169000+00:00&quot;,
+    &quot;latitude&quot;: -5.5514,
+    &quot;longitude&quot;: 150.1676,
+    &quot;depthKm&quot;: 106.562,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 326,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hu&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6hb&quot;,
+    &quot;title&quot;: &quot;M 5.4 - 91 km SW of El Palmarcito, Mexico&quot;,
+    &quot;place&quot;: &quot;91 km SW of El Palmarcito, Mexico&quot;,
+    &quot;magnitude&quot;: 5.4,
+    &quot;magnitudeType&quot;: &quot;mww&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T05:59:49.675000+00:00&quot;,
+    &quot;latitude&quot;: 14.994,
+    &quot;longitude&quot;: -93.887,
+    &quot;depthKm&quot;: 47.581,
+    &quot;alertLevel&quot;: &quot;green&quot;,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: 3.877,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 449,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hb&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6h6&quot;,
+    &quot;title&quot;: &quot;M 5.0 - 150 km ENE of Santa Cruz das Flores, Portugal&quot;,
+    &quot;place&quot;: &quot;150 km ENE of Santa Cruz das Flores, Portugal&quot;,
+    &quot;magnitude&quot;: 5.0,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T04:53:17.389000+00:00&quot;,
+    &quot;latitude&quot;: 40.0722,
+    &quot;longitude&quot;: -29.559,
+    &quot;depthKm&quot;: 10.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 385,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6h6&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6gr&quot;,
+    &quot;title&quot;: &quot;M 4.5 - 120 km WSW of Santiago de Cao, Peru&quot;,
+    &quot;place&quot;: &quot;120 km WSW of Santiago de Cao, Peru&quot;,
+    &quot;magnitude&quot;: 4.5,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T02:43:53.043000+00:00&quot;,
+    &quot;latitude&quot;: -8.4169,
+    &quot;longitude&quot;: -80.2337,
+    &quot;depthKm&quot;: 35.0,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 312,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gr&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;us7000u6gh&quot;,
+    &quot;title&quot;: &quot;M 4.5 - south of the Fiji Islands&quot;,
+    &quot;place&quot;: &quot;south of the Fiji Islands&quot;,
+    &quot;magnitude&quot;: 4.5,
+    &quot;magnitudeType&quot;: &quot;mb&quot;,
+    &quot;eventTimeUtc&quot;: &quot;2026-12-16T02:03:39.769000+00:00&quot;,
+    &quot;latitude&quot;: -24.3212,
+    &quot;longitude&quot;: 179.7991,
+    &quot;depthKm&quot;: 532.149,
+    &quot;alertLevel&quot;: null,
+    &quot;tsunamiFlag&quot;: false,
+    &quot;mmiIntensity&quot;: null,
+    &quot;cdiIntensity&quot;: null,
+    &quot;feltReports&quot;: null,
+    &quot;significance&quot;: 312,
+    &quot;status&quot;: &quot;reviewed&quot;,
+    &quot;eventType&quot;: &quot;earthquake&quot;,
+    &quot;usgsUrl&quot;: &quot;https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gh&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T16:16:29.050260+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/usgs-earthquakes-catastrophe</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~usgs-earthquakes-catastrophe/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;lookbackDays&quot;: 30, &quot;minMagnitude&quot;: 4.5, &quot;maxMagnitude&quot;: 0, &quot;alertLevel&quot;: &quot;&quot;, &quot;tsunamiOnly&quot;: false, &quot;orderBy&quot;: &quot;time&quot;, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;lookbackDays&quot;: 30,
+  &quot;minMagnitude&quot;: 4.5,
+  &quot;maxMagnitude&quot;: 0,
+  &quot;alertLevel&quot;: &quot;&quot;,
+  &quot;tsunamiOnly&quot;: False,
+  &quot;orderBy&quot;: &quot;time&quot;,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/usgs-earthquakes-catastrophe&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;lookbackDays&quot;: 30,
+  &quot;minMagnitude&quot;: 4.5,
+  &quot;maxMagnitude&quot;: 0,
+  &quot;alertLevel&quot;: &quot;&quot;,
+  &quot;tsunamiOnly&quot;: false,
+  &quot;orderBy&quot;: &quot;time&quot;,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/usgs-earthquakes-catastrophe&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~usgs-earthquakes-catastrophe/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;lookbackDays&quot;: 30,
+  &quot;minMagnitude&quot;: 4.5,
+  &quot;maxMagnitude&quot;: 0,
+  &quot;alertLevel&quot;: &quot;&quot;,
+  &quot;tsunamiOnly&quot;: false,
+  &quot;orderBy&quot;: &quot;time&quot;,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run usgs-earthquakes-catastrophe&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~usgs-earthquakes-catastrophe/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;lookbackDays&quot;: 30,
+      &quot;minMagnitude&quot;: 4.5,
+      &quot;maxMagnitude&quot;: 0,
+      &quot;alertLevel&quot;: &quot;&quot;,
+      &quot;tsunamiOnly&quot;: false,
+      &quot;orderBy&quot;: &quot;time&quot;,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/usgs-earthquakes-catastrophe&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>usgs-earthquakes-catastrophe</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">lookbackDays</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="30">30</td><td>Number of UTC days before run start to query (1 to 3,650 days). Used to compute starttime and endtime when explicit timestamps are not supplied.</td></tr>
+<tr><td class="cell-mono">minMagnitude</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="4.5">4.5</td><td>Minimum earthquake magnitude threshold (0.0 to 10.0). Default 4.5 targets globally significant and insurance-relevant seismic events.</td></tr>
+<tr><td class="cell-mono">maxMagnitude</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Optional upper magnitude bound (0.0 to 10.0). Set to 0 to disable upper magnitude filtering.</td></tr>
+<tr><td class="cell-mono">alertLevel</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional USGS PAGER fatality/economic loss alert level filter (&#x27;green&#x27;, &#x27;yellow&#x27;, &#x27;orange&#x27;, &#x27;red&#x27;), or leave empty for all events.</td></tr>
+<tr><td class="cell-mono">tsunamiOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="False">False</td><td>When enabled, retains only seismic events flagged with a tsunami advisory/warning (tsunami=1).</td></tr>
+<tr><td class="cell-mono">orderBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="time">time</td><td>Sort order supported by the USGS FDSN Event API: newest first (&#x27;time&#x27;), largest magnitude first (&#x27;magnitude&#x27;), oldest first (&#x27;time-asc&#x27;), or smallest first (&#x27;magnitude-asc&#x27;).</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized USGS earthquake records to extract and push to the dataset (1 to 5,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized USGS seismic event record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does USGS Global Seismic &amp; Catastrophe Underwriting API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect USGS Global Seismic &amp; Catastrophe Underwriting API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/usgs-earthquakes-catastrophe straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with USGS Global Seismic &amp; Catastrophe Underwriting API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results — pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 61 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.50 / 1k</span>
+    </div>
+    <h3><a href="epa-echo-compliance-intel.html">US EPA ECHO Facility Violations &amp; Enforcement Intel API</a></h3>
+    <p>US EPA ECHO Clean Water Act (ICIS-NPDES) facility violations, significant noncompliance flags, formal enforcement actions, penalties, SIC/NAICS codes, and geolocation for ESG and legal compliance.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="epa-echo-compliance-intel.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/epa-echo-compliance-intel" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="federal-register-regulations.html">US Federal Register Rules &amp; Compliance API</a></h3>
+    <p>Extract live US Federal Register Final Rules, Proposed Rules, Notices, and Presidential Documents via the official Federal Register API v1 with issuing agencies, CFR citations, docket IDs, comment deadlines, and significance metadata.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="federal-register-regulations.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/federal-register-regulations" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="cpsc-product-recalls.html">US CPSC Consumer Product Safety Recalls API</a></h3>
+    <p>Extract live US Consumer Product Safety Commission (CPSC) recalls, hazard reports, injuries, affected unit counts, manufacturers, importers, and retailers directly from the official SaferProducts.gov REST API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="cpsc-product-recalls.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/cpsc-product-recalls" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 61 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "eventId": "us7000u6td",
+    "title": "M 4.8 - 94 km N of Ruteng, Indonesia",
+    "place": "94 km N of Ruteng, Indonesia",
+    "magnitude": 4.8,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-17T15:42:26.109000+00:00",
+    "latitude": -7.7548,
+    "longitude": 120.4365,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 354,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6td",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6t1",
+    "title": "M 5.1 - 80 km N of Ruteng, Indonesia",
+    "place": "80 km N of Ruteng, Indonesia",
+    "magnitude": 5.1,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-17T14:36:57.427000+00:00",
+    "latitude": -7.8869,
+    "longitude": 120.3596,
+    "depthKm": 13.121,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 400,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6t1",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6s0",
+    "title": "M 4.8 - 167 km SSE of King Cove, Alaska",
+    "place": "167 km SSE of King Cove, Alaska",
+    "magnitude": 4.8,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-17T10:25:11.042000+00:00",
+    "latitude": 53.7164,
+    "longitude": -161.1537,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": 2.422,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 354,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6s0",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6rt",
+    "title": "M 4.7 - 174 km SSE of Alo, Wallis and Futuna",
+    "place": "174 km SSE of Alo, Wallis and Futuna",
+    "magnitude": 4.7,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-17T09:27:56.952000+00:00",
+    "latitude": -15.7773,
+    "longitude": -177.5108,
+    "depthKm": 418.973,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 340,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6rt",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6rk",
+    "title": "M 5.0 - south of Africa",
+    "place": "south of Africa",
+    "magnitude": 5.0,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-17T08:18:47.039000+00:00",
+    "latitude": -52.726,
+    "longitude": 25.7779,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 385,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6rk",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6nv",
+    "title": "M 4.9 - 55 km ENE of Ossora, Russia",
+    "place": "55 km ENE of Ossora, Russia",
+    "magnitude": 4.9,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T23:36:59.391000+00:00",
+    "latitude": 59.4585,
+    "longitude": 163.9458,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 369,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6nv",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6me",
+    "title": "M 5.7 - Rat Islands, Aleutian Islands, Alaska",
+    "place": "Rat Islands, Aleutian Islands, Alaska",
+    "magnitude": 5.7,
+    "magnitudeType": "mww",
+    "eventTimeUtc": "2026-12-16T21:13:02.197000+00:00",
+    "latitude": 52.3539,
+    "longitude": 178.2,
+    "depthKm": 146.0,
+    "alertLevel": "green",
+    "tsunamiFlag": true,
+    "mmiIntensity": 3.333,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 500,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6md",
+    "title": "M 4.6 - 58 km ENE of Ossora, Russia",
+    "place": "58 km ENE of Ossora, Russia",
+    "magnitude": 4.6,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T21:05:28.205000+00:00",
+    "latitude": 59.5079,
+    "longitude": 163.9544,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 326,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6md",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6m1",
+    "title": "M 4.9 - 64 km NE of Ossora, Russia",
+    "place": "64 km NE of Ossora, Russia",
+    "magnitude": 4.9,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T20:49:27.493000+00:00",
+    "latitude": 59.5955,
+    "longitude": 163.9877,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 369,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6m1",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6k3",
+    "title": "M 4.8 - 268 km SSW of Severo-Kuril’sk, Russia",
+    "place": "268 km SSW of Severo-Kuril’sk, Russia",
+    "magnitude": 4.8,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T17:27:26.219000+00:00",
+    "latitude": 48.4266,
+    "longitude": 154.79,
+    "depthKm": 62.788,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 354,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6k3",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6iq",
+    "title": "M 4.9 - 27 km E of Marihatag, Philippines",
+    "place": "27 km E of Marihatag, Philippines",
+    "magnitude": 4.9,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T11:51:36.872000+00:00",
+    "latitude": 8.7919,
+    "longitude": 126.5443,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 369,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6ik",
+    "title": "M 5.2 - southeast of Easter Island",
+    "place": "southeast of Easter Island",
+    "magnitude": 5.2,
+    "magnitudeType": "mww",
+    "eventTimeUtc": "2026-12-16T10:53:59.428000+00:00",
+    "latitude": -35.9789,
+    "longitude": -100.7414,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 416,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ik",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6ij",
+    "title": "M 4.5 - 22 km NNE of Sincik, Turkey",
+    "place": "22 km NNE of Sincik, Turkey",
+    "magnitude": 4.5,
+    "magnitudeType": "mwr",
+    "eventTimeUtc": "2026-12-16T10:45:38.117000+00:00",
+    "latitude": 38.2096,
+    "longitude": 38.7375,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 312,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ij",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6ih",
+    "title": "M 4.5 - 198 km SSW of Panguna, Papua New Guinea",
+    "place": "198 km SSW of Panguna, Papua New Guinea",
+    "magnitude": 4.5,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T10:30:51.788000+00:00",
+    "latitude": -7.9496,
+    "longitude": 154.7383,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 312,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ih",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6ia",
+    "title": "M 5.0 - 277 km SSW of Severo-Kuril’sk, Russia",
+    "place": "277 km SSW of Severo-Kuril’sk, Russia",
+    "magnitude": 5.0,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T09:47:06.959000+00:00",
+    "latitude": 48.4697,
+    "longitude": 154.3261,
+    "depthKm": 81.994,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 385,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ia",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6hu",
+    "title": "M 4.6 - 3 km E of Kimbe, Papua New Guinea",
+    "place": "3 km E of Kimbe, Papua New Guinea",
+    "magnitude": 4.6,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T08:09:02.169000+00:00",
+    "latitude": -5.5514,
+    "longitude": 150.1676,
+    "depthKm": 106.562,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 326,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hu",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6hb",
+    "title": "M 5.4 - 91 km SW of El Palmarcito, Mexico",
+    "place": "91 km SW of El Palmarcito, Mexico",
+    "magnitude": 5.4,
+    "magnitudeType": "mww",
+    "eventTimeUtc": "2026-12-16T05:59:49.675000+00:00",
+    "latitude": 14.994,
+    "longitude": -93.887,
+    "depthKm": 47.581,
+    "alertLevel": "green",
+    "tsunamiFlag": false,
+    "mmiIntensity": 3.877,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 449,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hb",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6h6",
+    "title": "M 5.0 - 150 km ENE of Santa Cruz das Flores, Portugal",
+    "place": "150 km ENE of Santa Cruz das Flores, Portugal",
+    "magnitude": 5.0,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T04:53:17.389000+00:00",
+    "latitude": 40.0722,
+    "longitude": -29.559,
+    "depthKm": 10.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 385,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6h6",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6gr",
+    "title": "M 4.5 - 120 km WSW of Santiago de Cao, Peru",
+    "place": "120 km WSW of Santiago de Cao, Peru",
+    "magnitude": 4.5,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T02:43:53.043000+00:00",
+    "latitude": -8.4169,
+    "longitude": -80.2337,
+    "depthKm": 35.0,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 312,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gr",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  },
+  {
+    "eventId": "us7000u6gh",
+    "title": "M 4.5 - south of the Fiji Islands",
+    "place": "south of the Fiji Islands",
+    "magnitude": 4.5,
+    "magnitudeType": "mb",
+    "eventTimeUtc": "2026-12-16T02:03:39.769000+00:00",
+    "latitude": -24.3212,
+    "longitude": 179.7991,
+    "depthKm": 532.149,
+    "alertLevel": null,
+    "tsunamiFlag": false,
+    "mmiIntensity": null,
+    "cdiIntensity": null,
+    "feltReports": null,
+    "significance": 312,
+    "status": "reviewed",
+    "eventType": "earthquake",
+    "usgsUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gh",
+    "scrapedAt": "2026-12-17T16:16:29.050260+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'usgs-earthquakes-catastrophe-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

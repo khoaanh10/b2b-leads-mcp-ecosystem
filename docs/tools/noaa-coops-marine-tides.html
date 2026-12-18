@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOAA CO-OPS Marine Tides &amp; Water Levels API — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US NOAA CO-OPS coastal and Great Lakes tide station metadata and real-time metric water-level observations (MLLW, sigma, quality flags, UTC timestamps) from official NOAA mdapi and datagetter APIs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/noaa-coops-marine-tides.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOAA CO-OPS Marine Tides &amp; Water Levels API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US NOAA CO-OPS coastal and Great Lakes tide station metadata and real-time metric water-level observations (MLLW, sigma, quality flags, UTC timestamps) from official NOAA mdapi and datagetter APIs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/noaa-coops-marine-tides.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOAA CO-OPS Marine Tides &amp; Water Levels API — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US NOAA CO-OPS coastal and Great Lakes tide station metadata and real-time metric water-level observations (MLLW, sigma, quality flags, UTC timestamps) from official NOAA mdapi and datagetter APIs. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NOAA CO-OPS Marine Tides & Water Levels API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US NOAA CO-OPS coastal and Great Lakes tide station metadata and real-time metric water-level observations (MLLW, sigma, quality flags, UTC timestamps) from official NOAA mdapi and datagetter APIs.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/noaa-coops-marine-tides.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/noaa-coops-marine-tides"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does NOAA CO-OPS Marine Tides & Water Levels API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect NOAA CO-OPS Marine Tides & Water Levels API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/noaa-coops-marine-tides straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">126 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>noaa-coops-marine-tides</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">NOAA CO-OPS Marine Tides &amp; Water Levels API</h1>
+      <p class="hero-subtitle">Extract live US NOAA CO-OPS coastal and Great Lakes tide station metadata and real-time metric water-level observations (MLLW, sigma, quality flags, UTC timestamps) from official NOAA mdapi and datagetter APIs.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/noaa-coops-marine-tides" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/noaa-coops-marine-tides</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Two-Stage Official NOAA Pipeline — Queries 300+ active water-level stations from NOAA mdapi and concurrently fetches latest metric MLLW observations via DataGetter.</li><li>State, Station &amp; Great Lakes Filtering — Filter by 2-letter US state or territory code, station name/ID searchQuery, or greatLakesOnly basin flag.</li><li>Graceful Datum &amp; Maintenance Handling — Preserves Great Lakes IGLD gauges or offline stations cleanly with null water-level fields instead of failing runs.</li><li>Normalized Coordinates &amp; Quality Flags — Standardizes WGS84 latitude/longitude, tidal regime, timezoneOffsetHours, waterLevelSigmaM, and p/v qualityFlag.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/noaa-coops-marine-tides</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>stationId</th><th>stationName</th><th>state</th><th>tideType</th><th>latestWaterLevelM</th><th>qualityFlag</th><th>latestObsTimestampUtc</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="1611400">1611400</td><td class="cell-truncate" title="Nawiliwili">Nawiliwili</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.483">0.483</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:24:00+00:00">2026-12-17T18:24:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1612340">1612340</td><td class="cell-truncate" title="Honolulu">Honolulu</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.41">0.41</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:18:00+00:00">2026-12-17T18:18:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1612401">1612401</td><td class="cell-truncate" title="Pearl Harbor">Pearl Harbor</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.434">0.434</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:18:00+00:00">2026-12-17T18:18:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1612480">1612480</td><td class="cell-truncate" title="Mokuoloe">Mokuoloe</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.475">0.475</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:24:00+00:00">2026-12-17T18:24:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1615680">1615680</td><td class="cell-truncate" title="Kahului, Kahului Harbor">Kahului, Kahului Harbor</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.577">0.577</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:24:00+00:00">2026-12-17T18:24:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1617433">1617433</td><td class="cell-truncate" title="Kawaihae">Kawaihae</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.516">0.516</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:24:00+00:00">2026-12-17T18:24:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1617760">1617760</td><td class="cell-truncate" title="Hilo, Hilo Bay, Kuhio Bay">Hilo, Hilo Bay, Kuhio Bay</td><td class="cell-truncate" title="HI">HI</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.633">0.633</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:18:00+00:00">2026-12-17T18:18:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1619910">1619910</td><td class="cell-truncate" title="Sand Island, Midway Islands">Sand Island, Midway Islands</td><td class="cell-truncate" title="United States of America">United States of America</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.57">0.57</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:18:00+00:00">2026-12-17T18:18:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1630000">1630000</td><td class="cell-truncate" title="Apra Harbor, Guam">Apra Harbor, Guam</td><td class="cell-truncate" title="United States of America">United States of America</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.284">0.284</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:18:00+00:00">2026-12-17T18:18:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1631428">1631428</td><td class="cell-truncate" title="Pago Bay, Guam">Pago Bay, Guam</td><td class="cell-truncate" title="United States of America">United States of America</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.25">0.25</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:24:00+00:00">2026-12-17T18:24:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1770000">1770000</td><td class="cell-truncate" title="Pago Pago, American Samoa">Pago Pago, American Samoa</td><td class="cell-truncate" title="American Samoa">American Samoa</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.2">0.2</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:24:00+00:00">2026-12-17T18:24:00+00:00</td></tr>
+<tr><td class="cell-truncate" title="1820000">1820000</td><td class="cell-truncate" title="Kwajalein, Marshall Islands">Kwajalein, Marshall Islands</td><td class="cell-truncate" title="United States of America">United States of America</td><td class="cell-truncate" title="Mixed">Mixed</td><td class="cell-truncate" title="0.227">0.227</td><td class="cell-truncate" title="p">p</td><td class="cell-truncate" title="2026-12-17T18:18:00+00:00">2026-12-17T18:18:00+00:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;stationId&quot;: &quot;1611400&quot;,
+    &quot;stationName&quot;: &quot;Nawiliwili&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 21.9544,
+    &quot;longitude&quot;: -159.3561,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.483,
+    &quot;waterLevelSigmaM&quot;: 0.014,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1611400&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1612340&quot;,
+    &quot;stationName&quot;: &quot;Honolulu&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 21.303333,
+    &quot;longitude&quot;: -157.86453,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.41,
+    &quot;waterLevelSigmaM&quot;: 0.015,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1612340&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1612401&quot;,
+    &quot;stationName&quot;: &quot;Pearl Harbor&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 21.3675,
+    &quot;longitude&quot;: -157.9639,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.434,
+    &quot;waterLevelSigmaM&quot;: 0.003,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1612401&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1612480&quot;,
+    &quot;stationName&quot;: &quot;Mokuoloe&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 21.433056,
+    &quot;longitude&quot;: -157.79,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.475,
+    &quot;waterLevelSigmaM&quot;: 0.004,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1612480&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1615680&quot;,
+    &quot;stationName&quot;: &quot;Kahului, Kahului Harbor&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 20.894945,
+    &quot;longitude&quot;: -156.469,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.577,
+    &quot;waterLevelSigmaM&quot;: 0.037,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1615680&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1617433&quot;,
+    &quot;stationName&quot;: &quot;Kawaihae&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 20.0366,
+    &quot;longitude&quot;: -155.8294,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.516,
+    &quot;waterLevelSigmaM&quot;: 0.034,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1617433&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1617760&quot;,
+    &quot;stationName&quot;: &quot;Hilo, Hilo Bay, Kuhio Bay&quot;,
+    &quot;state&quot;: &quot;HI&quot;,
+    &quot;latitude&quot;: 19.730278,
+    &quot;longitude&quot;: -155.05556,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -10,
+    &quot;latestWaterLevelM&quot;: 0.633,
+    &quot;waterLevelSigmaM&quot;: 0.054,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1617760&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1619910&quot;,
+    &quot;stationName&quot;: &quot;Sand Island, Midway Islands&quot;,
+    &quot;state&quot;: &quot;United States of America&quot;,
+    &quot;latitude&quot;: 28.211666,
+    &quot;longitude&quot;: -177.36,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -11,
+    &quot;latestWaterLevelM&quot;: 0.57,
+    &quot;waterLevelSigmaM&quot;: 0.06,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1619910&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1630000&quot;,
+    &quot;stationName&quot;: &quot;Apra Harbor, Guam&quot;,
+    &quot;state&quot;: &quot;United States of America&quot;,
+    &quot;latitude&quot;: 13.443389,
+    &quot;longitude&quot;: 144.65636,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: 10,
+    &quot;latestWaterLevelM&quot;: 0.284,
+    &quot;waterLevelSigmaM&quot;: 0.035,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1630000&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1631428&quot;,
+    &quot;stationName&quot;: &quot;Pago Bay, Guam&quot;,
+    &quot;state&quot;: &quot;United States of America&quot;,
+    &quot;latitude&quot;: 13.428333,
+    &quot;longitude&quot;: 144.79889,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: 10,
+    &quot;latestWaterLevelM&quot;: 0.25,
+    &quot;waterLevelSigmaM&quot;: 0.017,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1631428&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1770000&quot;,
+    &quot;stationName&quot;: &quot;Pago Pago, American Samoa&quot;,
+    &quot;state&quot;: &quot;American Samoa&quot;,
+    &quot;latitude&quot;: -14.28,
+    &quot;longitude&quot;: -170.69,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -11,
+    &quot;latestWaterLevelM&quot;: 0.2,
+    &quot;waterLevelSigmaM&quot;: 0.017,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1770000&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1820000&quot;,
+    &quot;stationName&quot;: &quot;Kwajalein, Marshall Islands&quot;,
+    &quot;state&quot;: &quot;United States of America&quot;,
+    &quot;latitude&quot;: 8.731667,
+    &quot;longitude&quot;: 167.73611,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: 12,
+    &quot;latestWaterLevelM&quot;: 0.227,
+    &quot;waterLevelSigmaM&quot;: 0.016,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1820000&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;1890000&quot;,
+    &quot;stationName&quot;: &quot;Wake Island, Pacific Ocean&quot;,
+    &quot;state&quot;: &quot;United States of America&quot;,
+    &quot;latitude&quot;: 19.290556,
+    &quot;longitude&quot;: 166.6175,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: 12,
+    &quot;latestWaterLevelM&quot;: 0.407,
+    &quot;waterLevelSigmaM&quot;: 0.013,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=1890000&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;2695535&quot;,
+    &quot;stationName&quot;: &quot;Bermuda Biological Station&quot;,
+    &quot;state&quot;: &quot;Bermuda&quot;,
+    &quot;latitude&quot;: 32.370224,
+    &quot;longitude&quot;: -64.695724,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -4,
+    &quot;latestWaterLevelM&quot;: 0.655,
+    &quot;waterLevelSigmaM&quot;: 0.004,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=2695535&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;2695540&quot;,
+    &quot;stationName&quot;: &quot;Bermuda, St. Georges Island&quot;,
+    &quot;state&quot;: &quot;Bermuda&quot;,
+    &quot;latitude&quot;: 32.3734,
+    &quot;longitude&quot;: -64.7033,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -4,
+    &quot;latestWaterLevelM&quot;: 0.696,
+    &quot;waterLevelSigmaM&quot;: 0.037,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:18:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=2695540&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;8311030&quot;,
+    &quot;stationName&quot;: &quot;Ogdensburg&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;latitude&quot;: 44.702778,
+    &quot;longitude&quot;: -75.494446,
+    &quot;tideType&quot;: &quot;Great Lakes&quot;,
+    &quot;greatLakes&quot;: true,
+    &quot;timezoneOffsetHours&quot;: -5,
+    &quot;latestWaterLevelM&quot;: null,
+    &quot;waterLevelSigmaM&quot;: null,
+    &quot;qualityFlag&quot;: null,
+    &quot;latestObsTimestampUtc&quot;: null,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=8311030&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;8311062&quot;,
+    &quot;stationName&quot;: &quot;Alexandria Bay&quot;,
+    &quot;state&quot;: &quot;NY&quot;,
+    &quot;latitude&quot;: 44.33111,
+    &quot;longitude&quot;: -75.934525,
+    &quot;tideType&quot;: &quot;Great Lakes&quot;,
+    &quot;greatLakes&quot;: true,
+    &quot;timezoneOffsetHours&quot;: -5,
+    &quot;latestWaterLevelM&quot;: null,
+    &quot;waterLevelSigmaM&quot;: null,
+    &quot;qualityFlag&quot;: null,
+    &quot;latestObsTimestampUtc&quot;: null,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=8311062&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;8410140&quot;,
+    &quot;stationName&quot;: &quot;Eastport&quot;,
+    &quot;state&quot;: &quot;ME&quot;,
+    &quot;latitude&quot;: 44.90461,
+    &quot;longitude&quot;: -66.98289,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -5,
+    &quot;latestWaterLevelM&quot;: 2.907,
+    &quot;waterLevelSigmaM&quot;: 0.012,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;8411060&quot;,
+    &quot;stationName&quot;: &quot;Cutler Farris Wharf&quot;,
+    &quot;state&quot;: &quot;ME&quot;,
+    &quot;latitude&quot;: 44.6567,
+    &quot;longitude&quot;: -67.21,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -5,
+    &quot;latestWaterLevelM&quot;: 2.255,
+    &quot;waterLevelSigmaM&quot;: 0.022,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=8411060&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;8413320&quot;,
+    &quot;stationName&quot;: &quot;Bar Harbor&quot;,
+    &quot;state&quot;: &quot;ME&quot;,
+    &quot;latitude&quot;: 44.392193,
+    &quot;longitude&quot;: -68.20428,
+    &quot;tideType&quot;: &quot;Mixed&quot;,
+    &quot;greatLakes&quot;: false,
+    &quot;timezoneOffsetHours&quot;: -5,
+    &quot;latestWaterLevelM&quot;: 1.81,
+    &quot;waterLevelSigmaM&quot;: 0.057,
+    &quot;qualityFlag&quot;: &quot;p&quot;,
+    &quot;latestObsTimestampUtc&quot;: &quot;2026-12-17T18:24:00+00:00&quot;,
+    &quot;datum&quot;: &quot;MLLW&quot;,
+    &quot;stationUrl&quot;: &quot;https://tidesandcurrents.noaa.gov/stationhome.html?id=8413320&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:30:27.768025+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/noaa-coops-marine-tides</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~noaa-coops-marine-tides/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;includeLatestWaterLevel&quot;: true, &quot;state&quot;: &quot;&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;greatLakesOnly&quot;: false, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;includeLatestWaterLevel&quot;: True,
+  &quot;state&quot;: &quot;&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;greatLakesOnly&quot;: False,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/noaa-coops-marine-tides&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;includeLatestWaterLevel&quot;: true,
+  &quot;state&quot;: &quot;&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;greatLakesOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/noaa-coops-marine-tides&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~noaa-coops-marine-tides/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;includeLatestWaterLevel&quot;: true,
+  &quot;state&quot;: &quot;&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;greatLakesOnly&quot;: false,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run noaa-coops-marine-tides&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~noaa-coops-marine-tides/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;includeLatestWaterLevel&quot;: true,
+      &quot;state&quot;: &quot;&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;greatLakesOnly&quot;: false,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/noaa-coops-marine-tides&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>noaa-coops-marine-tides</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">includeLatestWaterLevel</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, queries the NOAA CO-OPS DataGetter API concurrently for each station&#x27;s latest metric MLLW water level, standard deviation (sigma), quality flag, and UTC timestamp.</td></tr>
+<tr><td class="cell-mono">state</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional 2-letter ASCII US state or territory code (e.g., &#x27;NY&#x27;, &#x27;FL&#x27;, &#x27;CA&#x27;, &#x27;TX&#x27;, &#x27;HI&#x27;). Leave blank for all stations.</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against station name, station ID, or state/region (e.g., &#x27;Honolulu&#x27;, &#x27;8518750&#x27;, &#x27;Portland&#x27;, &#x27;Bermuda&#x27;).</td></tr>
+<tr><td class="cell-mono">greatLakesOnly</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="false">false</td><td>When enabled, retains only Great Lakes water-level stations (greatlakes=true). Disable to include all coastal and Great Lakes stations.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized NOAA CO-OPS station records to extract and push to the dataset (1 to 300).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does NOAA CO-OPS Marine Tides &amp; Water Levels API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect NOAA CO-OPS Marine Tides &amp; Water Levels API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/noaa-coops-marine-tides straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with NOAA CO-OPS Marine Tides &amp; Water Levels API</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/noaa-coops-marine-tides" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 126 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nws-active-weather-alerts.html">NOAA NWS Active Weather Alerts &amp; Warnings API</a></h3>
+    <p>Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nws-active-weather-alerts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nws-active-weather-alerts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nasa-eonet-natural-hazards.html">NASA EONET Live Wildfires, Cyclones &amp; Hazard API</a></h3>
+    <p>Extract near-real-time global wildfires, severe storms, volcanic eruptions, floods, landslides, and sea/lake ice events with WGS84 coordinates, magnitudes, and IRWIN/JTWC sources via the official NASA EONET v3 API.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nasa-eonet-natural-hazards.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nasa-eonet-natural-hazards" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="usgs-earthquakes-catastrophe.html">USGS Global Seismic &amp; Catastrophe Underwriting API</a></h3>
+    <p>Extract live global earthquakes, tsunami advisories, ShakeMap MMI/CDI intensities, WGS84 hypocenter coordinates, and PAGER catastrophe alert levels directly from the official US Geological Survey (USGS) FDSN GeoJSON Event Web Service.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="usgs-earthquakes-catastrophe.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/usgs-earthquakes-catastrophe" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 126 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "stationId": "1611400",
+    "stationName": "Nawiliwili",
+    "state": "HI",
+    "latitude": 21.9544,
+    "longitude": -159.3561,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.483,
+    "waterLevelSigmaM": 0.014,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1611400",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1612340",
+    "stationName": "Honolulu",
+    "state": "HI",
+    "latitude": 21.303333,
+    "longitude": -157.86453,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.41,
+    "waterLevelSigmaM": 0.015,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1612340",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1612401",
+    "stationName": "Pearl Harbor",
+    "state": "HI",
+    "latitude": 21.3675,
+    "longitude": -157.9639,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.434,
+    "waterLevelSigmaM": 0.003,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1612401",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1612480",
+    "stationName": "Mokuoloe",
+    "state": "HI",
+    "latitude": 21.433056,
+    "longitude": -157.79,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.475,
+    "waterLevelSigmaM": 0.004,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1612480",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1615680",
+    "stationName": "Kahului, Kahului Harbor",
+    "state": "HI",
+    "latitude": 20.894945,
+    "longitude": -156.469,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.577,
+    "waterLevelSigmaM": 0.037,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1615680",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1617433",
+    "stationName": "Kawaihae",
+    "state": "HI",
+    "latitude": 20.0366,
+    "longitude": -155.8294,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.516,
+    "waterLevelSigmaM": 0.034,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1617433",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1617760",
+    "stationName": "Hilo, Hilo Bay, Kuhio Bay",
+    "state": "HI",
+    "latitude": 19.730278,
+    "longitude": -155.05556,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -10,
+    "latestWaterLevelM": 0.633,
+    "waterLevelSigmaM": 0.054,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1617760",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1619910",
+    "stationName": "Sand Island, Midway Islands",
+    "state": "United States of America",
+    "latitude": 28.211666,
+    "longitude": -177.36,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -11,
+    "latestWaterLevelM": 0.57,
+    "waterLevelSigmaM": 0.06,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1619910",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1630000",
+    "stationName": "Apra Harbor, Guam",
+    "state": "United States of America",
+    "latitude": 13.443389,
+    "longitude": 144.65636,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": 10,
+    "latestWaterLevelM": 0.284,
+    "waterLevelSigmaM": 0.035,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1630000",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1631428",
+    "stationName": "Pago Bay, Guam",
+    "state": "United States of America",
+    "latitude": 13.428333,
+    "longitude": 144.79889,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": 10,
+    "latestWaterLevelM": 0.25,
+    "waterLevelSigmaM": 0.017,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1631428",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1770000",
+    "stationName": "Pago Pago, American Samoa",
+    "state": "American Samoa",
+    "latitude": -14.28,
+    "longitude": -170.69,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -11,
+    "latestWaterLevelM": 0.2,
+    "waterLevelSigmaM": 0.017,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1770000",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1820000",
+    "stationName": "Kwajalein, Marshall Islands",
+    "state": "United States of America",
+    "latitude": 8.731667,
+    "longitude": 167.73611,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": 12,
+    "latestWaterLevelM": 0.227,
+    "waterLevelSigmaM": 0.016,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1820000",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "1890000",
+    "stationName": "Wake Island, Pacific Ocean",
+    "state": "United States of America",
+    "latitude": 19.290556,
+    "longitude": 166.6175,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": 12,
+    "latestWaterLevelM": 0.407,
+    "waterLevelSigmaM": 0.013,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=1890000",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "2695535",
+    "stationName": "Bermuda Biological Station",
+    "state": "Bermuda",
+    "latitude": 32.370224,
+    "longitude": -64.695724,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -4,
+    "latestWaterLevelM": 0.655,
+    "waterLevelSigmaM": 0.004,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=2695535",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "2695540",
+    "stationName": "Bermuda, St. Georges Island",
+    "state": "Bermuda",
+    "latitude": 32.3734,
+    "longitude": -64.7033,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -4,
+    "latestWaterLevelM": 0.696,
+    "waterLevelSigmaM": 0.037,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:18:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=2695540",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "8311030",
+    "stationName": "Ogdensburg",
+    "state": "NY",
+    "latitude": 44.702778,
+    "longitude": -75.494446,
+    "tideType": "Great Lakes",
+    "greatLakes": true,
+    "timezoneOffsetHours": -5,
+    "latestWaterLevelM": null,
+    "waterLevelSigmaM": null,
+    "qualityFlag": null,
+    "latestObsTimestampUtc": null,
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8311030",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "8311062",
+    "stationName": "Alexandria Bay",
+    "state": "NY",
+    "latitude": 44.33111,
+    "longitude": -75.934525,
+    "tideType": "Great Lakes",
+    "greatLakes": true,
+    "timezoneOffsetHours": -5,
+    "latestWaterLevelM": null,
+    "waterLevelSigmaM": null,
+    "qualityFlag": null,
+    "latestObsTimestampUtc": null,
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8311062",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "8410140",
+    "stationName": "Eastport",
+    "state": "ME",
+    "latitude": 44.90461,
+    "longitude": -66.98289,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -5,
+    "latestWaterLevelM": 2.907,
+    "waterLevelSigmaM": 0.012,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "8411060",
+    "stationName": "Cutler Farris Wharf",
+    "state": "ME",
+    "latitude": 44.6567,
+    "longitude": -67.21,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -5,
+    "latestWaterLevelM": 2.255,
+    "waterLevelSigmaM": 0.022,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8411060",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  },
+  {
+    "stationId": "8413320",
+    "stationName": "Bar Harbor",
+    "state": "ME",
+    "latitude": 44.392193,
+    "longitude": -68.20428,
+    "tideType": "Mixed",
+    "greatLakes": false,
+    "timezoneOffsetHours": -5,
+    "latestWaterLevelM": 1.81,
+    "waterLevelSigmaM": 0.057,
+    "qualityFlag": "p",
+    "latestObsTimestampUtc": "2026-12-17T18:24:00+00:00",
+    "datum": "MLLW",
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8413320",
+    "scrapedAt": "2026-12-17T18:30:27.768025+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",
+]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'noaa-coops-marine-tides-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+{
+  "id": "b59e7c21-84c3-5f01-a9b7-74d18e3b9c25",
+  "name": "25 - OpenFDA Drugs@FDA Approvals + FAERS Safety Signals Monitor",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d001",
+      "name": "Daily 07:00 FDA Approvals & FAERS Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-drugs-approvals-nda/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"applicationType\": \"NDA\", \"searchQuery\": \"\", \"sponsorName\": \"\", \"brandName\": \"\", \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d002",
+      "name": "Fetch Drugs@FDA NDA Approvals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~openfda-faers-drug-events/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"maxRecords\": 20, \"searchQuery\": \"\", \"drugName\": \"\", \"reactionTerm\": \"\", \"countryCode\": \"US\", \"seriousOnly\": true}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d003",
+      "name": "Fetch FDA FAERS Serious Events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d004",
+      "name": "Merge Approvals + FAERS",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.applicationNumber) {\n    return {\n      json: {\n        feed: 'Drugs@FDA-Approvals',\n        recordKey: d.applicationNumber,\n        sponsorOrCountry: d.sponsorName || '',\n        drugNames: (d.brandNames || []).join(', ') || (d.activeIngredients || []).join(', '),\n        statusOrSeverity: `${d.applicationType || ''} | ${d.latestSubmissionType || ''} (${d.latestSubmissionStatus || ''})`,\n        clinicalDetail: (d.activeIngredients || []).join(', '),\n        eventDate: d.latestApprovalDate || '',\n        isSeriousFlag: false,\n        referenceUrl: d.fdaOverviewUrl || ''\n      }\n    };\n  }\n  const severityLabel = d.seriousDeath\n    ? 'SERIOUS-DEATH'\n    : (d.seriousHospitalization ? 'SERIOUS-HOSP' : (d.isSerious ? 'SERIOUS' : 'NON-SERIOUS'));\n  return {\n    json: {\n      feed: 'FDA-FAERS-Events',\n      recordKey: d.safetyReportId || '',\n      sponsorOrCountry: `${d.occurCountry || ''} | ${d.companyNumber || ''}`,\n      drugNames: (d.suspectDrugs || []).slice(0, 4).join(', '),\n      statusOrSeverity: severityLabel,\n      clinicalDetail: (d.reactions || []).slice(0, 5).join(', '),\n      eventDate: d.receiveDate || '',\n      isSeriousFlag: Boolean(d.isSerious),\n      referenceUrl: d.openfdaUrl || ''\n    }\n  };\n});"
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d005",
+      "name": "Normalize Approvals & FAERS",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d006",
+              "leftValue": "={{ Boolean($json.recordKey) && ($json.feed === 'Drugs@FDA-Approvals' || Boolean($json.isSeriousFlag)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d007",
+      "name": "Approved Drug or Serious FAERS Event",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "FDA_Pharma_Approvals_FAERS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d008",
+      "name": "Log FDA Signals to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#pharma-safety-radar",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] #${$json.recordKey} (${$json.statusOrSeverity}) | ${$json.drugNames} | ${$json.sponsorOrCountry} | ${$json.clinicalDetail} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "e1d8c742-42b0-5b5b-b7e3-25e80719d009",
+      "name": "Alert #pharma-safety-radar",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 07:00 FDA Approvals & FAERS Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch Drugs@FDA NDA Approvals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch FDA FAERS Serious Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Drugs@FDA NDA Approvals": {
+      "main": [
+        [
+          {
+            "node": "Merge Approvals + FAERS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch FDA FAERS Serious Events": {
+      "main": [
+        [
+          {
+            "node": "Merge Approvals + FAERS",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Approvals + FAERS": {
+      "main": [
+        [
+          {
+            "node": "Normalize Approvals & FAERS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Approvals & FAERS": {
+      "main": [
+        [
+          {
+            "node": "Approved Drug or Serious FAERS Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved Drug or Serious FAERS Event": {
+      "main": [
+        [
+          {
+            "node": "Log FDA Signals to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #pharma-safety-radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "c9d5f23a-1025-57bc-99d2-25b883c1f235",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Unifies OpenFDA Drugs@FDA NDA/ANDA/BLA approvals with serious FAERS post-marketing adverse event signals in Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth"
+  },
+  "tags": [
+    {
+      "id": "b1c2d3e4-2222-5000-8000-000000000001",
+      "name": "OpenFDA"
+    },
+    {
+      "id": "b1c2d3e4-2222-5000-8000-000000000002",
+      "name": "Pharmacovigilance"
+    },
+    {
+      "id": "b1c2d3e4-2222-5000-8000-000000000003",
+      "name": "Pharma"
+    },
+    {
+      "id": "b1c2d3e4-2222-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}

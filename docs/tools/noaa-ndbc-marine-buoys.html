@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations — $2.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live global marine buoy observations from NOAA National Data Buoy Center (NDBC), including wave height, dominant wave period, wind speed/gusts, barometric pressure, air/water temperature, visibility, and coordinates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/noaa-ndbc-marine-buoys.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live global marine buoy observations from NOAA National Data Buoy Center (NDBC), including wave height, dominant wave period, wind speed/gusts, barometric pressure, air/water temperature, visibility, and coordinates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/noaa-ndbc-marine-buoys.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations — $2.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live global marine buoy observations from NOAA National Data Buoy Center (NDBC), including wave height, dominant wave period, wind speed/gusts, barometric pressure, air/water temperature, visibility, and coordinates. Transparent $2.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NOAA NDBC Marine Buoys, Wave Heights & Ocean Observations",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live global marine buoy observations from NOAA National Data Buoy Center (NDBC), including wave height, dominant wave period, wind speed/gusts, barometric pressure, air/water temperature, visibility, and coordinates.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/noaa-ndbc-marine-buoys.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2.00",
+    "priceCurrency": "USD",
+    "description": "$2.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/noaa-ndbc-marine-buoys"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does NOAA NDBC Marine Buoys, Wave Heights & Ocean Observations cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect NOAA NDBC Marine Buoys, Wave Heights & Ocean Observations directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/noaa-ndbc-marine-buoys straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">156 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>noaa-ndbc-marine-buoys</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Compliance &amp; GovTech</span>
+        <span class="badge badge-green">$2.00 / 1,000 results ($0.002 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations</h1>
+      <p class="hero-subtitle">Extract live global marine buoy observations from NOAA National Data Buoy Center (NDBC), including wave height, dominant wave period, wind speed/gusts, barometric pressure, air/water temperature, visibility, and coordinates.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/noaa-ndbc-marine-buoys" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$2.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/noaa-ndbc-marine-buoys</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>800+ Live Global NOAA NDBC Marine Stations — Parses the official NOAA National Data Buoy Center latest_obs.txt feed in a single zero-auth request across moored buoys, C-MAN stations, and partner networks.</li><li>Comprehensive Oceanographic &amp; Weather Telemetry — Extracts waveHeightMeters, dominantWavePeriodSec, windDirectionDeg, windSpeedMps, windGustMps, pressureHpa, airTempC, waterTempC, visibilityNmi, and GPS coordinates.</li><li>Clean Missing-Sentinel &amp; ISO UTC Normalization — Converts NDBC &quot;MM&quot; tokens cleanly to JSON null, formats observationTimeUtc (YYYY-MM-DDTHH:MM:00Z), and generates canonical stationUrl links.</li><li>Sea-State Filtering &amp; Null-Safe Ranking — Filters by stationFilter (e.g., &quot;410&quot;, &quot;460&quot;, &quot;44137&quot;), minWaveHeightMeters, and minWindSpeedMps, and sorts by WAVE_HEIGHT_DESC, WIND_SPEED_DESC, or STATION_ASC.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/noaa-ndbc-marine-buoys</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $2.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>stationId</th><th>observationTimeUtc</th><th>waveHeightMeters</th><th>dominantWavePeriodSec</th><th>windSpeedMps</th><th>windGustMps</th><th>pressureHpa</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="44137">44137</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="8.5">8.5</td><td class="cell-truncate" title="12.0">12.0</td><td class="cell-truncate" title="13.0">13.0</td><td class="cell-truncate" title="16.0">16.0</td><td class="cell-truncate" title="1019.6">1019.6</td></tr>
+<tr><td class="cell-truncate" title="46246">46246</td><td class="cell-truncate" title="2026-12-17T16:56:00Z">2026-12-17T16:56:00Z</td><td class="cell-truncate" title="8.1">8.1</td><td class="cell-truncate" title="12.0">12.0</td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td><td class="cell-truncate" title=""></td></tr>
+<tr><td class="cell-truncate" title="46208">46208</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="7.8">7.8</td><td class="cell-truncate" title="11.0">11.0</td><td class="cell-truncate" title="12.0">12.0</td><td class="cell-truncate" title="16.0">16.0</td><td class="cell-truncate" title="990.4">990.4</td></tr>
+<tr><td class="cell-truncate" title="46205">46205</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.7">6.7</td><td class="cell-truncate" title="12.0">12.0</td><td class="cell-truncate" title="11.0">11.0</td><td class="cell-truncate" title="15.0">15.0</td><td class="cell-truncate" title="984.4">984.4</td></tr>
+<tr><td class="cell-truncate" title="44139">44139</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.6">6.6</td><td class="cell-truncate" title="11.0">11.0</td><td class="cell-truncate" title="12.0">12.0</td><td class="cell-truncate" title="16.0">16.0</td><td class="cell-truncate" title="1013.0">1013.0</td></tr>
+<tr><td class="cell-truncate" title="46207">46207</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.5">6.5</td><td class="cell-truncate" title="11.0">11.0</td><td class="cell-truncate" title="18.0">18.0</td><td class="cell-truncate" title="24.0">24.0</td><td class="cell-truncate" title="997.6">997.6</td></tr>
+<tr><td class="cell-truncate" title="46147">46147</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.5">6.5</td><td class="cell-truncate" title="11.0">11.0</td><td class="cell-truncate" title="13.0">13.0</td><td class="cell-truncate" title="17.0">17.0</td><td class="cell-truncate" title="993.6">993.6</td></tr>
+<tr><td class="cell-truncate" title="46075">46075</td><td class="cell-truncate" title="2026-12-17T18:20:00Z">2026-12-17T18:20:00Z</td><td class="cell-truncate" title="6.4">6.4</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="17.0">17.0</td><td class="cell-truncate" title="21.0">21.0</td><td class="cell-truncate" title="981.6">981.6</td></tr>
+<tr><td class="cell-truncate" title="46185">46185</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.4">6.4</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="17.0">17.0</td><td class="cell-truncate" title="23.0">23.0</td><td class="cell-truncate" title="993.7">993.7</td></tr>
+<tr><td class="cell-truncate" title="46132">46132</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.2">6.2</td><td class="cell-truncate" title="12.0">12.0</td><td class="cell-truncate" title="17.0">17.0</td><td class="cell-truncate" title="21.0">21.0</td><td class="cell-truncate" title="1007.3">1007.3</td></tr>
+<tr><td class="cell-truncate" title="44150">44150</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="6.1">6.1</td><td class="cell-truncate" title="11.0">11.0</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="13.0">13.0</td><td class="cell-truncate" title="1021.1">1021.1</td></tr>
+<tr><td class="cell-truncate" title="46183">46183</td><td class="cell-truncate" title="2026-12-17T18:00:00Z">2026-12-17T18:00:00Z</td><td class="cell-truncate" title="5.9">5.9</td><td class="cell-truncate" title="10.0">10.0</td><td class="cell-truncate" title="17.0">17.0</td><td class="cell-truncate" title="22.0">22.0</td><td class="cell-truncate" title="989.5">989.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;stationId&quot;: &quot;44137&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 42.26,
+    &quot;longitude&quot;: -62.03,
+    &quot;windDirectionDeg&quot;: 290,
+    &quot;windSpeedMps&quot;: 13.0,
+    &quot;windGustMps&quot;: 16.0,
+    &quot;waveHeightMeters&quot;: 8.5,
+    &quot;dominantWavePeriodSec&quot;: 12.0,
+    &quot;pressureHpa&quot;: 1019.6,
+    &quot;airTempC&quot;: 9.7,
+    &quot;waterTempC&quot;: 15.1,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=44137&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46246&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T16:56:00Z&quot;,
+    &quot;latitude&quot;: 49.903,
+    &quot;longitude&quot;: -145.246,
+    &quot;windDirectionDeg&quot;: null,
+    &quot;windSpeedMps&quot;: null,
+    &quot;windGustMps&quot;: null,
+    &quot;waveHeightMeters&quot;: 8.1,
+    &quot;dominantWavePeriodSec&quot;: 12.0,
+    &quot;pressureHpa&quot;: null,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: 7.8,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46246&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46208&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 52.52,
+    &quot;longitude&quot;: -132.69,
+    &quot;windDirectionDeg&quot;: 220,
+    &quot;windSpeedMps&quot;: 12.0,
+    &quot;windGustMps&quot;: 16.0,
+    &quot;waveHeightMeters&quot;: 7.8,
+    &quot;dominantWavePeriodSec&quot;: 11.0,
+    &quot;pressureHpa&quot;: 990.4,
+    &quot;airTempC&quot;: 10.0,
+    &quot;waterTempC&quot;: 9.9,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46208&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46205&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 54.18,
+    &quot;longitude&quot;: -134.32,
+    &quot;windDirectionDeg&quot;: 200,
+    &quot;windSpeedMps&quot;: 11.0,
+    &quot;windGustMps&quot;: 15.0,
+    &quot;waveHeightMeters&quot;: 6.7,
+    &quot;dominantWavePeriodSec&quot;: 12.0,
+    &quot;pressureHpa&quot;: 984.4,
+    &quot;airTempC&quot;: 8.8,
+    &quot;waterTempC&quot;: 8.7,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46205&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;44139&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 44.24,
+    &quot;longitude&quot;: -57.1,
+    &quot;windDirectionDeg&quot;: 260,
+    &quot;windSpeedMps&quot;: 12.0,
+    &quot;windGustMps&quot;: 16.0,
+    &quot;waveHeightMeters&quot;: 6.6,
+    &quot;dominantWavePeriodSec&quot;: 11.0,
+    &quot;pressureHpa&quot;: 1013.0,
+    &quot;airTempC&quot;: 6.6,
+    &quot;waterTempC&quot;: 5.6,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=44139&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46207&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 50.87,
+    &quot;longitude&quot;: -129.92,
+    &quot;windDirectionDeg&quot;: 180,
+    &quot;windSpeedMps&quot;: 18.0,
+    &quot;windGustMps&quot;: 24.0,
+    &quot;waveHeightMeters&quot;: 6.5,
+    &quot;dominantWavePeriodSec&quot;: 11.0,
+    &quot;pressureHpa&quot;: 997.6,
+    &quot;airTempC&quot;: 11.0,
+    &quot;waterTempC&quot;: 10.7,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46207&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46147&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 51.83,
+    &quot;longitude&quot;: -131.22,
+    &quot;windDirectionDeg&quot;: 220,
+    &quot;windSpeedMps&quot;: 13.0,
+    &quot;windGustMps&quot;: 17.0,
+    &quot;waveHeightMeters&quot;: 6.5,
+    &quot;dominantWavePeriodSec&quot;: 11.0,
+    &quot;pressureHpa&quot;: 993.6,
+    &quot;airTempC&quot;: 11.0,
+    &quot;waterTempC&quot;: 10.8,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46147&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46075&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:20:00Z&quot;,
+    &quot;latitude&quot;: 53.93,
+    &quot;longitude&quot;: -160.763,
+    &quot;windDirectionDeg&quot;: 310,
+    &quot;windSpeedMps&quot;: 17.0,
+    &quot;windGustMps&quot;: 21.0,
+    &quot;waveHeightMeters&quot;: 6.4,
+    &quot;dominantWavePeriodSec&quot;: 10.0,
+    &quot;pressureHpa&quot;: 981.6,
+    &quot;airTempC&quot;: -2.4,
+    &quot;waterTempC&quot;: null,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46075&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46185&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 52.42,
+    &quot;longitude&quot;: -129.79,
+    &quot;windDirectionDeg&quot;: 150,
+    &quot;windSpeedMps&quot;: 17.0,
+    &quot;windGustMps&quot;: 23.0,
+    &quot;waveHeightMeters&quot;: 6.4,
+    &quot;dominantWavePeriodSec&quot;: 10.0,
+    &quot;pressureHpa&quot;: 993.7,
+    &quot;airTempC&quot;: 10.0,
+    &quot;waterTempC&quot;: 9.9,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46185&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46132&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 49.78,
+    &quot;longitude&quot;: -127.89,
+    &quot;windDirectionDeg&quot;: 160,
+    &quot;windSpeedMps&quot;: 17.0,
+    &quot;windGustMps&quot;: 21.0,
+    &quot;waveHeightMeters&quot;: 6.2,
+    &quot;dominantWavePeriodSec&quot;: 12.0,
+    &quot;pressureHpa&quot;: 1007.3,
+    &quot;airTempC&quot;: 11.3,
+    &quot;waterTempC&quot;: 11.4,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46132&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;44150&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 42.5,
+    &quot;longitude&quot;: -64.02,
+    &quot;windDirectionDeg&quot;: 280,
+    &quot;windSpeedMps&quot;: 10.0,
+    &quot;windGustMps&quot;: 13.0,
+    &quot;waveHeightMeters&quot;: 6.1,
+    &quot;dominantWavePeriodSec&quot;: 11.0,
+    &quot;pressureHpa&quot;: 1021.1,
+    &quot;airTempC&quot;: 14.1,
+    &quot;waterTempC&quot;: 8.8,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=44150&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46183&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 53.62,
+    &quot;longitude&quot;: -131.1,
+    &quot;windDirectionDeg&quot;: 160,
+    &quot;windSpeedMps&quot;: 17.0,
+    &quot;windGustMps&quot;: 22.0,
+    &quot;waveHeightMeters&quot;: 5.9,
+    &quot;dominantWavePeriodSec&quot;: 10.0,
+    &quot;pressureHpa&quot;: 989.5,
+    &quot;airTempC&quot;: 9.6,
+    &quot;waterTempC&quot;: 9.8,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46183&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46066&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:10:00Z&quot;,
+    &quot;latitude&quot;: 52.776,
+    &quot;longitude&quot;: -154.992,
+    &quot;windDirectionDeg&quot;: null,
+    &quot;windSpeedMps&quot;: null,
+    &quot;windGustMps&quot;: null,
+    &quot;waveHeightMeters&quot;: 5.9,
+    &quot;dominantWavePeriodSec&quot;: 16.0,
+    &quot;pressureHpa&quot;: null,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: null,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46066&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46004&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 50.93,
+    &quot;longitude&quot;: -136.1,
+    &quot;windDirectionDeg&quot;: 200,
+    &quot;windSpeedMps&quot;: 13.0,
+    &quot;windGustMps&quot;: 17.0,
+    &quot;waveHeightMeters&quot;: 5.8,
+    &quot;dominantWavePeriodSec&quot;: 11.0,
+    &quot;pressureHpa&quot;: 988.0,
+    &quot;airTempC&quot;: 11.2,
+    &quot;waterTempC&quot;: 8.7,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46004&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46005&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:10:00Z&quot;,
+    &quot;latitude&quot;: 46.147,
+    &quot;longitude&quot;: -131.077,
+    &quot;windDirectionDeg&quot;: null,
+    &quot;windSpeedMps&quot;: null,
+    &quot;windGustMps&quot;: null,
+    &quot;waveHeightMeters&quot;: 5.8,
+    &quot;dominantWavePeriodSec&quot;: 17.0,
+    &quot;pressureHpa&quot;: null,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: null,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46005&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46036&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:00:00Z&quot;,
+    &quot;latitude&quot;: 48.36,
+    &quot;longitude&quot;: -133.94,
+    &quot;windDirectionDeg&quot;: 240,
+    &quot;windSpeedMps&quot;: 13.0,
+    &quot;windGustMps&quot;: 16.0,
+    &quot;waveHeightMeters&quot;: 5.5,
+    &quot;dominantWavePeriodSec&quot;: 12.0,
+    &quot;pressureHpa&quot;: 1001.3,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: 9.7,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46036&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46204&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T17:00:00Z&quot;,
+    &quot;latitude&quot;: 51.38,
+    &quot;longitude&quot;: -128.77,
+    &quot;windDirectionDeg&quot;: 130,
+    &quot;windSpeedMps&quot;: 17.0,
+    &quot;windGustMps&quot;: 21.0,
+    &quot;waveHeightMeters&quot;: 5.4,
+    &quot;dominantWavePeriodSec&quot;: 10.0,
+    &quot;pressureHpa&quot;: 1002.0,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: 9.9,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46204&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46083&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:20:00Z&quot;,
+    &quot;latitude&quot;: 58.276,
+    &quot;longitude&quot;: -138.024,
+    &quot;windDirectionDeg&quot;: 130,
+    &quot;windSpeedMps&quot;: 8.0,
+    &quot;windGustMps&quot;: 11.0,
+    &quot;waveHeightMeters&quot;: 5.4,
+    &quot;dominantWavePeriodSec&quot;: 12.0,
+    &quot;pressureHpa&quot;: 976.1,
+    &quot;airTempC&quot;: 7.4,
+    &quot;waterTempC&quot;: null,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46083&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46089&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:10:00Z&quot;,
+    &quot;latitude&quot;: 45.928,
+    &quot;longitude&quot;: -125.815,
+    &quot;windDirectionDeg&quot;: null,
+    &quot;windSpeedMps&quot;: null,
+    &quot;windGustMps&quot;: null,
+    &quot;waveHeightMeters&quot;: 5.4,
+    &quot;dominantWavePeriodSec&quot;: 19.0,
+    &quot;pressureHpa&quot;: null,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: null,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46089&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  },
+  {
+    &quot;stationId&quot;: &quot;46002&quot;,
+    &quot;observationTimeUtc&quot;: &quot;2026-12-17T18:10:00Z&quot;,
+    &quot;latitude&quot;: 42.56,
+    &quot;longitude&quot;: -130.523,
+    &quot;windDirectionDeg&quot;: null,
+    &quot;windSpeedMps&quot;: null,
+    &quot;windGustMps&quot;: null,
+    &quot;waveHeightMeters&quot;: 5.1,
+    &quot;dominantWavePeriodSec&quot;: 17.0,
+    &quot;pressureHpa&quot;: null,
+    &quot;airTempC&quot;: null,
+    &quot;waterTempC&quot;: null,
+    &quot;visibilityNmi&quot;: null,
+    &quot;stationUrl&quot;: &quot;https://www.ndbc.noaa.gov/station_page.php?station=46002&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T18:52:58.391170+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/noaa-ndbc-marine-buoys</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~noaa-ndbc-marine-buoys/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;sortBy&quot;: &quot;WAVE_HEIGHT_DESC&quot;, &quot;stationFilter&quot;: &quot;&quot;, &quot;minWaveHeightMeters&quot;: 0, &quot;minWindSpeedMps&quot;: 0, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;sortBy&quot;: &quot;WAVE_HEIGHT_DESC&quot;,
+  &quot;stationFilter&quot;: &quot;&quot;,
+  &quot;minWaveHeightMeters&quot;: 0,
+  &quot;minWindSpeedMps&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/noaa-ndbc-marine-buoys&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;sortBy&quot;: &quot;WAVE_HEIGHT_DESC&quot;,
+  &quot;stationFilter&quot;: &quot;&quot;,
+  &quot;minWaveHeightMeters&quot;: 0,
+  &quot;minWindSpeedMps&quot;: 0,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/noaa-ndbc-marine-buoys&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~noaa-ndbc-marine-buoys/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;sortBy&quot;: &quot;WAVE_HEIGHT_DESC&quot;,
+  &quot;stationFilter&quot;: &quot;&quot;,
+  &quot;minWaveHeightMeters&quot;: 0,
+  &quot;minWindSpeedMps&quot;: 0,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run noaa-ndbc-marine-buoys&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~noaa-ndbc-marine-buoys/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;sortBy&quot;: &quot;WAVE_HEIGHT_DESC&quot;,
+      &quot;stationFilter&quot;: &quot;&quot;,
+      &quot;minWaveHeightMeters&quot;: 0,
+      &quot;minWindSpeedMps&quot;: 0,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/noaa-ndbc-marine-buoys&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>noaa-ndbc-marine-buoys</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">sortBy</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="WAVE_HEIGHT_DESC">WAVE_HEIGHT_DESC</td><td>Sort matched marine buoy observations by significant wave height descending, wind speed descending, or station ID ascending (null values always placed last).</td></tr>
+<tr><td class="cell-mono">stationFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring or exact station ID filter (e.g., &#x27;410&#x27; for US East Coast buoys, &#x27;460&#x27; for Pacific buoys, or &#x27;44137&#x27; for a single buoy).</td></tr>
+<tr><td class="cell-mono">minWaveHeightMeters</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum significant wave height in meters (0 to 50). Set to 0 to include all stations regardless of wave height availability.</td></tr>
+<tr><td class="cell-mono">minWindSpeedMps</td><td class="cell-mono">number</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="0">0</td><td>Minimum sustained wind speed in meters per second (0 to 150). Set to 0 to include all stations regardless of wind speed availability.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of normalized marine buoy observation records to extract and push to the dataset (1 to 800).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $2.00 per 1,000 results ($0.002 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/noaa-ndbc-marine-buoys straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with NOAA NDBC Marine Buoys, Wave Heights &amp; Ocean Observations</h3>
+          <p>Run on Apify Store for $2.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/noaa-ndbc-marine-buoys" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 156 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="noaa-coops-marine-tides.html">NOAA CO-OPS Marine Tides &amp; Water Levels API</a></h3>
+    <p>Extract live US NOAA CO-OPS coastal and Great Lakes tide station metadata and real-time metric water-level observations (MLLW, sigma, quality flags, UTC timestamps) from official NOAA mdapi and datagetter APIs.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="noaa-coops-marine-tides.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/noaa-coops-marine-tides" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="nws-active-weather-alerts.html">NOAA NWS Active Weather Alerts &amp; Warnings API</a></h3>
+    <p>Extract real-time severe weather warnings, watches, advisories, and marine alerts directly from the official US National Weather Service (NOAA/NWS) GeoJSON API with normalized UTC timestamps, affected UGC geocodes, and protective instructions.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="nws-active-weather-alerts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/nws-active-weather-alerts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Compliance &amp; GovTech</span>
+      <span class="badge badge-green">$2.00 / 1k</span>
+    </div>
+    <h3><a href="noaa-space-weather-alerts.html">NOAA Space Weather Alerts, Solar Storms &amp; G/S/R Scales</a></h3>
+    <p>Extract structured, real-time solar storm, geomagnetic disturbance, solar radiation, and radio blackout advisories directly from the official NOAA Space Weather Prediction Center (SWPC) public JSON feed with parsed message codes, serial numbers, G/S/R severity scales, UTC timestamps, and potential impact summaries.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="noaa-space-weather-alerts.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/noaa-space-weather-alerts" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 156 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "stationId": "44137",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 42.26,
+    "longitude": -62.03,
+    "windDirectionDeg": 290,
+    "windSpeedMps": 13.0,
+    "windGustMps": 16.0,
+    "waveHeightMeters": 8.5,
+    "dominantWavePeriodSec": 12.0,
+    "pressureHpa": 1019.6,
+    "airTempC": 9.7,
+    "waterTempC": 15.1,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=44137",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46246",
+    "observationTimeUtc": "2026-12-17T16:56:00Z",
+    "latitude": 49.903,
+    "longitude": -145.246,
+    "windDirectionDeg": null,
+    "windSpeedMps": null,
+    "windGustMps": null,
+    "waveHeightMeters": 8.1,
+    "dominantWavePeriodSec": 12.0,
+    "pressureHpa": null,
+    "airTempC": null,
+    "waterTempC": 7.8,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46246",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46208",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 52.52,
+    "longitude": -132.69,
+    "windDirectionDeg": 220,
+    "windSpeedMps": 12.0,
+    "windGustMps": 16.0,
+    "waveHeightMeters": 7.8,
+    "dominantWavePeriodSec": 11.0,
+    "pressureHpa": 990.4,
+    "airTempC": 10.0,
+    "waterTempC": 9.9,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46208",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46205",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 54.18,
+    "longitude": -134.32,
+    "windDirectionDeg": 200,
+    "windSpeedMps": 11.0,
+    "windGustMps": 15.0,
+    "waveHeightMeters": 6.7,
+    "dominantWavePeriodSec": 12.0,
+    "pressureHpa": 984.4,
+    "airTempC": 8.8,
+    "waterTempC": 8.7,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46205",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "44139",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 44.24,
+    "longitude": -57.1,
+    "windDirectionDeg": 260,
+    "windSpeedMps": 12.0,
+    "windGustMps": 16.0,
+    "waveHeightMeters": 6.6,
+    "dominantWavePeriodSec": 11.0,
+    "pressureHpa": 1013.0,
+    "airTempC": 6.6,
+    "waterTempC": 5.6,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=44139",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46207",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 50.87,
+    "longitude": -129.92,
+    "windDirectionDeg": 180,
+    "windSpeedMps": 18.0,
+    "windGustMps": 24.0,
+    "waveHeightMeters": 6.5,
+    "dominantWavePeriodSec": 11.0,
+    "pressureHpa": 997.6,
+    "airTempC": 11.0,
+    "waterTempC": 10.7,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46207",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46147",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 51.83,
+    "longitude": -131.22,
+    "windDirectionDeg": 220,
+    "windSpeedMps": 13.0,
+    "windGustMps": 17.0,
+    "waveHeightMeters": 6.5,
+    "dominantWavePeriodSec": 11.0,
+    "pressureHpa": 993.6,
+    "airTempC": 11.0,
+    "waterTempC": 10.8,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46147",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46075",
+    "observationTimeUtc": "2026-12-17T18:20:00Z",
+    "latitude": 53.93,
+    "longitude": -160.763,
+    "windDirectionDeg": 310,
+    "windSpeedMps": 17.0,
+    "windGustMps": 21.0,
+    "waveHeightMeters": 6.4,
+    "dominantWavePeriodSec": 10.0,
+    "pressureHpa": 981.6,
+    "airTempC": -2.4,
+    "waterTempC": null,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46075",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46185",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 52.42,
+    "longitude": -129.79,
+    "windDirectionDeg": 150,
+    "windSpeedMps": 17.0,
+    "windGustMps": 23.0,
+    "waveHeightMeters": 6.4,
+    "dominantWavePeriodSec": 10.0,
+    "pressureHpa": 993.7,
+    "airTempC": 10.0,
+    "waterTempC": 9.9,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46185",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46132",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 49.78,
+    "longitude": -127.89,
+    "windDirectionDeg": 160,
+    "windSpeedMps": 17.0,
+    "windGustMps": 21.0,
+    "waveHeightMeters": 6.2,
+    "dominantWavePeriodSec": 12.0,
+    "pressureHpa": 1007.3,
+    "airTempC": 11.3,
+    "waterTempC": 11.4,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46132",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "44150",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 42.5,
+    "longitude": -64.02,
+    "windDirectionDeg": 280,
+    "windSpeedMps": 10.0,
+    "windGustMps": 13.0,
+    "waveHeightMeters": 6.1,
+    "dominantWavePeriodSec": 11.0,
+    "pressureHpa": 1021.1,
+    "airTempC": 14.1,
+    "waterTempC": 8.8,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=44150",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46183",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 53.62,
+    "longitude": -131.1,
+    "windDirectionDeg": 160,
+    "windSpeedMps": 17.0,
+    "windGustMps": 22.0,
+    "waveHeightMeters": 5.9,
+    "dominantWavePeriodSec": 10.0,
+    "pressureHpa": 989.5,
+    "airTempC": 9.6,
+    "waterTempC": 9.8,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46183",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46066",
+    "observationTimeUtc": "2026-12-17T18:10:00Z",
+    "latitude": 52.776,
+    "longitude": -154.992,
+    "windDirectionDeg": null,
+    "windSpeedMps": null,
+    "windGustMps": null,
+    "waveHeightMeters": 5.9,
+    "dominantWavePeriodSec": 16.0,
+    "pressureHpa": null,
+    "airTempC": null,
+    "waterTempC": null,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46066",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46004",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 50.93,
+    "longitude": -136.1,
+    "windDirectionDeg": 200,
+    "windSpeedMps": 13.0,
+    "windGustMps": 17.0,
+    "waveHeightMeters": 5.8,
+    "dominantWavePeriodSec": 11.0,
+    "pressureHpa": 988.0,
+    "airTempC": 11.2,
+    "waterTempC": 8.7,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46004",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46005",
+    "observationTimeUtc": "2026-12-17T18:10:00Z",
+    "latitude": 46.147,
+    "longitude": -131.077,
+    "windDirectionDeg": null,
+    "windSpeedMps": null,
+    "windGustMps": null,
+    "waveHeightMeters": 5.8,
+    "dominantWavePeriodSec": 17.0,
+    "pressureHpa": null,
+    "airTempC": null,
+    "waterTempC": null,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46005",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46036",
+    "observationTimeUtc": "2026-12-17T18:00:00Z",
+    "latitude": 48.36,
+    "longitude": -133.94,
+    "windDirectionDeg": 240,
+    "windSpeedMps": 13.0,
+    "windGustMps": 16.0,
+    "waveHeightMeters": 5.5,
+    "dominantWavePeriodSec": 12.0,
+    "pressureHpa": 1001.3,
+    "airTempC": null,
+    "waterTempC": 9.7,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46036",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46204",
+    "observationTimeUtc": "2026-12-17T17:00:00Z",
+    "latitude": 51.38,
+    "longitude": -128.77,
+    "windDirectionDeg": 130,
+    "windSpeedMps": 17.0,
+    "windGustMps": 21.0,
+    "waveHeightMeters": 5.4,
+    "dominantWavePeriodSec": 10.0,
+    "pressureHpa": 1002.0,
+    "airTempC": null,
+    "waterTempC": 9.9,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46204",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46083",
+    "observationTimeUtc": "2026-12-17T18:20:00Z",
+    "latitude": 58.276,
+    "longitude": -138.024,
+    "windDirectionDeg": 130,
+    "windSpeedMps": 8.0,
+    "windGustMps": 11.0,
+    "waveHeightMeters": 5.4,
+    "dominantWavePeriodSec": 12.0,
+    "pressureHpa": 976.1,
+    "airTempC": 7.4,
+    "waterTempC": null,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46083",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46089",
+    "observationTimeUtc": "2026-12-17T18:10:00Z",
+    "latitude": 45.928,
+    "longitude": -125.815,
+    "windDirectionDeg": null,
+    "windSpeedMps": null,
+    "windGustMps": null,
+    "waveHeightMeters": 5.4,
+    "dominantWavePeriodSec": 19.0,
+    "pressureHpa": null,
+    "airTempC": null,
+    "waterTempC": null,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46089",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  },
+  {
+    "stationId": "46002",
+    "observationTimeUtc": "2026-12-17T18:10:00Z",
+    "latitude": 42.56,
+    "longitude": -130.523,
+    "windDirectionDeg": null,
+    "windSpeedMps": null,
+    "windGustMps": null,
+    "waveHeightMeters": 5.1,
+    "dominantWavePeriodSec": 17.0,
+    "pressureHpa": null,
+    "airTempC": null,
+    "waterTempC": null,
+    "visibilityNmi": null,
+    "stationUrl": "https://www.ndbc.noaa.gov/station_page.php?station=46002",
+    "scrapedAt": "2026-12-17T18:52:58.391170+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'noaa-ndbc-marine-buoys-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

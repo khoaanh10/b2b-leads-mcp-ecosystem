@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API — $3.00/1k Pay-Per-Event API | Murmuring Booth</title>
+  <meta name="description" content="Extract live US SEC Schedule 14D-9 and 14D-9/A takeover defense and board recommendation filings from the official SEC EDGAR EFTS API and Archives HTML cover pages, including target tickers, co-filers, and conservative board stance classification. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="canonical" href="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-sc14d9-takeover-defense.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta property="og:description" content="Extract live US SEC Schedule 14D-9 and 14D-9/A takeover defense and board recommendation filings from the official SEC EDGAR EFTS API and Archives HTML cover pages, including target tickers, co-filers, and conservative board stance classification. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <meta property="og:url" content="https://murmuring-booth.github.io/b2b-data-portal/tools/sec-sc14d9-takeover-defense.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API — $3.00/1k Pay-Per-Event API | Murmuring Booth">
+  <meta name="twitter:description" content="Extract live US SEC Schedule 14D-9 and 14D-9/A takeover defense and board recommendation filings from the official SEC EDGAR EFTS API and Archives HTML cover pages, including target tickers, co-filers, and conservative board stance classification. Transparent $3.00/1,000 Pay-Per-Event pricing, 20 verified sample records, Clay, n8n &amp; MCP configs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SEC Schedule 14D-9 Takeover Defense & M&A API",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cloud / Web API",
+  "description": "Extract live US SEC Schedule 14D-9 and 14D-9/A takeover defense and board recommendation filings from the official SEC EDGAR EFTS API and Archives HTML cover pages, including target tickers, co-filers, and conservative board stance classification.",
+  "url": "https://murmuring-booth.github.io/b2b-data-portal/tools/sec-sc14d9-takeover-defense.html",
+  "softwareVersion": "1.0",
+  "author": {
+    "@type": "Organization",
+    "name": "Murmuring Booth",
+    "url": "https://apify.com/murmuring_booth"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "3.00",
+    "priceCurrency": "USD",
+    "description": "$3.00 per 1,000 results (Pay-Per-Event on Apify Store)",
+    "url": "https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does SEC Schedule 14D-9 Takeover Defense & M&A API cost per 1,000 results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset—no monthly subscription or seat lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect SEC Schedule 14D-9 Takeover Defense & M&A API directly to Clay, n8n, Make, or Claude MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-sc14d9-takeover-defense straight into Claude Desktop and Cursor using the MCP Config tab above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require headless browsers or expensive residential proxies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">MB</span>
+      <span>Murmuring Booth</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#actors" class="active">174 Actors</a>
+      <a href="../index.html#playbooks" class="">Playbooks</a>
+      <a href="../mcp-config-generator.html" class="">MCP Generator</a>
+      <a href="../roi-calculator.html" class="">ROI Calculator</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Store &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="../index.html#actors">Actors</a>
+        <span class="sep">/</span>
+        <span>sec-sc14d9-takeover-defense</span>
+      </nav>
+
+      <div class="badge-row mb-1">
+        <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+        <span class="badge badge-green">$3.00 / 1,000 results ($0.003 / item)</span>
+        <span class="badge badge-cyan">20 Verified Live Sample Records</span>
+      </div>
+
+      <h1 class="hero-title-gradient">SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API</h1>
+      <p class="hero-subtitle">Extract live US SEC Schedule 14D-9 and 14D-9/A takeover defense and board recommendation filings from the official SEC EDGAR EFTS API and Archives HTML cover pages, including target tickers, co-filers, and conservative board stance classification.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+        <a class="btn btn-secondary" href="#live-sample">Inspect Live Sample (20)</a>
+        <a class="btn btn-ghost" href="#integrations">Clay / n8n / MCP Code</a>
+        <a class="btn btn-ghost" href="../roi-calculator.html">Estimate ROI</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value text-emerald">$3.00</div>
+          <div class="kpi-label">Per 1,000 results (Pay-Per-Event)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">20</div>
+          <div class="kpi-label">Verified live sample records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Configurable input parameters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value mono" style="font-size:1.05rem;padding-top:0.35rem;">murmuring_booth/sec-sc14d9-takeover-defense</div>
+          <div class="kpi-label">Apify Actor ID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section-sm">
+  <div class="card">
+    <h2 style="font-size:1.3rem;">Key Capabilities</h2>
+    <ul class="mb-0"><li>Official SEC EDGAR Schedule 14D-9 Search — Queries target-company Rule 14d-9 solicitation/recommendation filings (ALL_14D9, INITIAL_14D9, AMENDED_14D9A) across 90d, 1y, and 3y UTC windows.</li><li>Conservative Board Recommendation Classifier — Streams up to 1.5 MB of each primary filing HTML (&lt;= 5 req/sec) to classify boardRecommendation into RECOMMEND_ACCEPT, RECOMMEND_REJECT, NO_OPINION, AMENDMENT, or UNSPECIFIED.</li><li>Target Ticker, CIK &amp; Co-Filer Extraction — Deduplicates hits by accessionNumber, parses primaryTicker and all tickers, extracts coFilingEntities, zero-padded cik, sic, bizLocation, and canonical filingUrl.</li><li>Full-Text &amp; Target Company Filtering — Supports EFTS full-text searchQuery (tender offer, fairness opinion, recommend, reject) plus case-insensitive companyFilter matching.</li></ul>
+  </div>
+</section>
+
+    <!-- Interactive Live Sample Dataset Viewer -->
+    <section id="live-sample" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Live Verified Sample Dataset</h2>
+          <p>Real production output captured from <code>murmuring_booth/sec-sc14d9-takeover-defense</code>. Inspect the normalized table, view raw JSON, or download CSV in 1 click.</p>
+        </div>
+        <div class="badge-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-download-csv">Download Sample CSV (20 rows)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Copy Raw JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="sample-viewer">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="sample-table" role="tab">Table Preview (Top 12 of 20)</button>
+            <button type="button" class="tab-btn" data-tab="sample-json" role="tab">Raw JSON (20 records)</button>
+          </div>
+          <span class="badge badge-green">Event: result-item &bull; $3.00 / 1k</span>
+        </div>
+
+        <div class="tab-panel active" data-panel="sample-table">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>fileDate</th><th>formType</th><th>cik</th><th>primaryTicker</th><th>companyName</th><th>boardRecommendation</th><th>bizLocation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-truncate" title="2026-12-17">2026-12-17</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001385818">0001385818</td><td class="cell-truncate" title="AYTU">AYTU</td><td class="cell-truncate" title="AYTU BIOPHARMA, INC">AYTU BIOPHARMA, INC</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001385818">0001385818</td><td class="cell-truncate" title="AYTU">AYTU</td><td class="cell-truncate" title="AYTU BIOPHARMA, INC">AYTU BIOPHARMA, INC</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-12-11">2026-12-11</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001799567">0001799567</td><td class="cell-truncate" title="DDI">DDI</td><td class="cell-truncate" title="DoubleDown Interactive Co., Ltd.">DoubleDown Interactive Co., Ltd.</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Seoul">Seoul</td></tr>
+<tr><td class="cell-truncate" title="2026-12-09">2026-12-09</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001380106">0001380106</td><td class="cell-truncate" title="RPID">RPID</td><td class="cell-truncate" title="RAPID MICRO BIOSYSTEMS, INC.">RAPID MICRO BIOSYSTEMS, INC.</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Lexington, MA">Lexington, MA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-08">2026-12-08</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001385818">0001385818</td><td class="cell-truncate" title="AYTU">AYTU</td><td class="cell-truncate" title="AYTU BIOPHARMA, INC">AYTU BIOPHARMA, INC</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-12-07">2026-12-07</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001799567">0001799567</td><td class="cell-truncate" title="DDI">DDI</td><td class="cell-truncate" title="DoubleDown Interactive Co., Ltd.">DoubleDown Interactive Co., Ltd.</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Seoul">Seoul</td></tr>
+<tr><td class="cell-truncate" title="2026-12-04">2026-12-04</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001380106">0001380106</td><td class="cell-truncate" title="RPID">RPID</td><td class="cell-truncate" title="RAPID MICRO BIOSYSTEMS, INC.">RAPID MICRO BIOSYSTEMS, INC.</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Lexington, MA">Lexington, MA</td></tr>
+<tr><td class="cell-truncate" title="2026-12-03">2026-12-03</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001385818">0001385818</td><td class="cell-truncate" title="AYTU">AYTU</td><td class="cell-truncate" title="AYTU BIOPHARMA, INC">AYTU BIOPHARMA, INC</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-12-02">2026-12-02</td><td class="cell-truncate" title="SC 14D9/A">SC 14D9/A</td><td class="cell-truncate" title="0001799567">0001799567</td><td class="cell-truncate" title="DDI">DDI</td><td class="cell-truncate" title="DoubleDown Interactive Co., Ltd.">DoubleDown Interactive Co., Ltd.</td><td class="cell-truncate" title="AMENDMENT">AMENDMENT</td><td class="cell-truncate" title="Seoul">Seoul</td></tr>
+<tr><td class="cell-truncate" title="2026-11-25">2026-11-25</td><td class="cell-truncate" title="SC 14D9">SC 14D9</td><td class="cell-truncate" title="0001385818">0001385818</td><td class="cell-truncate" title="AYTU">AYTU</td><td class="cell-truncate" title="AYTU BIOPHARMA, INC">AYTU BIOPHARMA, INC</td><td class="cell-truncate" title="RECOMMEND_ACCEPT">RECOMMEND_ACCEPT</td><td class="cell-truncate" title="Denver, CO">Denver, CO</td></tr>
+<tr><td class="cell-truncate" title="2026-11-24">2026-11-24</td><td class="cell-truncate" title="SC 14D9">SC 14D9</td><td class="cell-truncate" title="0001380106">0001380106</td><td class="cell-truncate" title="RPID">RPID</td><td class="cell-truncate" title="RAPID MICRO BIOSYSTEMS, INC.">RAPID MICRO BIOSYSTEMS, INC.</td><td class="cell-truncate" title="RECOMMEND_ACCEPT">RECOMMEND_ACCEPT</td><td class="cell-truncate" title="Lexington, MA">Lexington, MA</td></tr>
+<tr><td class="cell-truncate" title="2026-11-23">2026-11-23</td><td class="cell-truncate" title="SC 14D9">SC 14D9</td><td class="cell-truncate" title="0001843586">0001843586</td><td class="cell-truncate" title="OTLY">OTLY</td><td class="cell-truncate" title="Oatly Group AB">Oatly Group AB</td><td class="cell-truncate" title="RECOMMEND_REJECT">RECOMMEND_REJECT</td><td class="cell-truncate" title="Malmo">Malmo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sample-json">
+          <pre style="max-height:460px;overflow:auto;"><code id="raw-json-display">[
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-040075&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001385818&quot;,
+    &quot;companyName&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;primaryTicker&quot;: &quot;AYTU&quot;,
+    &quot;tickers&quot;: [
+      &quot;AYTU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-17&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 4) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000143774926040075/aytu20261211c_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-039528&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001385818&quot;,
+    &quot;companyName&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;primaryTicker&quot;: &quot;AYTU&quot;,
+    &quot;tickers&quot;: [
+      &quot;AYTU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 3) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000143774926039528/aytu20261211_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-493843&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001799567&quot;,
+    &quot;companyName&quot;: &quot;DoubleDown Interactive Co., Ltd.&quot;,
+    &quot;primaryTicker&quot;: &quot;DDI&quot;,
+    &quot;tickers&quot;: [
+      &quot;DDI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Seoul&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-11&quot;,
+    &quot;fileNumber&quot;: &quot;005-92842&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) (Amendment No. 4) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1799567/000119312526493843/d207669dsc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-135827&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001380106&quot;,
+    &quot;companyName&quot;: &quot;RAPID MICRO BIOSYSTEMS, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;RPID&quot;,
+    &quot;tickers&quot;: [
+      &quot;RPID&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3826&quot;,
+    &quot;bizLocation&quot;: &quot;Lexington, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-09&quot;,
+    &quot;fileNumber&quot;: &quot;005-92824&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 2) Rapid Micro Biosystems, Inc. (Name of Subject Company) Rapid Micro Biosystems, Inc. (Name of Persons Filing Statement) CLASS A COMMON STOCK, PAR VALUE $0.01 PER SHARE CLASS B COMMON STOCK, PAR VALUE $0.01 PER SHARE (Title of Class of...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1380106/000110465926135827/tm2629893d7_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-039086&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001385818&quot;,
+    &quot;companyName&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;primaryTicker&quot;: &quot;AYTU&quot;,
+    &quot;tickers&quot;: [
+      &quot;AYTU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-08&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 2) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000143774926039086/aytu20261207_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-489052&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001799567&quot;,
+    &quot;companyName&quot;: &quot;DoubleDown Interactive Co., Ltd.&quot;,
+    &quot;primaryTicker&quot;: &quot;DDI&quot;,
+    &quot;tickers&quot;: [
+      &quot;DDI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Seoul&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-07&quot;,
+    &quot;fileNumber&quot;: &quot;005-92842&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) (Amendment No. 3) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1799567/000119312526489052/d202503dsc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-134616&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001380106&quot;,
+    &quot;companyName&quot;: &quot;RAPID MICRO BIOSYSTEMS, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;RPID&quot;,
+    &quot;tickers&quot;: [
+      &quot;RPID&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3826&quot;,
+    &quot;bizLocation&quot;: &quot;Lexington, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-04&quot;,
+    &quot;fileNumber&quot;: &quot;005-92824&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 1) Rapid Micro Biosystems, Inc. (Name of Subject Company) Rapid Micro Biosystems, Inc. (Name of Persons Filing Statement) CLASS A COMMON STOCK, PAR VALUE $0.01 PER SHARE CLASS B COMMON STOCK, PAR VALUE $0.01 PER SHARE (Title of Class of...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1380106/000110465926134616/tm2630944d1_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-038802&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001385818&quot;,
+    &quot;companyName&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;primaryTicker&quot;: &quot;AYTU&quot;,
+    &quot;tickers&quot;: [
+      &quot;AYTU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-12-03&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 1) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000143774926038802/aytu20261202_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-485258&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001799567&quot;,
+    &quot;companyName&quot;: &quot;DoubleDown Interactive Co., Ltd.&quot;,
+    &quot;primaryTicker&quot;: &quot;DDI&quot;,
+    &quot;tickers&quot;: [
+      &quot;DDI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Seoul&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-12-02&quot;,
+    &quot;fileNumber&quot;: &quot;005-92842&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) (Amendment No. 2) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1799567/000119312526485258/d188791dsc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-038257&quot;,
+    &quot;formType&quot;: &quot;SC 14D9&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001385818&quot;,
+    &quot;companyName&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;primaryTicker&quot;: &quot;AYTU&quot;,
+    &quot;tickers&quot;: [
+      &quot;AYTU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-25&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;boardRecommendation&quot;: &quot;RECOMMEND_ACCEPT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities) Ryan J. Selhorn...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000143774926038257/aytu20261124_sc14d9.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001104659-26-131378&quot;,
+    &quot;formType&quot;: &quot;SC 14D9&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001380106&quot;,
+    &quot;companyName&quot;: &quot;RAPID MICRO BIOSYSTEMS, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;RPID&quot;,
+    &quot;tickers&quot;: [
+      &quot;RPID&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3826&quot;,
+    &quot;bizLocation&quot;: &quot;Lexington, MA&quot;,
+    &quot;bizState&quot;: &quot;MA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-24&quot;,
+    &quot;fileNumber&quot;: &quot;005-92824&quot;,
+    &quot;boardRecommendation&quot;: &quot;RECOMMEND_ACCEPT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 Rapid Micro Biosystems, Inc. (Name of Subject Company) Rapid Micro Biosystems, Inc. (Name of Person(s) Filing Statement) CLASS A COMMON STOCK, PAR VALUE $0.01 PER SHARE CLASS B COMMON STOCK, PAR VALUE $0.01 PER SHARE (Title of Class of...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1380106/000110465926131378/tm2629893d4_sc14d9.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-470867&quot;,
+    &quot;formType&quot;: &quot;SC 14D9&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001843586&quot;,
+    &quot;companyName&quot;: &quot;Oatly Group AB&quot;,
+    &quot;primaryTicker&quot;: &quot;OTLY&quot;,
+    &quot;tickers&quot;: [
+      &quot;OTLY&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2000&quot;,
+    &quot;bizLocation&quot;: &quot;Malmo&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-11-23&quot;,
+    &quot;fileNumber&quot;: &quot;005-93413&quot;,
+    &quot;boardRecommendation&quot;: &quot;RECOMMEND_REJECT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (RULE 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 Oatly Group AB (publ) (Name of Subject Company) Oatly Group AB (publ) (Name of Person(s) Filing Statement) American Depositary Shares, each representing twenty Ordinary Shares Ordinary Shares, quota value SEK 0.0015 per share* * Not for...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1843586/000119312526470867/d172460dsc14d9.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001437749-26-037902&quot;,
+    &quot;formType&quot;: &quot;SC 14D9&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001385818&quot;,
+    &quot;companyName&quot;: &quot;AYTU BIOPHARMA, INC&quot;,
+    &quot;primaryTicker&quot;: &quot;AYTU&quot;,
+    &quot;tickers&quot;: [
+      &quot;AYTU&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Denver, CO&quot;,
+    &quot;bizState&quot;: &quot;CO&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-20&quot;,
+    &quot;fileNumber&quot;: &quot;005-88813&quot;,
+    &quot;boardRecommendation&quot;: &quot;UNSPECIFIED&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.001 per share (Title of Class of Securities) 34962G208 (CUSIP Number of Class of Securities) Ryan J. Selhorn Chief Financial...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1385818/000143774926037902/aytu20261118_sc14d9.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-044626&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001351636&quot;,
+    &quot;companyName&quot;: &quot;SOUNDTHINKING, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;SSTI&quot;,
+    &quot;tickers&quot;: [
+      &quot;SSTI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7372&quot;,
+    &quot;bizLocation&quot;: &quot;Fremont, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-18&quot;,
+    &quot;fileNumber&quot;: &quot;005-90162&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 2) SOUNDTHINKING, INC. (Name of Subject Company) SOUNDTHINKING, INC. (Name of Person Filing Statement) Common Stock, par value $0.005 per share (Title of Class of Securities) 82536T107 (CUSIP Number of Class of Securities) Ralph A. Clark...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1351636/000114036126044626/ef20085807_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-044349&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001396814&quot;,
+    &quot;companyName&quot;: &quot;Pacira BioSciences, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;PCRX&quot;,
+    &quot;tickers&quot;: [
+      &quot;PCRX&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Brisbane, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-17&quot;,
+    &quot;fileNumber&quot;: &quot;005-86096&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 3) Pacira BioSciences, Inc. (Name of Subject Company) Pacira BioSciences, Inc. (Name of Person Filing Statement) Common Stock, $0.001 par value per share (Title of Class of Securities) 695127100 (CUSIP Number of Class of Securities) Frank D....&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1396814/000114036126044349/ny20085665x1_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-043922&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001221029&quot;,
+    &quot;companyName&quot;: &quot;CEMENTOS PACASMAYO SAA&quot;,
+    &quot;primaryTicker&quot;: &quot;CPAC&quot;,
+    &quot;tickers&quot;: [
+      &quot;CPAC&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;3241&quot;,
+    &quot;bizLocation&quot;: &quot;Lima 33, R5&quot;,
+    &quot;bizState&quot;: &quot;R5&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-16&quot;,
+    &quot;fileNumber&quot;: &quot;005-87228&quot;,
+    &quot;boardRecommendation&quot;: &quot;NO_OPINION&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Amendment No. 2) (RULE 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(D)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 CEMENTOS PACASMAYO S.A.A. (Name of Subject Company) CEMENTOS PACASMAYO S.A.A. (Names of Persons Filing Statement) Common Shares, par value S/ 1.00 per share (Title of Class of Securities) PEP239501005* (CUSIP Number of Class...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1221029/000114036126043922/ny20084343x4_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-457166&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001799567&quot;,
+    &quot;companyName&quot;: &quot;DoubleDown Interactive Co., Ltd.&quot;,
+    &quot;primaryTicker&quot;: &quot;DDI&quot;,
+    &quot;tickers&quot;: [
+      &quot;DDI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Seoul&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-11-12&quot;,
+    &quot;fileNumber&quot;: &quot;005-92842&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 1) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company and Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW 10,000 per share (Title of Class of...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1799567/000119312526457166/d171273dsc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-043433&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001396814&quot;,
+    &quot;companyName&quot;: &quot;Pacira BioSciences, Inc.&quot;,
+    &quot;primaryTicker&quot;: &quot;PCRX&quot;,
+    &quot;tickers&quot;: [
+      &quot;PCRX&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;2834&quot;,
+    &quot;bizLocation&quot;: &quot;Brisbane, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-12&quot;,
+    &quot;fileNumber&quot;: &quot;005-86096&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 2) Pacira BioSciences, Inc. (Name of Subject Company) Pacira BioSciences, Inc. (Name of Person Filing Statement) Common Stock, $0.001 par value per share (Title of Class of Securities) 695127100 (CUSIP Number of Class of Securities) Frank D....&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1396814/000114036126043433/ef20085358_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001193125-26-455755&quot;,
+    &quot;formType&quot;: &quot;SC 14D9&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001799567&quot;,
+    &quot;companyName&quot;: &quot;DoubleDown Interactive Co., Ltd.&quot;,
+    &quot;primaryTicker&quot;: &quot;DDI&quot;,
+    &quot;tickers&quot;: [
+      &quot;DDI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7374&quot;,
+    &quot;bizLocation&quot;: &quot;Seoul&quot;,
+    &quot;bizState&quot;: null,
+    &quot;fileDate&quot;: &quot;2026-11-10&quot;,
+    &quot;fileNumber&quot;: &quot;005-92842&quot;,
+    &quot;boardRecommendation&quot;: &quot;RECOMMEND_ACCEPT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company and Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW 10,000 per share (Title of Class of Securities) 25862B109...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1799567/000119312526455755/d153031dsc14d9.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  },
+  {
+    &quot;accessionNumber&quot;: &quot;0001140361-26-042610&quot;,
+    &quot;formType&quot;: &quot;SC 14D9/A&quot;,
+    &quot;rootForm&quot;: &quot;SC 14D9&quot;,
+    &quot;cik&quot;: &quot;0001351636&quot;,
+    &quot;companyName&quot;: &quot;SOUNDTHINKING, INC.&quot;,
+    &quot;primaryTicker&quot;: &quot;SSTI&quot;,
+    &quot;tickers&quot;: [
+      &quot;SSTI&quot;
+    ],
+    &quot;coFilingEntities&quot;: [],
+    &quot;sic&quot;: &quot;7372&quot;,
+    &quot;bizLocation&quot;: &quot;Fremont, CA&quot;,
+    &quot;bizState&quot;: &quot;CA&quot;,
+    &quot;fileDate&quot;: &quot;2026-11-09&quot;,
+    &quot;fileNumber&quot;: &quot;005-90162&quot;,
+    &quot;boardRecommendation&quot;: &quot;AMENDMENT&quot;,
+    &quot;summaryExcerpt&quot;: &quot;UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 1) SOUNDTHINKING, INC. (Name of Subject Company) SOUNDTHINKING, INC. (Name of Person Filing Statement) Common Stock, par value $0.005 per share (Title of Class of Securities) 82536T107 (CUSIP Number of Class of Securities) Ralph A. Clark...&quot;,
+    &quot;filingUrl&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1351636/000114036126042610/ny20085134x1_sc14d9a.htm&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-17T19:20:19.544031+00:00&quot;
+  }
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Copy-Paste Integrations -->
+    <section id="integrations" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Ready-to-Run Integrations (cURL, Python, Node.js, Clay, n8n, MCP)</h2>
+          <p>Call <code>murmuring_booth/sec-sc14d9-takeover-defense</code> synchronously from any workflow or AI agent.</p>
+        </div>
+      </div>
+
+      <div class="tabs-container" data-tabs="code-integrations">
+        <div class="tabs-header">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-curl" role="tab">cURL</button>
+            <button type="button" class="tab-btn" data-tab="tab-python" role="tab">Python</button>
+            <button type="button" class="tab-btn" data-tab="tab-node" role="tab">Node.js</button>
+            <button type="button" class="tab-btn" data-tab="tab-clay" role="tab">Clay HTTP Column</button>
+            <button type="button" class="tab-btn" data-tab="tab-n8n" role="tab">n8n</button>
+            <button type="button" class="tab-btn" data-tab="tab-mcp" role="tab">MCP Config</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-active-code">Copy Snippet</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab-curl">
+          <pre><code>curl -X POST \
+  &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-sc14d9-takeover-defense/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;formFilter&quot;: &quot;ALL_14D9&quot;, &quot;searchQuery&quot;: &quot;&quot;, &quot;companyFilter&quot;: &quot;&quot;, &quot;dateRange&quot;: &quot;1y&quot;, &quot;includeHtmlSummary&quot;: true, &quot;maxRecords&quot;: 20}&#x27;</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-python">
+          <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {
+  &quot;formFilter&quot;: &quot;ALL_14D9&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeHtmlSummary&quot;: True,
+  &quot;maxRecords&quot;: 20
+}
+
+run = client.actor(&quot;murmuring_booth/sec-sc14d9-takeover-defense&quot;).call(run_input=run_input)
+items = list(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+print(f&quot;Extracted {len(items)} structured records&quot;)</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-node">
+          <pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  &quot;formFilter&quot;: &quot;ALL_14D9&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+};
+
+const run = await client.actor(&#x27;murmuring_booth/sec-sc14d9-takeover-defense&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(`Extracted ${items.length} structured records`, items[0]);</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-clay">
+          <pre><code>// Clay HTTP API Column Configuration
+Method:   POST
+Endpoint: https://api.apify.com/v2/acts/murmuring_booth~sec-sc14d9-takeover-defense/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN
+Headers:  Content-Type: application/json
+
+// JSON Body (map any Clay column via /column_name):
+{
+  &quot;formFilter&quot;: &quot;ALL_14D9&quot;,
+  &quot;searchQuery&quot;: &quot;&quot;,
+  &quot;companyFilter&quot;: &quot;&quot;,
+  &quot;dateRange&quot;: &quot;1y&quot;,
+  &quot;includeHtmlSummary&quot;: true,
+  &quot;maxRecords&quot;: 20
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-n8n">
+          <pre><code>{
+  &quot;name&quot;: &quot;Run sec-sc14d9-takeover-defense&quot;,
+  &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+  &quot;typeVersion&quot;: 4.2,
+  &quot;parameters&quot;: {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.apify.com/v2/acts/murmuring_booth~sec-sc14d9-takeover-defense/run-sync-get-dataset-items&quot;,
+    &quot;sendQuery&quot;: true,
+    &quot;queryParameters&quot;: {
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;token&quot;,
+          &quot;value&quot;: &quot;={{ $env.APIFY_TOKEN }}&quot;
+        }
+      ]
+    },
+    &quot;sendBody&quot;: true,
+    &quot;specifyBody&quot;: &quot;json&quot;,
+    &quot;jsonBody&quot;: {
+      &quot;formFilter&quot;: &quot;ALL_14D9&quot;,
+      &quot;searchQuery&quot;: &quot;&quot;,
+      &quot;companyFilter&quot;: &quot;&quot;,
+      &quot;dateRange&quot;: &quot;1y&quot;,
+      &quot;includeHtmlSummary&quot;: true,
+      &quot;maxRecords&quot;: 20
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tab-mcp">
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-murmuring-booth&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--actors&quot;,
+        &quot;murmuring_booth/sec-sc14d9-takeover-defense&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Parameters Schema Reference -->
+    <section id="input-schema" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Input Parameters Reference</h2>
+          <p>Parsed directly from <code>.actor/input_schema.json</code> for <code>sec-sc14d9-takeover-defense</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Requirement</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-mono">formFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="ALL_14D9">ALL_14D9</td><td>Filter by Schedule 14D-9 submission type: &#x27;ALL_14D9&#x27; (both SC 14D9 and SC 14D9/A), &#x27;INITIAL_14D9&#x27; (initial SC 14D9 statements only), or &#x27;AMENDED_14D9A&#x27; (amended SC 14D9/A filings only).</td></tr>
+<tr><td class="cell-mono">searchQuery</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional SEC EDGAR EFTS full-text query passed via the q parameter (e.g., &#x27;tender offer&#x27;, &#x27;fairness opinion&#x27;, &#x27;recommend&#x27;, or &#x27;reject&#x27;). Leave empty to retrieve all matching Schedule 14D-9 filings.</td></tr>
+<tr><td class="cell-mono">companyFilter</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title=""></td><td>Optional case-insensitive substring filter matched against EFTS display_names and parsed companyName (matches target company name, co-filing entity, or ticker symbol).</td></tr>
+<tr><td class="cell-mono">dateRange</td><td class="cell-mono">string</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="1y">1y</td><td>Lookback window relative to today (UTC) mapped to SEC EFTS custom startdt and enddt bounds.</td></tr>
+<tr><td class="cell-mono">includeHtmlSummary</td><td class="cell-mono">boolean</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="true">true</td><td>When enabled, streams up to 1,500,000 bytes of each filing&#x27;s primary SEC Archives HTML/XML document (with multi-CIK 404 fallback) to extract summaryExcerpt (up to 450 chars) and classify boardRecommendation.</td></tr>
+<tr><td class="cell-mono">maxRecords</td><td class="cell-mono">integer</td><td><span class="badge">Optional</span></td><td class="cell-mono cell-truncate" title="20">20</td><td>Maximum number of unique accession Schedule 14D-9 records to extract and push to the dataset (1 to 1,000).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & FAQ -->
+    <section id="faq" class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Charged once per normalized record pushed to the dataset via Apify Pay-Per-Event.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+  <summary>How much does SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API cost per 1,000 results?</summary>
+  <p>This Actor uses transparent Apify Pay-Per-Event billing at $3.00 per 1,000 results ($0.003 per result-item record). You only pay for verified records actually pushed to the dataset&mdash;no monthly subscription or seat lock-in.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I connect SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API directly to Clay, n8n, Make, or Claude MCP?</summary>
+  <p>Yes. Call the synchronous Apify REST endpoint from a Clay HTTP API column or n8n HTTP Request node, or plug murmuring_booth/sec-sc14d9-takeover-defense straight into Claude Desktop and Cursor using the MCP Config tab above.</p>
+</details>
+<details class="faq-item">
+  <summary>What export formats are supported?</summary>
+  <p>Every run outputs clean, normalized records downloadable as JSON, CSV, Excel (XLSX), NDJSON, XML, or Apache Parquet via the Apify Dataset API.</p>
+</details>
+<details class="faq-item">
+  <summary>Does it require headless browsers or expensive residential proxies?</summary>
+  <p>No. Murmuring Booth Actors are engineered with lightweight async HTTP extraction for sub-second cold starts, predictable throughput, and near-zero platform compute overhead.</p>
+</details>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm">
+      <div class="cta-banner">
+        <div>
+          <h3>Start extracting with SEC Schedule 14D-9 Takeover Defense &amp; M&amp;A API</h3>
+          <p>Run on Apify Store for $3.00 per 1,000 results &mdash; pay only for verified records pushed to your dataset.</p>
+        </div>
+        <div class="badge-row">
+          <a class="btn btn-primary" href="https://apify.com/murmuring_booth/sec-sc14d9-takeover-defense" target="_blank" rel="noopener">Open in Apify Store &rarr;</a>
+          <a class="btn btn-secondary" href="../index.html#actors">Browse All 174 Actors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Actors -->
+    <section class="section-sm">
+      <div class="section-header">
+        <div>
+          <h2>Related Intelligence Actors</h2>
+          <p>Combine multiple Murmuring Booth Actors into a unified enrichment pipeline.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.50 / 1k</span>
+    </div>
+    <h3><a href="sec-tender-offers-mna.html">SEC EDGAR M&amp;A Tender Offers &amp; Going-Private API</a></h3>
+    <p>Extract live US SEC EDGAR Schedule TO-T third-party M&amp;A tender offers, Schedule TO-I issuer buybacks, and Schedule 13E-3 going-private transaction statements with counterparty entities, conservative offer-price detection, and Archives HTML cover summaries.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-tender-offers-mna.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-tender-offers-mna" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-pre14a-proxy-contests.html">SEC Form PRE 14A Preliminary Proxy &amp; Contest Filings API</a></h3>
+    <p>Extract live US SEC Form PRE 14A, PREC14A, PREN14A, and PREM14A preliminary proxy statements, activist proxy contests, and M&amp;A merger proxies with tickers, co-filing entities, cover-page summaries, and contested/merger detection via official SEC EDGAR EFTS &amp; Archives.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-pre14a-proxy-contests.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-pre14a-proxy-contests" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+<div class="actor-card">
+  <div>
+    <div class="actor-card-top">
+      <span class="badge badge-accent">Financial &amp; SEC Filings</span>
+      <span class="badge badge-green">$3.00 / 1k</span>
+    </div>
+    <h3><a href="sec-13d-activist-holdings.html">SEC 13D &amp; 13G Activist Ownership XML Filings</a></h3>
+    <p>Extract live US SEC EDGAR Schedule 13D, 13D/A, 13G, and 13G/A beneficial ownership and activist investor stakes via EFTS search and primary XML parsing: issuer details, CUSIP, reporting persons, share counts, ownership %, and Item 4 purpose.</p>
+  </div>
+  <div class="actor-card-actions">
+    <a class="btn btn-secondary btn-sm" href="sec-13d-activist-holdings.html">View Docs</a>
+    <a class="btn btn-primary btn-sm" href="https://apify.com/murmuring_booth/sec-13d-activist-holdings" target="_blank" rel="noopener">Run Actor</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">MB</span>
+          <span>Murmuring Booth</span>
+        </a>
+        <p class="text-muted mt-1" style="font-size:0.88rem;max-width:340px;">
+          Production-grade, zero-browser B2B lead generation &amp; market intelligence APIs on Apify Store. Transparent Pay-Per-Event pricing with Clay, n8n, and MCP support.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#actors">All 174 Apify Actors</a></li>
+          <li><a href="../mcp-config-generator.html">MCP Config Generator</a></li>
+          <li><a href="../roi-calculator.html">B2B ROI Calculator</a></li>
+          <li><a href="../index.html#playbooks">GTM Playbooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Actors</h4>
+        <ul>
+          <li><a href="../tools/unified-ats-jobs-scraper.html">Unified ATS Jobs Scraper</a></li>
+          <li><a href="../tools/shopify-leads-catalog.html">Shopify Leads &amp; Tech Stack</a></li>
+          <li><a href="../tools/sec-form-d-startup-leads.html">SEC Form D Funded Startups</a></li>
+          <li><a href="../tools/yc-startup-founder-leads.html">YC Startups &amp; Founders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Apify Store</h4>
+        <ul>
+          <li><a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">murmuring_booth Profile</a></li>
+          <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          <li><a href="../robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Murmuring Booth Studio. Built for RevOps, Clay, n8n &amp; AI Agents.</span>
+      <span>Powered by <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener">Apify Pay-Per-Event</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="verified-sample-data" type="application/json">[
+  {
+    "accessionNumber": "0001437749-26-040075",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001385818",
+    "companyName": "AYTU BIOPHARMA, INC",
+    "primaryTicker": "AYTU",
+    "tickers": [
+      "AYTU"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-12-17",
+    "fileNumber": "005-88813",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 4) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926040075/aytu20261211c_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-039528",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001385818",
+    "companyName": "AYTU BIOPHARMA, INC",
+    "primaryTicker": "AYTU",
+    "tickers": [
+      "AYTU"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-12-11",
+    "fileNumber": "005-88813",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 3) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926039528/aytu20261211_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-493843",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001799567",
+    "companyName": "DoubleDown Interactive Co., Ltd.",
+    "primaryTicker": "DDI",
+    "tickers": [
+      "DDI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Seoul",
+    "bizState": null,
+    "fileDate": "2026-12-11",
+    "fileNumber": "005-92842",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) (Amendment No. 4) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526493843/d207669dsc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-135827",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001380106",
+    "companyName": "RAPID MICRO BIOSYSTEMS, INC.",
+    "primaryTicker": "RPID",
+    "tickers": [
+      "RPID"
+    ],
+    "coFilingEntities": [],
+    "sic": "3826",
+    "bizLocation": "Lexington, MA",
+    "bizState": "MA",
+    "fileDate": "2026-12-09",
+    "fileNumber": "005-92824",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 2) Rapid Micro Biosystems, Inc. (Name of Subject Company) Rapid Micro Biosystems, Inc. (Name of Persons Filing Statement) CLASS A COMMON STOCK, PAR VALUE $0.01 PER SHARE CLASS B COMMON STOCK, PAR VALUE $0.01 PER SHARE (Title of Class of...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926135827/tm2629893d7_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-039086",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001385818",
+    "companyName": "AYTU BIOPHARMA, INC",
+    "primaryTicker": "AYTU",
+    "tickers": [
+      "AYTU"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-12-08",
+    "fileNumber": "005-88813",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 2) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926039086/aytu20261207_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-489052",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001799567",
+    "companyName": "DoubleDown Interactive Co., Ltd.",
+    "primaryTicker": "DDI",
+    "tickers": [
+      "DDI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Seoul",
+    "bizState": null,
+    "fileDate": "2026-12-07",
+    "fileNumber": "005-92842",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) (Amendment No. 3) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526489052/d202503dsc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-134616",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001380106",
+    "companyName": "RAPID MICRO BIOSYSTEMS, INC.",
+    "primaryTicker": "RPID",
+    "tickers": [
+      "RPID"
+    ],
+    "coFilingEntities": [],
+    "sic": "3826",
+    "bizLocation": "Lexington, MA",
+    "bizState": "MA",
+    "fileDate": "2026-12-04",
+    "fileNumber": "005-92824",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 1) Rapid Micro Biosystems, Inc. (Name of Subject Company) Rapid Micro Biosystems, Inc. (Name of Persons Filing Statement) CLASS A COMMON STOCK, PAR VALUE $0.01 PER SHARE CLASS B COMMON STOCK, PAR VALUE $0.01 PER SHARE (Title of Class of...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926134616/tm2630944d1_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-038802",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001385818",
+    "companyName": "AYTU BIOPHARMA, INC",
+    "primaryTicker": "AYTU",
+    "tickers": [
+      "AYTU"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-12-03",
+    "fileNumber": "005-88813",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 1) AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities)...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926038802/aytu20261202_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-485258",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001799567",
+    "companyName": "DoubleDown Interactive Co., Ltd.",
+    "primaryTicker": "DDI",
+    "tickers": [
+      "DDI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Seoul",
+    "bizState": null,
+    "fileDate": "2026-12-02",
+    "fileNumber": "005-92842",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) (Amendment No. 2) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526485258/d188791dsc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-038257",
+    "formType": "SC 14D9",
+    "rootForm": "SC 14D9",
+    "cik": "0001385818",
+    "companyName": "AYTU BIOPHARMA, INC",
+    "primaryTicker": "AYTU",
+    "tickers": [
+      "AYTU"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-11-25",
+    "fileNumber": "005-88813",
+    "boardRecommendation": "RECOMMEND_ACCEPT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.0001 per share (Title of Class of Securities) 054754858 (CUSIP Number of Class of Securities) Ryan J. Selhorn...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926038257/aytu20261124_sc14d9.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001104659-26-131378",
+    "formType": "SC 14D9",
+    "rootForm": "SC 14D9",
+    "cik": "0001380106",
+    "companyName": "RAPID MICRO BIOSYSTEMS, INC.",
+    "primaryTicker": "RPID",
+    "tickers": [
+      "RPID"
+    ],
+    "coFilingEntities": [],
+    "sic": "3826",
+    "bizLocation": "Lexington, MA",
+    "bizState": "MA",
+    "fileDate": "2026-11-24",
+    "fileNumber": "005-92824",
+    "boardRecommendation": "RECOMMEND_ACCEPT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 Rapid Micro Biosystems, Inc. (Name of Subject Company) Rapid Micro Biosystems, Inc. (Name of Person(s) Filing Statement) CLASS A COMMON STOCK, PAR VALUE $0.01 PER SHARE CLASS B COMMON STOCK, PAR VALUE $0.01 PER SHARE (Title of Class of...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926131378/tm2629893d4_sc14d9.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-470867",
+    "formType": "SC 14D9",
+    "rootForm": "SC 14D9",
+    "cik": "0001843586",
+    "companyName": "Oatly Group AB",
+    "primaryTicker": "OTLY",
+    "tickers": [
+      "OTLY"
+    ],
+    "coFilingEntities": [],
+    "sic": "2000",
+    "bizLocation": "Malmo",
+    "bizState": null,
+    "fileDate": "2026-11-23",
+    "fileNumber": "005-93413",
+    "boardRecommendation": "RECOMMEND_REJECT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (RULE 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 Oatly Group AB (publ) (Name of Subject Company) Oatly Group AB (publ) (Name of Person(s) Filing Statement) American Depositary Shares, each representing twenty Ordinary Shares Ordinary Shares, quota value SEK 0.0015 per share* * Not for...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1843586/000119312526470867/d172460dsc14d9.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001437749-26-037902",
+    "formType": "SC 14D9",
+    "rootForm": "SC 14D9",
+    "cik": "0001385818",
+    "companyName": "AYTU BIOPHARMA, INC",
+    "primaryTicker": "AYTU",
+    "tickers": [
+      "AYTU"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Denver, CO",
+    "bizState": "CO",
+    "fileDate": "2026-11-20",
+    "fileNumber": "005-88813",
+    "boardRecommendation": "UNSPECIFIED",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 AYTU BIOPHARMA, INC. (Name of Subject Company) AYTU BIOPHARMA, INC. (Name of Person Filing Statement) Common Stock, par value $0.001 per share (Title of Class of Securities) 34962G208 (CUSIP Number of Class of Securities) Ryan J. Selhorn Chief Financial...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926037902/aytu20261118_sc14d9.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-044626",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001351636",
+    "companyName": "SOUNDTHINKING, INC.",
+    "primaryTicker": "SSTI",
+    "tickers": [
+      "SSTI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7372",
+    "bizLocation": "Fremont, CA",
+    "bizState": "CA",
+    "fileDate": "2026-11-18",
+    "fileNumber": "005-90162",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 2) SOUNDTHINKING, INC. (Name of Subject Company) SOUNDTHINKING, INC. (Name of Person Filing Statement) Common Stock, par value $0.005 per share (Title of Class of Securities) 82536T107 (CUSIP Number of Class of Securities) Ralph A. Clark...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1351636/000114036126044626/ef20085807_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-044349",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001396814",
+    "companyName": "Pacira BioSciences, Inc.",
+    "primaryTicker": "PCRX",
+    "tickers": [
+      "PCRX"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Brisbane, CA",
+    "bizState": "CA",
+    "fileDate": "2026-11-17",
+    "fileNumber": "005-86096",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 3) Pacira BioSciences, Inc. (Name of Subject Company) Pacira BioSciences, Inc. (Name of Person Filing Statement) Common Stock, $0.001 par value per share (Title of Class of Securities) 695127100 (CUSIP Number of Class of Securities) Frank D....",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1396814/000114036126044349/ny20085665x1_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-043922",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001221029",
+    "companyName": "CEMENTOS PACASMAYO SAA",
+    "primaryTicker": "CPAC",
+    "tickers": [
+      "CPAC"
+    ],
+    "coFilingEntities": [],
+    "sic": "3241",
+    "bizLocation": "Lima 33, R5",
+    "bizState": "R5",
+    "fileDate": "2026-11-16",
+    "fileNumber": "005-87228",
+    "boardRecommendation": "NO_OPINION",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Amendment No. 2) (RULE 14d-101) SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(D)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 CEMENTOS PACASMAYO S.A.A. (Name of Subject Company) CEMENTOS PACASMAYO S.A.A. (Names of Persons Filing Statement) Common Shares, par value S/ 1.00 per share (Title of Class of Securities) PEP239501005* (CUSIP Number of Class...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1221029/000114036126043922/ny20084343x4_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-457166",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001799567",
+    "companyName": "DoubleDown Interactive Co., Ltd.",
+    "primaryTicker": "DDI",
+    "tickers": [
+      "DDI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Seoul",
+    "bizState": null,
+    "fileDate": "2026-11-12",
+    "fileNumber": "005-92842",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 1) DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company and Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW 10,000 per share (Title of Class of...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526457166/d171273dsc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-043433",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001396814",
+    "companyName": "Pacira BioSciences, Inc.",
+    "primaryTicker": "PCRX",
+    "tickers": [
+      "PCRX"
+    ],
+    "coFilingEntities": [],
+    "sic": "2834",
+    "bizLocation": "Brisbane, CA",
+    "bizState": "CA",
+    "fileDate": "2026-11-12",
+    "fileNumber": "005-86096",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 Solicitation/Recommendation Statement Under Section 14(d)(4) of the Securities Exchange Act of 1934 (Amendment No. 2) Pacira BioSciences, Inc. (Name of Subject Company) Pacira BioSciences, Inc. (Name of Person Filing Statement) Common Stock, $0.001 par value per share (Title of Class of Securities) 695127100 (CUSIP Number of Class of Securities) Frank D....",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1396814/000114036126043433/ef20085358_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001193125-26-455755",
+    "formType": "SC 14D9",
+    "rootForm": "SC 14D9",
+    "cik": "0001799567",
+    "companyName": "DoubleDown Interactive Co., Ltd.",
+    "primaryTicker": "DDI",
+    "tickers": [
+      "DDI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7374",
+    "bizLocation": "Seoul",
+    "bizState": null,
+    "fileDate": "2026-11-10",
+    "fileNumber": "005-92842",
+    "boardRecommendation": "RECOMMEND_ACCEPT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 (Rule 14d-101) Solicitation/Recommendation Statement under Section 14(d)(4) of the Securities Exchange Act of 1934 DOUBLEDOWN INTERACTIVE CO., LTD. (Name of Subject Company and Person Filing Statement) American Depositary Shares, each twenty (20) ADSs representing one (1) Common Share, par value KRW 10,000 per share (Title of Class of Securities) 25862B109...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455755/d153031dsc14d9.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  },
+  {
+    "accessionNumber": "0001140361-26-042610",
+    "formType": "SC 14D9/A",
+    "rootForm": "SC 14D9",
+    "cik": "0001351636",
+    "companyName": "SOUNDTHINKING, INC.",
+    "primaryTicker": "SSTI",
+    "tickers": [
+      "SSTI"
+    ],
+    "coFilingEntities": [],
+    "sic": "7372",
+    "bizLocation": "Fremont, CA",
+    "bizState": "CA",
+    "fileDate": "2026-11-09",
+    "fileNumber": "005-90162",
+    "boardRecommendation": "AMENDMENT",
+    "summaryExcerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE 14D-9 SOLICITATION/RECOMMENDATION STATEMENT UNDER SECTION 14(d)(4) OF THE SECURITIES EXCHANGE ACT OF 1934 (Amendment No. 1) SOUNDTHINKING, INC. (Name of Subject Company) SOUNDTHINKING, INC. (Name of Person Filing Statement) Common Stock, par value $0.005 per share (Title of Class of Securities) 82536T107 (CUSIP Number of Class of Securities) Ralph A. Clark...",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1351636/000114036126042610/ny20085134x1_sc14d9a.htm",
+    "scrapedAt": "2026-12-17T19:20:19.544031+00:00"
+  }
+]</script>
+<script>
+(function () {
+  // Tabs controller
+  document.querySelectorAll('[data-tabs]').forEach(function (container) {
+    var buttons = container.querySelectorAll('.tab-btn');
+    var panels = container.querySelectorAll('.tab-panel');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+      });
+    });
+  });
+
+  function flashButton(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  var sampleData = [];
+  try {
+    sampleData = JSON.parse(document.getElementById('verified-sample-data').textContent || '[]');
+  } catch (e) {
+    sampleData = [];
+  }
+
+  // Copy active code snippet
+  var copyCodeBtn = document.getElementById('btn-copy-active-code');
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener('click', function () {
+      var activeCode = document.querySelector('[data-tabs="code-integrations"] .tab-panel.active code');
+      if (!activeCode) return;
+      navigator.clipboard.writeText(activeCode.textContent).then(function () {
+        flashButton(copyCodeBtn, 'Copied!');
+      });
+    });
+  }
+
+  // Copy raw JSON
+  var copyJsonBtn = document.getElementById('btn-copy-json');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(JSON.stringify(sampleData, null, 2)).then(function () {
+        flashButton(copyJsonBtn, 'JSON Copied!');
+      });
+    });
+  }
+
+  // 1-Click CSV Download
+  var dlCsvBtn = document.getElementById('btn-download-csv');
+  if (dlCsvBtn) {
+    dlCsvBtn.addEventListener('click', function () {
+      if (!sampleData.length) return;
+      var colSet = new Set();
+      sampleData.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (k) { colSet.add(k); });
+      });
+      var cols = Array.from(colSet);
+      function csvCell(v) {
+        if (v === null || v === undefined) return '';
+        var s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+      var lines = [cols.map(csvCell).join(',')];
+      sampleData.forEach(function (row) {
+        lines.push(cols.map(function (c) { return csvCell(row[c]); }).join(','));
+      });
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sec-sc14d9-takeover-defense-sample.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashButton(dlCsvBtn, 'CSV Downloaded!');
+    });
+  }
+})();
+</script>
+</body>
+</html>

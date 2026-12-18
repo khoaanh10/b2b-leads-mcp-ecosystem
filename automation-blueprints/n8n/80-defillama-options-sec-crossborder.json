@@ -1,0 +1,427 @@
+{
+  "id": "s20w8az6-6a6z-n6ya-o2ya-80azxvva8080",
+  "name": "80 - DefiLlama Options + SEC Form N-8F Liquidations & 40-F Cross-Border Desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "hoursInterval": null,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a80a8001-1000-5000-8000-000000000001",
+      "name": "Daily 08:00 Options & SEC Cross-Border Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~defillama-options-volumes/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"sortBy\": \"VOLUME_30D_DESC\", \"searchQuery\": \"\", \"chainFilter\": \"\", \"minVolume30d\": 0, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a80a8001-1000-5000-8000-000000000002",
+      "name": "Fetch DefiLlama Options Volumes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-n8f-fund-liquidations/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_N8F\", \"searchQuery\": \"\", \"fundFilter\": \"\", \"dateRange\": \"1y\", \"includeHtmlSummary\": true, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a80a8001-1000-5000-8000-000000000003",
+      "name": "Fetch SEC Form N-8F Fund Liquidations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/murmuring_booth~sec-40f-canadian-filings/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN || 'REPLACE_WITH_APIFY_TOKEN' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"formFilter\": \"ALL_40F\", \"searchQuery\": \"\", \"companyFilter\": \"\", \"dateRange\": \"1y\", \"includeHtmlSummary\": true, \"maxRecords\": 20}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "a80a8001-1000-5000-8000-000000000004",
+      "name": "Fetch SEC Form 40-F Canadian Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a80a8001-1000-5000-8000-000000000005",
+      "name": "Merge DefiLlama Options + SEC N-8F",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        680,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a80a8001-1000-5000-8000-000000000006",
+      "name": "Merge Options/N-8F + SEC 40-F",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        900,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  if (d.protocolSlug) {\n    const v24 = typeof d.volume24hUsd === 'number' ? `$${(d.volume24hUsd / 1e6).toFixed(2)}M` : 'N/A';\n    const v30 = typeof d.volume30dUsd === 'number' ? `$${(d.volume30dUsd / 1e6).toFixed(2)}M` : 'N/A';\n    return {\n      json: {\n        feed: 'DefiLlama-Options',\n        recordKey: d.protocolSlug || '',\n        headline: `${d.displayName || d.name || ''} (${d.category || 'Options'})`,\n        metrics: `24h Vol: ${v24} | 30d Vol: ${v30} | 7d Chg: ${d.change7dPct ?? 'N/A'}%`,\n        scopeContext: `Chains (${d.chainCount ?? 0}): ${Array.isArray(d.chains) ? d.chains.slice(0, 5).join(', ') : ''}`,\n        highPriority: (typeof d.volume30dUsd === 'number' && d.volume30dUsd >= 1000000) || (typeof d.volume24hUsd === 'number' && d.volume24hUsd >= 100000),\n        recordDate: d.scrapedAt || '',\n        referenceUrl: d.defillamaUrl || ''\n      }\n    };\n  }\n  if (d.fundName !== undefined) {\n    return {\n      json: {\n        feed: 'SEC-Form-N8F',\n        recordKey: d.accessionNumber || '',\n        headline: `[${d.formType || 'N-8F'}] ${d.fundName || ''} (CIK: ${d.cik || ''})`,\n        metrics: `Reason: ${d.detectedDeregReason || 'Pending Review'} | File #: ${d.fileNumber || ''}`,\n        scopeContext: `Loc: ${d.bizLocation || d.bizState || ''} | Inc: ${d.incState || ''}`,\n        highPriority: Boolean(d.detectedDeregReason) || String(d.formType || '') === 'N-8F',\n        recordDate: d.fileDate || '',\n        referenceUrl: d.filingUrl || ''\n      }\n    };\n  }\n  const tix = Array.isArray(d.tickers) && d.tickers.length ? d.tickers.join(', ') : (d.primaryTicker || 'MJDS');\n  return {\n    json: {\n      feed: 'SEC-Form-40F-MJDS',\n      recordKey: d.accessionNumber || '',\n      headline: `[${d.formType || '40-F'}] ${d.companyName || ''} (${tix})`,\n      metrics: `Exchange: ${d.detectedExchangeHint || 'Cross-Border'} | Period: ${d.periodOfReport || ''} | SIC: ${d.sic || ''}`,\n      scopeContext: `CIK: ${d.cik || ''} | Loc: ${d.bizLocation || ''} | File #: ${d.fileNumber || ''}`,\n      highPriority: String(d.formType || '') === '40-F' || Boolean(d.detectedExchangeHint),\n      recordDate: d.fileDate || '',\n      referenceUrl: d.filingUrl || ''\n    }\n  };\n});"
+      },
+      "id": "a80a8001-1000-5000-8000-000000000007",
+      "name": "Normalize Options Volumes & SEC Cross-Border Filings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a80a8001-1000-5000-8000-000000000008",
+              "leftValue": "={{ Boolean($json.recordKey) && Boolean($json.referenceUrl) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a80a8001-1000-5000-8000-000000000009",
+      "name": "Valid Options or SEC Filing Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DefiLlama_Options_SEC_CrossBorder",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a80a8001-1000-5000-8000-000000000010",
+      "name": "Log Options & SEC Cross-Border to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1600,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#defi-options-sec-crossborder",
+          "mode": "name"
+        },
+        "text": "={{ `[${$json.feed}] ${$json.headline} | ${$json.metrics} | ${$json.scopeContext} | Date: ${$json.recordDate} | ${$json.referenceUrl}` }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a80a8001-1000-5000-8000-000000000011",
+      "name": "Alert #defi-options-sec-crossborder",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1600,
+        440
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 Options & SEC Cross-Border Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch DefiLlama Options Volumes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch SEC Form N-8F Fund Liquidations",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch SEC Form 40-F Canadian Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch DefiLlama Options Volumes": {
+      "main": [
+        [
+          {
+            "node": "Merge DefiLlama Options + SEC N-8F",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form N-8F Fund Liquidations": {
+      "main": [
+        [
+          {
+            "node": "Merge DefiLlama Options + SEC N-8F",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge DefiLlama Options + SEC N-8F": {
+      "main": [
+        [
+          {
+            "node": "Merge Options/N-8F + SEC 40-F",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form 40-F Canadian Filings": {
+      "main": [
+        [
+          {
+            "node": "Merge Options/N-8F + SEC 40-F",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Options/N-8F + SEC 40-F": {
+      "main": [
+        [
+          {
+            "node": "Normalize Options Volumes & SEC Cross-Border Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Options Volumes & SEC Cross-Border Filings": {
+      "main": [
+        [
+          {
+            "node": "Valid Options or SEC Filing Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Options or SEC Filing Record": {
+      "main": [
+        [
+          {
+            "node": "Log Options & SEC Cross-Border to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert #defi-options-sec-crossborder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a80a8001-6301-6301-d404-000000000080",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-murmuring-booth-blueprint-library",
+    "notes": "Daily parallel DefiLlama on-chain options volumes + SEC Form N-8F fund liquidations & deregistrations + SEC Form 40-F Canadian MJDS cross-border filings synced to Google Sheets and Slack.",
+    "apifyStoreUrl": "https://apify.com/murmuring_booth/defillama-options-volumes"
+  },
+  "tags": [
+    {
+      "id": "a80a8001-5701-5000-8000-000000000001",
+      "name": "DefiLlama-Options"
+    },
+    {
+      "id": "a80a8001-5701-5000-8000-000000000002",
+      "name": "SEC-Form-N8F"
+    },
+    {
+      "id": "a80a8001-5701-5000-8000-000000000003",
+      "name": "SEC-Form-40F"
+    },
+    {
+      "id": "a80a8001-5701-5000-8000-000000000004",
+      "name": "Apify"
+    }
+  ]
+}
