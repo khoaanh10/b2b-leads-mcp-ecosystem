@@ -21,7 +21,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = path.resolve(__dirname, '..', 'bin', 'cli.js');
 
-const EXPECTED_287_SLUGS = [
+const EXPECTED_308_SLUGS = [
   'unified-ats-jobs-scraper',
   'shopify-leads-catalog',
   'appstore-aso-reviews',
@@ -309,9 +309,30 @@ const EXPECTED_287_SLUGS = [
   'sec-18k-sovereign-debt',
   'sec-497ad-fund-ads',
   'treasury-mts-receipts-outlays',
+  'sec-425-merger-communications',
+  'treasury-mts-monthly-flow',
+  'treasury-savings-bonds-pcs',
+  'sec-posex-exhibit-amendments',
+  'sec-aw-amendment-withdrawals',
+  'treasury-title-xii-advances',
+  'sec-497j-fund-certifications',
+  'sec-40-24b2-fund-literature',
+  'treasury-slgs-muni-securities',
+  'sec-ncsrs-semiannual-reports',
+  'sec-1sa-rega-semiannuals',
+  'treasury-securities-redemptions',
+  'sec-car-regcf-annuals',
+  'sec-ta1-transfer-agents',
+  'treasury-securities-sales-term',
+  'treasury-dts-tax-transfers',
+  'treasury-savings-bonds-mud',
+  'treasury-mts-agency-borrowing',
+  'treasury-mts-trust-investments',
+  'treasury-mts-loan-financing',
+  'treasury-mts-trust-fund-impact',
 ];
 
-const EXPECTED_262_HARD_PROTOCOL_TOOLS = [
+const EXPECTED_283_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-form4-insider-trading', toolName: 'sec_form4_insider_trading', pricePerItemUsd: 0.003 },
   { slug: 'sec-13f-hedge-fund-holdings', toolName: 'sec_13f_hedge_fund_holdings', pricePerItemUsd: 0.0035 },
   { slug: 'sec-8k-material-events', toolName: 'sec_8k_material_events', pricePerItemUsd: 0.003 },
@@ -574,17 +595,38 @@ const EXPECTED_262_HARD_PROTOCOL_TOOLS = [
   { slug: 'sec-18k-sovereign-debt', toolName: 'sec_18k_sovereign_debt', pricePerItemUsd: 0.003 },
   { slug: 'sec-497ad-fund-ads', toolName: 'sec_497ad_fund_ads', pricePerItemUsd: 0.003 },
   { slug: 'treasury-mts-receipts-outlays', toolName: 'treasury_mts_receipts_outlays', pricePerItemUsd: 0.002 },
+  { slug: 'sec-425-merger-communications', toolName: 'sec_425_merger_communications', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-mts-monthly-flow', toolName: 'treasury_mts_monthly_flow', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-savings-bonds-pcs', toolName: 'treasury_savings_bonds_pcs', pricePerItemUsd: 0.002 },
+  { slug: 'sec-posex-exhibit-amendments', toolName: 'sec_posex_exhibit_amendments', pricePerItemUsd: 0.003 },
+  { slug: 'sec-aw-amendment-withdrawals', toolName: 'sec_aw_amendment_withdrawals', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-title-xii-advances', toolName: 'treasury_title_xii_advances', pricePerItemUsd: 0.002 },
+  { slug: 'sec-497j-fund-certifications', toolName: 'sec_497j_fund_certifications', pricePerItemUsd: 0.003 },
+  { slug: 'sec-40-24b2-fund-literature', toolName: 'sec_40_24b2_fund_literature', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-slgs-muni-securities', toolName: 'treasury_slgs_muni_securities', pricePerItemUsd: 0.002 },
+  { slug: 'sec-ncsrs-semiannual-reports', toolName: 'sec_ncsrs_semiannual_reports', pricePerItemUsd: 0.003 },
+  { slug: 'sec-1sa-rega-semiannuals', toolName: 'sec_1sa_rega_semiannuals', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-securities-redemptions', toolName: 'treasury_securities_redemptions', pricePerItemUsd: 0.002 },
+  { slug: 'sec-car-regcf-annuals', toolName: 'sec_car_regcf_annuals', pricePerItemUsd: 0.003 },
+  { slug: 'sec-ta1-transfer-agents', toolName: 'sec_ta1_transfer_agents', pricePerItemUsd: 0.003 },
+  { slug: 'treasury-securities-sales-term', toolName: 'treasury_securities_sales_term', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-dts-tax-transfers', toolName: 'treasury_dts_tax_transfers', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-savings-bonds-mud', toolName: 'treasury_savings_bonds_mud', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-mts-agency-borrowing', toolName: 'treasury_mts_agency_borrowing', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-mts-trust-investments', toolName: 'treasury_mts_trust_investments', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-mts-loan-financing', toolName: 'treasury_mts_loan_financing', pricePerItemUsd: 0.002 },
+  { slug: 'treasury-mts-trust-fund-impact', toolName: 'treasury_mts_trust_fund_impact', pricePerItemUsd: 0.002 },
 ];
 
 const APIFY_ONLY_SCHEMA_KEYS = ['editor', 'prefill', 'enumTitles', 'isSecret', 'schemaVersion', 'title'];
 
-test('Catalog completeness: all 287 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
-  assert.equal(ACTOR_CATALOG.length, 287, 'Expected exactly 287 Actors in catalog');
+test('Catalog completeness: all 308 Actors present with unique tool names, valid JSON Schemas & store URLs', () => {
+  assert.equal(ACTOR_CATALOG.length, 308, 'Expected exactly 308 Actors in catalog');
   assert.equal(META_TOOLS.length, 2, 'Expected exactly 2 helper meta-tools');
-  assert.equal(getAllMcpTools().length, 289, 'Expected 289 total MCP tools');
+  assert.equal(getAllMcpTools().length, 310, 'Expected 310 total MCP tools');
 
   const slugs = ACTOR_CATALOG.map((a) => a.slug);
-  assert.deepEqual(slugs, EXPECTED_287_SLUGS, 'Catalog slugs must match all 287 commercial Actors');
+  assert.deepEqual(slugs, EXPECTED_308_SLUGS, 'Catalog slugs must match all 308 commercial Actors');
 
   const toolNames = new Set();
   for (const actor of ACTOR_CATALOG) {
@@ -641,8 +683,8 @@ test('Catalog completeness: all 287 Actors present with unique tool names, valid
     assert.equal(getActor(actor.actorId), actor);
   }
 
-  // Verify all 262 Hard-Protocol Actors specifically
-  for (const expected of EXPECTED_262_HARD_PROTOCOL_TOOLS) {
+  // Verify all 283 Hard-Protocol Actors specifically
+  for (const expected of EXPECTED_283_HARD_PROTOCOL_TOOLS) {
     const actor = getActor(expected.slug);
     assert.ok(actor, `Missing Hard-Protocol Actor: ${expected.slug}`);
     assert.equal(actor.toolName, expected.toolName);
@@ -651,7 +693,7 @@ test('Catalog completeness: all 287 Actors present with unique tool names, valid
   }
 });
 
-test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (289 tools)', async () => {
+test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, ping, tools/list (310 tools)', async () => {
   const server = new B2BLeadsMcpServer({ token: 'test_token_123' });
 
   const initRes = await server.handleMessage({
@@ -691,13 +733,13 @@ test('MCP JSON-RPC protocol handshake: initialize, notifications/initialized, pi
     method: 'tools/list',
   });
   assert.equal(listRes.id, 3);
-  assert.equal(listRes.result.tools.length, 289);
+  assert.equal(listRes.result.tools.length, 310);
   const names = listRes.result.tools.map((t) => t.name);
   assert.ok(names.includes('list_b2b_lead_tools'));
   assert.ok(names.includes('estimate_b2b_lead_cost'));
   assert.ok(names.includes('sec_form_d_startup_leads'));
   assert.ok(names.includes('shopify_leads_catalog'));
-  for (const expected of EXPECTED_262_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_283_HARD_PROTOCOL_TOOLS) {
     assert.ok(names.includes(expected.toolName), `tools/list missing ${expected.toolName}`);
   }
 });
@@ -717,7 +759,7 @@ test('MCP meta-tools: list_b2b_lead_tools & estimate_b2b_lead_cost', async () =>
   });
   assert.equal(listCall.result.isError, false);
   const listData = JSON.parse(listCall.result.content[0].text);
-  assert.equal(listData.totalAvailable, 287);
+  assert.equal(listData.totalAvailable, 308);
   assert.equal(listData.matchedCount, 1);
   assert.equal(listData.tools[0].toolName, 'shopify_leads_catalog');
 
@@ -1679,7 +1721,7 @@ test('MCP tools/call on real Actor with mocked fetch verifies exact Apify API UR
   assert.deepEqual(parsedOutput.items, mockItems);
 });
 
-test('MCP tools/call on all 262 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
+test('MCP tools/call on all 283 Hard-Protocol Actors with mocked fetch verifies exact URLs, auth & cost', async () => {
   const samplePayloads = {
     sec_form4_insider_trading: { tickers: ['NVDA'], maxTransactions: 5 },
     sec_13f_hedge_fund_holdings: { managerCiks: ['0001067983'], maxHoldingsPerFiling: 10 },
@@ -1943,9 +1985,30 @@ test('MCP tools/call on all 262 Hard-Protocol Actors with mocked fetch verifies 
     sec_18k_sovereign_debt: {"formFilter": "ALL_18K", "searchQuery": "", "sovereignFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 5},
     sec_497ad_fund_ads: {"dateRange": "1y", "searchQuery": "", "fundFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
     treasury_mts_receipts_outlays: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
+    sec_425_merger_communications: {"dateRange": "30d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_mts_monthly_flow: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_savings_bonds_pcs: {"sortBy": "DATE_DESC", "seriesFilter": "", "typeFilter": "", "startDate": "", "maxRecords": 5},
+    sec_posex_exhibit_amendments: {"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_aw_amendment_withdrawals: {"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_title_xii_advances: {"sortBy": "DATE_DESC", "stateFilter": "", "startDate": "", "maxRecords": 5},
+    sec_497j_fund_certifications: {"dateRange": "30d", "searchQuery": "", "trustFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_40_24b2_fund_literature: {"dateRange": "3y", "searchQuery": "", "fundFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_slgs_muni_securities: {"sortBy": "DATE_DESC", "securityTypeFilter": "", "startDate": "", "maxRecords": 5},
+    sec_ncsrs_semiannual_reports: {"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_1sa_rega_semiannuals: {"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_securities_redemptions: {"sortBy": "DATE_DESC", "securityTypeFilter": "", "securityClassFilter": "", "startDate": "", "maxRecords": 5},
+    sec_car_regcf_annuals: {"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    sec_ta1_transfer_agents: {"dateRange": "3y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 5},
+    treasury_securities_sales_term: {"sortBy": "DATE_DESC", "securityClassFilter": "", "termFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_dts_tax_transfers: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_savings_bonds_mud: {"sortBy": "DATE_DESC", "seriesFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_mts_agency_borrowing: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_mts_trust_investments: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_mts_loan_financing: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
+    treasury_mts_trust_fund_impact: {"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 5},
   };
 
-  for (const expected of EXPECTED_262_HARD_PROTOCOL_TOOLS) {
+  for (const expected of EXPECTED_283_HARD_PROTOCOL_TOOLS) {
     const capturedCalls = [];
     const mockItems = [{ id: 1, source: expected.slug }, { id: 2, source: expected.slug }];
     const mockFetch = async (url, init) => {
@@ -2050,7 +2113,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const framedBody = JSON.stringify({ jsonrpc: '2.0', id: 102, method: 'ping' });
   input.write(`Content-Length: ${Buffer.byteLength(framedBody, 'utf8')}\r\n\r\n${framedBody}`);
 
-  // 3. Send newline-delimited tools/list to verify 289-tool catalog over transport
+  // 3. Send newline-delimited tools/list to verify 310-tool catalog over transport
   input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 103, method: 'tools/list' })}\n`);
 
   await transport.processing;
@@ -2065,7 +2128,7 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
   const idx103 = combined.indexOf('{"jsonrpc":"2.0","id":103,');
   assert.ok(idx103 !== -1, 'Expected newline-delimited tools/list response for id 103');
   const toolsListRes = JSON.parse(combined.slice(idx103).trim());
-  assert.equal(toolsListRes.result.tools.length, 289);
+  assert.equal(toolsListRes.result.tools.length, 310);
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'arxiv_ai_research_preprints'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'openfda_faers_drug_events'));
   assert.ok(toolsListRes.result.tools.some((t) => t.name === 'npm_registry_maintainer_leads'));
@@ -2228,8 +2291,8 @@ test('StdioJsonRpcTransport handles both newline-delimited AND Content-Length fr
 test('CLI list and info commands execute cleanly', () => {
   const listJsonOut = execFileSync(process.execPath, [CLI_PATH, 'list', '--json'], { encoding: 'utf8' });
   const listParsed = JSON.parse(listJsonOut);
-  assert.equal(listParsed.total, 287);
-  assert.equal(listParsed.matched, 287);
+  assert.equal(listParsed.total, 308);
+  assert.equal(listParsed.matched, 308);
 
   const infoJsonOut = execFileSync(process.execPath, [CLI_PATH, 'info', 'podcast-host-email-leads', '--json'], {
     encoding: 'utf8',
@@ -2887,6 +2950,39 @@ test('CLI list and info commands execute cleanly', () => {
     ['sec-18k-sovereign-debt', 'sec_18k_sovereign_debt', 0.003],
     ['sec-497ad-fund-ads', 'sec_497ad_fund_ads', 0.003],
     ['treasury-mts-receipts-outlays', 'treasury_mts_receipts_outlays', 0.002],
+  ]) {
+    const syncInfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', slug, '--json'], {
+      encoding: 'utf8',
+    });
+    const syncInfoParsed = JSON.parse(syncInfoOut);
+    assert.equal(syncInfoParsed.toolName, toolName);
+    assert.equal(syncInfoParsed.actorId, `murmuring_booth/${slug}`);
+    assert.equal(syncInfoParsed.pricePerItemUsd, expectedPrice);
+    assert.deepEqual(syncInfoParsed.inputSchema.required, []);
+  }
+
+  for (const [slug, toolName, expectedPrice] of [
+    ['sec-425-merger-communications', 'sec_425_merger_communications', 0.003],
+    ['treasury-mts-monthly-flow', 'treasury_mts_monthly_flow', 0.002],
+    ['treasury-savings-bonds-pcs', 'treasury_savings_bonds_pcs', 0.002],
+    ['sec-posex-exhibit-amendments', 'sec_posex_exhibit_amendments', 0.003],
+    ['sec-aw-amendment-withdrawals', 'sec_aw_amendment_withdrawals', 0.003],
+    ['treasury-title-xii-advances', 'treasury_title_xii_advances', 0.002],
+    ['sec-497j-fund-certifications', 'sec_497j_fund_certifications', 0.003],
+    ['sec-40-24b2-fund-literature', 'sec_40_24b2_fund_literature', 0.003],
+    ['treasury-slgs-muni-securities', 'treasury_slgs_muni_securities', 0.002],
+    ['sec-ncsrs-semiannual-reports', 'sec_ncsrs_semiannual_reports', 0.003],
+    ['sec-1sa-rega-semiannuals', 'sec_1sa_rega_semiannuals', 0.003],
+    ['treasury-securities-redemptions', 'treasury_securities_redemptions', 0.002],
+    ['sec-car-regcf-annuals', 'sec_car_regcf_annuals', 0.003],
+    ['sec-ta1-transfer-agents', 'sec_ta1_transfer_agents', 0.003],
+    ['treasury-securities-sales-term', 'treasury_securities_sales_term', 0.002],
+    ['treasury-dts-tax-transfers', 'treasury_dts_tax_transfers', 0.002],
+    ['treasury-savings-bonds-mud', 'treasury_savings_bonds_mud', 0.002],
+    ['treasury-mts-agency-borrowing', 'treasury_mts_agency_borrowing', 0.002],
+    ['treasury-mts-trust-investments', 'treasury_mts_trust_investments', 0.002],
+    ['treasury-mts-loan-financing', 'treasury_mts_loan_financing', 0.002],
+    ['treasury-mts-trust-fund-impact', 'treasury_mts_trust_fund_impact', 0.002],
   ]) {
     const syncInfoOut = execFileSync(process.execPath, [CLI_PATH, 'info', slug, '--json'], {
       encoding: 'utf8',

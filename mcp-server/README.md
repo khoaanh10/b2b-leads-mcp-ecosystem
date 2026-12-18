@@ -1,15 +1,15 @@
 # @murmuring-booth/b2b-leads-mcp
 
-> **Zero-dependency MCP Server, CLI & Node.js SDK for 287 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
+> **Zero-dependency MCP Server, CLI & Node.js SDK for 308 Commercial B2B Lead Generation, Enrichment, Hiring, Compliance & Market Intelligence Apify Actors.**
 
-Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **287 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
+Give Claude Desktop, Cursor, Windsurf, Antigravity, Clay, n8n, or any Model Context Protocol (MCP) AI agent instant access to **308 production-grade Pay-Per-Event Apify Actors** by [`murmuring_booth`](https://apify.com/murmuring_booth) — with **zero external runtime dependencies** and **<100ms cold-start latency** on Node.js 20+.
 
 ---
 
 ## Why Use `@murmuring-booth/b2b-leads-mcp`?
 
 - **Zero Runtime Dependencies**: Built on native Node.js 20+ `fetch` and a spec-compliant JSON-RPC 2.0 MCP stdio server (supports both newline-delimited JSON-RPC and `Content-Length` framing).
-- **289 Ready-to-Use MCP Tools**: All **287 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
+- **310 Ready-to-Use MCP Tools**: All **308 commercial Apify Actors** plus **2 built-in meta-tools** (`list_b2b_lead_tools` and `estimate_b2b_lead_cost`) so AI agents can discover the right scraper and estimate exact USD cost before spending a cent.
 - **Pay-Per-Event Pricing**: Transparent usage-based pricing from **\$1.00 to \$4.00 per 1,000 items** — no monthly platform subscriptions required.
 - **Dual Mode**: Run as an MCP stdio server (`npx -y @murmuring-booth/b2b-leads-mcp`), a standalone CLI (`b2b-leads-mcp run ...`), or a typed ESM Node.js SDK.
 
@@ -101,7 +101,7 @@ Add to your Antigravity MCP configuration (`mcp_config.json`):
 ## CLI Usage
 
 ```bash
-# List all 287 B2B lead Actors & pricing
+# List all 308 B2B lead Actors & pricing
 npx -y @murmuring-booth/b2b-leads-mcp list
 
 # Inspect input schema & Apify Store URL for any Actor
@@ -129,7 +129,7 @@ const client = new ApifyB2BClient({
 console.log(estimateCost('sec_form_d_startup_leads', 1000));
 // => { actorId: 'murmuring_booth/sec-form-d-startup-leads', estimatedUsd: 2.5, ... }
 
-// Run any of the 287 Actors synchronously
+// Run any of the 308 Actors synchronously
 const result = await client.runActor('sec_form_d_startup_leads', {
   searchQuery: 'AI',
   daysBack: 30,
@@ -143,7 +143,7 @@ console.log(result.items);
 
 ---
 
-## All 287 Included Apify Actors & Pay-Per-Event Pricing
+## All 308 Included Apify Actors & Pay-Per-Event Pricing
 
 Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_cost`.
 
@@ -436,6 +436,27 @@ Plus 2 built-in helper meta-tools: `list_b2b_lead_tools` and `estimate_b2b_lead_
 | 285 | `sec_18k_sovereign_debt` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form 18-K and 18-K/A foreign government & sovereign debt annual reports and amendments with CIK, sovereign issuer name, co-filing entities, file number, location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-18k-sovereign-debt) |
 | 286 | `sec_497ad_fund_ads` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form 497AD Rule 482 investment company & ETF advertisement filings with CIK, company name, co-filing entities, file number, business location, filing URL, and streamed HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-497ad-fund-ads) |
 | 287 | `treasury_mts_receipts_outlays` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement (MTS Table 3 — Summary of Receipts and Outlays) across federal revenue, defense & social security outlays, and surplus/deficit via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-receipts-outlays) |
+| 288 | `sec_425_merger_communications` | Financial & SEC Filings | \$3.00 | Extract live US SEC Rule 425 M&A merger and business combination communications with CIK, stock tickers, company name, co-filing entities, SIC code, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-425-merger-communications) |
+| 289 | `treasury_mts_monthly_flow` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement (MTS Table 7 — Receipts and Outlays of the US Government by Month) across Oct-Sep monthly cash flows, individual/corporate tax receipts, and agency outlays via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-monthly-flow) |
+| 290 | `treasury_savings_bonds_pcs` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Savings Bonds Issues, Redemptions, and Maturities by Series (Piece Information by Series — savings_bonds_pcs) across Series E, EE, I, H, HH, and legacy series via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-savings-bonds-pcs) |
+| 291 | `sec_posex_exhibit_amendments` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form POS EX post-effective exhibit-only amendments (Rule 462(d)) with CIK, company name, co-filing entities, SIC, business location, file number, filing URL, and streamed HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-posex-exhibit-amendments) |
+| 292 | `sec_aw_amendment_withdrawals` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form AW registration & amendment withdrawal requests with CIK, SIC, company name, co-filing entities, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-aw-amendment-withdrawals) |
+| 293 | `treasury_title_xii_advances` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Title XII Advances to State Unemployment Funds (outstanding advance balances, interest rates, draws, and interest accrued/paid) via the official Fiscal Data REST API v2. | [Open Actor](https://apify.com/murmuring_booth/treasury-title-xii-advances) |
+| 294 | `sec_497j_fund_certifications` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form 497J definitive prospectus & SAI certifications of no change with CIK, company name, co-filing entities, file number, business location, filing URL, and streamed HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-497j-fund-certifications) |
+| 295 | `sec_40_24b2_fund_literature` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form 40-24B2 investment company sales literature filings with CIK, fund name, co-filing entities, file number, business location, filing URL, and optional HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-40-24b2-fund-literature) |
+| 296 | `treasury_slgs_muni_securities` | Financial & SEC Filings | \$2.00 | Extract live US Treasury State and Local Government Series (SLGS) municipal arbitrage & escrow securities statistics across Time and Demand Deposits, Certificates of Indebtedness, Notes, and Bonds via the official Fiscal Data REST API v2. | [Open Actor](https://apify.com/murmuring_booth/treasury-slgs-muni-securities) |
+| 297 | `sec_ncsrs_semiannual_reports` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form N-CSRS mutual fund and ETF certified semi-annual shareholder reports with CIK, fund tickers, entity name, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-ncsrs-semiannual-reports) |
+| 298 | `sec_1sa_rega_semiannuals` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form 1-SA & 1-SA/A Regulation A Tier 2 semiannual financial reports with CIK, stock tickers, company name, co-filing entities, SIC code, file number, business location, filing URL, and HTML cover summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-1sa-rega-semiannuals) |
+| 299 | `treasury_securities_redemptions` | Financial & SEC Filings | \$2.00 | Extract live US TreasuryDirect Electronic Securities Redemptions (counts and USD amounts across Marketable Bills, Notes, Bonds, TIPS, and Savings Bonds E, EE, and I) via the official US Treasury Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-securities-redemptions) |
+| 300 | `sec_car_regcf_annuals` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form C-AR Regulation Crowdfunding startup annual financial reports with CIK, company name, co-filing entities, SIC code, file number, business location, filing URL, and financial XML/HTML summaries via official SEC EDGAR EFTS & Archives. | [Open Actor](https://apify.com/murmuring_booth/sec-car-regcf-annuals) |
+| 301 | `sec_ta1_transfer_agents` | Financial & SEC Filings | \$3.00 | Extract live US SEC Form TA-1 & TA-1/A transfer agent registrations and amendments via official SEC EDGAR EFTS and Archives: CIK, company name, file number, business location, filing URL, and XML/HTML cover summaries. | [Open Actor](https://apify.com/murmuring_booth/sec-ta1-transfer-agents) |
+| 302 | `treasury_securities_sales_term` | Financial & SEC Filings | \$2.00 | Extract live US TreasuryDirect Securities Sales by Term records (Bills, Notes, Bonds, TIPS, and Series EE & I savings bonds) with sold counts, dollar volumes, and certificate-of-indebtedness flags via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-securities-sales-term) |
+| 303 | `treasury_dts_tax_transfers` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Daily Treasury Statement (DTS Table IV — Inter-Agency Tax Transfers) daily, month-to-date, and fiscal-year-to-date federal tax transfer flows via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-dts-tax-transfers) |
+| 304 | `treasury_savings_bonds_mud` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Savings Bonds Matured Unredeemed Debt (savings_bonds_mud) monthly issued and unredeemed bond counts across Series E, EE, H, HH, SN, and legacy series via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-savings-bonds-mud) |
+| 305 | `treasury_mts_agency_borrowing` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement (MTS Table 6C — Federal Agency Borrowing Financed Through the Issue of Treasury Securities) net transactions and monthly account balances via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-agency-borrowing) |
+| 306 | `treasury_mts_trust_investments` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement (MTS Table 6D — Investments of Federal Government Accounts in Federal Securities) across trust fund balances, net transactions, and FYTD flows via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-trust-investments) |
+| 307 | `treasury_mts_loan_financing` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement (MTS Table 6E — Guaranteed and Direct Loan Financing Accounts) net transactions and monthly account balances via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-loan-financing) |
+| 308 | `treasury_mts_trust_fund_impact` | Financial & SEC Filings | \$2.00 | Extract live US Treasury Monthly Treasury Statement (MTS Table 8 — Trust Fund Impact on Budget Results and Investment Holdings) monthly/FYTD receipts, outlays, and trust fund investment balances via the official Fiscal Data REST API v1. | [Open Actor](https://apify.com/murmuring_booth/treasury-mts-trust-fund-impact) |
 
 ---
 

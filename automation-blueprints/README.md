@@ -1,6 +1,6 @@
 # Turnkey Automation Blueprint Library (`murmuring_booth` Apify Store)
 
-A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 287 commercial Pay-Per-Event Apify Store Actors:
+A production-ready RevOps & No-Code Automation Blueprint Library wired to **`murmuring_booth`**'s 308 commercial Pay-Per-Event Apify Store Actors:
 
 - **Storefront:** [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
 - **Universal Sync Endpoint Pattern:**
@@ -12,14 +12,14 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 
 | Platform | Count | Location | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **n8n Workflows** | 144 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
-| **Make.com Blueprints** | 137 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
+| **n8n Workflows** | 155 ready-to-import JSONs | [`n8n/`](./n8n/) | Import JSON -> Set `APIFY_API_TOKEN` env var -> Activate |
+| **Make.com Blueprints** | 148 ready-to-import JSONs | [`make/`](./make/) | Create Scenario -> Import Blueprint -> Set `APIFY_API_TOKEN` |
 | **Clay.com HTTP API Pack** | 10 configs + Playbook | [`clay/`](./clay/) | Follow [`CLAY_HTTP_COLUMNS_PLAYBOOK.md`](./clay/CLAY_HTTP_COLUMNS_PLAYBOOK.md) (5–10x cheaper than Clay credits) |
 | **Google Sheets Add-On** | 12-action Custom Menu | [`google-sheets/`](./google-sheets/) | Paste [`Code.gs`](./google-sheets/Code.gs) in Apps Script -> Reload Sheet |
 
 ---
 
-## 1. n8n Workflows (144 Ready-to-Import Blueprints)
+## 1. n8n Workflows (155 Ready-to-Import Blueprints)
 
 | # | Workflow File | Apify Actor(s) Wired | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -160,6 +160,17 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 135 | [`135-treasury-mts-budget-results-alerts.json`](./make/135-treasury-mts-budget-results-alerts.json) | `treasury-mts-budget-results` | HTTP -> Iterator -> Router (US Treasury MTS Budget Results API Sheet + Slack Alert) |
 | 136 | [`136-sec-18k-sovereign-debt-alerts.json`](./make/136-sec-18k-sovereign-debt-alerts.json) | `sec-18k-sovereign-debt` | HTTP -> Iterator -> Router (SEC Form 18-K Sovereign Debt Filings API Sheet + Slack Alert) |
 | 137 | [`137-treasury-mts-receipts-outlays-alerts.json`](./make/137-treasury-mts-receipts-outlays-alerts.json) | `treasury-mts-receipts-outlays` | HTTP -> Iterator -> Router (US Treasury MTS Receipts & Outlays API Sheet + Slack Alert) |
+| 138 | [`138-sec-425-merger-communications-alerts.json`](./make/138-sec-425-merger-communications-alerts.json) | `sec-425-merger-communications` | HTTP -> Iterator -> Router (SEC Form 425 M&A Merger Communications API Sheet + Slack Alert) |
+| 139 | [`139-treasury-savings-bonds-pcs-alerts.json`](./make/139-treasury-savings-bonds-pcs-alerts.json) | `treasury-savings-bonds-pcs` | HTTP -> Iterator -> Router (US Treasury Savings Bonds PCS API Sheet + Slack Alert) |
+| 140 | [`140-sec-aw-amendment-withdrawals-alerts.json`](./make/140-sec-aw-amendment-withdrawals-alerts.json) | `sec-aw-amendment-withdrawals` | HTTP -> Iterator -> Router (SEC Form AW Amendment Withdrawals API Sheet + Slack Alert) |
+| 141 | [`141-sec-497j-fund-certifications-alerts.json`](./make/141-sec-497j-fund-certifications-alerts.json) | `sec-497j-fund-certifications` | HTTP -> Iterator -> Router (SEC Form 497J Fund Certifications API Sheet + Slack Alert) |
+| 142 | [`142-treasury-slgs-muni-securities-alerts.json`](./make/142-treasury-slgs-muni-securities-alerts.json) | `treasury-slgs-muni-securities` | HTTP -> Iterator -> Router (US Treasury SLGS Municipal Securities API Sheet + Slack Alert) |
+| 143 | [`143-sec-1sa-rega-semiannuals-alerts.json`](./make/143-sec-1sa-rega-semiannuals-alerts.json) | `sec-1sa-rega-semiannuals` | HTTP -> Iterator -> Router (SEC Form 1-SA Reg A Semiannual Reports API Sheet + Slack Alert) |
+| 144 | [`144-sec-car-regcf-annuals-alerts.json`](./make/144-sec-car-regcf-annuals-alerts.json) | `sec-car-regcf-annuals` | HTTP -> Iterator -> Router (SEC Form C-AR Reg CF Annual Reports API Sheet + Slack Alert) |
+| 145 | [`145-treasury-securities-sales-term-alerts.json`](./make/145-treasury-securities-sales-term-alerts.json) | `treasury-securities-sales-term` | HTTP -> Iterator -> Router (US Treasury Securities Sales by Term API Sheet + Slack Alert) |
+| 146 | [`146-treasury-savings-bonds-mud-alerts.json`](./make/146-treasury-savings-bonds-mud-alerts.json) | `treasury-savings-bonds-mud` | HTTP -> Iterator -> Router (US Treasury Savings Bonds MUD API Sheet + Slack Alert) |
+| 147 | [`147-treasury-mts-trust-investments-alerts.json`](./make/147-treasury-mts-trust-investments-alerts.json) | `treasury-mts-trust-investments` | HTTP -> Iterator -> Router (US Treasury MTS Trust Investments API Sheet + Slack Alert) |
+| 148 | [`148-treasury-mts-trust-fund-impact-alerts.json`](./make/148-treasury-mts-trust-fund-impact-alerts.json) | `treasury-mts-trust-fund-impact` | HTTP -> Iterator -> Router (US Treasury MTS Trust Fund Impact API Sheet + Slack Alert) |
 | 101 | [`101-openfda-unii-defillama-stablecoin-risk.json`](./n8n/101-openfda-unii-defillama-stablecoin-risk.json) | `openfda-substance-unii`, `defillama-stablecoin-prices` | Daily parallel US FDA GSRS UNII chemical substance registry enrichment + DefiLlama stablecoin USD peg deviations, 30d volatility & depeg risk alerts synced to Sheets & Slack |
 | 102 | [`102-nyfed-soma-repo-qt-liquidity.json`](./n8n/102-nyfed-soma-repo-qt-liquidity.json) | `nyfed-soma-holdings`, `nyfed-repo-operations` | Daily parallel NY Fed SOMA CUSIP-level Treasury holdings (Bills, Notes/Bonds, TIPS, FRNs & weekly QT runoff) + NY Fed Repo & ON RRP liquidity operations synced to Sheets & Slack |
 | 103 | [`103-sec-497-cb-funds-crossborder.json`](./n8n/103-sec-497-cb-funds-crossborder.json) | `sec-497-fund-prospectuses`, `sec-cb-crossborder-deals` | Daily parallel SEC Form 497/497J/497E definitive fund & ETF prospectuses + Form CB/CB-A cross-border tender/exchange offers & business combinations synced to Sheets & Slack |
@@ -204,10 +215,21 @@ A production-ready RevOps & No-Code Automation Blueprint Library wired to **`mur
 | 142 | [`142-treasury-mts-budget-results-sync.json`](./n8n/142-treasury-mts-budget-results-sync.json) | `treasury-mts-budget-results`, `sec-delam-ipo-delays` | Daily parallel US Treasury MTS Budget Results API & SEC Form DEL AM IPO Delays API live extraction synced to Sheets & Slack |
 | 143 | [`143-sec-18k-sovereign-debt-sync.json`](./n8n/143-sec-18k-sovereign-debt-sync.json) | `sec-18k-sovereign-debt`, `sec-497ad-fund-ads` | Daily parallel SEC Form 18-K Sovereign Debt Filings API & SEC Form 497AD Fund Advertisements API live extraction synced to Sheets & Slack |
 | 144 | [`144-treasury-mts-receipts-outlays-sync.json`](./n8n/144-treasury-mts-receipts-outlays-sync.json) | `treasury-mts-receipts-outlays` | Daily parallel US Treasury MTS Receipts & Outlays API & US Treasury MTS Receipts & Outlays API live extraction synced to Sheets & Slack |
+| 145 | [`145-sec-425-merger-communications-sync.json`](./n8n/145-sec-425-merger-communications-sync.json) | `sec-425-merger-communications`, `treasury-mts-monthly-flow` | Daily parallel SEC Form 425 M&A Merger Communications API & US Treasury MTS Monthly Flow API live extraction synced to Sheets & Slack |
+| 146 | [`146-treasury-savings-bonds-pcs-sync.json`](./n8n/146-treasury-savings-bonds-pcs-sync.json) | `treasury-savings-bonds-pcs`, `sec-posex-exhibit-amendments` | Daily parallel US Treasury Savings Bonds PCS API & SEC Form POS EX Exhibit Amendments API live extraction synced to Sheets & Slack |
+| 147 | [`147-sec-aw-amendment-withdrawals-sync.json`](./n8n/147-sec-aw-amendment-withdrawals-sync.json) | `sec-aw-amendment-withdrawals`, `treasury-title-xii-advances` | Daily parallel SEC Form AW Amendment Withdrawals API & US Treasury Title XII Advances API live extraction synced to Sheets & Slack |
+| 148 | [`148-sec-497j-fund-certifications-sync.json`](./n8n/148-sec-497j-fund-certifications-sync.json) | `sec-497j-fund-certifications`, `sec-40-24b2-fund-literature` | Daily parallel SEC Form 497J Fund Certifications API & SEC Form 40-24B2 Fund Literature API live extraction synced to Sheets & Slack |
+| 149 | [`149-treasury-slgs-muni-securities-sync.json`](./n8n/149-treasury-slgs-muni-securities-sync.json) | `treasury-slgs-muni-securities`, `sec-ncsrs-semiannual-reports` | Daily parallel US Treasury SLGS Municipal Securities API & SEC Form N-CSRS Semi-Annual Reports API live extraction synced to Sheets & Slack |
+| 150 | [`150-sec-1sa-rega-semiannuals-sync.json`](./n8n/150-sec-1sa-rega-semiannuals-sync.json) | `sec-1sa-rega-semiannuals`, `treasury-securities-redemptions` | Daily parallel SEC Form 1-SA Reg A Semiannual Reports API & US Treasury Securities Redemptions API live extraction synced to Sheets & Slack |
+| 151 | [`151-sec-car-regcf-annuals-sync.json`](./n8n/151-sec-car-regcf-annuals-sync.json) | `sec-car-regcf-annuals`, `sec-ta1-transfer-agents` | Daily parallel SEC Form C-AR Reg CF Annual Reports API & SEC Form TA-1 Transfer Agent Registrations API live extraction synced to Sheets & Slack |
+| 152 | [`152-treasury-securities-sales-term-sync.json`](./n8n/152-treasury-securities-sales-term-sync.json) | `treasury-securities-sales-term`, `treasury-dts-tax-transfers` | Daily parallel US Treasury Securities Sales by Term API & US Treasury DTS Tax Transfers API live extraction synced to Sheets & Slack |
+| 153 | [`153-treasury-savings-bonds-mud-sync.json`](./n8n/153-treasury-savings-bonds-mud-sync.json) | `treasury-savings-bonds-mud`, `treasury-mts-agency-borrowing` | Daily parallel US Treasury Savings Bonds MUD API & US Treasury MTS Agency Borrowing API live extraction synced to Sheets & Slack |
+| 154 | [`154-treasury-mts-trust-investments-sync.json`](./n8n/154-treasury-mts-trust-investments-sync.json) | `treasury-mts-trust-investments`, `treasury-mts-loan-financing` | Daily parallel US Treasury MTS Trust Investments API & US Treasury MTS Loan Financing API live extraction synced to Sheets & Slack |
+| 155 | [`155-treasury-mts-trust-fund-impact-sync.json`](./n8n/155-treasury-mts-trust-fund-impact-sync.json) | `treasury-mts-trust-fund-impact` | Daily parallel US Treasury MTS Trust Fund Impact API & US Treasury MTS Trust Fund Impact API live extraction synced to Sheets & Slack |
 
 ---
 
-## 2. Make.com Blueprints (137 Ready-to-Import Scenarios)
+## 2. Make.com Blueprints (148 Ready-to-Import Scenarios)
 
 | # | Blueprint File | Apify Actor Wired | Pipeline Flow |
 | :--- | :--- | :--- | :--- |
@@ -602,8 +624,29 @@ All 191 Hard-Protocol Quantitative Financial, Tender, Compliance & Entity-Graph 
 | 260 | `sec-18k-sovereign-debt` | `$3.00` | `{"formFilter": "ALL_18K", "searchQuery": "", "sovereignFilter": "", "dateRange": "3y", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-18k-sovereign-debt.html) · [Store](https://apify.com/murmuring_booth/sec-18k-sovereign-debt) |
 | 261 | `sec-497ad-fund-ads` | `$3.00` | `{"dateRange": "1y", "searchQuery": "", "fundFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-497ad-fund-ads.html) · [Store](https://apify.com/murmuring_booth/sec-497ad-fund-ads) |
 | 262 | `treasury-mts-receipts-outlays` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-receipts-outlays.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-receipts-outlays) |
+| 263 | `sec-425-merger-communications` | `$3.00` | `{"dateRange": "30d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-425-merger-communications.html) · [Store](https://apify.com/murmuring_booth/sec-425-merger-communications) |
+| 264 | `treasury-mts-monthly-flow` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-monthly-flow.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-monthly-flow) |
+| 265 | `treasury-savings-bonds-pcs` | `$2.00` | `{"sortBy": "DATE_DESC", "seriesFilter": "", "typeFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-savings-bonds-pcs.html) · [Store](https://apify.com/murmuring_booth/treasury-savings-bonds-pcs) |
+| 266 | `sec-posex-exhibit-amendments` | `$3.00` | `{"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-posex-exhibit-amendments.html) · [Store](https://apify.com/murmuring_booth/sec-posex-exhibit-amendments) |
+| 267 | `sec-aw-amendment-withdrawals` | `$3.00` | `{"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-aw-amendment-withdrawals.html) · [Store](https://apify.com/murmuring_booth/sec-aw-amendment-withdrawals) |
+| 268 | `treasury-title-xii-advances` | `$2.00` | `{"sortBy": "DATE_DESC", "stateFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-title-xii-advances.html) · [Store](https://apify.com/murmuring_booth/treasury-title-xii-advances) |
+| 269 | `sec-497j-fund-certifications` | `$3.00` | `{"dateRange": "30d", "searchQuery": "", "trustFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-497j-fund-certifications.html) · [Store](https://apify.com/murmuring_booth/sec-497j-fund-certifications) |
+| 270 | `sec-40-24b2-fund-literature` | `$3.00` | `{"dateRange": "3y", "searchQuery": "", "fundFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-40-24b2-fund-literature.html) · [Store](https://apify.com/murmuring_booth/sec-40-24b2-fund-literature) |
+| 271 | `treasury-slgs-muni-securities` | `$2.00` | `{"sortBy": "DATE_DESC", "securityTypeFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-slgs-muni-securities.html) · [Store](https://apify.com/murmuring_booth/treasury-slgs-muni-securities) |
+| 272 | `sec-ncsrs-semiannual-reports` | `$3.00` | `{"dateRange": "90d", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-ncsrs-semiannual-reports.html) · [Store](https://apify.com/murmuring_booth/sec-ncsrs-semiannual-reports) |
+| 273 | `sec-1sa-rega-semiannuals` | `$3.00` | `{"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-1sa-rega-semiannuals.html) · [Store](https://apify.com/murmuring_booth/sec-1sa-rega-semiannuals) |
+| 274 | `treasury-securities-redemptions` | `$2.00` | `{"sortBy": "DATE_DESC", "securityTypeFilter": "", "securityClassFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-securities-redemptions.html) · [Store](https://apify.com/murmuring_booth/treasury-securities-redemptions) |
+| 275 | `sec-car-regcf-annuals` | `$3.00` | `{"dateRange": "1y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-car-regcf-annuals.html) · [Store](https://apify.com/murmuring_booth/sec-car-regcf-annuals) |
+| 276 | `sec-ta1-transfer-agents` | `$3.00` | `{"dateRange": "3y", "searchQuery": "", "companyFilter": "", "includeHtmlSummary": true, "maxRecords": 20}` | [Docs](../docs/tools/sec-ta1-transfer-agents.html) · [Store](https://apify.com/murmuring_booth/sec-ta1-transfer-agents) |
+| 277 | `treasury-securities-sales-term` | `$2.00` | `{"sortBy": "DATE_DESC", "securityClassFilter": "", "termFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-securities-sales-term.html) · [Store](https://apify.com/murmuring_booth/treasury-securities-sales-term) |
+| 278 | `treasury-dts-tax-transfers` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-dts-tax-transfers.html) · [Store](https://apify.com/murmuring_booth/treasury-dts-tax-transfers) |
+| 279 | `treasury-savings-bonds-mud` | `$2.00` | `{"sortBy": "DATE_DESC", "seriesFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-savings-bonds-mud.html) · [Store](https://apify.com/murmuring_booth/treasury-savings-bonds-mud) |
+| 280 | `treasury-mts-agency-borrowing` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-agency-borrowing.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-agency-borrowing) |
+| 281 | `treasury-mts-trust-investments` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-trust-investments.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-trust-investments) |
+| 282 | `treasury-mts-loan-financing` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-loan-financing.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-loan-financing) |
+| 283 | `treasury-mts-trust-fund-impact` | `$2.00` | `{"sortBy": "DATE_DESC", "classificationFilter": "", "startDate": "", "maxRecords": 20}` | [Docs](../docs/tools/treasury-mts-trust-fund-impact.html) · [Store](https://apify.com/murmuring_booth/treasury-mts-trust-fund-impact) |
 
 ---
 
-## Explore All 287 Commercial Actors
+## Explore All 308 Commercial Actors
 Visit the full **`murmuring_booth`** portfolio on Apify Store: [https://apify.com/murmuring_booth](https://apify.com/murmuring_booth)
