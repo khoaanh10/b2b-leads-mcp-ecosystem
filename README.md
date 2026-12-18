@@ -6,6 +6,7 @@
 Open-source **MCP Server**, **Python SDK/CLI**, **20 n8n & Make.com Workflows**, **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **10 Free Live Sample Lead Packs** powered by 25 fast, pure-HTTP Apify Store Actors (`$0.80–$2.50` per 1,000 results — replacing `$200–$500/mo` B2B databases).
 
 - **Live Interactive Portal, Live Sample Explorer & 15 Deep B2B Playbooks:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/
+- **AI Search / LLM Context Files:** [`llms.txt`](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/llms.txt) · [`llms-full.txt`](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/llms-full.txt) (structured for ChatGPT Search, Perplexity, Claude & coding agents)
 - **Interactive MCP Config Generator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/mcp-config-generator.html
 - **B2B Lead ROI & Margin Calculator:** https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/roi-calculator.html
 - **Full 25-Actor Apify Store Catalog:** https://apify.com/murmuring_booth

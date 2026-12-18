@@ -1,0 +1,19 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Your Apify personal API token (https://console.apify.com/settings/integrations) used to run murmuring_booth Pay-Per-Event B2B lead Actors.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["mcp-server/src/index.mjs"],
+      env: {
+        APIFY_TOKEN: config.apifyToken
+      }
+    })

@@ -1,0 +1,1183 @@
+# Murmuring Booth — Full Technical Reference for AI Assistants & Agents
+
+Base Portal: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/
+Apify Store Namespace: https://apify.com/murmuring_booth
+GitHub Ecosystem (MCP + Python SDK + n8n/Make/Clay): https://github.com/khoaanh10/b2b-leads-mcp-ecosystem
+Billing Model: Apify Pay-Per-Event (`result-item`), $1.00–$2.50 per 1,000 verified records, $0/month minimum.
+
+## 1. Unified ATS Jobs Scraper (Greenhouse, Lever & Ashby) (`murmuring_booth/unified-ats-jobs-scraper`)
+- Status: LIVE ON APIFY STORE
+- Category: Hiring & Recruiting
+- Price: $1.50 per 1,000 records ($0.0015 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/unified-ats-jobs-scraper
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/unified-ats-jobs-scraper.html
+- Description: Extract normalized open job postings, departments, remote flags, compensation ranges, and timestamps across Greenhouse, Lever, and Ashby ATS career boards in one unified JSON schema.
+- Output Fields (15): sourceAts, companySlug, jobId, title, department, team, location, isRemote, employmentType, compensationText, publishedAt, updatedAt, jobUrl, descriptionSnippet, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~unified-ats-jobs-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"targets": ["greenhouse:stripe", "lever:palantir", "ashby:linear"], "keywordFilter": "", "remoteOnly": false, "maxJobsPerBoard": 15}`
+- Verified Live Sample Record:
+```json
+{
+  "sourceAts": "ashby",
+  "companySlug": "linear",
+  "jobId": "d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+  "title": "Senior / Staff Fullstack Engineer",
+  "department": "Product",
+  "team": "Engineering",
+  "location": "Europe",
+  "isRemote": true,
+  "employmentType": "Full-time",
+  "compensationText": null,
+  "publishedAt": "2021-04-27T20:13:45.158+00:00",
+  "updatedAt": null,
+  "jobUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+  "descriptionSnippet": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires. Founded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North...",
+  "scrapedAt": "2026-12-17T08:33:09.569040+00:00"
+}
+```
+
+## 2. Shopify Catalog, B2B Contacts & Tech Stack Enricher (`murmuring_booth/shopify-leads-catalog`)
+- Status: LIVE ON APIFY STORE
+- Category: E-Commerce & SaaS
+- Price: $1.80 per 1,000 records ($0.0018 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/shopify-leads-catalog
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/shopify-leads-catalog.html
+- Description: Extract Shopify product catalogs, variant pricing stats, verified store contact emails, social profiles, and installed marketing/payment tech stacks (Klaviyo, Gorgias, Meta/TikTok Pixel, GTM, Recharge, Shop Pay) via fast pure HTTP.
+- Output Fields (23): storeDomain, storeUrl, productId, title, handle, productType, vendor, tags, priceMin, priceMax, currency, inStock, variantsCount, productUrl, imageUrl, storeEmails, socialLinks, detectedTechStack, storeCatalogSampleCount, storeAvgPrice, collectionsCount, publishedAt, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~shopify-leads-catalog/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"storeUrls": ["https://www.allbirds.com", "https://www.tentree.com"], "maxProductsPerStore": 15, "enrichStoreContacts": true, "inStockOnly": false, "includeCollections": true, "maxConcurrency": 3}`
+- Verified Live Sample Record:
+```json
+{
+  "storeDomain": "allbirds.com",
+  "storeUrl": "https://www.allbirds.com",
+  "productId": "7216610836560",
+  "title": "Men's Wool Cruiser Waterproof - Dark Grey (Light Grey Sole)",
+  "handle": "mens-wool-cruiser-waterproof-dark-grey",
+  "productType": "Shoes",
+  "vendor": "Allbirds",
+  "tags": [
+    "01/27 RESTOCK",
+    "allbirds::carbon-score => undefined",
+    "allbirds::cfId => color-91b2f405e8089ce921b032f3bf6ab27c",
+    "allbirds::complete => true",
+    "allbirds::edition => classic",
+    "allbirds::gender => mens",
+    "allbirds::hue => grey",
+    "allbirds::master => mens-wool-cruiser-waterproof",
+    "allbirds::material => wool",
+    "allbirds::price-tier => msrp",
+    "allbirds::silhouette => runner",
+    "FINAL SALE",
+    "FLEX3777714 (PL 553696702662)",
+    "Holiday Sale - Mens",
+    "loop::returnable => true",
+    "OOS DNS",
+    "shoes",
+    "shoprunner",
+    "tier-1",
+    "YCRF_mens-move-shoes-half-sizes",
+    "YGroup_ygroup_mens-wool-cruiser-waterproof"
+  ],
+  "priceMin": 112.0,
+  "priceMax": 112.0,
+  "currency": "USD",
+  "inStock": false,
+  "variantsCount": 13,
+  "productUrl": "https://www.allbirds.com/products/mens-wool-cruiser-waterproof-dark-grey",
+  "imageUrl": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11660_25Q3_Wool-Cruiser-Waterproof-Dark-Grey-Light-Grey-Sole_PDP_LEFT.png?v=1757024728",
+  "storeEmails": [
+    "help@allbirds.com"
+  ],
+  "socialLinks": {
+    "instagram": "https://www.instagram.com/allbirds",
+    "facebook": "https://www.facebook.com/weareallbirds",
+    "x": "https://twitter.com/allbirds",
+    "tiktok": "https://www.tiktok.com/@weareallbirds",
+    "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
+  },
+  "detectedTechStack": [
+    "Yotpo",
+    "Google Tag Manager",
+    "Shop Pay"
+  ],
+  "storeCatalogSampleCount": 250,
+  "storeAvgPrice": 85.72,
+  "collectionsCount": 250,
+  "publishedAt": "2026-12-16T09:47:31-08:00",
+  "scrapedAt": "2026-12-17T08:50:56.910932+00:00"
+}
+```
+
+## 3. Apple App Store ASO Metadata & Multi-Country Reviews Scraper (`murmuring_booth/appstore-aso-reviews`)
+- Status: LIVE ON APIFY STORE
+- Category: Mobile & Apps
+- Price: $1.00 per 1,000 records ($0.001 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/appstore-aso-reviews
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/appstore-aso-reviews.html
+- Description: Extract Apple App Store ASO metadata, developer profiles, and multi-country customer reviews enriched with churn-pain flags via pure async HTTP JSON APIs.
+- Output Fields (21): recordType, appId, appName, developerName, developerUrl, bundleId, appRating, appRatingCount, appVersion, country, reviewId, author, rating, title, content, reviewVersion, voteCount, churnPainFlag, updatedAt, appStoreUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~appstore-aso-reviews/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"appIds": ["6448311069"], "searchTerm": "", "searchLimit": 5, "countries": ["us"], "maxReviewsPerApp": 25, "minRating": 1, "maxRating": 5, "sortBy": "mostrecent", "churnOnly": false}`
+- Verified Live Sample Record:
+```json
+{
+  "recordType": "review",
+  "appId": "6448311069",
+  "appName": "ChatGPT",
+  "developerName": "OpenAI OpCo, LLC",
+  "developerUrl": "https://apps.apple.com/us/developer/openai-opco-llc/id1684349733?uo=4",
+  "bundleId": "com.openai.chat",
+  "appRating": 4.82164,
+  "appRatingCount": 13156565,
+  "appVersion": "1.2026.336",
+  "country": "us",
+  "reviewId": "14918261970",
+  "author": "Stbw05",
+  "rating": 5,
+  "title": "The BEST",
+  "content": "Literally a life saver!!",
+  "reviewVersion": "1.2026.336",
+  "voteCount": 0,
+  "churnPainFlag": false,
+  "updatedAt": "2026-12-15T17:43:51-07:00",
+  "appStoreUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+  "scrapedAt": "2026-12-17T08:50:33.156693+00:00"
+}
+```
+
+## 4. Google Play App Intelligence, Dev Contacts & Reviews API (`murmuring_booth/google-play-reviews-intel`)
+- Status: LIVE ON APIFY STORE
+- Category: Mobile & Apps
+- Price: $1.00 per 1,000 records ($0.001 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/google-play-reviews-intel
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/google-play-reviews-intel.html
+- Description: Extract Google Play Store app intelligence, verified developer B2B contacts (email, website, physical address, phone, privacy policy), install metrics, rating histograms, and paginated customer reviews via pure HTTP — no browser overhead.
+- Output Fields (48): appId, appTitle, developerName, developerLegalName, developerId, developerEmail, developerWebsite, developerAddress, developerPhone, privacyPolicyUrl, developerUrl, category, categoryId, summary, contentRating, installsText, minInstalls, approxInstalls, appScore, ratingsCount, reviewsCount, ratingHistogram, price, currency, free, inAppPurchases, containsAds, appVersion, minAndroidVersion, releasedDate, updatedDate, iconUrl, country, language, appUrl, recordType, reviewId, reviewerName, score, reviewText, reviewDate, thumbsUp, reviewAppVersion, replyAuthor, replyText, replyDate, churnPainFlag, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~google-play-reviews-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"appIds": ["com.openai.chatgpt", "notion.id"], "searchQueries": [], "maxAppsPerQuery": 5, "country": "us", "language": "en", "maxReviewsPerApp": 20, "sortBy": "most_relevant", "minScore": 1, "maxScore": 5, "includeAppMetadataOnlyIfNoReviews": true, "maxConcurrency": 4}`
+- Verified Live Sample Record:
+```json
+{
+  "appId": "com.openai.chatgpt",
+  "appTitle": "ChatGPT",
+  "developerName": "OpenAI",
+  "developerLegalName": "OpenAI Opco, LLC",
+  "developerId": "7577165439232992817",
+  "developerEmail": "support@openai.com",
+  "developerWebsite": "https://help.openai.com",
+  "developerAddress": "1455 3RD St, San Francisco, CA 94158-2210, United States",
+  "developerPhone": "+1 415-231-2395",
+  "privacyPolicyUrl": "https://openai.com/policies/privacy-policy",
+  "developerUrl": "https://play.google.com/store/apps/dev?id=7577165439232992817",
+  "category": "Productivity",
+  "categoryId": "PRODUCTIVITY",
+  "summary": "Your AI assistant for writing, search, image generation, and more",
+  "contentRating": "Teen",
+  "installsText": "1,000,000,000+",
+  "minInstalls": 1000000000,
+  "approxInstalls": 1799486806,
+  "appScore": 4.79,
+  "ratingsCount": 72154542,
+  "reviewsCount": 219882,
+  "ratingHistogram": {
+    "1": 1512934,
+    "2": 468880,
+    "3": 1472854,
+    "4": 4963011,
+    "5": 63736778
+  },
+  "price": 0.0,
+  "currency": "USD",
+  "free": true,
+  "inAppPurchases": "$5.00 - $500.00 per item",
+  "containsAds": true,
+  "appVersion": "1.2026.342",
+  "minAndroidVersion": "7.1",
+  "releasedDate": "Jul 21, 2023",
+  "updatedDate": "Dec 13, 2026",
+  "iconUrl": "https://play-lh.googleusercontent.com/T9J8e9oxxPd600j_KPM4KK2GHfNpUpGBdTy8lHPXBXpOUfGusRuZXj0UMgFNrP8we6LVt9V-AibEgcLootE6VK4",
+  "country": "us",
+  "language": "en",
+  "appUrl": "https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en&gl=us",
+  "recordType": "review",
+  "reviewId": "c97256b8-1479-4110-a855-4a65a4f8e60d",
+  "reviewerName": "Brooklynn Preston",
+  "score": 1,
+  "reviewText": "The free version is just greed. They make money from ads, limit the generation so you want the better version, and THAT makes sense, but these other limitations are just income after getting you hooked. Edit* now even the paid version is terrible. They first make you pay around $20 for better stuff, now they've made the lesser paid version never listen to you, and dumber so you pay even more. Don't even try the $20 tier, it's not worth it. Also consistently generates black characters as white.",
+  "reviewDate": "2026-09-24T20:35:52+00:00",
+  "thumbsUp": 10454,
+  "reviewAppVersion": "1.2026.258",
+  "replyAuthor": null,
+  "replyText": null,
+  "replyDate": null,
+  "churnPainFlag": true,
+  "scrapedAt": "2026-12-17T08:33:00.899182+00:00"
+}
+```
+
+## 5. Substack Newsletter Discovery, Creator Leads & Archive (`murmuring_booth/substack-creator-leads`)
+- Status: LIVE ON APIFY STORE
+- Category: Creators & Media
+- Price: $2.00 per 1,000 records ($0.002 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/substack-creator-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/substack-creator-leads.html
+- Description: Discover high-signal Substack newsletters by category or direct URL, enrich creator leads with subscriber tiers, monetization status, social profiles, public contact emails, and latest posts with engagement metrics.
+- Output Fields (15): publicationId, name, subdomain, customDomain, publicationUrl, authorName, authorHandle, category, subscriberCountText, paidEnabled, description, socialLinks, publicEmails, recentPosts, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~substack-creator-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"categoryIds": [4], "publicationUrls": [], "keywordFilter": "", "maxPublications": 15, "includeRecentPosts": true, "recentPostsLimit": 2, "enrichCreatorProfiles": true, "maxConcurrency": 5}`
+- Verified Live Sample Record:
+```json
+{
+  "publicationId": 817132,
+  "name": "ByteByteGo Newsletter",
+  "subdomain": "bytebytego",
+  "customDomain": "blog.bytebytego.com",
+  "publicationUrl": "https://blog.bytebytego.com",
+  "authorName": "Alex Xu",
+  "authorHandle": "bytebytego",
+  "category": "Technology",
+  "subscriberCountText": null,
+  "paidEnabled": true,
+  "description": "Explain complex systems with simple terms, from the authors of the best-selling system design book series. Join over 1,000,000 friendly readers.",
+  "socialLinks": {
+    "twitter": "https://x.com/alexxubyte",
+    "youtube": "https://www.youtube.com/@ByteByteGo",
+    "linkedin": "https://www.linkedin.com/in/alexxubyte/",
+    "website": "https://bytebytego.com/"
+  },
+  "publicEmails": [
+    "hi@bytebytego.com"
+  ],
+  "recentPosts": [
+    {
+      "title": "How Uber Evaluates A Million Agentic Skill Calls Every Month",
+      "url": "https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic",
+      "postDate": "2026-12-16T16:30:39.161Z",
+      "reactionsCount": 194,
+      "commentCount": 6
+    },
+    {
+      "title": "Inside Microsoft’s AI Agent Platform",
+      "url": "https://blog.bytebytego.com/p/inside-microsofts-ai-agent-platform",
+      "postDate": "2026-12-15T16:30:50.696Z",
+      "reactionsCount": 198,
+      "commentCount": 10
+    }
+  ],
+  "scrapedAt": "2026-12-17T08:55:43.549281Z"
+}
+```
+
+## 6. SEC Form D Funded Startups & Executive Leads Scraper (`murmuring_booth/sec-form-d-startup-leads`)
+- Status: APIFY CATALOG
+- Category: Startup & Funding
+- Price: $2.50 per 1,000 records ($0.0025 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/sec-form-d-startup-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/sec-form-d-startup-leads.html
+- Description: Extract newly funded US startups directly from official SEC EDGAR Form D XML filings, including verified capital raised, offering sizes, industry group, revenue range, HQ address, direct phone, and executive/founder contacts for Clay, n8n, and Make.
+- Output Fields (22): cik, accessionNumber, filingDate, formType, companyName, entityType, jurisdictionOfInc, industryGroupType, revenueRange, totalOfferingAmount, totalAmountSold, totalRemaining, minimumInvestmentAccepted, streetAddress, city, stateOrCountry, zipCode, issuerPhoneNumber, executiveOfficers, filingXmlUrl, secFilingUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~sec-form-d-startup-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchQuery": "software", "daysBack": 30, "maxFilings": 15, "minAmountSoldUsd": 0, "includeAmendments": true, "expandDateRangeIfSparse": true, "maxConcurrency": 4}`
+- Verified Live Sample Record:
+```json
+{
+  "cik": "0002165715",
+  "accessionNumber": "0002165715-26-000001",
+  "filingDate": "2026-12-16",
+  "formType": "D",
+  "companyName": "Acclaim Software, Inc.",
+  "entityType": "Corporation",
+  "jurisdictionOfInc": "DELAWARE",
+  "industryGroupType": "Other Technology",
+  "revenueRange": "Decline to Disclose",
+  "totalOfferingAmount": 7834992,
+  "totalAmountSold": 7384985,
+  "totalRemaining": 450007,
+  "minimumInvestmentAccepted": 0,
+  "streetAddress": "11801 DOMAIN BLVD., 3RD FLOOR",
+  "city": "AUSTIN",
+  "stateOrCountry": "TX",
+  "zipCode": "78758",
+  "issuerPhoneNumber": "6622225246",
+  "executiveOfficers": [
+    {
+      "firstName": "Jared",
+      "lastName": "King",
+      "title": "Chief Executive Officer",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "firstName": "Matthew",
+      "lastName": "Teumer",
+      "title": "Executive Officer, Director",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "firstName": "Nnamdi",
+      "lastName": "Okike",
+      "title": "Director",
+      "city": "New York",
+      "state": "NY"
+    }
+  ],
+  "filingXmlUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/primary_doc.xml",
+  "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/xslFormDX01/primary_doc.xml",
+  "scrapedAt": "2026-12-17T09:01:43.273794+00:00"
+}
+```
+
+## 7. Y Combinator Startups, Founders & Hiring Signals Scraper (`murmuring_booth/yc-startup-founder-leads`)
+- Status: APIFY CATALOG
+- Category: Startup & Funding
+- Price: $2.00 per 1,000 records ($0.002 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/yc-startup-founder-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/yc-startup-founder-leads.html
+- Description: Extract Y Combinator startups by batch, industry, and hiring status, enriched with official YC profile data including founder names, titles, bios, LinkedIn/X URLs, company socials, and open job counts.
+- Output Fields (24): ycId, name, slug, batch, batchCode, status, oneLiner, website, ycUrl, industries, tags, teamSize, location, isHiring, openJobsCount, openRoles, companyLinkedIn, companyTwitter, companyGithub, foundersCount, founders, founderLinkedIns, founderTwitters, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~yc-startup-founder-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"batches": ["W25", "F24", "S24"], "industryFilter": "", "hiringOnly": false, "maxCompanies": 15, "enrichFounders": true, "maxConcurrency": 8}`
+- Verified Live Sample Record:
+```json
+{
+  "ycId": 28922,
+  "name": "Egress Health",
+  "slug": "egress-health",
+  "batch": "Winter 2025",
+  "batchCode": "W25",
+  "status": "Acquired",
+  "oneLiner": "Automated revenue cycle management, starting with dentists",
+  "website": "https://tryegress.com",
+  "ycUrl": "https://www.ycombinator.com/companies/egress-health",
+  "industries": [
+    "Healthcare"
+  ],
+  "tags": [],
+  "teamSize": 2,
+  "location": "San Francisco, CA, USA",
+  "isHiring": false,
+  "openJobsCount": 0,
+  "openRoles": [],
+  "companyLinkedIn": "https://www.linkedin.com/company/tryegress",
+  "companyTwitter": null,
+  "companyGithub": null,
+  "foundersCount": 1,
+  "founders": [
+    {
+      "name": "Alex Pedersen",
+      "title": "Founder",
+      "linkedinUrl": "https://linkedin.com/in/alex-pedersen-30340915a",
+      "twitterUrl": null,
+      "bio": "Co-founder of Egress. Prev Microsoft, Harvard CS"
+    }
+  ],
+  "founderLinkedIns": [
+    "https://linkedin.com/in/alex-pedersen-30340915a"
+  ],
+  "founderTwitters": [],
+  "scrapedAt": "2026-12-17T09:02:05.770929Z"
+}
+```
+
+## 8. B2B Domain Email, Socials & 35+ Tech-Stack Enricher (`murmuring_booth/domain-contact-tech-leads`)
+- Status: APIFY CATALOG
+- Category: E-Commerce & SaaS
+- Price: $1.50 per 1,000 records ($0.0015 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/domain-contact-tech-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/domain-contact-tech-leads.html
+- Description: Fast pure-HTTP B2B domain enricher crawling homepages and contact/about subpages to extract business emails, phone numbers, social media profiles (LinkedIn, X, Instagram, GitHub, TikTok), metadata, and 35+ SaaS, CMS, payment, and analytics technologies.
+- Output Fields (12): domain, finalUrl, httpStatus, pageTitle, metaDescription, emails, phones, socialLinks, techStack, techStackCount, pagesCrawled, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~domain-contact-tech-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"domains": ["stripe.com", "linear.app", "vercel.com", "supabase.com", "posthog.com", "resend.com", "allbirds.com", "tentree.com", "raycast.com", "cal.com", "framer.com", "webflow.com"], "crawlContactPages": true, "maxConcurrency": 6}`
+- Verified Live Sample Record:
+```json
+{
+  "domain": "stripe.com",
+  "finalUrl": "https://stripe.com",
+  "httpStatus": 200,
+  "pageTitle": "Stripe | Financial Infrastructure to Grow Your Revenue",
+  "metaDescription": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.",
+  "emails": [
+    "complaints-in@stripe.com",
+    "dpo@stripe.com",
+    "privacy@stripe.com",
+    "sales@stripe.com"
+  ],
+  "phones": [
+    "+1 888 926 2289"
+  ],
+  "socialLinks": {
+    "linkedin": "https://www.linkedin.com/company/stripe",
+    "twitter": "https://twitter.com/stripe",
+    "instagram": "https://www.instagram.com/stripehq",
+    "facebook": "https://www.facebook.com/StripeHQ",
+    "youtube": "https://www.youtube.com/@stripe",
+    "github": "https://github.com/stripe"
+  },
+  "techStack": [
+    "Google Tag Manager",
+    "Sentry"
+  ],
+  "techStackCount": 2,
+  "pagesCrawled": [
+    "https://stripe.com",
+    "https://stripe.com/contact/sales",
+    "https://stripe.com/about",
+    "https://stripe.com/privacy"
+  ],
+  "scrapedAt": "2026-12-17T09:05:16.338594+00:00"
+}
+```
+
+## 9. Chrome Web Store Stats, Abandonment & Publisher Leads (`murmuring_booth/chrome-webstore-intel`)
+- Status: APIFY CATALOG
+- Category: E-Commerce & SaaS
+- Price: $1.50 per 1,000 records ($0.0015 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/chrome-webstore-intel
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/chrome-webstore-intel.html
+- Description: Extract Chrome Web Store extension analytics, verified publisher contact leads (email, website, privacy policy), user counts, ratings, versions, and daysSinceLastUpdate / isStaleOpportunity deal-sourcing flags via pure async HTTP.
+- Output Fields (22): extensionId, name, shortDescription, category, usersCount, usersText, rating, ratingCount, version, lastUpdated, daysSinceLastUpdate, isStaleOpportunity, size, developerName, publisherEmail, publisherWebsite, privacyPolicyUrl, supportUrl, developerAddress, developerPhone, extensionUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~chrome-webstore-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchQueries": ["productivity", "seo"], "extensionIds": [], "maxExtensionsPerQuery": 12, "minUsers": 0, "staleOnly": false, "staleMinUsers": 10000, "staleDaysThreshold": 180, "language": "en", "maxConcurrency": 6}`
+- Verified Live Sample Record:
+```json
+{
+  "extensionId": "ljkbjodfmekklcoibdnhahlaalhihmlb",
+  "name": "Super Productivity",
+  "shortDescription": "This is an extension for the web app (@see: https://super-productivity.com/. It is required to allow the web app to access Jira…",
+  "category": "Workflow & Planning",
+  "usersCount": 1000,
+  "usersText": "1K users",
+  "rating": 3.86,
+  "ratingCount": 7,
+  "version": "0.5.4",
+  "lastUpdated": "2024-05-20",
+  "daysSinceLastUpdate": 941,
+  "isStaleOpportunity": false,
+  "size": "28.74KiB",
+  "developerName": "johannes.millan",
+  "publisherEmail": "contact@super-productivity.com",
+  "publisherWebsite": "https://super-productivity.com/",
+  "privacyPolicyUrl": null,
+  "supportUrl": "https://github.com/johannesjo/super-productivity/issues",
+  "developerAddress": null,
+  "developerPhone": null,
+  "extensionUrl": "https://chromewebstore.google.com/detail/super-productivity/ljkbjodfmekklcoibdnhahlaalhihmlb",
+  "scrapedAt": "2026-12-17T08:41:45.188203+00:00"
+}
+```
+
+## 10. ClinicalTrials.gov Sponsors, PI Contacts & Pipeline Leads (`murmuring_booth/clinical-trials-sponsor-leads`)
+- Status: APIFY CATALOG
+- Category: Gov, Biotech & DevTools
+- Price: $2.50 per 1,000 records ($0.0025 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/clinical-trials-sponsor-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/clinical-trials-sponsor-leads.html
+- Description: Extract structured pharma & biotech clinical trial pipelines, lead sponsors, collaborators, interventions, Principal Investigator (PI) emails/phones, and recruiting site details from the official ClinicalTrials.gov v2 REST API.
+- Output Fields (21): nctId, briefTitle, officialTitle, overallStatus, studyType, phases, leadSponsorName, leadSponsorClass, collaborators, conditions, interventions, enrollmentCount, startDate, completionDate, centralContacts, overallOfficials, locationsCount, topLocations, hasEmailContact, studyUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~clinical-trials-sponsor-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchTerm": "oncology", "condition": "", "sponsor": "", "statuses": ["RECRUITING"], "industrySponsorsOnly": false, "maxStudies": 20}`
+- Verified Live Sample Record:
+```json
+{
+  "nctId": "NCT06667700",
+  "briefTitle": "A Clinical Study of Molnupiravir to Prevent Severe Illness From Coronavirus Disease 2019 (COVID-19) in People Who Are High Risk (MK-4482-023)",
+  "officialTitle": "A Phase 3, Randomized, Placebo-Controlled, Double-Blind Clinical Study to Evaluate the Efficacy and Safety of Molnupiravir (MK-4482) in Non-Hospitalized Adults With COVID-19 at High Risk for Disease Progression",
+  "overallStatus": "RECRUITING",
+  "studyType": "INTERVENTIONAL",
+  "phases": [
+    "PHASE3"
+  ],
+  "leadSponsorName": "Merck Sharp & Dohme LLC",
+  "leadSponsorClass": "INDUSTRY",
+  "collaborators": [],
+  "conditions": [
+    "Coronavirus Disease (COVID-19)"
+  ],
+  "interventions": [
+    {
+      "name": "Molnupiravir",
+      "type": "DRUG"
+    },
+    {
+      "name": "Placebo",
+      "type": "DRUG"
+    }
+  ],
+  "enrollmentCount": 3082,
+  "startDate": "2024-12-02",
+  "completionDate": "2031-01-26",
+  "centralContacts": [
+    {
+      "name": "Toll Free Number",
+      "role": "CONTACT",
+      "phone": "1-888-577-8839",
+      "email": "Trialsites@msd.com"
+    }
+  ],
+  "overallOfficials": [
+    {
+      "name": "Medical Director",
+      "role": "STUDY_DIRECTOR",
+      "affiliation": "Merck Sharp & Dohme LLC"
+    }
+  ],
+  "locationsCount": 230,
+  "topLocations": [
+    {
+      "facility": "Helios Clinical Research ( Site 3826)",
+      "city": "Paradise Valley",
+      "state": "Arizona",
+      "country": "United States",
+      "contactName": "Study Coordinator",
+      "contactEmail": null,
+      "contactPhone": "480-659-0448"
+    },
+    {
+      "facility": "Clinica de Salud del Valle de Salinas ( Site 3825)",
+      "city": "Castroville",
+      "state": "California",
+      "country": "United States",
+      "contactName": "Study Coordinator",
+      "contactEmail": null,
+      "contactPhone": "805-483-1185"
+    },
+    {
+      "facility": "Pacific Clinical Studies ( Site 3827)",
+      "city": "Los Alamitos",
+      "state": "California",
+      "country": "United States",
+      "contactName": "Study Coordinator",
+      "contactEmail": null,
+      "contactPhone": "5625980600x205"
+    },
+    {
+      "facility": "Valley Clinical Trials, Inc. ( Site 3707)",
+      "city": "Northridge",
+      "state": "California",
+      "country": "United States",
+      "contactName": "Study Coordinator",
+      "contactEmail": null,
+      "contactPhone": "818-280-4220"
+    },
+    {
+      "facility": "FOMAT Medical Research ( Site 3720)",
+      "city": "Oxnard",
+      "state": "California",
+      "country": "United States",
+      "contactName": "Study Coordinator",
+      "contactEmail": null,
+      "contactPhone": "805-483-1185"
+    }
+  ],
+  "hasEmailContact": true,
+  "studyUrl": "https://clinicaltrials.gov/study/NCT06667700",
+  "scrapedAt": "2026-12-17T09:01:26.605620+00:00"
+}
+```
+
+## 11. Podcast Host Email & Active Show Leads Scraper (`murmuring_booth/podcast-host-email-leads`)
+- Status: APIFY CATALOG
+- Category: Creators & Media
+- Price: $2.00 per 1,000 records ($0.002 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/podcast-host-email-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/podcast-host-email-leads.html
+- Description: Extract verified podcast host emails, direct contact flags, RSS activity status, latest episode dates, and show metadata from Apple Podcasts and live RSS XML feeds for B2B outreach and PR booking.
+- Output Fields (18): collectionId, podcastName, artistName, primaryGenre, country, trackCount, feedUrl, itunesUrl, hostEmail, isDirectEmail, ownerName, websiteUrl, latestEpisodeTitle, latestEpisodeDate, daysSinceLastEpisode, isActivePodcast, descriptionSnippet, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~podcast-host-email-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchTerms": ["saas", "b2b marketing"], "country": "us", "maxPodcasts": 20, "requireEmail": false}`
+- Verified Live Sample Record:
+```json
+{
+  "collectionId": 1718719323,
+  "podcastName": "The SaaS Academy Podcast",
+  "artistName": "SaaS Academy",
+  "primaryGenre": "Entrepreneurship",
+  "country": "us",
+  "trackCount": 49,
+  "feedUrl": "https://feeds.captivate.fm/saas-academy-podcast/",
+  "itunesUrl": "https://podcasts.apple.com/us/podcast/the-saas-academy-podcast/id1718719323?uo=4",
+  "hostEmail": null,
+  "isDirectEmail": false,
+  "ownerName": "SaaS Academy",
+  "websiteUrl": "https://saas-academy-podcast.captivate.fm",
+  "latestEpisodeTitle": "The Simple Habits That Can 10x Your Business and Life (with Dan Go) | Ep 48",
+  "latestEpisodeDate": "2025-04-30T10:00:00Z",
+  "daysSinceLastEpisode": 596,
+  "isActivePodcast": false,
+  "descriptionSnippet": "You are now tuned into the SaaS Academy Podcast. Join Matt Verlaque and Johnny Page as they take you behind the scenes of what it takes to become a great SaaS Founder, addressing the challenges, victories, and essential lessons learned in the pursuit of growing a successful business!",
+  "scrapedAt": "2026-12-17T11:21:01.423330Z"
+}
+```
+
+## 12. WooCommerce Store Catalog, Contacts & Plugins Enricher (`murmuring_booth/woocommerce-leads-catalog`)
+- Status: APIFY CATALOG
+- Category: E-Commerce & SaaS
+- Price: $1.80 per 1,000 records ($0.0018 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/woocommerce-leads-catalog
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/woocommerce-leads-catalog.html
+- Description: Extract full product catalogs from any public WooCommerce store via Store REST API v1 and enrich every store with B2B contact emails, social profiles, and detected WordPress/WooCommerce plugins.
+- Output Fields (20): storeDomain, storeUrl, productId, name, slug, sku, price, regularPrice, salePrice, currency, onSale, inStock, categories, tags, productUrl, imageUrl, storeEmails, socialLinks, detectedPlugins, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~woocommerce-leads-catalog/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"storeUrls": ["https://www.jococups.com", "https://www.nutribullet.com"], "maxProductsPerStore": 15, "enrichStoreContacts": true}`
+- Verified Live Sample Record:
+```json
+{
+  "storeDomain": "jococups.com",
+  "storeUrl": "https://www.jococups.com",
+  "productId": 273076,
+  "name": "Active Flask Utility Insulated 16oz",
+  "slug": "16oz-insulated-flask",
+  "sku": "AUIFL16",
+  "price": 54.95,
+  "regularPrice": 54.95,
+  "salePrice": null,
+  "currency": "AUD",
+  "onSale": false,
+  "inStock": false,
+  "categories": [
+    "Insulated Bottles"
+  ],
+  "tags": [
+    "insulated-bottles"
+  ],
+  "productUrl": "https://jococups.com/product/16oz-insulated-flask/",
+  "imageUrl": "https://i0.wp.com/jococups.com/wp-content/uploads/sites/7/2023/05/Sage-Activeflask_insulated_front_Web.png?fit=727%2C906&ssl=1",
+  "storeEmails": [
+    "customercare@jococups.com",
+    "sales@jococups.com"
+  ],
+  "socialLinks": {
+    "instagram": "https://instagram.com/jococups",
+    "facebook": "https://facebook.com/jococups"
+  },
+  "detectedPlugins": [
+    "WooCommerce",
+    "Klaviyo",
+    "Meta Pixel",
+    "Google Tag Manager"
+  ],
+  "scrapedAt": "2026-12-17T11:32:29.954091+00:00"
+}
+```
+
+## 13. Google News Multi-Country PR & Brand Monitor API (`murmuring_booth/google-news-pr-monitor`)
+- Status: APIFY CATALOG
+- Category: Creators & Media
+- Price: $1.00 per 1,000 records ($0.001 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/google-news-pr-monitor
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/google-news-pr-monitor.html
+- Description: Fast, pure-HTTP Google News RSS monitor for multi-country PR, brand, and competitor tracking. Extracts clean titles, publisher domains, ISO timestamps, article age in hours, summaries, and related coverage.
+- Output Fields (13): query, articleGuid, title, publisherName, publisherUrl, googleNewsUrl, publishedAt, ageHours, country, language, summaryText, relatedTitles, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~google-news-pr-monitor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"queries": ["artificial intelligence funding", "cybersecurity breach"], "country": "US", "language": "en", "timeWindow": "7d", "maxArticlesPerQuery": 15}`
+- Verified Live Sample Record:
+```json
+{
+  "query": "artificial intelligence funding",
+  "articleGuid": "CBMitwFBVV95cUxOd2RSdTgzeldkZTJaNi1Gbk9DaUFORU8xOW5CQWZha2g0VGxoVWdLaVNzTzc2c2FhUXJUNE9xVFFfYkxFSzJpeGhEd1ZoaWFDZ0ZZOFR1dzFxeU1NRFhYdjY1aVRPbmg1RkstVW90ZHlwMG1jdG1SSW9xQ2loT19rMlJ6azNiVmZTV2huSy1tTlZYbllPeEFEMzFDOW5qYjJXNVJxWkZvWW94eTk1SGVyUmVTanItc1k",
+  "title": "The AI Financing Frenzy Is Upending a 20-Year Stock-Market Squeeze",
+  "publisherName": "Bloomberg.com",
+  "publisherUrl": "https://www.bloomberg.com",
+  "googleNewsUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd2RSdTgzeldkZTJaNi1Gbk9DaUFORU8xOW5CQWZha2g0VGxoVWdLaVNzTzc2c2FhUXJUNE9xVFFfYkxFSzJpeGhEd1ZoaWFDZ0ZZOFR1dzFxeU1NRFhYdjY1aVRPbmg1RkstVW90ZHlwMG1jdG1SSW9xQ2loT19rMlJ6azNiVmZTV2huSy1tTlZYbllPeEFEMzFDOW5qYjJXNVJxWkZvWW94eTk1SGVyUmVTanItc1k?oc=5",
+  "publishedAt": "2026-12-14T23:15:23Z",
+  "ageHours": 60.1,
+  "country": "US",
+  "language": "en",
+  "summaryText": "The AI Financing Frenzy Is Upending a 20-Year Stock-Market Squeeze Bloomberg.com",
+  "relatedTitles": [],
+  "scrapedAt": "2026-12-17T11:20:23.831292Z"
+}
+```
+
+## 14. Remote Jobs Mega-Aggregator (Remotive, Jobicy, Himalayas) (`murmuring_booth/remote-jobs-mega-feed`)
+- Status: APIFY CATALOG
+- Category: Hiring & Recruiting
+- Price: $1.20 per 1,000 records ($0.0012 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/remote-jobs-mega-feed
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/remote-jobs-mega-feed.html
+- Description: Aggregate and deduplicate live remote jobs from Remotive, Arbeitnow, Jobicy, and Himalayas in one unified feed with structured salary ranges, ISO-8601 timestamps, worldwide filtering, and clean text snippets.
+- Output Fields (17): sourceBoard, jobId, title, companyName, companyDomain, category, jobType, locationRestrictions, isWorldwide, salaryMin, salaryMax, salaryCurrency, tags, publishedAt, jobUrl, descriptionSnippet, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~remote-jobs-mega-feed/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"sources": ["remotive", "arbeitnow", "jobicy", "himalayas"], "keywordFilter": "", "worldwideOnly": false, "maxJobs": 30}`
+- Verified Live Sample Record:
+```json
+{
+  "sourceBoard": "remotive",
+  "jobId": "2069746",
+  "title": "Tech Lead Full-Stack Rails Engineer",
+  "companyName": "Mitre Media",
+  "companyDomain": null,
+  "category": "Software Development",
+  "jobType": "Full-Time",
+  "locationRestrictions": [
+    "USA",
+    "Canada",
+    "USA timezones"
+  ],
+  "isWorldwide": false,
+  "salaryMin": 170000,
+  "salaryMax": 200000,
+  "salaryCurrency": "USD",
+  "tags": [
+    "api",
+    "CSS",
+    "docker",
+    "elasticsearch",
+    "fullstack",
+    "html",
+    "javascript",
+    "kubernetes",
+    "postgresql",
+    "react",
+    "ror",
+    "ruby/rails",
+    "AI/ML",
+    "CAD",
+    "advertising"
+  ],
+  "publishedAt": "2026-12-14T20:34:41+00:00",
+  "jobUrl": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+  "descriptionSnippet": "About Mitre Media Mitre Media is redefining FinTech with AI-driven tools that empower millions of investors. Our portfolio, including Dividend.com and MutualFunds.com, leverages LLMs to deliver novel data insights and visually rich user experiences. For over a decade, we’ve served individual investors, financial advisors, and top asset managers like BlackRock and Vanguard through our premium...",
+  "scrapedAt": "2026-12-17T11:33:20.535704+00:00"
+}
+```
+
+## 15. Domain WHOIS/RDAP, DNS & Email Security Audit Enricher (`murmuring_booth/domain-whois-dns-security`)
+- Status: APIFY CATALOG
+- Category: E-Commerce & SaaS
+- Price: $1.50 per 1,000 records ($0.0015 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/domain-whois-dns-security
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/domain-whois-dns-security.html
+- Description: Audit domains via official ICANN RDAP and Google DNS-over-HTTPS APIs. Extract registrar, domain age, expiration, A/NS/MX/TXT/CAA records, email provider, SPF/DMARC posture, security risk flags, and HTTPS server headers for MSP, cybersecurity, and cold-email deliverability workflows.
+- Output Fields (20): domain, domainUrl, registrar, registeredAt, expiresAt, domainAgeDays, rdapStatuses, aRecords, nsRecords, mxRecords, caaRecords, emailProvider, hasSpf, spfRecord, hasDmarc, dmarcPolicy, emailSecurityRiskFlag, serverHeader, hasHttps, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~domain-whois-dns-security/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"domains": ["stripe.com", "linear.app", "vercel.com", "allbirds.com", "tentree.com", "cal.com", "resend.com", "posthog.com", "supabase.com", "framer.com", "raycast.com", "webflow.com"], "maxConcurrency": 6, "includeHttpsProbe": true}`
+- Verified Live Sample Record:
+```json
+{
+  "domain": "stripe.com",
+  "domainUrl": "https://stripe.com",
+  "registrar": "SafeNames Ltd.",
+  "registeredAt": "1995-09-12T04:00:00Z",
+  "expiresAt": "2027-09-11T04:00:00Z",
+  "domainAgeDays": 11419,
+  "rdapStatuses": [
+    "client delete prohibited",
+    "client transfer prohibited",
+    "client update prohibited",
+    "server delete prohibited",
+    "server transfer prohibited",
+    "server update prohibited"
+  ],
+  "aRecords": [
+    "198.137.150.111",
+    "198.202.176.111"
+  ],
+  "nsRecords": [
+    "ns-1087.awsdns-07.org",
+    "ns-423.awsdns-52.com",
+    "ns-705.awsdns-24.net",
+    "ns-1882.awsdns-43.co.uk"
+  ],
+  "mxRecords": [
+    "30 aspmx3.googlemail.com",
+    "30 aspmx2.googlemail.com",
+    "20 alt2.aspmx.l.google.com",
+    "10 aspmx.l.google.com",
+    "20 alt1.aspmx.l.google.com"
+  ],
+  "caaRecords": [
+    "0 issue \"amazon.com\"",
+    "0 iodef \"mailto:caa-violations@stripe.com\"",
+    "0 issue \"digicert.com\"",
+    "0 issue \"visa.com\""
+  ],
+  "emailProvider": "Google Workspace",
+  "hasSpf": true,
+  "spfRecord": "v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all",
+  "hasDmarc": true,
+  "dmarcPolicy": "reject",
+  "emailSecurityRiskFlag": false,
+  "serverHeader": "nginx",
+  "hasHttps": true,
+  "scrapedAt": "2026-12-17T11:32:14.525607Z"
+}
+```
+
+## 16. Hacker News Who-Is-Hiring & Startup Launch Leads API (`murmuring_booth/hn-hiring-launch-leads`)
+- Status: APIFY CATALOG
+- Category: Startup & Funding
+- Price: $1.80 per 1,000 records ($0.0018 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/hn-hiring-launch-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/hn-hiring-launch-leads.html
+- Description: Extract structured B2B hiring leads from Hacker News 'Ask HN: Who is hiring?' threads plus Show HN startup launches and story mentions via the official HN Algolia API. Parsed company, roles, remote status, salary, emails, and apply URLs.
+- Output Fields (19): mode, sourceThreadId, sourceThreadTitle, companyName, companyUrl, companyDomain, rolesText, locationText, isRemote, salaryText, contactEmails, applyUrls, authorHandle, postedAt, hnUrl, points, numComments, commentSnippet, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~hn-hiring-launch-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"mode": "who_is_hiring", "keywordFilter": "", "remoteOnly": false, "maxItems": 25, "storyId": ""}`
+- Verified Live Sample Record:
+```json
+{
+  "mode": "who_is_hiring",
+  "sourceThreadId": "50716606",
+  "sourceThreadTitle": "Ask HN: Who is hiring? (December 2026)",
+  "companyName": "Exponent",
+  "companyUrl": "https://exponentfi.com",
+  "companyDomain": "exponentfi.com",
+  "rolesText": "Senior Software Engineer, Software Engineer",
+  "locationText": "New York City (Flatiron)",
+  "isRemote": false,
+  "salaryText": "Senior $175k-$190k, Software Engineer $130k-$145k, plus bonus and equity",
+  "contactEmails": [],
+  "applyUrls": [
+    "https://exponentfi.com/careers",
+    "https://exponentfi.com/careers#senior-software-engineer",
+    "https://exponentfi.com/careers#software-engineer"
+  ],
+  "authorHandle": "max-exp",
+  "postedAt": "2026-12-16T16:37:54Z",
+  "hnUrl": "https://news.ycombinator.com/item?id=50922007",
+  "points": null,
+  "numComments": null,
+  "commentSnippet": "Exponent | Senior Software Engineer, Software Engineer | New York City (Flatiron) | HYBRID | Full-time | Senior $175k-$190k, Software Engineer $130k-$145k, plus bonus and equity | https://exponentfi.com/careers Exponent is a fintech for franchise and multi-unit restaurant operators. We give them charge cards, bill pay, loans and an AI-powered Accountant in one platform. We're a small engineering team that ships to production every day. Most...",
+  "scrapedAt": "2026-12-17T11:35:41Z"
+}
+```
+
+## 17. US Federal Contract Awards & GovCon Vendor Leads API (`murmuring_booth/us-federal-contract-leads`)
+- Status: APIFY CATALOG
+- Category: Gov, Biotech & DevTools
+- Price: $2.50 per 1,000 records ($0.0025 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/us-federal-contract-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/us-federal-contract-leads.html
+- Description: Extract US federal contract awards, prime contractor UEIs, award amounts, NAICS/PSC codes, agencies, and performance locations from the official USAspending.gov v2 API for B2B GovCon prospecting.
+- Output Fields (20): awardId, internalId, recipientName, recipientUei, awardAmountUsd, awardType, awardingAgency, awardingSubAgency, fundingAgency, startDate, endDate, naicsCode, naicsDescription, pscCode, pscDescription, placeOfPerformanceState, placeOfPerformanceCountry, description, awardUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~us-federal-contract-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"keywords": ["software"], "startDate": "2026-01-01", "endDate": "", "minAwardAmountUsd": 50000, "maxAwards": 25, "awardingAgency": "", "placeOfPerformanceState": "", "sortBy": "Award Amount", "sortOrder": "desc"}`
+- Verified Live Sample Record:
+```json
+{
+  "awardId": "GSFC0198106DNAS526555",
+  "internalId": "CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-",
+  "recipientName": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC.",
+  "recipientUei": "W1NBN156CYF9",
+  "awardAmountUsd": 2562407420.0,
+  "awardType": "DEFINITIVE CONTRACT",
+  "awardingAgency": "National Aeronautics and Space Administration",
+  "awardingSubAgency": "National Aeronautics and Space Administration",
+  "fundingAgency": "National Aeronautics and Space Administration",
+  "startDate": "1987-09-15",
+  "endDate": "2027-11-26",
+  "naicsCode": "333314",
+  "naicsDescription": "OPTICAL INSTRUMENT AND LENS MANUFACTURING",
+  "pscCode": "AR21",
+  "pscDescription": "R&D- SPACE: SCIENCE/APPLICATIONS (BASIC RESEARCH)",
+  "placeOfPerformanceState": "MD",
+  "placeOfPerformanceCountry": "USA",
+  "description": "THE PRIMARY ACTIVITIES COVERED BY THIS EFFORT INCLUDE THE FINAL SERVICING MISSION AND SUBSEQUENT OPERATIONS THROUGH END-OF-MISSION. THESE ACTIVITIES INCLUDE: A. SCIENCE PROGRAM IMPLEMENTATION INCLUDING: MISSION PLANNING SUPPORT, SCIENCE PROGRAM DEFINITION SUPPORT, MANAGEMENT OF THE PROPOSAL SELECTION, TIME ALLOCATION, AND GRANT AWARD COMMITTEE PROCESSES, AND SCIENCE COMMUNITY OUTREACH. B. ROUTINE SCIENCE OPERATIONS INCLUDING: PROPOSAL GENERATION AND RECEIPT, OBSERVATION PLANNING AND SCHEDULING, UPDATING INSTRUMENT HANDBOOKS, OBSERVING AND USER SUPPORT, DATA PROCESSING AND PRODUCT GENERATION, ARCHIVAL AND DATA DISTRIBUTION SERVICES, CALIBRATION ASSISTANCE AND DATA ANALYSIS, ANOMALY INVESTIGATION SUPPORT, USER GRANT ADMINISTRATION, OBSERVER ASSISTANCE AND ENGINEERING OPERATIONS SUPPORT. C. GROUND SYSTEM SUSTAINING ENGINEERING INCLUDING: SCIENCE OPERATION SYSTEM MAINTENANCE, INFRASTRUCTURE ADMINISTRATION AND SUPPORT, AND DOCUMENTATION MAINTENANCE D. SERVICING MISSION SUPPORT INCLUDING: PREPARATION AND EXECUTION OF THE OBSERVATORY VERIFICATION PROGRAM, INSTRUMENT DEVELOPMENT SUPPORT, AND OPTICAL ALIGNMENT TESTING SUPPORT E. GENERATION OF PERFORMANCE, SCIENCE RETURN, AND OTHER PERTINENT INFORMATIONAL REPORTS TO THE HSTP F. ASTRONOMICAL COMMUNITY AND GENERAL PUBLIC/EDUCATIONAL OUTREACH G. SPECIAL PROJECTS INCLUDING ORIGINS FORUM AND INDEPENDENT RESEARCH THIS CONTRACT INCLUDES AN ADDITIONAL TWO-YEAR PERIOD AFTER THE END OF HST'S SCIENCE-MISSION.  THIS EXTRA TIME FOLLOWING THE CESSATION OF SCIENTIFIC OBSERVATIONS IS FOR TWO YEARS OF FOLLOW-ON ARCHIVAL RESEARCH. DURING THE FINAL TWO YEARS OF THE CONTRACT, ARCHIVAL OPERATIONS AND MAINTENANCE, AN ARCHIVAL RESEARCH PROPOSAL SELECTION PROCESS AND ASSOCIATED GRANT ADMINISTRATION, AND A PUBLIC OUTREACH PROGRAM WILL CONTINUE. DATA ANALYSIS SOFTWARE WILL ALSO BE MAINTAINED BUT AT A LOWER LEVEL OF SUPPORT SUCH THAT ONLY MODEST ENHANCEMENTS MAY STILL BE MADE.  CONTINUING SUPPORT WILL ALSO INCLUDE THE COORDINATION OF DATA ANALYSIS SOFTWARE THAT IS PRODUCED BY THE ASTRONOMICAL COMMUNITY.  ORIG PSC AR20",
+  "awardUrl": "https://www.usaspending.gov/award/CONT_AWD_GSFC0198106DNAS526555_8000_-NONE-_-NONE-",
+  "scrapedAt": "2026-12-17T11:24:48.450302+00:00"
+}
+```
+
+## 18. YouTube Video Intel, Sponsor Links & Metadata Scraper (`murmuring_booth/youtube-video-intel-api`)
+- Status: APIFY CATALOG
+- Category: Creators & Media
+- Price: $1.20 per 1,000 records ($0.0012 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/youtube-video-intel-api
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/youtube-video-intel-api.html
+- Description: Fast, browserless HTTP scraper for YouTube search and watch pages. Extracts video metadata, channel IDs, view counts, keywords, caption languages, outbound sponsor/affiliate links, and creator contact emails.
+- Output Fields (18): videoId, title, channelName, channelId, channelUrl, viewCount, durationSeconds, publishDate, keywords, category, isLiveContent, captionLanguages, outboundSponsorLinks, descriptionEmails, descriptionSnippet, thumbnailUrl, videoUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~youtube-video-intel-api/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchQueries": ["mcp server tutorial", "b2b cold email clay"], "videoIds": [], "maxVideosPerQuery": 8, "language": "en", "maxConcurrency": 5}`
+- Verified Live Sample Record:
+```json
+{
+  "videoId": "ToOEOEcmtPM",
+  "title": "Giải thích MCP siêu đơn giản và hướng dẫn kết nối MCP Server",
+  "channelName": "Việt Nguyễn AI",
+  "channelId": "UC66_4puPl1OFS3YAeZ7tRdw",
+  "channelUrl": "https://www.youtube.com/channel/UC66_4puPl1OFS3YAeZ7tRdw",
+  "viewCount": 65455,
+  "durationSeconds": 1555,
+  "publishDate": "2025-04-18T03:03:17-07:00",
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "claude",
+    "claude desktop",
+    "usb",
+    "AI",
+    "LLM"
+  ],
+  "category": "Science & Technology",
+  "isLiveContent": false,
+  "captionLanguages": [
+    "en",
+    "vi"
+  ],
+  "outboundSponsorLinks": [
+    "https://github.com/vietnh1009",
+    "https://www.linkedin.com/in/vietnh1009/",
+    "https://www.facebook.com/VietAI4all",
+    "https://www.facebook.com/vietnh1009/"
+  ],
+  "descriptionEmails": [
+    "nhviet1009@gmail.com"
+  ],
+  "descriptionSnippet": "Đã có rất nhiều các video giới thiệu, giải thích về MCP, cũng như hướng dẫn cách tạo MCP Server và kết nối đến Claude Desktop rồi, nhưng mình vẫn cảm thấy hầu hết những hướng dẫn này vẫn sẽ hơi khó hiểu 1 chút với những ai không phải là dân IT. Do đó mình làm video này để giúp cho các bạn, đặc biệt là các bạn trái ngành có thể làm quen và hiểu, vì sao MCP lại ra đời, MCP giải quyết được những k...",
+  "thumbnailUrl": "https://i.ytimg.com/vi/ToOEOEcmtPM/maxresdefault.jpg",
+  "videoUrl": "https://www.youtube.com/watch?v=ToOEOEcmtPM",
+  "scrapedAt": "2026-12-17T11:24:46.197592+00:00"
+}
+```
+
+## 19. OpenFDA Drug, Device & Food Recalls Intelligence API (`murmuring_booth/openfda-recalls-intel`)
+- Status: APIFY CATALOG
+- Category: Gov, Biotech & DevTools
+- Price: $2.20 per 1,000 records ($0.0022 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/openfda-recalls-intel
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/openfda-recalls-intel.html
+- Description: Extract real-time FDA drug, medical device, and food recall enforcement reports from official OpenFDA APIs with classification, status, firm, and product metadata.
+- Output Fields (19): category, recallNumber, eventId, status, classification, recallingFirm, city, state, country, productDescription, reasonForRecall, productQuantity, distributionPattern, voluntaryMandated, reportDate, recallInitiationDate, openfdaBrandNames, sourceApiUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~openfda-recalls-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"categories": ["drug", "device"], "statusFilter": "", "classificationFilter": "", "searchTerm": "", "maxRecords": 25}`
+- Verified Live Sample Record:
+```json
+{
+  "category": "drug",
+  "recallNumber": "D-0197-2027",
+  "eventId": "100241",
+  "status": "Ongoing",
+  "classification": "Class II",
+  "recallingFirm": "Evaric Pharmaceuticals Inc.",
+  "city": "Hauppauge",
+  "state": "NY",
+  "country": "United States",
+  "productDescription": "Pantoprazole Sodium Delayed Release Tablets, USP, 40 mg, 1000-count bottle, Rx only, Manufactured for: XL Care Pharmaceuticals, Inc. 242 South Culver Street, Suite 202, Lawrenceville, GA 30046. Manufactured by: Evaric Pharmaceuticals Inc., 155 Commerce Drive, Hauppauge, New York 11788, NDC 72865-230-10",
+  "reasonForRecall": "Discoloration:Four market complaints received concerning unusual tablet appearance, including light-yellow tablets with lighter-colored spots and discoloration.",
+  "productQuantity": "7,212 1000-count bottles",
+  "distributionPattern": "Nationwide in the USA",
+  "voluntaryMandated": "Voluntary: Firm initiated",
+  "reportDate": "20261209",
+  "recallInitiationDate": "20261027",
+  "openfdaBrandNames": [
+    "PANTOPRAZOLE SODIUM"
+  ],
+  "sourceApiUrl": "https://api.fda.gov/drug/enforcement.json?limit=9&skip=0&sort=report_date%3Adesc",
+  "scrapedAt": "2026-12-17T11:24:23.027899+00:00"
+}
+```
+
+## 20. DevTools & OSS Maintainer Leads (npm, PyPI, Docker Hub) (`murmuring_booth/devtools-maintainer-leads`)
+- Status: APIFY CATALOG
+- Category: Gov, Biotech & DevTools
+- Price: $2.00 per 1,000 records ($0.002 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/devtools-maintainer-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/devtools-maintainer-leads.html
+- Description: Extract verified open-source maintainer emails, publisher handles, GitHub repos, and popularity metrics across npm, PyPI, and Docker Hub public JSON APIs for DevTools GTM and developer outreach.
+- Output Fields (14): ecosystem, packageName, version, description, publisherHandle, maintainerEmails, maintainersCount, repositoryUrl, homepageUrl, keywords, popularityScoreOrPulls, lastPublishedAt, packageUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~devtools-maintainer-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchQuery": "mcp", "ecosystems": ["npm", "dockerhub"], "pypiPackages": ["httpx", "fastapi", "pydantic"], "maxItems": 25}`
+- Verified Live Sample Record:
+```json
+{
+  "ecosystem": "pypi",
+  "packageName": "httpx",
+  "version": "0.29.0",
+  "description": "The next generation HTTP client.",
+  "publisherHandle": "Tom Christie",
+  "maintainerEmails": [
+    "tom@tomchristie.com"
+  ],
+  "maintainersCount": 1,
+  "repositoryUrl": "https://github.com/encode/httpx",
+  "homepageUrl": "https://www.python-httpx.org",
+  "keywords": [],
+  "popularityScoreOrPulls": 78,
+  "lastPublishedAt": "2026-11-26T15:58:35.703131Z",
+  "packageUrl": "https://pypi.org/project/httpx/",
+  "scrapedAt": "2026-12-17T11:35:22.814065Z"
+}
+```
+
+## 21. ArXiv & OpenAlex AI/Biotech Researcher & Lab Leads API (`murmuring_booth/arxiv-openalex-researchers`)
+- Status: APIFY CATALOG
+- Category: Gov, Biotech & DevTools
+- Price: $2.00 per 1,000 records ($0.002 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/arxiv-openalex-researchers
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/arxiv-openalex-researchers.html
+- Description: Extract AI, biotech, and R&D research papers, lead authors, ORCIDs, university labs, citation counts, and open-access PDFs from OpenAlex and ArXiv APIs.
+- Output Fields (17): source, workId, doi, title, publicationDate, publicationYear, citedByCount, isOpenAccess, openAccessPdfUrl, primaryTopic, leadAuthorName, leadAuthorOrcid, institutions, allAuthors, abstractSnippet, workUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~arxiv-openalex-researchers/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"searchQuery": "autonomous agents", "sources": ["openalex", "arxiv"], "openAccessOnly": false, "maxWorks": 25}`
+- Verified Live Sample Record:
+```json
+{
+  "source": "openalex",
+  "workId": "W2096178388",
+  "doi": "https://doi.org/10.1007/bfb0013570",
+  "title": "Is It an agent, or just a program?: A taxonomy for autonomous agents",
+  "publicationDate": "1997-01-01",
+  "publicationYear": 1997,
+  "citedByCount": 2591,
+  "isOpenAccess": false,
+  "openAccessPdfUrl": null,
+  "primaryTopic": "Multi-Agent Systems and Negotiation",
+  "leadAuthorName": "Stan Franklin",
+  "leadAuthorOrcid": "https://orcid.org/0000-0001-8784-3112",
+  "institutions": [
+    {
+      "name": "University of Memphis",
+      "countryCode": "US",
+      "type": "education"
+    }
+  ],
+  "allAuthors": [
+    "Stan Franklin",
+    "Art C. Graesser"
+  ],
+  "abstractSnippet": null,
+  "workUrl": "https://doi.org/10.1007/bfb0013570",
+  "scrapedAt": "2026-12-17T11:40:24.704747+00:00"
+}
+```
+
+## 22. DexScreener New Crypto Tokens, Liquidity & Socials API (`murmuring_booth/dexscreener-token-intel`)
+- Status: APIFY CATALOG
+- Category: Startup & Funding
+- Price: $1.50 per 1,000 records ($0.0015 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/dexscreener-token-intel
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/dexscreener-token-intel.html
+- Description: Extract newly launched crypto tokens, DEX liquidity, 24h trading volume, buy/sell counts, FDV, market cap, and verified project socials (website, X/Twitter, Telegram, Discord) from DexScreener across Solana, Base, Ethereum, BSC, and 80+ chains.
+- Output Fields (22): chainId, dexId, pairAddress, tokenAddress, tokenName, tokenSymbol, priceUsd, liquidityUsd, fdvUsd, marketCapUsd, volume24hUsd, priceChange24hPct, txns24hBuys, txns24hSells, websiteUrl, twitterUrl, telegramUrl, discordUrl, hasSocials, pairCreatedAt, dexScreenerUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~dexscreener-token-intel/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"feedMode": "latest_profiles_and_search", "searchQuery": "ai", "chainFilter": "", "minLiquidityUsd": 1000, "maxTokens": 20}`
+- Verified Live Sample Record:
+```json
+{
+  "chainId": "cronos",
+  "dexId": "vvsfinance",
+  "pairAddress": "0x76aCF01379471263436f4dfA8F3Ad6081b486883",
+  "tokenAddress": "0x9B0437f363A9515e7D288F5ee0FCC42583217541",
+  "tokenName": "Ultra Robin",
+  "tokenSymbol": "ULTRBN",
+  "priceUsd": 7.928e-05,
+  "liquidityUsd": 19456.24,
+  "fdvUsd": 79284.0,
+  "marketCapUsd": 79284.0,
+  "volume24hUsd": 33859.66,
+  "priceChange24hPct": 402.0,
+  "txns24hBuys": 335,
+  "txns24hSells": 128,
+  "websiteUrl": null,
+  "twitterUrl": "https://x.com/ultrobin212?s=11",
+  "telegramUrl": null,
+  "discordUrl": null,
+  "hasSocials": true,
+  "pairCreatedAt": "2026-12-16T21:07:35Z",
+  "dexScreenerUrl": "https://dexscreener.com/cronos/0x76acf01379471263436f4dfa8f3ad6081b486883",
+  "scrapedAt": "2026-12-17T11:37:54Z"
+}
+```
+
+## 23. Mastodon & Fediverse Brand Monitor & Creator Leads API (`murmuring_booth/mastodon-fediverse-leads`)
+- Status: APIFY CATALOG
+- Category: Creators & Media
+- Price: $1.20 per 1,000 records ($0.0012 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/mastodon-fediverse-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/mastodon-fediverse-leads.html
+- Description: Monitor Mastodon & Fediverse hashtags across instances to capture brand mentions, viral posts, and enriched creator leads with verified profile websites, bios, follower metrics, and external links via public Mastodon REST APIs.
+- Output Fields (20): instance, postId, authorUsername, authorAcct, authorDisplayName, followersCount, followingCount, statusesCount, verifiedProfileWebsites, authorBioText, postText, hashtags, externalLinks, favouritesCount, reblogsCount, repliesCount, createdAt, postUrl, authorUrl, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~mastodon-fediverse-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"hashtags": ["ai", "opensource"], "instances": ["mastodon.social", "fosstodon.org"], "maxPosts": 25, "minFollowers": 0, "onlyWithWebsites": false, "language": ""}`
+- Verified Live Sample Record:
+```json
+{
+  "instance": "mastodon.social",
+  "postId": "117801446787197530",
+  "authorUsername": "alice",
+  "authorAcct": "alice@klan5.am",
+  "authorDisplayName": "ᴀʟɪᴄᴇ[ix -> Ø]",
+  "followersCount": 0,
+  "followingCount": 0,
+  "statusesCount": 29,
+  "verifiedProfileWebsites": [
+    "https://siren.icu/alice"
+  ],
+  "authorBioText": "hi i'm alice, but you can call me 01M3VF72G9P955PTB3DYWVMVS0\n\nunix (freebsd and some linux)\nbbs scene (sysop + dev)\ndistributed computing (k0s dev)\n🇺🇸 🇨🇿 🇷🇺\n\ni'm building a fedi backend as hobby project. ring that bell, smash the like button, and prepare for trash",
+  "postText": "hey use my #ai coded software, it's amazing\n\nnope.jpeg\n\nwhy?\n\nwe live in an age where #code is cheap and we can build whatever we want specific to our systems, preferences, architecture. why would i spend time/money using software that doesn't fit my use-case and as a result i'd have to rewrite it anyways?\n\nto be clear, i am excited about what you are building with #llm and i'll likely take inspiration from your work if it suits me. but you should be building #software and solving problems for yourself vs everyone else. compute how you like, i am ))\n\n2027 open source is dead...\n\ncan't wait until we accellerate!\n\n#foss #opensource #rip",
+  "hashtags": [
+    "ai",
+    "code",
+    "foss",
+    "llm",
+    "opensource",
+    "rip",
+    "software"
+  ],
+  "externalLinks": [],
+  "favouritesCount": 0,
+  "reblogsCount": 0,
+  "repliesCount": 0,
+  "createdAt": "2026-12-17T11:36:56.994Z",
+  "postUrl": "https://soc.klan5.am/users/alice/statuses/01MA1WN0X20KARP4N9778AB7A2",
+  "authorUrl": "https://soc.klan5.am/@alice",
+  "scrapedAt": "2026-12-17T11:37:33.876200+00:00"
+}
+```
+
+## 24. Universal Sitemap & Schema.org JSON-LD Data Extractor (`murmuring_booth/sitemap-jsonld-extractor`)
+- Status: APIFY CATALOG
+- Category: E-Commerce & SaaS
+- Price: $1.40 per 1,000 records ($0.0014 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/sitemap-jsonld-extractor
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/sitemap-jsonld-extractor.html
+- Description: Discover XML/GZIP sitemaps via robots.txt and extract normalized Schema.org JSON-LD (Product, ProductGroup, Article, JobPosting, Recipe, LocalBusiness) plus OpenGraph metadata from any website.
+- Output Fields (18): siteDomain, pageUrl, httpStatus, schemaTypes, title, description, price, currency, availability, brand, sku, ratingValue, reviewCount, author, datePublished, imageUrl, rawJsonLdCount, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~sitemap-jsonld-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"siteUrls": ["https://www.peakdesign.com", "https://www.chubbiesshorts.com"], "urlIncludePattern": "/products/", "maxPagesPerSite": 10, "maxSitemapsPerSite": 15, "concurrency": 6}`
+- Verified Live Sample Record:
+```json
+{
+  "siteDomain": "peakdesign.com",
+  "pageUrl": "https://www.peakdesign.com/global/products/clutch?Size=Regular+%28DSLR%29",
+  "httpStatus": 200,
+  "schemaTypes": [
+    "BreadcrumbList",
+    "Product",
+    "Organization",
+    "WebSite"
+  ],
+  "title": "Clutch",
+  "description": "The first of its kind, Micro Clutch is a hand strap specifically designed for small mirrorless camera bodies. Micro Clutch is perfectly suited for any a...",
+  "price": 54.95,
+  "currency": "USD",
+  "availability": "OutOfStock",
+  "brand": "Peak Design",
+  "sku": "CL-3",
+  "ratingValue": null,
+  "reviewCount": null,
+  "author": "Peak Design",
+  "datePublished": null,
+  "imageUrl": "https://cdn.shopify.com/s/files/1/2986/1172/products/clutch-pdp-1-HERO-1.jpg?v=1762198683",
+  "rawJsonLdCount": 2,
+  "scrapedAt": "2026-12-17T11:29:18.717585+00:00"
+}
+```
+
+## 25. Dev.to Technical Writer & DevRel Sponsor Leads Scraper (`murmuring_booth/devto-author-sponsor-leads`)
+- Status: APIFY CATALOG
+- Category: Creators & Media
+- Price: $1.50 per 1,000 records ($0.0015 per `result-item`)
+- Apify Store URL: https://apify.com/murmuring_booth/devto-author-sponsor-leads
+- Documentation & Sample Pack: https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/tools/devto-author-sponsor-leads.html
+- Description: Extract top Dev.to technical writers and DevRel sponsorship leads by tag with enriched GitHub, Twitter/X, website, location, bio, and engagement metrics via the public Forem API.
+- Output Fields (18): articleId, title, tagList, reactionsCount, commentsCount, readingTimeMinutes, publishedAt, articleUrl, authorId, authorName, authorUsername, githubUsername, twitterUsername, websiteUrl, authorLocation, authorSummary, joinedAt, scrapedAt
+- Example REST Call: `POST https://api.apify.com/v2/acts/murmuring_booth~devto-author-sponsor-leads/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with JSON body `{"tags": ["ai", "webdev"], "topDays": 30, "maxArticles": 20, "minReactions": 0, "deduplicateAuthors": false}`
+- Verified Live Sample Record:
+```json
+{
+  "articleId": 5060452,
+  "title": "Is Coding with AI Actually Faster and Cheaper?",
+  "tagList": [
+    "ai",
+    "programming",
+    "productivity",
+    "agents"
+  ],
+  "reactionsCount": 258,
+  "commentsCount": 257,
+  "readingTimeMinutes": 6,
+  "publishedAt": "2026-11-18T08:32:45Z",
+  "articleUrl": "https://dev.to/sylwia-lask/is-coding-with-ai-actually-faster-and-cheaper-2810",
+  "authorId": 3535771,
+  "authorName": "Sylwia Laskowska",
+  "authorUsername": "sylwia-lask",
+  "githubUsername": "sylwia-lask",
+  "twitterUsername": "SylwiaLask8977",
+  "websiteUrl": "https://www.linkedin.com/in/sylwia-laskowska-5a8467131/",
+  "authorLocation": "Gdansk, Poland",
+  "authorSummary": "Software dev • 10+ yrs of code & caffeine ☕ • Sci-fi fan • Bug whisperer 🐞",
+  "joinedAt": "Sep 28, 2025",
+  "scrapedAt": "2026-12-17T11:28:01.468281+00:00"
+}
+```
