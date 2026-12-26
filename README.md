@@ -2,6 +2,7 @@
 
 [![Live 43-Page Portal & 15 GTM Playbooks](https://img.shields.io/badge/Live_Portal-43_Pages_%26_15_Playbooks-38bdf8?style=for-the-badge)](https://khoaanh10.github.io/b2b-leads-mcp-ecosystem/)
 [![Apify Store 25 Actors](https://img.shields.io/badge/Apify_Store-25_Pure--HTTP_Actors-22c55e?style=for-the-badge)](https://apify.com/murmuring_booth)
+[![M8ven Score](https://m8ven.ai/badge/mcp/khoaanh10-b2b-leads-mcp-ecosystem-qh2fh6?v=e437877e6ada5f21077c267444cc7cc9)](https://m8ven.ai/mcp/khoaanh10-b2b-leads-mcp-ecosystem-qh2fh6?s=readme&mp=tqmqw0.ZdoJMxqilHkCbcZ1tOJRfo)
 
 Open-source **MCP Server**, **Python SDK/CLI**, **20 n8n & Make.com Workflows**, **10 Clay.com HTTP Column Configs**, **Google Sheets Custom Menu Add-on (`Code.gs`)**, and **10 Free Live Sample Lead Packs** powered by 25 fast, pure-HTTP Apify Store Actors (`$0.80–$2.50` per 1,000 results — replacing `$200–$500/mo` B2B databases).
 
